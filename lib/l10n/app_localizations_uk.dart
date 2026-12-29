@@ -25415,4 +25415,134 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Найбільше падіння';
+
+  @override
+  String get monthlyTitle => 'Виклик місяця';
+
+  @override
+  String get monthlyListTitle => 'Виклики місяця';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'залишилося $days дня',
+      many: 'залишилося $days днів',
+      few: 'залишилося $days дні',
+      one: 'залишився $days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'місяць завершився';
+
+  @override
+  String get monthlyDoubleCrown => 'Подвійна корона';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Виграй якнайшвидше континентальний чемпіонат і чемпіонат світу.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Протримайся біля керма всі цикли: $cycles. Очки дають перемоги та успіхи на чемпіонатах.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'виграно у $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'наступний у $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Очки за швидкість';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Цикл $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Перемога приносить $points очок. Вихід на чемпіонат і просування в ньому додають ще.';
+  }
+
+  @override
+  String get monthlyOffline => 'Можна грати офлайн';
+
+  @override
+  String get monthlyStart => 'Почати виклик';
+
+  @override
+  String get monthlyContinue => 'Продовжити виклик';
+
+  @override
+  String get monthlyPlayed => 'Твої виклики';
+
+  @override
+  String get monthlyPlayedEmpty => 'Зіграні виклики залишаються тут назавжди.';
+
+  @override
+  String get monthlyFinal => 'Виклик завершився, твій результат остаточний.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points очка',
+      many: '$points очок',
+      few: '$points очки',
+      one: '$points очко',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Мультиплеєр';
+
+  @override
+  String get multiplayerEveryone =>
+      'Кожному гравцеві в кімнаті потрібен Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'До 4 гравців у кімнаті';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Грайте по черзі, а матчі між собою наживо';
+
+  @override
+  String get multiplayerRooms => 'До 5 кімнат одночасно';
+
+  @override
+  String get multiplayerRoomsNote => 'У кожній свій ліміт на хід';
+
+  @override
+  String get multiplayerRecords => 'Особисті зустрічі';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Перемоги, нічиї та поразки з кожним гравцем';
+
+  @override
+  String get multiplayerNotNow => 'Не зараз';
+
+  @override
+  String get multiplayerUnavailable => 'Мультиплеєр зараз недоступний';
+
+  @override
+  String get multiplayerUnavailableNote => 'Кімнати ще не відкриті.';
+
+  @override
+  String get multiplayerRestWorks => 'Усе інше у грі працює як завжди.';
+
+  @override
+  String get multiplayerPlaySolo => 'Грати самому';
 }

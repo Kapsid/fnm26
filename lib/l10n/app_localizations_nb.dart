@@ -25047,4 +25047,132 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Største fall';
+
+  @override
+  String get monthlyTitle => 'Månedens utfordring';
+
+  @override
+  String get monthlyListTitle => 'Månedens utfordringer';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dager igjen',
+      one: 'Siste dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Måneden er over';
+
+  @override
+  String get monthlyDoubleCrown => 'Dobbel krone';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Vinn kontinentalmesterskapet og Verdensmesterskapet så tidlig som mulig.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Hold ut på benken i alle $cycles sykluser. Seire og sluttspill gir poeng.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'vunnet i $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'neste i $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Poeng for fart';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Syklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'En seier gir $points poeng. Å nå et sluttspill og komme langt gir flere.';
+  }
+
+  @override
+  String get monthlyOffline => 'Kan spilles frakoblet';
+
+  @override
+  String get monthlyStart => 'Start utfordringen';
+
+  @override
+  String get monthlyContinue => 'Fortsett utfordringen';
+
+  @override
+  String get monthlyPlayed => 'Dine utfordringer';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Utfordringene du spiller, blir her for alltid.';
+
+  @override
+  String get monthlyFinal =>
+      'Utfordringen er over, og resultatet ditt er endelig.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points poeng',
+      one: '$points poeng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Flerspiller';
+
+  @override
+  String get multiplayerEveryone => 'Alle spillere i et rom trenger Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Opptil 4 spillere i et rom';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Spill etter tur, og møt hverandre direkte';
+
+  @override
+  String get multiplayerRooms => 'Opptil 5 rom samtidig';
+
+  @override
+  String get multiplayerRoomsNote => 'Hvert med sin egen tidsgrense per tur';
+
+  @override
+  String get multiplayerRecords => 'Innbyrdes oppgjør';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Seire, uavgjorte og tap mot hver spiller';
+
+  @override
+  String get multiplayerNotNow => 'Ikke nå';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Flerspiller er ikke tilgjengelig akkurat nå';
+
+  @override
+  String get multiplayerUnavailableNote => 'Rommene er ikke åpnet ennå.';
+
+  @override
+  String get multiplayerRestWorks => 'Alt annet i spillet fungerer som vanlig.';
+
+  @override
+  String get multiplayerPlaySolo => 'Spill alene';
 }

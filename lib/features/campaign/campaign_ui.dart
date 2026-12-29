@@ -8,7 +8,9 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/features/monthly/monthly_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The words a campaign wears on screen. The registry is pure domain and
@@ -22,7 +24,22 @@ typedef CampaignWords = ({
   List<String> stars,
 });
 
-CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
+CampaignWords campaignWords(AppLocalizations l, CampaignDef def) {
+  // A monthly challenge is graded by points: it has no stars to list.
+  if (MonthlyChallenges.byId(def.id) case final monthly?) {
+    final brief = monthlyBrief(l, monthly);
+    return (
+      title: monthlyTaskName(l, monthly),
+      twist: l.monthlyTitle,
+      intro: brief,
+      goal: brief,
+      stars: const [],
+    );
+  }
+  return _campaignWords(l, def);
+}
+
+CampaignWords _campaignWords(AppLocalizations l, CampaignDef def) =>
     switch (def.id) {
       'grudge' => (
         title: l.campaignGrudgeTitle,

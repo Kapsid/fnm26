@@ -25110,4 +25110,132 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Pinakamalaking pagbaba';
+
+  @override
+  String get monthlyTitle => 'Hamon ng buwan';
+
+  @override
+  String get monthlyListTitle => 'Mga buwanang hamon';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days araw na lang',
+      one: 'Huling araw',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Tapos na ang buwan';
+
+  @override
+  String get monthlyDoubleCrown => 'Dobleng Korona';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Ipanalo ang kampeonato ng kontinente at ang Kampeonato ng Mundo nang pinakamaaga.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Manatiling manager sa lahat ng $cycles siklo. May puntos ang mga panalo at layo ng narating sa kampeonato.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'napanalunan noong $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'susunod sa $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Puntos sa bilis';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Siklo $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'May $points puntos ang bawat panalo. May dagdag ang pagpasok at paglayo sa isang kampeonato.';
+  }
+
+  @override
+  String get monthlyOffline => 'Puwedeng laruin offline';
+
+  @override
+  String get monthlyStart => 'Simulan ang hamon';
+
+  @override
+  String get monthlyContinue => 'Ituloy ang hamon';
+
+  @override
+  String get monthlyPlayed => 'Mga hamon mo';
+
+  @override
+  String get monthlyPlayedEmpty => 'Mananatili rito ang mga hamong nilaro mo.';
+
+  @override
+  String get monthlyFinal =>
+      'Tapos na ang hamong ito at pinal na ang resulta mo.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '$points puntos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Kailangan ng bawat manlalaro sa kuwarto ang Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Hanggang 4 na manlalaro sa isang kuwarto';
+
+  @override
+  String get multiplayerPlayersNote => 'Maghalinhinan at magharap nang live';
+
+  @override
+  String get multiplayerRooms => 'Hanggang 5 kuwarto nang sabay';
+
+  @override
+  String get multiplayerRoomsNote =>
+      'May sariling limitasyon sa turno ang bawat isa';
+
+  @override
+  String get multiplayerRecords => 'Rekord sa isa\'t isa';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Panalo, tabla at talo laban sa bawat manlalaro';
+
+  @override
+  String get multiplayerNotNow => 'Hindi ngayon';
+
+  @override
+  String get multiplayerUnavailable => 'Hindi available ang multiplayer ngayon';
+
+  @override
+  String get multiplayerUnavailableNote => 'Hindi pa bukas ang mga kuwarto.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Gumagana gaya ng dati ang lahat ng iba pa sa laro.';
+
+  @override
+  String get multiplayerPlaySolo => 'Maglaro nang mag-isa';
 }

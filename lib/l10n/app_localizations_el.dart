@@ -25195,4 +25195,135 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Μεγαλύτερη πτώση';
+
+  @override
+  String get monthlyTitle => 'Πρόκληση του μήνα';
+
+  @override
+  String get monthlyListTitle => 'Μηνιαίες προκλήσεις';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Απομένουν $days μέρες',
+      one: 'Τελευταία μέρα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Ο μήνας τελείωσε';
+
+  @override
+  String get monthlyDoubleCrown => 'Διπλό στέμμα';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Κέρδισε όσο πιο γρήγορα μπορείς το ηπειρωτικό και το Παγκόσμιο Πρωτάθλημα.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Μείνε στον πάγκο και στους $cycles κύκλους. Οι νίκες και οι πορείες στα πρωταθλήματα δίνουν πόντους.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'κατακτήθηκε το $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'επόμενο το $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Πόντοι για ταχύτητα';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Κύκλος $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Κάθε νίκη αξίζει $points πόντους. Η πρόκριση σε πρωτάθλημα και η πορεία σε αυτό δίνουν κι άλλους.';
+  }
+
+  @override
+  String get monthlyOffline => 'Παίζεται και εκτός σύνδεσης';
+
+  @override
+  String get monthlyStart => 'Ξεκίνα την πρόκληση';
+
+  @override
+  String get monthlyContinue => 'Συνέχισε την πρόκληση';
+
+  @override
+  String get monthlyPlayed => 'Οι προκλήσεις σου';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Οι προκλήσεις που παίζεις μένουν εδώ για πάντα.';
+
+  @override
+  String get monthlyFinal =>
+      'Η πρόκληση τελείωσε και το αποτέλεσμά σου είναι οριστικό.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points πόντοι',
+      one: '$points πόντος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Για πολλούς παίκτες';
+
+  @override
+  String get multiplayerEveryone =>
+      'Κάθε παίκτης σε ένα δωμάτιο χρειάζεται το Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Έως 4 παίκτες σε ένα δωμάτιο';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Παίξτε με τη σειρά και τα μεταξύ σας ματς ζωντανά';
+
+  @override
+  String get multiplayerRooms => 'Έως 5 δωμάτια ταυτόχρονα';
+
+  @override
+  String get multiplayerRoomsNote => 'Καθένα με δικό του όριο χρόνου';
+
+  @override
+  String get multiplayerRecords => 'Μεταξύ σας αποτελέσματα';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Νίκες, ισοπαλίες και ήττες με κάθε παίκτη';
+
+  @override
+  String get multiplayerNotNow => 'Όχι τώρα';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Το παιχνίδι για πολλούς δεν είναι διαθέσιμο τώρα';
+
+  @override
+  String get multiplayerUnavailableNote =>
+      'Τα δωμάτια δεν έχουν ανοίξει ακόμη.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Όλα τα άλλα στο παιχνίδι λειτουργούν κανονικά.';
+
+  @override
+  String get multiplayerPlaySolo => 'Παίξε μόνος';
 }

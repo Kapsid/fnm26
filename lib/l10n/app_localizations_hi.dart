@@ -24960,4 +24960,128 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'सबसे बड़ी गिरावट';
+
+  @override
+  String get monthlyTitle => 'महीने की चुनौती';
+
+  @override
+  String get monthlyListTitle => 'मासिक चुनौतियाँ';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन बाकी',
+      one: 'आख़िरी दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'महीना ख़त्म';
+
+  @override
+  String get monthlyDoubleCrown => 'दोहरा ताज';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'महाद्वीपीय चैंपियनशिप और विश्व चैंपियनशिप जितनी जल्दी हो सके जीतें।';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'सभी $cycles चक्रों तक टीम की कमान संभालें। जीत और चैंपियनशिप में प्रगति से अंक मिलते हैं।';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year में जीती';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'अगली $year में';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'तेज़ी के अंक';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'चक्र $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'हर जीत के $points अंक हैं। चैंपियनशिप में पहुँचने और आगे बढ़ने पर और अंक मिलते हैं।';
+  }
+
+  @override
+  String get monthlyOffline => 'ऑफ़लाइन भी खेल सकते हैं';
+
+  @override
+  String get monthlyStart => 'चुनौती शुरू करें';
+
+  @override
+  String get monthlyContinue => 'चुनौती जारी रखें';
+
+  @override
+  String get monthlyPlayed => 'आपकी चुनौतियाँ';
+
+  @override
+  String get monthlyPlayedEmpty => 'आपकी खेली चुनौतियाँ हमेशा यहीं रहेंगी।';
+
+  @override
+  String get monthlyFinal => 'यह चुनौती ख़त्म हो गई है और आपका नतीजा अंतिम है।';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points अंक',
+      one: '$points अंक',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'मल्टीप्लेयर';
+
+  @override
+  String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को Unlimited चाहिए।';
+
+  @override
+  String get multiplayerPlayers => 'एक कमरे में 4 तक खिलाड़ी';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'बारी-बारी से खेलें और आपसी मैच लाइव खेलें';
+
+  @override
+  String get multiplayerRooms => 'एक साथ 5 तक कमरे';
+
+  @override
+  String get multiplayerRoomsNote => 'हर कमरे की अपनी समय सीमा';
+
+  @override
+  String get multiplayerRecords => 'आमने-सामने का रिकॉर्ड';
+
+  @override
+  String get multiplayerRecordsNote => 'हर खिलाड़ी के ख़िलाफ़ जीत, ड्रॉ और हार';
+
+  @override
+  String get multiplayerNotNow => 'अभी नहीं';
+
+  @override
+  String get multiplayerUnavailable => 'मल्टीप्लेयर अभी उपलब्ध नहीं है';
+
+  @override
+  String get multiplayerUnavailableNote => 'कमरे अभी खुले नहीं हैं।';
+
+  @override
+  String get multiplayerRestWorks => 'गेम में बाकी सब कुछ पहले की तरह चलता है।';
+
+  @override
+  String get multiplayerPlaySolo => 'अकेले खेलें';
 }

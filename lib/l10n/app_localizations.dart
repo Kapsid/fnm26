@@ -38306,6 +38306,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Biggest fall'**
   String get rankingBiggestFall;
+
+  /// Home screen and hub: what the card of this month's challenge is called.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge of the month'**
+  String get monthlyTitle;
+
+  /// Title of the page listing the monthly challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly challenges'**
+  String get monthlyListTitle;
+
+  /// Monthly challenge: days left in it, today included. Follows a middle dot.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Last day} other{{days} days left}}'**
+  String monthlyDaysLeft(int days);
+
+  /// Monthly challenge: shown in place of the days left once its month has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Month over'**
+  String get monthlyOver;
+
+  /// Name of a monthly challenge: win both championships. The nation's name follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Double Crown'**
+  String get monthlyDoubleCrown;
+
+  /// Monthly challenge: what the Double Crown asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Win your continental championship and the World Championship as early as you can.'**
+  String get monthlyDoubleCrownBrief;
+
+  /// Monthly challenge: what the long run of cycles asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in charge for all {cycles} cycles. Wins and championship runs earn points.'**
+  String monthlyLongHaulBrief(int cycles);
+
+  /// Monthly challenge checklist, beside a championship: the year it was won.
+  ///
+  /// In en, this message translates to:
+  /// **'won in {year}'**
+  String monthlyWonIn(String year);
+
+  /// Monthly challenge checklist, beside a championship not won yet: the year of the next one.
+  ///
+  /// In en, this message translates to:
+  /// **'next in {year}'**
+  String monthlyNextIn(String year);
+
+  /// Monthly challenge: heading over what each cycle is worth.
+  ///
+  /// In en, this message translates to:
+  /// **'Points for speed'**
+  String get monthlySpeedPoints;
+
+  /// Monthly challenge: label under a cycle's points. The cycle is '1', '2', '3' or '4+'.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle {cycle}'**
+  String monthlyCycle(String cycle);
+
+  /// Monthly challenge: how the long run of cycles earns points.
+  ///
+  /// In en, this message translates to:
+  /// **'A win is worth {points} points. Reaching a championship and going far in it adds more.'**
+  String monthlyHaulPoints(int points);
+
+  /// Monthly challenge: note over the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be played offline'**
+  String get monthlyOffline;
+
+  /// Monthly challenge: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the challenge'**
+  String get monthlyStart;
+
+  /// Monthly challenge: button back into the run in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the challenge'**
+  String get monthlyContinue;
+
+  /// Heading over the monthly challenges the manager has played.
+  ///
+  /// In en, this message translates to:
+  /// **'Your challenges'**
+  String get monthlyPlayed;
+
+  /// Under the list of played monthly challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'The challenges you play stay here for good.'**
+  String get monthlyPlayedEmpty;
+
+  /// Monthly challenge whose month has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is over and your result is final.'**
+  String get monthlyFinal;
+
+  /// A monthly challenge's result.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, one{{points} point} other{{points} points}}'**
+  String monthlyPoints(int points);
+
+  /// Home tile and page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplayer'**
+  String get multiplayerTitle;
+
+  /// Multiplayer lock: who needs the purchase. Unlimited is the product's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Every player in a room needs Unlimited.'**
+  String get multiplayerEveryone;
+
+  /// Multiplayer lock: first thing it offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 4 players in a room'**
+  String get multiplayerPlayers;
+
+  /// Multiplayer lock: under 'Up to 4 players in a room'.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns and play each other live'**
+  String get multiplayerPlayersNote;
+
+  /// Multiplayer lock: second thing it offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 rooms at once'**
+  String get multiplayerRooms;
+
+  /// Multiplayer lock: under 'Up to 5 rooms at once'.
+  ///
+  /// In en, this message translates to:
+  /// **'Each with its own turn limit'**
+  String get multiplayerRoomsNote;
+
+  /// Multiplayer lock: third thing it offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Head-to-head records'**
+  String get multiplayerRecords;
+
+  /// Multiplayer lock: under 'Head-to-head records'.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins, draws and defeats against every player'**
+  String get multiplayerRecordsNote;
+
+  /// Multiplayer lock: button back to the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get multiplayerNotNow;
+
+  /// Multiplayer: title when it cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplayer is not available right now'**
+  String get multiplayerUnavailable;
+
+  /// Multiplayer: why it cannot be opened, while its rooms have not launched.
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms are not open yet.'**
+  String get multiplayerUnavailableNote;
+
+  /// Multiplayer not available: the single-player game is unaffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else in the game works as usual.'**
+  String get multiplayerRestWorks;
+
+  /// Multiplayer not available: button back to the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Play solo'**
+  String get multiplayerPlaySolo;
 }
 
 class _AppLocalizationsDelegate

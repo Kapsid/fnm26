@@ -13,12 +13,14 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/campaign/campaign_brief_sheet.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/campaign/campaign_ui.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -123,6 +125,15 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
     final gapAbove = widget.gapAbove;
     final progress = ref.watch(campaignProgressProvider(careerId)).valueOrNull;
     if (progress == null) return const SizedBox.shrink();
+    // A monthly challenge's result is kept as the run goes: the hub is where
+    // every step of it ends.
+    if (MonthlyChallenges.byId(progress.def.id) != null) {
+      ref.listen(monthlyStandingProvider(careerId), (_, next) {
+        final standing = next.valueOrNull;
+        if (standing == null) return;
+        unawaited(ref.read(monthlyServiceProvider).file(standing));
+      });
+    }
     if (_loadedFor != progress.def.id) unawaited(_load(progress.def.id));
     final l = AppLocalizations.of(context);
     final words = campaignWords(l, progress.def);
@@ -145,7 +156,9 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
         goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
         goal == CampaignGoal.regionalThenWorldThenContinental ||
-        goal == CampaignGoal.titleTreble;
+        goal == CampaignGoal.titleTreble ||
+        goal == CampaignGoal.doubleCrown ||
+        goal == CampaignGoal.longHaul;
     // A goal judged across its cycles lists each cycle's championship.
     final perCycle =
         titles ||

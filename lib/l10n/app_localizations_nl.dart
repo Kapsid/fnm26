@@ -25177,4 +25177,132 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Grootste daling';
+
+  @override
+  String get monthlyTitle => 'Uitdaging van de maand';
+
+  @override
+  String get monthlyListTitle => 'Uitdagingen van de maand';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Nog $days dagen',
+      one: 'Laatste dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Maand voorbij';
+
+  @override
+  String get monthlyDoubleCrown => 'Dubbele kroon';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Win zo snel mogelijk het continentale kampioenschap en het Wereldkampioenschap.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Blijf alle $cycles cycli aan het roer. Zeges en toernooisucces leveren punten op.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'gewonnen in $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'volgende in $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Punten voor snelheid';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Cyclus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Een zege is $points punten waard. Een kampioenschap halen en er ver komen levert meer op.';
+  }
+
+  @override
+  String get monthlyOffline => 'Ook offline te spelen';
+
+  @override
+  String get monthlyStart => 'Uitdaging starten';
+
+  @override
+  String get monthlyContinue => 'Uitdaging hervatten';
+
+  @override
+  String get monthlyPlayed => 'Jouw uitdagingen';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'De uitdagingen die je speelt blijven hier voorgoed staan.';
+
+  @override
+  String get monthlyFinal =>
+      'Deze uitdaging is voorbij en je resultaat staat vast.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points punten',
+      one: '$points punt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Elke speler in een kamer heeft Unlimited nodig.';
+
+  @override
+  String get multiplayerPlayers => 'Tot 4 spelers in een kamer';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Speel om de beurt en onderlinge duels live';
+
+  @override
+  String get multiplayerRooms => 'Tot 5 kamers tegelijk';
+
+  @override
+  String get multiplayerRoomsNote => 'Elk met een eigen tijdslimiet per beurt';
+
+  @override
+  String get multiplayerRecords => 'Onderlinge resultaten';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Zeges, gelijke spelen en nederlagen tegen elke speler';
+
+  @override
+  String get multiplayerNotNow => 'Niet nu';
+
+  @override
+  String get multiplayerUnavailable => 'Multiplayer is nu niet beschikbaar';
+
+  @override
+  String get multiplayerUnavailableNote => 'De kamers zijn nog niet open.';
+
+  @override
+  String get multiplayerRestWorks => 'Al het andere in het spel werkt gewoon.';
+
+  @override
+  String get multiplayerPlaySolo => 'Alleen spelen';
 }

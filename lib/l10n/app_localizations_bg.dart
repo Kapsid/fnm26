@@ -25139,4 +25139,133 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Най-голям спад';
+
+  @override
+  String get monthlyTitle => 'Предизвикателство на месеца';
+
+  @override
+  String get monthlyListTitle => 'Месечни предизвикателства';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Остават $days дни',
+      one: 'Последен ден',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Месецът приключи';
+
+  @override
+  String get monthlyDoubleCrown => 'Двойна корона';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Спечели възможно най-бързо континенталното и Световното първенство.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Остани начело през всичките $cycles цикъла. Победите и успехите на първенства носят точки.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'спечелено през $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'следващо през $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Точки за бързина';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Цикъл $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Победата носи $points точки. Класирането за първенство и напредването в него добавят още.';
+  }
+
+  @override
+  String get monthlyOffline => 'Може да се играе офлайн';
+
+  @override
+  String get monthlyStart => 'Започни предизвикателството';
+
+  @override
+  String get monthlyContinue => 'Продължи предизвикателството';
+
+  @override
+  String get monthlyPlayed => 'Твоите предизвикателства';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Изиграните предизвикателства остават тук завинаги.';
+
+  @override
+  String get monthlyFinal =>
+      'Предизвикателството приключи и резултатът ти е окончателен.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points точки',
+      one: '$points точка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Мултиплейър';
+
+  @override
+  String get multiplayerEveryone =>
+      'Всеки играч в стаята трябва да има Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'До 4 играчи в стая';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Играйте на ходове, а мачовете помежду си на живо';
+
+  @override
+  String get multiplayerRooms => 'До 5 стаи едновременно';
+
+  @override
+  String get multiplayerRoomsNote => 'Всяка със свой лимит за ход';
+
+  @override
+  String get multiplayerRecords => 'Преки двубои';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Победи, равенства и загуби срещу всеки играч';
+
+  @override
+  String get multiplayerNotNow => 'Не сега';
+
+  @override
+  String get multiplayerUnavailable => 'Мултиплейърът не е достъпен в момента';
+
+  @override
+  String get multiplayerUnavailableNote => 'Стаите още не са отворени.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Всичко останало в играта работи както обикновено.';
+
+  @override
+  String get multiplayerPlaySolo => 'Играй сам';
 }

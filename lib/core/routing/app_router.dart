@@ -10,6 +10,7 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart'
@@ -40,10 +41,10 @@ import 'package:fnm/features/editor/trophy_section_screen.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
 import 'package:fnm/features/federation/finances_screen.dart';
 import 'package:fnm/features/federation/host_bid_screen.dart';
-import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/federation/national_stadiums_screen.dart';
 import 'package:fnm/features/federation/naturalization_scout_screen.dart';
 import 'package:fnm/features/federation/naturalization_screen.dart';
+import 'package:fnm/features/federation/regional_bid_screen.dart';
 import 'package:fnm/features/federation/sponsor_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_attendance_screen.dart';
 import 'package:fnm/features/federation/stadiums2/stadium_detail_screen.dart';
@@ -65,6 +66,10 @@ import 'package:fnm/features/manager/manager_screen.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/messages/messages_screen.dart';
+import 'package:fnm/features/monthly/monthly_challenge_screen.dart';
+import 'package:fnm/features/monthly/monthly_list_screen.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
+import 'package:fnm/features/multiplayer/multiplayer_screen.dart';
 import 'package:fnm/features/nations/nation_select_screen.dart';
 import 'package:fnm/features/nations/nation_vitrine_screen.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
@@ -433,6 +438,15 @@ abstract final class Routes {
   /// The list of campaigns, where an unmoved campaign's cycle ends.
   static const campaigns = '/campaigns';
 
+  /// The monthly challenges: this month's, and the ones played before.
+  static const monthly = '/monthly';
+
+  /// One month's challenge, by its `id`.
+  static const monthlyChallenge = '/monthly-challenge';
+
+  /// Multiplayer: its lock, or that it is not available.
+  static const multiplayer = '/multiplayer';
+
   /// A campaign's brief, before its run starts. Expects `?id=` (the campaign).
   static const campaignBrief = '/campaign-brief';
 
@@ -561,6 +575,9 @@ abstract final class Routes {
     campaigns,
     campaignBrief,
     campaignVerdict,
+    monthly,
+    monthlyChallenge,
+    multiplayer,
     ...classicRoutes,
     saveLocked,
     editor,
@@ -605,6 +622,26 @@ final routerProvider = Provider<GoRouter>((ref) {
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
       ),
+    ),
+    GoRoute(
+      path: Routes.monthly,
+      builder: (context, state) => const MonthlyListScreen(),
+    ),
+    GoRoute(
+      path: Routes.monthlyChallenge,
+      builder: (context, state) {
+        // An unknown id (an old link) gives this month's.
+        final id = state.uri.queryParameters['id'] ?? '';
+        return MonthlyChallengeScreen(
+          challenge:
+              MonthlyChallenges.byId(id) ??
+              MonthlyChallenges.at(ref.read(monthlyClockProvider)()),
+        );
+      },
+    ),
+    GoRoute(
+      path: Routes.multiplayer,
+      builder: (context, state) => const MultiplayerScreen(),
     ),
     ...classicGoRoutes(),
     GoRoute(

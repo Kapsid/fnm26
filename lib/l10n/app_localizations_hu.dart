@@ -25002,4 +25002,132 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Legnagyobb esés';
+
+  @override
+  String get monthlyTitle => 'A hónap kihívása';
+
+  @override
+  String get monthlyListTitle => 'Havi kihívások';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Még $days nap',
+      one: 'Utolsó nap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'A hónap véget ért';
+
+  @override
+  String get monthlyDoubleCrown => 'Dupla korona';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Nyerd meg minél előbb a kontinensbajnokságot és a világbajnokságot.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Maradj a kispadon mind a $cycles cikluson át. A győzelmek és a tornák eredményei pontot érnek.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'megnyerve: $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'legközelebb: $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Pontok a gyorsaságért';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Ciklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Egy győzelem $points pontot ér. A tornákra kijutás és a továbbjutás továbbiakat ad.';
+  }
+
+  @override
+  String get monthlyOffline => 'Offline is játszható';
+
+  @override
+  String get monthlyStart => 'Kihívás indítása';
+
+  @override
+  String get monthlyContinue => 'Kihívás folytatása';
+
+  @override
+  String get monthlyPlayed => 'Kihívásaid';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'A lejátszott kihívások örökre itt maradnak.';
+
+  @override
+  String get monthlyFinal => 'A kihívás véget ért, az eredményed végleges.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points pont',
+      one: '$points pont',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Többjátékos mód';
+
+  @override
+  String get multiplayerEveryone =>
+      'A szoba minden játékosának Unlimited kell.';
+
+  @override
+  String get multiplayerPlayers => 'Legfeljebb 4 játékos egy szobában';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Játsszatok felváltva, egymás ellen élőben';
+
+  @override
+  String get multiplayerRooms => 'Legfeljebb 5 szoba egyszerre';
+
+  @override
+  String get multiplayerRoomsNote => 'Mindegyik saját időkorláttal';
+
+  @override
+  String get multiplayerRecords => 'Egymás elleni mérleg';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Győzelmek, döntetlenek és vereségek minden játékos ellen';
+
+  @override
+  String get multiplayerNotNow => 'Most nem';
+
+  @override
+  String get multiplayerUnavailable => 'A többjátékos mód most nem érhető el';
+
+  @override
+  String get multiplayerUnavailableNote => 'A szobák még nem nyíltak meg.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'A játékban minden más a megszokott módon működik.';
+
+  @override
+  String get multiplayerPlaySolo => 'Egyedül játszom';
 }

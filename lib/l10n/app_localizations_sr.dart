@@ -25430,4 +25430,132 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Највећи пад';
+
+  @override
+  String get monthlyTitle => 'Изазов месеца';
+
+  @override
+  String get monthlyListTitle => 'Месечни изазови';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'још $days дана',
+      few: 'још $days дана',
+      one: 'још $days дан',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'месец је завршен';
+
+  @override
+  String get monthlyDoubleCrown => 'Двострука круна';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Освоји што пре континентално и Светско првенство.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Остани на клупи свих $cycles циклуса. Победе и успеси на првенствима доносе бодове.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'освојено $year.';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'следеће $year.';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Бодови за брзину';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Циклус $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Победа вреди $points бодова. Пласман на првенство и даљи пролазак доносе још.';
+  }
+
+  @override
+  String get monthlyOffline => 'Може да се игра ван мреже';
+
+  @override
+  String get monthlyStart => 'Започни изазов';
+
+  @override
+  String get monthlyContinue => 'Настави изазов';
+
+  @override
+  String get monthlyPlayed => 'Твоји изазови';
+
+  @override
+  String get monthlyPlayedEmpty => 'Одиграни изазови остају овде заувек.';
+
+  @override
+  String get monthlyFinal => 'Изазов је завршен и твој резултат је коначан.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points бодова',
+      few: '$points бода',
+      one: '$points бод',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Игра за више играча';
+
+  @override
+  String get multiplayerEveryone => 'Сваком играчу у соби треба Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'До 4 играча у соби';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Играјте наизменично, а међусобне утакмице уживо';
+
+  @override
+  String get multiplayerRooms => 'До 5 соба одједном';
+
+  @override
+  String get multiplayerRoomsNote => 'Свака са својим ограничењем по потезу';
+
+  @override
+  String get multiplayerRecords => 'Међусобни скорови';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Победе, нерешени и порази против сваког играча';
+
+  @override
+  String get multiplayerNotNow => 'Не сада';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Игра за више играча тренутно није доступна';
+
+  @override
+  String get multiplayerUnavailableNote => 'Собе још нису отворене.';
+
+  @override
+  String get multiplayerRestWorks => 'Све остало у игри ради као и обично.';
+
+  @override
+  String get multiplayerPlaySolo => 'Играј сам';
 }

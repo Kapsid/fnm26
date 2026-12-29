@@ -24672,4 +24672,125 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'ตกมากที่สุด';
+
+  @override
+  String get monthlyTitle => 'ความท้าทายประจำเดือน';
+
+  @override
+  String get monthlyListTitle => 'ความท้าทายรายเดือน';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'เหลือ $days วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'หมดเดือนแล้ว';
+
+  @override
+  String get monthlyDoubleCrown => 'ดับเบิลแชมป์';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'คว้าแชมป์ทวีปและชิงแชมป์โลกให้เร็วที่สุด';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'คุมทีมให้ครบทั้ง $cycles รอบ ชัยชนะและผลงานในรายการชิงแชมป์ให้คะแนน';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'คว้าแชมป์ปี $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'ครั้งต่อไปปี $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'คะแนนความเร็ว';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'รอบที่ $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'ชนะหนึ่งนัดได้ $points คะแนน การได้ไปรายการชิงแชมป์และเข้ารอบลึกได้คะแนนเพิ่ม';
+  }
+
+  @override
+  String get monthlyOffline => 'เล่นแบบออฟไลน์ได้';
+
+  @override
+  String get monthlyStart => 'เริ่มความท้าทาย';
+
+  @override
+  String get monthlyContinue => 'เล่นความท้าทายต่อ';
+
+  @override
+  String get monthlyPlayed => 'ความท้าทายของคุณ';
+
+  @override
+  String get monthlyPlayedEmpty => 'ความท้าทายที่คุณเล่นจะอยู่ที่นี่ตลอดไป';
+
+  @override
+  String get monthlyFinal => 'ความท้าทายนี้จบแล้วและผลของคุณเป็นที่สิ้นสุด';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points คะแนน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'ผู้เล่นหลายคน';
+
+  @override
+  String get multiplayerEveryone => 'ผู้เล่นทุกคนในห้องต้องมี Unlimited';
+
+  @override
+  String get multiplayerPlayers => 'สูงสุด 4 คนต่อห้อง';
+
+  @override
+  String get multiplayerPlayersNote => 'ผลัดกันเล่น และเจอกันเองแบบสด';
+
+  @override
+  String get multiplayerRooms => 'สูงสุด 5 ห้องพร้อมกัน';
+
+  @override
+  String get multiplayerRoomsNote => 'แต่ละห้องมีเวลาจำกัดต่อตาของตัวเอง';
+
+  @override
+  String get multiplayerRecords => 'สถิติเจอกัน';
+
+  @override
+  String get multiplayerRecordsNote => 'ชนะ เสมอ และแพ้กับผู้เล่นแต่ละคน';
+
+  @override
+  String get multiplayerNotNow => 'ไว้ก่อน';
+
+  @override
+  String get multiplayerUnavailable => 'โหมดผู้เล่นหลายคนยังใช้ไม่ได้ในขณะนี้';
+
+  @override
+  String get multiplayerUnavailableNote => 'ห้องยังไม่เปิด';
+
+  @override
+  String get multiplayerRestWorks => 'ส่วนอื่นของเกมใช้งานได้ตามปกติ';
+
+  @override
+  String get multiplayerPlaySolo => 'เล่นคนเดียว';
 }

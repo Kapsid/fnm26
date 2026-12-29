@@ -19,6 +19,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
@@ -450,7 +451,9 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
         kind: HubEventKind.campaignVerdict,
         label: l.hubEventCampaignComplete,
         icon: Icons.flag_rounded,
-        route: Routes.campaigns,
+        route: MonthlyChallenges.byId(campaign.def.id) == null
+            ? Routes.campaigns
+            : Routes.monthly,
       );
     }
     return HubEvent(

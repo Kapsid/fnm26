@@ -25493,4 +25493,130 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Největší pád';
+
+  @override
+  String get monthlyTitle => 'Výzva měsíce';
+
+  @override
+  String get monthlyListTitle => 'Výzvy měsíce';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'zbývá $days dní',
+      few: 'zbývají $days dny',
+      one: 'poslední den',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'měsíc skončil';
+
+  @override
+  String get monthlyDoubleCrown => 'Dvojí koruna';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Vyhrajte co nejdřív kontinentální šampionát i mistrovství světa.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Vydržte na lavičce všech $cycles cyklů. Body jsou za výhry a postupy.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'vyhráno $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'příště $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Body za rychlost';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Cyklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Výhra je za $points bodů. Další body přidá účast na šampionátu a každý postup na něm.';
+  }
+
+  @override
+  String get monthlyOffline => 'Jde hrát i offline';
+
+  @override
+  String get monthlyStart => 'Začít výzvu';
+
+  @override
+  String get monthlyContinue => 'Pokračovat ve výzvě';
+
+  @override
+  String get monthlyPlayed => 'Vaše výzvy';
+
+  @override
+  String get monthlyPlayedEmpty => 'Odehrané výzvy tu zůstanou napořád.';
+
+  @override
+  String get monthlyFinal => 'Výzva skončila a váš výsledek je konečný.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points bodů',
+      few: '$points body',
+      one: '$points bod',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Unlimited potřebuje každý hráč v místnosti.';
+
+  @override
+  String get multiplayerPlayers => 'Až 4 hráči v místnosti';
+
+  @override
+  String get multiplayerPlayersNote => 'Hrajete na tahy a vzájemné zápasy živě';
+
+  @override
+  String get multiplayerRooms => 'Až 5 místností najednou';
+
+  @override
+  String get multiplayerRoomsNote => 'Každá s vlastním limitem na tah';
+
+  @override
+  String get multiplayerRecords => 'Vzájemné bilance';
+
+  @override
+  String get multiplayerRecordsNote => 'Výhry, remízy a prohry s každým hráčem';
+
+  @override
+  String get multiplayerNotNow => 'Teď ne';
+
+  @override
+  String get multiplayerUnavailable => 'Multiplayer teď není dostupný';
+
+  @override
+  String get multiplayerUnavailableNote => 'Místnosti ještě nejsou otevřené.';
+
+  @override
+  String get multiplayerRestWorks => 'Všechno ostatní ve hře funguje dál.';
+
+  @override
+  String get multiplayerPlaySolo => 'Hrát sám';
 }

@@ -24901,4 +24901,131 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Giảm nhiều nhất';
+
+  @override
+  String get monthlyTitle => 'Thử thách của tháng';
+
+  @override
+  String get monthlyListTitle => 'Thử thách hằng tháng';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Còn $days ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Tháng đã kết thúc';
+
+  @override
+  String get monthlyDoubleCrown => 'Cú đúp vương miện';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Vô địch giải châu lục và Giải vô địch thế giới càng sớm càng tốt.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Dẫn dắt đội suốt $cycles chu kỳ. Chiến thắng và thành tích tại các giải mang về điểm.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'vô địch năm $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'kỳ tới năm $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Điểm tốc độ';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Chu kỳ $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Mỗi trận thắng được $points điểm. Dự một giải vô địch và tiến xa sẽ có thêm điểm.';
+  }
+
+  @override
+  String get monthlyOffline => 'Chơi được khi ngoại tuyến';
+
+  @override
+  String get monthlyStart => 'Bắt đầu thử thách';
+
+  @override
+  String get monthlyContinue => 'Tiếp tục thử thách';
+
+  @override
+  String get monthlyPlayed => 'Thử thách của bạn';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Các thử thách bạn chơi sẽ ở lại đây mãi mãi.';
+
+  @override
+  String get monthlyFinal =>
+      'Thử thách này đã kết thúc và kết quả của bạn là cuối cùng.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points điểm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Nhiều người chơi';
+
+  @override
+  String get multiplayerEveryone =>
+      'Mỗi người chơi trong phòng đều cần Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Tối đa 4 người chơi trong một phòng';
+
+  @override
+  String get multiplayerPlayersNote => 'Chơi theo lượt và đối đầu trực tiếp';
+
+  @override
+  String get multiplayerRooms => 'Tối đa 5 phòng cùng lúc';
+
+  @override
+  String get multiplayerRoomsNote => 'Mỗi phòng có giới hạn lượt riêng';
+
+  @override
+  String get multiplayerRecords => 'Thành tích đối đầu';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Thắng, hòa và thua trước từng người chơi';
+
+  @override
+  String get multiplayerNotNow => 'Để sau';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Chế độ nhiều người chơi hiện không khả dụng';
+
+  @override
+  String get multiplayerUnavailableNote => 'Các phòng chưa mở.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Mọi thứ khác trong trò chơi vẫn hoạt động bình thường.';
+
+  @override
+  String get multiplayerPlaySolo => 'Chơi một mình';
 }

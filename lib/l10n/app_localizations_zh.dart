@@ -24182,4 +24182,124 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => '最大跌幅';
+
+  @override
+  String get monthlyTitle => '本月挑战';
+
+  @override
+  String get monthlyListTitle => '每月挑战';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '剩余$days天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => '本月已结束';
+
+  @override
+  String get monthlyDoubleCrown => '双冠王';
+
+  @override
+  String get monthlyDoubleCrownBrief => '尽早赢得洲际锦标赛和世界锦标赛。';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '执教满全部$cycles个周期。胜场和锦标赛成绩都能得分。';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year年夺冠';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return '下一届在$year年';
+  }
+
+  @override
+  String get monthlySpeedPoints => '速度积分';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return '第$cycle周期';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return '每场胜利得$points分。晋级锦标赛并走得更远可获得更多积分。';
+  }
+
+  @override
+  String get monthlyOffline => '可离线游玩';
+
+  @override
+  String get monthlyStart => '开始挑战';
+
+  @override
+  String get monthlyContinue => '继续挑战';
+
+  @override
+  String get monthlyPlayed => '你的挑战';
+
+  @override
+  String get monthlyPlayedEmpty => '你玩过的挑战会永久保留在这里。';
+
+  @override
+  String get monthlyFinal => '本次挑战已结束，你的成绩已确定。';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => '多人游戏';
+
+  @override
+  String get multiplayerEveryone => '房间内每位玩家都需要无限版。';
+
+  @override
+  String get multiplayerPlayers => '每个房间最多4名玩家';
+
+  @override
+  String get multiplayerPlayersNote => '轮流进行，彼此的比赛实时对战';
+
+  @override
+  String get multiplayerRooms => '最多同时5个房间';
+
+  @override
+  String get multiplayerRoomsNote => '每个房间有各自的回合时限';
+
+  @override
+  String get multiplayerRecords => '交手战绩';
+
+  @override
+  String get multiplayerRecordsNote => '对每位玩家的胜、平、负';
+
+  @override
+  String get multiplayerNotNow => '以后再说';
+
+  @override
+  String get multiplayerUnavailable => '多人游戏目前不可用';
+
+  @override
+  String get multiplayerUnavailableNote => '房间尚未开放。';
+
+  @override
+  String get multiplayerRestWorks => '游戏的其他内容一切照常。';
+
+  @override
+  String get multiplayerPlaySolo => '单人游玩';
 }

@@ -12,9 +12,11 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/campaign/campaign_stamp.dart';
 import 'package:fnm/features/campaign/campaign_ui.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -56,7 +58,9 @@ bool campaignRunCounts(CampaignGoal goal, String? round) {
       goal == CampaignGoal.pointThenWinThenFinalRound ||
       goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
       goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
-      goal == CampaignGoal.regionalThenWorldThenContinental) {
+      goal == CampaignGoal.regionalThenWorldThenContinental ||
+      goal == CampaignGoal.doubleCrown ||
+      goal == CampaignGoal.longHaul) {
     return round != 'FRIENDLY';
   }
   if (round == null) return false;
@@ -165,6 +169,7 @@ class CampaignVerdictScreen extends ConsumerStatefulWidget {
   static const Key headlineKey = Key('campaignVerdict.headline');
   static const Key cannotContinueKey = Key('campaignVerdict.cannotContinue');
   static const Key meetingsKey = Key('campaignVerdict.meetings');
+  static const Key pointsKey = Key('campaignVerdict.points');
   static const Key lineKey = Key('campaignVerdict.line');
 
   @override
@@ -237,6 +242,8 @@ class _CampaignVerdictScreenState extends ConsumerState<CampaignVerdictScreen> {
   /// run still open) only the title shows.
   Widget _verdict(AppLocalizations l, CampaignProgress? progress) {
     final settled = progress != null && progress.settled;
+    final monthly =
+        progress != null && MonthlyChallenges.byId(progress.def.id) != null;
     return Column(
       children: [
         if (progress != null)
@@ -255,7 +262,22 @@ class _CampaignVerdictScreenState extends ConsumerState<CampaignVerdictScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          CampaignStamp(best: progress.stars, size: 150),
+          // A monthly challenge is graded by points, not by a stamp.
+          if (monthly)
+            Text(
+              l.monthlyPoints(
+                ref
+                        .watch(monthlyStandingProvider(widget.careerId))
+                        .valueOrNull
+                        ?.score ??
+                    0,
+              ),
+              key: CampaignVerdictScreen.pointsKey,
+              textAlign: TextAlign.center,
+              style: AppTypography.displayLarge,
+            )
+          else
+            CampaignStamp(best: progress.stars, size: 150),
           // The board's and the press's word on it, for a run that has one.
           if (campaignVerdictLine(l, progress.def, progress.stars)
               case final line?) ...[
@@ -268,7 +290,7 @@ class _CampaignVerdictScreenState extends ConsumerState<CampaignVerdictScreen> {
             ),
           ],
           // No Move to saves for this scenario: say why the run just ends.
-          if (!progress.def.canContinue) ...[
+          if (!progress.def.canContinue && !monthly) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
               l.campaignCannotContinue,

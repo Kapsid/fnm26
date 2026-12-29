@@ -24278,4 +24278,124 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => '최대 하락';
+
+  @override
+  String get monthlyTitle => '이달의 도전';
+
+  @override
+  String get monthlyListTitle => '월간 도전';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 남음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => '이달 종료';
+
+  @override
+  String get monthlyDoubleCrown => '더블 크라운';
+
+  @override
+  String get monthlyDoubleCrownBrief => '대륙 선수권과 세계 선수권을 최대한 빨리 우승하세요.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '$cycles개 대회 주기 내내 지휘봉을 지키세요. 승리와 선수권 성적이 점수가 됩니다.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year년 우승';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return '다음은 $year년';
+  }
+
+  @override
+  String get monthlySpeedPoints => '속도 점수';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return '대회 주기 $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return '1승은 $points점입니다. 선수권에 진출해 높이 올라갈수록 점수가 더해집니다.';
+  }
+
+  @override
+  String get monthlyOffline => '오프라인에서도 플레이 가능';
+
+  @override
+  String get monthlyStart => '도전 시작';
+
+  @override
+  String get monthlyContinue => '도전 계속하기';
+
+  @override
+  String get monthlyPlayed => '나의 도전';
+
+  @override
+  String get monthlyPlayedEmpty => '플레이한 도전은 이곳에 계속 남습니다.';
+
+  @override
+  String get monthlyFinal => '이 도전은 끝났고 결과가 확정되었습니다.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points점',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => '멀티플레이';
+
+  @override
+  String get multiplayerEveryone => '방에 있는 모든 플레이어에게 Unlimited가 필요합니다.';
+
+  @override
+  String get multiplayerPlayers => '한 방에 최대 4명';
+
+  @override
+  String get multiplayerPlayersNote => '차례대로 진행하고 맞대결은 실시간으로';
+
+  @override
+  String get multiplayerRooms => '동시에 최대 5개 방';
+
+  @override
+  String get multiplayerRoomsNote => '방마다 별도의 차례 제한 시간';
+
+  @override
+  String get multiplayerRecords => '상대 전적';
+
+  @override
+  String get multiplayerRecordsNote => '각 플레이어와의 승, 무, 패';
+
+  @override
+  String get multiplayerNotNow => '나중에';
+
+  @override
+  String get multiplayerUnavailable => '지금은 멀티플레이를 이용할 수 없습니다';
+
+  @override
+  String get multiplayerUnavailableNote => '방이 아직 열리지 않았습니다.';
+
+  @override
+  String get multiplayerRestWorks => '게임의 다른 기능은 평소처럼 작동합니다.';
+
+  @override
+  String get multiplayerPlaySolo => '혼자 플레이';
 }

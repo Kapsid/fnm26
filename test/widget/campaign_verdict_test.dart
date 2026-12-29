@@ -341,6 +341,8 @@ void main() {
           goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
           goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
           goal == CampaignGoal.regionalThenWorldThenContinental ||
+          goal == CampaignGoal.doubleCrown ||
+          goal == CampaignGoal.longHaul ||
           goal == CampaignGoal.titleTreble) {
         continue;
       }

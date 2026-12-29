@@ -24971,4 +24971,133 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'En büyük düşüş';
+
+  @override
+  String get monthlyTitle => 'Ayın meydan okuması';
+
+  @override
+  String get monthlyListTitle => 'Aylık meydan okumalar';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün kaldı',
+      one: 'Son gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Ay sona erdi';
+
+  @override
+  String get monthlyDoubleCrown => 'Çifte Taç';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Kıta şampiyonasını ve Dünya Şampiyonası\'nı olabildiğince erken kazan.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '$cycles döngünün tamamında görevde kal. Galibiyetler ve şampiyona başarıları puan getirir.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year yılında kazanıldı';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'sıradaki $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Hız puanları';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Döngü $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Bir galibiyet $points puan değerindedir. Bir şampiyonaya katılmak ve ilerlemek daha fazlasını ekler.';
+  }
+
+  @override
+  String get monthlyOffline => 'Çevrimdışı oynanabilir';
+
+  @override
+  String get monthlyStart => 'Meydan okumayı başlat';
+
+  @override
+  String get monthlyContinue => 'Meydan okumaya devam et';
+
+  @override
+  String get monthlyPlayed => 'Meydan okumaların';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Oynadığın meydan okumalar burada kalıcı olarak durur.';
+
+  @override
+  String get monthlyFinal => 'Bu meydan okuma bitti ve sonucun kesinleşti.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puan',
+      one: '$points puan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Çok oyunculu';
+
+  @override
+  String get multiplayerEveryone =>
+      'Odadaki her oyuncunun Unlimited sahibi olması gerekir.';
+
+  @override
+  String get multiplayerPlayers => 'Bir odada en fazla 4 oyuncu';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Sırayla oynayın, birbirinizle canlı karşılaşın';
+
+  @override
+  String get multiplayerRooms => 'Aynı anda en fazla 5 oda';
+
+  @override
+  String get multiplayerRoomsNote => 'Her birinin kendi hamle süresi var';
+
+  @override
+  String get multiplayerRecords => 'İkili karneler';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Her oyuncuya karşı galibiyet, beraberlik ve mağlubiyet';
+
+  @override
+  String get multiplayerNotNow => 'Şimdi değil';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Çok oyunculu mod şu anda kullanılamıyor';
+
+  @override
+  String get multiplayerUnavailableNote => 'Odalar henüz açılmadı.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Oyundaki diğer her şey her zamanki gibi çalışıyor.';
+
+  @override
+  String get multiplayerPlaySolo => 'Tek başına oyna';
 }

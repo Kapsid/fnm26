@@ -25198,4 +25198,134 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Mayor caída';
+
+  @override
+  String get monthlyTitle => 'Desafío del mes';
+
+  @override
+  String get monthlyListTitle => 'Desafíos del mes';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Quedan $days días',
+      one: 'Último día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Mes terminado';
+
+  @override
+  String get monthlyDoubleCrown => 'Doble corona';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Gana cuanto antes el campeonato continental y el Campeonato del Mundo.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Sigue al mando durante los $cycles ciclos. Las victorias y los avances en los campeonatos dan puntos.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'ganado en $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'próximo en $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Puntos por rapidez';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Ciclo $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Cada victoria vale $points puntos. Llegar a un campeonato y avanzar en él suma más.';
+  }
+
+  @override
+  String get monthlyOffline => 'Se puede jugar sin conexión';
+
+  @override
+  String get monthlyStart => 'Empezar el desafío';
+
+  @override
+  String get monthlyContinue => 'Continuar el desafío';
+
+  @override
+  String get monthlyPlayed => 'Tus desafíos';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Los desafíos que juegues se quedan aquí para siempre.';
+
+  @override
+  String get monthlyFinal =>
+      'Este desafío ha terminado y tu resultado es definitivo.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '$points punto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multijugador';
+
+  @override
+  String get multiplayerEveryone =>
+      'Cada jugador de una sala necesita Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Hasta 4 jugadores por sala';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Jugad por turnos y vuestros duelos en directo';
+
+  @override
+  String get multiplayerRooms => 'Hasta 5 salas a la vez';
+
+  @override
+  String get multiplayerRoomsNote => 'Cada una con su propio límite por turno';
+
+  @override
+  String get multiplayerRecords => 'Balance entre jugadores';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Victorias, empates y derrotas contra cada jugador';
+
+  @override
+  String get multiplayerNotNow => 'Ahora no';
+
+  @override
+  String get multiplayerUnavailable =>
+      'El multijugador no está disponible ahora';
+
+  @override
+  String get multiplayerUnavailableNote => 'Las salas aún no están abiertas.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Todo lo demás del juego funciona como siempre.';
+
+  @override
+  String get multiplayerPlaySolo => 'Jugar en solitario';
 }

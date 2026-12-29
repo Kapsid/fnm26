@@ -102,6 +102,9 @@ const Map<String, String> _outOfSaveParents = {
   Routes.startFromBottom: Routes.nations,
   Routes.campaigns: Routes.home,
   Routes.campaignBrief: Routes.campaigns,
+  Routes.monthly: Routes.home,
+  Routes.monthlyChallenge: Routes.home,
+  Routes.multiplayer: Routes.home,
 };
 
 /// Where system back goes from [uri] when the navigator has nothing to pop.

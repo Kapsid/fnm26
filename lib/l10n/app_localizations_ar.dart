@@ -25399,4 +25399,137 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'أكبر هبوط';
+
+  @override
+  String get monthlyTitle => 'تحدي الشهر';
+
+  @override
+  String get monthlyListTitle => 'تحديات الشهر';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'بقي $days يوم',
+      many: 'بقي $days يومًا',
+      few: 'بقيت $days أيام',
+      two: 'بقي يومان',
+      one: 'اليوم الأخير',
+      zero: 'انتهى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'انتهى الشهر';
+
+  @override
+  String get monthlyDoubleCrown => 'التاج المزدوج';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'افُز بالبطولة القارية وبطولة العالم في أسرع وقت ممكن.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'ابقَ مدربًا طوال الدورات كلها وعددها $cycles. الانتصارات والنتائج في البطولات تمنحك نقاطًا.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'تحقق الفوز في $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'القادمة في $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'نقاط السرعة';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'الدورة $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'كل فوز يساوي $points نقاط. والتأهل إلى بطولة والتقدم فيها يضيفان المزيد.';
+  }
+
+  @override
+  String get monthlyOffline => 'يمكن اللعب دون اتصال';
+
+  @override
+  String get monthlyStart => 'ابدأ التحدي';
+
+  @override
+  String get monthlyContinue => 'واصل التحدي';
+
+  @override
+  String get monthlyPlayed => 'تحدياتك';
+
+  @override
+  String get monthlyPlayedEmpty => 'التحديات التي تلعبها تبقى هنا دائمًا.';
+
+  @override
+  String get monthlyFinal => 'انتهى هذا التحدي ونتيجتك نهائية.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points نقطة',
+      many: '$points نقطة',
+      few: '$points نقاط',
+      two: 'نقطتان',
+      one: 'نقطة واحدة',
+      zero: '$points نقطة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'لعب جماعي';
+
+  @override
+  String get multiplayerEveryone =>
+      'يحتاج كل لاعب في الغرفة إلى الإصدار غير المحدود.';
+
+  @override
+  String get multiplayerPlayers => 'حتى 4 لاعبين في الغرفة';
+
+  @override
+  String get multiplayerPlayersNote => 'العبوا بالتناوب وتواجهوا مباشرة';
+
+  @override
+  String get multiplayerRooms => 'حتى 5 غرف في الوقت نفسه';
+
+  @override
+  String get multiplayerRoomsNote => 'لكل غرفة وقت محدد للدور';
+
+  @override
+  String get multiplayerRecords => 'سجل المواجهات';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'الانتصارات والتعادلات والهزائم أمام كل لاعب';
+
+  @override
+  String get multiplayerNotNow => 'ليس الآن';
+
+  @override
+  String get multiplayerUnavailable => 'اللعب الجماعي غير متاح الآن';
+
+  @override
+  String get multiplayerUnavailableNote => 'لم تُفتح الغرف بعد.';
+
+  @override
+  String get multiplayerRestWorks => 'كل شيء آخر في اللعبة يعمل كالمعتاد.';
+
+  @override
+  String get multiplayerPlaySolo => 'العب منفردًا';
 }

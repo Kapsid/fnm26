@@ -24206,4 +24206,124 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => '最大の下降';
+
+  @override
+  String get monthlyTitle => '今月のチャレンジ';
+
+  @override
+  String get monthlyListTitle => '月間チャレンジ';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '残り$days日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => '今月は終了';
+
+  @override
+  String get monthlyDoubleCrown => '二冠';
+
+  @override
+  String get monthlyDoubleCrownBrief => '大陸選手権と世界選手権を、できるだけ早く制覇しましょう。';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '$cyclesサイクルすべてで指揮を執りましょう。勝利と選手権での成績がポイントになります。';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year年に優勝';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return '次は$year年';
+  }
+
+  @override
+  String get monthlySpeedPoints => '早さのポイント';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'サイクル $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return '1勝につき$pointsポイント。選手権への出場と勝ち上がりでさらに加算されます。';
+  }
+
+  @override
+  String get monthlyOffline => 'オフラインでもプレイ可能';
+
+  @override
+  String get monthlyStart => 'チャレンジを始める';
+
+  @override
+  String get monthlyContinue => 'チャレンジを続ける';
+
+  @override
+  String get monthlyPlayed => 'あなたのチャレンジ';
+
+  @override
+  String get monthlyPlayedEmpty => 'プレイしたチャレンジはずっとここに残ります。';
+
+  @override
+  String get monthlyFinal => 'このチャレンジは終了し、結果が確定しました。';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$pointsポイント',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'マルチプレイ';
+
+  @override
+  String get multiplayerEveryone => 'ルームの全員にUnlimitedが必要です。';
+
+  @override
+  String get multiplayerPlayers => '1ルーム最大4人';
+
+  @override
+  String get multiplayerPlayersNote => '交代で進め、直接対決はライブで';
+
+  @override
+  String get multiplayerRooms => '同時に最大5ルーム';
+
+  @override
+  String get multiplayerRoomsNote => 'ルームごとに持ち時間を設定';
+
+  @override
+  String get multiplayerRecords => '直接対決の成績';
+
+  @override
+  String get multiplayerRecordsNote => '各プレイヤーとの勝ち、引き分け、負け';
+
+  @override
+  String get multiplayerNotNow => '今はしない';
+
+  @override
+  String get multiplayerUnavailable => 'マルチプレイは現在利用できません';
+
+  @override
+  String get multiplayerUnavailableNote => 'ルームはまだ開いていません。';
+
+  @override
+  String get multiplayerRestWorks => 'ゲームのほかの機能は通常どおり使えます。';
+
+  @override
+  String get multiplayerPlaySolo => 'ひとりで遊ぶ';
 }

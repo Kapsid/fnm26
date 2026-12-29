@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/player_ids.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaign_grading.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
@@ -33,6 +34,7 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 
@@ -370,7 +372,9 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
           def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
           def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
-          def.goal == CampaignGoal.regionalThenWorldThenContinental;
+          def.goal == CampaignGoal.regionalThenWorldThenContinental ||
+          def.goal == CampaignGoal.doubleCrown ||
+          def.goal == CampaignGoal.longHaul;
       final cycleRuns = <({int ordinal, bool over})>[];
       final worldRuns = <({int ordinal, bool over})>[];
       // Read once: a century-long campaign has up to 24 past cycles.
@@ -554,6 +558,14 @@ campaignProgressProvider = FutureProvider.autoDispose
             qualifiedWorld: worldRuns.any((r) => r.ordinal >= 2),
             wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
           ),
+        // The monthly challenges are graded by points; the stars only say
+        // whether there is something to show for the run.
+        CampaignGoal.doubleCrown =>
+          cycleRuns.any((r) => r.ordinal >= 7) &&
+                  worldRuns.any((r) => r.ordinal >= 7)
+              ? 3
+              : 0,
+        CampaignGoal.longHaul => 3,
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -604,6 +616,10 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.firstWinThenContinentalThenKnockout => reached == 3,
         // The Asian title ends Island of the Gods' run.
         CampaignGoal.regionalThenWorldThenContinental => reached == 3,
+        // Both titles in: nothing left to be quicker at.
+        CampaignGoal.doubleCrown => reached == 3,
+        // Every cycle counts, so only the last one's end settles it.
+        CampaignGoal.longHaul => false,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager
@@ -1162,6 +1178,11 @@ class CampaignService {
       campaignProgressProvider(careerId).future,
     );
     if (progress == null) return;
+    // A monthly challenge keeps points, whatever stage it was stopped at.
+    if (MonthlyChallenges.byId(progress.def.id) != null) {
+      await _ref.read(monthlyServiceProvider).record(careerId);
+      return;
+    }
     if (!progress.settled) {
       if (progress.def.unlimited && progress.reached > 0) {
         await _ref
@@ -1186,9 +1207,7 @@ class CampaignService {
     if (progress == null || !progress.settled) return;
     // The record first: a failure before the marker leaves the verdict on
     // offer, and recording again is harmless (the store keeps the best).
-    await _ref
-        .read(campaignRecordStoreProvider)
-        .record(progress.def.id, progress.stars);
+    await _recordIfSettled(careerId);
     await _ref
         .read(competitionRepositoryProvider)
         .markDrawWatched(careerId, 0, campaignVerdictKind);

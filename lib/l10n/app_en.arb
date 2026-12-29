@@ -38795,5 +38795,168 @@
   "rankingBiggestFall": "Biggest fall",
   "@rankingBiggestFall": {
     "description": "Ranking screen: the nation that has dropped the most places."
+  },
+  "monthlyTitle": "Challenge of the month",
+  "@monthlyTitle": {
+    "description": "Home screen and hub: what the card of this month's challenge is called."
+  },
+  "monthlyListTitle": "Monthly challenges",
+  "@monthlyListTitle": {
+    "description": "Title of the page listing the monthly challenges."
+  },
+  "monthlyDaysLeft": "{days, plural, one{Last day} other{{days} days left}}",
+  "@monthlyDaysLeft": {
+    "description": "Monthly challenge: days left in it, today included. Follows a middle dot.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyOver": "Month over",
+  "@monthlyOver": {
+    "description": "Monthly challenge: shown in place of the days left once its month has ended."
+  },
+  "monthlyDoubleCrown": "Double Crown",
+  "@monthlyDoubleCrown": {
+    "description": "Name of a monthly challenge: win both championships. The nation's name follows it."
+  },
+  "monthlyDoubleCrownBrief": "Win your continental championship and the World Championship as early as you can.",
+  "@monthlyDoubleCrownBrief": {
+    "description": "Monthly challenge: what the Double Crown asks."
+  },
+  "monthlyLongHaulBrief": "Stay in charge for all {cycles} cycles. Wins and championship runs earn points.",
+  "@monthlyLongHaulBrief": {
+    "description": "Monthly challenge: what the long run of cycles asks.",
+    "placeholders": {
+      "cycles": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyWonIn": "won in {year}",
+  "@monthlyWonIn": {
+    "description": "Monthly challenge checklist, beside a championship: the year it was won.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyNextIn": "next in {year}",
+  "@monthlyNextIn": {
+    "description": "Monthly challenge checklist, beside a championship not won yet: the year of the next one.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlySpeedPoints": "Points for speed",
+  "@monthlySpeedPoints": {
+    "description": "Monthly challenge: heading over what each cycle is worth."
+  },
+  "monthlyCycle": "Cycle {cycle}",
+  "@monthlyCycle": {
+    "description": "Monthly challenge: label under a cycle's points. The cycle is '1', '2', '3' or '4+'.",
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyHaulPoints": "A win is worth {points} points. Reaching a championship and going far in it adds more.",
+  "@monthlyHaulPoints": {
+    "description": "Monthly challenge: how the long run of cycles earns points.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyOffline": "Can be played offline",
+  "@monthlyOffline": {
+    "description": "Monthly challenge: note over the button."
+  },
+  "monthlyStart": "Start the challenge",
+  "@monthlyStart": {
+    "description": "Monthly challenge: button."
+  },
+  "monthlyContinue": "Continue the challenge",
+  "@monthlyContinue": {
+    "description": "Monthly challenge: button back into the run in progress."
+  },
+  "monthlyPlayed": "Your challenges",
+  "@monthlyPlayed": {
+    "description": "Heading over the monthly challenges the manager has played."
+  },
+  "monthlyPlayedEmpty": "The challenges you play stay here for good.",
+  "@monthlyPlayedEmpty": {
+    "description": "Under the list of played monthly challenges."
+  },
+  "monthlyFinal": "This challenge is over and your result is final.",
+  "@monthlyFinal": {
+    "description": "Monthly challenge whose month has ended."
+  },
+  "monthlyPoints": "{points, plural, one{{points} point} other{{points} points}}",
+  "@monthlyPoints": {
+    "description": "A monthly challenge's result.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "multiplayerTitle": "Multiplayer",
+  "@multiplayerTitle": {
+    "description": "Home tile and page title."
+  },
+  "multiplayerEveryone": "Every player in a room needs Unlimited.",
+  "@multiplayerEveryone": {
+    "description": "Multiplayer lock: who needs the purchase. Unlimited is the product's name."
+  },
+  "multiplayerPlayers": "Up to 4 players in a room",
+  "@multiplayerPlayers": {
+    "description": "Multiplayer lock: first thing it offers."
+  },
+  "multiplayerPlayersNote": "Take turns and play each other live",
+  "@multiplayerPlayersNote": {
+    "description": "Multiplayer lock: under 'Up to 4 players in a room'."
+  },
+  "multiplayerRooms": "Up to 5 rooms at once",
+  "@multiplayerRooms": {
+    "description": "Multiplayer lock: second thing it offers."
+  },
+  "multiplayerRoomsNote": "Each with its own turn limit",
+  "@multiplayerRoomsNote": {
+    "description": "Multiplayer lock: under 'Up to 5 rooms at once'."
+  },
+  "multiplayerRecords": "Head-to-head records",
+  "@multiplayerRecords": {
+    "description": "Multiplayer lock: third thing it offers."
+  },
+  "multiplayerRecordsNote": "Wins, draws and defeats against every player",
+  "@multiplayerRecordsNote": {
+    "description": "Multiplayer lock: under 'Head-to-head records'."
+  },
+  "multiplayerNotNow": "Not now",
+  "@multiplayerNotNow": {
+    "description": "Multiplayer lock: button back to the menu."
+  },
+  "multiplayerUnavailable": "Multiplayer is not available right now",
+  "@multiplayerUnavailable": {
+    "description": "Multiplayer: title when it cannot be opened."
+  },
+  "multiplayerUnavailableNote": "The rooms are not open yet.",
+  "@multiplayerUnavailableNote": {
+    "description": "Multiplayer: why it cannot be opened, while its rooms have not launched."
+  },
+  "multiplayerRestWorks": "Everything else in the game works as usual.",
+  "@multiplayerRestWorks": {
+    "description": "Multiplayer not available: the single-player game is unaffected."
+  },
+  "multiplayerPlaySolo": "Play solo",
+  "@multiplayerPlaySolo": {
+    "description": "Multiplayer not available: button back to the menu."
   }
 }

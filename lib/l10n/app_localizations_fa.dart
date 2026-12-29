@@ -25029,4 +25029,130 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'بیشترین سقوط';
+
+  @override
+  String get monthlyTitle => 'چالش ماه';
+
+  @override
+  String get monthlyListTitle => 'چالش‌های ماهانه';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days روز مانده',
+      one: 'روز آخر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'ماه تمام شد';
+
+  @override
+  String get monthlyDoubleCrown => 'تاج دوگانه';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'قهرمانی قاره‌ای و قهرمانی جهان را هرچه زودتر به دست بیاورید.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'در تمام $cycles دوره مربی بمانید. بردها و پیشروی در مسابقات قهرمانی امتیاز دارند.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'برده‌شده در $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'بعدی در $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'امتیاز سرعت';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'دوره $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'هر برد $points امتیاز دارد. رسیدن به یک قهرمانی و پیشروی در آن امتیاز بیشتری می‌دهد.';
+  }
+
+  @override
+  String get monthlyOffline => 'آفلاین هم قابل بازی است';
+
+  @override
+  String get monthlyStart => 'شروع چالش';
+
+  @override
+  String get monthlyContinue => 'ادامه چالش';
+
+  @override
+  String get monthlyPlayed => 'چالش‌های شما';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'چالش‌هایی که بازی می‌کنید برای همیشه اینجا می‌مانند.';
+
+  @override
+  String get monthlyFinal => 'این چالش تمام شده و نتیجه شما نهایی است.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points امتیاز',
+      one: '$points امتیاز',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'چندنفره';
+
+  @override
+  String get multiplayerEveryone =>
+      'هر بازیکن در اتاق به نسخه نامحدود نیاز دارد.';
+
+  @override
+  String get multiplayerPlayers => 'تا ۴ بازیکن در یک اتاق';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'نوبتی بازی کنید و رودررو زنده مسابقه دهید';
+
+  @override
+  String get multiplayerRooms => 'تا ۵ اتاق هم‌زمان';
+
+  @override
+  String get multiplayerRoomsNote => 'هرکدام با محدودیت زمانی نوبت خودش';
+
+  @override
+  String get multiplayerRecords => 'سابقه رودررو';
+
+  @override
+  String get multiplayerRecordsNote => 'برد، مساوی و باخت برابر هر بازیکن';
+
+  @override
+  String get multiplayerNotNow => 'حالا نه';
+
+  @override
+  String get multiplayerUnavailable => 'بازی چندنفره اکنون در دسترس نیست';
+
+  @override
+  String get multiplayerUnavailableNote => 'اتاق‌ها هنوز باز نشده‌اند.';
+
+  @override
+  String get multiplayerRestWorks => 'بقیه بازی مثل همیشه کار می‌کند.';
+
+  @override
+  String get multiplayerPlaySolo => 'تک‌نفره بازی کنید';
 }

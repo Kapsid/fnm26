@@ -25105,4 +25105,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Biggest fall';
+
+  @override
+  String get monthlyTitle => 'Challenge of the month';
+
+  @override
+  String get monthlyListTitle => 'Monthly challenges';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days left',
+      one: 'Last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Month over';
+
+  @override
+  String get monthlyDoubleCrown => 'Double Crown';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Win your continental championship and the World Championship as early as you can.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Stay in charge for all $cycles cycles. Wins and championship runs earn points.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'won in $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'next in $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Points for speed';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Cycle $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'A win is worth $points points. Reaching a championship and going far in it adds more.';
+  }
+
+  @override
+  String get monthlyOffline => 'Can be played offline';
+
+  @override
+  String get monthlyStart => 'Start the challenge';
+
+  @override
+  String get monthlyContinue => 'Continue the challenge';
+
+  @override
+  String get monthlyPlayed => 'Your challenges';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'The challenges you play stay here for good.';
+
+  @override
+  String get monthlyFinal => 'This challenge is over and your result is final.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points points',
+      one: '$points point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone => 'Every player in a room needs Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Up to 4 players in a room';
+
+  @override
+  String get multiplayerPlayersNote => 'Take turns and play each other live';
+
+  @override
+  String get multiplayerRooms => 'Up to 5 rooms at once';
+
+  @override
+  String get multiplayerRoomsNote => 'Each with its own turn limit';
+
+  @override
+  String get multiplayerRecords => 'Head-to-head records';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Wins, draws and defeats against every player';
+
+  @override
+  String get multiplayerNotNow => 'Not now';
+
+  @override
+  String get multiplayerUnavailable => 'Multiplayer is not available right now';
+
+  @override
+  String get multiplayerUnavailableNote => 'The rooms are not open yet.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Everything else in the game works as usual.';
+
+  @override
+  String get multiplayerPlaySolo => 'Play solo';
 }

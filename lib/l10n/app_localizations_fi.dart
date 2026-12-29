@@ -25142,4 +25142,132 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Suurin pudotus';
+
+  @override
+  String get monthlyTitle => 'Kuukauden haaste';
+
+  @override
+  String get monthlyListTitle => 'Kuukauden haasteet';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days päivää jäljellä',
+      one: 'Viimeinen päivä',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Kuukausi päättyi';
+
+  @override
+  String get monthlyDoubleCrown => 'Tuplakruunu';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Voita maanosasi mestaruus ja MM-kisat niin aikaisin kuin pystyt.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Pysy peräsimessä kaikki $cycles kautta. Voitoista ja kisamenestyksestä saa pisteitä.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'voitettu $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'seuraavaksi $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Pisteitä nopeudesta';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Kierros $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Voitosta saa $points pistettä. Kisoihin pääsy ja pitkälle eteneminen tuovat lisää.';
+  }
+
+  @override
+  String get monthlyOffline => 'Voi pelata ilman verkkoa';
+
+  @override
+  String get monthlyStart => 'Aloita haaste';
+
+  @override
+  String get monthlyContinue => 'Jatka haastetta';
+
+  @override
+  String get monthlyPlayed => 'Sinun haasteesi';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Pelaamasi haasteet säilyvät täällä pysyvästi.';
+
+  @override
+  String get monthlyFinal => 'Haaste on päättynyt ja tuloksesi on lopullinen.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points pistettä',
+      one: '$points piste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Moninpeli';
+
+  @override
+  String get multiplayerEveryone =>
+      'Jokainen huoneen pelaaja tarvitsee Unlimitedin.';
+
+  @override
+  String get multiplayerPlayers => 'Enintään 4 pelaajaa huoneessa';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Pelatkaa vuorotellen ja keskinäiset ottelut livenä';
+
+  @override
+  String get multiplayerRooms => 'Enintään 5 huonetta yhtä aikaa';
+
+  @override
+  String get multiplayerRoomsNote => 'Jokaisessa oma vuoron aikaraja';
+
+  @override
+  String get multiplayerRecords => 'Keskinäiset tilastot';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Voitot, tasapelit ja tappiot jokaista pelaajaa vastaan';
+
+  @override
+  String get multiplayerNotNow => 'Ei nyt';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Moninpeli ei ole juuri nyt käytettävissä';
+
+  @override
+  String get multiplayerUnavailableNote => 'Huoneet eivät ole vielä auki.';
+
+  @override
+  String get multiplayerRestWorks => 'Kaikki muu pelissä toimii normaalisti.';
+
+  @override
+  String get multiplayerPlaySolo => 'Pelaa yksin';
 }

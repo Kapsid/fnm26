@@ -24959,4 +24959,132 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Penurunan terbesar';
+
+  @override
+  String get monthlyTitle => 'Tantangan bulan ini';
+
+  @override
+  String get monthlyListTitle => 'Tantangan bulanan';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sisa $days hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Bulan berakhir';
+
+  @override
+  String get monthlyDoubleCrown => 'Mahkota Ganda';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Juarai kejuaraan benua dan Kejuaraan Dunia secepat mungkin.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Tetap memimpin selama $cycles siklus penuh. Kemenangan dan langkah di kejuaraan memberi poin.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'juara pada $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'berikutnya $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Poin kecepatan';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Siklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Satu kemenangan bernilai $points poin. Lolos ke kejuaraan dan melaju jauh menambah lebih banyak.';
+  }
+
+  @override
+  String get monthlyOffline => 'Bisa dimainkan offline';
+
+  @override
+  String get monthlyStart => 'Mulai tantangan';
+
+  @override
+  String get monthlyContinue => 'Lanjutkan tantangan';
+
+  @override
+  String get monthlyPlayed => 'Tantangan Anda';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Tantangan yang Anda mainkan tersimpan di sini selamanya.';
+
+  @override
+  String get monthlyFinal =>
+      'Tantangan ini sudah berakhir dan hasil Anda final.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points poin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multipemain';
+
+  @override
+  String get multiplayerEveryone =>
+      'Setiap pemain di sebuah ruang memerlukan Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Hingga 4 pemain dalam satu ruang';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Bermain bergiliran dan saling bertanding langsung';
+
+  @override
+  String get multiplayerRooms => 'Hingga 5 ruang sekaligus';
+
+  @override
+  String get multiplayerRoomsNote =>
+      'Masing-masing dengan batas waktu giliran sendiri';
+
+  @override
+  String get multiplayerRecords => 'Rekor pertemuan';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Menang, seri, dan kalah melawan setiap pemain';
+
+  @override
+  String get multiplayerNotNow => 'Nanti saja';
+
+  @override
+  String get multiplayerUnavailable => 'Multipemain sedang tidak tersedia';
+
+  @override
+  String get multiplayerUnavailableNote => 'Ruang belum dibuka.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Hal lain di dalam game berjalan seperti biasa.';
+
+  @override
+  String get multiplayerPlaySolo => 'Main sendiri';
 }

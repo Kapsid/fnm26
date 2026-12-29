@@ -25516,4 +25516,136 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Cea mai mare cădere';
+
+  @override
+  String get monthlyTitle => 'Provocarea lunii';
+
+  @override
+  String get monthlyListTitle => 'Provocările lunii';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Încă $days de zile',
+      few: 'Încă $days zile',
+      one: 'Ultima zi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Luna s-a încheiat';
+
+  @override
+  String get monthlyDoubleCrown => 'Coroană dublă';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Câștigați cât mai repede campionatul continental și Campionatul Mondial.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Rămâneți pe bancă toate cele $cycles cicluri. Victoriile și parcursurile la turnee aduc puncte.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'câștigat în $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'următorul în $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Puncte pentru viteză';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Ciclul $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'O victorie valorează $points puncte. Calificarea la un campionat și un parcurs lung aduc mai multe.';
+  }
+
+  @override
+  String get monthlyOffline => 'Se poate juca offline';
+
+  @override
+  String get monthlyStart => 'Începeți provocarea';
+
+  @override
+  String get monthlyContinue => 'Continuați provocarea';
+
+  @override
+  String get monthlyPlayed => 'Provocările dumneavoastră';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Provocările jucate rămân aici pentru totdeauna.';
+
+  @override
+  String get monthlyFinal =>
+      'Provocarea s-a încheiat, iar rezultatul este final.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points de puncte',
+      few: '$points puncte',
+      one: '$points punct',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Fiecare jucător dintr-o cameră are nevoie de Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Până la 4 jucători într-o cameră';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Jucați pe rând, iar meciurile directe în timp real';
+
+  @override
+  String get multiplayerRooms => 'Până la 5 camere simultan';
+
+  @override
+  String get multiplayerRoomsNote => 'Fiecare cu propria limită de timp';
+
+  @override
+  String get multiplayerRecords => 'Întâlniri directe';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Victorii, egaluri și înfrângeri cu fiecare jucător';
+
+  @override
+  String get multiplayerNotNow => 'Nu acum';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Modul multiplayer nu este disponibil acum';
+
+  @override
+  String get multiplayerUnavailableNote => 'Camerele nu sunt încă deschise.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Restul jocului funcționează ca de obicei.';
+
+  @override
+  String get multiplayerPlaySolo => 'Jucați singur';
 }
