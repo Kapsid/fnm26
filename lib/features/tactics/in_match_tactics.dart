@@ -2563,10 +2563,17 @@ class _ApplyButton extends StatelessWidget {
             child: child,
           ),
         ),
-        child: Text(
-          AppLocalizations.of(context).tacticsApply,
-          maxLines: 1,
-          style: AppTypography.labelMedium.copyWith(color: ink),
+        // Capped, so a long word at large text leaves the minute readable.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 88),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              AppLocalizations.of(context).tacticsApply,
+              maxLines: 1,
+              style: AppTypography.labelMedium.copyWith(color: ink),
+            ),
+          ),
         ),
       ),
     );
