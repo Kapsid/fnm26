@@ -24,6 +24,7 @@ import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/wc_playoffs.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
@@ -326,6 +327,10 @@ class StoryDriver {
   /// answered the event itself. Null: as before.
   Future<bool> Function(FriendliesPlan plan)? answerFriendlies;
 
+  /// Steps the world on past an invitation to the South America Cup instead
+  /// of answering it (his own matches are then quick-simmed).
+  bool ignoreCupInvitation = false;
+
   static Future<StoryDriver> start(
     ProviderContainer c,
     int seed, {
@@ -589,6 +594,16 @@ class StoryDriver {
         if (offer != null) {
           await c.read(warmUpOfferServiceProvider).decline(careerId, offer);
         }
+      case HubEventKind.cupInvitation when ignoreCupInvitation:
+        await c.read(seasonServiceProvider).advance(careerId);
+      case HubEventKind.cupInvitation:
+        // Decline: a manager who never answers gets that anyway.
+        await SouthAmericaCup.answerInvitation(
+          c.read(competitionRepositoryProvider),
+          careerId,
+          await _cycle,
+          accept: false,
+        );
       case HubEventKind.press:
         await _press();
       case HubEventKind.grievance:

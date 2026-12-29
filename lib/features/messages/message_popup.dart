@@ -8,6 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/features/achievements/achievement_popup.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/historic/historic_moment_providers.dart';
@@ -106,7 +108,13 @@ Future<int> showUnreadMessagePopups(
     return 0;
   }
 
-  final showing = unread.take(kMaxMessagePopups).toList();
+  // An invitation wants an answer by a date, so it is never among the news
+  // that goes to the inbox unseen for want of room.
+  bool asks(MessageItem m) => m.category == SouthAmericaCup.inviteCategory;
+  final showing = [
+    ...unread.where(asks),
+    ...unread.where((m) => !asks(m)),
+  ].take(kMaxMessagePopups).toList();
   for (var i = 0; i < showing.length; i++) {
     if (!context.mounted) break;
     final isLast = i == showing.length - 1;
