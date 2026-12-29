@@ -14,10 +14,12 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
+import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
 import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
@@ -38,6 +40,24 @@ youthReleaseMarksProvider = FutureProvider.autoDispose
           .watch(youthTeamRepositoryProvider)
           .marks(careerId, kind: YouthMarkKind.released);
     });
+
+/// The caps of [careerId]'s nation by player: how well the scout knows a
+/// player, so a pool row reads his development as his own page does.
+final AutoDisposeFutureProviderFamily<Map<int, int>, int>
+youthPoolCapsProvider = FutureProvider.autoDispose.family<Map<int, int>, int>((
+  ref,
+  careerId,
+) async {
+  final career = await ref.watch(careerByIdProvider(careerId).future);
+  if (career == null) return const {};
+  return {
+    for (final c
+        in await ref
+            .watch(competitionRepositoryProvider)
+            .nationTopAppearances(careerId, career.nationId, limit: 500))
+      c.playerId: c.games,
+  };
+});
 
 /// A youth side's pool, for the manager to manage (owner, 2026-12-06).
 ///
@@ -87,6 +107,9 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     final l = AppLocalizations.of(context);
     final pools = ref.watch(youthPoolsProvider(widget.careerId)).valueOrNull;
     final career = ref.watch(careerByIdProvider(widget.careerId)).valueOrNull;
+    final caps =
+        ref.watch(youthPoolCapsProvider(widget.careerId)).valueOrNull ??
+        const <int, int>{};
     final label = widget.level == TeamLevel.u21
         ? l.teamU21Label
         : l.teamU19Label;
@@ -240,6 +263,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
             p,
             suggested: suggested.contains(p.id),
             scout: career?.staffScout ?? StaffTier.none,
+            caps: caps[p.id] ?? 0,
           ),
         ),
     ];
@@ -351,7 +375,16 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     }
     return Scaffold(
       appBar: AppBar(
-        title: Text(title, style: AppTypography.titleMedium),
+        // Two lines before anything is cut: the title does not fit one beside
+        // the count on a phone, in most languages.
+        title: Text(
+          title,
+          key: const Key('youthPool.title'),
+          maxLines: 2,
+          softWrap: true,
+          textAlign: TextAlign.center,
+          style: AppTypography.titleMedium.copyWith(height: 1.2),
+        ),
         actions: [
           Center(
             child: Padding(
@@ -386,18 +419,27 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
   }
 
   /// One player of the pool, in fixed columns so the stars and the levels
-  /// line up down the list (tester, 1.2.0: the old row squeezed age, growth
-  /// read and two buttons in and cut everything short): his position,
-  /// "R. Surname", his scouted stars in five slots, his level, and one
-  /// button. Kept is the default; Release marks him (the row dims, the name
-  /// is struck through) and the button turns to Undo. A man the coach
-  /// suggests letting go carries a small marker before his name.
+  /// line up down the list: his position, "R. Surname", his scouted stars in
+  /// five slots, his level, and one button. Under the name, on a line of its
+  /// own as wide as all three (tester, 1.2.0: squeezed into the one line they
+  /// cut everything short), his age and how he develops as the scout reads
+  /// it: the weakest may be the youngest, with the most to come. Kept is the
+  /// default; Release marks him (the row dims, the name is struck through)
+  /// and the button turns to Undo. A man the coach suggests letting go
+  /// carries a small marker before his name.
   Widget _row(
     AppLocalizations l,
     Player p, {
     required bool suggested,
     required StaffTier scout,
+    required int caps,
   }) {
+    final growth = GrowthProfile.read(
+      p.id,
+      age: p.age,
+      caps: caps,
+      scout: scout,
+    );
     final marked = _marked.contains(p.id);
     return Opacity(
       opacity: marked ? 0.55 : 1,
@@ -405,7 +447,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
         key: Key('youthPool.row.${p.id}'),
         padding: const EdgeInsets.symmetric(
           horizontal: AppSpacing.sm,
-          vertical: 2,
+          vertical: AppSpacing.xs,
         ),
         child: Row(
           children: [
@@ -414,54 +456,85 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
               child: TacticalChip(p.position.label),
             ),
             const SizedBox(width: AppSpacing.sm),
-            if (suggested) ...[
-              Tooltip(
-                message: l.youthPoolSuggested,
-                child: Icon(
-                  Icons.flag_outlined,
-                  key: Key('youthPool.suggested.${p.id}'),
-                  size: 14,
-                  semanticLabel: l.youthPoolSuggested,
-                  color: AppColors.warning,
-                ),
-              ),
-              const SizedBox(width: AppSpacing.xs),
-            ],
             Expanded(
-              child: Text(
-                youthRowName(p.name),
-                key: Key('youthPool.name.${p.id}'),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: marked
-                    ? AppTypography.bodyMedium.copyWith(
-                        decoration: TextDecoration.lineThrough,
-                        color: AppColors.onSurfaceVariant,
-                      )
-                    : AppTypography.bodyMedium,
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            SizedBox(
-              key: Key('youthPool.stars.${p.id}'),
-              width: YouthPoolScreen.starsWidth,
-              child: Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: YouthStars(
-                  Prospects.scoutedStars(p.id, age: p.age, scout: scout),
-                  size: YouthPoolScreen.starSize,
-                ),
-              ),
-            ),
-            SizedBox(
-              key: Key('youthPool.overall.${p.id}'),
-              width: YouthPoolScreen.overallWidth,
-              child: Text(
-                '${p.overall}',
-                textAlign: TextAlign.end,
-                style: AppTypography.titleMedium.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      if (suggested) ...[
+                        Tooltip(
+                          message: l.youthPoolSuggested,
+                          child: Icon(
+                            Icons.flag_outlined,
+                            key: Key('youthPool.suggested.${p.id}'),
+                            size: 14,
+                            semanticLabel: l.youthPoolSuggested,
+                            color: AppColors.warning,
+                          ),
+                        ),
+                        const SizedBox(width: AppSpacing.xs),
+                      ],
+                      Expanded(
+                        child: Text(
+                          youthRowName(p.name),
+                          key: Key('youthPool.name.${p.id}'),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: marked
+                              ? AppTypography.bodyMedium.copyWith(
+                                  decoration: TextDecoration.lineThrough,
+                                  color: AppColors.onSurfaceVariant,
+                                )
+                              : AppTypography.bodyMedium,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.xs),
+                      SizedBox(
+                        key: Key('youthPool.stars.${p.id}'),
+                        width: YouthPoolScreen.starsWidth,
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: YouthStars(
+                            Prospects.scoutedStars(
+                              p.id,
+                              age: p.age,
+                              scout: scout,
+                            ),
+                            size: YouthPoolScreen.starSize,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        key: Key('youthPool.overall.${p.id}'),
+                        width: YouthPoolScreen.overallWidth,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: Text(
+                            '${p.overall}',
+                            maxLines: 1,
+                            style: AppTypography.titleMedium.copyWith(
+                              fontFeatures: const [
+                                FontFeature.tabularFigures(),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    '${l.squadAgeShort(p.age)} · '
+                    '${growthReadLabel(l, growth.read)}',
+                    key: Key('youthPool.growth.${p.id}'),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.plainSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
