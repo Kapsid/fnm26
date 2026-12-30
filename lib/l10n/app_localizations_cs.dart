@@ -25619,4 +25619,73 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Hrát sám';
+
+  @override
+  String get studioTabPress => 'Tisk';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Mluvčí';
+
+  @override
+  String get studioTicketSeatPress => 'První řada';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 míst pro tiskovku · Místo podle období · Vánoce i Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Tady mluvíte s novináři. Vyberte si místo, nebo ho nechte na ročním období. S balíčkem Trenér sedíte u stolu přímo vy.';
+
+  @override
+  String get studioPressClassic => 'Klasické pódium';
+
+  @override
+  String get studioPressBySeason => 'Podle období';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Místo se řídí dnešním datem: jaro, léto, podzim, zima, Halloween, Vánoce a Nový rok.';
+
+  @override
+  String get studioPressRooms => 'Místa';
+
+  @override
+  String get studioPressSeasons => 'Roční období';
+
+  @override
+  String get studioPressOccasions => 'Svátky';
+
+  @override
+  String get studioPressWall => 'Tisková stěna';
+
+  @override
+  String get studioPressPitchside => 'U hřiště';
+
+  @override
+  String get studioPressHall => 'Sál svazu';
+
+  @override
+  String get studioPressTvStudio => 'Televizní studio';
+
+  @override
+  String get studioPressSpring => 'Jaro';
+
+  @override
+  String get studioPressSummer => 'Léto';
+
+  @override
+  String get studioPressAutumn => 'Podzim';
+
+  @override
+  String get studioPressWinter => 'Zima';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Vánoce';
+
+  @override
+  String get studioPressNewYear => 'Nový rok';
 }

@@ -25328,4 +25328,73 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Jugar en solitario';
+
+  @override
+  String get studioTabPress => 'Press';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Spokesperson';
+
+  @override
+  String get studioTicketSeatPress => 'Front row';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 press conference rooms · Rooms by season · Christmas and Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.';
+
+  @override
+  String get studioPressClassic => 'Classic stage';
+
+  @override
+  String get studioPressBySeason => 'By season';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.';
+
+  @override
+  String get studioPressRooms => 'Rooms';
+
+  @override
+  String get studioPressSeasons => 'Seasons';
+
+  @override
+  String get studioPressOccasions => 'Occasions';
+
+  @override
+  String get studioPressWall => 'Press wall';
+
+  @override
+  String get studioPressPitchside => 'Pitchside';
+
+  @override
+  String get studioPressHall => 'Federation hall';
+
+  @override
+  String get studioPressTvStudio => 'TV studio';
+
+  @override
+  String get studioPressSpring => 'Spring';
+
+  @override
+  String get studioPressSummer => 'Summer';
+
+  @override
+  String get studioPressAutumn => 'Autumn';
+
+  @override
+  String get studioPressWinter => 'Winter';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Christmas';
+
+  @override
+  String get studioPressNewYear => 'New Year';
 }

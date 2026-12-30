@@ -9,7 +9,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 
 /// A Supporter pack's emblem: one flat silver symbol (a shield, a flag, a
-/// TV with its score bug, a fan of cards, a manager) on the app's dark
+/// TV with its score bug, a fan of cards, a manager, a microphone) on the app's dark
 /// surface, and, with [showName], a silver wordmark under it like a logo:
 /// a muted silver rule broken by "FNM", then the pack's name in bold,
 /// letter-spaced JetBrains Mono capitals. Entirely silver
@@ -55,6 +55,7 @@ class PackEmblem extends StatelessWidget {
     SupporterPack.kits => 'KITS',
     SupporterPack.cards => 'CARDS',
     SupporterPack.manager => 'MANAGER',
+    SupporterPack.press => 'PRESS',
   };
 
   @override
@@ -163,6 +164,8 @@ class PackEmblemPainter extends CustomPainter {
         _cards(canvas);
       case SupporterPack.manager:
         _manager(canvas);
+      case SupporterPack.press:
+        _microphone(canvas);
     }
   }
 
@@ -380,6 +383,39 @@ class PackEmblemPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     c.drawLine(const Offset(400, 496), const Offset(500, 700), lapel);
     c.drawLine(const Offset(624, 496), const Offset(524, 700), lapel);
+  }
+
+  /// A silver microphone on a desk stand: the head with an ink grille, the
+  /// cradle and the foot in the darker silver.
+  void _microphone(Canvas c) {
+    final cradle = _stroke(AppColors.ySilverPressed, 36)
+      ..strokeCap = StrokeCap.round;
+    c.drawPath(
+      Path()
+        ..moveTo(338, 470)
+        ..cubicTo(338, 720, 686, 720, 686, 470),
+      cradle,
+    );
+    c.drawLine(const Offset(512, 660), const Offset(512, 770), cradle);
+    _silver(
+      c,
+      Path()..addRRect(
+        RRect.fromLTRBR(352, 768, 672, 812, const Radius.circular(20)),
+      ),
+    );
+    final head = RRect.fromLTRBR(
+      402,
+      212,
+      622,
+      600,
+      const Radius.circular(110),
+    );
+    _silver(c, Path()..addRRect(head));
+    final grille = _stroke(AppColors.surfaceContainerLowest, 14)
+      ..strokeCap = StrokeCap.round;
+    for (final y in [320.0, 390.0, 460.0]) {
+      c.drawLine(Offset(446, y), Offset(578, y), grille);
+    }
   }
 
   @override

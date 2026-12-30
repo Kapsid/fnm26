@@ -18,8 +18,8 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 /// The Studio's Support tab: the maker's short note, the badge picker (when
-/// a badge can be picked, or one is kept from a retired pack), three
-/// tickets, one per pack on sale (broadcast, cards, manager), each with its
+/// a badge can be picked, or one is kept from a retired pack), four
+/// tickets, one per pack on sale (broadcast, cards, manager, press), each with its
 /// own price on its stub, and the restore link. No pressure anywhere on it:
 /// nothing pops up, nothing counts down, and a store that cannot be reached
 /// just leaves the stubs blank with one quiet line saying why.
@@ -322,6 +322,10 @@ class SupporterTicket extends StatelessWidget {
       SupporterPack.manager => (
         l.studioTicketSeatManager,
         l.studioTicketPerksManager,
+      ),
+      SupporterPack.press => (
+        l.studioTicketSeatPress,
+        l.studioTicketPerksPress,
       ),
       SupporterPack.supporter ||
       SupporterPack.themes ||

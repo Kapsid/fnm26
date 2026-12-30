@@ -26,6 +26,7 @@ import 'package:fnm/features/studio/studio_broadcast.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
+import 'package:fnm/features/studio/studio_press.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/features/world_pack/incoming_file.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
@@ -68,6 +69,7 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     unawaited(loadStudioKits(ref));
     unawaited(loadStudioCards(ref));
     unawaited(loadStudioManager(ref));
+    unawaited(loadStudioPress(ref));
     // Whether the walk through has ever been offered — see [loadTourOffered],
     // which defaults to "already offered" so a slow read cannot flash the
     // question at somebody who answered it long ago.

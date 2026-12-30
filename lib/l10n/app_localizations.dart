@@ -38498,6 +38498,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Play solo'**
   String get multiplayerPlaySolo;
+
+  /// The Studio's tab for the press conference room.
+  ///
+  /// In en, this message translates to:
+  /// **'Press'**
+  String get studioTabPress;
+
+  /// The supporter badge of the press pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Spokesperson'**
+  String get supporterBadgeSpokesperson;
+
+  /// The seat printed on the press pack's ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Front row'**
+  String get studioTicketSeatPress;
+
+  /// What the press pack holds, on its ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'11 press conference rooms · Rooms by season · Christmas and Halloween'**
+  String get studioTicketPerksPress;
+
+  /// Under the preview on the Studio's Press tab.
+  ///
+  /// In en, this message translates to:
+  /// **'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.'**
+  String get studioPressBlurb;
+
+  /// The game's own free press conference stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic stage'**
+  String get studioPressClassic;
+
+  /// The choice that changes the press room with the time of year.
+  ///
+  /// In en, this message translates to:
+  /// **'By season'**
+  String get studioPressBySeason;
+
+  /// Under the By season choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.'**
+  String get studioPressBySeasonNote;
+
+  /// Heading over the year-round press rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get studioPressRooms;
+
+  /// Heading over the press rooms of the four seasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get studioPressSeasons;
+
+  /// Heading over the Halloween, Christmas and New Year press rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasions'**
+  String get studioPressOccasions;
+
+  /// A press room: the wall printed with the nation's colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Press wall'**
+  String get studioPressWall;
+
+  /// A press room: beside the pitch under the floodlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitchside'**
+  String get studioPressPitchside;
+
+  /// A press room: the federation's formal hall.
+  ///
+  /// In en, this message translates to:
+  /// **'Federation hall'**
+  String get studioPressHall;
+
+  /// A press room: a television studio.
+  ///
+  /// In en, this message translates to:
+  /// **'TV studio'**
+  String get studioPressTvStudio;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring'**
+  String get studioPressSpring;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get studioPressSummer;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn'**
+  String get studioPressAutumn;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get studioPressWinter;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Halloween'**
+  String get studioPressHalloween;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get studioPressChristmas;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year'**
+  String get studioPressNewYear;
 }
 
 class _AppLocalizationsDelegate

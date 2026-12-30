@@ -38958,5 +38958,93 @@
   "multiplayerPlaySolo": "Play solo",
   "@multiplayerPlaySolo": {
     "description": "Multiplayer not available: button back to the menu."
+  },
+  "studioTabPress": "Press",
+  "@studioTabPress": {
+    "description": "The Studio's tab for the press conference room."
+  },
+  "supporterBadgeSpokesperson": "Spokesperson",
+  "@supporterBadgeSpokesperson": {
+    "description": "The supporter badge of the press pack."
+  },
+  "studioTicketSeatPress": "Front row",
+  "@studioTicketSeatPress": {
+    "description": "The seat printed on the press pack's ticket."
+  },
+  "studioTicketPerksPress": "11 press conference rooms · Rooms by season · Christmas and Halloween",
+  "@studioTicketPerksPress": {
+    "description": "What the press pack holds, on its ticket."
+  },
+  "studioPressBlurb": "This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.",
+  "@studioPressBlurb": {
+    "description": "Under the preview on the Studio's Press tab."
+  },
+  "studioPressClassic": "Classic stage",
+  "@studioPressClassic": {
+    "description": "The game's own free press conference stage."
+  },
+  "studioPressBySeason": "By season",
+  "@studioPressBySeason": {
+    "description": "The choice that changes the press room with the time of year."
+  },
+  "studioPressBySeasonNote": "The room follows today's date: spring, summer, autumn, winter, Halloween, Christmas and New Year.",
+  "@studioPressBySeasonNote": {
+    "description": "Under the By season choice."
+  },
+  "studioPressRooms": "Rooms",
+  "@studioPressRooms": {
+    "description": "Heading over the year-round press rooms."
+  },
+  "studioPressSeasons": "Seasons",
+  "@studioPressSeasons": {
+    "description": "Heading over the press rooms of the four seasons."
+  },
+  "studioPressOccasions": "Occasions",
+  "@studioPressOccasions": {
+    "description": "Heading over the Halloween, Christmas and New Year press rooms."
+  },
+  "studioPressWall": "Press wall",
+  "@studioPressWall": {
+    "description": "A press room: the wall printed with the nation's colours."
+  },
+  "studioPressPitchside": "Pitchside",
+  "@studioPressPitchside": {
+    "description": "A press room: beside the pitch under the floodlights."
+  },
+  "studioPressHall": "Federation hall",
+  "@studioPressHall": {
+    "description": "A press room: the federation's formal hall."
+  },
+  "studioPressTvStudio": "TV studio",
+  "@studioPressTvStudio": {
+    "description": "A press room: a television studio."
+  },
+  "studioPressSpring": "Spring",
+  "@studioPressSpring": {
+    "description": "A press room."
+  },
+  "studioPressSummer": "Summer",
+  "@studioPressSummer": {
+    "description": "A press room."
+  },
+  "studioPressAutumn": "Autumn",
+  "@studioPressAutumn": {
+    "description": "A press room."
+  },
+  "studioPressWinter": "Winter",
+  "@studioPressWinter": {
+    "description": "A press room."
+  },
+  "studioPressHalloween": "Halloween",
+  "@studioPressHalloween": {
+    "description": "A press room."
+  },
+  "studioPressChristmas": "Christmas",
+  "@studioPressChristmas": {
+    "description": "A press room."
+  },
+  "studioPressNewYear": "New Year",
+  "@studioPressNewYear": {
+    "description": "A press room."
   }
 }
