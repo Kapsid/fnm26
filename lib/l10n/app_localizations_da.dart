@@ -25195,174 +25195,173 @@ class AppLocalizationsDa extends AppLocalizations {
   String get multiplayerPlaySolo => 'Spil alene';
 
   @override
-  String get studioTabPress => 'Press';
+  String get studioTabPress => 'Presse';
 
   @override
-  String get supporterBadgeSpokesperson => 'Spokesperson';
+  String get supporterBadgeSpokesperson => 'Talsmand';
 
   @override
-  String get studioTicketSeatPress => 'Front row';
+  String get studioTicketSeatPress => 'Forreste række';
 
   @override
   String get studioTicketPerksPress =>
-      '11 press conference rooms · Rooms by season · Christmas and Halloween';
+      '11 lokaler til pressemødet · Lokale efter årstid · Jul og halloween';
 
   @override
   String get studioPressBlurb =>
-      'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.';
+      'Her møder du pressen. Vælg et lokale, eller lad årstiden vælge det. Med Træner-pakken sidder du selv ved bordet.';
 
   @override
-  String get studioPressClassic => 'Classic stage';
+  String get studioPressClassic => 'Klassisk podium';
 
   @override
-  String get studioPressBySeason => 'By season';
+  String get studioPressBySeason => 'Efter årstid';
 
   @override
   String get studioPressBySeasonNote =>
-      'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.';
+      'Lokalet følger dagens dato: forår, sommer, efterår, vinter, halloween, jul og nytår.';
 
   @override
-  String get studioPressRooms => 'Rooms';
+  String get studioPressRooms => 'Lokaler';
 
   @override
-  String get studioPressSeasons => 'Seasons';
+  String get studioPressSeasons => 'Årstider';
 
   @override
-  String get studioPressOccasions => 'Occasions';
+  String get studioPressOccasions => 'Højtider';
 
   @override
-  String get studioPressWall => 'Press wall';
+  String get studioPressWall => 'Pressevæg';
 
   @override
-  String get studioPressPitchside => 'Pitchside';
+  String get studioPressPitchside => 'Ved banen';
 
   @override
-  String get studioPressHall => 'Federation hall';
+  String get studioPressHall => 'Forbundets sal';
 
   @override
-  String get studioPressTvStudio => 'TV studio';
+  String get studioPressTvStudio => 'Tv-studie';
 
   @override
-  String get studioPressSpring => 'Spring';
+  String get studioPressSpring => 'Forår';
 
   @override
-  String get studioPressSummer => 'Summer';
+  String get studioPressSummer => 'Sommer';
 
   @override
-  String get studioPressAutumn => 'Autumn';
+  String get studioPressAutumn => 'Efterår';
 
   @override
-  String get studioPressWinter => 'Winter';
+  String get studioPressWinter => 'Vinter';
 
   @override
   String get studioPressHalloween => 'Halloween';
 
   @override
-  String get studioPressChristmas => 'Christmas';
+  String get studioPressChristmas => 'Jul';
 
   @override
-  String get studioPressNewYear => 'New Year';
+  String get studioPressNewYear => 'Nytår';
 
   @override
-  String get campaignCentenaryTitle => 'The Centenary';
+  String get campaignCentenaryTitle => 'Hundrede år';
 
   @override
   String get campaignCentenaryTwist =>
-      'Uruguay, a hundred years after the first World Championship, for one cycle';
+      'Uruguay, hundrede år efter det første Verdensmesterskab, i én cyklus';
 
   @override
   String get campaignCentenaryIntro =>
-      'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.';
+      'I 1930 var Uruguay vært for det første Verdensmesterskab og vandt det. Hundrede år senere er Spanien, Portugal og Marokko værter, og ingen forærer Uruguay en plads: du skal kvalificere dig. Lykkes det, spiller du din første slutrundekamp hjemme i Montevideo. Tre millioner mennesker, en stolt gammel historie og én sommer til at skrive det næste kapitel.';
 
   @override
-  String get campaignCentenaryGoal =>
-      'Reach the quarter-final of the centenary World Championship';
+  String get campaignCentenaryGoal => 'Nå kvartfinalen ved jubilæums-VM';
 
   @override
-  String get campaignStars1Centenary => 'Reach the quarter-final';
+  String get campaignStars1Centenary => 'Nå kvartfinalen';
 
   @override
-  String get campaignStars2Centenary => 'Reach the final';
+  String get campaignStars2Centenary => 'Nå finalen';
 
   @override
-  String get campaignStars3Centenary => 'Win the World Championship';
+  String get campaignStars3Centenary => 'Vind Verdensmesterskabet';
 
   @override
   String get campaignVerdictCentenaryWon =>
-      'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.';
+      'I Montevideo vil de fortælle om det her side om side med 1930. Hundrede år var længe at vente på et nyt kapitel.';
 
   @override
   String get campaignVerdictCentenaryLost =>
-      'The centenary passed without its party. 1930 remains the story they tell in Montevideo.';
+      'Jubilæet gik uden fest. I Montevideo er det stadig 1930, de fortæller om.';
 
   @override
-  String get campaignMonacoTitle => 'Stars of the Principality';
+  String get campaignMonacoTitle => 'Fyrstendømmets stjerner';
 
   @override
   String get campaignMonacoTwist =>
-      'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles';
+      'Monaco tager Andorras plads i Europa med seks stjerner fra den lokale klub, i fem cyklusser';
 
   @override
   String get campaignMonacoIntro =>
-      'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.';
+      'To kvadratkilometer mellem Alperne og havet, en berømt havn og en stor klub, men aldrig en plads i europæisk fodbold. Nu overtager Monaco Andorras plads og starter som nummer 100. Klubben har gjort sit: seks af dens stjerner har fået monegaskisk pas og trækker i rødt og hvidt. Resten af truppen er lokale på omtrent Luxembourgs niveau. Det giver et gennemsnitligt hold med et par stjerner, og stjernerne er ikke unge for evigt. Fem cyklusser til at nå et Europamesterskab, så et Verdensmesterskab, og vinde et af dem.';
 
   @override
-  String get campaignMonacoGoal => 'Qualify for a European Championship';
+  String get campaignMonacoGoal => 'Kvalificér dig til et Europamesterskab';
 
   @override
-  String get campaignStars1Monaco => 'Qualify for a European Championship';
+  String get campaignStars1Monaco => 'Kvalificér dig til et Europamesterskab';
 
   @override
-  String get campaignStars2Monaco => 'Qualify for a World Championship';
+  String get campaignStars2Monaco => 'Kvalificér dig til et VM';
 
   @override
   String get campaignStars3Monaco =>
-      'Win the European or the World Championship';
+      'Vind Europamesterskabet eller Verdensmesterskabet';
 
   @override
   String get campaignVerdictMonacoWon =>
-      'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.';
+      'Yachterne i havnen dyttede hele natten. Den mindste gæst ved bordet blev til middag.';
 
   @override
   String get campaignVerdictMonacoLost =>
-      'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.';
+      'Stjernerne er tilbage i deres klub, og havnen er stille. Klippen står der stadig til den næste.';
 
   @override
-  String get campaignHomeOnlyTitle => 'Home Only';
+  String get campaignHomeOnlyTitle => 'Kun hjemmefra';
 
   @override
   String get campaignHomeOnlyTwist =>
-      'Brazil, with players from the Brazilian league only, for two cycles';
+      'Brasilien, kun med spillere fra den brasilianske liga, i to cyklusser';
 
   @override
   String get campaignHomeOnlyIntro =>
-      'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.';
+      'Forbundet har fået nok af et landshold, der mødes i en lufthavn. Fra i dag må kun den, der spiller i Brasilien, bære den gule trøje. De berømte navne i Europa er ude, medmindre de vender hjem, og i deres sted står mænd, verden aldrig har hørt om. Hold også øje med transfers: den, der skriver under i udlandet, ryger ud af din trup. To cyklusser til at vise, at ligaen derhjemme er nok.';
 
   @override
-  String get campaignHomeOnlyGoal => 'Reach a World Championship semi-final';
+  String get campaignHomeOnlyGoal => 'Nå en VM-semifinale';
 
   @override
-  String get campaignStars1HomeOnly => 'Reach a World Championship semi-final';
+  String get campaignStars1HomeOnly => 'Nå en VM-semifinale';
 
   @override
-  String get campaignStars2HomeOnly => 'Win the World Championship';
+  String get campaignStars2HomeOnly => 'Vind Verdensmesterskabet';
 
   @override
-  String get campaignStars3HomeOnly => 'And win the South America Cup';
+  String get campaignStars3HomeOnly => 'Og vind Sydamerika Cup';
 
   @override
   String get campaignVerdictHomeOnlyWon =>
-      'Nobody asks for the men in Europe any more. The league at home was enough.';
+      'Ingen spørger længere til mændene i Europa. Ligaen derhjemme var nok.';
 
   @override
   String get campaignVerdictHomeOnlyLost =>
-      'The federation has quietly dropped the rule, and the phones in Europe are ringing again.';
+      'Forbundet har stille droppet reglen, og telefonerne i Europa ringer igen.';
 
   @override
   String get campaignRuleHomeLeague =>
-      'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.';
+      'Regel: kun spillere i klubber i landets egen liga kan udtages, af dig eller af andre, der vælger for dig. Den, der skriver under i udlandet, ryger ud, og den, der vender hjem, kan udtages igen.';
 
   @override
   String get callUpsHomeLeague =>
-      'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.';
+      'Kun hjemlig liga: en spiller i en udenlandsk klub kan ikke udtages. Vender han hjem, kan han udtages igen.';
 }

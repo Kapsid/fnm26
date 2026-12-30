@@ -25030,174 +25030,175 @@ class AppLocalizationsVi extends AppLocalizations {
   String get multiplayerPlaySolo => 'Chơi một mình';
 
   @override
-  String get studioTabPress => 'Press';
+  String get studioTabPress => 'Báo chí';
 
   @override
-  String get supporterBadgeSpokesperson => 'Spokesperson';
+  String get supporterBadgeSpokesperson => 'Người phát ngôn';
 
   @override
-  String get studioTicketSeatPress => 'Front row';
+  String get studioTicketSeatPress => 'Hàng ghế đầu';
 
   @override
   String get studioTicketPerksPress =>
-      '11 press conference rooms · Rooms by season · Christmas and Halloween';
+      '11 phòng họp báo · Phòng theo mùa · Giáng sinh và Halloween';
 
   @override
   String get studioPressBlurb =>
-      'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.';
+      'Đây là nơi bạn gặp báo chí. Hãy chọn phòng, hoặc để mùa trong năm chọn. Với gói Huấn luyện viên, chính bạn ngồi ở bàn họp báo.';
 
   @override
-  String get studioPressClassic => 'Classic stage';
+  String get studioPressClassic => 'Bục cổ điển';
 
   @override
-  String get studioPressBySeason => 'By season';
+  String get studioPressBySeason => 'Theo mùa';
 
   @override
   String get studioPressBySeasonNote =>
-      'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.';
+      'Phòng thay đổi theo ngày hôm nay: xuân, hạ, thu, đông, Halloween, Giáng sinh và Năm mới.';
 
   @override
-  String get studioPressRooms => 'Rooms';
+  String get studioPressRooms => 'Phòng';
 
   @override
-  String get studioPressSeasons => 'Seasons';
+  String get studioPressSeasons => 'Mùa';
 
   @override
-  String get studioPressOccasions => 'Occasions';
+  String get studioPressOccasions => 'Dịp lễ';
 
   @override
-  String get studioPressWall => 'Press wall';
+  String get studioPressWall => 'Phông họp báo';
 
   @override
-  String get studioPressPitchside => 'Pitchside';
+  String get studioPressPitchside => 'Bên sân cỏ';
 
   @override
-  String get studioPressHall => 'Federation hall';
+  String get studioPressHall => 'Hội trường liên đoàn';
 
   @override
-  String get studioPressTvStudio => 'TV studio';
+  String get studioPressTvStudio => 'Trường quay TV';
 
   @override
-  String get studioPressSpring => 'Spring';
+  String get studioPressSpring => 'Mùa xuân';
 
   @override
-  String get studioPressSummer => 'Summer';
+  String get studioPressSummer => 'Mùa hè';
 
   @override
-  String get studioPressAutumn => 'Autumn';
+  String get studioPressAutumn => 'Mùa thu';
 
   @override
-  String get studioPressWinter => 'Winter';
+  String get studioPressWinter => 'Mùa đông';
 
   @override
   String get studioPressHalloween => 'Halloween';
 
   @override
-  String get studioPressChristmas => 'Christmas';
+  String get studioPressChristmas => 'Giáng sinh';
 
   @override
-  String get studioPressNewYear => 'New Year';
+  String get studioPressNewYear => 'Năm mới';
 
   @override
-  String get campaignCentenaryTitle => 'The Centenary';
+  String get campaignCentenaryTitle => 'Một trăm năm';
 
   @override
   String get campaignCentenaryTwist =>
-      'Uruguay, a hundred years after the first World Championship, for one cycle';
+      'Uruguay, một trăm năm sau Giải vô địch thế giới đầu tiên, trong một chu kỳ';
 
   @override
   String get campaignCentenaryIntro =>
-      'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.';
+      'Năm 1930, Uruguay đăng cai Giải vô địch thế giới đầu tiên và giành chức vô địch. Một trăm năm sau, Tây Ban Nha, Bồ Đào Nha và Ma-rốc là chủ nhà, và không ai tặng suất cho Uruguay: bạn phải vượt qua vòng loại. Nếu làm được, trận đầu tiên của bạn ở vòng chung kết sẽ diễn ra trên sân nhà, tại Montevideo. Ba triệu người, một câu chuyện xưa đầy tự hào và một mùa hè để viết chương tiếp theo.';
 
   @override
   String get campaignCentenaryGoal =>
-      'Reach the quarter-final of the centenary World Championship';
+      'Vào tứ kết Giải vô địch thế giới kỷ niệm một trăm năm';
 
   @override
-  String get campaignStars1Centenary => 'Reach the quarter-final';
+  String get campaignStars1Centenary => 'Vào tứ kết';
 
   @override
-  String get campaignStars2Centenary => 'Reach the final';
+  String get campaignStars2Centenary => 'Vào chung kết';
 
   @override
-  String get campaignStars3Centenary => 'Win the World Championship';
+  String get campaignStars3Centenary => 'Vô địch Giải vô địch thế giới';
 
   @override
   String get campaignVerdictCentenaryWon =>
-      'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.';
+      'Ở Montevideo, người ta sẽ kể chuyện này bên cạnh năm 1930. Một trăm năm là quãng chờ dài cho một chương mới.';
 
   @override
   String get campaignVerdictCentenaryLost =>
-      'The centenary passed without its party. 1930 remains the story they tell in Montevideo.';
+      'Dịp trăm năm trôi qua không có lễ hội. Ở Montevideo, người ta vẫn kể về năm 1930.';
 
   @override
-  String get campaignMonacoTitle => 'Stars of the Principality';
+  String get campaignMonacoTitle => 'Những ngôi sao của Thân vương quốc';
 
   @override
   String get campaignMonacoTwist =>
-      'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles';
+      'Monaco thế chỗ Andorra ở châu Âu với sáu ngôi sao của câu lạc bộ địa phương, trong năm chu kỳ';
 
   @override
   String get campaignMonacoIntro =>
-      'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.';
+      'Hai kilômét vuông giữa dãy Alps và biển, một bến cảng lừng danh và một câu lạc bộ lớn, nhưng chưa từng có chỗ trong bóng đá châu Âu. Giờ Monaco thế chỗ Andorra và khởi đầu ở hạng 100. Câu lạc bộ đã làm phần của mình: sáu ngôi sao nhận hộ chiếu Monaco và khoác áo đỏ trắng. Phần còn lại của đội là cầu thủ địa phương, trình độ ngang Luxembourg. Đó là một đội trung bình với vài ngôi sao, và các ngôi sao không trẻ mãi. Năm chu kỳ để dự một kỳ Giải vô địch châu Âu, rồi Giải vô địch thế giới, và vô địch một trong hai.';
 
   @override
-  String get campaignMonacoGoal => 'Qualify for a European Championship';
+  String get campaignMonacoGoal => 'Giành vé dự một kỳ Giải vô địch châu Âu';
 
   @override
-  String get campaignStars1Monaco => 'Qualify for a European Championship';
+  String get campaignStars1Monaco => 'Giành vé dự một kỳ Giải vô địch châu Âu';
 
   @override
-  String get campaignStars2Monaco => 'Qualify for a World Championship';
+  String get campaignStars2Monaco => 'Giành vé dự một kỳ Giải vô địch thế giới';
 
   @override
   String get campaignStars3Monaco =>
-      'Win the European or the World Championship';
+      'Vô địch Giải vô địch châu Âu hoặc Giải vô địch thế giới';
 
   @override
   String get campaignVerdictMonacoWon =>
-      'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.';
+      'Du thuyền trong cảng kéo còi suốt đêm. Vị khách nhỏ nhất bàn tiệc đã ở lại dùng bữa tối.';
 
   @override
   String get campaignVerdictMonacoLost =>
-      'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.';
+      'Các ngôi sao đã về câu lạc bộ và bến cảng lặng yên. Mỏm Đá vẫn đứng đó chờ người kế tiếp.';
 
   @override
-  String get campaignHomeOnlyTitle => 'Home Only';
+  String get campaignHomeOnlyTitle => 'Chỉ người trong nước';
 
   @override
   String get campaignHomeOnlyTwist =>
-      'Brazil, with players from the Brazilian league only, for two cycles';
+      'Brazil, chỉ dùng cầu thủ của giải quốc nội Brazil, trong hai chu kỳ';
 
   @override
   String get campaignHomeOnlyIntro =>
-      'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.';
+      'Liên đoàn đã chán một đội tuyển gặp nhau ở sân bay. Từ hôm nay, chỉ ai thi đấu tại Brazil mới được khoác áo vàng. Những cái tên lừng danh ở châu Âu bị loại, trừ khi họ trở về, và thay vào đó là những người thế giới chưa từng nghe tên. Hãy để mắt cả chuyển nhượng: ai ký hợp đồng ở nước ngoài sẽ rời khỏi đội của bạn. Hai chu kỳ để chứng minh giải quốc nội là đủ.';
 
   @override
-  String get campaignHomeOnlyGoal => 'Reach a World Championship semi-final';
+  String get campaignHomeOnlyGoal => 'Vào bán kết một kỳ Giải vô địch thế giới';
 
   @override
-  String get campaignStars1HomeOnly => 'Reach a World Championship semi-final';
+  String get campaignStars1HomeOnly =>
+      'Vào bán kết một kỳ Giải vô địch thế giới';
 
   @override
-  String get campaignStars2HomeOnly => 'Win the World Championship';
+  String get campaignStars2HomeOnly => 'Vô địch Giải vô địch thế giới';
 
   @override
-  String get campaignStars3HomeOnly => 'And win the South America Cup';
+  String get campaignStars3HomeOnly => 'Và vô địch Cúp Nam Mỹ';
 
   @override
   String get campaignVerdictHomeOnlyWon =>
-      'Nobody asks for the men in Europe any more. The league at home was enough.';
+      'Không còn ai hỏi về các cầu thủ ở châu Âu. Giải quốc nội là đủ.';
 
   @override
   String get campaignVerdictHomeOnlyLost =>
-      'The federation has quietly dropped the rule, and the phones in Europe are ringing again.';
+      'Liên đoàn lặng lẽ bỏ quy định, và điện thoại ở châu Âu lại đổ chuông.';
 
   @override
   String get campaignRuleHomeLeague =>
-      'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.';
+      'Quy định: chỉ được chọn cầu thủ của các câu lạc bộ trong nước, dù bạn chọn hay ai đó chọn thay bạn. Ai ký hợp đồng ở nước ngoài sẽ bị loại, còn ai trở về lại có thể được chọn.';
 
   @override
   String get callUpsHomeLeague =>
-      'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.';
+      'Chỉ giải quốc nội: không thể triệu tập cầu thủ của câu lạc bộ nước ngoài. Nếu trở về, anh ấy lại có thể được triệu tập.';
 }

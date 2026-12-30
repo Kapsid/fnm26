@@ -25773,7 +25773,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get campaignStars2HomeOnly => 'Vyhrát mistrovství světa';
 
   @override
-  String get campaignStars3HomeOnly => 'A k tomu Jihoamerický pohár';
+  String get campaignStars3HomeOnly => 'A k tomu Pohár Jižní Ameriky';
 
   @override
   String get campaignVerdictHomeOnlyWon =>

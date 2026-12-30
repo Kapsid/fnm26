@@ -24328,174 +24328,164 @@ class AppLocalizationsJa extends AppLocalizations {
   String get multiplayerPlaySolo => 'ひとりで遊ぶ';
 
   @override
-  String get studioTabPress => 'Press';
+  String get studioTabPress => 'メディア';
 
   @override
-  String get supporterBadgeSpokesperson => 'Spokesperson';
+  String get supporterBadgeSpokesperson => 'スポークスマン';
 
   @override
-  String get studioTicketSeatPress => 'Front row';
+  String get studioTicketSeatPress => '最前列';
 
   @override
-  String get studioTicketPerksPress =>
-      '11 press conference rooms · Rooms by season · Christmas and Halloween';
+  String get studioTicketPerksPress => '11種類の記者会見場 · 季節に合わせた会場 · クリスマスとハロウィン';
 
   @override
   String get studioPressBlurb =>
-      'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.';
+      'ここが報道陣と向き合う場所です。会場を選ぶか、季節に任せましょう。監督パックがあれば、あなた自身が席に着きます。';
 
   @override
-  String get studioPressClassic => 'Classic stage';
+  String get studioPressClassic => 'クラシックな壇上';
 
   @override
-  String get studioPressBySeason => 'By season';
+  String get studioPressBySeason => '季節に合わせる';
 
   @override
-  String get studioPressBySeasonNote =>
-      'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.';
+  String get studioPressBySeasonNote => '会場は今日の日付に従います：春、夏、秋、冬、ハロウィン、クリスマス、新年。';
 
   @override
-  String get studioPressRooms => 'Rooms';
+  String get studioPressRooms => '会場';
 
   @override
-  String get studioPressSeasons => 'Seasons';
+  String get studioPressSeasons => '季節';
 
   @override
-  String get studioPressOccasions => 'Occasions';
+  String get studioPressOccasions => '行事';
 
   @override
-  String get studioPressWall => 'Press wall';
+  String get studioPressWall => 'プレスウォール';
 
   @override
-  String get studioPressPitchside => 'Pitchside';
+  String get studioPressPitchside => 'ピッチサイド';
 
   @override
-  String get studioPressHall => 'Federation hall';
+  String get studioPressHall => '協会ホール';
 
   @override
-  String get studioPressTvStudio => 'TV studio';
+  String get studioPressTvStudio => 'テレビスタジオ';
 
   @override
-  String get studioPressSpring => 'Spring';
+  String get studioPressSpring => '春';
 
   @override
-  String get studioPressSummer => 'Summer';
+  String get studioPressSummer => '夏';
 
   @override
-  String get studioPressAutumn => 'Autumn';
+  String get studioPressAutumn => '秋';
 
   @override
-  String get studioPressWinter => 'Winter';
+  String get studioPressWinter => '冬';
 
   @override
-  String get studioPressHalloween => 'Halloween';
+  String get studioPressHalloween => 'ハロウィン';
 
   @override
-  String get studioPressChristmas => 'Christmas';
+  String get studioPressChristmas => 'クリスマス';
 
   @override
-  String get studioPressNewYear => 'New Year';
+  String get studioPressNewYear => '新年';
 
   @override
-  String get campaignCentenaryTitle => 'The Centenary';
+  String get campaignCentenaryTitle => '百年';
 
   @override
-  String get campaignCentenaryTwist =>
-      'Uruguay, a hundred years after the first World Championship, for one cycle';
+  String get campaignCentenaryTwist => '最初の世界選手権から百年後のウルグアイ、1サイクル';
 
   @override
   String get campaignCentenaryIntro =>
-      'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.';
+      '1930年、ウルグアイは最初の世界選手権を開催し、優勝した。百年後の開催国はスペイン、ポルトガル、モロッコ。ウルグアイに出場枠を譲る者はいない。予選を勝ち抜くしかない。突破すれば、本大会の初戦は地元モンテビデオで行われる。300万の人々、誇り高い古い物語、そして次の章を書くためのひと夏。';
 
   @override
-  String get campaignCentenaryGoal =>
-      'Reach the quarter-final of the centenary World Championship';
+  String get campaignCentenaryGoal => '百年記念の世界選手権で準々決勝に進出';
 
   @override
-  String get campaignStars1Centenary => 'Reach the quarter-final';
+  String get campaignStars1Centenary => '準々決勝進出';
 
   @override
-  String get campaignStars2Centenary => 'Reach the final';
+  String get campaignStars2Centenary => '決勝進出';
 
   @override
-  String get campaignStars3Centenary => 'Win the World Championship';
+  String get campaignStars3Centenary => '世界選手権優勝';
 
   @override
   String get campaignVerdictCentenaryWon =>
-      'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.';
+      'モンテビデオでは、この夏が1930年と並んで語られるだろう。新しい章まで百年、長い待ち時間だった。';
 
   @override
   String get campaignVerdictCentenaryLost =>
-      'The centenary passed without its party. 1930 remains the story they tell in Montevideo.';
+      '百年の節目は祝宴のないまま過ぎた。モンテビデオで語られるのは、今も1930年だ。';
 
   @override
-  String get campaignMonacoTitle => 'Stars of the Principality';
+  String get campaignMonacoTitle => '公国のスターたち';
 
   @override
-  String get campaignMonacoTwist =>
-      'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles';
+  String get campaignMonacoTwist => 'モナコが地元クラブのスター6人とともにアンドラに代わり欧州へ、5サイクル';
 
   @override
   String get campaignMonacoIntro =>
-      'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.';
+      'アルプスと海に挟まれた2平方キロメートル。名高い港と大きなクラブはあっても、欧州サッカーに居場所はなかった。今、モナコがアンドラに代わり、100位から始める。クラブは役目を果たした。6人のスターがモナコのパスポートを受け取り、赤と白をまとう。残りはルクセンブルクほどの実力の地元選手たち。数人のスターがいる平均的なチームだが、スターもいつまでも若くはない。5サイクルで欧州選手権、続いて世界選手権に出場し、どちらかで優勝せよ。';
 
   @override
-  String get campaignMonacoGoal => 'Qualify for a European Championship';
+  String get campaignMonacoGoal => '欧州選手権出場';
 
   @override
-  String get campaignStars1Monaco => 'Qualify for a European Championship';
+  String get campaignStars1Monaco => '欧州選手権出場';
 
   @override
-  String get campaignStars2Monaco => 'Qualify for a World Championship';
+  String get campaignStars2Monaco => '世界選手権出場';
 
   @override
-  String get campaignStars3Monaco =>
-      'Win the European or the World Championship';
+  String get campaignStars3Monaco => '欧州選手権または世界選手権優勝';
 
   @override
   String get campaignVerdictMonacoWon =>
-      'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.';
+      '港のヨットは一晩中汽笛を鳴らした。食卓でいちばん小さな客は、夕食まで残った。';
 
   @override
   String get campaignVerdictMonacoLost =>
-      'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.';
+      'スターたちはクラブへ戻り、港は静かになった。岩山は今もそこに立ち、次の者を待っている。';
 
   @override
-  String get campaignHomeOnlyTitle => 'Home Only';
+  String get campaignHomeOnlyTitle => '国内組だけ';
 
   @override
-  String get campaignHomeOnlyTwist =>
-      'Brazil, with players from the Brazilian league only, for two cycles';
+  String get campaignHomeOnlyTwist => 'ブラジル、国内リーグの選手だけで2サイクル';
 
   @override
   String get campaignHomeOnlyIntro =>
-      'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.';
+      '空港で集合する代表に、協会はうんざりしている。今日から黄色いユニフォームを着られるのは、ブラジルでプレーする者だけ。欧州の有名選手は、帰国しない限り対象外。代わりに立つのは、世界が聞いたこともない男たちだ。移籍にも目を配ろう。国外のクラブと契約した選手は代表から外れる。国内リーグだけで十分だと示すための2サイクル。';
 
   @override
-  String get campaignHomeOnlyGoal => 'Reach a World Championship semi-final';
+  String get campaignHomeOnlyGoal => '世界選手権ベスト4';
 
   @override
-  String get campaignStars1HomeOnly => 'Reach a World Championship semi-final';
+  String get campaignStars1HomeOnly => '世界選手権ベスト4';
 
   @override
-  String get campaignStars2HomeOnly => 'Win the World Championship';
+  String get campaignStars2HomeOnly => '世界選手権優勝';
 
   @override
-  String get campaignStars3HomeOnly => 'And win the South America Cup';
+  String get campaignStars3HomeOnly => 'さらに南米カップで優勝';
 
   @override
-  String get campaignVerdictHomeOnlyWon =>
-      'Nobody asks for the men in Europe any more. The league at home was enough.';
+  String get campaignVerdictHomeOnlyWon => '欧州の選手のことは、もう誰も尋ねない。国内リーグで十分だった。';
 
   @override
-  String get campaignVerdictHomeOnlyLost =>
-      'The federation has quietly dropped the rule, and the phones in Europe are ringing again.';
+  String get campaignVerdictHomeOnlyLost => '協会はひっそりと規則を取り下げ、欧州ではまた電話が鳴っている。';
 
   @override
   String get campaignRuleHomeLeague =>
-      'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.';
+      'ルール：選べるのは自国のクラブに所属する選手だけ。自分で選んでも、誰かに任せても同じ。国外のクラブと契約した選手は外れ、帰国した選手は再び選べる。';
 
   @override
-  String get callUpsHomeLeague =>
-      'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.';
+  String get callUpsHomeLeague => '国内リーグ限定：国外クラブの選手は招集できない。帰国すれば再び招集できる。';
 }

@@ -25243,171 +25243,173 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioTabPress => 'Press';
 
   @override
-  String get supporterBadgeSpokesperson => 'Spokesperson';
+  String get supporterBadgeSpokesperson => 'Tagapagsalita';
 
   @override
-  String get studioTicketSeatPress => 'Front row';
+  String get studioTicketSeatPress => 'Unang hilera';
 
   @override
   String get studioTicketPerksPress =>
-      '11 press conference rooms · Rooms by season · Christmas and Halloween';
+      '11 silid para sa press conference · Silid ayon sa panahon · Pasko at Halloween';
 
   @override
   String get studioPressBlurb =>
-      'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.';
+      'Dito mo hinaharap ang press. Pumili ng silid, o hayaang ang panahon ang pumili. Sa Manager pack, ikaw mismo ang nakaupo sa mesa.';
 
   @override
-  String get studioPressClassic => 'Classic stage';
+  String get studioPressClassic => 'Klasikong entablado';
 
   @override
-  String get studioPressBySeason => 'By season';
+  String get studioPressBySeason => 'Ayon sa panahon';
 
   @override
   String get studioPressBySeasonNote =>
-      'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.';
+      'Sinusundan ng silid ang petsa ngayon: tagsibol, tag-init, taglagas, taglamig, Halloween, Pasko at Bagong Taon.';
 
   @override
-  String get studioPressRooms => 'Rooms';
+  String get studioPressRooms => 'Mga silid';
 
   @override
-  String get studioPressSeasons => 'Seasons';
+  String get studioPressSeasons => 'Mga panahon';
 
   @override
-  String get studioPressOccasions => 'Occasions';
+  String get studioPressOccasions => 'Mga okasyon';
 
   @override
   String get studioPressWall => 'Press wall';
 
   @override
-  String get studioPressPitchside => 'Pitchside';
+  String get studioPressPitchside => 'Tabi ng field';
 
   @override
-  String get studioPressHall => 'Federation hall';
+  String get studioPressHall => 'Bulwagan ng pederasyon';
 
   @override
   String get studioPressTvStudio => 'TV studio';
 
   @override
-  String get studioPressSpring => 'Spring';
+  String get studioPressSpring => 'Tagsibol';
 
   @override
-  String get studioPressSummer => 'Summer';
+  String get studioPressSummer => 'Tag-init';
 
   @override
-  String get studioPressAutumn => 'Autumn';
+  String get studioPressAutumn => 'Taglagas';
 
   @override
-  String get studioPressWinter => 'Winter';
+  String get studioPressWinter => 'Taglamig';
 
   @override
   String get studioPressHalloween => 'Halloween';
 
   @override
-  String get studioPressChristmas => 'Christmas';
+  String get studioPressChristmas => 'Pasko';
 
   @override
-  String get studioPressNewYear => 'New Year';
+  String get studioPressNewYear => 'Bagong Taon';
 
   @override
-  String get campaignCentenaryTitle => 'The Centenary';
+  String get campaignCentenaryTitle => 'Ang Sentenaryo';
 
   @override
   String get campaignCentenaryTwist =>
-      'Uruguay, a hundred years after the first World Championship, for one cycle';
+      'Uruguay, isandaang taon matapos ang unang Kampeonato ng Mundo, sa loob ng isang cycle';
 
   @override
   String get campaignCentenaryIntro =>
-      'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.';
+      'Noong 1930, ang Uruguay ang nag-host ng unang Kampeonato ng Mundo at nanalo rito. Makalipas ang isandaang taon, Spain, Portugal at Morocco ang host at walang magbibigay ng puwesto sa Uruguay: kailangan mong mag-qualify. Kapag nagawa mo, sa sariling bayan lalaruin ang unang laban mo sa finals, sa Montevideo. Tatlong milyong tao, isang ipinagmamalaking lumang kuwento at isang tag-init para isulat ang susunod na kabanata.';
 
   @override
   String get campaignCentenaryGoal =>
-      'Reach the quarter-final of the centenary World Championship';
+      'Umabot sa quarterfinal ng Kampeonato ng Mundo ng sentenaryo';
 
   @override
-  String get campaignStars1Centenary => 'Reach the quarter-final';
+  String get campaignStars1Centenary => 'Umabot sa quarterfinal';
 
   @override
-  String get campaignStars2Centenary => 'Reach the final';
+  String get campaignStars2Centenary => 'Umabot sa final';
 
   @override
-  String get campaignStars3Centenary => 'Win the World Championship';
+  String get campaignStars3Centenary => 'Ipanalo ang Kampeonato ng Mundo';
 
   @override
   String get campaignVerdictCentenaryWon =>
-      'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.';
+      'Sa Montevideo, ikukuwento nila ito katabi ng 1930. Matagal na paghihintay ang isandaang taon para sa bagong kabanata.';
 
   @override
   String get campaignVerdictCentenaryLost =>
-      'The centenary passed without its party. 1930 remains the story they tell in Montevideo.';
+      'Lumipas ang sentenaryo nang walang pagdiriwang. Sa Montevideo, 1930 pa rin ang ikinukuwento.';
 
   @override
-  String get campaignMonacoTitle => 'Stars of the Principality';
+  String get campaignMonacoTitle => 'Mga Bituin ng Prinsipado';
 
   @override
   String get campaignMonacoTwist =>
-      'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles';
+      'Pumalit ang Monaco sa puwesto ng Andorra sa Europa kasama ang anim na bituin ng lokal na club, sa loob ng limang cycle';
 
   @override
   String get campaignMonacoIntro =>
-      'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.';
+      'Dalawang kilometro kuwadrado sa pagitan ng Alps at dagat, isang tanyag na daungan at isang malaking club, pero kailanman ay walang puwesto sa football ng Europa. Ngayon, kinuha ng Monaco ang puwesto ng Andorra at magsisimula sa ika-100. Ginawa ng club ang bahagi nito: anim sa mga bituin nito ang tumanggap ng pasaporte ng Monaco at magsusuot ng pula at puti. Ang iba pa sa squad ay mga tagaroon na halos kapantay ng Luxembourg. Karaniwang koponan ito na may ilang bituin, at hindi habambuhay na bata ang mga bituin. Limang cycle para makarating sa Kampeonato ng Europa, tapos sa Kampeonato ng Mundo, at ipanalo ang isa sa mga ito.';
 
   @override
-  String get campaignMonacoGoal => 'Qualify for a European Championship';
+  String get campaignMonacoGoal => 'Makapasok sa isang Kampeonato ng Europa';
 
   @override
-  String get campaignStars1Monaco => 'Qualify for a European Championship';
+  String get campaignStars1Monaco => 'Makapasok sa isang Kampeonato ng Europa';
 
   @override
-  String get campaignStars2Monaco => 'Qualify for a World Championship';
+  String get campaignStars2Monaco => 'Makapasok sa isang Kampeonato ng Mundo';
 
   @override
   String get campaignStars3Monaco =>
-      'Win the European or the World Championship';
+      'Ipanalo ang Kampeonato ng Europa o ang Kampeonato ng Mundo';
 
   @override
   String get campaignVerdictMonacoWon =>
-      'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.';
+      'Buong gabing bumusina ang mga yate sa daungan. Nanatili hanggang hapunan ang pinakamaliit na bisita sa mesa.';
 
   @override
   String get campaignVerdictMonacoLost =>
-      'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.';
+      'Bumalik na sa club ang mga bituin at tahimik ang daungan. Naroon pa rin ang Bato para sa susunod.';
 
   @override
-  String get campaignHomeOnlyTitle => 'Home Only';
+  String get campaignHomeOnlyTitle => 'Taga-rito Lang';
 
   @override
   String get campaignHomeOnlyTwist =>
-      'Brazil, with players from the Brazilian league only, for two cycles';
+      'Brazil, mga manlalaro lang ng liga ng Brazil, sa loob ng dalawang cycle';
 
   @override
   String get campaignHomeOnlyIntro =>
-      'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.';
+      'Sawa na ang pederasyon sa pambansang koponang sa airport nagkikita. Mula ngayon, ang naglalaro lang sa Brazil ang puwedeng magsuot ng dilaw na jersey. Labas ang mga sikat na pangalan sa Europa, maliban kung uuwi sila, at kapalit nila ang mga lalaking hindi pa naririnig ng mundo. Bantayan din ang mga transfer: mawawala sa squad mo ang manlalarong pipirma sa ibang bansa. Dalawang cycle para ipakitang sapat na ang sariling liga.';
 
   @override
-  String get campaignHomeOnlyGoal => 'Reach a World Championship semi-final';
+  String get campaignHomeOnlyGoal =>
+      'Umabot sa semi-final ng isang Kampeonato ng Mundo';
 
   @override
-  String get campaignStars1HomeOnly => 'Reach a World Championship semi-final';
+  String get campaignStars1HomeOnly =>
+      'Umabot sa semi-final ng isang Kampeonato ng Mundo';
 
   @override
-  String get campaignStars2HomeOnly => 'Win the World Championship';
+  String get campaignStars2HomeOnly => 'Ipanalo ang Kampeonato ng Mundo';
 
   @override
-  String get campaignStars3HomeOnly => 'And win the South America Cup';
+  String get campaignStars3HomeOnly => 'At ipanalo ang Copa ng Timog Amerika';
 
   @override
   String get campaignVerdictHomeOnlyWon =>
-      'Nobody asks for the men in Europe any more. The league at home was enough.';
+      'Wala nang naghahanap sa mga nasa Europa. Sapat na ang sariling liga.';
 
   @override
   String get campaignVerdictHomeOnlyLost =>
-      'The federation has quietly dropped the rule, and the phones in Europe are ringing again.';
+      'Tahimik na inalis ng pederasyon ang patakaran, at tumutunog na naman ang mga telepono sa Europa.';
 
   @override
   String get campaignRuleHomeLeague =>
-      'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.';
+      'Patakaran: mga manlalaro lang ng club sa sariling bansa ang puwedeng piliin, ikaw man o sinumang pumipili para sa iyo. Aalis sa listahan ang pipirma sa ibang bansa, at puwede na ulit ang uuwi.';
 
   @override
   String get callUpsHomeLeague =>
-      'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.';
+      'Sariling liga lang: hindi puwedeng i-call up ang manlalaro ng club sa ibang bansa. Kapag umuwi siya, puwede na siya ulit.';
 }

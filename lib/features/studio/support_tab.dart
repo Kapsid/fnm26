@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -372,7 +373,20 @@ class SupporterTicket extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(seat.toUpperCase(), style: mono9),
+              // A long seat line shrinks too on a narrow phone, so the name
+              // always keeps some room.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(
+                    90,
+                    MediaQuery.sizeOf(context).width - 230,
+                  ),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(seat.toUpperCase(), style: mono9),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),

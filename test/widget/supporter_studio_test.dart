@@ -586,6 +586,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the shop fits 320 px in every language', (tester) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      await tester.pumpWidget(const SizedBox());
+      await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
+        size: const Size(320, 2400),
+        locale: locale,
+      );
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
+  });
+
   testWidgets('every tab is live and listed; Cards opens its own page', (
     tester,
   ) async {

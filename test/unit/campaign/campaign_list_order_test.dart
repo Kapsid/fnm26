@@ -22,6 +22,7 @@ void main() {
       {
         for (final d in Campaigns.all)
           d.id: switch (d.id) {
+            'centenary' || 'monaco' || 'homeOnly' => '1.3.0',
             'bali' || 'kiribati' => '1.2.3',
             'siberia' => '1.2.2',
             _ => '1.2.0',
@@ -36,6 +37,7 @@ void main() {
         if (campaignKind(d) == CampaignGroup.unrecognised) d.id,
     };
     expect(unrecognised, {
+      'monaco',
       'bali',
       'kiribati',
       'siberia',
@@ -47,7 +49,7 @@ void main() {
       'zanzibar',
       'greenland',
     });
-    expect(Campaigns.all.length - unrecognised.length, 7);
+    expect(Campaigns.all.length - unrecognised.length, 9);
   });
 
   test('the Length bands: one cycle, two to ten, longer', () {
@@ -106,7 +108,15 @@ void main() {
       CampaignSort.newest,
       (d) => d.id,
     ).map((e) => e.def.id);
-    expect(sorted.take(4), ['bali', 'kiribati', 'siberia', 'antarctica']);
+    expect(sorted.take(7), [
+      'homeOnly',
+      'monaco',
+      'centenary',
+      'bali',
+      'kiribati',
+      'siberia',
+      'antarctica',
+    ]);
     expect(sorted.last, 'transplant');
   });
 

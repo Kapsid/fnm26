@@ -83,7 +83,7 @@ void main() {
       'yet', (tester) async {
     final save = await seedSave(tester, overrides: free);
     await pumpRoute(tester, save, Routes.campaigns);
-    expect(find.text('17 CAMPAIGNS'), findsOneWidget);
+    expect(find.text('20 CAMPAIGNS'), findsOneWidget);
     expect(find.text('SORT: NEWEST'), findsOneWidget);
     expect(find.byKey(CampaignsScreen.continueKey), findsNothing);
     expect(find.text('NEW · 2'), findsOneWidget);
@@ -108,10 +108,11 @@ void main() {
       find.byKey(CampaignsScreen.sectionKey(CampaignGroup.unrecognised)),
       200,
     );
-    expect(find.text('UNRECOGNISED NATIONS · 8'), findsOneWidget);
-    // The Long Road (1.2.2) heads it, the rest of the catalogue after it,
+    expect(find.text('UNRECOGNISED NATIONS · 9'), findsOneWidget);
+    // Stars of the Principality (1.3.0) heads it, the rest of the catalogue after it,
     // newest first.
     final unrecognised = [
+      'monaco',
       'siberia',
       'antarctica',
       'vatican',
@@ -135,8 +136,10 @@ void main() {
       find.byKey(CampaignsScreen.sectionKey(CampaignGroup.story)),
       200,
     );
-    expect(find.text('REAL NATIONS, SPECIAL STORY · 7'), findsOneWidget);
+    expect(find.text('REAL NATIONS, SPECIAL STORY · 9'), findsOneWidget);
     for (final id in [
+      'homeOnly',
+      'centenary',
       'youngFinns',
       'fallenGiant',
       'guineas',
@@ -182,7 +185,7 @@ void main() {
       findsNothing,
     );
     // Listed with the other unrecognised nations now, at their head.
-    expect(find.text('UNRECOGNISED NATIONS · 9'), findsOneWidget);
+    expect(find.text('UNRECOGNISED NATIONS · 10'), findsOneWidget);
     expect(
       tester.getTopLeft(tile('kiribati')).dy,
       lessThan(tester.getTopLeft(tile('siberia')).dy),
@@ -211,7 +214,7 @@ void main() {
       find.byKey(CampaignsScreen.sectionKey(CampaignGroup.fresh)),
       findsNothing,
     );
-    expect(find.text('UNRECOGNISED NATIONS · 10'), findsOneWidget);
+    expect(find.text('UNRECOGNISED NATIONS · 11'), findsOneWidget);
     expect(find.byKey(CampaignTile.newBadgeKey), findsNothing);
   });
 
@@ -237,12 +240,15 @@ void main() {
     await sortBy(tester, CampaignSort.title);
     expect(find.text('SORT: NAME'), findsOneWidget);
     // Real nations by name: Best of Guineas, Finish the Legacy, Grudge,
-    // Home Soil, The Fallen Giant, The Transplant, Young Finns.
+    // Home Only, Home Soil, The Centenary, The Fallen Giant, The
+    // Transplant, Young Finns.
     final byName = [
       'guineas',
       'legacy',
       'grudge',
+      'homeOnly',
       'homeSoil',
+      'centenary',
       'fallenGiant',
       'transplant',
       'youngFinns',
@@ -257,6 +263,7 @@ void main() {
     // The shortest first, a tie the newest first.
     await expectOrder(tester, [
       'czechoslovakia',
+      'monaco',
       'texas',
       'isleOfMan',
       'zanzibar',
@@ -266,10 +273,12 @@ void main() {
       'vatican',
     ]);
     await expectOrder(tester, [
+      'centenary',
       'homeSoil',
       'legacy',
       'grudge',
       'transplant',
+      'homeOnly',
       'fallenGiant',
       'guineas',
       'youngFinns',
@@ -299,14 +308,20 @@ void main() {
     );
 
     await choose(tester, CampaignFacet.category, CampaignGroup.story);
-    expect(find.text('7 CAMPAIGNS'), findsOneWidget);
+    expect(find.text('9 CAMPAIGNS'), findsOneWidget);
     await choose(tester, CampaignFacet.length, CampaignLength.oneCycle);
     expect(
       shown(),
-      unorderedEquals(['transplant', 'grudge', 'legacy', 'homeSoil']),
+      unorderedEquals([
+        'transplant',
+        'grudge',
+        'legacy',
+        'homeSoil',
+        'centenary',
+      ]),
     );
     await choose(tester, CampaignFacet.difficulty, CampaignDifficulty.medium);
-    expect(shown(), unorderedEquals(['grudge', 'homeSoil']));
+    expect(shown(), unorderedEquals(['grudge', 'homeSoil', 'centenary']));
 
     await choose(tester, CampaignFacet.category, null);
     await choose(tester, CampaignFacet.length, null);
@@ -327,7 +342,7 @@ void main() {
     expect(find.text('7 CAMPAIGNS'), findsOneWidget);
     await choose(tester, CampaignFacet.length, CampaignLength.short);
     // Bali's ten cycles count as short now.
-    expect(find.text('6 CAMPAIGNS'), findsOneWidget);
+    expect(find.text('8 CAMPAIGNS'), findsOneWidget);
     expect(tile('bali'), findsOneWidget);
   });
 
@@ -461,10 +476,10 @@ void main() {
     expect(tile('grudge'), findsNothing);
 
     await filter(CampaignFilter.notPlayed);
+    expect(find.text('18 CAMPAIGNS'), findsOneWidget);
     await tester.scrollUntilVisible(tile('legacy'), 200);
     expect(tile('transplant'), findsNothing);
     expect(tile('grudge'), findsNothing);
-    expect(find.text('15 CAMPAIGNS', skipOffstage: false), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.byKey(CampaignsScreen.facetKey(CampaignFacet.status)),
@@ -486,7 +501,7 @@ void main() {
     await tester.tap(find.byKey(CampaignsScreen.clearKey));
     await tester.pumpAndSettle();
     expect(find.byKey(CampaignsScreen.emptyKey), findsNothing);
-    expect(find.text('17 CAMPAIGNS'), findsOneWidget);
+    expect(find.text('20 CAMPAIGNS'), findsOneWidget);
   });
 
   testWidgets('the info button tells what campaigns are', (tester) async {
