@@ -25,6 +25,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/formation.dart';
+import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_role.dart';
@@ -1880,6 +1881,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       ours: preview.fixture,
       ourNationId: preview.playerNationId,
       group: ref.read(groupBeforeProvider(key)).valueOrNull,
+      order: ref.read(liveTableOrderProvider),
       ourScoreAt: (m) {
         var h = 0;
         var a = 0;
@@ -3069,7 +3071,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   winPoints: ref.watch(liveTableWinPointsProvider),
                   // A friendly cup's table, by its own tiebreakers.
                   order: cupPlan == null
-                      ? null
+                      ? ref.watch(liveTableOrderProvider)
                       : (members, fixtures) => FriendlyTournaments.table(
                           members,
                           fixtures,
@@ -3092,7 +3094,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   code: code,
                   // The tablet's live table is narrow beside the pitch: its
                   // sides by their codes, which always fit.
-                  name: tablet ? code : name,
+                  // A youth group's by the nation alone: all one level.
+                  name: tablet ? code : (id) => matchBareName(l, id, name(id)),
                   highlightId: preview.playerNationId,
                   zones: hostZones != null
                       ? hostZones(t.now)

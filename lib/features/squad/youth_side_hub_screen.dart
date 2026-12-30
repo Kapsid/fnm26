@@ -35,8 +35,12 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 /// [level]'s own hub route for [careerId].
-String youthSideRoute(int careerId, TeamLevel level) =>
-    '${Routes.youthSide}?careerId=$careerId&$teamQueryParam=${level.name}';
+///
+/// The Summer Games' under-23s have no hub of their own: their tournament's
+/// page is where they live.
+String youthSideRoute(int careerId, TeamLevel level) => level == TeamLevel.u23
+    ? '${Routes.summerGames}?careerId=$careerId'
+    : '${Routes.youthSide}?careerId=$careerId&$teamQueryParam=${level.name}';
 
 /// Where a [TeamSwitcher] goes from a youth side's hub: the senior side's
 /// hub, or the other youth side's own.
@@ -509,34 +513,40 @@ class _NextMatchCard extends ConsumerWidget {
           ),
           if (v.pendingToday) ...[
             const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: YouthSideHubScreen.letPlayKey,
-                    onPressed: () => unawaited(letPlay()),
-                    child: Text(
-                      v.setup.hasCoach
-                          ? l.youthLetCoachPlay
-                          : l.youthLetAssistantPlay,
-                      textAlign: TextAlign.center,
-                      maxLines: 2,
+            // Side by side at one height, the words on two lines clear of
+            // the button's edge.
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: YouthSideHubScreen.letPlayKey,
+                      style: youthLetPlayStyle,
+                      onPressed: () => unawaited(letPlay()),
+                      child: Text(
+                        v.setup.hasCoach
+                            ? l.youthLetCoachPlay
+                            : l.youthLetAssistantPlay,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: PrimaryButton(
-                    key: YouthSideHubScreen.playKey,
-                    label: l.tourSharedPlay,
-                    icon: Icons.play_arrow_rounded,
-                    // The pre-match preview, as the hub's main button opens
-                    // it: the same flow as a senior match.
-                    onPressed: () =>
-                        context.go(youthMatchPreviewRoute(careerId, f.id)),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: PrimaryButton(
+                      key: YouthSideHubScreen.playKey,
+                      label: l.tourSharedPlay,
+                      icon: Icons.play_arrow_rounded,
+                      // The pre-match preview, as the hub's main button opens
+                      // it: the same flow as a senior match.
+                      onPressed: () =>
+                          context.go(youthMatchPreviewRoute(careerId, f.id)),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ] else if (!v.nextWaits) ...[
             const SizedBox(height: AppSpacing.sm),

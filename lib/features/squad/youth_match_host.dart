@@ -12,6 +12,7 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_shirt_number_repository.dart';
 import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart'
@@ -31,6 +32,7 @@ import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/classic/classic_match_host.dart'
     show classicLivePlay;
 import 'package:fnm/features/hub/youth_season_service.dart';
+import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/match_preview_host.dart';
 import 'package:fnm/features/match/match_preview_screen.dart';
@@ -41,8 +43,11 @@ import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart'
     show youthEditionLabel, youthStageLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart';
+import 'package:fnm/features/squad/youth_senior_adapter.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
+import 'package:fnm/features/tournaments/zone_legend.dart'
+    show finalsGroupZoneSpec;
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/team_switcher.dart' show teamRoute;
 import 'package:go_router/go_router.dart';
@@ -174,8 +179,8 @@ const int _youthGroundSeats = 8000;
 
 /// The season a taken-over youth match is played in: the youth
 /// championships. Full time records it as the manager's
-/// ([YouthSeasonService.recordPlayed]); the day's other matches and the
-/// group's live table are not shown (the youth hub has them).
+/// ([YouthSeasonService.recordPlayed]); the day's other matches of his group
+/// and its live table come from there too, by the sides' TEAM ids.
 class YouthLiveSeason implements LiveMatchSeason {
   YouthLiveSeason(this._service);
 
@@ -205,14 +210,65 @@ class YouthLiveSeason implements LiveMatchSeason {
   Future<List<SameDayResult>> sameDayResults(
     int careerId,
     Fixture ours,
-  ) async => const [];
+  ) async => [
+    for (final f in await _service.sameDayMatches(careerId, ours.id))
+      SameDayResult.of(youthTeamFixture(careerId, f), _goalsOf(f)),
+  ];
+
+  /// The goals of [f] with a minute each. A youth match between two other
+  /// sides keeps its score alone, so the minutes are drawn here, from the
+  /// match's own id: the same every time it is asked.
+  static List<({int nationId, int playerId, int minute})> _goalsOf(
+    YouthMatch f,
+  ) {
+    final rng = SeededRng.forFixture(0x60A15, f.id);
+    return [
+      for (final (team, goals) in [
+        (f.home, f.homeScore ?? 0),
+        (f.away, f.awayScore ?? 0),
+      ])
+        for (var i = 0; i < goals; i++)
+          (nationId: team, playerId: 0, minute: rng.rangeInt(1, 90)),
+    ];
+  }
 
   @override
   Future<({List<int> members, List<Fixture> before})?> groupBefore(
     int careerId,
     Fixture ours,
-  ) async => null;
+  ) async {
+    final g = await _service.groupBefore(careerId, ours.id);
+    return g == null
+        ? null
+        : (
+            members: g.members,
+            before: [for (final f in g.before) youthTeamFixture(careerId, f)],
+          );
+  }
 }
+
+/// [f] as a senior fixture keyed by the sides' TEAM ids, as the live match
+/// screen knows them ([youthAsFixture] keys it by nation).
+Fixture youthTeamFixture(int careerId, YouthMatch f) => youthAsFixture(
+  f,
+).copyWith(careerId: careerId, homeNationId: f.home, awayNationId: f.away);
+
+/// A youth group in order, as [YouthCompetitions.table] puts it (points,
+/// goal difference, goals): the live table agrees with the tournament's.
+List<GroupStanding> youthLiveOrder(
+  List<int> members,
+  List<Fixture> fixtures,
+) => GroupStanding.table(members, fixtures)
+  ..sort((a, b) {
+    for (final c in [
+      b.points.compareTo(a.points),
+      b.goalDifference.compareTo(a.goalDifference),
+      b.goalsFor.compareTo(a.goalsFor),
+    ]) {
+      if (c != 0) return c;
+    }
+    return a.nationId.compareTo(b.nationId);
+  });
 
 /// No senior achievement is earned in a youth match.
 class _YouthAchievements extends AchievementService {
@@ -232,14 +288,27 @@ List<Override> youthMatchOverrides({
   required int careerId,
   required int teamId,
   required MatchPreview preview,
-  required YouthSeasonService service,
+  required YouthLiveSeason season,
   String? occasion,
+  bool finalsGroup = false,
 }) => [
   matchOccasionLabelProvider.overrideWithValue(occasion),
   matchPreviewProvider(careerId).overrideWith((ref) async => preview),
-  liveMatchSeasonProvider.overrideWithValue(YouthLiveSeason(service)),
-  sameDayResultsProvider.overrideWith((ref, ours) async => const []),
-  groupBeforeProvider.overrideWith((ref, ours) async => null),
+  liveMatchSeasonProvider.overrideWithValue(season),
+  sameDayResultsProvider.overrideWith(
+    (ref, ours) => season.sameDayResults(careerId, ours),
+  ),
+  groupBeforeProvider.overrideWith(
+    (ref, ours) => season.groupBefore(careerId, ours),
+  ),
+  liveTableOrderProvider.overrideWithValue(youthLiveOrder),
+  // Two go through from a finals group; a qualifying group's places hang on
+  // the other groups, so they are left unmarked.
+  liveTableZonesProvider.overrideWithValue(
+    (now) => finalsGroup
+        ? LiveTableZones(direct: 2, zone: finalsGroupZoneSpec)
+        : const LiveTableZones(direct: 0),
+  ),
   matchFullTimeRouteProvider.overrideWithValue(
     (id) => '${Routes.hub}?careerId=$id',
   ),
@@ -257,7 +326,14 @@ typedef YouthMatchRead = T Function<T>(ProviderListenable<T> provider);
 
 /// A youth match of the manager's as the career's match screens play it:
 /// the [preview] and his side's team id.
-typedef YouthMatchLoad = ({MatchPreview preview, int mine, String occasion});
+typedef YouthMatchLoad = ({
+  MatchPreview preview,
+  int mine,
+  String occasion,
+
+  /// Whether it is a match of a finals group.
+  bool finalsGroup,
+});
 
 /// Builds [fixtureId]'s [MatchPreview] as it stands now (his tactic and
 /// eleven read afresh), with each side named as its nation plus the side's
@@ -291,8 +367,18 @@ Future<YouthMatchLoad?> loadYouthMatch(
     for (final n in await read(nationRepositoryProvider).forCareer(careerId))
       n.id: n,
   };
+  // Every side of the stage: the group's live table and the day's other
+  // matches name them too.
+  final teams = {
+    f.home,
+    f.away,
+    for (final m in await read(
+      youthCompetitionRepositoryProvider,
+    ).fixtures(careerId, edition: f.edition))
+      if (m.stage == f.stage) ...[m.home, m.away],
+  };
   final nations = {
-    for (final t in [f.home, f.away])
+    for (final t in teams)
       if (all[TeamId.nationOf(t)] case final n?)
         t: n.copyWith(id: t, name: '${n.name} ${youthTeamLabel(l, t)}'),
   };
@@ -319,6 +405,7 @@ Future<YouthMatchLoad?> loadYouthMatch(
     ),
     mine: mine,
     occasion: youthOccasionLabel(l, f),
+    finalsGroup: f.stage == YouthStage.group,
   );
 }
 
@@ -571,8 +658,9 @@ class _YouthMatchHostState extends ConsumerState<YouthMatchHost> {
         careerId: widget.careerId,
         teamId: loaded.mine,
         preview: loaded.preview,
-        service: service,
+        season: YouthLiveSeason(service),
         occasion: loaded.occasion,
+        finalsGroup: loaded.finalsGroup,
       );
     });
     ref

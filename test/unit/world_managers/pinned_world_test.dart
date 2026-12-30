@@ -10,6 +10,11 @@ import 'package:fnm/features/world_managers/world_manager_providers.dart';
 
 import '../../story/driver.dart';
 
+/// [d]'s day and time as they read on the calendar, whatever the machine's
+/// time zone: the golden was written on one that keeps UTC.
+DateTime _wallClock(DateTime d) =>
+    DateTime.utc(d.year, d.month, d.day, d.hour, d.minute, d.second);
+
 /// The world of seed 42 (England) after its first 120 hub events, pinned
 /// before world managers: with manager style switched off, the world must
 /// stay exactly this. FNM_GOLDEN=1 writes the golden; a plain run compares.
@@ -153,7 +158,7 @@ void main() {
       for (final r in rows)
         [
           r.read<int>('id'),
-          r.read<DateTime>('date').toUtc().toIso8601String(),
+          _wallClock(r.read<DateTime>('date')).toIso8601String(),
           r.read<int>('home_nation_id'),
           r.read<int>('away_nation_id'),
           r.readNullable<int>('home_score'),

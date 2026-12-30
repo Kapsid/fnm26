@@ -8,6 +8,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/domain/services/player/player_lifecycle.dart';
 
 /// The naturalisation scout (1.2.1): no more foreign players offering
 /// themselves at random. Twice a cycle at most the scout brings the manager a
@@ -443,6 +444,45 @@ abstract final class NaturalizationScout {
       out.add(chosen);
       if (_lineOf(chosen) == PositionCategory.goalkeeper) keepers++;
       left.removeWhere((p) => p.id == chosen!.id);
+    }
+    return out;
+  }
+
+  /// How far a stand-in's age and potential may be from the man he replaces
+  /// in [spreadNations].
+  static const int spreadTolerance = 4;
+
+  /// Whether two of [names] come from one nation.
+  static bool sharesNation(List<Player> names) =>
+      {for (final p in names) p.nationId}.length < names.length;
+
+  /// [names] with every second man of a nation replaced, where [pool] has
+  /// one, by his equal from a nation not in the report: the same overall and
+  /// line, age and potential within [spreadTolerance]. Changes where the men
+  /// come from, never how many or how good they are; a man without an equal
+  /// stays.
+  static List<Player> spreadNations(
+    List<Player> names,
+    List<Player> pool,
+    SeededRng rng,
+  ) {
+    int peak(Player p) =>
+        PlayerLifecycle.peakOverall(p.id, p.position, p.attributes, p.age);
+    final out = [...names];
+    for (var i = 1; i < out.length; i++) {
+      final man = out[i];
+      if (!out.take(i).any((o) => o.nationId == man.nationId)) continue;
+      final nations = {for (final o in out) o.nationId};
+      final equals = [
+        for (final p in pool)
+          if (!nations.contains(p.nationId) &&
+              p.overall == man.overall &&
+              _lineOf(p) == _lineOf(man) &&
+              (p.age - man.age).abs() <= spreadTolerance &&
+              (peak(p) - peak(man)).abs() <= spreadTolerance)
+            p,
+      ];
+      if (equals.isNotEmpty) out[i] = equals[rng.nextInt(equals.length)];
     }
     return out;
   }

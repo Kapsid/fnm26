@@ -16,6 +16,7 @@ import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
+import 'package:fnm/domain/services/press/fan_mood.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/host_bid_providers.dart';
@@ -149,6 +150,28 @@ void main() {
           closeTo(r.gate * (1 - StadiumEconomy.matchdayCostShare), 100),
         );
       }
+
+      // A save from before 1.2.0 updated in the middle of its cycle: home
+      // matches were played whose crowds nobody wrote down. That cycle pays
+      // the income it was played for, not nothing, and has no gates to show.
+      await db.customStatement(
+        'DELETE FROM home_attendances WHERE fixture_id = ${rows.first.fixtureId}',
+      );
+      expect(
+        await service.gateBreakdownAt(career.id, career.nationId, 1),
+        isNull,
+      );
+      final parts = await service.incomeParts(career.id, career.nationId, 1);
+      final flat = FanMood.stadiumIncome(
+        estate: parts.estate,
+        grant: parts.grant,
+        mood: parts.mood,
+      );
+      expect(flat, greaterThan(0));
+      expect(
+        await service.incomeAt(career.id, career.nationId, 1),
+        flat,
+      );
     },
     timeout: const Timeout(Duration(minutes: 15)),
   );
