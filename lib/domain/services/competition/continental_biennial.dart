@@ -158,10 +158,11 @@ abstract final class ContinentalBiennial {
   }
 
   /// Whether North America's edition 0 of [cycle] is filled from the
-  /// pre-start Nations Cup ([naPreStartLeagueA]): cycle 0's, as no Nations
-  /// Cup is played in the game before it (the cycle's only one is the
-  /// autumn of W-2, the owner's call in `Calendar2.twoEditions`). From
-  /// cycle 1 on the previous Nations Cup is the last cycle's.
+  /// pre-start Nations Cup ([naPreStartLeagueA]): cycle 0's, where the
+  /// cycle's only Nations Cup is the autumn of W-2's. Not asked in a cycle
+  /// that plays two (`Calendar2.northAmericaTwiceKind`): its own first one
+  /// fills the cup. From cycle 1 on the previous Nations Cup is the last
+  /// cycle's.
   static bool naSeededAtStart(int cycle) => cycle == 0;
 
   /// North America's edition 0 under the older rule (a save whose field
