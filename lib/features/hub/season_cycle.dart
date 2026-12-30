@@ -13,6 +13,10 @@ part of 'hub_providers.dart';
 /// Cup (see `_ladderAfterFirstEdition`), so it moves once.
 const String ncFirstLadderKind = 'ncLadder:e0';
 
+/// And one whose North America ladder has (see
+/// `_naLadderAfterFirstEdition`).
+const String naNcFirstLadderKind = 'ncLadder:na:e0';
+
 /// Mark a calendar2 cycle's lazy draws as made (see `_calendar2Draws`), so
 /// each is made once whatever the world it finds.
 const String _cal2EuroQualKind = 'cal2:euroQual';
@@ -362,7 +366,8 @@ extension SeasonCycle on SeasonService {
   ///   with the second edition's draw, [_ladderAfterFirstEdition]), the Finals
   ///   Four's sides into groups that leave June free. December at the latest.
   /// * July after the first edition's Finals Four, once it is crowned:
-  ///   Europe's second edition is drawn on the ladder it left.
+  ///   Europe's second edition is drawn on the ladder it left; and North
+  ///   America's, where it has two, once that summer's championship is won.
   /// * The Copa won: CONMEBOL's qualifying league, from September.
   /// * Europe's second league phase played out: every other confederation's
   ///   World Championship qualifying, the second Finals Four's sides into
@@ -427,65 +432,15 @@ extension SeasonCycle on SeasonService {
       await _comp.markDrawWatched(careerId, cycle, _cal2EuroQualKind);
     }
 
-    // 2. Europe's second edition, on the ladder the first one left.
-    if (europeCup != null &&
-        await _comp.hasTournament(
-          careerId,
-          CompetitionKind.nationsLeague,
-          confederation: europe,
-          edition: Calendar2.firstEdition,
-        ) &&
-        !await _comp.hasTournament(
-          careerId,
-          CompetitionKind.nationsLeague,
-          confederation: europe,
-          edition: Calendar2.secondEdition,
-        )) {
-      final crowned = await _comp.hasHonour(
-        careerId,
-        europeCup.name,
-        Calendar2.nationsCupHonourYear(
-          wcYear,
-          europe,
-          Calendar2.firstEdition,
-          calendar2: true,
-        ),
+    // 2. The second edition of every cup played twice, on the ladder the
+    //    first one left.
+    for (final conf in await Calendar2.twiceIn(_comp, careerId, cycle)) {
+      await _drawSecondNationsCup(
+        career,
+        conf,
+        wcYear: wcYear,
+        baseline: baseline,
       );
-      // Not the day the first is crowned: every screen that reads "the cup"
-      // reads the latest edition, and the final's own results are still
-      // being shown then. From July, once the first is settled (or, should
-      // it never be, from January).
-      if (!today.isBefore(Calendar2.secondEditionDue(wcYear)) &&
-          (crowned || !today.isBefore(Calendar2.secondEditionLatest(wcYear)))) {
-        // A first edition that never finished still moves its ladder.
-        await _ladderAfterFirstEdition(careerId, cycle, force: true);
-        await CareerService.buildNationsCup(
-          comp: _comp,
-          nations: (await _nationsById(careerId)).values.toList(),
-          careerId: careerId,
-          rngSeed: career.rngSeed,
-          cycle: cycle,
-          confederation: europe,
-          leagueYear: Calendar2.nationsCupLeagueYear(
-            wcYear,
-            europe,
-            Calendar2.secondEdition,
-            calendar2: true,
-          ),
-          rankById: await baseline(),
-          nationsCupTiers: await _careers.nationsCupTiers(careerId),
-          edition: Calendar2.secondEdition,
-        );
-        // Both editions share the one ceremony key: the first's is long
-        // watched and every match of it played, so it is cleared for the
-        // second's draw to be offered in its turn. Only for a manager in
-        // Europe: the key is that of HIS cup, and lifted for anybody else it
-        // hid a one-edition cup he had already seen drawn (North America's,
-        // Africa's) and offered him the very same draw again.
-        if (await _managerConfederation(careerId) == europe) {
-          await _comp.unmarkDrawWatched(careerId, cycle, nationsCupDrawKind);
-        }
-      }
     }
 
     // 3. CONMEBOL's qualifying league, the day the Copa is won. A cycle
@@ -592,6 +547,89 @@ extension SeasonCycle on SeasonService {
         );
         await _comp.markDrawWatched(careerId, cycle, _cal2WcQualKind);
       }
+    }
+  }
+
+  /// Draws [conf]'s second Nations Cup of the cycle, on the ladder the first
+  /// one left, once it is due (see [Calendar2.secondEditionDue]).
+  Future<void> _drawSecondNationsCup(
+    Career career,
+    Confederation conf, {
+    required int wcYear,
+    required Future<Map<int, int>?> Function() baseline,
+  }) async {
+    const kind = CompetitionKind.nationsLeague;
+    const na = Confederation.northAmerica;
+    const first = Calendar2.firstEdition;
+    const second = Calendar2.secondEdition;
+    final careerId = career.id;
+    final cycle = career.cyclePointer;
+    final today = career.inGameDate;
+    final cup = NationsCups.forConfederation(conf);
+    if (cup == null) return;
+    // North America's ladder moves the day its league phase is over (no
+    // play-offs to wait for); Europe's in step 1 above.
+    if (conf == na) await _naLadderAfterFirstEdition(careerId, cycle);
+    Future<bool> drawn(int edition) => _comp.hasTournament(
+      careerId,
+      kind,
+      confederation: conf,
+      edition: edition,
+    );
+    if (!await drawn(first) || await drawn(second)) return;
+    final twice = await Calendar2.twiceIn(_comp, careerId, cycle);
+    final crowned = await _comp.hasHonour(
+      careerId,
+      cup.name,
+      Calendar2.nationsCupHonourYear(wcYear, conf, first, twice: twice),
+    );
+    // Not the day the first is crowned: every screen that reads "the cup"
+    // reads the latest edition, and the final's own results are still being
+    // shown then. From July, once the first is settled (or, should it never
+    // be, from January). North America's waits for its championship of that
+    // summer too, whose results its pots are read off.
+    final settled =
+        crowned &&
+        (conf != na ||
+            await _comp.hasHonour(
+              careerId,
+              ContinentalCups.byConfederation[na]!.name,
+              ContinentalBiennial.finalsYear(na, wcYear, 0, biennial: true),
+            ));
+    if (today.isBefore(Calendar2.secondEditionDue(wcYear)) ||
+        (!settled && today.isBefore(Calendar2.secondEditionLatest(wcYear)))) {
+      return;
+    }
+    // A first edition that never finished still moves its ladder.
+    if (conf == na) {
+      await _naLadderAfterFirstEdition(careerId, cycle, force: true);
+    } else {
+      await _ladderAfterFirstEdition(careerId, cycle, force: true);
+    }
+    await CareerService.buildNationsCup(
+      comp: _comp,
+      nations: (await _nationsById(careerId)).values.toList(),
+      careerId: careerId,
+      rngSeed: career.rngSeed,
+      cycle: cycle,
+      confederation: conf,
+      leagueYear: Calendar2.nationsCupLeagueYear(
+        wcYear,
+        conf,
+        second,
+        twice: twice,
+      ),
+      rankById: await baseline(),
+      nationsCupTiers: await _careers.nationsCupTiers(careerId),
+      edition: second,
+    );
+    // Both editions share the one ceremony key: the first's is long watched
+    // and every match of it played, so it is cleared for the second's draw to
+    // be offered in its turn. Only for a manager of this confederation: the
+    // key is that of HIS cup, and lifted for anybody else it hid a cup he had
+    // already seen drawn and offered him the very same draw again.
+    if (await _managerConfederation(careerId) == conf) {
+      await _comp.unmarkDrawWatched(careerId, cycle, nationsCupDrawKind);
     }
   }
 
@@ -813,6 +851,53 @@ extension SeasonCycle on SeasonService {
     await _comp.markDrawWatched(careerId, cycle, ncFirstLadderKind);
   }
 
+  /// Moves North America's ladder on its first edition's tables (see
+  /// [NaNationsCup.promoteRelegate]), once, when its league phase is played
+  /// out, or as it stands when [force]d (its second edition is due).
+  Future<void> _naLadderAfterFirstEdition(
+    int careerId,
+    int cycle, {
+    bool force = false,
+  }) async {
+    if (await _comp.hasWatchedDraw(careerId, cycle, naNcFirstLadderKind)) {
+      return;
+    }
+    const na = Confederation.northAmerica;
+    const first = Calendar2.firstEdition;
+    final tables = [
+      for (final t in await _comp.tournamentGroupTables(
+        careerId,
+        CompetitionKind.nationsLeague,
+        confederation: na,
+        edition: first,
+      ))
+        (name: t.name, standings: t.standings),
+    ];
+    if (tables.isEmpty) return;
+    if (!force &&
+        !tables.every((t) => NaNationsCup.isComplete(t.name, t.standings))) {
+      return;
+    }
+    final before = await _careers.nationsCupTiers(careerId);
+    final played = {
+      ...before,
+      ...NaNationsCup.ladderOfDraw(
+        tables,
+        await NaNationsCup.drawSeeds(_comp, careerId, cycle, first),
+      ),
+    };
+    final after = NaNationsCup.promoteRelegate(played, tables);
+    await _careers.setNationsCupTiers(careerId, after);
+    await _fileLadderMove(
+      careerId,
+      cup: NationsCups.northAmerica,
+      before: played,
+      after: after,
+      dedupKey: 'ncmove:$cycle:$first',
+    );
+    await _comp.markDrawWatched(careerId, cycle, naNcFirstLadderKind);
+  }
+
   /// The manager's nation moved up or down its Nations Cup ladder (a
   /// calendar2 cycle): one message, the promotion with its bonus (see
   /// `FederationFinance.ncPromotionBonus`).
@@ -953,19 +1038,23 @@ extension SeasonCycle on SeasonService {
     // A save that filed a first edition under its league year has it moved
     // to its final's year before anything asks whether it is decided.
     await Calendar2.healFirstEditionHonourYears(_comp, careerId);
-    final cal2 = await isCalendar2(_comp, careerId, career.cyclePointer);
+    final twice = await Calendar2.twiceIn(
+      _comp,
+      careerId,
+      career.cyclePointer,
+    );
     final mine = await _managerConfederation(careerId);
     final order = [
       if (mine != null && NationsCups.forConfederation(mine) != null) mine,
       for (final conf in NationsCups.confederations)
         if (conf != mine) conf,
     ];
-    // A calendar2 cycle holds two of Europe's cups: each is progressed on its
-    // own, named by its edition.
+    // A cycle may hold two of a confederation's cups: each is progressed on
+    // its own, named by its edition.
     for (final conf in order) {
-      for (final edition in Calendar2.editionsOf(conf, calendar2: cal2)) {
-        await _progressNationsCupFor(careerId, conf, edition, calendar2: cal2);
-        await _progressNcPlayoffs(careerId, conf, edition, calendar2: cal2);
+      for (final edition in Calendar2.editionsOf(conf, twice: twice)) {
+        await _progressNationsCupFor(careerId, conf, edition, twice: twice);
+        await _progressNcPlayoffs(careerId, conf, edition, twice: twice);
       }
     }
   }
@@ -977,7 +1066,7 @@ extension SeasonCycle on SeasonService {
     int careerId,
     Confederation conf,
     int edition, {
-    required bool calendar2,
+    required Set<Confederation> twice,
   }) async {
     const kind = CompetitionKind.nationsLeague;
     final cup = NationsCups.forConfederation(conf);
@@ -991,7 +1080,7 @@ extension SeasonCycle on SeasonService {
       wcYear,
       conf,
       edition,
-      calendar2: calendar2,
+      twice: twice,
     );
     // North America's cup on the real 2026-27 shape (see NaNationsCup): its
     // League B and League C Finals are filed after the title, so it is
@@ -1012,7 +1101,7 @@ extension SeasonCycle on SeasonService {
           wcYear,
           conf,
           edition,
-          calendar2: calendar2,
+          twice: twice,
         ),
       );
       return;
@@ -1040,7 +1129,7 @@ extension SeasonCycle on SeasonService {
             wcYear,
             conf,
             edition,
-            calendar2: calendar2,
+            twice: twice,
           ),
         );
       case NationsCupFormat.zones:

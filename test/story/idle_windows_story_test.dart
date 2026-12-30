@@ -89,12 +89,11 @@ void main() {
                   ))
               .valueOrNull!;
       final plan = await c.read(friendliesPlanProvider(career.id).future);
-      // The rest of 2026 and the spring; June is the championship's.
-      expect(plan!.windows.take(5), [
+      // The first autumn, but for the Nations Cup's quarter-finals in
+      // November; March is its Finals' and June the championship's.
+      expect(plan!.windows.take(3), [
         DateTime(2026, 9, 14),
         DateTime(2026, 10, 14),
-        DateTime(2026, 11, 14),
-        DateTime(2027, 3, 14),
         DateTime(2027, 9, 14),
       ]);
       // ...and the hub asks before the clock moves.
@@ -111,6 +110,9 @@ void main() {
 
   test('Canada has a match in every window to autumn 2028', () async {
     final m = await play('CAN', DateTime(2028, 10, 31));
+    // The quarter-finals of the 2026-27 Nations Cup (1.3).
+    expect(m.competitive, contains('2026-11'));
+    expect(m.friendly, isNot(contains('2026-11')));
     expect(
       {...m.competitive, ...m.friendly},
       {

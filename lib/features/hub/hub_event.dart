@@ -1518,9 +1518,16 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       // groups on the real region's shape (see NaCupQualifying), so a side
       // straight in to it, or left out of it, has the Nations Cup as its next
       // match on the cycle's first day, two years ahead. The draw waits for
-      // that championship to be drawn, as everybody else's does.
+      // that championship to be drawn, as everybody else's does. Not in a
+      // cycle that opens with a Nations Cup of its own: that cup comes
+      // first, and fills the championship.
       final naCupUpcoming =
           playerConf == Confederation.northAmerica &&
+          !(await Calendar2.twiceIn(
+            comp,
+            careerId,
+            cycle,
+          )).contains(playerConf) &&
           !await comp.hasTournament(
             careerId,
             CompetitionKind.continentalFinals,
@@ -1584,13 +1591,19 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
               confederation: playerConf,
             ) ||
             // North America's preliminary round (see NaCupQualifying),
-            // drawn with the cycle: its campaign is open.
+            // drawn with the cycle, or the Nations Cup that fills its first
+            // championship: its campaign is open.
             (playerConf == Confederation.northAmerica &&
-                await comp.hasTournament(
-                  careerId,
-                  CompetitionKind.continentalPlayoff,
-                  confederation: playerConf,
-                )) ||
+                (await comp.hasTournament(
+                      careerId,
+                      CompetitionKind.continentalPlayoff,
+                      confederation: playerConf,
+                    ) ||
+                    (await Calendar2.twiceIn(
+                      comp,
+                      careerId,
+                      cycle,
+                    )).contains(playerConf))) ||
             (playerConf == Confederation.asia &&
                 await AfcQualifying.isOn(comp, careerId, cycle)));
     // The South America Cup's host sees its own ceremony at 2a-s.

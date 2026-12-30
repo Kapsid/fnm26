@@ -369,6 +369,11 @@ class StoryDriver {
     /// every new career.
     bool naCupQualifying = true,
 
+    /// North America's Nations Cup every two years
+    /// (`Calendar2.northAmericaTwiceKind`) from cycle 0, with
+    /// [naCupQualifying]. Off by default, as [afcQualifying].
+    bool naCupTwice = false,
+
     /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
     /// Off by default, as [continentalBiennial].
     bool afcQualifying = false,
@@ -407,6 +412,7 @@ class StoryDriver {
                   euro28: euro28,
                   continentalBiennial: continentalBiennial,
                   naCupQualifying: naCupQualifying,
+                  naCupTwice: naCupTwice,
                   afcQualifying: afcQualifying,
                   southAmericaEarly: southAmericaEarly,
                   saCupLate: saCupLate,

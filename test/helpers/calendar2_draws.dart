@@ -63,7 +63,7 @@ Future<void> drawSecondNationsCupNow(ProviderContainer c, int careerId) async {
       wcYear,
       europe,
       Calendar2.secondEdition,
-      calendar2: true,
+      twice: Calendar2.europeTwice,
     ),
     nationsCupTiers: await c
         .read(careerRepositoryProvider)

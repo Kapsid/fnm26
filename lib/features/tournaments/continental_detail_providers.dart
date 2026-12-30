@@ -47,11 +47,12 @@ typedef ContinentalKey = ({int careerId, Confederation confederation});
 
 /// North America's championship qualifying on the real region's shape (see
 /// [NaCupQualifying]) for the edition on screen: the Nations Cup's
-/// quarter-finals that fill it (both legs; none for the first edition,
-/// filled from the previous Nations Cup), and its preliminary round (both
-/// legs; none until set).
+/// quarter-finals that fill it (both legs; none for a first edition filled
+/// from the last cycle's Nations Cup, [fromPrevious]), and its preliminary
+/// round (both legs; none until set).
 typedef NaCupQualView = ({
   int edition,
+  bool fromPrevious,
   List<Fixture> quarterFinals,
   List<Fixture> prelims,
 });
@@ -1091,6 +1092,11 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
       ? edition.edition
       : null;
   // The real region's shape (see NaCupQualifying): its ties on screen.
+  final naTwice = await Calendar2.twiceIn(
+    comp,
+    key.careerId,
+    career.cyclePointer,
+  );
   NaCupQualView? naCup;
   if (naEdition != null &&
       await NaCupQualifying.isOn(
@@ -1104,9 +1110,14 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
       return d != 0 ? d : a.id.compareTo(b.id);
     }
 
+    // Which of the cycle's Nations Cups fills it: its own, where the cycle
+    // plays two; the only one fills the second, the last cycle's the first.
+    final twice = naTwice.contains(Confederation.northAmerica);
+    final fromPrevious = naEdition == 0 && !twice;
     naCup = (
       edition: naEdition,
-      quarterFinals: naEdition == 0
+      fromPrevious: fromPrevious,
+      quarterFinals: fromPrevious
           ? const <Fixture>[]
           : ([
               for (final r in const [
@@ -1118,6 +1129,7 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
                   r,
                   kind: CompetitionKind.nationsLeague,
                   confederation: Confederation.northAmerica,
+                  edition: twice ? naEdition : null,
                 ),
             ]..sort(byDate)),
       prelims: (await CareerService.naCupPrelimLegs(
@@ -1312,8 +1324,8 @@ continentalDetailProvider = FutureProvider.autoDispose.family<ContinentalData?, 
     naLeagueYear: Calendar2.nationsCupLeagueYear(
       CareerService.worldCupYear(career.cyclePointer),
       Confederation.northAmerica,
-      Calendar2.firstEdition,
-      calendar2: true,
+      Calendar2.gradedEdition(Confederation.northAmerica, twice: naTwice),
+      twice: naTwice,
     ),
     playoffCourse: playoffCourse,
     ncQueue: ncQueue,
