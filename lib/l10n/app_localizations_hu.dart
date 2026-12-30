@@ -25132,384 +25132,383 @@ class AppLocalizationsHu extends AppLocalizations {
   String get multiplayerPlaySolo => 'Egyedül játszom';
 
   @override
-  String get onlineOffline => 'You are offline';
+  String get onlineOffline => 'Nincs kapcsolat';
 
   @override
   String get onlineOfflineNote =>
-      'Check your internet connection and try again.';
+      'Ellenőrizd az internetkapcsolatot, és próbáld újra.';
 
   @override
   String get onlineMaintenanceNote =>
-      'The server is under maintenance. Try again later.';
+      'A szerver karbantartás alatt áll. Próbáld újra később.';
 
   @override
-  String get onlineUpdate => 'Update the game';
+  String get onlineUpdate => 'Frissítsd a játékot';
 
   @override
-  String get onlineUpdateNote => 'Playing online needs the latest version.';
+  String get onlineUpdateNote => 'Az online játékhoz a legújabb verzió kell.';
 
   @override
-  String get onlineErrorNote => 'Something went wrong. Try again.';
+  String get onlineErrorNote => 'Valami hiba történt. Próbáld újra.';
 
   @override
-  String get onlineNickname => 'Nickname';
+  String get onlineNickname => 'Becenév';
 
   @override
-  String get onlineNicknameHint => '3 to 16 characters';
+  String get onlineNicknameHint => '3–16 karakter';
 
   @override
   String get onlineNicknameCharacters =>
-      'Use letters, numbers, spaces, dots, dashes and underscores.';
+      'Betűket, számokat, szóközt, pontot, kötőjelet és aláhúzást használhatsz.';
 
   @override
-  String get onlineNicknameRefused => 'This name cannot be used.';
+  String get onlineNicknameRefused => 'Ez a név nem használható.';
 
   @override
-  String get onlineNicknameTaken => 'This nickname is taken.';
+  String get onlineNicknameTaken => 'Ez a becenév foglalt.';
 
   @override
-  String get onlineNicknameFree => 'This nickname is free.';
+  String get onlineNicknameFree => 'Ez a becenév szabad.';
 
   @override
-  String get onlineFlag => 'Flag';
+  String get onlineFlag => 'Zászló';
 
   @override
-  String get onlineFlagPick => 'Choose a flag';
+  String get onlineFlagPick => 'Zászló kiválasztása';
 
   @override
   String get onlineFlagNote =>
-      'The flag does not decide which teams you can manage.';
+      'A zászló nem határozza meg, mely csapatokat irányíthatod.';
 
   @override
-  String get onlineProfileCreate => 'Create profile';
+  String get onlineProfileCreate => 'Profil létrehozása';
 
   @override
-  String get onlineProfileEdit => 'Edit profile';
+  String get onlineProfileEdit => 'Profil szerkesztése';
 
   @override
-  String get onlineProfileSave => 'Save profile';
+  String get onlineProfileSave => 'Profil mentése';
 
   @override
   String get onlineProfileNoPassword =>
-      'No email and no password. The profile stays on this device.';
+      'Nincs e-mail és jelszó. A profil ezen az eszközön marad.';
 
   @override
   String get onlineProfileWhy =>
-      'Other players will know you by your nickname and flag. You need them to play online.';
+      'A többi játékos a beceneved és a zászlód alapján ismer meg. Ezek kellenek az online játékhoz.';
 
   @override
-  String get onlineProfilePreview => 'This is how others see you';
+  String get onlineProfilePreview => 'Így látnak mások';
 
   @override
-  String get onlineProfileMine => 'My profile';
+  String get onlineProfileMine => 'Saját profil';
 
   @override
-  String get onlineProfileOther => 'Player profile';
+  String get onlineProfileOther => 'Játékos profilja';
 
   @override
-  String get onlineProfileDelete => 'Delete profile';
+  String get onlineProfileDelete => 'Profil törlése';
 
   @override
-  String get onlineProfileDeleteNote => 'Removes everything from the server';
+  String get onlineProfileDeleteNote => 'Mindent eltávolít a szerverről';
 
   @override
   String get onlineProfileDeleteBody =>
-      'Your nickname, results and records will be deleted for good and you will leave all rooms. Your careers on this device stay.';
+      'A beceneved, az eredményeid és a mérlegeid végleg törlődnek, és minden szobából kilépsz. Az eszközön lévő karriereid megmaradnak.';
 
   @override
-  String get onlineDeletedPlayer => 'Deleted player';
+  String get onlineDeletedPlayer => 'Törölt játékos';
 
   @override
   String onlineSince(String date) {
-    return 'Playing since $date';
+    return 'Játszik azóta: $date';
   }
 
   @override
   String onlineOpponents(int count) {
-    return 'Opponents: $count';
+    return 'Ellenfelek: $count';
   }
 
   @override
   String onlineBestRank(int rank) {
-    return 'Best place: $rank';
+    return 'Legjobb helyezés: $rank';
   }
 
   @override
-  String get onlineDefeats => 'Defeats';
+  String get onlineDefeats => 'Vereségek';
 
   @override
-  String get onlineAgainstYou => 'Against you';
+  String get onlineAgainstYou => 'Ellened';
 
   @override
-  String get onlineRecordsEmpty => 'You have not played another player yet.';
+  String get onlineRecordsEmpty => 'Még nem játszottál más játékossal.';
 
   @override
-  String get onlineBlock => 'Block';
+  String get onlineBlock => 'Tiltás';
 
   @override
-  String get onlineUnblock => 'Unblock';
+  String get onlineUnblock => 'Tiltás feloldása';
 
   @override
-  String get onlineBlocked => 'Blocked players';
+  String get onlineBlocked => 'Letiltott játékosok';
 
   @override
-  String get onlineBlockedNote => 'They cannot invite you';
+  String get onlineBlockedNote => 'Nem hívhatnak meg';
 
   @override
-  String get onlineBlockedEmpty => 'You have not blocked anyone.';
+  String get onlineBlockedEmpty => 'Senkit sem tiltottál le.';
 
   @override
-  String get onlineReport => 'Report';
+  String get onlineReport => 'Jelentés';
 
   @override
-  String get onlineReported => 'Thank you, we will look into it.';
+  String get onlineReported => 'Köszönjük, megnézzük.';
 
   @override
-  String get onlineReportNickname => 'Offensive nickname';
+  String get onlineReportNickname => 'Sértő becenév';
 
   @override
-  String get onlineReportDatabase => 'Offensive database';
+  String get onlineReportDatabase => 'Sértő adatbázis';
 
   @override
-  String get onlineReportBehaviour => 'Unfair play';
+  String get onlineReportBehaviour => 'Sportszerűtlen játék';
 
   @override
-  String get onlineBoard => 'Leaderboard';
+  String get onlineBoard => 'Ranglista';
 
   @override
-  String get onlineBoardMates => 'My opponents';
+  String get onlineBoardMates => 'Ellenfeleim';
 
   @override
-  String get onlineBoardEmpty => 'Nobody has a result yet.';
+  String get onlineBoardEmpty => 'Még senkinek nincs eredménye.';
 
   @override
   String get onlineBoardTies =>
-      'Equal points: fewer matches played wins, then the earlier result.';
+      'Pontegyenlőségnél a kevesebb lejátszott meccs, majd a korábbi eredmény dönt.';
 
   @override
   String onlineBoardPlayers(int count) {
-    return 'Players: $count';
+    return 'Játékosok: $count';
   }
 
   @override
   String onlineHoursShort(int hours) {
-    return '$hours h';
+    return '$hours óra';
   }
 
   @override
   String onlineMinutesShort(int minutes) {
-    return '$minutes min';
+    return '$minutes perc';
   }
 
   @override
-  String get onlineClassicCup => 'Classic Cup';
+  String get onlineClassicCup => 'Klasszikus torna';
 
   @override
-  String get onlineRooms => 'Rooms';
+  String get onlineRooms => 'Szobák';
 
   @override
-  String get onlineRoomsEmpty => 'You are not in any other room.';
+  String get onlineRoomsEmpty => 'Nem vagy más szobában.';
 
   @override
-  String get onlineRoomsFull => 'You are already in 5 rooms.';
+  String get onlineRoomsFull => 'Már 5 szobában vagy.';
 
   @override
-  String get onlineRoomNew => 'New room';
+  String get onlineRoomNew => 'Új szoba';
 
   @override
-  String get onlineRoomCreate => 'Create room';
+  String get onlineRoomCreate => 'Szoba létrehozása';
 
   @override
-  String get onlineRoomCode => 'Room code';
+  String get onlineRoomCode => 'Szobakód';
 
   @override
-  String get onlineRoomOver => 'Finished';
+  String get onlineRoomOver => 'Befejezve';
 
   @override
-  String get onlineEnterCode => 'Enter code';
+  String get onlineEnterCode => 'Kód megadása';
 
   @override
-  String get onlineJoin => 'Join';
+  String get onlineJoin => 'Csatlakozás';
 
   @override
   String onlineShareCode(String code) {
-    return 'Join my room in FNM. Code: $code';
+    return 'Gyere a szobámba az FNM-ben. Kód: $code';
   }
 
   @override
-  String get onlineNoRoom => 'There is no room with this code.';
+  String get onlineNoRoom => 'Nincs szoba ezzel a kóddal.';
 
   @override
-  String get onlineRoomFull => 'The room is full.';
+  String get onlineRoomFull => 'A szoba megtelt.';
 
   @override
-  String get onlineAlreadyStarted => 'This room has already started.';
+  String get onlineAlreadyStarted => 'Ez a szoba már elindult.';
 
   @override
-  String get onlineRoomOlder =>
-      'This room runs on another version of the game.';
+  String get onlineRoomOlder => 'Ez a szoba a játék másik verzióját használja.';
 
   @override
-  String get onlineTeamTaken => 'Another player has this team.';
+  String get onlineTeamTaken => 'Ez a csapat már másé.';
 
   @override
-  String get onlineNoPlayer => 'There is no player with this nickname.';
+  String get onlineNoPlayer => 'Nincs játékos ezzel a becenévvel.';
 
   @override
-  String get onlineAlreadyIn => 'This player is already in the room.';
+  String get onlineAlreadyIn => 'Ez a játékos már a szobában van.';
 
   @override
-  String get onlineNoInvite => 'This invitation is no longer valid.';
+  String get onlineNoInvite => 'Ez a meghívó már nem érvényes.';
 
   @override
-  String get onlineYourTurn => 'You are on turn';
+  String get onlineYourTurn => 'Te jössz';
 
   @override
   String onlinePlaying(String player) {
-    return '$player is on turn';
+    return 'Most jön: $player';
   }
 
   @override
-  String get onlineSending => 'Sending the result';
+  String get onlineSending => 'Eredmény küldése';
 
   @override
   String onlinePlayersOf(int count, int size) {
-    return '$count of $size players';
+    return '$count / $size játékos';
   }
 
   @override
-  String get onlineTeams => 'Teams';
+  String get onlineTeams => 'Csapatok';
 
   @override
-  String get onlineTeamsOwn => 'Own choice';
+  String get onlineTeamsOwn => 'Saját választás';
 
   @override
-  String get onlineTeamsRandom => 'Random';
+  String get onlineTeamsRandom => 'Véletlen';
 
   @override
-  String get onlineTurnLimit => 'Turn limit';
+  String get onlineTurnLimit => 'Időkorlát körönként';
 
   @override
-  String get onlineNoLimit => 'None';
+  String get onlineNoLimit => 'Nincs';
 
   @override
-  String get onlineExpiry => 'When time runs out';
+  String get onlineExpiry => 'Ha lejár az idő';
 
   @override
-  String get onlineExpiryAssistant => 'Assistant plays';
+  String get onlineExpiryAssistant => 'A segéd játszik';
 
   @override
-  String get onlineExpiryForfeit => '0:3 defeat';
+  String get onlineExpiryForfeit => '0:3-as vereség';
 
   @override
-  String get onlineDatabase => 'Database';
+  String get onlineDatabase => 'Adatbázis';
 
   @override
-  String get onlineHost => 'Host';
+  String get onlineHost => 'Házigazda';
 
   @override
-  String get onlinePickTeam => 'Choose a team';
+  String get onlinePickTeam => 'Válassz csapatot';
 
   @override
-  String get onlineChoosing => 'Choosing a team';
+  String get onlineChoosing => 'Csapatot választ';
 
   @override
-  String get onlineInvite => 'Invite';
+  String get onlineInvite => 'Meghívás';
 
   @override
-  String get onlineInvitePlayer => 'Invite a player';
+  String get onlineInvitePlayer => 'Játékos meghívása';
 
   @override
-  String get onlineInvited => 'Invitation sent.';
+  String get onlineInvited => 'Meghívó elküldve.';
 
   @override
-  String get onlineDrawTeams => 'Random teams for everyone';
+  String get onlineDrawTeams => 'Véletlen csapat mindenkinek';
 
   @override
-  String get onlineRedraw => 'Draw again';
+  String get onlineRedraw => 'Új sorsolás';
 
   @override
-  String get onlineTeamsBack => 'Let everyone choose';
+  String get onlineTeamsBack => 'Mindenki maga választ';
 
   @override
-  String get onlineReady => 'I am ready';
+  String get onlineReady => 'Kész vagyok';
 
   @override
-  String get onlineNotReady => 'Not ready yet';
+  String get onlineNotReady => 'Még nem';
 
   @override
-  String get onlineStart => 'Start the cup';
+  String get onlineStart => 'Torna indítása';
 
   @override
   String get onlineStartWhenReady =>
-      'The cup can start once everyone is ready.';
+      'A torna akkor indulhat, ha mindenki kész.';
 
   @override
-  String get onlineEveryoneReady => 'Everyone is ready.';
+  String get onlineEveryoneReady => 'Mindenki kész.';
 
   @override
-  String get onlineHostStarts => 'Everyone is ready. Waiting for the host.';
+  String get onlineHostStarts => 'Mindenki kész. Várunk a házigazdára.';
 
   @override
-  String get onlineLeave => 'Leave the room';
+  String get onlineLeave => 'Kilépés a szobából';
 
   @override
   String get onlineLeaveBody =>
-      'Your team will be taken over by the assistant. You cannot come back.';
+      'A csapatodat a segéd veszi át. Nem térhetsz vissza.';
 
   @override
-  String get onlineManagers => 'Managers';
+  String get onlineManagers => 'Szövetségi kapitányok';
 
   @override
-  String get onlineOut => 'Out';
+  String get onlineOut => 'Kiesett';
 
   @override
-  String get onlineLastMatches => 'Last matches';
+  String get onlineLastMatches => 'Legutóbbi meccsek';
 
   @override
-  String get onlineByAssistant => 'played by the assistant';
+  String get onlineByAssistant => 'a segéd játszotta';
 
   @override
-  String get onlineByForfeit => 'time ran out';
+  String get onlineByForfeit => 'lejárt az idő';
 
   @override
-  String get onlineInvites => 'Invitations';
+  String get onlineInvites => 'Meghívók';
 
   @override
   String onlineInvitesCount(int count) {
-    return 'Invitations: $count';
+    return 'Meghívók: $count';
   }
 
   @override
-  String get onlineInvitesEmpty => 'No invitations.';
+  String get onlineInvitesEmpty => 'Nincs meghívó.';
 
   @override
-  String get onlineInvitesWaiting => 'Waiting for you';
+  String get onlineInvitesWaiting => 'Rád várnak';
 
   @override
-  String get onlineInvitesSent => 'Sent';
+  String get onlineInvitesSent => 'Elküldött';
 
   @override
-  String get onlineInvitation => 'Invitation';
+  String get onlineInvitation => 'Meghívó';
 
   @override
   String onlineInvitedBy(String player) {
-    return '$player invites you';
+    return '$player meghív';
   }
 
   @override
   String onlineValidFor(String time) {
-    return 'Valid for $time';
+    return 'Még érvényes: $time';
   }
 
   @override
   String onlineNoAnswer(String player) {
-    return '$player has not answered yet';
+    return '$player még nem válaszolt';
   }
 
   @override
-  String get onlineAcceptInvite => 'Join the room';
+  String get onlineAcceptInvite => 'Belépés a szobába';
 
   @override
-  String get onlineWhoPlays => 'Who plays';
+  String get onlineWhoPlays => 'Kik játszanak';
 }

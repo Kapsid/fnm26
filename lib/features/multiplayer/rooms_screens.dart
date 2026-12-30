@@ -11,6 +11,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/share_origin.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/data/online/online_models.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
@@ -511,9 +512,7 @@ class LobbyScreen extends ConsumerStatefulWidget {
 }
 
 class _LobbyScreenState extends ConsumerState<LobbyScreen> {
-  late final Timer _poll = Timer.periodic(LobbyScreen.poll, (_) {
-    if (!_busy) ref.invalidate(roomProvider(widget.id));
-  });
+  late final Timer _poll;
   bool _busy = false;
 
   RoomService get _rooms => ref.read(roomServiceProvider);
@@ -521,7 +520,9 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
   @override
   void initState() {
     super.initState();
-    _poll;
+    _poll = Timer.periodic(LobbyScreen.poll, (_) {
+      if (!_busy) ref.invalidate(roomProvider(widget.id));
+    });
   }
 
   @override
@@ -756,20 +757,25 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
               ],
             ),
           ),
-          IconButton.filled(
-            tooltip: l.shareButton,
-            style: IconButton.styleFrom(
-              backgroundColor: SilverPlate.label,
-              foregroundColor: AppColors.silverHigh,
-              shape: const RoundedRectangleBorder(
-                borderRadius: AppRadii.mdAll,
+          Builder(
+            builder: (buttonContext) => IconButton.filled(
+              tooltip: l.shareButton,
+              style: IconButton.styleFrom(
+                backgroundColor: SilverPlate.label,
+                foregroundColor: AppColors.silverHigh,
+                shape: const RoundedRectangleBorder(
+                  borderRadius: AppRadii.mdAll,
+                ),
+                minimumSize: const Size.square(52),
               ),
-              minimumSize: const Size.square(52),
+              onPressed: () => SharePlus.instance.share(
+                ShareParams(
+                  text: l.onlineShareCode(code),
+                  sharePositionOrigin: shareOriginOf(buttonContext),
+                ),
+              ),
+              icon: const Icon(Icons.ios_share_rounded),
             ),
-            onPressed: () => SharePlus.instance.share(
-              ShareParams(text: l.onlineShareCode(code)),
-            ),
-            icon: const Icon(Icons.ios_share_rounded),
           ),
         ],
       ),

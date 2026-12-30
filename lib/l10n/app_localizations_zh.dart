@@ -24304,384 +24304,374 @@ class AppLocalizationsZh extends AppLocalizations {
   String get multiplayerPlaySolo => '单人游玩';
 
   @override
-  String get onlineOffline => 'You are offline';
+  String get onlineOffline => '你已离线';
 
   @override
-  String get onlineOfflineNote =>
-      'Check your internet connection and try again.';
+  String get onlineOfflineNote => '请检查网络连接后重试。';
 
   @override
-  String get onlineMaintenanceNote =>
-      'The server is under maintenance. Try again later.';
+  String get onlineMaintenanceNote => '服务器正在维护，请稍后再试。';
 
   @override
-  String get onlineUpdate => 'Update the game';
+  String get onlineUpdate => '请更新游戏';
 
   @override
-  String get onlineUpdateNote => 'Playing online needs the latest version.';
+  String get onlineUpdateNote => '在线游戏需要最新版本。';
 
   @override
-  String get onlineErrorNote => 'Something went wrong. Try again.';
+  String get onlineErrorNote => '出了点问题，请重试。';
 
   @override
-  String get onlineNickname => 'Nickname';
+  String get onlineNickname => '昵称';
 
   @override
-  String get onlineNicknameHint => '3 to 16 characters';
+  String get onlineNicknameHint => '3到16个字符';
 
   @override
-  String get onlineNicknameCharacters =>
-      'Use letters, numbers, spaces, dots, dashes and underscores.';
+  String get onlineNicknameCharacters => '可使用字母、数字、空格、句点、连字符和下划线。';
 
   @override
-  String get onlineNicknameRefused => 'This name cannot be used.';
+  String get onlineNicknameRefused => '不能使用这个名字。';
 
   @override
-  String get onlineNicknameTaken => 'This nickname is taken.';
+  String get onlineNicknameTaken => '这个昵称已被占用。';
 
   @override
-  String get onlineNicknameFree => 'This nickname is free.';
+  String get onlineNicknameFree => '这个昵称可以使用。';
 
   @override
-  String get onlineFlag => 'Flag';
+  String get onlineFlag => '旗帜';
 
   @override
-  String get onlineFlagPick => 'Choose a flag';
+  String get onlineFlagPick => '选择旗帜';
 
   @override
-  String get onlineFlagNote =>
-      'The flag does not decide which teams you can manage.';
+  String get onlineFlagNote => '旗帜不影响你可以执教哪些球队。';
 
   @override
-  String get onlineProfileCreate => 'Create profile';
+  String get onlineProfileCreate => '创建资料';
 
   @override
-  String get onlineProfileEdit => 'Edit profile';
+  String get onlineProfileEdit => '编辑资料';
 
   @override
-  String get onlineProfileSave => 'Save profile';
+  String get onlineProfileSave => '保存资料';
 
   @override
-  String get onlineProfileNoPassword =>
-      'No email and no password. The profile stays on this device.';
+  String get onlineProfileNoPassword => '无需邮箱和密码。资料保存在本设备上。';
 
   @override
-  String get onlineProfileWhy =>
-      'Other players will know you by your nickname and flag. You need them to play online.';
+  String get onlineProfileWhy => '其他玩家通过昵称和旗帜认识你。在线游戏需要这两项。';
 
   @override
-  String get onlineProfilePreview => 'This is how others see you';
+  String get onlineProfilePreview => '别人看到的你';
 
   @override
-  String get onlineProfileMine => 'My profile';
+  String get onlineProfileMine => '我的资料';
 
   @override
-  String get onlineProfileOther => 'Player profile';
+  String get onlineProfileOther => '玩家资料';
 
   @override
-  String get onlineProfileDelete => 'Delete profile';
+  String get onlineProfileDelete => '删除资料';
 
   @override
-  String get onlineProfileDeleteNote => 'Removes everything from the server';
+  String get onlineProfileDeleteNote => '从服务器删除全部内容';
 
   @override
   String get onlineProfileDeleteBody =>
-      'Your nickname, results and records will be deleted for good and you will leave all rooms. Your careers on this device stay.';
+      '你的昵称、成绩和交锋记录将被永久删除，你也会离开所有房间。本设备上的生涯会保留。';
 
   @override
-  String get onlineDeletedPlayer => 'Deleted player';
+  String get onlineDeletedPlayer => '已删除的玩家';
 
   @override
   String onlineSince(String date) {
-    return 'Playing since $date';
+    return '开始时间：$date';
   }
 
   @override
   String onlineOpponents(int count) {
-    return 'Opponents: $count';
+    return '对手：$count';
   }
 
   @override
   String onlineBestRank(int rank) {
-    return 'Best place: $rank';
+    return '最佳名次：$rank';
   }
 
   @override
-  String get onlineDefeats => 'Defeats';
+  String get onlineDefeats => '负';
 
   @override
-  String get onlineAgainstYou => 'Against you';
+  String get onlineAgainstYou => '与你交锋';
 
   @override
-  String get onlineRecordsEmpty => 'You have not played another player yet.';
+  String get onlineRecordsEmpty => '你还没有和其他玩家交过手。';
 
   @override
-  String get onlineBlock => 'Block';
+  String get onlineBlock => '屏蔽';
 
   @override
-  String get onlineUnblock => 'Unblock';
+  String get onlineUnblock => '取消屏蔽';
 
   @override
-  String get onlineBlocked => 'Blocked players';
+  String get onlineBlocked => '已屏蔽的玩家';
 
   @override
-  String get onlineBlockedNote => 'They cannot invite you';
+  String get onlineBlockedNote => '他们无法邀请你';
 
   @override
-  String get onlineBlockedEmpty => 'You have not blocked anyone.';
+  String get onlineBlockedEmpty => '你没有屏蔽任何人。';
 
   @override
-  String get onlineReport => 'Report';
+  String get onlineReport => '举报';
 
   @override
-  String get onlineReported => 'Thank you, we will look into it.';
+  String get onlineReported => '谢谢，我们会查看。';
 
   @override
-  String get onlineReportNickname => 'Offensive nickname';
+  String get onlineReportNickname => '冒犯性昵称';
 
   @override
-  String get onlineReportDatabase => 'Offensive database';
+  String get onlineReportDatabase => '冒犯性数据库';
 
   @override
-  String get onlineReportBehaviour => 'Unfair play';
+  String get onlineReportBehaviour => '不公平游戏';
 
   @override
-  String get onlineBoard => 'Leaderboard';
+  String get onlineBoard => '排行榜';
 
   @override
-  String get onlineBoardMates => 'My opponents';
+  String get onlineBoardMates => '我的对手';
 
   @override
-  String get onlineBoardEmpty => 'Nobody has a result yet.';
+  String get onlineBoardEmpty => '还没有人有成绩。';
 
   @override
-  String get onlineBoardTies =>
-      'Equal points: fewer matches played wins, then the earlier result.';
+  String get onlineBoardTies => '积分相同时，比赛场次少者在前，其次是更早取得的成绩。';
 
   @override
   String onlineBoardPlayers(int count) {
-    return 'Players: $count';
+    return '玩家：$count';
   }
 
   @override
   String onlineHoursShort(int hours) {
-    return '$hours h';
+    return '$hours小时';
   }
 
   @override
   String onlineMinutesShort(int minutes) {
-    return '$minutes min';
+    return '$minutes分钟';
   }
 
   @override
-  String get onlineClassicCup => 'Classic Cup';
+  String get onlineClassicCup => '经典杯赛';
 
   @override
-  String get onlineRooms => 'Rooms';
+  String get onlineRooms => '房间';
 
   @override
-  String get onlineRoomsEmpty => 'You are not in any other room.';
+  String get onlineRoomsEmpty => '你不在其他房间中。';
 
   @override
-  String get onlineRoomsFull => 'You are already in 5 rooms.';
+  String get onlineRoomsFull => '你已在5个房间中。';
 
   @override
-  String get onlineRoomNew => 'New room';
+  String get onlineRoomNew => '新房间';
 
   @override
-  String get onlineRoomCreate => 'Create room';
+  String get onlineRoomCreate => '创建房间';
 
   @override
-  String get onlineRoomCode => 'Room code';
+  String get onlineRoomCode => '房间代码';
 
   @override
-  String get onlineRoomOver => 'Finished';
+  String get onlineRoomOver => '已结束';
 
   @override
-  String get onlineEnterCode => 'Enter code';
+  String get onlineEnterCode => '输入代码';
 
   @override
-  String get onlineJoin => 'Join';
+  String get onlineJoin => '加入';
 
   @override
   String onlineShareCode(String code) {
-    return 'Join my room in FNM. Code: $code';
+    return '来FNM加入我的房间。代码：$code';
   }
 
   @override
-  String get onlineNoRoom => 'There is no room with this code.';
+  String get onlineNoRoom => '没有使用此代码的房间。';
 
   @override
-  String get onlineRoomFull => 'The room is full.';
+  String get onlineRoomFull => '房间已满。';
 
   @override
-  String get onlineAlreadyStarted => 'This room has already started.';
+  String get onlineAlreadyStarted => '这个房间已经开始。';
 
   @override
-  String get onlineRoomOlder =>
-      'This room runs on another version of the game.';
+  String get onlineRoomOlder => '这个房间使用其他版本的游戏。';
 
   @override
-  String get onlineTeamTaken => 'Another player has this team.';
+  String get onlineTeamTaken => '其他玩家已选择这支球队。';
 
   @override
-  String get onlineNoPlayer => 'There is no player with this nickname.';
+  String get onlineNoPlayer => '没有使用此昵称的玩家。';
 
   @override
-  String get onlineAlreadyIn => 'This player is already in the room.';
+  String get onlineAlreadyIn => '该玩家已在房间中。';
 
   @override
-  String get onlineNoInvite => 'This invitation is no longer valid.';
+  String get onlineNoInvite => '此邀请已失效。';
 
   @override
-  String get onlineYourTurn => 'You are on turn';
+  String get onlineYourTurn => '轮到你了';
 
   @override
   String onlinePlaying(String player) {
-    return '$player is on turn';
+    return '轮到$player';
   }
 
   @override
-  String get onlineSending => 'Sending the result';
+  String get onlineSending => '正在发送结果';
 
   @override
   String onlinePlayersOf(int count, int size) {
-    return '$count of $size players';
+    return '$count/$size名玩家';
   }
 
   @override
-  String get onlineTeams => 'Teams';
+  String get onlineTeams => '球队';
 
   @override
-  String get onlineTeamsOwn => 'Own choice';
+  String get onlineTeamsOwn => '自选';
 
   @override
-  String get onlineTeamsRandom => 'Random';
+  String get onlineTeamsRandom => '随机';
 
   @override
-  String get onlineTurnLimit => 'Turn limit';
+  String get onlineTurnLimit => '每回合时限';
 
   @override
-  String get onlineNoLimit => 'None';
+  String get onlineNoLimit => '无限制';
 
   @override
-  String get onlineExpiry => 'When time runs out';
+  String get onlineExpiry => '时间用完时';
 
   @override
-  String get onlineExpiryAssistant => 'Assistant plays';
+  String get onlineExpiryAssistant => '助教代打';
 
   @override
-  String get onlineExpiryForfeit => '0:3 defeat';
+  String get onlineExpiryForfeit => '0比3告负';
 
   @override
-  String get onlineDatabase => 'Database';
+  String get onlineDatabase => '数据库';
 
   @override
-  String get onlineHost => 'Host';
+  String get onlineHost => '房主';
 
   @override
-  String get onlinePickTeam => 'Choose a team';
+  String get onlinePickTeam => '选择球队';
 
   @override
-  String get onlineChoosing => 'Choosing a team';
+  String get onlineChoosing => '正在选择球队';
 
   @override
-  String get onlineInvite => 'Invite';
+  String get onlineInvite => '邀请';
 
   @override
-  String get onlineInvitePlayer => 'Invite a player';
+  String get onlineInvitePlayer => '邀请玩家';
 
   @override
-  String get onlineInvited => 'Invitation sent.';
+  String get onlineInvited => '邀请已发送。';
 
   @override
-  String get onlineDrawTeams => 'Random teams for everyone';
+  String get onlineDrawTeams => '为所有人随机分配球队';
 
   @override
-  String get onlineRedraw => 'Draw again';
+  String get onlineRedraw => '重新抽签';
 
   @override
-  String get onlineTeamsBack => 'Let everyone choose';
+  String get onlineTeamsBack => '让每个人自选';
 
   @override
-  String get onlineReady => 'I am ready';
+  String get onlineReady => '我准备好了';
 
   @override
-  String get onlineNotReady => 'Not ready yet';
+  String get onlineNotReady => '还没准备好';
 
   @override
-  String get onlineStart => 'Start the cup';
+  String get onlineStart => '开始杯赛';
 
   @override
-  String get onlineStartWhenReady =>
-      'The cup can start once everyone is ready.';
+  String get onlineStartWhenReady => '所有人准备好后即可开始。';
 
   @override
-  String get onlineEveryoneReady => 'Everyone is ready.';
+  String get onlineEveryoneReady => '所有人都准备好了。';
 
   @override
-  String get onlineHostStarts => 'Everyone is ready. Waiting for the host.';
+  String get onlineHostStarts => '所有人都准备好了，正在等待房主。';
 
   @override
-  String get onlineLeave => 'Leave the room';
+  String get onlineLeave => '离开房间';
 
   @override
-  String get onlineLeaveBody =>
-      'Your team will be taken over by the assistant. You cannot come back.';
+  String get onlineLeaveBody => '你的球队将由助教接管。你无法再回来。';
 
   @override
-  String get onlineManagers => 'Managers';
+  String get onlineManagers => '主帅';
 
   @override
-  String get onlineOut => 'Out';
+  String get onlineOut => '出局';
 
   @override
-  String get onlineLastMatches => 'Last matches';
+  String get onlineLastMatches => '最近比赛';
 
   @override
-  String get onlineByAssistant => 'played by the assistant';
+  String get onlineByAssistant => '由助教代打';
 
   @override
-  String get onlineByForfeit => 'time ran out';
+  String get onlineByForfeit => '时间用完';
 
   @override
-  String get onlineInvites => 'Invitations';
+  String get onlineInvites => '邀请';
 
   @override
   String onlineInvitesCount(int count) {
-    return 'Invitations: $count';
+    return '邀请：$count';
   }
 
   @override
-  String get onlineInvitesEmpty => 'No invitations.';
+  String get onlineInvitesEmpty => '没有邀请。';
 
   @override
-  String get onlineInvitesWaiting => 'Waiting for you';
+  String get onlineInvitesWaiting => '等你回应';
 
   @override
-  String get onlineInvitesSent => 'Sent';
+  String get onlineInvitesSent => '已发送';
 
   @override
-  String get onlineInvitation => 'Invitation';
+  String get onlineInvitation => '邀请';
 
   @override
   String onlineInvitedBy(String player) {
-    return '$player invites you';
+    return '$player邀请你';
   }
 
   @override
   String onlineValidFor(String time) {
-    return 'Valid for $time';
+    return '有效期还剩$time';
   }
 
   @override
   String onlineNoAnswer(String player) {
-    return '$player has not answered yet';
+    return '$player还没有回应';
   }
 
   @override
-  String get onlineAcceptInvite => 'Join the room';
+  String get onlineAcceptInvite => '进入房间';
 
   @override
-  String get onlineWhoPlays => 'Who plays';
+  String get onlineWhoPlays => '参赛玩家';
 }
