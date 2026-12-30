@@ -145,14 +145,18 @@ void main() {
         nationalStadiumsViewProvider(1).future,
       );
       expect(view!.stadiums, isNotEmpty, reason: name);
-      // Every ground earns its small income from the start, worked on or not
-      // (hosting v2): exactly what the untouched grounds earn, held to the
-      // grant cap, and the same figure the screen shows.
+      // The screen's figure is the one the rollover pays. The cycle 1.0.5
+      // played pays its small flat income (its crowds were never written
+      // down); one just opened has staged no home match, so nothing yet.
       final paid = await c
           .read(nationalStadiumServiceProvider)
           .incomeAt(1, career.nationId, career.cyclePointer + 1);
       expect(paid, view.income, reason: name);
-      expect(paid, greaterThan(0), reason: name);
+      expect(
+        paid,
+        name == 'mid_cycle.db' ? greaterThan(0) : 0,
+        reason: name,
+      );
       expect(
         paid,
         lessThanOrEqualTo(
