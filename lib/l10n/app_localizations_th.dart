@@ -24793,4 +24793,386 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'เล่นคนเดียว';
+
+  @override
+  String get onlineOffline => 'You are offline';
+
+  @override
+  String get onlineOfflineNote =>
+      'Check your internet connection and try again.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'The server is under maintenance. Try again later.';
+
+  @override
+  String get onlineUpdate => 'Update the game';
+
+  @override
+  String get onlineUpdateNote => 'Playing online needs the latest version.';
+
+  @override
+  String get onlineErrorNote => 'Something went wrong. Try again.';
+
+  @override
+  String get onlineNickname => 'Nickname';
+
+  @override
+  String get onlineNicknameHint => '3 to 16 characters';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Use letters, numbers, spaces, dots, dashes and underscores.';
+
+  @override
+  String get onlineNicknameRefused => 'This name cannot be used.';
+
+  @override
+  String get onlineNicknameTaken => 'This nickname is taken.';
+
+  @override
+  String get onlineNicknameFree => 'This nickname is free.';
+
+  @override
+  String get onlineFlag => 'Flag';
+
+  @override
+  String get onlineFlagPick => 'Choose a flag';
+
+  @override
+  String get onlineFlagNote =>
+      'The flag does not decide which teams you can manage.';
+
+  @override
+  String get onlineProfileCreate => 'Create profile';
+
+  @override
+  String get onlineProfileEdit => 'Edit profile';
+
+  @override
+  String get onlineProfileSave => 'Save profile';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'No email and no password. The profile stays on this device.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Other players will know you by your nickname and flag. You need them to play online.';
+
+  @override
+  String get onlineProfilePreview => 'This is how others see you';
+
+  @override
+  String get onlineProfileMine => 'My profile';
+
+  @override
+  String get onlineProfileOther => 'Player profile';
+
+  @override
+  String get onlineProfileDelete => 'Delete profile';
+
+  @override
+  String get onlineProfileDeleteNote => 'Removes everything from the server';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Your nickname, results and records will be deleted for good and you will leave all rooms. Your careers on this device stay.';
+
+  @override
+  String get onlineDeletedPlayer => 'Deleted player';
+
+  @override
+  String onlineSince(String date) {
+    return 'Playing since $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Opponents: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Best place: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Defeats';
+
+  @override
+  String get onlineAgainstYou => 'Against you';
+
+  @override
+  String get onlineRecordsEmpty => 'You have not played another player yet.';
+
+  @override
+  String get onlineBlock => 'Block';
+
+  @override
+  String get onlineUnblock => 'Unblock';
+
+  @override
+  String get onlineBlocked => 'Blocked players';
+
+  @override
+  String get onlineBlockedNote => 'They cannot invite you';
+
+  @override
+  String get onlineBlockedEmpty => 'You have not blocked anyone.';
+
+  @override
+  String get onlineReport => 'Report';
+
+  @override
+  String get onlineReported => 'Thank you, we will look into it.';
+
+  @override
+  String get onlineReportNickname => 'Offensive nickname';
+
+  @override
+  String get onlineReportDatabase => 'Offensive database';
+
+  @override
+  String get onlineReportBehaviour => 'Unfair play';
+
+  @override
+  String get onlineBoard => 'Leaderboard';
+
+  @override
+  String get onlineBoardMates => 'My opponents';
+
+  @override
+  String get onlineBoardEmpty => 'Nobody has a result yet.';
+
+  @override
+  String get onlineBoardTies =>
+      'Equal points: fewer matches played wins, then the earlier result.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Players: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Classic Cup';
+
+  @override
+  String get onlineRooms => 'Rooms';
+
+  @override
+  String get onlineRoomsEmpty => 'You are not in any other room.';
+
+  @override
+  String get onlineRoomsFull => 'You are already in 5 rooms.';
+
+  @override
+  String get onlineRoomNew => 'New room';
+
+  @override
+  String get onlineRoomCreate => 'Create room';
+
+  @override
+  String get onlineRoomCode => 'Room code';
+
+  @override
+  String get onlineRoomOver => 'Finished';
+
+  @override
+  String get onlineEnterCode => 'Enter code';
+
+  @override
+  String get onlineJoin => 'Join';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Join my room in FNM. Code: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'There is no room with this code.';
+
+  @override
+  String get onlineRoomFull => 'The room is full.';
+
+  @override
+  String get onlineAlreadyStarted => 'This room has already started.';
+
+  @override
+  String get onlineRoomOlder =>
+      'This room runs on another version of the game.';
+
+  @override
+  String get onlineTeamTaken => 'Another player has this team.';
+
+  @override
+  String get onlineNoPlayer => 'There is no player with this nickname.';
+
+  @override
+  String get onlineAlreadyIn => 'This player is already in the room.';
+
+  @override
+  String get onlineNoInvite => 'This invitation is no longer valid.';
+
+  @override
+  String get onlineYourTurn => 'You are on turn';
+
+  @override
+  String onlinePlaying(String player) {
+    return '$player is on turn';
+  }
+
+  @override
+  String get onlineSending => 'Sending the result';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count of $size players';
+  }
+
+  @override
+  String get onlineTeams => 'Teams';
+
+  @override
+  String get onlineTeamsOwn => 'Own choice';
+
+  @override
+  String get onlineTeamsRandom => 'Random';
+
+  @override
+  String get onlineTurnLimit => 'Turn limit';
+
+  @override
+  String get onlineNoLimit => 'None';
+
+  @override
+  String get onlineExpiry => 'When time runs out';
+
+  @override
+  String get onlineExpiryAssistant => 'Assistant plays';
+
+  @override
+  String get onlineExpiryForfeit => '0:3 defeat';
+
+  @override
+  String get onlineDatabase => 'Database';
+
+  @override
+  String get onlineHost => 'Host';
+
+  @override
+  String get onlinePickTeam => 'Choose a team';
+
+  @override
+  String get onlineChoosing => 'Choosing a team';
+
+  @override
+  String get onlineInvite => 'Invite';
+
+  @override
+  String get onlineInvitePlayer => 'Invite a player';
+
+  @override
+  String get onlineInvited => 'Invitation sent.';
+
+  @override
+  String get onlineDrawTeams => 'Random teams for everyone';
+
+  @override
+  String get onlineRedraw => 'Draw again';
+
+  @override
+  String get onlineTeamsBack => 'Let everyone choose';
+
+  @override
+  String get onlineReady => 'I am ready';
+
+  @override
+  String get onlineNotReady => 'Not ready yet';
+
+  @override
+  String get onlineStart => 'Start the cup';
+
+  @override
+  String get onlineStartWhenReady =>
+      'The cup can start once everyone is ready.';
+
+  @override
+  String get onlineEveryoneReady => 'Everyone is ready.';
+
+  @override
+  String get onlineHostStarts => 'Everyone is ready. Waiting for the host.';
+
+  @override
+  String get onlineLeave => 'Leave the room';
+
+  @override
+  String get onlineLeaveBody =>
+      'Your team will be taken over by the assistant. You cannot come back.';
+
+  @override
+  String get onlineManagers => 'Managers';
+
+  @override
+  String get onlineOut => 'Out';
+
+  @override
+  String get onlineLastMatches => 'Last matches';
+
+  @override
+  String get onlineByAssistant => 'played by the assistant';
+
+  @override
+  String get onlineByForfeit => 'time ran out';
+
+  @override
+  String get onlineInvites => 'Invitations';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Invitations: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'No invitations.';
+
+  @override
+  String get onlineInvitesWaiting => 'Waiting for you';
+
+  @override
+  String get onlineInvitesSent => 'Sent';
+
+  @override
+  String get onlineInvitation => 'Invitation';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player invites you';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Valid for $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player has not answered yet';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Join the room';
+
+  @override
+  String get onlineWhoPlays => 'Who plays';
 }
