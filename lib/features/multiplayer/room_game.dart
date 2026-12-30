@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/online/room_cup.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
+import 'package:fnm/features/multiplayer/live_match.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -98,8 +99,17 @@ class RoomGame {
   /// Whether I may play my match now.
   bool get myTurn => room.turn == me && !unsent && !spent;
 
-  OnlinePlayer? playerOf(int nation) =>
+  RoomMember? playerOf(int nation) =>
       room.members.where((m) => m.nation == nation).firstOrNull;
+
+  /// The manager my next match is against, when it is the room's next one
+  /// and both of us are still here: it can be played live.
+  RoomMember? get rival {
+    final f = cup.next?.fixture;
+    if (f == null || unsent || spent || !f.involves(nation)) return null;
+    final other = playerOf(f.home == nation ? f.away : f.home);
+    return other == null || other.left ? null : other;
+  }
 }
 
 /// Loads a room's cup, having first sent a match of mine that is still
@@ -238,7 +248,8 @@ class RoomService {
       final waiting = prefs.getString(_pendingKey(id));
       if (waiting != null) {
         final turn = (jsonDecode(waiting) as Map).cast<String, Object?>();
-        if (turn['version'] == room.version && room.turn == me) {
+        if (turn['version'] == room.version &&
+            (room.turn == me || turn['live'] == true)) {
           final sent = await _send(api, id, turn);
           // Played on from what I hold; it goes when there is a way.
           if (sent == null) {
@@ -310,12 +321,14 @@ class RoomService {
     OnlineRoom room,
     RoomCup cup,
     ClassicFixture f,
-    int nation,
-  ) {
+    int nation, {
+    bool live = false,
+  }) {
     final home = f.home == nation;
     final winner = f.winner;
     return {
       'version': room.version,
+      if (live) 'live': true,
       'state': cup.encode(),
       'next': _nextPlayer(room, cup),
       'match': {
@@ -350,8 +363,9 @@ class RoomService {
   Future<void> finishMatch(
     RoomGame game,
     ClassicFixture f,
-    ClassicPlayed played,
-  ) async {
+    ClassicPlayed played, {
+    bool live = false,
+  }) async {
     final id = game.room.id;
     game
       ..spent = true
@@ -359,12 +373,54 @@ class RoomService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(
       _pendingKey(id),
-      jsonEncode(_turn(game.room, game.cup, f, game.nation)),
+      jsonEncode(
+        _turn(
+          game.room,
+          game.cup,
+          f,
+          // A live match is still the turn of the one who was on it.
+          live ? game.room.member(game.room.turn)!.nation! : game.nation,
+          live: live,
+        ),
+      ),
     );
     _ref
       ..invalidate(roomGameProvider(id))
       ..invalidate(roomProvider(id))
       ..invalidate(roomsProvider);
+  }
+
+  /// Opens my next match for playing live, or finds it open.
+  Future<void> openLive(RoomGame game) async {
+    final f = game.cup.next!.fixture;
+    await (await _api).post('rooms/${game.room.id}/live', {
+      'version': game.room.version,
+      'fixture': f.id,
+      'players': [
+        for (final n in [f.home, f.away]) game.playerOf(n)!.id,
+      ],
+    });
+    _ref.invalidate(roomProvider(game.room.id));
+  }
+
+  /// [game]'s cup from my bench with the two [lineups] a live match kicks
+  /// off with, so that both devices play the same one.
+  static ClassicTournament liveView(
+    RoomGame game,
+    ClassicFixture f,
+    List<JsonMap?> lineups,
+  ) {
+    final settings = game.room.settings;
+    return RoomCup.decode(
+      game.cup.encode(),
+      edition: game.world.edition(settings.year),
+      squads: game.world.squads(settings.year),
+      led: {f.home, f.away},
+      lineups: {
+        for (final (i, n) in [f.home, f.away].indexed)
+          if (lineups[i] case final u?) n: ClassicLineup.fromJson(u),
+      },
+    ).viewOf(game.nation);
   }
 
   final Map<String, ClassicLineup> _lineups = {};
@@ -411,11 +467,14 @@ class _RoomStore extends ClassicStore {
 
 /// Plays a room's cup for the Classic Cup screens: a match goes to the room,
 /// never to the runs, medals and history kept on the device.
-class _RoomPlay extends ClassicPlayService {
-  const _RoomPlay(super.ref, this._rooms, this._game);
+class RoomPlay extends ClassicPlayService {
+  const RoomPlay(super.ref, this._rooms, this._game, {this.live = false});
 
   final RoomService _rooms;
   final RoomGame _game;
+
+  /// Whether the match is played live, for both of its managers.
+  final bool live;
 
   @override
   Future<ClassicRun> start(int year, int nationId, {int? packId}) =>
@@ -430,7 +489,7 @@ class _RoomPlay extends ClassicPlayService {
     ClassicFixture f,
     ClassicPlayed played,
   ) async {
-    await _rooms.finishMatch(_game, f, played);
+    await _rooms.finishMatch(_game, f, played, live: live);
     return null;
   }
 
@@ -440,6 +499,12 @@ class _RoomPlay extends ClassicPlayService {
     unawaited(_rooms.saveLineup(_game.room.id, lineup));
   }
 }
+
+/// Files a live match of a room's cup.
+final AutoDisposeProviderFamily<ClassicPlayService, RoomGame>
+roomLivePlayProvider = Provider.autoDispose.family(
+  (ref, game) => RoomPlay(ref, ref.read(roomServiceProvider), game, live: true),
+);
 
 /// Puts a Classic Cup screen into the room [id]: everything it reads of its
 /// run comes from the room's cup, and its links stay in the room.
@@ -517,6 +582,7 @@ class _RoomScopeState extends ConsumerState<RoomScope> {
               ? Column(
                   children: [
                     RoomBar(game: game),
+                    LiveOffer(game: game),
                     Expanded(
                       child: MediaQuery.removePadding(
                         context: context,
@@ -540,16 +606,19 @@ class _RoomScopeState extends ConsumerState<RoomScope> {
         ClassicHost(
           query: '&room=${game.room.id}',
           exitRoute: Routes.multiplayer,
-          waitingFor: game.myTurn
+          waitingFor:
+              game.myTurn && game.room.live?.phase != RoomLivePhase.playing
               ? null
               : game.unsent || game.spent || onTurn == null
               ? l.onlineSending
+              : game.myTurn
+              ? l.liveUnderWay
               : l.onlinePlaying(onlineName(l, onTurn)),
         ),
       ),
       classicStoreProvider.overrideWith((ref) => _RoomStore(ref, game)),
       classicPlayServiceProvider.overrideWith(
-        (ref) => _RoomPlay(ref, rooms, game),
+        (ref) => RoomPlay(ref, rooms, game),
       ),
       classicRunProvider.overrideWith((ref, year) async => game.view.run),
       classicRunWorldProvider.overrideWith((ref, year) async => game.world),

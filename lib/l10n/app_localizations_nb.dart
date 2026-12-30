@@ -25556,4 +25556,80 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Hvem spiller';
+
+  @override
+  String get livePlay => 'Spill direkte';
+
+  @override
+  String liveOffer(String player) {
+    return 'Din neste kamp er mot $player. Dere kan spille den direkte sammen.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player venter på deg til en direktekamp';
+  }
+
+  @override
+  String get liveUnderWay => 'Direktekampen er i gang';
+
+  @override
+  String get liveBack => 'Gå tilbake';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Venter på $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Kampen starter når dere begge er her.';
+
+  @override
+  String get liveGone => 'Denne kampen er allerede avgjort.';
+
+  @override
+  String get liveReconnecting => 'Kobler til kampen';
+
+  @override
+  String get liveLeave => 'Forlat kampen';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player har mistet forbindelsen. Kampen fortsetter likevel om litt.';
+  }
+
+  @override
+  String get livePauseMine => 'Din pause';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player har pause';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Du kan også endre lag og taktikk nå. Det koster deg ingen pause.';
+
+  @override
+  String get livePauses => 'Dine gjenværende pauser';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauser igjen: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauser i en direktekamp';
+
+  @override
+  String get liveKnock => 'Skade eller rødt kort';
+
+  @override
+  String get liveGoesOn => 'Deretter fortsetter kampen av seg selv';
+
+  @override
+  String get liveNameTakers => 'Velg straffeskyttere';
+
+  @override
+  String get liveDone => 'Ferdig, spill videre';
 }

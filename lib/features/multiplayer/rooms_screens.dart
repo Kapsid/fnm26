@@ -305,6 +305,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
   Duration _limit = const Duration(hours: 24);
   TurnExpiry _expiry = TurnExpiry.assistant;
   bool _random = false;
+  int _pauses = 3;
   bool _busy = false;
 
   @override
@@ -329,6 +330,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
         limit: _limit,
         expiry: _expiry,
         randomTeams: _random,
+        pauses: _pauses,
         world: worlds.where((w) => w.id == pack).firstOrNull?.name,
       );
       final name = _name.text.trim();
@@ -452,6 +454,14 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
             onChanged: (v) => setState(() => _expiry = v),
           ),
         ],
+        OnlineHeading(l.livePausesRule),
+        _Choice(
+          value: _pauses,
+          options: {
+            for (final n in const [0, 1, 2, 3, 5]) n: '$n',
+          },
+          onChanged: (v) => setState(() => _pauses = v),
+        ),
         const SizedBox(height: AppSpacing.md),
       ],
     );
@@ -895,6 +905,7 @@ class RoomRules extends StatelessWidget {
                 ? l.onlineExpiryAssistant
                 : l.onlineExpiryForfeit,
           ),
+        row(l.livePausesRule, '${settings.pauses}'),
       ],
     );
   }

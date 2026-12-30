@@ -25787,4 +25787,81 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Qui joue';
+
+  @override
+  String get livePlay => 'Jouer en direct';
+
+  @override
+  String liveOffer(String player) {
+    return 'Votre prochain match est contre $player. Vous pouvez le jouer en direct ensemble.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player vous attend pour jouer en direct';
+  }
+
+  @override
+  String get liveUnderWay => 'Match en direct en cours';
+
+  @override
+  String get liveBack => 'Revenir';
+
+  @override
+  String liveWaiting(String player) {
+    return 'En attente de $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'Le match commence dès que vous êtes là tous les deux.';
+
+  @override
+  String get liveGone => 'Ce match est déjà joué.';
+
+  @override
+  String get liveReconnecting => 'Connexion au match';
+
+  @override
+  String get liveLeave => 'Quitter le match';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player a perdu la connexion. Le match reprendra quand même dans un moment.';
+  }
+
+  @override
+  String get livePauseMine => 'Votre pause';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player fait une pause';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Vous pouvez aussi changer votre équipe et votre tactique. Cela ne vous coûte pas de pause.';
+
+  @override
+  String get livePauses => 'Vos pauses restantes';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauses restantes : $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauses en match en direct';
+
+  @override
+  String get liveKnock => 'Blessure ou carton rouge';
+
+  @override
+  String get liveGoesOn => 'Ensuite, le match reprend tout seul';
+
+  @override
+  String get liveNameTakers => 'Choisir les tireurs';
+
+  @override
+  String get liveDone => 'Terminé, on reprend';
 }

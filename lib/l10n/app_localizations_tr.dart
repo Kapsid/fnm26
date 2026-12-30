@@ -25479,4 +25479,80 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Kimler oynuyor';
+
+  @override
+  String get livePlay => 'Canlı oyna';
+
+  @override
+  String liveOffer(String player) {
+    return 'Sıradaki maçın $player ile. Maçı birlikte canlı oynayabilirsiniz.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player canlı maç için seni bekliyor';
+  }
+
+  @override
+  String get liveUnderWay => 'Canlı maç sürüyor';
+
+  @override
+  String get liveBack => 'Geri dön';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Bekleniyor: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'İkiniz de burada olunca maç başlar.';
+
+  @override
+  String get liveGone => 'Bu maçın sonucu zaten belli.';
+
+  @override
+  String get liveReconnecting => 'Maça bağlanılıyor';
+
+  @override
+  String get liveLeave => 'Maçtan ayrıl';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player bağlantısını kaybetti. Maç yine de birazdan devam edecek.';
+  }
+
+  @override
+  String get livePauseMine => 'Senin molan';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player mola aldı';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Sen de şimdi kadronu ve taktiğini değiştirebilirsin. Molandan düşmez.';
+
+  @override
+  String get livePauses => 'Kalan molaların';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Kalan mola: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Canlı maçta mola';
+
+  @override
+  String get liveKnock => 'Sakatlık veya kırmızı kart';
+
+  @override
+  String get liveGoesOn => 'Sonra maç kendiliğinden devam eder';
+
+  @override
+  String get liveNameTakers => 'Penaltıcıları seç';
+
+  @override
+  String get liveDone => 'Tamam, devam et';
 }

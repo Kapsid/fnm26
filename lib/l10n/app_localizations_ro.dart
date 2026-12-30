@@ -26028,4 +26028,80 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Cine joacă';
+
+  @override
+  String get livePlay => 'Joacă live';
+
+  @override
+  String liveOffer(String player) {
+    return 'Următorul dvs. meci este cu $player. Îl puteți juca live împreună.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player vă așteaptă pentru un meci live';
+  }
+
+  @override
+  String get liveUnderWay => 'Meciul live este în desfășurare';
+
+  @override
+  String get liveBack => 'Reveniți';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Se așteaptă $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Meciul începe când sunteți amândoi aici.';
+
+  @override
+  String get liveGone => 'Acest meci este deja decis.';
+
+  @override
+  String get liveReconnecting => 'Conectare la meci';
+
+  @override
+  String get liveLeave => 'Părăsiți meciul';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player a pierdut conexiunea. Meciul va continua oricum în scurt timp.';
+  }
+
+  @override
+  String get livePauseMine => 'Pauza dvs.';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player are pauză';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Și dvs. puteți schimba acum echipa și tactica. Nu vă costă o pauză.';
+
+  @override
+  String get livePauses => 'Pauzele dvs. rămase';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauze rămase: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauze într-un meci live';
+
+  @override
+  String get liveKnock => 'Accidentare sau cartonaș roșu';
+
+  @override
+  String get liveGoesOn => 'Apoi meciul continuă singur';
+
+  @override
+  String get liveNameTakers => 'Alegeți executanții penaltyurilor';
+
+  @override
+  String get liveDone => 'Gata, continuăm';
 }

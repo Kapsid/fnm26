@@ -25546,4 +25546,81 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Siapa bermain';
+
+  @override
+  String get livePlay => 'Main secara langsung';
+
+  @override
+  String liveOffer(String player) {
+    return 'Perlawanan anda seterusnya menentang $player. Anda berdua boleh memainkannya secara langsung.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player menunggu anda untuk perlawanan langsung';
+  }
+
+  @override
+  String get liveUnderWay => 'Perlawanan langsung sedang berlangsung';
+
+  @override
+  String get liveBack => 'Kembali';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Menunggu $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'Perlawanan bermula apabila anda berdua ada di sini.';
+
+  @override
+  String get liveGone => 'Perlawanan ini sudah diputuskan.';
+
+  @override
+  String get liveReconnecting => 'Menyambung ke perlawanan';
+
+  @override
+  String get liveLeave => 'Tinggalkan perlawanan';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player terputus sambungan. Perlawanan tetap diteruskan sebentar lagi.';
+  }
+
+  @override
+  String get livePauseMine => 'Jeda anda';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player mengambil jeda';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Anda juga boleh menukar kesebelasan dan taktik sekarang. Jeda anda tidak berkurang.';
+
+  @override
+  String get livePauses => 'Baki jeda anda';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Baki jeda: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Jeda dalam perlawanan langsung';
+
+  @override
+  String get liveKnock => 'Kecederaan atau kad merah';
+
+  @override
+  String get liveGoesOn => 'Kemudian perlawanan bersambung sendiri';
+
+  @override
+  String get liveNameTakers => 'Pilih penendang penalti';
+
+  @override
+  String get liveDone => 'Selesai, teruskan';
 }

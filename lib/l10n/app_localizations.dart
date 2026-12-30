@@ -39188,6 +39188,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Who plays'**
   String get onlineWhoPlays;
+
+  /// Online room: button and page title; two players play their match against each other at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'Play live'**
+  String get livePlay;
+
+  /// Online room: above the button Play live.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next match is against {player}. You can play it live together.'**
+  String liveOffer(String player);
+
+  /// Online room: the other player has opened the live match.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is waiting for you to play live'**
+  String liveRivalWaits(String player);
+
+  /// Online room: the match has kicked off.
+  ///
+  /// In en, this message translates to:
+  /// **'Live match under way'**
+  String get liveUnderWay;
+
+  /// Online room: button back into the live match.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get liveBack;
+
+  /// Live match: the other player is not here or not ready yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player}'**
+  String liveWaiting(String player);
+
+  /// Live match: under the line about waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The match kicks off once you are both here.'**
+  String get liveWaitNote;
+
+  /// Live match: it was finished or played without me.
+  ///
+  /// In en, this message translates to:
+  /// **'This match has already been decided.'**
+  String get liveGone;
+
+  /// Live match: connection being made or lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the match'**
+  String get liveReconnecting;
+
+  /// Live match: button while the connection is down.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the match'**
+  String get liveLeave;
+
+  /// Live match: over the stopped match.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has lost connection. The match goes on without them after a while.'**
+  String liveRivalAway(String player);
+
+  /// Live match: heading while I use one of my pauses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pause'**
+  String get livePauseMine;
+
+  /// Live match: heading while the other player uses a pause.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has a pause'**
+  String livePauseRival(String player);
+
+  /// Live match: during the other player's pause.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your line-up and tactics now, too. It does not cost you a pause.'**
+  String get livePauseNote;
+
+  /// Live match: label before a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pauses left'**
+  String get livePauses;
+
+  /// Live match: tooltip of the pause key.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses left: {count}'**
+  String livePausesLeft(int count);
+
+  /// New room and room rules: how many pauses each player has.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses in a live match'**
+  String get livePausesRule;
+
+  /// Live match: heading, play has stopped because a player of either side is hurt or sent off.
+  ///
+  /// In en, this message translates to:
+  /// **'Injury or red card'**
+  String get liveKnock;
+
+  /// Live match: under the countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Then the match goes on by itself'**
+  String get liveGoesOn;
+
+  /// Live match: button before the shootout.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose penalty takers'**
+  String get liveNameTakers;
+
+  /// Live match: button that ends my part of the stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, play on'**
+  String get liveDone;
 }
 
 class _AppLocalizationsDelegate

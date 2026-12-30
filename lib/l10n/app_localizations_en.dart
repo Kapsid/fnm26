@@ -25613,4 +25613,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Who plays';
+
+  @override
+  String get livePlay => 'Play live';
+
+  @override
+  String liveOffer(String player) {
+    return 'Your next match is against $player. You can play it live together.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player is waiting for you to play live';
+  }
+
+  @override
+  String get liveUnderWay => 'Live match under way';
+
+  @override
+  String get liveBack => 'Return';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Waiting for $player';
+  }
+
+  @override
+  String get liveWaitNote => 'The match kicks off once you are both here.';
+
+  @override
+  String get liveGone => 'This match has already been decided.';
+
+  @override
+  String get liveReconnecting => 'Connecting to the match';
+
+  @override
+  String get liveLeave => 'Leave the match';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player has lost connection. The match goes on without them after a while.';
+  }
+
+  @override
+  String get livePauseMine => 'Your pause';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player has a pause';
+  }
+
+  @override
+  String get livePauseNote =>
+      'You can change your line-up and tactics now, too. It does not cost you a pause.';
+
+  @override
+  String get livePauses => 'Your pauses left';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauses left: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauses in a live match';
+
+  @override
+  String get liveKnock => 'Injury or red card';
+
+  @override
+  String get liveGoesOn => 'Then the match goes on by itself';
+
+  @override
+  String get liveNameTakers => 'Choose penalty takers';
+
+  @override
+  String get liveDone => 'Done, play on';
 }

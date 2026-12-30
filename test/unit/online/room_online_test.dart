@@ -6,11 +6,14 @@ import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/data/online/live_line.dart';
 import 'package:fnm/data/online/online_api.dart';
 import 'package:fnm/data/online/online_models.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/online/room_cup.dart';
+import 'package:fnm/features/match/live_duel.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/room_game.dart';
 import 'package:http/http.dart' as http;
@@ -219,5 +222,111 @@ void main() {
     expect(sent.room.log.last.match!['fixture'], f.id);
     // Sent once: reading again changes nothing.
     expect((await game(d, id)).room.version, sent.room.version);
+  }, skip: skip);
+
+  test('two managers play a match live, over real lines', () async {
+    final devices = [await device('Home', 'CZE'), await device('Away', 'SVK')];
+    final rooms = [for (final d in devices) d.read(roomServiceProvider)];
+    final made = await rooms[0].create(
+      name: 'Live',
+      settings: const RoomSettings(
+        year: 2006,
+        size: 2,
+        limit: Duration.zero,
+        randomTeams: false,
+        expiry: TurnExpiry.assistant,
+        pauses: 1,
+      ),
+    );
+    final id = made.id;
+    expect(made.settings.pauses, 1);
+    await rooms[1].join(made.code);
+    // Two who open their group against each other.
+    final first = RoomCup.start(
+      edition: world.edition(2006),
+      squads: world.squads(2006),
+      nations: [world.edition(2006).teams.first.nationId],
+      seed: 11,
+    ).next!.fixture;
+    await rooms[0].pickTeam(id, first.home);
+    await rooms[1].pickTeam(id, first.away);
+    for (final r in rooms) {
+      await r.setReady(id, ready: true);
+    }
+    await rooms[0].start(await look(devices[0], id));
+    final games = [for (final d in devices) await game(d, id)];
+    expect(games.map((g) => g.rival != null), [true, true]);
+    await rooms[1].openLive(games[1]);
+    await rooms[0].openLive(games[0]);
+
+    final duels = <LiveDuel>[];
+    for (final (i, d) in devices.indexed) {
+      final api = await d.read(onlineApiProvider.future);
+      final duel = LiveDuel(
+        side: i,
+        rival: '',
+        open: () => openLiveLine(api, 'rooms/$id/live'),
+        stillOn: () async => (await look(d, id)).live != null,
+      );
+      addTearDown(duel.dispose);
+      duels.add(duel);
+      await duel.connect();
+    }
+    Future<void> until(bool Function() there) async {
+      for (var i = 0; !there(); i++) {
+        expect(i, lessThan(500), reason: 'never came');
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    }
+
+    await until(() => duels.every((d) => d.state?.phase == 'playing'));
+    final salt = duels[0].state!.salt;
+    expect(duels[1].state!.salt, salt);
+    // An ordinary turn is refused while they play.
+    expect((await look(devices[0], id)).live!.phase, RoomLivePhase.playing);
+
+    duels[0].pause();
+    await until(() => duels[1].state!.pausing == 0);
+    final step = duels[1].state!.limit;
+    for (final d in duels) {
+      d.at(step);
+    }
+    await until(() => duels.every((d) => d.state!.stop != null));
+    duels[0].ready(step, [
+      {'m': step + 1, 'talk': 'calm'},
+    ]);
+    duels[1].ready(step, []);
+    await until(() => duels.every((d) => d.state!.stop == null));
+    expect(duels[1].state!.moves.single.move['talk'], 'calm');
+    expect(duels[0].state!.pauses, [0, 1]);
+
+    // A line that breaks is picked up again.
+    duels[1].hold(away: true);
+    await until(() => duels[0].state!.away[1]);
+    duels[1].hold(away: false);
+    await until(() => !duels[0].state!.away[1]);
+
+    duels[0].over();
+    await until(() => duels.every((d) => d.state!.phase == 'over'));
+    final f = games[1].cup.next!.fixture;
+    final played = games[1].view.play(f, salt: salt);
+    // The away side's device is the first to send it in.
+    await rooms[1].finishMatch(games[1], f, played, live: true);
+    final after = await game(devices[1], id);
+    expect(after.unsent, isFalse);
+    expect(after.room.version, games[1].room.version + 1);
+    expect(after.room.log.last.match!['goalsFor'], played.result.homeScore);
+    await until(() => duels[0].line == DuelLine.closed);
+    // The other one's comes too late and does no harm.
+    final f0 = games[0].cup.next!.fixture;
+    await rooms[0].finishMatch(games[0], f0, played, live: true);
+    final same = await game(devices[0], id);
+    expect(same.room.version, after.room.version);
+    expect(same.cup.encode(), after.cup.encode());
+    devices[1].invalidate(rivalRecordsProvider);
+    expect(
+      (await devices[1].read(rivalRecordsProvider.future)).single.record.total,
+      1,
+    );
   }, skip: skip);
 }

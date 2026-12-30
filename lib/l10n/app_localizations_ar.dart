@@ -25909,4 +25909,80 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'من يلعب';
+
+  @override
+  String get livePlay => 'العب مباشرة';
+
+  @override
+  String liveOffer(String player) {
+    return 'مباراتك القادمة ضد $player. يمكنكما لعبها مباشرة معًا.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player في انتظارك لمباراة مباشرة';
+  }
+
+  @override
+  String get liveUnderWay => 'المباراة المباشرة جارية';
+
+  @override
+  String get liveBack => 'عودة';
+
+  @override
+  String liveWaiting(String player) {
+    return 'في انتظار $player';
+  }
+
+  @override
+  String get liveWaitNote => 'تبدأ المباراة عندما تكونان هنا معًا.';
+
+  @override
+  String get liveGone => 'حُسمت هذه المباراة بالفعل.';
+
+  @override
+  String get liveReconnecting => 'جارٍ الاتصال بالمباراة';
+
+  @override
+  String get liveLeave => 'مغادرة المباراة';
+
+  @override
+  String liveRivalAway(String player) {
+    return 'انقطع اتصال $player. ستستمر المباراة بعد قليل رغم ذلك.';
+  }
+
+  @override
+  String get livePauseMine => 'استراحتك';
+
+  @override
+  String livePauseRival(String player) {
+    return 'استراحة $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'يمكنك أنت أيضًا تغيير التشكيلة والخطة الآن. لا يكلفك ذلك استراحة.';
+
+  @override
+  String get livePauses => 'استراحاتك المتبقية';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'الاستراحات المتبقية: $count';
+  }
+
+  @override
+  String get livePausesRule => 'الاستراحات في المباراة المباشرة';
+
+  @override
+  String get liveKnock => 'إصابة أو بطاقة حمراء';
+
+  @override
+  String get liveGoesOn => 'ثم تستمر المباراة تلقائيًا';
+
+  @override
+  String get liveNameTakers => 'اختر منفذي ركلات الترجيح';
+
+  @override
+  String get liveDone => 'تم، تابع اللعب';
 }

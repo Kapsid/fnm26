@@ -25170,4 +25170,80 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'ใครเล่นบ้าง';
+
+  @override
+  String get livePlay => 'เล่นสด';
+
+  @override
+  String liveOffer(String player) {
+    return 'นัดต่อไปคุณพบกับ $player คุณเล่นสดด้วยกันได้';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player กำลังรอคุณเล่นสด';
+  }
+
+  @override
+  String get liveUnderWay => 'กำลังแข่งสดอยู่';
+
+  @override
+  String get liveBack => 'กลับไป';
+
+  @override
+  String liveWaiting(String player) {
+    return 'กำลังรอ $player';
+  }
+
+  @override
+  String get liveWaitNote => 'การแข่งขันจะเริ่มเมื่อคุณทั้งสองอยู่ที่นี่';
+
+  @override
+  String get liveGone => 'นัดนี้ตัดสินไปแล้ว';
+
+  @override
+  String get liveReconnecting => 'กำลังเชื่อมต่อกับการแข่งขัน';
+
+  @override
+  String get liveLeave => 'ออกจากการแข่งขัน';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player ขาดการเชื่อมต่อ อีกสักครู่การแข่งขันจะดำเนินต่อไป';
+  }
+
+  @override
+  String get livePauseMine => 'ช่วงพักของคุณ';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player ขอพัก';
+  }
+
+  @override
+  String get livePauseNote =>
+      'ตอนนี้คุณเปลี่ยนตัวและแทคติกได้เช่นกัน โดยไม่เสียสิทธิ์พัก';
+
+  @override
+  String get livePauses => 'สิทธิ์พักที่เหลือของคุณ';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'สิทธิ์พักที่เหลือ: $count';
+  }
+
+  @override
+  String get livePausesRule => 'การพักในการแข่งสด';
+
+  @override
+  String get liveKnock => 'บาดเจ็บหรือใบแดง';
+
+  @override
+  String get liveGoesOn => 'จากนั้นการแข่งขันจะเล่นต่อเอง';
+
+  @override
+  String get liveNameTakers => 'เลือกผู้ยิงจุดโทษ';
+
+  @override
+  String get liveDone => 'เรียบร้อย เล่นต่อ';
 }

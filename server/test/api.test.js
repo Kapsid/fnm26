@@ -284,3 +284,105 @@ test("deleting a profile empties its rooms and records", async () => {
   const left = await good(b, "GET", `rooms/${room.id}`);
   assert.deepEqual([left.members[0].left, left.members[0].nickname, left.host], [true, null, b.id]);
 });
+
+/** One manager's line to a live match; [next] waits for the next message of [t]. */
+async function line(p, room) {
+  const heard = [];
+  const waiting = [];
+  const ws = new (await import("ws")).default(`ws://127.0.0.1:${PORT}/v1/rooms/${room}/live`, {
+    headers: { "x-fnm-api": "1", authorization: `Bearer ${p.id}.${p.secret}` },
+  });
+  ws.on("message", (d) => {
+    heard.push(JSON.parse(d));
+    waiting.splice(0).forEach((f) => f());
+  });
+  await new Promise((ok, no) => ws.on("open", ok).on("error", no));
+  return {
+    ws,
+    say: (m) => ws.send(JSON.stringify(m)),
+    until: async (test) => {
+      const end = Date.now() + 5000;
+      for (;;) {
+        while (heard.length > 0) {
+          const m = heard.shift();
+          if (test(m)) return m;
+        }
+        assert.ok(Date.now() < end, "nothing came");
+        await new Promise((f) => (waiting.push(f), setTimeout(f, 200)));
+      }
+    },
+  };
+}
+
+test("a live match: kept in step, pauses, changes and the result", async () => {
+  const [a, b, c] = [await player(), await player(), await player()];
+  const room = await playing([a, b, c], { pauses: 1 });
+  const path = `rooms/${room.id}`;
+  const open = { version: 1, fixture: 7, players: [a.id, b.id] };
+  await refused("bad_request", c, "POST", `${path}/live`, open);
+  await refused("stale", b, "POST", `${path}/live`, { ...open, version: 9 });
+  await good(b, "POST", `${path}/lineup`, { lineup: { f: "f442" } });
+  const opened = await good(b, "POST", `${path}/live`, open);
+  assert.deepEqual(opened.live, { phase: "waiting", players: [a.id, b.id], here: [false, false] });
+  await good(a, "POST", `${path}/live`, open);
+
+  const lb = await line(b, room.id);
+  assert.equal((await lb.until((m) => m.t === "whole")).phase, "waiting");
+  // Alone, the match may still be played against the line-up; not opened to others.
+  const la = await line(a, room.id);
+  const begun = await la.until((m) => m.phase === "playing");
+  assert.equal(begun.limit, 2);
+  assert.deepEqual(begun.lineups, [null, { f: "f442" }]);
+  await refused("live_on", a, "POST", `${path}/turn`, { version: 1, state: "s1", next: b.id });
+
+  // Nobody runs ahead: with b still at the start, a gets no further.
+  la.say({ t: "at", step: 2 });
+  assert.equal((await la.until((m) => m.t === "step")).limit, 2);
+  lb.say({ t: "at", step: 1 });
+  assert.equal((await la.until((m) => m.t === "step")).limit, 3);
+
+  // A pause begins where both can still stop, and takes both to end.
+  lb.say({ t: "pause" });
+  assert.equal((await la.until((m) => m.t === "whole")).pausing, 1);
+  la.say({ t: "at", step: 3 });
+  lb.say({ t: "at", step: 3 });
+  const paused = await la.until((m) => m.stop);
+  assert.deepEqual([paused.stop.kind, paused.stop.step, paused.stop.by], ["pause", 3, 1]);
+  assert.deepEqual(paused.pauses, [1, 0]);
+  lb.say({ t: "ready", step: 3, moves: [{ x: "b" }] });
+  la.say({ t: "ready", step: 3, moves: [{ x: "a" }] });
+  const on = await lb.until((m) => m.t === "whole" && !m.stop && m.moves.length === 2);
+  assert.deepEqual(on.moves.map((m) => [m.side, m.step, m.move.x]), [[0, 3, "a"], [1, 3, "b"]]);
+  assert.equal(on.limit, 5);
+
+  // Half time gives a pause asked for just before it back.
+  la.say({ t: "pause" });
+  lb.say({ t: "stop", kind: "break", step: 4 });
+  const half = await la.until((m) => m.stop?.step === 4);
+  assert.equal(half.stop.kind, "break");
+  assert.deepEqual(half.pauses, [1, 0]);
+  la.say({ t: "ready", step: 4, moves: [] });
+  lb.say({ t: "ready", step: 4, moves: [] });
+  await la.until((m) => m.t === "whole" && !m.stop);
+  la.say({ t: "stop", kind: "break", step: 4 });
+  la.say({ t: "at", step: 5 });
+  assert.equal((await la.until((m) => m.t === "step")).reached[0], 5);
+
+  // Dropped and back: shown the match where it stands.
+  lb.ws.close();
+  assert.notEqual((await la.until((m) => m.t === "whole" && m.away[1] !== null)).away[1], null);
+  const again = await line(b, room.id);
+  assert.equal((await again.until((m) => m.t === "whole")).reached[1], 5);
+
+  // The one not on turn may bring the result in.
+  again.say({ t: "over" });
+  await la.until((m) => m.phase === "over");
+  const match = { fixture: 7, opponent: 11, goalsFor: 2, goalsAgainst: 1, outcome: 1 };
+  await refused("live_on", a, "POST", `${path}/turn`, { version: 1, state: "s1", next: c.id, match });
+  const played = { version: 1, state: "s1", next: c.id, match, live: true };
+  const next = await good(b, "POST", `${path}/turn`, played);
+  assert.equal(next.live, null);
+  assert.equal(next.log[0].player, a.id);
+  assert.equal((await good(b, "GET", "records")).players[0].lost, 1);
+  await refused("stale", a, "POST", `${path}/turn`, played);
+});

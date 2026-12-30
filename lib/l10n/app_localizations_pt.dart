@@ -25702,4 +25702,80 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Quem joga';
+
+  @override
+  String get livePlay => 'Jogar ao vivo';
+
+  @override
+  String liveOffer(String player) {
+    return 'Seu próximo jogo é contra $player. Vocês podem jogá-lo ao vivo.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player espera você para jogar ao vivo';
+  }
+
+  @override
+  String get liveUnderWay => 'Jogo ao vivo em andamento';
+
+  @override
+  String get liveBack => 'Voltar';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Esperando $player';
+  }
+
+  @override
+  String get liveWaitNote => 'O jogo começa quando os dois estiverem aqui.';
+
+  @override
+  String get liveGone => 'Este jogo já está decidido.';
+
+  @override
+  String get liveReconnecting => 'Conectando ao jogo';
+
+  @override
+  String get liveLeave => 'Sair do jogo';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player perdeu a conexão. O jogo continua mesmo assim daqui a pouco.';
+  }
+
+  @override
+  String get livePauseMine => 'Sua pausa';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player está em pausa';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Você também pode mudar a escalação e a tática agora. Isso não gasta sua pausa.';
+
+  @override
+  String get livePauses => 'Suas pausas restantes';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pausas restantes: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pausas em um jogo ao vivo';
+
+  @override
+  String get liveKnock => 'Lesão ou cartão vermelho';
+
+  @override
+  String get liveGoesOn => 'Depois o jogo continua sozinho';
+
+  @override
+  String get liveNameTakers => 'Escolher cobradores de pênaltis';
+
+  @override
+  String get liveDone => 'Pronto, seguir o jogo';
 }

@@ -26000,4 +26000,80 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Kdo hraje';
+
+  @override
+  String get livePlay => 'Hrát živě';
+
+  @override
+  String liveOffer(String player) {
+    return 'Příští zápas hrajete proti hráči $player. Můžete ho odehrát živě spolu.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player na vás čeká u živého zápasu';
+  }
+
+  @override
+  String get liveUnderWay => 'Živý zápas se právě hraje';
+
+  @override
+  String get liveBack => 'Vrátit se';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Čeká se: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Zápas začne, jakmile tu budete oba.';
+
+  @override
+  String get liveGone => 'O tomto zápasu je už rozhodnuto.';
+
+  @override
+  String get liveReconnecting => 'Připojování k zápasu';
+
+  @override
+  String get liveLeave => 'Opustit zápas';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player ztrácí spojení. Zápas bude po chvíli pokračovat i tak.';
+  }
+
+  @override
+  String get livePauseMine => 'Vaše pauza';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player má pauzu';
+  }
+
+  @override
+  String get livePauseNote =>
+      'I vy teď můžete měnit sestavu a taktiku. Vaše pauza se tím neubere.';
+
+  @override
+  String get livePauses => 'Vaše zbývající pauzy';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Zbývající pauzy: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauzy v živém zápase';
+
+  @override
+  String get liveKnock => 'Zranění nebo červená karta';
+
+  @override
+  String get liveGoesOn => 'Pak zápas sám pokračuje';
+
+  @override
+  String get liveNameTakers => 'Vybrat střelce penalt';
+
+  @override
+  String get liveDone => 'Hotovo, hrát dál';
 }

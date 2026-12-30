@@ -25535,4 +25535,80 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'چه کسانی بازی می‌کنند';
+
+  @override
+  String get livePlay => 'بازی زنده';
+
+  @override
+  String liveOffer(String player) {
+    return 'بازی بعدی شما با $player است. می‌توانید آن را زنده با هم بازی کنید.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player برای بازی زنده منتظر شماست';
+  }
+
+  @override
+  String get liveUnderWay => 'بازی زنده در جریان است';
+
+  @override
+  String get liveBack => 'بازگشت';
+
+  @override
+  String liveWaiting(String player) {
+    return 'در انتظار $player';
+  }
+
+  @override
+  String get liveWaitNote => 'بازی وقتی شروع می‌شود که هر دو اینجا باشید.';
+
+  @override
+  String get liveGone => 'نتیجهٔ این بازی مشخص شده است.';
+
+  @override
+  String get liveReconnecting => 'در حال اتصال به بازی';
+
+  @override
+  String get liveLeave => 'ترک بازی';
+
+  @override
+  String liveRivalAway(String player) {
+    return 'ارتباط $player قطع شد. بازی به‌زودی با این حال ادامه می‌یابد.';
+  }
+
+  @override
+  String get livePauseMine => 'توقف شما';
+
+  @override
+  String livePauseRival(String player) {
+    return 'توقف $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'شما هم اکنون می‌توانید ترکیب و تاکتیک را تغییر دهید. از توقف‌های شما کم نمی‌شود.';
+
+  @override
+  String get livePauses => 'توقف‌های باقی‌ماندهٔ شما';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'توقف‌های باقی‌مانده: $count';
+  }
+
+  @override
+  String get livePausesRule => 'توقف در بازی زنده';
+
+  @override
+  String get liveKnock => 'مصدومیت یا کارت قرمز';
+
+  @override
+  String get liveGoesOn => 'سپس بازی خودبه‌خود ادامه می‌یابد';
+
+  @override
+  String get liveNameTakers => 'انتخاب پنالتی‌زن‌ها';
+
+  @override
+  String get liveDone => 'تمام، ادامهٔ بازی';
 }

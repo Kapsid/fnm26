@@ -25407,4 +25407,80 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Ai chơi';
+
+  @override
+  String get livePlay => 'Chơi trực tiếp';
+
+  @override
+  String liveOffer(String player) {
+    return 'Trận tới bạn gặp $player. Hai bạn có thể cùng chơi trực tiếp.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player đang chờ bạn chơi trực tiếp';
+  }
+
+  @override
+  String get liveUnderWay => 'Trận trực tiếp đang diễn ra';
+
+  @override
+  String get liveBack => 'Quay lại';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Đang chờ $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Trận đấu bắt đầu khi cả hai cùng có mặt.';
+
+  @override
+  String get liveGone => 'Trận này đã có kết quả.';
+
+  @override
+  String get liveReconnecting => 'Đang kết nối với trận đấu';
+
+  @override
+  String get liveLeave => 'Rời trận đấu';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player bị mất kết nối. Lát nữa trận đấu vẫn sẽ tiếp tục.';
+  }
+
+  @override
+  String get livePauseMine => 'Lượt tạm dừng của bạn';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player đang tạm dừng';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Bạn cũng có thể đổi đội hình và chiến thuật lúc này. Bạn không mất lượt tạm dừng.';
+
+  @override
+  String get livePauses => 'Lượt tạm dừng còn lại của bạn';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Lượt tạm dừng còn lại: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Tạm dừng trong trận trực tiếp';
+
+  @override
+  String get liveKnock => 'Chấn thương hoặc thẻ đỏ';
+
+  @override
+  String get liveGoesOn => 'Sau đó trận đấu tự tiếp tục';
+
+  @override
+  String get liveNameTakers => 'Chọn người đá luân lưu';
+
+  @override
+  String get liveDone => 'Xong, chơi tiếp';
 }

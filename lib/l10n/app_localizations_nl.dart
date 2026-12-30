@@ -25689,4 +25689,81 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Wie speelt';
+
+  @override
+  String get livePlay => 'Live spelen';
+
+  @override
+  String liveOffer(String player) {
+    return 'Je volgende wedstrijd is tegen $player. Jullie kunnen die live tegen elkaar spelen.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player wacht op je voor een livewedstrijd';
+  }
+
+  @override
+  String get liveUnderWay => 'Livewedstrijd bezig';
+
+  @override
+  String get liveBack => 'Terug';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Wachten op $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'De wedstrijd begint zodra jullie er allebei zijn.';
+
+  @override
+  String get liveGone => 'Deze wedstrijd is al beslist.';
+
+  @override
+  String get liveReconnecting => 'Verbinden met de wedstrijd';
+
+  @override
+  String get liveLeave => 'Wedstrijd verlaten';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player heeft geen verbinding meer. De wedstrijd gaat zo toch verder.';
+  }
+
+  @override
+  String get livePauseMine => 'Jouw pauze';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player heeft pauze';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Jij kunt nu ook je opstelling en tactiek wijzigen. Het kost je geen pauze.';
+
+  @override
+  String get livePauses => 'Jouw resterende pauzes';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Resterende pauzes: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauzes in een livewedstrijd';
+
+  @override
+  String get liveKnock => 'Blessure of rode kaart';
+
+  @override
+  String get liveGoesOn => 'Daarna gaat de wedstrijd vanzelf verder';
+
+  @override
+  String get liveNameTakers => 'Kies strafschopnemers';
+
+  @override
+  String get liveDone => 'Klaar, verder spelen';
 }

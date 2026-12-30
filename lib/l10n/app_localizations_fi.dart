@@ -25650,4 +25650,80 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Ketkä pelaavat';
+
+  @override
+  String get livePlay => 'Pelaa livenä';
+
+  @override
+  String liveOffer(String player) {
+    return 'Seuraava ottelusi on pelaajaa $player vastaan. Voitte pelata sen livenä yhdessä.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player odottaa sinua live-otteluun';
+  }
+
+  @override
+  String get liveUnderWay => 'Live-ottelu käynnissä';
+
+  @override
+  String get liveBack => 'Palaa';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Odotetaan: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Ottelu alkaa, kun olette molemmat paikalla.';
+
+  @override
+  String get liveGone => 'Tämä ottelu on jo ratkennut.';
+
+  @override
+  String get liveReconnecting => 'Yhdistetään otteluun';
+
+  @override
+  String get liveLeave => 'Poistu ottelusta';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player menetti yhteyden. Ottelu jatkuu silti hetken kuluttua.';
+  }
+
+  @override
+  String get livePauseMine => 'Sinun taukosi';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player pitää tauon';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Sinäkin voit nyt vaihtaa kokoonpanoa ja taktiikkaa. Se ei vie sinulta taukoa.';
+
+  @override
+  String get livePauses => 'Taukojasi jäljellä';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Taukoja jäljellä: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Tauot live-ottelussa';
+
+  @override
+  String get liveKnock => 'Loukkaantuminen tai punainen kortti';
+
+  @override
+  String get liveGoesOn => 'Sitten ottelu jatkuu itsestään';
+
+  @override
+  String get liveNameTakers => 'Valitse rangaistuspotkujen vetäjät';
+
+  @override
+  String get liveDone => 'Valmis, jatketaan';
 }

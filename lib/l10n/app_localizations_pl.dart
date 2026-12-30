@@ -25797,4 +25797,80 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Kto gra';
+
+  @override
+  String get livePlay => 'Graj na żywo';
+
+  @override
+  String liveOffer(String player) {
+    return 'Następny mecz grasz z graczem $player. Możecie rozegrać go na żywo.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player czeka na mecz na żywo';
+  }
+
+  @override
+  String get liveUnderWay => 'Trwa mecz na żywo';
+
+  @override
+  String get liveBack => 'Wróć';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Czekamy na gracza $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Mecz zacznie się, gdy będziecie tu oboje.';
+
+  @override
+  String get liveGone => 'Ten mecz jest już rozstrzygnięty.';
+
+  @override
+  String get liveReconnecting => 'Łączenie z meczem';
+
+  @override
+  String get liveLeave => 'Opuść mecz';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player traci połączenie. Mecz za chwilę potoczy się dalej.';
+  }
+
+  @override
+  String get livePauseMine => 'Twoja przerwa';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player ma przerwę';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Ty też możesz teraz zmienić skład i taktykę. Nie kosztuje cię to przerwy.';
+
+  @override
+  String get livePauses => 'Twoje pozostałe przerwy';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pozostałe przerwy: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Przerwy w meczu na żywo';
+
+  @override
+  String get liveKnock => 'Kontuzja lub czerwona kartka';
+
+  @override
+  String get liveGoesOn => 'Potem mecz sam toczy się dalej';
+
+  @override
+  String get liveNameTakers => 'Wybierz strzelców karnych';
+
+  @override
+  String get liveDone => 'Gotowe, gramy dalej';
 }

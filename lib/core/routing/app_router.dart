@@ -461,6 +461,9 @@ abstract final class Routes {
   static const roomInvites = '/room-invites';
   static const roomInvite = '/room-invite';
 
+  /// A room's match played live by its two managers. Expects `?id=`.
+  static const roomLive = '/room-live';
+
   static const List<String> onlineRoutes = [
     multiplayer,
     onlineMe,
@@ -474,6 +477,7 @@ abstract final class Routes {
     roomTable,
     roomInvites,
     roomInvite,
+    roomLive,
   ];
 
   /// A campaign's brief, before its run starts. Expects `?id=` (the campaign).

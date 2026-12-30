@@ -25464,4 +25464,80 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'कौन खेल रहा है';
+
+  @override
+  String get livePlay => 'लाइव खेलें';
+
+  @override
+  String liveOffer(String player) {
+    return 'आपका अगला मैच $player से है। आप दोनों इसे लाइव खेल सकते हैं।';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player लाइव मैच के लिए आपका इंतज़ार कर रहे हैं';
+  }
+
+  @override
+  String get liveUnderWay => 'लाइव मैच जारी है';
+
+  @override
+  String get liveBack => 'वापस जाएँ';
+
+  @override
+  String liveWaiting(String player) {
+    return '$player का इंतज़ार';
+  }
+
+  @override
+  String get liveWaitNote => 'आप दोनों के आने पर मैच शुरू होगा।';
+
+  @override
+  String get liveGone => 'इस मैच का फ़ैसला हो चुका है।';
+
+  @override
+  String get liveReconnecting => 'मैच से जुड़ रहे हैं';
+
+  @override
+  String get liveLeave => 'मैच छोड़ें';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player का कनेक्शन टूट गया। मैच थोड़ी देर में फिर भी जारी रहेगा।';
+  }
+
+  @override
+  String get livePauseMine => 'आपका विराम';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player का विराम';
+  }
+
+  @override
+  String get livePauseNote =>
+      'आप भी अभी टीम और रणनीति बदल सकते हैं। इससे आपका विराम कम नहीं होगा।';
+
+  @override
+  String get livePauses => 'आपके बचे विराम';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'बचे विराम: $count';
+  }
+
+  @override
+  String get livePausesRule => 'लाइव मैच में विराम';
+
+  @override
+  String get liveKnock => 'चोट या लाल कार्ड';
+
+  @override
+  String get liveGoesOn => 'फिर मैच अपने आप जारी रहता है';
+
+  @override
+  String get liveNameTakers => 'पेनल्टी लेने वाले चुनें';
+
+  @override
+  String get liveDone => 'हो गया, आगे खेलें';
 }

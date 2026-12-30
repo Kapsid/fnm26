@@ -84,6 +84,9 @@ class FakeOnline {
   String? cup;
   String? turn;
   int version = 0;
+
+  /// The room's `live`, as the server shows it.
+  JsonMap? live;
   final List<JsonMap> log = [];
 
   /// Starts the room's cup and plays [turns] of it with the assistant.
@@ -141,6 +144,7 @@ class FakeOnline {
                 .millisecondsSinceEpoch,
           },
     'log': log,
+    'live': live,
   };
 
   JsonMap _summary(
@@ -256,6 +260,7 @@ class FakeOnline {
     'rooms' => {'rooms': rooms},
     'invites' => {'now': now.millisecondsSinceEpoch, 'invites': invites},
     'rooms/r1' => room,
+    'rooms/r1/live' => {},
     'rooms/r1/world' => {'edits': null},
     'rooms/r1/game' => cup == null ? null : {'version': version, 'state': cup},
     _ when path.startsWith('challenges/') => {

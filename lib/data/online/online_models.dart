@@ -158,6 +158,7 @@ class RoomSettings {
     required this.limit,
     required this.expiry,
     required this.randomTeams,
+    this.pauses = 3,
     this.world,
   });
 
@@ -167,6 +168,7 @@ class RoomSettings {
       limit = Duration(seconds: j['limit']! as int),
       expiry = TurnExpiry.values.byName(j['expiry']! as String),
       randomTeams = j['teams'] == 'random',
+      pauses = j['pauses'] as int? ?? 3,
       world = j['world'] as String?;
 
   /// The turn limits on offer; none ([Duration.zero]) is no limit.
@@ -184,6 +186,9 @@ class RoomSettings {
   final TurnExpiry expiry;
   final bool randomTeams;
 
+  /// How often each manager may stop a live match.
+  final int pauses;
+
   /// The database's name, or null for the game's own world.
   final String? world;
 
@@ -191,8 +196,7 @@ class RoomSettings {
     'mode': 'classic',
     'year': year,
     'size': size,
-    // Kept for the live match between two players, which is still to come.
-    'pauses': 3,
+    'pauses': pauses,
     'limit': limit.inSeconds,
     'expiry': expiry.name,
     'teams': randomTeams ? 'random' : 'own',
@@ -264,6 +268,21 @@ class RoomTurnPlayed {
   final JsonMap? match;
 }
 
+enum RoomLivePhase { waiting, playing, over }
+
+/// The turn's match when its two managers play it live: the home side's
+/// manager first in [players], and whether each is there now in [here].
+class RoomLive {
+  RoomLive.fromJson(JsonMap j)
+    : phase = RoomLivePhase.values.byName(j['phase']! as String),
+      players = (j['players']! as List).cast(),
+      here = (j['here']! as List).cast();
+
+  final RoomLivePhase phase;
+  final List<String> players;
+  final List<bool> here;
+}
+
 /// A room as those who sit in it see it.
 class OnlineRoom {
   OnlineRoom.fromJson(JsonMap j)
@@ -279,6 +298,7 @@ class OnlineRoom {
       turn = (j['turn'] as Map?)?['player'] as String?,
       expired = (j['turn'] as Map?)?['expired'] == true,
       timeLeft = _timeLeft(j),
+      live = j['live'] == null ? null : RoomLive.fromJson(_map(j['live'])),
       log = [for (final t in _maps(j['log'])) RoomTurnPlayed.fromJson(t)];
 
   static Duration? _timeLeft(JsonMap j) {
@@ -310,6 +330,7 @@ class OnlineRoom {
   /// What was left of the turn when the room was read, null with no limit.
   final Duration? timeLeft;
   final List<RoomTurnPlayed> log;
+  final RoomLive? live;
 
   RoomMember? member(String? id) =>
       members.where((m) => m.id == id).firstOrNull;

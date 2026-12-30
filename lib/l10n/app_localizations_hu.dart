@@ -25511,4 +25511,81 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Kik játszanak';
+
+  @override
+  String get livePlay => 'Élő játék';
+
+  @override
+  String liveOffer(String player) {
+    return 'A következő meccsed ellenfele $player. Élőben is lejátszhatjátok együtt.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player élő meccsre vár rád';
+  }
+
+  @override
+  String get liveUnderWay => 'Az élő meccs zajlik';
+
+  @override
+  String get liveBack => 'Vissza';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Várakozás: $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'A meccs akkor kezdődik, ha mindketten itt vagytok.';
+
+  @override
+  String get liveGone => 'Ez a meccs már eldőlt.';
+
+  @override
+  String get liveReconnecting => 'Csatlakozás a meccshez';
+
+  @override
+  String get liveLeave => 'Kilépés a meccsből';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player kapcsolata megszakadt. A meccs kis idő múlva így is folytatódik.';
+  }
+
+  @override
+  String get livePauseMine => 'A te szüneted';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player szünetet tart';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Most te is módosíthatod a felállást és a taktikát. Nem kerül szünetedbe.';
+
+  @override
+  String get livePauses => 'Megmaradt szüneteid';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Megmaradt szünetek: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Szünetek élő meccsen';
+
+  @override
+  String get liveKnock => 'Sérülés vagy piros lap';
+
+  @override
+  String get liveGoesOn => 'Utána a meccs magától folytatódik';
+
+  @override
+  String get liveNameTakers => 'Tizenegyesrúgók kiválasztása';
+
+  @override
+  String get liveDone => 'Kész, mehet tovább';
 }

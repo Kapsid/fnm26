@@ -25871,4 +25871,80 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Кто играет';
+
+  @override
+  String get livePlay => 'Играть вживую';
+
+  @override
+  String liveOffer(String player) {
+    return 'Твой следующий матч против $player. Его можно сыграть вживую вместе.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player ждёт тебя на живой матч';
+  }
+
+  @override
+  String get liveUnderWay => 'Живой матч идёт';
+
+  @override
+  String get liveBack => 'Вернуться';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Ждём: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Матч начнётся, когда вы оба будете здесь.';
+
+  @override
+  String get liveGone => 'Этот матч уже решён.';
+
+  @override
+  String get liveReconnecting => 'Подключение к матчу';
+
+  @override
+  String get liveLeave => 'Покинуть матч';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player без связи. Через некоторое время матч всё равно продолжится.';
+  }
+
+  @override
+  String get livePauseMine => 'Твоя пауза';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player берёт паузу';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Ты тоже можешь сейчас менять состав и тактику. Твоя пауза не тратится.';
+
+  @override
+  String get livePauses => 'Твои оставшиеся паузы';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Осталось пауз: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Паузы в живом матче';
+
+  @override
+  String get liveKnock => 'Травма или красная карточка';
+
+  @override
+  String get liveGoesOn => 'Затем матч продолжится сам';
+
+  @override
+  String get liveNameTakers => 'Выбрать пенальтистов';
+
+  @override
+  String get liveDone => 'Готово, играем дальше';
 }

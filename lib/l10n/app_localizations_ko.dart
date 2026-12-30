@@ -24771,4 +24771,79 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => '참가자';
+
+  @override
+  String get livePlay => '실시간 대결';
+
+  @override
+  String liveOffer(String player) {
+    return '다음 경기 상대는 $player입니다. 함께 실시간으로 할 수 있습니다.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player 님이 실시간 경기를 기다립니다';
+  }
+
+  @override
+  String get liveUnderWay => '실시간 경기 진행 중';
+
+  @override
+  String get liveBack => '돌아가기';
+
+  @override
+  String liveWaiting(String player) {
+    return '$player 기다리는 중';
+  }
+
+  @override
+  String get liveWaitNote => '두 사람이 모두 들어오면 경기가 시작됩니다.';
+
+  @override
+  String get liveGone => '이 경기는 이미 결정되었습니다.';
+
+  @override
+  String get liveReconnecting => '경기에 연결 중';
+
+  @override
+  String get liveLeave => '경기 나가기';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player 님의 연결이 끊겼습니다. 잠시 후 경기는 계속됩니다.';
+  }
+
+  @override
+  String get livePauseMine => '내 일시정지';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player 일시정지 중';
+  }
+
+  @override
+  String get livePauseNote => '지금 나도 선발과 전술을 바꿀 수 있습니다. 일시정지는 줄지 않습니다.';
+
+  @override
+  String get livePauses => '남은 내 일시정지';
+
+  @override
+  String livePausesLeft(int count) {
+    return '남은 일시정지: $count';
+  }
+
+  @override
+  String get livePausesRule => '실시간 경기 일시정지';
+
+  @override
+  String get liveKnock => '부상 또는 레드카드';
+
+  @override
+  String get liveGoesOn => '이후 경기는 자동으로 계속됩니다';
+
+  @override
+  String get liveNameTakers => '승부차기 키커 선택';
+
+  @override
+  String get liveDone => '완료, 계속하기';
 }

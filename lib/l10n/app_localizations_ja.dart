@@ -24698,4 +24698,79 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => '参加者';
+
+  @override
+  String get livePlay => 'ライブで対戦';
+
+  @override
+  String liveOffer(String player) {
+    return '次の試合の相手は$playerです。ライブで一緒に対戦できます。';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$playerがライブ対戦を待っています';
+  }
+
+  @override
+  String get liveUnderWay => 'ライブ試合中';
+
+  @override
+  String get liveBack => '戻る';
+
+  @override
+  String liveWaiting(String player) {
+    return '$playerを待っています';
+  }
+
+  @override
+  String get liveWaitNote => '二人がそろうと試合が始まります。';
+
+  @override
+  String get liveGone => 'この試合はすでに決着しています。';
+
+  @override
+  String get liveReconnecting => '試合に接続中';
+
+  @override
+  String get liveLeave => '試合を離れる';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$playerの接続が切れました。しばらくすると試合は再開します。';
+  }
+
+  @override
+  String get livePauseMine => 'あなたのポーズ';
+
+  @override
+  String livePauseRival(String player) {
+    return '$playerがポーズ中';
+  }
+
+  @override
+  String get livePauseNote => 'あなたも今、メンバーと戦術を変更できます。ポーズは減りません。';
+
+  @override
+  String get livePauses => 'あなたの残りポーズ';
+
+  @override
+  String livePausesLeft(int count) {
+    return '残りポーズ: $count';
+  }
+
+  @override
+  String get livePausesRule => 'ライブ試合のポーズ';
+
+  @override
+  String get liveKnock => '負傷またはレッドカード';
+
+  @override
+  String get liveGoesOn => 'その後、試合は自動で再開します';
+
+  @override
+  String get liveNameTakers => 'PKのキッカーを選ぶ';
+
+  @override
+  String get liveDone => '完了、再開する';
 }

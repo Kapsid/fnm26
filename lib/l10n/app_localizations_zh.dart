@@ -24674,4 +24674,79 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => '参赛玩家';
+
+  @override
+  String get livePlay => '实时对战';
+
+  @override
+  String liveOffer(String player) {
+    return '你的下一场对手是$player。你们可以一起实时比赛。';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player正在等你实时对战';
+  }
+
+  @override
+  String get liveUnderWay => '实时比赛进行中';
+
+  @override
+  String get liveBack => '返回';
+
+  @override
+  String liveWaiting(String player) {
+    return '等待$player';
+  }
+
+  @override
+  String get liveWaitNote => '你们俩都到场后比赛开始。';
+
+  @override
+  String get liveGone => '这场比赛已有结果。';
+
+  @override
+  String get liveReconnecting => '正在连接比赛';
+
+  @override
+  String get liveLeave => '离开比赛';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player断线了。稍后比赛仍会继续。';
+  }
+
+  @override
+  String get livePauseMine => '你的暂停';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player正在暂停';
+  }
+
+  @override
+  String get livePauseNote => '你现在也可以调整阵容和战术，不会消耗你的暂停。';
+
+  @override
+  String get livePauses => '你剩余的暂停';
+
+  @override
+  String livePausesLeft(int count) {
+    return '剩余暂停：$count';
+  }
+
+  @override
+  String get livePausesRule => '实时比赛的暂停';
+
+  @override
+  String get liveKnock => '受伤或红牌';
+
+  @override
+  String get liveGoesOn => '之后比赛自动继续';
+
+  @override
+  String get liveNameTakers => '选择点球主罚者';
+
+  @override
+  String get liveDone => '完成，继续比赛';
 }

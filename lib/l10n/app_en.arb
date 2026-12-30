@@ -39486,5 +39486,119 @@
   "onlineWhoPlays": "Who plays",
   "@onlineWhoPlays": {
     "description": "Invitation: heading above the players."
+  },
+  "livePlay": "Play live",
+  "@livePlay": {
+    "description": "Online room: button and page title; two players play their match against each other at the same time."
+  },
+  "liveOffer": "Your next match is against {player}. You can play it live together.",
+  "@liveOffer": {
+    "description": "Online room: above the button Play live.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "liveRivalWaits": "{player} is waiting for you to play live",
+  "@liveRivalWaits": {
+    "description": "Online room: the other player has opened the live match.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "liveUnderWay": "Live match under way",
+  "@liveUnderWay": {
+    "description": "Online room: the match has kicked off."
+  },
+  "liveBack": "Return",
+  "@liveBack": {
+    "description": "Online room: button back into the live match."
+  },
+  "liveWaiting": "Waiting for {player}",
+  "@liveWaiting": {
+    "description": "Live match: the other player is not here or not ready yet.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWaitNote": "The match kicks off once you are both here.",
+  "@liveWaitNote": {
+    "description": "Live match: under the line about waiting."
+  },
+  "liveGone": "This match has already been decided.",
+  "@liveGone": {
+    "description": "Live match: it was finished or played without me."
+  },
+  "liveReconnecting": "Connecting to the match",
+  "@liveReconnecting": {
+    "description": "Live match: connection being made or lost."
+  },
+  "liveLeave": "Leave the match",
+  "@liveLeave": {
+    "description": "Live match: button while the connection is down."
+  },
+  "liveRivalAway": "{player} has lost connection. The match goes on without them after a while.",
+  "@liveRivalAway": {
+    "description": "Live match: over the stopped match.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "livePauseMine": "Your pause",
+  "@livePauseMine": {
+    "description": "Live match: heading while I use one of my pauses."
+  },
+  "livePauseRival": "{player} has a pause",
+  "@livePauseRival": {
+    "description": "Live match: heading while the other player uses a pause.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "livePauseNote": "You can change your line-up and tactics now, too. It does not cost you a pause.",
+  "@livePauseNote": {
+    "description": "Live match: during the other player's pause."
+  },
+  "livePauses": "Your pauses left",
+  "@livePauses": {
+    "description": "Live match: label before a number."
+  },
+  "livePausesLeft": "Pauses left: {count}",
+  "@livePausesLeft": {
+    "description": "Live match: tooltip of the pause key.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livePausesRule": "Pauses in a live match",
+  "@livePausesRule": {
+    "description": "New room and room rules: how many pauses each player has."
+  },
+  "liveKnock": "Injury or red card",
+  "@liveKnock": {
+    "description": "Live match: heading, play has stopped because a player of either side is hurt or sent off."
+  },
+  "liveGoesOn": "Then the match goes on by itself",
+  "@liveGoesOn": {
+    "description": "Live match: under the countdown."
+  },
+  "liveNameTakers": "Choose penalty takers",
+  "@liveNameTakers": {
+    "description": "Live match: button before the shootout."
+  },
+  "liveDone": "Done, play on",
+  "@liveDone": {
+    "description": "Live match: button that ends my part of the stop."
   }
 }

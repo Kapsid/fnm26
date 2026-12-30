@@ -1,4 +1,5 @@
 import { DurableObject } from "cloudflare:workers";
+import { arrive, hear, type LiveState, newLive } from "./live";
 import { type Env, type Json, shuffled } from "./util";
 
 export const MODES = ["classic", "career"] as const;
@@ -72,11 +73,18 @@ const IDLE = 60 * 86_400_000;
  */
 export class Room extends DurableObject<Env> {
   private meta: Meta | undefined;
+  /** The live match of this turn, if its managers play it together. */
+  private live: LiveState | null = null;
+  private lines: [WebSocket | null, WebSocket | null] = [null, null];
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     void ctx.blockConcurrencyWhile(async () => {
       this.meta = await ctx.storage.get<Meta>("meta");
+      this.live = (await ctx.storage.get<LiveState>("live")) ?? null;
+      // Nobody is on the line of a room that has just been woken.
+      const now = Date.now();
+      if (this.live) this.live.away = this.live.away.map((t) => t ?? now) as [number, number];
     });
   }
 
@@ -140,6 +148,7 @@ export class Room extends DurableObject<Env> {
     } else {
       member.left = true;
       member.lineup = null;
+      if (this.live?.players.includes(player)) await this.endLive();
       // Their turn is the assistant's at once, not when the time runs out.
       if (m.turn?.player === player) m.turn.deadline = Date.now();
     }
@@ -181,6 +190,9 @@ export class Room extends DurableObject<Env> {
         break;
       case "turn":
         result = await this.playTurn(player, body);
+        break;
+      case "live":
+        result = await this.openLive(player, body);
         break;
       default:
         return no(404, "not_found");
@@ -271,7 +283,11 @@ export class Room extends DurableObject<Env> {
     const turn = m.turn;
     if (m.phase !== "playing" || !turn) return no(409, "not_playing");
     if (body["version"] !== m.version) return no(409, "stale");
-    const mine = turn.player === player;
+    const live = this.live;
+    // Played together: either of the two may bring it in, once it is over.
+    const together = live !== null && live.phase !== "waiting" && live.players.includes(player) && !this.expired(turn);
+    if (together && body["live"] !== true) return no(409, "live_on");
+    const mine = turn.player === player || together;
     if (!mine && !this.expired(turn)) return no(409, "not_your_turn");
     if (typeof body["state"] !== "string") return no(400, "bad_request");
     const over = body["next"] === null;
@@ -290,6 +306,7 @@ export class Room extends DurableObject<Env> {
     if (over) m.phase = "finished";
     await this.keep(body["state"]);
     if (kept) await this.fileMatch(turn.player, kept);
+    await this.endLive();
     return null;
   }
 
@@ -311,6 +328,90 @@ export class Room extends DurableObject<Env> {
       .run();
   }
 
+  /** Opens this turn's match for the two managers whose teams meet in it. */
+  private async openLive(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    if (m.phase !== "playing" || !m.turn) return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    if (this.live) return this.live.players.includes(player) ? null : no(409, "not_your_turn");
+    const { fixture, players } = body;
+    if (
+      !Number.isInteger(fixture) || !Array.isArray(players) || players.length !== 2 ||
+      players[0] === players[1] || !players.includes(player) || !players.includes(m.turn.player) ||
+      !players.every((p) => this.member(p as string))
+    ) {
+      return no(400, "bad_request");
+    }
+    this.live = newLive(fixture as number, m.version, players as [string, string], m.settings.pauses, Date.now());
+    await this.ctx.storage.put("live", this.live);
+    return null;
+  }
+
+  private async endLive() {
+    if (!this.live) return;
+    this.live = null;
+    const lines = this.lines;
+    this.lines = [null, null];
+    for (const line of lines) line?.close(4000, "over");
+    await this.ctx.storage.delete("live");
+  }
+
+  /** The line of one of the two managers in the live match. */
+  override async fetch(request: Request): Promise<Response> {
+    const player = request.headers.get("x-player") ?? "";
+    const s = this.live;
+    const side = s ? s.players.indexOf(player) : -1;
+    if (!s || side < 0 || !this.member(player)) return Response.json({ error: "no_live" }, { status: 409 });
+    const at = side as 0 | 1;
+    const { 0: phone, 1: line } = new WebSocketPair();
+    line.accept();
+    // A phone that has come back on a new line: the old one is dead.
+    const old = this.lines[at];
+    this.lines[at] = line;
+    old?.close(4001, "replaced");
+    arrive(s, at, () => s.players.map((p) => this.member(p)?.lineup ?? null) as [unknown, unknown], Date.now());
+    line.addEventListener("message", (e) => {
+      if (this.live !== s || this.lines[at] !== line || typeof e.data !== "string" || e.data.length > 40_000) return;
+      let message: unknown;
+      try {
+        message = JSON.parse(e.data);
+      } catch {
+        return;
+      }
+      if (message === null || typeof message !== "object") return;
+      const news = hear(s, at, message as Json, Date.now());
+      if (news) this.ctx.waitUntil(this.tell(s, news));
+    });
+    const gone = () => {
+      if (this.live !== s || this.lines[at] !== line) return;
+      this.lines[at] = null;
+      s.away[at] = Date.now();
+      this.ctx.waitUntil(this.tell(s, "whole"));
+    };
+    line.addEventListener("close", gone);
+    line.addEventListener("error", gone);
+    await this.tell(s, "whole");
+    return new Response(null, { status: 101, webSocket: phone });
+  }
+
+  private async tell(s: LiveState, news: "whole" | "step") {
+    const text = JSON.stringify(
+      news === "step"
+        ? { t: "step", limit: s.limit, reached: s.reached }
+        : { t: "whole", ...s, now: Date.now() },
+    );
+    for (const line of this.lines) {
+      try {
+        line?.send(text);
+      } catch {
+        // Its close is on the way.
+      }
+    }
+    // The steps in between are not worth a write: a woken room lets the
+    // phones say where they are.
+    if (news === "whole") await this.ctx.storage.put("live", s);
+  }
+
   /** Hands the turn to [player], who has to be playing still. */
   private setTurn(player: unknown): boolean {
     const m = this.meta!;
@@ -326,6 +427,8 @@ export class Room extends DurableObject<Env> {
   }
 
   private expired(turn: Turn): boolean {
+    // Nobody takes a match away from two people in the middle of it.
+    if (this.live?.phase === "playing" && this.lines.some((l) => l !== null)) return false;
     return turn.deadline !== null && Date.now() >= turn.deadline;
   }
 
@@ -340,7 +443,13 @@ export class Room extends DurableObject<Env> {
 
   private shown(): Json {
     const m = this.meta!;
-    return { ...m, turn: m.turn && { ...m.turn, expired: this.expired(m.turn) }, now: Date.now() };
+    const s = this.live;
+    return {
+      ...m,
+      turn: m.turn && { ...m.turn, expired: this.expired(m.turn) },
+      live: s && { phase: s.phase, players: s.players, here: s.away.map((t) => t === null) },
+      now: Date.now(),
+    };
   }
 
   /** Keeps the room, and what the lists of rooms say about it. */
@@ -360,6 +469,7 @@ export class Room extends DurableObject<Env> {
 
   private async wipe() {
     const id = this.meta!.id;
+    await this.endLive();
     this.meta = undefined;
     await this.ctx.storage.deleteAll();
     await this.ctx.storage.deleteAlarm();

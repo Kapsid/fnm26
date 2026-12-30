@@ -25621,4 +25621,81 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Sino ang naglalaro';
+
+  @override
+  String get livePlay => 'Maglaro nang live';
+
+  @override
+  String liveOffer(String player) {
+    return 'Ang susunod mong laban ay kontra kay $player. Puwede ninyo itong laruin nang live.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return 'Hinihintay ka ni $player para sa live na laban';
+  }
+
+  @override
+  String get liveUnderWay => 'Nagaganap ang live na laban';
+
+  @override
+  String get liveBack => 'Bumalik';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Hinihintay si $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'Magsisimula ang laban kapag narito na kayong dalawa.';
+
+  @override
+  String get liveGone => 'Napagpasyahan na ang labang ito.';
+
+  @override
+  String get liveReconnecting => 'Kumokonekta sa laban';
+
+  @override
+  String get liveLeave => 'Umalis sa laban';
+
+  @override
+  String liveRivalAway(String player) {
+    return 'Nawalan ng koneksiyon si $player. Magpapatuloy pa rin ang laban maya-maya.';
+  }
+
+  @override
+  String get livePauseMine => 'Pahinga mo';
+
+  @override
+  String livePauseRival(String player) {
+    return 'Nagpapahinga si $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Puwede mo ring baguhin ngayon ang lineup at taktika. Hindi nito nababawasan ang pahinga mo.';
+
+  @override
+  String get livePauses => 'Natitira mong pahinga';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Natitirang pahinga: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pahinga sa live na laban';
+
+  @override
+  String get liveKnock => 'Injury o pulang kard';
+
+  @override
+  String get liveGoesOn => 'Pagkatapos ay kusang magpapatuloy ang laban';
+
+  @override
+  String get liveNameTakers => 'Pumili ng sisipa ng penalty';
+
+  @override
+  String get liveDone => 'Tapos na, ituloy ang laro';
 }

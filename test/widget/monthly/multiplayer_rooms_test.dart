@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -10,6 +11,7 @@ import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_run_screen.dart';
 import 'package:fnm/features/match/match_screen.dart';
+import 'package:fnm/features/multiplayer/live_match.dart';
 import 'package:fnm/features/multiplayer/multiplayer_screen.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/room_game.dart';
@@ -17,6 +19,7 @@ import 'package:fnm/features/multiplayer/rooms_screens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/classic_world.dart';
+import '../../helpers/fake_live.dart';
 import '../../helpers/fake_online.dart';
 import '../../helpers/seeded_save.dart';
 
@@ -33,6 +36,7 @@ void main() {
     WidgetTester tester, {
     bool profile = true,
     FormFactor formFactor = FormFactor.phone,
+    List<Override> overrides = const [],
   }) async {
     final save = await seedSave(
       tester,
@@ -43,6 +47,7 @@ void main() {
         classicBaseWorldProvider.overrideWith((ref) async => world),
         classicSeedProvider.overrideWithValue(() => 11),
         classicMatchSaltProvider.overrideWithValue(() => 5),
+        ...overrides,
       ],
     );
     if (profile) {
@@ -179,6 +184,79 @@ void main() {
     await tapOn(tester, RoomBar.barKey);
     expect(at(save).path, Routes.roomTable);
     expect(find.text(enL.onlineManagers), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await close(tester, save);
+  });
+
+  testWidgets('a match against another manager: offered live, waited for, '
+      'and played', (tester) async {
+    // Italy and Ghana open the 2006 group against each other.
+    server.members[1]['nation'] = server.nation('GHA');
+    final live = FakeLive(
+      now: () => tester.binding.clock.now(),
+      salt: 5,
+    );
+    var mine = 0;
+    final save = await seed(
+      tester,
+      overrides: [
+        openLineProvider.overrideWithValue((api, path) async {
+          expect(path, 'rooms/r1/live');
+          return live.open(mine);
+        }),
+      ],
+    );
+    server.start();
+    for (var n = 1; ; n++) {
+      save.container.invalidate(roomGameProvider('r1'));
+      final game = await tester.runAsync(
+        () => save.container.read(roomGameProvider('r1').future),
+      );
+      if (game!.rival != null) {
+        mine = game.cup.next!.fixture.home == game.nation ? 0 : 1;
+        break;
+      }
+      server.log.clear();
+      server.start(turns: n);
+    }
+    await pumpRoute(
+      tester,
+      save,
+      '${Routes.classicRun}?year=2006&room=r1',
+    );
+    expect(find.text(enL.liveOffer('Bohouš')), findsOneWidget);
+    final players = [FakeOnline.me, 'bo000000'];
+    server.live = {
+      'phase': 'waiting',
+      'players': mine == 0 ? players : players.reversed.toList(),
+      'here': [mine != 0, mine == 0],
+    };
+    await tester.pump(LiveOffer.poll);
+    await settle(tester);
+    expect(find.text(enL.liveRivalWaits('Bohouš')), findsOneWidget);
+    await tester.tap(find.byKey(LiveOffer.playKey));
+    await settle(tester, allowSpinner: true);
+    expect(at(save).path, Routes.roomLive);
+    expect(server.asked, ['POST rooms/r1/live']);
+    expect(find.text(enL.liveWaiting('Bohouš')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    live.open(1 - mine);
+    await settle(tester);
+    expect(find.byType(MatchScreen), findsOneWidget);
+    expect(find.byTooltip(enL.livePausesLeft(3)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // The room's match is over without me: back to the cup.
+    server
+      ..live = null
+      ..version += 1;
+    live.cut(mine);
+    await settle(tester);
+    expect(find.text(enL.liveGone), findsOneWidget);
+    await tester.tap(find.text(enL.matchContinue));
+    await settle(tester);
+    expect(at(save).path, Routes.classicRun);
     expect(tester.takeException(), isNull);
     await close(tester, save);
   });

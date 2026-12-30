@@ -25710,4 +25710,80 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get onlineWhoPlays => 'Ποιοι παίζουν';
+
+  @override
+  String get livePlay => 'Ζωντανό παιχνίδι';
+
+  @override
+  String liveOffer(String player) {
+    return 'Ο επόμενος αγώνας σου είναι με $player. Μπορείτε να τον παίξετε ζωντανά μαζί.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player: σε περιμένει για ζωντανό αγώνα';
+  }
+
+  @override
+  String get liveUnderWay => 'Ο ζωντανός αγώνας είναι σε εξέλιξη';
+
+  @override
+  String get liveBack => 'Επιστροφή';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Αναμονή: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Ο αγώνας ξεκινά μόλις είστε και οι δύο εδώ.';
+
+  @override
+  String get liveGone => 'Αυτός ο αγώνας έχει ήδη κριθεί.';
+
+  @override
+  String get liveReconnecting => 'Σύνδεση με τον αγώνα';
+
+  @override
+  String get liveLeave => 'Έξοδος από τον αγώνα';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player: χάθηκε η σύνδεση. Ο αγώνας θα συνεχιστεί σε λίγο ούτως ή άλλως.';
+  }
+
+  @override
+  String get livePauseMine => 'Η παύση σου';
+
+  @override
+  String livePauseRival(String player) {
+    return 'Παύση: $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Μπορείς κι εσύ να αλλάξεις ενδεκάδα και τακτική. Δεν σου κοστίζει παύση.';
+
+  @override
+  String get livePauses => 'Οι παύσεις που σου μένουν';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Παύσεις που μένουν: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Παύσεις σε ζωντανό αγώνα';
+
+  @override
+  String get liveKnock => 'Τραυματισμός ή κόκκινη κάρτα';
+
+  @override
+  String get liveGoesOn => 'Μετά ο αγώνας συνεχίζεται μόνος του';
+
+  @override
+  String get liveNameTakers => 'Επιλογή εκτελεστών πέναλτι';
+
+  @override
+  String get liveDone => 'Έτοιμο, συνέχεια';
 }

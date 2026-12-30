@@ -11,7 +11,8 @@ const json = (status: number, body: unknown) =>
 export default {
   async fetch(request, env): Promise<Response> {
     try {
-      return json(200, (await route(request, env)) ?? {});
+      const answer = await route(request, env);
+      return answer instanceof Response ? answer : json(200, answer ?? {});
     } catch (e) {
       if (e instanceof ApiError) return json(e.status, { error: e.code });
       console.error(e);
@@ -83,6 +84,9 @@ async function route(request: Request, env: Env): Promise<unknown> {
       return rooms.leave(env, me, id);
     case "GET rooms/*/game":
       return rooms.game(env, me, id);
+    case "GET rooms/*/live":
+      if (request.headers.get("upgrade")?.toLowerCase() !== "websocket") throw new ApiError(426, "bad_request");
+      return rooms.line(env, me, id, request);
     case "GET rooms/*/world":
       return rooms.world(env, me, id);
     case "POST rooms/*/invite":
