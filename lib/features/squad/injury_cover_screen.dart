@@ -12,7 +12,6 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/data/data_providers.dart';
-import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
@@ -22,6 +21,7 @@ import 'package:fnm/features/squad/injury_cover_providers.dart';
 import 'package:fnm/features/tactics/nomination_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -244,7 +244,7 @@ class _InjuryCoverScreenState extends ConsumerState<InjuryCoverScreen> {
         children: [
           const Icon(Icons.medical_services, size: 20, color: color),
           const SizedBox(width: AppSpacing.md),
-          SizedBox(width: 40, child: TacticalChip(p.position.label)),
+          PlayerPosTile(p),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
@@ -284,10 +284,7 @@ class _InjuryCoverScreenState extends ConsumerState<InjuryCoverScreen> {
           ),
           child: Row(
             children: [
-              SizedBox(
-                width: 40,
-                child: TacticalChip(p.position.label, emphasized: samePosition),
-              ),
+              PlayerPosTile(p, emphasized: samePosition),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(

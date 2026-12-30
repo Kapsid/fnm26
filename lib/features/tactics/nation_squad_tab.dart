@@ -28,6 +28,7 @@ import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/squad_legend_sheet.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -1131,7 +1132,7 @@ class _PlayerRow extends StatelessWidget {
         ),
         child: Row(
           children: [
-            SizedBox(width: 38, child: TacticalChip(p.position.label)),
+            PlayerPosTile(p),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(

@@ -46,6 +46,7 @@ import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -1383,7 +1384,7 @@ class _PlayerToggle extends StatelessWidget {
     return ListTile(
       dense: true,
       onTap: change == null ? null : () => change(!selected),
-      leading: SizedBox(width: 40, child: TacticalChip(player.position.label)),
+      leading: PlayerPosTile(player),
       title: Row(
         children: [
           Flexible(
