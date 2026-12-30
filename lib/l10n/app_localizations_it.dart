@@ -9515,14 +9515,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Un ciclo completo (qualificazioni, campionato continentale e Campionato del mondo) su due salvataggi, con tutte le nazionali del mondo, senza limitazioni. Cicli infiniti e salvataggi illimitati costano un unico pagamento, una volta sola, aggiornamenti inclusi.';
+      'Un ciclo completo (qualificazioni, campionato continentale e Campionato del mondo) su due salvataggi, con tutte le nazionali del mondo, senza limitazioni. Cicli infiniti e salvataggi illimitati costano un unico pagamento, una volta sola, aggiornamenti inclusi. Lo stesso pagamento apre anche tutte le campagne, tutte le coppe classiche e il multigiocatore.';
 
   @override
   String get settingsUnlockedTitle => 'Sbloccato';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Cicli infiniti, salvataggi illimitati, aggiornamenti inclusi. Grazie.';
+      'Cicli infiniti, salvataggi illimitati, tutte le campagne, tutte le coppe classiche, multigiocatore, aggiornamenti inclusi. Grazie.';
 
   @override
   String get settingsFromDeveloperTitle => 'Dallo sviluppatore';
@@ -20096,6 +20096,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni ciclo di carriera dopo quello gratuito, per tutto il tempo che vorrai allenare.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multigiocatore: fino a 4 allenatori per stanza, a turni, in un massimo di 5 stanze insieme. Tutti nella stanza hanno bisogno di Illimitato.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Tutte le campagne, comprese quelle di Illimitato, dal primo briefing al verdetto finale.';
 
@@ -25270,7 +25274,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Ogni giocatore di una stanza ha bisogno di Unlimited.';
+      'Ogni giocatore di una stanza ha bisogno di Illimitato.';
 
   @override
   String get multiplayerPlayers => 'Fino a 4 giocatori per stanza';

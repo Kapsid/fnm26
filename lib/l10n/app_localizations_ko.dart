@@ -9178,13 +9178,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      '완전한 대회 주기 한 번(예선, 대륙 선수권, 세계 선수권)을 저장 파일 두 개로, 전 세계 모든 국가와 함께 제한 없이 즐길 수 있습니다. 끝없는 대회 주기와 무제한 저장은 단 한 번의 결제로, 업데이트도 포함됩니다.';
+      '완전한 대회 주기 한 번(예선, 대륙 선수권, 세계 선수권)을 저장 파일 두 개로, 전 세계 모든 국가와 함께 제한 없이 즐길 수 있습니다. 끝없는 대회 주기와 무제한 저장은 단 한 번의 결제로, 업데이트도 포함됩니다. 같은 결제로 모든 캠페인, 모든 클래식 컵, 멀티플레이도 열립니다.';
 
   @override
   String get settingsUnlockedTitle => '잠금 해제됨';
 
   @override
-  String get settingsUnlockedBlurb => '끝없는 대회 주기, 무제한 저장, 업데이트 포함. 감사합니다.';
+  String get settingsUnlockedBlurb =>
+      '끝없는 대회 주기, 무제한 저장, 모든 캠페인, 모든 클래식 컵, 멀티플레이, 업데이트 포함. 감사합니다.';
 
   @override
   String get settingsFromDeveloperTitle => '개발자의 말';
@@ -19336,6 +19337,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '무료 주기 이후의 모든 커리어 주기를, 감독을 계속하고 싶은 만큼 즐길 수 있습니다.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      '멀티플레이: 한 방에 최대 4명의 감독이 차례대로 진행하며, 동시에 5개 방까지 참여할 수 있습니다. 방에 있는 모두에게 무제한이 필요합니다.';
+
+  @override
   String get paywallBenefitCampaigns =>
       '무제한 캠페인을 포함한 모든 캠페인을 첫 브리핑부터 최종 판정까지 플레이할 수 있습니다.';
 
@@ -24364,7 +24369,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get multiplayerTitle => '멀티플레이';
 
   @override
-  String get multiplayerEveryone => '방에 있는 모든 플레이어에게 Unlimited가 필요합니다.';
+  String get multiplayerEveryone => '방에 있는 모든 플레이어에게 무제한이 필요합니다.';
 
   @override
   String get multiplayerPlayers => '한 방에 최대 4명';

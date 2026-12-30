@@ -9549,14 +9549,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Ein kompletter Zyklus (Qualifikation, Ihre Kontinentalmeisterschaft und die Weltmeisterschaft) mit zwei Spielständen, jede Nation der Welt, nichts zurückgehalten. Endlose Zyklen und unbegrenzte Spielstände kosten eine einmalige Zahlung, Updates inklusive.';
+      'Ein kompletter Zyklus (Qualifikation, Ihre Kontinentalmeisterschaft und die Weltmeisterschaft) mit zwei Spielständen, jede Nation der Welt, nichts zurückgehalten. Endlose Zyklen und unbegrenzte Spielstände kosten eine einmalige Zahlung, Updates inklusive. Dieselbe Zahlung öffnet auch alle Kampagnen, alle klassischen Turniere und den Mehrspielermodus.';
 
   @override
   String get settingsUnlockedTitle => 'Freigeschaltet';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endlose Zyklen, unbegrenzte Spielstände, Updates inklusive. Vielen Dank.';
+      'Endlose Zyklen, unbegrenzte Spielstände, alle Kampagnen, alle klassischen Turniere, Mehrspielermodus, Updates inklusive. Vielen Dank.';
 
   @override
   String get settingsFromDeveloperTitle => 'Vom Entwickler';
@@ -20154,6 +20154,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Jeder weitere Karrierezyklus nach dem kostenlosen, so lange Sie Lust aufs Trainieren haben.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Mehrspieler: bis zu 4 Trainer in einem Raum, die abwechselnd ziehen, in bis zu 5 Räumen gleichzeitig. Jeder im Raum braucht Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -9529,14 +9529,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Un ciclo completo (clasificación, tu campeonato continental y el Campeonato del Mundo) en dos partidas, con todas las selecciones del mundo y sin nada bloqueado. Los ciclos infinitos y las partidas ilimitadas son un único pago, una sola vez, con actualizaciones incluidas.';
+      'Un ciclo completo (clasificación, tu campeonato continental y el Campeonato del Mundo) en dos partidas, con todas las selecciones del mundo y sin nada bloqueado. Los ciclos infinitos y las partidas ilimitadas son un único pago, una sola vez, con actualizaciones incluidas. El mismo pago abre también todas las campañas, todas las copas clásicas y el multijugador.';
 
   @override
   String get settingsUnlockedTitle => 'Desbloqueado';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Ciclos infinitos, partidas ilimitadas, actualizaciones incluidas. Gracias.';
+      'Ciclos infinitos, partidas ilimitadas, todas las campañas, todas las copas clásicas, multijugador, actualizaciones incluidas. Gracias.';
 
   @override
   String get settingsFromDeveloperTitle => 'Del desarrollador';
@@ -20111,6 +20111,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cada ciclo de carrera después del gratuito, durante todo el tiempo que quieras seguir entrenando.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multijugador: hasta 4 seleccionadores por sala, por turnos, en hasta 5 salas a la vez. Todos en la sala necesitan Ilimitado.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Todas las campañas, también las de Ilimitado, desde el primer informe hasta el veredicto final.';
 
@@ -25290,7 +25294,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Cada jugador de una sala necesita Unlimited.';
+      'Cada jugador de una sala necesita Ilimitado.';
 
   @override
   String get multiplayerPlayers => 'Hasta 4 jugadores por sala';

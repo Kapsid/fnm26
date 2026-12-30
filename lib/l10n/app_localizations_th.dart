@@ -9287,14 +9287,14 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'หนึ่งรอบเต็ม (รอบคัดเลือก ชิงแชมป์ทวีปของคุณ และชิงแชมป์โลก) ได้ 2 เซฟ ทุกชาติทั่วโลก ไม่มีกั๊ก รอบไม่จำกัดและเซฟไม่จำกัดจ่ายครั้งเดียว และรวมอัปเดต';
+      'หนึ่งรอบเต็ม (รอบคัดเลือก ชิงแชมป์ทวีปของคุณ และชิงแชมป์โลก) ได้ 2 เซฟ ทุกชาติทั่วโลก ไม่มีกั๊ก รอบไม่จำกัดและเซฟไม่จำกัดจ่ายครั้งเดียว และรวมอัปเดต การจ่ายครั้งเดียวกันนี้ยังเปิดทุกแคมเปญ ทัวร์นาเมนต์คลาสสิกทุกรายการ และโหมดผู้เล่นหลายคน';
 
   @override
   String get settingsUnlockedTitle => 'ปลดล็อกแล้ว';
 
   @override
   String get settingsUnlockedBlurb =>
-      'รอบไม่จำกัด เซฟไม่จำกัด รวมอัปเดต ขอบคุณ';
+      'รอบไม่จำกัด เซฟไม่จำกัด ทุกแคมเปญ ทัวร์นาเมนต์คลาสสิกทุกรายการ โหมดผู้เล่นหลายคน รวมอัปเดต ขอบคุณ';
 
   @override
   String get settingsFromDeveloperTitle => 'จากผู้พัฒนา';
@@ -19651,6 +19651,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'ทุกรอบของอาชีพหลังรอบฟรี เล่นต่อได้นานเท่าที่คุณอยากคุมทีม';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'ผู้เล่นหลายคน: ผู้จัดการทีมสูงสุด 4 คนต่อห้อง ผลัดกันเล่น ได้พร้อมกันสูงสุด 5 ห้อง ทุกคนในห้องต้องมี Unlimited';
 
   @override
   String get paywallBenefitCampaigns =>

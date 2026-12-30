@@ -9448,14 +9448,14 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Isang kumpletong cycle (kwalipikasyon, ang kampeonato ng kontinente mo at ang Kampeonato ng Mundo) sa dalawang save, bawat bansa sa mundo, walang tinipid. Ang walang katapusang cycle at walang limitasyong save ay isang bayad lang, minsanan, kasama na ang mga update.';
+      'Isang kumpletong cycle (kwalipikasyon, ang kampeonato ng kontinente mo at ang Kampeonato ng Mundo) sa dalawang save, bawat bansa sa mundo, walang tinipid. Ang walang katapusang cycle at walang limitasyong save ay isang bayad lang, minsanan, kasama na ang mga update. Binubuksan din ng parehong bayad ang bawat kampanya, bawat klasikong torneo at ang multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Naka-unlock';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Walang katapusang cycle, walang limitasyong save, kasama ang mga update. Salamat.';
+      'Walang katapusang cycle, walang limitasyong save, bawat kampanya, bawat klasikong torneo, multiplayer, kasama ang mga update. Salamat.';
 
   @override
   String get settingsFromDeveloperTitle => 'Mula sa developer';
@@ -20024,6 +20024,10 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Bawat career cycle pagkatapos ng libre, hangga\'t gusto mong magpatuloy sa pagma-manage.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: hanggang 4 na manager sa isang kuwarto, salitan sa paglalaro, sa hanggang 5 kuwarto nang sabay. Kailangan ng lahat sa kuwarto ang Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

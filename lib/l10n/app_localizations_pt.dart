@@ -9547,14 +9547,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Um ciclo completo (eliminatórias, seu campeonato continental e o Campeonato Mundial) em duas gravações, todas as seleções do mundo, sem nada escondido. Ciclos infinitos e gravações ilimitadas são um pagamento único, uma vez, com atualizações incluídas.';
+      'Um ciclo completo (eliminatórias, seu campeonato continental e o Campeonato Mundial) em duas gravações, todas as seleções do mundo, sem nada escondido. Ciclos infinitos e gravações ilimitadas são um pagamento único, uma vez, com atualizações incluídas. O mesmo pagamento abre também todas as campanhas, todas as taças clássicas e o multijogador.';
 
   @override
   String get settingsUnlockedTitle => 'Desbloqueado';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Ciclos infinitos, gravações ilimitadas, atualizações incluídas. Obrigado.';
+      'Ciclos infinitos, gravações ilimitadas, todas as campanhas, todas as taças clássicas, multijogador, atualizações incluídas. Obrigado.';
 
   @override
   String get settingsFromDeveloperTitle => 'Do desenvolvedor';
@@ -20115,6 +20115,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Cada ciclo de carreira depois do gratuito, por quanto tempo você quiser continuar treinando.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multijogador: até 4 treinadores por sala, por turnos, em até 5 salas ao mesmo tempo. Todos na sala precisam do modo sem limites.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Todas as campanhas, inclusive as do modo sem limites, do primeiro briefing ao veredito final.';
 
@@ -25283,7 +25287,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Cada jogador de uma sala precisa do Unlimited.';
+      'Cada jogador de uma sala precisa do modo sem limites.';
 
   @override
   String get multiplayerPlayers => 'Até 4 jogadores por sala';

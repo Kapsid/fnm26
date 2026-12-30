@@ -9703,14 +9703,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'دورة كاملة (التصفيات، وبطولتك القارية، وبطولة العالم) على ملفَّي حفظ، مع كل منتخبات العالم، دون حجب أي شيء. الدورات اللانهائية وملفات الحفظ غير المحدودة بدفعة واحدة، لمرة واحدة، مع التحديثات.';
+      'دورة كاملة (التصفيات، وبطولتك القارية، وبطولة العالم) على ملفَّي حفظ، مع كل منتخبات العالم، دون حجب أي شيء. الدورات اللانهائية وملفات الحفظ غير المحدودة بدفعة واحدة، لمرة واحدة، مع التحديثات. والدفعة نفسها تفتح كل الحملات وكل الكؤوس الكلاسيكية واللعب الجماعي.';
 
   @override
   String get settingsUnlockedTitle => 'مفتوح';
 
   @override
   String get settingsUnlockedBlurb =>
-      'دورات لا نهائية، وملفات حفظ غير محدودة، والتحديثات مشمولة. شكرًا لك.';
+      'دورات لا نهائية، وملفات حفظ غير محدودة، وكل الحملات، وكل الكؤوس الكلاسيكية، واللعب الجماعي، والتحديثات مشمولة. شكرًا لك.';
 
   @override
   String get settingsFromDeveloperTitle => 'من المطوّر';
@@ -20326,6 +20326,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'كل دورة مهنية بعد الدورة المجانية، لأطول مدة تريد أن تواصل فيها الإدارة.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'اللعب الجماعي: حتى 4 مدربين في الغرفة يلعبون بالتناوب، وفي 5 غرف في الوقت نفسه كحد أقصى. يحتاج كل من في الغرفة إلى الإصدار غير المحدود.';
 
   @override
   String get paywallBenefitCampaigns =>
