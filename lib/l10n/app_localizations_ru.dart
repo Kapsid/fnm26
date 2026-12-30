@@ -3588,7 +3588,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Без рекламы, без микротранзакций, без подписки. Один платёж, обновления включены.';
+      'Без рекламы, без подписки. Один платёж, обновления включены.';
 
   @override
   String get paywallBenefitSaves =>

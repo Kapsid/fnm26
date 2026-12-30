@@ -3470,7 +3470,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Reklam yok, mikro ödeme yok, abonelik yok. Tek ödeme, güncellemeler dahil.';
+      'Reklam yok, abonelik yok. Tek ödeme, güncellemeler dahil.';
 
   @override
   String get paywallBenefitSaves =>

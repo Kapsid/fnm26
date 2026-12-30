@@ -3515,7 +3515,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'بدون تبلیغ، بدون خرید درون‌برنامه‌ای، بدون اشتراک. یک پرداخت، همراه با به‌روزرسانی‌ها.';
+      'بدون تبلیغ، بدون اشتراک. یک پرداخت، همراه با به‌روزرسانی‌ها.';
 
   @override
   String get paywallBenefitSaves =>

@@ -3606,7 +3606,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'بلا إعلانات، بلا مشتريات صغيرة، بلا اشتراك. دفعة واحدة، والتحديثات مشمولة.';
+      'بلا إعلانات، بلا اشتراك. دفعة واحدة، والتحديثات مشمولة.';
 
   @override
   String get paywallBenefitSaves =>

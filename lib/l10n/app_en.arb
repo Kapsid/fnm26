@@ -4744,9 +4744,9 @@
   "@paywallBenefitCarryOn": {
     "description": "Paywall benefit line: the existing career continues."
   },
-  "paywallBenefitNoAds": "No ads, no microtransactions, no subscription. One payment, updates included.",
+  "paywallBenefitNoAds": "No ads, no subscription. One payment, updates included.",
   "@paywallBenefitNoAds": {
-    "description": "Paywall benefit line: no ads or microtransactions, one payment covers every update."
+    "description": "Paywall benefit line: no ads, no subscription, one payment covers every update."
   },
   "paywallBenefitSaves": "As many saves as you want. Run a favourite and a minnow at once, and find out how differently the same game reads.",
   "@paywallBenefitSaves": {

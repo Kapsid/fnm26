@@ -3572,7 +3572,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Fără reclame, fără microtranzacții, fără abonament. O singură plată, actualizări incluse.';
+      'Fără reclame, fără abonament. O singură plată, actualizări incluse.';
 
   @override
   String get paywallBenefitSaves =>

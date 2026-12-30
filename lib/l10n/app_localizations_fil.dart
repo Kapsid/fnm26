@@ -3496,7 +3496,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Walang ads, walang microtransaction, walang subscription. Isang bayad lang, kasama na ang mga update.';
+      'Walang ads, walang subscription. Isang bayad lang, kasama na ang mga update.';
 
   @override
   String get paywallBenefitSaves =>

@@ -3489,7 +3489,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Nincs reklám, nincs mikrotranzakció, nincs előfizetés. Egyetlen fizetés, a frissítésekkel együtt.';
+      'Nincs reklám, nincs előfizetés. Egyetlen fizetés, a frissítésekkel együtt.';
 
   @override
   String get paywallBenefitSaves =>
