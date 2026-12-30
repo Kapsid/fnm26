@@ -9477,14 +9477,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'یک دوره کامل (مقدماتی، قهرمانی قاره‌تان و قهرمانی جهان) روی دو ذخیره، همه کشورهای جهان، بدون هیچ محدودیتی. دوره‌های بی‌پایان و ذخیره‌های نامحدود با یک پرداخت یکباره، همراه با به‌روزرسانی‌ها.';
+      'یک دوره کامل (مقدماتی، قهرمانی قاره‌تان و قهرمانی جهان) روی دو ذخیره، همه کشورهای جهان، بدون هیچ محدودیتی. دوره‌های بی‌پایان و ذخیره‌های نامحدود با یک پرداخت یکباره، همراه با به‌روزرسانی‌ها. همین پرداخت همه ماموریت‌ها، همه جام‌های کلاسیک و بازی چندنفره را هم باز می‌کند.';
 
   @override
   String get settingsUnlockedTitle => 'باز شده';
 
   @override
   String get settingsUnlockedBlurb =>
-      'دوره‌های بی‌پایان، ذخیره‌های نامحدود، همراه با به‌روزرسانی‌ها. ممنونیم.';
+      'دوره‌های بی‌پایان، ذخیره‌های نامحدود، همه ماموریت‌ها، همه جام‌های کلاسیک، بازی چندنفره، همراه با به‌روزرسانی‌ها. ممنونیم.';
 
   @override
   String get settingsFromDeveloperTitle => 'از طرف سازنده';
@@ -19978,6 +19978,10 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'همه دوره‌های دوران مربیگری پس از دوره رایگان، تا هر وقت که بخواهید مربیگری کنید.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'چندنفره: تا ۴ مربی در یک اتاق که نوبتی بازی می‌کنند، در حداکثر ۵ اتاق هم‌زمان. همه افراد اتاق به نسخه نامحدود نیاز دارند.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -9161,13 +9161,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      '1サイクルを丸ごと（予選、大陸選手権、世界選手権）2つのセーブで。世界中のすべての国が選べ、制限は一切ありません。無制限のサイクルとセーブ数無制限は1回限りの支払いで、アップデートも含まれます。';
+      '1サイクルを丸ごと（予選、大陸選手権、世界選手権）2つのセーブで。世界中のすべての国が選べ、制限は一切ありません。無制限のサイクルとセーブ数無制限は1回限りの支払いで、アップデートも含まれます。同じお支払いで、すべてのキャンペーン、すべてのクラシックカップ、マルチプレイも遊べます。';
 
   @override
   String get settingsUnlockedTitle => '解除済み';
 
   @override
-  String get settingsUnlockedBlurb => '無制限のサイクル、セーブ数無制限、アップデート込み。ありがとうございます。';
+  String get settingsUnlockedBlurb =>
+      '無制限のサイクル、セーブ数無制限、全キャンペーン、全クラシックカップ、マルチプレイ、アップデート込み。ありがとうございます。';
 
   @override
   String get settingsFromDeveloperTitle => '開発者より';
@@ -19285,6 +19286,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallBenefitCareer => '無料サイクルの後も、監督を続けたいだけキャリアのすべてのサイクルを遊べます。';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'マルチプレイ: 1ルーム最大4人の監督が交代で進め、同時に5ルームまで参加できます。ルームの全員に無制限版が必要です。';
+
+  @override
   String get paywallBenefitCampaigns =>
       '無制限版のものを含むすべてのキャンペーンを、最初のブリーフィングから最終評価まで遊べます。';
 
@@ -24292,7 +24297,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get multiplayerTitle => 'マルチプレイ';
 
   @override
-  String get multiplayerEveryone => 'ルームの全員にUnlimitedが必要です。';
+  String get multiplayerEveryone => 'ルームの全員に無制限版が必要です。';
 
   @override
   String get multiplayerPlayers => '1ルーム最大4人';

@@ -9793,14 +9793,14 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Celý cyklus (kvalifikácia, kontinentálny šampionát aj majstrovstvá sveta) na dvoch uložených hrách, všetky krajiny sveta, nič nie je zamknuté. Nekonečné cykly a neobmedzený počet uložených hier sú jednorazová platba, raz, a aktualizácie sú v cene.';
+      'Celý cyklus (kvalifikácia, kontinentálny šampionát aj majstrovstvá sveta) na dvoch uložených hrách, všetky krajiny sveta, nič nie je zamknuté. Nekonečné cykly a neobmedzený počet uložených hier sú jednorazová platba, raz, a aktualizácie sú v cene. Tá istá platba odomkne aj všetky kampane, všetky klasické turnaje a multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Odomknuté';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Nekonečné cykly, neobmedzené uloženia, aktualizácie v cene. Ďakujeme.';
+      'Nekonečné cykly, neobmedzené uloženia, všetky kampane, všetky klasické turnaje, multiplayer, aktualizácie v cene. Ďakujeme.';
 
   @override
   String get settingsFromDeveloperTitle => 'Od vývojára';
@@ -20446,6 +20446,10 @@ class AppLocalizationsSk extends AppLocalizations {
       'Každý ďalší cyklus kariéry po tom bezplatnom, kým vás bude trénovanie baviť.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: až 4 tréneri v miestnosti, hrá sa na ťahy a až v 5 miestnostiach naraz. Neobmedzené FNM potrebuje každý v miestnosti.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Všetky kampane vrátane tých z neobmedzeného FNM, od prvého zadania až po záverečný verdikt.';
 
@@ -25629,7 +25633,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Unlimited potrebuje každý hráč v miestnosti.';
+      'Neobmedzené FNM potrebuje každý hráč v miestnosti.';
 
   @override
   String get multiplayerPlayers => 'Až 4 hráči v miestnosti';

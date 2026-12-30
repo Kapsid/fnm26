@@ -9414,14 +9414,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Egy teljes ciklus (selejtezők, a kontinentális bajnokságod és a világbajnokság) két mentésen, a világ minden országával, semmit nem visszatartva. A végtelen ciklusok és a korlátlan mentés egyetlen, egyszeri fizetés, a frissítésekkel együtt.';
+      'Egy teljes ciklus (selejtezők, a kontinentális bajnokságod és a világbajnokság) két mentésen, a világ minden országával, semmit nem visszatartva. A végtelen ciklusok és a korlátlan mentés egyetlen, egyszeri fizetés, a frissítésekkel együtt. Ugyanez a fizetés megnyitja az összes kampányt, az összes klasszikus tornát és a többjátékos módot is.';
 
   @override
   String get settingsUnlockedTitle => 'Feloldva';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Végtelen ciklusok, korlátlan mentés, a frissítésekkel együtt. Köszönöm.';
+      'Végtelen ciklusok, korlátlan mentés, minden kampány, minden klasszikus torna, többjátékos mód, a frissítésekkel együtt. Köszönöm.';
 
   @override
   String get settingsFromDeveloperTitle => 'A fejlesztőtől';
@@ -19942,6 +19942,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Minden további karrierciklus az ingyenes után, ameddig csak kedved van irányítani.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Többjátékos mód: legfeljebb 4 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
 
   @override
   String get paywallBenefitCampaigns =>

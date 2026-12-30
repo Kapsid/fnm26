@@ -9338,14 +9338,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Một chu kỳ trọn vẹn (vòng loại, giải vô địch châu lục của bạn và Giải vô địch thế giới) trên hai bản lưu, mọi quốc gia trên thế giới, không giấu giếm gì. Chu kỳ không giới hạn và bản lưu không giới hạn chỉ là một lần thanh toán duy nhất, đã bao gồm các bản cập nhật.';
+      'Một chu kỳ trọn vẹn (vòng loại, giải vô địch châu lục của bạn và Giải vô địch thế giới) trên hai bản lưu, mọi quốc gia trên thế giới, không giấu giếm gì. Chu kỳ không giới hạn và bản lưu không giới hạn chỉ là một lần thanh toán duy nhất, đã bao gồm các bản cập nhật. Cùng khoản thanh toán đó còn mở mọi chiến dịch, mọi giải đấu kinh điển và chế độ nhiều người chơi.';
 
   @override
   String get settingsUnlockedTitle => 'Đã mở khóa';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Chu kỳ không giới hạn, bản lưu không giới hạn, đã bao gồm các bản cập nhật. Cảm ơn bạn.';
+      'Chu kỳ không giới hạn, bản lưu không giới hạn, mọi chiến dịch, mọi giải đấu kinh điển, chế độ nhiều người chơi, đã bao gồm các bản cập nhật. Cảm ơn bạn.';
 
   @override
   String get settingsFromDeveloperTitle => 'Từ nhà phát triển';
@@ -19840,6 +19840,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Mọi chu kỳ sự nghiệp sau chu kỳ miễn phí, chừng nào bạn còn muốn dẫn dắt đội.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Nhiều người chơi: tối đa 4 huấn luyện viên trong một phòng, chơi theo lượt, tối đa 5 phòng cùng lúc. Mọi người trong phòng đều cần Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

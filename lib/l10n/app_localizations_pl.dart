@@ -9584,14 +9584,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Pełny cykl (eliminacje, mistrzostwa kontynentu i Mistrzostwa Świata) w dwóch zapisach, każdy kraj na świecie, nic nie jest ukryte. Nieskończone cykle i nielimitowane zapisy to jedna płatność, raz, z aktualizacjami w cenie.';
+      'Pełny cykl (eliminacje, mistrzostwa kontynentu i Mistrzostwa Świata) w dwóch zapisach, każdy kraj na świecie, nic nie jest ukryte. Nieskończone cykle i nielimitowane zapisy to jedna płatność, raz, z aktualizacjami w cenie. Ta sama płatność otwiera też wszystkie kampanie, wszystkie klasyczne turnieje i multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Odblokowane';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Nieskończone cykle, nielimitowane zapisy, aktualizacje w cenie. Dziękujemy.';
+      'Nieskończone cykle, nielimitowane zapisy, wszystkie kampanie, wszystkie klasyczne turnieje, multiplayer, aktualizacje w cenie. Dziękujemy.';
 
   @override
   String get settingsFromDeveloperTitle => 'Od twórcy';
@@ -20203,6 +20203,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Każdy kolejny cykl kariery po darmowym, tak długo, jak zechcesz prowadzić drużynę.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: do 4 trenerów w pokoju, gra na tury, w maksymalnie 5 pokojach naraz. Każdy w pokoju potrzebuje Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

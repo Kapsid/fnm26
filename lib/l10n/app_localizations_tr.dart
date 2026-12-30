@@ -9381,14 +9381,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Tam bir dönem (elemeler, kıta şampiyonan ve Dünya Şampiyonası) iki kayıtta, dünyadaki her ülke, hiçbir şey kısıtlanmadan. Sınırsız dönemler ve sınırsız kayıtlar tek seferlik bir ödemeyle gelir, güncellemeler dahil.';
+      'Tam bir dönem (elemeler, kıta şampiyonan ve Dünya Şampiyonası) iki kayıtta, dünyadaki her ülke, hiçbir şey kısıtlanmadan. Sınırsız dönemler ve sınırsız kayıtlar tek seferlik bir ödemeyle gelir, güncellemeler dahil. Aynı ödeme tüm kampanyaları, tüm klasik turnuvaları ve çok oyunculu modu da açar.';
 
   @override
   String get settingsUnlockedTitle => 'Kilidi açıldı';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Sınırsız dönemler, sınırsız kayıtlar, güncellemeler dahil. Teşekkürler.';
+      'Sınırsız dönemler, sınırsız kayıtlar, tüm kampanyalar, tüm klasik turnuvalar, çok oyunculu mod, güncellemeler dahil. Teşekkürler.';
 
   @override
   String get settingsFromDeveloperTitle => 'Geliştiriciden';
@@ -19910,6 +19910,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Ücretsiz dönemden sonraki her kariyer dönemi, teknik direktörlüğe devam etmek istediğin sürece.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Çok oyunculu: bir odada en fazla 4 teknik direktör, sırayla, aynı anda en fazla 5 odada. Odadaki herkesin Unlimited sahibi olması gerekir.';
 
   @override
   String get paywallBenefitCampaigns =>

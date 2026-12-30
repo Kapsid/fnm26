@@ -9538,14 +9538,14 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Yksi täysi kausi (karsinnat, mannermestaruuskilpailusi ja MM-kisat) kahdella tallennuksella, kaikki maailman maat, mitään pimittämättä. Loputtomat kaudet ja rajattomat tallennukset ovat kertamaksu, ja päivitykset sisältyvät hintaan.';
+      'Yksi täysi kausi (karsinnat, mannermestaruuskilpailusi ja MM-kisat) kahdella tallennuksella, kaikki maailman maat, mitään pimittämättä. Loputtomat kaudet ja rajattomat tallennukset ovat kertamaksu, ja päivitykset sisältyvät hintaan. Sama maksu avaa myös kaikki kampanjat, kaikki klassikkoturnaukset ja moninpelin.';
 
   @override
   String get settingsUnlockedTitle => 'Avattu';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Loputtomat kaudet, rajattomat tallennukset, päivitykset mukana. Kiitos.';
+      'Loputtomat kaudet, rajattomat tallennukset, kaikki kampanjat, kaikki klassikkoturnaukset, moninpeli, päivitykset mukana. Kiitos.';
 
   @override
   String get settingsFromDeveloperTitle => 'Kehittäjältä';
@@ -20072,6 +20072,10 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Jokainen urakausi ilmaisen jälkeen, niin kauan kuin haluat jatkaa valmentamista.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Moninpeli: enintään 4 valmentajaa huoneessa, vuorotellen pelaten, jopa 5 huoneessa yhtä aikaa. Jokainen huoneessa tarvitsee Unlimitedin.';
 
   @override
   String get paywallBenefitCampaigns =>
