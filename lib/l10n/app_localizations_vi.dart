@@ -3475,7 +3475,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Không quảng cáo, không giao dịch vi mô, không đăng ký định kỳ. Một lần thanh toán, đã bao gồm các bản cập nhật.';
+      'Không quảng cáo, không đăng ký định kỳ. Một lần thanh toán, đã bao gồm các bản cập nhật.';
 
   @override
   String get paywallBenefitSaves =>

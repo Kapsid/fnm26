@@ -3408,7 +3408,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallBenefitCarryOn => '这个存档会从停下的地方继续，所有出场、纪录和宿敌关系完整保留。';
 
   @override
-  String get paywallBenefitNoAds => '无广告、无内购、无订阅。一次付费，包含后续更新。';
+  String get paywallBenefitNoAds => '无广告、无订阅。一次付费，包含后续更新。';
 
   @override
   String get paywallBenefitSaves => '存档数量不限。同时执教一支豪强和一支弱旅，体验同一款游戏的不同味道。';

@@ -3499,7 +3499,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Ingen reklamer, ingen mikrotransaktioner, intet abonnement. Én betaling, opdateringer inkluderet.';
+      'Ingen reklamer, intet abonnement. Én betaling, opdateringer inkluderet.';
 
   @override
   String get paywallBenefitSaves =>

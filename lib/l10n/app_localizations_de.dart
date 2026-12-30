@@ -3559,7 +3559,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Keine Werbung, keine Mikrotransaktionen, kein Abo. Eine Zahlung, Updates inklusive.';
+      'Keine Werbung, kein Abo. Eine Zahlung, Updates inklusive.';
 
   @override
   String get paywallBenefitSaves =>

@@ -3599,7 +3599,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Žiadne reklamy, žiadne mikrotransakcie, žiadne predplatné. Jedna platba, aktualizácie v cene.';
+      'Žiadne reklamy, žiadne predplatné. Jedna platba, aktualizácie v cene.';
 
   @override
   String get paywallBenefitSaves =>

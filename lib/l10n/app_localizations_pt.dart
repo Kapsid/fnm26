@@ -3554,7 +3554,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Sem anúncios, sem microtransações, sem assinatura. Um pagamento, atualizações incluídas.';
+      'Sem anúncios, sem assinatura. Um pagamento, atualizações incluídas.';
 
   @override
   String get paywallBenefitSaves =>

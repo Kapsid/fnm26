@@ -3531,7 +3531,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Ei mainoksia, ei mikromaksuja, ei tilausta. Yksi maksu, päivitykset sisältyvät hintaan.';
+      'Ei mainoksia, ei tilausta. Yksi maksu, päivitykset sisältyvät hintaan.';
 
   @override
   String get paywallBenefitSaves =>

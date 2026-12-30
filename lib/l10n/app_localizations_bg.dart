@@ -3544,7 +3544,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Без реклами, без микротранзакции, без абонамент. Едно плащане, актуализациите са включени.';
+      'Без реклами, без абонамент. Едно плащане, актуализациите са включени.';
 
   @override
   String get paywallBenefitSaves =>

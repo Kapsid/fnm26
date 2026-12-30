@@ -3465,7 +3465,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'न विज्ञापन, न माइक्रोट्रांज़ैक्शन, न सब्सक्रिप्शन। एक भुगतान, अपडेट शामिल।';
+      'न विज्ञापन, न सब्सक्रिप्शन। एक भुगतान, अपडेट शामिल।';
 
   @override
   String get paywallBenefitSaves =>

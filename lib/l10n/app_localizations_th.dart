@@ -3431,7 +3431,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'ไม่มีโฆษณา ไม่มีไมโครทรานแซกชัน ไม่มีการสมัครสมาชิก จ่ายครั้งเดียว รวมอัปเดต';
+      'ไม่มีโฆษณา ไม่มีการสมัครสมาชิก จ่ายครั้งเดียว รวมอัปเดต';
 
   @override
   String get paywallBenefitSaves =>

@@ -3475,7 +3475,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Tanpa iklan, tanpa mikrotransaksi, tanpa langganan. Satu kali bayar, pembaruan sudah termasuk.';
+      'Tanpa iklan, tanpa langganan. Satu kali bayar, pembaruan sudah termasuk.';
 
   @override
   String get paywallBenefitSaves =>
