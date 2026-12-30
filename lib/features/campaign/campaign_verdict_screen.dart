@@ -45,8 +45,8 @@ typedef CampaignRunNumbers = ({
 /// World Championship's rounds carry no prefix). Greenland, Zanzibar and
 /// Vatican City count every competitive match, qualifying included: anything
 /// but a friendly; so do the Fallen Giant's rebuild, Antarctica XI, the
-/// Long Road, the Frigatebirds and Island of the Gods (its regional cup's
-/// games included).
+/// Long Road, the Frigatebirds, Island of the Gods (its regional cup's
+/// games included), the Centenary, Stars of the Principality and Home Only.
 /// Finish
 /// the Legacy counts the three titles it is after: both championships' finals
 /// and the whole Nations Cup, groups and Finals Four. Home Soil counts the
@@ -59,6 +59,8 @@ bool campaignRunCounts(CampaignGoal goal, String? round) {
       goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
       goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
       goal == CampaignGoal.regionalThenWorldThenContinental ||
+      goal == CampaignGoal.worldQuarterThenFinalThenTitle ||
+      goal == CampaignGoal.worldSemiThenTitleThenDouble ||
       goal == CampaignGoal.doubleCrown ||
       goal == CampaignGoal.longHaul) {
     return round != 'FRIENDLY';

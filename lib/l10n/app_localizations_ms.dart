@@ -25627,4 +25627,176 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get liveDone => 'Selesai, teruskan';
+
+  @override
+  String get studioTabPress => 'Media';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Jurucakap';
+
+  @override
+  String get studioTicketSeatPress => 'Barisan depan';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 bilik sidang media · Bilik ikut musim · Krismas dan Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Di sini anda bertemu media. Pilih bilik, atau biar musim memilihnya. Dengan pek Jurulatih, anda sendiri duduk di meja.';
+
+  @override
+  String get studioPressClassic => 'Pentas klasik';
+
+  @override
+  String get studioPressBySeason => 'Ikut musim';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Bilik mengikut tarikh hari ini: musim bunga, panas, luruh, sejuk, Halloween, Krismas dan Tahun Baharu.';
+
+  @override
+  String get studioPressRooms => 'Bilik';
+
+  @override
+  String get studioPressSeasons => 'Musim';
+
+  @override
+  String get studioPressOccasions => 'Perayaan';
+
+  @override
+  String get studioPressWall => 'Dinding media';
+
+  @override
+  String get studioPressPitchside => 'Tepi padang';
+
+  @override
+  String get studioPressHall => 'Dewan persekutuan';
+
+  @override
+  String get studioPressTvStudio => 'Studio TV';
+
+  @override
+  String get studioPressSpring => 'Musim bunga';
+
+  @override
+  String get studioPressSummer => 'Musim panas';
+
+  @override
+  String get studioPressAutumn => 'Musim luruh';
+
+  @override
+  String get studioPressWinter => 'Musim sejuk';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Krismas';
+
+  @override
+  String get studioPressNewYear => 'Tahun Baharu';
+
+  @override
+  String get campaignCentenaryTitle => 'Seratus Tahun';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, seratus tahun selepas Kejohanan Dunia pertama, selama satu kitaran';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Pada 1930 Uruguay menganjurkan Kejohanan Dunia pertama dan memenanginya. Seratus tahun kemudian Sepanyol, Portugal dan Maghribi menjadi tuan rumah, dan tiada siapa menghadiahkan tempat kepada Uruguay: anda mesti layak. Jika berjaya, perlawanan pertama anda di pusingan akhir dimainkan di tempat sendiri, di Montevideo. Tiga juta orang, kisah lama yang membanggakan dan satu musim panas untuk menulis bab seterusnya.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Mara ke suku akhir Kejohanan Dunia ulang tahun keseratus';
+
+  @override
+  String get campaignStars1Centenary => 'Mara ke suku akhir';
+
+  @override
+  String get campaignStars2Centenary => 'Mara ke final';
+
+  @override
+  String get campaignStars3Centenary => 'Menangi Kejohanan Dunia';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Di Montevideo, kisah ini akan diceritakan di sebelah 1930. Seratus tahun ialah penantian panjang untuk bab baharu.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Ulang tahun keseratus berlalu tanpa pesta. Di Montevideo, 1930 masih menjadi cerita.';
+
+  @override
+  String get campaignMonacoTitle => 'Bintang Kerajaan Putera';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco mengambil tempat Andorra di Eropah dengan enam bintang kelab tempatan, selama lima kitaran';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dua kilometer persegi antara Alps dan laut, pelabuhan ternama dan kelab besar, tetapi tidak pernah ada tempat dalam bola sepak Eropah. Kini Monaco mengambil tempat Andorra dan bermula di kedudukan ke-100. Kelab sudah menjalankan peranannya: enam bintangnya menerima pasport Monaco dan menyarung merah putih. Baki skuad ialah pemain tempatan, lebih kurang setaraf Luxembourg. Jadilah pasukan sederhana dengan beberapa bintang, dan bintang itu tidak akan muda selamanya. Lima kitaran untuk ke Kejohanan Eropah, kemudian Kejohanan Dunia, dan memenangi salah satunya.';
+
+  @override
+  String get campaignMonacoGoal => 'Layak ke Kejohanan Eropah';
+
+  @override
+  String get campaignStars1Monaco => 'Layak ke Kejohanan Eropah';
+
+  @override
+  String get campaignStars2Monaco => 'Layak ke Kejohanan Dunia';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Menangi Kejohanan Eropah atau Kejohanan Dunia';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Kapal layar di pelabuhan membunyikan hon sepanjang malam. Tetamu terkecil di meja itu kekal hingga makan malam.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Para bintang pulang ke kelab dan pelabuhan pun sunyi. Batu itu masih berdiri untuk yang seterusnya.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Dari Rumah Sahaja';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazil, hanya dengan pemain liga Brazil, selama dua kitaran';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Persekutuan sudah jemu dengan pasukan kebangsaan yang bertemu di lapangan terbang. Mulai hari ini hanya mereka yang bermain di Brazil boleh menyarung jersi kuning. Nama besar di Eropah tersingkir, kecuali mereka pulang, dan tempat mereka diisi oleh pemain yang dunia tidak pernah dengar. Awasi juga perpindahan: pemain yang menandatangani kontrak di luar negara hilang daripada skuad anda. Dua kitaran untuk menunjukkan bahawa liga sendiri sudah memadai.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Mara ke separuh akhir Kejohanan Dunia';
+
+  @override
+  String get campaignStars1HomeOnly => 'Mara ke separuh akhir Kejohanan Dunia';
+
+  @override
+  String get campaignStars2HomeOnly => 'Menangi Kejohanan Dunia';
+
+  @override
+  String get campaignStars3HomeOnly => 'Dan menangi Piala Amerika Selatan';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Tiada siapa lagi bertanya tentang pemain di Eropah. Liga sendiri sudah memadai.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Persekutuan menggugurkan peraturan itu secara senyap, dan telefon di Eropah berdering semula.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Peraturan: hanya pemain kelab di negara sendiri boleh dipilih, oleh anda atau sesiapa yang memilih bagi pihak anda. Yang menandatangani kontrak di luar negara terkeluar, dan yang pulang boleh dipilih semula.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Liga tempatan sahaja: pemain kelab luar negara tidak boleh dipanggil. Jika dia pulang, dia boleh dipanggil semula.';
 }

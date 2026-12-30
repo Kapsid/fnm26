@@ -341,6 +341,8 @@ void main() {
           goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
           goal == CampaignGoal.firstWinThenContinentalThenKnockout ||
           goal == CampaignGoal.regionalThenWorldThenContinental ||
+          goal == CampaignGoal.worldQuarterThenFinalThenTitle ||
+          goal == CampaignGoal.worldSemiThenTitleThenDouble ||
           goal == CampaignGoal.doubleCrown ||
           goal == CampaignGoal.longHaul ||
           goal == CampaignGoal.titleTreble) {
@@ -411,6 +413,8 @@ void main() {
       CampaignGoal.pointThenWinThenFinalRound,
       CampaignGoal.firstWinThenContinentalThenKnockout,
       CampaignGoal.regionalThenWorldThenContinental,
+      CampaignGoal.worldQuarterThenFinalThenTitle,
+      CampaignGoal.worldSemiThenTitleThenDouble,
     ]) {
       for (final round in [
         null,

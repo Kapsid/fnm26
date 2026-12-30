@@ -25487,4 +25487,177 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get liveDone => 'Xong, chơi tiếp';
+
+  @override
+  String get studioTabPress => 'Báo chí';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Người phát ngôn';
+
+  @override
+  String get studioTicketSeatPress => 'Hàng ghế đầu';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 phòng họp báo · Phòng theo mùa · Giáng sinh và Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Đây là nơi bạn gặp báo chí. Hãy chọn phòng, hoặc để mùa trong năm chọn. Với gói Huấn luyện viên, chính bạn ngồi ở bàn họp báo.';
+
+  @override
+  String get studioPressClassic => 'Bục cổ điển';
+
+  @override
+  String get studioPressBySeason => 'Theo mùa';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Phòng thay đổi theo ngày hôm nay: xuân, hạ, thu, đông, Halloween, Giáng sinh và Năm mới.';
+
+  @override
+  String get studioPressRooms => 'Phòng';
+
+  @override
+  String get studioPressSeasons => 'Mùa';
+
+  @override
+  String get studioPressOccasions => 'Dịp lễ';
+
+  @override
+  String get studioPressWall => 'Phông họp báo';
+
+  @override
+  String get studioPressPitchside => 'Bên sân cỏ';
+
+  @override
+  String get studioPressHall => 'Hội trường liên đoàn';
+
+  @override
+  String get studioPressTvStudio => 'Trường quay TV';
+
+  @override
+  String get studioPressSpring => 'Mùa xuân';
+
+  @override
+  String get studioPressSummer => 'Mùa hè';
+
+  @override
+  String get studioPressAutumn => 'Mùa thu';
+
+  @override
+  String get studioPressWinter => 'Mùa đông';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Giáng sinh';
+
+  @override
+  String get studioPressNewYear => 'Năm mới';
+
+  @override
+  String get campaignCentenaryTitle => 'Một trăm năm';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, một trăm năm sau Giải vô địch thế giới đầu tiên, trong một chu kỳ';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Năm 1930, Uruguay đăng cai Giải vô địch thế giới đầu tiên và giành chức vô địch. Một trăm năm sau, Tây Ban Nha, Bồ Đào Nha và Ma-rốc là chủ nhà, và không ai tặng suất cho Uruguay: bạn phải vượt qua vòng loại. Nếu làm được, trận đầu tiên của bạn ở vòng chung kết sẽ diễn ra trên sân nhà, tại Montevideo. Ba triệu người, một câu chuyện xưa đầy tự hào và một mùa hè để viết chương tiếp theo.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Vào tứ kết Giải vô địch thế giới kỷ niệm một trăm năm';
+
+  @override
+  String get campaignStars1Centenary => 'Vào tứ kết';
+
+  @override
+  String get campaignStars2Centenary => 'Vào chung kết';
+
+  @override
+  String get campaignStars3Centenary => 'Vô địch Giải vô địch thế giới';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Ở Montevideo, người ta sẽ kể chuyện này bên cạnh năm 1930. Một trăm năm là quãng chờ dài cho một chương mới.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Dịp trăm năm trôi qua không có lễ hội. Ở Montevideo, người ta vẫn kể về năm 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Những ngôi sao của Thân vương quốc';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco thế chỗ Andorra ở châu Âu với sáu ngôi sao của câu lạc bộ địa phương, trong năm chu kỳ';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Hai kilômét vuông giữa dãy Alps và biển, một bến cảng lừng danh và một câu lạc bộ lớn, nhưng chưa từng có chỗ trong bóng đá châu Âu. Giờ Monaco thế chỗ Andorra và khởi đầu ở hạng 100. Câu lạc bộ đã làm phần của mình: sáu ngôi sao nhận hộ chiếu Monaco và khoác áo đỏ trắng. Phần còn lại của đội là cầu thủ địa phương, trình độ ngang Luxembourg. Đó là một đội trung bình với vài ngôi sao, và các ngôi sao không trẻ mãi. Năm chu kỳ để dự một kỳ Giải vô địch châu Âu, rồi Giải vô địch thế giới, và vô địch một trong hai.';
+
+  @override
+  String get campaignMonacoGoal => 'Giành vé dự một kỳ Giải vô địch châu Âu';
+
+  @override
+  String get campaignStars1Monaco => 'Giành vé dự một kỳ Giải vô địch châu Âu';
+
+  @override
+  String get campaignStars2Monaco => 'Giành vé dự một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Vô địch Giải vô địch châu Âu hoặc Giải vô địch thế giới';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Du thuyền trong cảng kéo còi suốt đêm. Vị khách nhỏ nhất bàn tiệc đã ở lại dùng bữa tối.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Các ngôi sao đã về câu lạc bộ và bến cảng lặng yên. Mỏm Đá vẫn đứng đó chờ người kế tiếp.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Chỉ người trong nước';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazil, chỉ dùng cầu thủ của giải quốc nội Brazil, trong hai chu kỳ';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Liên đoàn đã chán một đội tuyển gặp nhau ở sân bay. Từ hôm nay, chỉ ai thi đấu tại Brazil mới được khoác áo vàng. Những cái tên lừng danh ở châu Âu bị loại, trừ khi họ trở về, và thay vào đó là những người thế giới chưa từng nghe tên. Hãy để mắt cả chuyển nhượng: ai ký hợp đồng ở nước ngoài sẽ rời khỏi đội của bạn. Hai chu kỳ để chứng minh giải quốc nội là đủ.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Vào bán kết một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Vào bán kết một kỳ Giải vô địch thế giới';
+
+  @override
+  String get campaignStars2HomeOnly => 'Vô địch Giải vô địch thế giới';
+
+  @override
+  String get campaignStars3HomeOnly => 'Và vô địch Cúp Nam Mỹ';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Không còn ai hỏi về các cầu thủ ở châu Âu. Giải quốc nội là đủ.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Liên đoàn lặng lẽ bỏ quy định, và điện thoại ở châu Âu lại đổ chuông.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Quy định: chỉ được chọn cầu thủ của các câu lạc bộ trong nước, dù bạn chọn hay ai đó chọn thay bạn. Ai ký hợp đồng ở nước ngoài sẽ bị loại, còn ai trở về lại có thể được chọn.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Chỉ giải quốc nội: không thể triệu tập cầu thủ của câu lạc bộ nước ngoài. Nếu trở về, anh ấy lại có thể được triệu tập.';
 }

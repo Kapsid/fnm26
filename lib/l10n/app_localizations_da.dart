@@ -25654,4 +25654,175 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get liveDone => 'Færdig, spil videre';
+
+  @override
+  String get studioTabPress => 'Presse';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Talsmand';
+
+  @override
+  String get studioTicketSeatPress => 'Forreste række';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 lokaler til pressemødet · Lokale efter årstid · Jul og halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Her møder du pressen. Vælg et lokale, eller lad årstiden vælge det. Med Træner-pakken sidder du selv ved bordet.';
+
+  @override
+  String get studioPressClassic => 'Klassisk podium';
+
+  @override
+  String get studioPressBySeason => 'Efter årstid';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Lokalet følger dagens dato: forår, sommer, efterår, vinter, halloween, jul og nytår.';
+
+  @override
+  String get studioPressRooms => 'Lokaler';
+
+  @override
+  String get studioPressSeasons => 'Årstider';
+
+  @override
+  String get studioPressOccasions => 'Højtider';
+
+  @override
+  String get studioPressWall => 'Pressevæg';
+
+  @override
+  String get studioPressPitchside => 'Ved banen';
+
+  @override
+  String get studioPressHall => 'Forbundets sal';
+
+  @override
+  String get studioPressTvStudio => 'Tv-studie';
+
+  @override
+  String get studioPressSpring => 'Forår';
+
+  @override
+  String get studioPressSummer => 'Sommer';
+
+  @override
+  String get studioPressAutumn => 'Efterår';
+
+  @override
+  String get studioPressWinter => 'Vinter';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Jul';
+
+  @override
+  String get studioPressNewYear => 'Nytår';
+
+  @override
+  String get campaignCentenaryTitle => 'Hundrede år';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, hundrede år efter det første Verdensmesterskab, i én cyklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'I 1930 var Uruguay vært for det første Verdensmesterskab og vandt det. Hundrede år senere er Spanien, Portugal og Marokko værter, og ingen forærer Uruguay en plads: du skal kvalificere dig. Lykkes det, spiller du din første slutrundekamp hjemme i Montevideo. Tre millioner mennesker, en stolt gammel historie og én sommer til at skrive det næste kapitel.';
+
+  @override
+  String get campaignCentenaryGoal => 'Nå kvartfinalen ved jubilæums-VM';
+
+  @override
+  String get campaignStars1Centenary => 'Nå kvartfinalen';
+
+  @override
+  String get campaignStars2Centenary => 'Nå finalen';
+
+  @override
+  String get campaignStars3Centenary => 'Vind Verdensmesterskabet';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'I Montevideo vil de fortælle om det her side om side med 1930. Hundrede år var længe at vente på et nyt kapitel.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Jubilæet gik uden fest. I Montevideo er det stadig 1930, de fortæller om.';
+
+  @override
+  String get campaignMonacoTitle => 'Fyrstendømmets stjerner';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco tager Andorras plads i Europa med seks stjerner fra den lokale klub, i fem cyklusser';
+
+  @override
+  String get campaignMonacoIntro =>
+      'To kvadratkilometer mellem Alperne og havet, en berømt havn og en stor klub, men aldrig en plads i europæisk fodbold. Nu overtager Monaco Andorras plads og starter som nummer 100. Klubben har gjort sit: seks af dens stjerner har fået monegaskisk pas og trækker i rødt og hvidt. Resten af truppen er lokale på omtrent Luxembourgs niveau. Det giver et gennemsnitligt hold med et par stjerner, og stjernerne er ikke unge for evigt. Fem cyklusser til at nå et Europamesterskab, så et Verdensmesterskab, og vinde et af dem.';
+
+  @override
+  String get campaignMonacoGoal => 'Kvalificér dig til et Europamesterskab';
+
+  @override
+  String get campaignStars1Monaco => 'Kvalificér dig til et Europamesterskab';
+
+  @override
+  String get campaignStars2Monaco => 'Kvalificér dig til et VM';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Vind Europamesterskabet eller Verdensmesterskabet';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Yachterne i havnen dyttede hele natten. Den mindste gæst ved bordet blev til middag.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Stjernerne er tilbage i deres klub, og havnen er stille. Klippen står der stadig til den næste.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Kun hjemmefra';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brasilien, kun med spillere fra den brasilianske liga, i to cyklusser';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Forbundet har fået nok af et landshold, der mødes i en lufthavn. Fra i dag må kun den, der spiller i Brasilien, bære den gule trøje. De berømte navne i Europa er ude, medmindre de vender hjem, og i deres sted står mænd, verden aldrig har hørt om. Hold også øje med transfers: den, der skriver under i udlandet, ryger ud af din trup. To cyklusser til at vise, at ligaen derhjemme er nok.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars1HomeOnly => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars2HomeOnly => 'Vind Verdensmesterskabet';
+
+  @override
+  String get campaignStars3HomeOnly => 'Og vind Sydamerika Cup';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Ingen spørger længere til mændene i Europa. Ligaen derhjemme var nok.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Forbundet har stille droppet reglen, og telefonerne i Europa ringer igen.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Regel: kun spillere i klubber i landets egen liga kan udtages, af dig eller af andre, der vælger for dig. Den, der skriver under i udlandet, ryger ud, og den, der vender hjem, kan udtages igen.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Kun hjemlig liga: en spiller i en udenlandsk klub kan ikke udtages. Vender han hjem, kan han udtages igen.';
 }

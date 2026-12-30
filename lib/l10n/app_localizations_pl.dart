@@ -25877,4 +25877,176 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get liveDone => 'Gotowe, gramy dalej';
+
+  @override
+  String get studioTabPress => 'Prasa';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Rzecznik';
+
+  @override
+  String get studioTicketSeatPress => 'Pierwszy rząd';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 sal na konferencję prasową · Sala według pory roku · Boże Narodzenie i Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Tu rozmawiasz z prasą. Wybierz salę albo zostaw wybór porze roku. Z pakietem Selekcjoner przy stole siedzisz ty.';
+
+  @override
+  String get studioPressClassic => 'Klasyczne podium';
+
+  @override
+  String get studioPressBySeason => 'Według pory roku';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Sala podąża za dzisiejszą datą: wiosna, lato, jesień, zima, Halloween, Boże Narodzenie i Nowy Rok.';
+
+  @override
+  String get studioPressRooms => 'Sale';
+
+  @override
+  String get studioPressSeasons => 'Pory roku';
+
+  @override
+  String get studioPressOccasions => 'Święta';
+
+  @override
+  String get studioPressWall => 'Ścianka prasowa';
+
+  @override
+  String get studioPressPitchside => 'Przy boisku';
+
+  @override
+  String get studioPressHall => 'Sala związku';
+
+  @override
+  String get studioPressTvStudio => 'Studio TV';
+
+  @override
+  String get studioPressSpring => 'Wiosna';
+
+  @override
+  String get studioPressSummer => 'Lato';
+
+  @override
+  String get studioPressAutumn => 'Jesień';
+
+  @override
+  String get studioPressWinter => 'Zima';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Boże Narodzenie';
+
+  @override
+  String get studioPressNewYear => 'Nowy Rok';
+
+  @override
+  String get campaignCentenaryTitle => 'Stulecie';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Urugwaj sto lat po pierwszych Mistrzostwach Świata, na jeden cykl';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'W 1930 roku Urugwaj zorganizował pierwsze Mistrzostwa Świata i je wygrał. Sto lat później gospodarzami są Hiszpania, Portugalia i Maroko, a miejsca nikt Urugwajowi nie podaruje: trzeba się zakwalifikować. Jeśli się uda, pierwszy mecz turnieju finałowego zagrasz u siebie, w Montevideo. Trzy miliony ludzi, dumna stara historia i jedno lato, by dopisać do niej kolejny rozdział.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Dojść do ćwierćfinału jubileuszowych Mistrzostw Świata';
+
+  @override
+  String get campaignStars1Centenary => 'Dojść do ćwierćfinału';
+
+  @override
+  String get campaignStars2Centenary => 'Dojdź do finału';
+
+  @override
+  String get campaignStars3Centenary => 'Wygrać Mistrzostwa Świata';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'W Montevideo będą o tym opowiadać obok 1930 roku. Sto lat to długie czekanie na nowy rozdział.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Stulecie minęło bez święta. W Montevideo dalej opowiada się o 1930 roku.';
+
+  @override
+  String get campaignMonacoTitle => 'Gwiazdy Księstwa';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako zajmuje miejsce Andory w Europie z sześcioma gwiazdami miejscowego klubu, na pięć cykli';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dwa kilometry kwadratowe między Alpami a morzem, słynny port i wielki klub, ale nigdy miejsce w europejskiej piłce. Teraz Monako zajmuje miejsce Andory i zaczyna na 100. pozycji. Klub zrobił swoje: sześć jego gwiazd przyjęło monakijski paszport i zakłada biało-czerwone barwy. Resztę kadry tworzą miejscowi, mniej więcej na poziomie Luksemburga. Wychodzi przeciętna drużyna z kilkoma gwiazdami, a gwiazdy nie będą wiecznie młode. Pięć cykli, by awansować na Mistrzostwa Europy, potem na Mistrzostwa Świata, i jedne z nich wygrać.';
+
+  @override
+  String get campaignMonacoGoal => 'Awansować na Mistrzostwa Europy';
+
+  @override
+  String get campaignStars1Monaco => 'Awansować na Mistrzostwa Europy';
+
+  @override
+  String get campaignStars2Monaco => 'Awansować na Mistrzostwa Świata';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Wygrać Mistrzostwa Europy lub Mistrzostwa Świata';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Jachty w porcie trąbiły całą noc. Najmniejszy gość przy stole został na kolacji.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Gwiazdy wróciły do klubu, a port ucichł. Skała wciąż stoi i czeka na następnego.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Tylko z domu';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazylia, tylko z piłkarzami z ligi brazylijskiej, na dwa cykle';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Związek ma dość reprezentacji, która spotyka się na lotnisku. Od dziś żółtą koszulkę może założyć tylko ten, kto gra w Brazylii. Słynne nazwiska z Europy wypadają, chyba że wrócą do domu, a ich miejsce zajmują ludzie, o których świat nigdy nie słyszał. Pilnuj też transferów: kto podpisze umowę za granicą, znika z twojej kadry. Dwa cykle, by pokazać, że krajowa liga wystarczy.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Dojść do półfinału Mistrzostw Świata';
+
+  @override
+  String get campaignStars1HomeOnly => 'Dojść do półfinału Mistrzostw Świata';
+
+  @override
+  String get campaignStars2HomeOnly => 'Wygrać Mistrzostwa Świata';
+
+  @override
+  String get campaignStars3HomeOnly => 'I wygrać Puchar Ameryki Południowej';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Nikt już nie pyta o piłkarzy z Europy. Krajowa liga wystarczyła.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Związek po cichu zniósł zasadę, a w Europie znów dzwonią telefony.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Zasada: powołać można tylko piłkarzy z klubów we własnym kraju, niezależnie od tego, czy wybierasz ty, czy ktoś za ciebie. Kto podpisze umowę za granicą, wypada, a kto wróci do domu, znów może grać.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Tylko liga krajowa: piłkarza z zagranicznego klubu nie można powołać. Jeśli wróci do domu, znów może grać.';
 }

@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/player/international_retirement.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
+import 'package:fnm/domain/services/player/selection_home_league.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
@@ -217,6 +218,10 @@ Future<List<Player>> resolveNaturalized(
   final ageCap = includeIntlRetired
       ? null
       : await repo.selectionAgeCap(career.id, nationId);
+  // Nor one abroad, for a nation held to its own league.
+  final homeLeague = includeIntlRetired
+      ? null
+      : await repo.selectionHomeLeague(career.id, nationId);
   final out = <Player>[];
   for (final link in links) {
     final p = await repo.byId(
@@ -234,7 +239,8 @@ Future<List<Player>> resolveNaturalized(
     if (p != null &&
         !PlayerLifecycle.hasRetiredAt(p.id, p.age, years) &&
         !(intlRetired[p.id]?.isRetiredAt(years) ?? false) &&
-        SelectionAgeCap.allows(p, ageCap)) {
+        SelectionAgeCap.allows(p, ageCap) &&
+        SelectionHomeLeague.allows(p, homeLeague)) {
       out.add(p.copyWith(nationId: nationId));
     }
   }

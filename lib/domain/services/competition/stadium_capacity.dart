@@ -66,6 +66,8 @@ const Map<int, int> nationalStadiumCapacity = {
   // Vatican City (dormant): no room inside the walls for a real ground, so
   // a borrowed one of about 3,000 in Rome; its own pitch seats 1,500.
   217: 3000,
+  // Monaco (dormant): the ground by the sea in Fontvieille, about 16,000.
+  228: 16000,
   // Antarctica (dormant): temporary stands by the hangars at Port
   // Meridian, about 1,200 when every station flies its people in.
   218: 1200,

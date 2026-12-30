@@ -15,7 +15,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('packs and products', () {
-    test('six packs, each its own non-consumable id; three still sold', () {
+    test('seven packs, each its own non-consumable id; four still sold', () {
       expect(SupporterPack.values.map((p) => p.name), [
         'supporter',
         'themes',
@@ -23,6 +23,7 @@ void main() {
         'kits',
         'cards',
         'manager',
+        'press',
       ]);
       // Supporter, themes and kits are retired: no longer priced or sold,
       // but their ids still read as the packs, so whoever bought one keeps
@@ -31,6 +32,7 @@ void main() {
         'com.fnm.fnm.supporter.pack.broadcast',
         'com.fnm.fnm.supporter.pack.cards',
         'com.fnm.fnm.supporter.pack.manager',
+        'com.fnm.fnm.supporter.pack.press',
       ]);
       expect(SupporterPack.kits.onSale, isFalse);
       expect(SupporterPack.supporter.onSale, isFalse);
@@ -66,11 +68,12 @@ void main() {
       expect(SupporterProducts.packOf('com.fnm.fnm.supporter.pack.x'), isNull);
     });
 
-    test('sold: exactly broadcast, cards, manager, in Studio order', () {
+    test('sold: exactly broadcast, cards, manager, press, in Studio order', () {
       expect(SupporterPack.sold, [
         SupporterPack.broadcast,
         SupporterPack.cards,
         SupporterPack.manager,
+        SupporterPack.press,
       ]);
       expect(
         () => SupporterPack.sold.add(SupporterPack.themes),
@@ -90,6 +93,7 @@ void main() {
           SupporterPack.kits: '€0.99',
           SupporterPack.cards: '€0.99',
           SupporterPack.manager: '€0.99',
+          SupporterPack.press: '€0.99',
         },
       );
     });
@@ -525,6 +529,7 @@ void main() {
           SupporterPack.broadcast.productId,
           cards,
           SupporterPack.manager.productId,
+          SupporterPack.press.productId,
         ]),
       );
       expect(found, isNot(contains(kits)));

@@ -25790,4 +25790,180 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get liveDone => 'Έτοιμο, συνέχεια';
+
+  @override
+  String get studioTabPress => 'Τύπος';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Εκπρόσωπος Τύπου';
+
+  @override
+  String get studioTicketSeatPress => 'Πρώτη σειρά';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 αίθουσες συνέντευξης Τύπου · Αίθουσα ανά εποχή · Χριστούγεννα και Χάλογουιν';
+
+  @override
+  String get studioPressBlurb =>
+      'Εδώ συναντάς τον Τύπο. Διάλεξε αίθουσα ή άσε την εποχή να διαλέξει. Με το πακέτο Προπονητής κάθεσαι εσύ στο τραπέζι.';
+
+  @override
+  String get studioPressClassic => 'Κλασικό βήμα';
+
+  @override
+  String get studioPressBySeason => 'Ανά εποχή';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Η αίθουσα ακολουθεί τη σημερινή ημερομηνία: άνοιξη, καλοκαίρι, φθινόπωρο, χειμώνας, Χάλογουιν, Χριστούγεννα και Πρωτοχρονιά.';
+
+  @override
+  String get studioPressRooms => 'Αίθουσες';
+
+  @override
+  String get studioPressSeasons => 'Εποχές';
+
+  @override
+  String get studioPressOccasions => 'Γιορτές';
+
+  @override
+  String get studioPressWall => 'Τοίχος Τύπου';
+
+  @override
+  String get studioPressPitchside => 'Δίπλα στο γήπεδο';
+
+  @override
+  String get studioPressHall => 'Αίθουσα ομοσπονδίας';
+
+  @override
+  String get studioPressTvStudio => 'Τηλεοπτικό στούντιο';
+
+  @override
+  String get studioPressSpring => 'Άνοιξη';
+
+  @override
+  String get studioPressSummer => 'Καλοκαίρι';
+
+  @override
+  String get studioPressAutumn => 'Φθινόπωρο';
+
+  @override
+  String get studioPressWinter => 'Χειμώνας';
+
+  @override
+  String get studioPressHalloween => 'Χάλογουιν';
+
+  @override
+  String get studioPressChristmas => 'Χριστούγεννα';
+
+  @override
+  String get studioPressNewYear => 'Πρωτοχρονιά';
+
+  @override
+  String get campaignCentenaryTitle => 'Εκατό χρόνια';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Η Ουρουγουάη, εκατό χρόνια μετά το πρώτο Παγκόσμιο Πρωτάθλημα, για έναν κύκλο';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Το 1930 η Ουρουγουάη διοργάνωσε το πρώτο Παγκόσμιο Πρωτάθλημα και το κατέκτησε. Εκατό χρόνια μετά, οικοδεσπότες είναι η Ισπανία, η Πορτογαλία και το Μαρόκο και κανείς δεν χαρίζει θέση στην Ουρουγουάη: πρέπει να προκριθείς. Αν τα καταφέρεις, ο πρώτος σου αγώνας στην τελική φάση γίνεται στην πατρίδα, στο Μοντεβιδέο. Τρία εκατομμύρια άνθρωποι, μια περήφανη παλιά ιστορία και ένα καλοκαίρι για το επόμενο κεφάλαιό της.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Πρόκριση στους προημιτελικούς του επετειακού Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars1Centenary => 'Πρόκριση στους προημιτελικούς';
+
+  @override
+  String get campaignStars2Centenary => 'Πρόκριση στον τελικό';
+
+  @override
+  String get campaignStars3Centenary =>
+      'Κατάκτηση του Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Στο Μοντεβιδέο θα το διηγούνται δίπλα στο 1930. Εκατό χρόνια ήταν μεγάλη αναμονή για νέο κεφάλαιο.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Η επέτειος πέρασε χωρίς γιορτή. Στο Μοντεβιδέο διηγούνται ακόμα το 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Τα αστέρια του Πριγκιπάτου';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Το Μονακό παίρνει τη θέση της Ανδόρας στην Ευρώπη με έξι αστέρια του τοπικού συλλόγου, για πέντε κύκλους';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Δύο τετραγωνικά χιλιόμετρα ανάμεσα στις Άλπεις και τη θάλασσα, ένα ξακουστό λιμάνι και ένας μεγάλος σύλλογος, αλλά ποτέ μια θέση στο ευρωπαϊκό ποδόσφαιρο. Τώρα το Μονακό παίρνει τη θέση της Ανδόρας και ξεκινά από το Νο 100. Ο σύλλογος έκανε το χρέος του: έξι αστέρια του πήραν διαβατήριο του Μονακό και φορούν τα ερυθρόλευκα. Οι υπόλοιποι είναι ντόπιοι, περίπου στο επίπεδο του Λουξεμβούργου. Βγαίνει μια μέτρια ομάδα με λίγα αστέρια, και τα αστέρια δεν μένουν νέα για πάντα. Πέντε κύκλοι για να φτάσεις σε Ευρωπαϊκό Πρωτάθλημα, μετά σε Παγκόσμιο, και να κατακτήσεις ένα από τα δύο.';
+
+  @override
+  String get campaignMonacoGoal => 'Πρόκριση σε Ευρωπαϊκό Πρωτάθλημα';
+
+  @override
+  String get campaignStars1Monaco => 'Πρόκριση σε Ευρωπαϊκό Πρωτάθλημα';
+
+  @override
+  String get campaignStars2Monaco => 'Πρόκριση σε Παγκόσμιο Πρωτάθλημα';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Κατάκτηση του Ευρωπαϊκού ή του Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Τα γιοτ στο λιμάνι κόρναραν όλη νύχτα. Ο μικρότερος καλεσμένος του τραπεζιού έμεινε για δείπνο.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Τα αστέρια γύρισαν στον σύλλογό τους και το λιμάνι ησύχασε. Ο Βράχος στέκει ακόμα εκεί για τον επόμενο.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Μόνο από το σπίτι';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Η Βραζιλία, μόνο με παίκτες του βραζιλιάνικου πρωταθλήματος, για δύο κύκλους';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Η ομοσπονδία βαρέθηκε μια εθνική που συναντιέται στο αεροδρόμιο. Από σήμερα την κίτρινη φανέλα φορά μόνο όποιος παίζει στη Βραζιλία. Τα διάσημα ονόματα της Ευρώπης μένουν έξω, εκτός αν γυρίσουν, και στη θέση τους στέκονται άνδρες που ο κόσμος δεν έχει ακούσει ποτέ. Πρόσεχε και τις μεταγραφές: όποιος υπογράφει στο εξωτερικό φεύγει από την αποστολή σου. Δύο κύκλοι για να δείξεις ότι το εγχώριο πρωτάθλημα αρκεί.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Πρόκριση στα ημιτελικά Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Πρόκριση στα ημιτελικά Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars2HomeOnly => 'Κατάκτηση του Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars3HomeOnly =>
+      'Και κατάκτηση του Πρωταθλήματος Νότιας Αμερικής';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Κανείς δεν ρωτά πια για τους παίκτες της Ευρώπης. Το εγχώριο πρωτάθλημα αρκούσε.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Η ομοσπονδία απέσυρε αθόρυβα τον κανόνα και τα τηλέφωνα στην Ευρώπη χτυπούν ξανά.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Κανόνας: επιλέγονται μόνο παίκτες συλλόγων της ίδιας της χώρας, είτε επιλέγεις εσύ είτε κάποιος για σένα. Όποιος υπογράφει στο εξωτερικό μένει έξω και όποιος γυρίζει μπορεί να επιλεγεί ξανά.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Μόνο εγχώριο πρωτάθλημα: παίκτης συλλόγου του εξωτερικού δεν μπορεί να κληθεί. Αν γυρίσει, μπορεί να κληθεί ξανά.';
 }

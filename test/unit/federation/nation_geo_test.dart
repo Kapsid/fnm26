@@ -26,6 +26,7 @@ void main() {
     219, // Siberia, likewise.
     226, // Kiribati, likewise.
     227, // Bali, likewise.
+    228, // Monaco, likewise.
   ];
   final seed = (_json('assets/data/country_cities.json')! as Map).map(
     (k, v) => MapEntry(int.parse(k as String), (v as List).cast<String>()),
@@ -39,8 +40,8 @@ void main() {
     _json(nationGeoAsset(id))! as Map<String, Object?>,
   );
 
-  test('220 nations, one map each, and nothing else', () {
-    expect(nations, hasLength(220));
+  test('221 nations, one map each, and nothing else', () {
+    expect(nations, hasLength(221));
     final files = Directory(
       'assets/geo',
     ).listSync().map((f) => f.uri.pathSegments.last).toSet();

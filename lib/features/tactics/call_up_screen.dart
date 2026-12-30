@@ -695,11 +695,8 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
             );
             final banner = ref.watch(tacticsHostProvider).readOnlyBanner;
             // A capped selection (the Fallen Giant's under-22s) says so.
-            final capped =
-                ref
-                    .watch(selectionAgeCapProvider(widget.careerId))
-                    .valueOrNull !=
-                null;
+            // So does one held to its own league (Home Only's).
+            final capped = ref.watch(selectionRuleProvider(widget.careerId));
             if (switcher == null && banner == null && !capped) return layout;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

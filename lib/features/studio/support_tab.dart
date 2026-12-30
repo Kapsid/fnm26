@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,8 +19,8 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
 
 /// The Studio's Support tab: the maker's short note, the badge picker (when
-/// a badge can be picked, or one is kept from a retired pack), three
-/// tickets, one per pack on sale (broadcast, cards, manager), each with its
+/// a badge can be picked, or one is kept from a retired pack), four
+/// tickets, one per pack on sale (broadcast, cards, manager, press), each with its
 /// own price on its stub, and the restore link. No pressure anywhere on it:
 /// nothing pops up, nothing counts down, and a store that cannot be reached
 /// just leaves the stubs blank with one quiet line saying why.
@@ -323,6 +324,10 @@ class SupporterTicket extends StatelessWidget {
         l.studioTicketSeatManager,
         l.studioTicketPerksManager,
       ),
+      SupporterPack.press => (
+        l.studioTicketSeatPress,
+        l.studioTicketPerksPress,
+      ),
       SupporterPack.supporter ||
       SupporterPack.themes ||
       SupporterPack.kits => ('', ''),
@@ -368,7 +373,20 @@ class SupporterTicket extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Text(seat.toUpperCase(), style: mono9),
+              // A long seat line shrinks too on a narrow phone, so the name
+              // always keeps some room.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: math.max(
+                    90,
+                    MediaQuery.sizeOf(context).width - 230,
+                  ),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(seat.toUpperCase(), style: mono9),
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),

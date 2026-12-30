@@ -39320,6 +39320,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done, play on'**
   String get liveDone;
+
+  /// The Studio's tab for the press conference room.
+  ///
+  /// In en, this message translates to:
+  /// **'Press'**
+  String get studioTabPress;
+
+  /// The supporter badge of the press pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Spokesperson'**
+  String get supporterBadgeSpokesperson;
+
+  /// The seat printed on the press pack's ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Front row'**
+  String get studioTicketSeatPress;
+
+  /// What the press pack holds, on its ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'11 press conference rooms · Rooms by season · Christmas and Halloween'**
+  String get studioTicketPerksPress;
+
+  /// Under the preview on the Studio's Press tab.
+  ///
+  /// In en, this message translates to:
+  /// **'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.'**
+  String get studioPressBlurb;
+
+  /// The game's own free press conference stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic stage'**
+  String get studioPressClassic;
+
+  /// The choice that changes the press room with the time of year.
+  ///
+  /// In en, this message translates to:
+  /// **'By season'**
+  String get studioPressBySeason;
+
+  /// Under the By season choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.'**
+  String get studioPressBySeasonNote;
+
+  /// Heading over the year-round press rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get studioPressRooms;
+
+  /// Heading over the press rooms of the four seasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get studioPressSeasons;
+
+  /// Heading over the Halloween, Christmas and New Year press rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasions'**
+  String get studioPressOccasions;
+
+  /// A press room: the wall printed with the nation's colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Press wall'**
+  String get studioPressWall;
+
+  /// A press room: beside the pitch under the floodlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitchside'**
+  String get studioPressPitchside;
+
+  /// A press room: the federation's formal hall.
+  ///
+  /// In en, this message translates to:
+  /// **'Federation hall'**
+  String get studioPressHall;
+
+  /// A press room: a television studio.
+  ///
+  /// In en, this message translates to:
+  /// **'TV studio'**
+  String get studioPressTvStudio;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring'**
+  String get studioPressSpring;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get studioPressSummer;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn'**
+  String get studioPressAutumn;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get studioPressWinter;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Halloween'**
+  String get studioPressHalloween;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get studioPressChristmas;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year'**
+  String get studioPressNewYear;
+
+  /// Campaign title: Uruguay at the 2030 World Championship, a hundred years after they hosted and won the first one in 1930. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Centenary'**
+  String get campaignCentenaryTitle;
+
+  /// One-line twist of The Centenary campaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Uruguay, a hundred years after the first World Championship, for one cycle'**
+  String get campaignCentenaryTwist;
+
+  /// Brief screen introduction of The Centenary: Uruguay hosted and won the first World Championship in 1930; a hundred years on, Spain, Portugal and Morocco host and Uruguay must qualify; if they do, their first finals match is played at home in Montevideo; one summer for a new chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.'**
+  String get campaignCentenaryIntro;
+
+  /// One-line goal of The Centenary (its first star).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the quarter-final of the centenary World Championship'**
+  String get campaignCentenaryGoal;
+
+  /// First star of The Centenary, at the World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the quarter-final'**
+  String get campaignStars1Centenary;
+
+  /// Second star of The Centenary, at the World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the final'**
+  String get campaignStars2Centenary;
+
+  /// Third star of The Centenary.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship'**
+  String get campaignStars3Centenary;
+
+  /// Campaign verdict, under the stamp, for a run of The Centenary with a star.
+  ///
+  /// In en, this message translates to:
+  /// **'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.'**
+  String get campaignVerdictCentenaryWon;
+
+  /// Campaign verdict, under the stamp, for a run of The Centenary with no star.
+  ///
+  /// In en, this message translates to:
+  /// **'The centenary passed without its party. 1930 remains the story they tell in Montevideo.'**
+  String get campaignVerdictCentenaryLost;
+
+  /// Campaign title: Monaco, a principality, with six stars from the big club that plays there. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars of the Principality'**
+  String get campaignMonacoTitle;
+
+  /// One-line twist of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles'**
+  String get campaignMonacoTwist;
+
+  /// Brief screen introduction of Stars of the Principality: Monaco take Andorra's place in Europe and start 100th; six stars of the club based there have been naturalised; the rest are local players about as good as Luxembourg's; an average side with a few ageing stars; five cycles to reach a European Championship, a World Championship and win one.
+  ///
+  /// In en, this message translates to:
+  /// **'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.'**
+  String get campaignMonacoIntro;
+
+  /// One-line goal of Stars of the Principality (its first star).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a European Championship'**
+  String get campaignMonacoGoal;
+
+  /// First star of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a European Championship'**
+  String get campaignStars1Monaco;
+
+  /// Second star of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a World Championship'**
+  String get campaignStars2Monaco;
+
+  /// Third star of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the European or the World Championship'**
+  String get campaignStars3Monaco;
+
+  /// Campaign verdict, under the stamp, for a Stars of the Principality run with a star: horns in the harbour, the small country has earned its place.
+  ///
+  /// In en, this message translates to:
+  /// **'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.'**
+  String get campaignVerdictMonacoWon;
+
+  /// Campaign verdict, under the stamp, for a Stars of the Principality run with no star. The Rock is the hill Monaco's old town stands on.
+  ///
+  /// In en, this message translates to:
+  /// **'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.'**
+  String get campaignVerdictMonacoLost;
+
+  /// Campaign title: Brazil may only select players from clubs in Brazil. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Only'**
+  String get campaignHomeOnlyTitle;
+
+  /// One-line twist of Home Only.
+  ///
+  /// In en, this message translates to:
+  /// **'Brazil, with players from the Brazilian league only, for two cycles'**
+  String get campaignHomeOnlyTwist;
+
+  /// Brief screen introduction of Home Only: the federation decides only players at clubs in Brazil may be picked; the stars in Europe are out unless they return; unknown league players take their place; a player who signs abroad drops out; two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.'**
+  String get campaignHomeOnlyIntro;
+
+  /// One-line goal of Home Only (its first star).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship semi-final'**
+  String get campaignHomeOnlyGoal;
+
+  /// First star of Home Only.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship semi-final'**
+  String get campaignStars1HomeOnly;
+
+  /// Second star of Home Only.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship'**
+  String get campaignStars2HomeOnly;
+
+  /// Third star of Home Only: the South American championship as well as the World Championship, in either of the two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'And win the South America Cup'**
+  String get campaignStars3HomeOnly;
+
+  /// Campaign verdict, under the stamp, for a Home Only run with a star.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody asks for the men in Europe any more. The league at home was enough.'**
+  String get campaignVerdictHomeOnlyWon;
+
+  /// Campaign verdict, under the stamp, for a Home Only run with no star.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation has quietly dropped the rule, and the phones in Europe are ringing again.'**
+  String get campaignVerdictHomeOnlyLost;
+
+  /// The rule of the Home Only campaign, on its brief.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.'**
+  String get campaignRuleHomeLeague;
+
+  /// Note above the call-ups in the Home Only campaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.'**
+  String get callUpsHomeLeague;
 }
 
 class _AppLocalizationsDelegate

@@ -25832,4 +25832,177 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get liveDone => 'Fertig, weiterspielen';
+
+  @override
+  String get studioTabPress => 'Presse';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Pressesprecher';
+
+  @override
+  String get studioTicketSeatPress => 'Erste Reihe';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 Räume für die Pressekonferenz · Raum je nach Jahreszeit · Weihnachten und Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Hier sprechen Sie mit der Presse. Wählen Sie einen Raum oder überlassen Sie ihn der Jahreszeit. Mit dem Trainer-Paket sitzen Sie selbst am Tisch.';
+
+  @override
+  String get studioPressClassic => 'Klassisches Podium';
+
+  @override
+  String get studioPressBySeason => 'Nach Jahreszeit';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Der Raum folgt dem heutigen Datum: Frühling, Sommer, Herbst, Winter, Halloween, Weihnachten und Neujahr.';
+
+  @override
+  String get studioPressRooms => 'Räume';
+
+  @override
+  String get studioPressSeasons => 'Jahreszeiten';
+
+  @override
+  String get studioPressOccasions => 'Anlässe';
+
+  @override
+  String get studioPressWall => 'Pressewand';
+
+  @override
+  String get studioPressPitchside => 'Am Spielfeld';
+
+  @override
+  String get studioPressHall => 'Verbandssaal';
+
+  @override
+  String get studioPressTvStudio => 'TV-Studio';
+
+  @override
+  String get studioPressSpring => 'Frühling';
+
+  @override
+  String get studioPressSummer => 'Sommer';
+
+  @override
+  String get studioPressAutumn => 'Herbst';
+
+  @override
+  String get studioPressWinter => 'Winter';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Weihnachten';
+
+  @override
+  String get studioPressNewYear => 'Neujahr';
+
+  @override
+  String get campaignCentenaryTitle => 'Hundert Jahre';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, hundert Jahre nach der ersten Weltmeisterschaft, für einen Zyklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930 richtete Uruguay die erste Weltmeisterschaft aus und gewann sie. Hundert Jahre später sind Spanien, Portugal und Marokko Gastgeber, und niemand schenkt Uruguay einen Platz: Sie müssen sich qualifizieren. Gelingt es, findet Ihr erstes Endrundenspiel zu Hause statt, in Montevideo. Drei Millionen Menschen, eine stolze alte Geschichte und ein Sommer, um das nächste Kapitel zu schreiben.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Das Viertelfinale der Jubiläums-Weltmeisterschaft erreichen';
+
+  @override
+  String get campaignStars1Centenary => 'Viertelfinale erreichen';
+
+  @override
+  String get campaignStars2Centenary => 'Finale erreichen';
+
+  @override
+  String get campaignStars3Centenary => 'Die Weltmeisterschaft gewinnen';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'In Montevideo wird man davon in einem Atemzug mit 1930 erzählen. Hundert Jahre hat man auf ein neues Kapitel gewartet.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Das Jubiläum verging ohne Fest. In Montevideo erzählt man weiter von 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Stars des Fürstentums';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco nimmt mit sechs Stars des örtlichen Klubs Andorras Platz in Europa ein, für fünf Zyklen';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Zwei Quadratkilometer zwischen Alpen und Meer, ein berühmter Hafen und ein großer Klub, aber nie ein Platz im europäischen Fußball. Jetzt übernimmt Monaco den Platz Andorras und startet auf Rang 100. Der Klub hat seinen Teil getan: Sechs seiner Stars haben den monegassischen Pass angenommen und tragen Rot und Weiß. Der Rest des Kaders sind Einheimische etwa auf dem Niveau Luxemburgs. Das ergibt eine durchschnittliche Mannschaft mit ein paar Stars, und die Stars bleiben nicht ewig jung. Fünf Zyklen, um eine Europameisterschaft zu erreichen, dann eine Weltmeisterschaft, und eine davon zu gewinnen.';
+
+  @override
+  String get campaignMonacoGoal => 'Für eine Europameisterschaft qualifizieren';
+
+  @override
+  String get campaignStars1Monaco =>
+      'Für eine Europameisterschaft qualifizieren';
+
+  @override
+  String get campaignStars2Monaco => 'Für eine Weltmeisterschaft qualifizieren';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Die Europameisterschaft oder die Weltmeisterschaft gewinnen';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Die Jachten im Hafen ließen die ganze Nacht ihre Hörner ertönen. Der kleinste Gast am Tisch ist zum Abendessen geblieben.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Die Stars sind zu ihrem Klub zurückgekehrt, und der Hafen ist still. Der Felsen steht noch und wartet auf den Nächsten.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Nur aus der Heimat';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brasilien, nur mit Spielern aus der brasilianischen Liga, für zwei Zyklen';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Der Verband hat genug von einer Nationalmannschaft, die sich am Flughafen trifft. Ab heute darf nur noch das gelbe Trikot tragen, wer in Brasilien spielt. Die großen Namen in Europa sind draußen, es sei denn, sie kehren heim, und an ihrer Stelle stehen Männer, von denen die Welt nie gehört hat. Achten Sie auch auf die Transfers: Wer im Ausland unterschreibt, fällt aus Ihrem Kader. Zwei Zyklen, um zu zeigen, dass die heimische Liga reicht.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Ein WM-Halbfinale erreichen';
+
+  @override
+  String get campaignStars1HomeOnly => 'Ein WM-Halbfinale erreichen';
+
+  @override
+  String get campaignStars2HomeOnly => 'Die Weltmeisterschaft gewinnen';
+
+  @override
+  String get campaignStars3HomeOnly => 'Und den Südamerika-Pokal gewinnen';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Nach den Spielern in Europa fragt niemand mehr. Die heimische Liga hat gereicht.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Der Verband hat die Regel still gestrichen, und in Europa klingeln wieder die Telefone.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Regel: Nur Spieler von Klubs im eigenen Land dürfen nominiert werden, von Ihnen oder von allen, die für Sie auswählen. Wer im Ausland unterschreibt, fällt heraus, und wer heimkehrt, ist wieder spielberechtigt.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Nur heimische Liga: Ein Spieler eines ausländischen Klubs kann nicht nominiert werden. Kehrt er heim, ist er wieder spielberechtigt.';
 }

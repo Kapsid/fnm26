@@ -26,7 +26,7 @@ const Color supporterSilverRim = AppColors.ySilverPressed;
 const Color supporterSilverInk = AppColors.surfaceContainerLowest;
 
 /// [pack]'s badge name in the current language: "Supporter", "Ultras",
-/// "Commentator", "Kitman", "Collector", "Gaffer".
+/// "Commentator", "Kitman", "Collector", "Gaffer", "Spokesperson".
 String supporterBadgeName(AppLocalizations l, SupporterPack pack) =>
     switch (pack) {
       SupporterPack.supporter => l.supporterBadgeSupporter,
@@ -35,6 +35,7 @@ String supporterBadgeName(AppLocalizations l, SupporterPack pack) =>
       SupporterPack.kits => l.supporterBadgeKitman,
       SupporterPack.cards => l.supporterBadgeCollector,
       SupporterPack.manager => l.supporterBadgeGaffer,
+      SupporterPack.press => l.supporterBadgeSpokesperson,
     };
 
 /// [pack]'s name on its ticket: "Supporter", or the Studio tab it unlocks.
@@ -46,6 +47,7 @@ String supporterPackName(AppLocalizations l, SupporterPack pack) =>
       SupporterPack.kits => l.studioTabKits,
       SupporterPack.cards => l.studioTabCards,
       SupporterPack.manager => l.studioTabManager,
+      SupporterPack.press => l.studioTabPress,
     };
 
 /// The badge itself. Draws nothing for a null [pack].

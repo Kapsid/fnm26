@@ -25615,4 +25615,175 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get liveDone => 'تمام، ادامهٔ بازی';
+
+  @override
+  String get studioTabPress => 'مطبوعات';
+
+  @override
+  String get supporterBadgeSpokesperson => 'سخنگو';
+
+  @override
+  String get studioTicketSeatPress => 'ردیف اول';
+
+  @override
+  String get studioTicketPerksPress =>
+      '۱۱ سالن نشست خبری · سالن بر اساس فصل · کریسمس و هالووین';
+
+  @override
+  String get studioPressBlurb =>
+      'اینجا با خبرنگاران روبه‌رو می‌شوید. یک سالن انتخاب کنید یا انتخاب را به فصل بسپارید. با بستهٔ سرمربی، خودتان پشت میز می‌نشینید.';
+
+  @override
+  String get studioPressClassic => 'سکوی کلاسیک';
+
+  @override
+  String get studioPressBySeason => 'بر اساس فصل';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'سالن از تاریخ امروز پیروی می‌کند: بهار، تابستان، پاییز، زمستان، هالووین، کریسمس و سال نو.';
+
+  @override
+  String get studioPressRooms => 'سالن‌ها';
+
+  @override
+  String get studioPressSeasons => 'فصل‌ها';
+
+  @override
+  String get studioPressOccasions => 'مناسبت‌ها';
+
+  @override
+  String get studioPressWall => 'دیوار خبرنگاران';
+
+  @override
+  String get studioPressPitchside => 'کنار زمین';
+
+  @override
+  String get studioPressHall => 'تالار فدراسیون';
+
+  @override
+  String get studioPressTvStudio => 'استودیوی تلویزیون';
+
+  @override
+  String get studioPressSpring => 'بهار';
+
+  @override
+  String get studioPressSummer => 'تابستان';
+
+  @override
+  String get studioPressAutumn => 'پاییز';
+
+  @override
+  String get studioPressWinter => 'زمستان';
+
+  @override
+  String get studioPressHalloween => 'هالووین';
+
+  @override
+  String get studioPressChristmas => 'کریسمس';
+
+  @override
+  String get studioPressNewYear => 'سال نو';
+
+  @override
+  String get campaignCentenaryTitle => 'صد سال';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'اروگوئه، صد سال پس از نخستین قهرمانی جهان، برای یک دوره';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'در سال ۱۹۳۰ اروگوئه میزبان نخستین قهرمانی جهان بود و آن را برد. صد سال بعد اسپانیا، پرتغال و مراکش میزبان‌اند و کسی به اروگوئه سهمیه هدیه نمی‌دهد: باید صعود کنید. اگر موفق شوید، نخستین بازی شما در مرحلهٔ نهایی در خانه، در مونته‌ویدئو برگزار می‌شود. سه میلیون نفر، داستانی قدیمی و پرافتخار و یک تابستان برای نوشتن فصل بعدی آن.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'رسیدن به یک‌چهارم نهایی قهرمانی جهان صدسالگی';
+
+  @override
+  String get campaignStars1Centenary => 'رسیدن به یک‌چهارم نهایی';
+
+  @override
+  String get campaignStars2Centenary => 'رسیدن به فینال';
+
+  @override
+  String get campaignStars3Centenary => 'قهرمانی جهان';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'در مونته‌ویدئو این را کنار ۱۹۳۰ تعریف خواهند کرد. صد سال انتظار درازی برای یک فصل تازه بود.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'صدسالگی بی‌جشن گذشت. در مونته‌ویدئو هنوز از ۱۹۳۰ می‌گویند.';
+
+  @override
+  String get campaignMonacoTitle => 'ستاره‌های شاهزاده‌نشین';
+
+  @override
+  String get campaignMonacoTwist =>
+      'موناکو با شش ستارهٔ باشگاه محلی جای آندورا را در اروپا می‌گیرد، برای پنج دوره';
+
+  @override
+  String get campaignMonacoIntro =>
+      'دو کیلومتر مربع میان آلپ و دریا، بندری نام‌آور و باشگاهی بزرگ، اما هرگز جایی در فوتبال اروپا نبود. حالا موناکو جای آندورا را می‌گیرد و از رتبهٔ ۱۰۰ شروع می‌کند. باشگاه سهم خود را ادا کرده است: شش ستاره‌اش گذرنامهٔ موناکو گرفته‌اند و پیراهن سرخ و سفید می‌پوشند. بقیهٔ تیم بازیکنان محلی در حد لوکزامبورگ‌اند. حاصل تیمی متوسط با چند ستاره است و ستاره‌ها همیشه جوان نمی‌مانند. پنج دوره برای رسیدن به قهرمانی اروپا، سپس قهرمانی جهان، و بردن یکی از آن‌ها.';
+
+  @override
+  String get campaignMonacoGoal => 'صعود به قهرمانی اروپا';
+
+  @override
+  String get campaignStars1Monaco => 'صعود به قهرمانی اروپا';
+
+  @override
+  String get campaignStars2Monaco => 'صعود به قهرمانی جهان';
+
+  @override
+  String get campaignStars3Monaco => 'قهرمانی اروپا یا جهان';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'قایق‌های بندر تمام شب بوق زدند. کوچک‌ترین مهمان میز تا شام ماند.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'ستاره‌ها به باشگاهشان برگشتند و بندر آرام شد. صخره هنوز آنجاست و منتظر نفر بعدی است.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'فقط از خانه';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'برزیل، فقط با بازیکنان لیگ برزیل، برای دو دوره';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'فدراسیون از تیم ملی‌ای که در فرودگاه دور هم جمع می‌شود خسته شده است. از امروز فقط کسی که در برزیل بازی می‌کند پیراهن زرد را می‌پوشد. نام‌های بزرگ اروپا کنار گذاشته می‌شوند، مگر آنکه به خانه برگردند، و به جایشان مردانی می‌ایستند که جهان هرگز نامشان را نشنیده است. مراقب نقل‌وانتقالات هم باشید: کسی که در خارج قرارداد ببندد از تیم شما خارج می‌شود. دو دوره برای نشان دادن اینکه لیگ خانگی کافی است.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'رسیدن به نیمه‌نهایی قهرمانی جهان';
+
+  @override
+  String get campaignStars1HomeOnly => 'رسیدن به نیمه‌نهایی قهرمانی جهان';
+
+  @override
+  String get campaignStars2HomeOnly => 'قهرمانی جهان';
+
+  @override
+  String get campaignStars3HomeOnly => 'و بردن جام آمریکای جنوبی';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'دیگر کسی سراغ بازیکنان اروپا را نمی‌گیرد. لیگ خانگی کافی بود.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'فدراسیون بی‌سروصدا قانون را کنار گذاشت و تلفن‌ها در اروپا دوباره زنگ می‌خورند.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'قانون: فقط بازیکنان باشگاه‌های کشور خود تیم ملی انتخاب می‌شوند، چه شما انتخاب کنید چه کسی به جای شما. کسی که در خارج قرارداد ببندد کنار می‌رود و کسی که به خانه برگردد دوباره قابل انتخاب است.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'فقط لیگ داخلی: بازیکن باشگاه خارجی قابل دعوت نیست. اگر به خانه برگردد، دوباره قابل دعوت است.';
 }

@@ -124,6 +124,7 @@ class DriftNationRepository implements NationRepository {
                       t.kind.like('${HostBidding.rules3Prefix}%') |
                       t.kind.like('${HostBidding.forcedWcPrefix}%') |
                       t.kind.like('${HostBidding.forcedContPrefix}%') |
+                      t.kind.like('${HostBidding.openingHomePrefix}%') |
                       t.kind.like('${HostBidding.edition2Prefix}%') |
                       t.kind.like('${RegionalBidResult.prefix}%')),
             ))
@@ -182,6 +183,11 @@ class DriftNationRepository implements NationRepository {
       if (HostBidding.decodeForcedWc(r.kind) case final f?) {
         (byNation[f.nationId] ??= {})[HostBidding.forcedWcKey(f.cycle)] =
             f.order + 1;
+        continue;
+      }
+      // So does a first match given to a nation at home.
+      if (HostBidding.decodeOpeningHome(r.kind) case final o?) {
+        (byNation[o.nationId] ??= {})[HostBidding.openingHomeKey(o.cycle)] = 1;
         continue;
       }
       // So does a forced continental host.

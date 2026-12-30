@@ -288,6 +288,7 @@ abstract final class NationNames {
     'BOE': 'Bonaire',
     'KIR': 'Kiribati',
     'BAL': 'Bali',
+    'MON': 'Monako',
     'ZIM': 'Zimbabwe',
   };
 
@@ -537,6 +538,7 @@ abstract final class NationNames {
     'BOE': 'Bonairu',
     'KIR': 'Kiribati',
     'BAL': 'Bali',
+    'MON': 'Monaku',
     'ZIM': 'Zimbabwe',
   };
 

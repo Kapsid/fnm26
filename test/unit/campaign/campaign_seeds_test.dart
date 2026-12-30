@@ -1055,6 +1055,61 @@ void main() {
     });
   });
 
+  test('the Centenary: Uruguay hosts neither championship of its cycle', () {
+    const def = Campaigns.centenary;
+    final w = campaignWorld(def, nations);
+    expect(def.worldHostNationIds, isNot(contains(def.nationId)));
+    expect(
+      WorldCupHosts.hostsFor(
+        year: CareerService.worldCupYear(0),
+        nations: w,
+        seed: def.rngSeed,
+      ),
+      def.worldHostNationIds,
+    );
+    expect(
+      WorldCupHosts.continentalHostsFor(
+        confederation: Confederation.southAmerica,
+        cycle: 0,
+        seed: def.rngSeed,
+        nations: w,
+      ),
+      isNot(contains(def.nationId)),
+    );
+  });
+
+  test('Stars of the Principality and Home Only: the side hosts neither '
+      'championship in any cycle of its run', () {
+    for (final (def, confederation) in [
+      (Campaigns.monaco, Confederation.europe),
+      (Campaigns.homeOnly, Confederation.southAmerica),
+    ]) {
+      final w = campaignWorld(def, nations);
+      for (var cycle = 0; cycle < def.cycles; cycle++) {
+        final why = '${def.id} cycle $cycle';
+        expect(
+          WorldCupHosts.hostsFor(
+            year: CareerService.worldCupYear(cycle),
+            nations: w,
+            seed: def.rngSeed,
+          ),
+          isNot(contains(def.nationId)),
+          reason: why,
+        );
+        expect(
+          WorldCupHosts.continentalHostsFor(
+            confederation: confederation,
+            cycle: cycle,
+            seed: def.rngSeed,
+            nations: w,
+          ),
+          isNot(contains(def.nationId)),
+          reason: why,
+        );
+      }
+    }
+  });
+
   group('Siberia', () {
     const def = Campaigns.siberia;
     // Its world: Guam out, Siberia in (what forCareer gives the run).

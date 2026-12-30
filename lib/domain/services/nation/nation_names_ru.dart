@@ -229,5 +229,6 @@ const Map<String, String> nationNamesRu = <String, String>{
   'BOE': 'Бонайре',
   'KIR': 'Кирибати',
   'BAL': 'Бали',
+  'MON': 'Монако',
   'ZIM': 'Зимбабве',
 };
