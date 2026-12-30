@@ -1346,10 +1346,12 @@ class _Side extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // A youth side's level beside its code: "USA [U-21]".
+    // A youth side's level is on a badge under its name, never in it too.
     final level = MatchTeamLevel.ofTeam(nationId ?? 0);
     final codeText = Text(
-      name ?? nationCodeLabel(code),
+      name == null
+          ? nationCodeLabel(code)
+          : matchBareName(l10n, nationId ?? 0, name!),
       maxLines: 2,
       overflow: TextOverflow.ellipsis,
       textAlign: TextAlign.center,
@@ -1359,17 +1361,11 @@ class _Side extends StatelessWidget {
       children: [
         FlagDisc(code, size: 60),
         const SizedBox(height: AppSpacing.xs),
-        if (level == TeamLevel.senior)
-          codeText
-        else
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Flexible(child: codeText),
-              const SizedBox(width: AppSpacing.xs),
-              YouthLevelBadge(level, dense: true),
-            ],
-          ),
+        codeText,
+        if (level != TeamLevel.senior) ...[
+          const SizedBox(height: AppSpacing.xs),
+          YouthLevelBadge(level, dense: true),
+        ],
         const SizedBox(height: 2),
         Text(
           '${l10n.teamOverall} $overall',

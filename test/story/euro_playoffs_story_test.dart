@@ -505,8 +505,10 @@ void main() {
       // the match; seed 42 before the 1.1.4 Faroe Islands squad; seed 25
       // since the 1.2.0 world: on 23 the 18th loses its tie; seed 35 since
       // the 2026-12 fatigue nerf: on 25 the 18th loses its tie.)
-      // Seed 1 since the world of 2026-12-27 (35 until then).
-      () => entrantStory(1, 18, euro28: true, ties: true),
+      // Seed 1 since the world of 2026-12-27 (35 until then); seed 2 since
+      // 2026-12-30, when friendlies stopped being offered in the play-offs'
+      // March: on 1 the 18th loses its tie.
+      () => entrantStory(2, 18, euro28: true, ties: true),
       timeout: const Timeout(Duration(minutes: 30)),
     );
     test(

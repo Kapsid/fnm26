@@ -47,7 +47,12 @@ class _ManagerDetailTabletLayout extends StatelessWidget {
               flex: 6,
               child: ListView(
                 children: [
-                  ...s.vsYou,
+                  // The first card level with the header, a gap below each.
+                  for (final b in s.vsYou) ...[
+                    if (b != s.vsYou.first)
+                      const SizedBox(height: AppSpacing.sm),
+                    b,
+                  ],
                   ..._spaced(s.career),
                   const SizedBox(height: AppSpacing.lg),
                 ],

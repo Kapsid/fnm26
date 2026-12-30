@@ -280,6 +280,22 @@ class _GroupPanel extends ConsumerWidget {
         ),
       );
     }
+    // His Summer Games group while he plays them.
+    final games = ref.watch(summerGamesHubProvider(careerId)).valueOrNull;
+    if (games != null && games.group != null) {
+      return Panel(
+        title: SummerGamesGroupCard.title(l, games),
+        action: PanelLink(
+          label: l.panelViewAll,
+          onTap: () => SummerGamesGroupCard.open(context, careerId),
+        ),
+        child: SummerGamesGroupCard(
+          careerId: careerId,
+          games: games,
+          framed: false,
+        ),
+      );
+    }
     final g = hub.group;
     if (g == null) {
       final morale = ref.watch(moraleProvider(careerId)).valueOrNull ?? 50;

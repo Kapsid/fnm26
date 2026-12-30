@@ -36,6 +36,7 @@ import 'package:fnm/features/tactics/tactic_preset_tile.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// The tactical setup a manager confirms from the in-match editor: the shape,
@@ -976,15 +977,7 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
             ),
             onPressed: _openPresets,
           ),
-          TextButton(
-            onPressed: _apply,
-            child: Text(
-              l.tacticsApply,
-              style: AppTypography.labelMedium.copyWith(
-                color: _overLimit ? AppColors.error : AppColors.primary,
-              ),
-            ),
-          ),
+          _ApplyButton(blocked: _overLimit, onPressed: _apply),
         ],
       ),
       body: widget.tabletLayout && context.isWideTabletWindow
@@ -2530,6 +2523,59 @@ class _EnergyGauge extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// Confirms the changes: a silver plate in the bar, so the one key that
+/// commits everything stands out from the icons beside it. With too many
+/// substitutions made it loses the silver for a red outline; it still takes
+/// the tap, which is what says why.
+class _ApplyButton extends StatelessWidget {
+  const _ApplyButton({required this.blocked, required this.onPressed});
+
+  final bool blocked;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = blocked ? AppColors.error : SilverPlate.ink;
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 2, end: 8),
+      child: TextButton(
+        onPressed: onPressed,
+        // The plate is 34 high; the tap target around it stays 48.
+        style: TextButton.styleFrom(
+          foregroundColor: ink,
+          minimumSize: const Size(0, 34),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          tapTargetSize: MaterialTapTargetSize.padded,
+          visualDensity: VisualDensity.standard,
+          shape: const RoundedRectangleBorder(borderRadius: AppRadii.baseAll),
+          backgroundBuilder: (context, states, child) => DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: blocked ? null : SilverPlate.gradient,
+              borderRadius: AppRadii.baseAll,
+              border: Border.all(
+                color: blocked ? AppColors.error : SilverPlate.edge,
+              ),
+            ),
+            child: child,
+          ),
+        ),
+        // Capped, so a long word at large text leaves the minute readable.
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 88),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              AppLocalizations.of(context).tacticsApply,
+              maxLines: 1,
+              style: AppTypography.labelMedium.copyWith(color: ink),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -96,7 +96,12 @@ void main() {
   // The broadcast header on a 12.9 inch iPad, the goal on its strip and
   // nothing over the picture.
   testWidgets('tablet match in Pitch mode, a goal', (tester) async {
-    final save = await seedSave(tester, formFactor: FormFactor.tablet);
+    // Portugal, as on the phone: the default nation's opener has no goal.
+    final save = await seedSave(
+      tester,
+      nationId: 41,
+      formFactor: FormFactor.tablet,
+    );
     await tester.runAsync(
       () => const MatchViewModeStore().save(MatchViewMode.pitch),
     );
@@ -114,17 +119,26 @@ void main() {
       '${Routes.match}?careerId=${save.careerId}',
       size: const Size(1366, 1024),
     );
-    await tester.tap(find.byIcon(Icons.pause_rounded));
-    await tester.pump();
     final screen = tester.state(find.byType(MatchScreen)) as MatchScreenProbe;
     final pb = screen.pitchMode.playback!;
     final r = screen.result!;
     final gi = r.events.indexWhere((e) => e.type == MatchEventType.goal);
+    expect(gi, greaterThanOrEqualTo(0), reason: 'a goal to show');
+    // Just short of the goal, playing: the strip tells it once the ball has
+    // rippled the net (`PitchPlayback.holdAt`).
     screen.seekPitch(
-      Duration(microseconds: ((pb.revealAt(gi) + 0.05) * 1e6).round()),
+      Duration(microseconds: ((pb.revealAt(gi) - 0.3) * 1e6).round()),
     );
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 700));
+    final goal = find.descendant(
+      of: find.byKey(matchTvEventStripKey),
+      matching: find.textContaining('GOAL'),
+    );
+    for (var i = 0; i < 300 && goal.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(goal, findsOneWidget);
+    // Fully in.
+    await tester.pump(const Duration(milliseconds: 350));
     expect(find.byKey(matchTvEventStripKey), findsOneWidget);
     await expectAppGolden('goldens/match_tablet_pitch_goal.png');
     await tester.pump(const Duration(seconds: 8));

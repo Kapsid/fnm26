@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/card_mark.dart';
@@ -51,9 +52,7 @@ class AbsenceCopy {
   String injury(InjurySeverity severity, {int injuryTeam = 0}) {
     if (injuryTeam != 0 && TeamId.isYouth(injuryTeam)) {
       return l.absenceInjuredWith(
-        TeamId.levelOf(injuryTeam) == TeamLevel.u21
-            ? l.teamU21Label
-            : l.teamU19Label,
+        teamLevelLabel(l, TeamId.levelOf(injuryTeam)),
       );
     }
     return switch (severity) {

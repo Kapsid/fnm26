@@ -414,6 +414,22 @@ Future<_Run> seniorCycleFingerprint({
   }
 }
 
+/// The stored seconds of a date as a machine that keeps UTC (where the
+/// fingerprints were taken) stores them: the same day and time on the
+/// calendar, whatever this machine's time zone.
+int _wallClockSeconds(int stored) {
+  final d = DateTime.fromMillisecondsSinceEpoch(stored * 1000);
+  return DateTime.utc(
+        d.year,
+        d.month,
+        d.day,
+        d.hour,
+        d.minute,
+        d.second,
+      ).millisecondsSinceEpoch ~/
+      1000;
+}
+
 Future<String> _dump(AppDatabase db, int careerId) async {
   var h = 0xcbf29ce484222325;
   var rows = 0;
@@ -430,7 +446,12 @@ Future<String> _dump(AppDatabase db, int careerId) async {
         in await db
             .customSelect(sql, variables: [Variable.withInt(careerId)])
             .get()) {
-      feed(r.data.values.join('|'));
+      feed(
+        [
+          for (final e in r.data.entries)
+            e.key == 'date' ? _wallClockSeconds(e.value! as int) : e.value,
+        ].join('|'),
+      );
     }
   }
 

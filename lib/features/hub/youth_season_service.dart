@@ -452,6 +452,68 @@ class YouthSeasonService {
     );
   }
 
+  /// The matches played alongside [fixtureId]: the rest of its group that day, or
+  /// the other ties of its round. Each with its result, the stored one or the
+  /// one it will be given when the calendar plays it ([_play] draws it on the
+  /// match's own stream, so it is the same whenever it is asked). Stores
+  /// nothing.
+  Future<List<YouthMatch>> sameDayMatches(int careerId, int fixtureId) async {
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    final ours = await _repo.byId(fixtureId);
+    if (career == null || ours == null) return const [];
+    final world = await _world(careerId);
+    return [
+      for (final f in await _repo.fixtures(careerId, edition: ours.edition))
+        if (f.id != ours.id &&
+            f.stage == ours.stage &&
+            f.group == ours.group &&
+            _day(f.date) == _day(ours.date) &&
+            _mineOf(career, f) == null)
+          f.played ? f : _withScore(f, _worldScore(career, world, f)),
+    ];
+  }
+
+  /// The group of [fixtureId] and its results from before that day; null outside
+  /// a group.
+  Future<({List<int> members, List<YouthMatch> before})?> groupBefore(
+    int careerId,
+    int fixtureId,
+  ) async {
+    final ours = await _repo.byId(fixtureId);
+    if (ours == null || ours.group == null) return null;
+    final all = [
+      for (final f in await _repo.fixtures(careerId, edition: ours.edition))
+        if (f.stage == ours.stage && f.group == ours.group) f,
+    ];
+    final day = _day(ours.date);
+    return (
+      members: {
+        for (final f in all) ...[f.home, f.away],
+      }.toList()..sort(),
+      before: [
+        for (final f in all)
+          if (f.played && f.date.isBefore(day)) f,
+      ],
+    );
+  }
+
+  static YouthMatch _withScore(YouthMatch f, YouthScore s) => f.withScore(
+    home: s.home,
+    away: s.away,
+    homePens: s.homePens,
+    awayPens: s.awayPens,
+  );
+
+  /// The result of a match between two sides that are not the manager's.
+  YouthScore _worldScore(Career career, _World world, YouthMatch f) =>
+      YouthMatchSim.play(
+        homeStrength: _strength(world, f.home, f.edition, career.rngSeed),
+        awayStrength: _strength(world, f.away, f.edition, career.rngSeed),
+        rng: YouthMatchSim.rngFor(career.rngSeed, f.id),
+        neutral: f.stage != YouthStage.qualifying,
+        knockout: YouthStage.isKnockout(f.stage),
+      );
+
   Future<List<Player>> _opponentXi(
     Career career,
     int teamId,
@@ -1320,13 +1382,15 @@ class YouthSeasonService {
         away = side.strength(away);
       }
     }
-    final score = YouthMatchSim.play(
-      homeStrength: home,
-      awayStrength: away,
-      rng: rng,
-      neutral: neutral,
-      knockout: knockout,
-    );
+    final score = mine == null
+        ? _worldScore(career, world, f)
+        : YouthMatchSim.play(
+            homeStrength: home,
+            awayStrength: away,
+            rng: rng,
+            neutral: neutral,
+            knockout: knockout,
+          );
     YouthMatchReport? report;
     if (mine != null && side != null) {
       final isHome = mine == f.home;
@@ -1581,14 +1645,14 @@ class YouthSeasonService {
         if (a.isNotable) a,
     ]);
     if (!_ref.read(youthInjuriesCarryOverProvider)) return;
-    // The other youth side's injuries run down with this match too.
-    final level = TeamId.levelOf(r.teamId) == TeamLevel.u21
-        ? TeamLevel.u19
-        : TeamLevel.u21;
-    await DriftAbsenceRepository(
-      db,
-      team: TeamId.of(TeamId.nationOf(r.teamId), level),
-    ).serveInjuryMatch(career.id);
+    // The other youth sides' injuries run down with this match too.
+    for (final level in [TeamLevel.u21, TeamLevel.u19, TeamLevel.u23]) {
+      if (level == TeamId.levelOf(r.teamId)) continue;
+      await DriftAbsenceRepository(
+        db,
+        team: TeamId.of(TeamId.nationOf(r.teamId), level),
+      ).serveInjuryMatch(career.id);
+    }
     if (r.injuries.isEmpty) return;
     // The senior screens read the knock at once; in a catch-up's batch,
     // once its transaction is over (see [catchUp]).

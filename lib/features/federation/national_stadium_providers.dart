@@ -846,7 +846,8 @@ class NationalStadiumService {
   /// as the rollover sums it: the closing cycle's home gates, what staging
   /// those matches cost, the estate's upkeep, the cap (a tenth of the
   /// closing cycle's central grant) and what is paid. Null with the flag
-  /// off. [incomeAt] pays [StadiumGateBreakdown.income], so the summary's
+  /// off, and for a cycle an older build played some of the home matches of
+  /// (`Stadiums2Service.cycleHasUnrecordedHomes`). [incomeAt] pays [StadiumGateBreakdown.income], so the summary's
   /// lines and the money always agree.
   Future<StadiumGateBreakdown?> gateBreakdownAt(
     int careerId,
@@ -854,9 +855,12 @@ class NationalStadiumService {
     int intoCycle,
   ) async {
     if (!_ref.read(stadiums2EnabledProvider)) return null;
-    final money = await _ref
-        .read(stadiums2ServiceProvider)
-        .cycleMoney(careerId, nationId, intoCycle - 1);
+    final stadiums = _ref.read(stadiums2ServiceProvider);
+    final cycle = intoCycle - 1;
+    if (await stadiums.cycleHasUnrecordedHomes(careerId, nationId, cycle)) {
+      return null;
+    }
+    final money = await stadiums.cycleMoney(careerId, nationId, cycle);
     final grant =
         (await _ref
                 .read(federationServiceProvider)

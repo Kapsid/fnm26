@@ -332,8 +332,11 @@ class ClassicSceneBanner extends StatelessWidget {
               AppSpacing.md,
               AppSpacing.sm,
             ),
-            child: SizedBox(
-              height: math.max(0, height - AppSpacing.sm * 2),
+            // At least the band's height: a long title takes a third line.
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: math.max(0, height - AppSpacing.sm * 2),
+              ),
               child: Align(
                 alignment: AlignmentDirectional.bottomStart,
                 child: child,

@@ -89,7 +89,14 @@ class ClassicCupsScreen extends ConsumerWidget {
           AsyncData(:final value) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const ClassicPage(child: ClassicSeriesTabs()),
+              const ClassicPage(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.marginMobile,
+                  ),
+                  child: ClassicSeriesTabs(),
+                ),
+              ),
               Expanded(
                 child: ClassicPage(
                   child: ListView(

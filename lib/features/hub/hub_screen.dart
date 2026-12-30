@@ -58,6 +58,7 @@ import 'package:fnm/features/tournaments/friendly_cups_section.dart'
     show openFriendlyCup;
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/nc_zone_marks.dart';
+import 'package:fnm/features/tournaments/summer_games_hub.dart';
 import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/features/y/y_providers.dart';
@@ -477,6 +478,12 @@ class _HubScreenState extends ConsumerState<HubScreen> {
                       onTap: () =>
                           openFriendlyCup(context, careerId, cup.seriesId),
                     )
+                  // His Summer Games group while he plays them.
+                  else if (ref
+                          .watch(summerGamesHubProvider(careerId))
+                          .valueOrNull
+                      case final games? when games.group != null)
+                    SummerGamesGroupCard(careerId: careerId, games: games)
                   // Always show the next group — but only reveal the table once its
                   // own draw has been watched; before then it's "to be drawn".
                   else if (hub.group != null)
