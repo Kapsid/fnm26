@@ -50,8 +50,12 @@ void main() {
       final position = scrollable.position;
       // Long enough to run under the dock, or this checks nothing.
       expect(position.maxScrollExtent, greaterThan(0), reason: name);
-      position.jumpTo(position.maxScrollExtent);
-      await tester.pump();
+      // The end moves as the lazy rows on the way to it are measured.
+      for (var i = 0; i < 20; i++) {
+        position.jumpTo(position.maxScrollExtent);
+        await tester.pump();
+        if (position.pixels == position.maxScrollExtent) break;
+      }
 
       final sliver = tester.renderObject<RenderSliverMultiBoxAdaptor>(
         find
