@@ -630,6 +630,8 @@ class MatchControlBar extends StatelessWidget {
     this.onSkip,
     this.viewToggle,
     this.maxSubs = kMaxSubs,
+    this.pausesLeft,
+    this.canPause = true,
     super.key,
   });
 
@@ -643,7 +645,15 @@ class MatchControlBar extends StatelessWidget {
 
   /// How many of the manager's players on the pitch are running on empty.
   final int spent;
+
   final VoidCallback onPlayPause;
+
+  /// Whether the pause key works now; against another manager not always.
+  final bool canPause;
+
+  /// How many pauses the manager has left, in a live match against another
+  /// (null in every other: there he stops play as he likes).
+  final int? pausesLeft;
   final VoidCallback onSpeed;
 
   /// Opens the tactics; null once the match is down to its shootout, when
@@ -696,7 +706,10 @@ class MatchControlBar extends StatelessWidget {
                 icon: Icon(
                   playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 ),
-                onPressed: onPlayPause,
+                tooltip: pausesLeft == null
+                    ? null
+                    : l.livePausesLeft(pausesLeft!),
+                onPressed: canPause ? onPlayPause : null,
               ),
             ),
             gap,

@@ -3489,7 +3489,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Nincs reklám, nincs mikrotranzakció, nincs előfizetés. Egyetlen fizetés, a frissítésekkel együtt.';
+      'Nincs reklám, nincs előfizetés. Egyetlen fizetés, a frissítésekkel együtt.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9414,14 +9414,14 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Egy teljes ciklus (selejtezők, a kontinentális bajnokságod és a világbajnokság) két mentésen, a világ minden országával, semmit nem visszatartva. A végtelen ciklusok és a korlátlan mentés egyetlen, egyszeri fizetés, a frissítésekkel együtt.';
+      'Egy teljes ciklus (selejtezők, a kontinentális bajnokságod és a világbajnokság) két mentésen, a világ minden országával, semmit nem visszatartva. A végtelen ciklusok és a korlátlan mentés egyetlen, egyszeri fizetés, a frissítésekkel együtt. Ugyanez a fizetés megnyitja az összes kampányt, az összes klasszikus tornát és a többjátékos módot is.';
 
   @override
   String get settingsUnlockedTitle => 'Feloldva';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Végtelen ciklusok, korlátlan mentés, a frissítésekkel együtt. Köszönöm.';
+      'Végtelen ciklusok, korlátlan mentés, minden kampány, minden klasszikus torna, többjátékos mód, a frissítésekkel együtt. Köszönöm.';
 
   @override
   String get settingsFromDeveloperTitle => 'A fejlesztőtől';
@@ -19944,6 +19944,10 @@ class AppLocalizationsHu extends AppLocalizations {
       'Minden további karrierciklus az ingyenes után, ameddig csak kedved van irányítani.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Többjátékos mód: legfeljebb 4 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Minden kampány, az Unlimited kampányokkal együtt, az első eligazítástól a végső ítéletig.';
 
@@ -25130,4 +25134,462 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Egyedül játszom';
+
+  @override
+  String get onlineOffline => 'Nincs kapcsolat';
+
+  @override
+  String get onlineOfflineNote =>
+      'Ellenőrizd az internetkapcsolatot, és próbáld újra.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'A szerver karbantartás alatt áll. Próbáld újra később.';
+
+  @override
+  String get onlineUpdate => 'Frissítsd a játékot';
+
+  @override
+  String get onlineUpdateNote => 'Az online játékhoz a legújabb verzió kell.';
+
+  @override
+  String get onlineErrorNote => 'Valami hiba történt. Próbáld újra.';
+
+  @override
+  String get onlineNickname => 'Becenév';
+
+  @override
+  String get onlineNicknameHint => '3–16 karakter';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Betűket, számokat, szóközt, pontot, kötőjelet és aláhúzást használhatsz.';
+
+  @override
+  String get onlineNicknameRefused => 'Ez a név nem használható.';
+
+  @override
+  String get onlineNicknameTaken => 'Ez a becenév foglalt.';
+
+  @override
+  String get onlineNicknameFree => 'Ez a becenév szabad.';
+
+  @override
+  String get onlineFlag => 'Zászló';
+
+  @override
+  String get onlineFlagPick => 'Zászló kiválasztása';
+
+  @override
+  String get onlineFlagNote =>
+      'A zászló nem határozza meg, mely csapatokat irányíthatod.';
+
+  @override
+  String get onlineProfileCreate => 'Profil létrehozása';
+
+  @override
+  String get onlineProfileEdit => 'Profil szerkesztése';
+
+  @override
+  String get onlineProfileSave => 'Profil mentése';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Nincs e-mail és jelszó. A profil ezen az eszközön marad.';
+
+  @override
+  String get onlineProfileWhy =>
+      'A többi játékos a beceneved és a zászlód alapján ismer meg. Ezek kellenek az online játékhoz.';
+
+  @override
+  String get onlineProfilePreview => 'Így látnak mások';
+
+  @override
+  String get onlineProfileMine => 'Saját profil';
+
+  @override
+  String get onlineProfileOther => 'Játékos profilja';
+
+  @override
+  String get onlineProfileDelete => 'Profil törlése';
+
+  @override
+  String get onlineProfileDeleteNote => 'Mindent eltávolít a szerverről';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'A beceneved, az eredményeid és a mérlegeid végleg törlődnek, és minden szobából kilépsz. Az eszközön lévő karriereid megmaradnak.';
+
+  @override
+  String get onlineDeletedPlayer => 'Törölt játékos';
+
+  @override
+  String onlineSince(String date) {
+    return 'Játszik azóta: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Ellenfelek: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Legjobb helyezés: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Vereségek';
+
+  @override
+  String get onlineAgainstYou => 'Ellened';
+
+  @override
+  String get onlineRecordsEmpty => 'Még nem játszottál más játékossal.';
+
+  @override
+  String get onlineBlock => 'Tiltás';
+
+  @override
+  String get onlineUnblock => 'Tiltás feloldása';
+
+  @override
+  String get onlineBlocked => 'Letiltott játékosok';
+
+  @override
+  String get onlineBlockedNote => 'Nem hívhatnak meg';
+
+  @override
+  String get onlineBlockedEmpty => 'Senkit sem tiltottál le.';
+
+  @override
+  String get onlineReport => 'Jelentés';
+
+  @override
+  String get onlineReported => 'Köszönjük, megnézzük.';
+
+  @override
+  String get onlineReportNickname => 'Sértő becenév';
+
+  @override
+  String get onlineReportDatabase => 'Sértő adatbázis';
+
+  @override
+  String get onlineReportBehaviour => 'Sportszerűtlen játék';
+
+  @override
+  String get onlineBoard => 'Ranglista';
+
+  @override
+  String get onlineBoardMates => 'Ellenfeleim';
+
+  @override
+  String get onlineBoardEmpty => 'Még senkinek nincs eredménye.';
+
+  @override
+  String get onlineBoardTies =>
+      'Pontegyenlőségnél a kevesebb lejátszott meccs, majd a korábbi eredmény dönt.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Játékosok: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours óra';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes perc';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasszikus torna';
+
+  @override
+  String get onlineRooms => 'Szobák';
+
+  @override
+  String get onlineRoomsEmpty => 'Nem vagy más szobában.';
+
+  @override
+  String get onlineRoomsFull => 'Már 5 szobában vagy.';
+
+  @override
+  String get onlineRoomNew => 'Új szoba';
+
+  @override
+  String get onlineRoomCreate => 'Szoba létrehozása';
+
+  @override
+  String get onlineRoomCode => 'Szobakód';
+
+  @override
+  String get onlineRoomOver => 'Befejezve';
+
+  @override
+  String get onlineEnterCode => 'Kód megadása';
+
+  @override
+  String get onlineJoin => 'Csatlakozás';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Gyere a szobámba az FNM-ben. Kód: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Nincs szoba ezzel a kóddal.';
+
+  @override
+  String get onlineRoomFull => 'A szoba megtelt.';
+
+  @override
+  String get onlineAlreadyStarted => 'Ez a szoba már elindult.';
+
+  @override
+  String get onlineRoomOlder => 'Ez a szoba a játék másik verzióját használja.';
+
+  @override
+  String get onlineTeamTaken => 'Ez a csapat már másé.';
+
+  @override
+  String get onlineNoPlayer => 'Nincs játékos ezzel a becenévvel.';
+
+  @override
+  String get onlineAlreadyIn => 'Ez a játékos már a szobában van.';
+
+  @override
+  String get onlineNoInvite => 'Ez a meghívó már nem érvényes.';
+
+  @override
+  String get onlineYourTurn => 'Te jössz';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Most jön: $player';
+  }
+
+  @override
+  String get onlineSending => 'Eredmény küldése';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count / $size játékos';
+  }
+
+  @override
+  String get onlineTeams => 'Csapatok';
+
+  @override
+  String get onlineTeamsOwn => 'Saját választás';
+
+  @override
+  String get onlineTeamsRandom => 'Véletlen';
+
+  @override
+  String get onlineTurnLimit => 'Időkorlát körönként';
+
+  @override
+  String get onlineNoLimit => 'Nincs';
+
+  @override
+  String get onlineExpiry => 'Ha lejár az idő';
+
+  @override
+  String get onlineExpiryAssistant => 'A segéd játszik';
+
+  @override
+  String get onlineExpiryForfeit => '0:3-as vereség';
+
+  @override
+  String get onlineDatabase => 'Adatbázis';
+
+  @override
+  String get onlineHost => 'Házigazda';
+
+  @override
+  String get onlinePickTeam => 'Válassz csapatot';
+
+  @override
+  String get onlineChoosing => 'Csapatot választ';
+
+  @override
+  String get onlineInvite => 'Meghívás';
+
+  @override
+  String get onlineInvitePlayer => 'Játékos meghívása';
+
+  @override
+  String get onlineInvited => 'Meghívó elküldve.';
+
+  @override
+  String get onlineDrawTeams => 'Véletlen csapat mindenkinek';
+
+  @override
+  String get onlineRedraw => 'Új sorsolás';
+
+  @override
+  String get onlineTeamsBack => 'Mindenki maga választ';
+
+  @override
+  String get onlineReady => 'Kész vagyok';
+
+  @override
+  String get onlineNotReady => 'Még nem';
+
+  @override
+  String get onlineStart => 'Torna indítása';
+
+  @override
+  String get onlineStartWhenReady =>
+      'A torna akkor indulhat, ha mindenki kész.';
+
+  @override
+  String get onlineEveryoneReady => 'Mindenki kész.';
+
+  @override
+  String get onlineHostStarts => 'Mindenki kész. Várunk a házigazdára.';
+
+  @override
+  String get onlineLeave => 'Kilépés a szobából';
+
+  @override
+  String get onlineLeaveBody =>
+      'A csapatodat a segéd veszi át. Nem térhetsz vissza.';
+
+  @override
+  String get onlineManagers => 'Szövetségi kapitányok';
+
+  @override
+  String get onlineOut => 'Kiesett';
+
+  @override
+  String get onlineLastMatches => 'Legutóbbi meccsek';
+
+  @override
+  String get onlineByAssistant => 'a segéd játszotta';
+
+  @override
+  String get onlineByForfeit => 'lejárt az idő';
+
+  @override
+  String get onlineInvites => 'Meghívók';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Meghívók: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Nincs meghívó.';
+
+  @override
+  String get onlineInvitesWaiting => 'Rád várnak';
+
+  @override
+  String get onlineInvitesSent => 'Elküldött';
+
+  @override
+  String get onlineInvitation => 'Meghívó';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player meghív';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Még érvényes: $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player még nem válaszolt';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Belépés a szobába';
+
+  @override
+  String get onlineWhoPlays => 'Kik játszanak';
+
+  @override
+  String get livePlay => 'Élő játék';
+
+  @override
+  String liveOffer(String player) {
+    return 'A következő meccsed ellenfele $player. Élőben is lejátszhatjátok együtt.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player élő meccsre vár rád';
+  }
+
+  @override
+  String get liveUnderWay => 'Az élő meccs zajlik';
+
+  @override
+  String get liveBack => 'Vissza';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Várakozás: $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'A meccs akkor kezdődik, ha mindketten itt vagytok.';
+
+  @override
+  String get liveGone => 'Ez a meccs már eldőlt.';
+
+  @override
+  String get liveReconnecting => 'Csatlakozás a meccshez';
+
+  @override
+  String get liveLeave => 'Kilépés a meccsből';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player kapcsolata megszakadt. A meccs kis idő múlva így is folytatódik.';
+  }
+
+  @override
+  String get livePauseMine => 'A te szüneted';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player szünetet tart';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Most te is módosíthatod a felállást és a taktikát. Nem kerül szünetedbe.';
+
+  @override
+  String get livePauses => 'Megmaradt szüneteid';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Megmaradt szünetek: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Szünetek élő meccsen';
+
+  @override
+  String get liveKnock => 'Sérülés vagy piros lap';
+
+  @override
+  String get liveGoesOn => 'Utána a meccs magától folytatódik';
+
+  @override
+  String get liveNameTakers => 'Tizenegyesrúgók kiválasztása';
+
+  @override
+  String get liveDone => 'Kész, mehet tovább';
 }

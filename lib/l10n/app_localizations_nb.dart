@@ -3511,7 +3511,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Ingen reklame, ingen mikrotransaksjoner, ikke noe abonnement. Én betaling, oppdateringer inkludert.';
+      'Ingen reklame, ikke noe abonnement. Én betaling, oppdateringer inkludert.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9469,14 +9469,14 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'En hel syklus (kvalifisering, ditt kontinentale mesterskap og Verdensmesterskapet) på to lagringer, alle land i verden, ingenting holdt tilbake. Endeløse sykluser og ubegrensede lagringer er én enkelt betaling, én gang, med oppdateringer inkludert.';
+      'En hel syklus (kvalifisering, ditt kontinentale mesterskap og Verdensmesterskapet) på to lagringer, alle land i verden, ingenting holdt tilbake. Endeløse sykluser og ubegrensede lagringer er én enkelt betaling, én gang, med oppdateringer inkludert. Den samme betalingen åpner også alle kampanjer, alle klassiske turneringer og flerspiller.';
 
   @override
   String get settingsUnlockedTitle => 'Låst opp';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endeløse sykluser, ubegrensede lagringer, oppdateringer inkludert. Takk.';
+      'Endeløse sykluser, ubegrensede lagringer, alle kampanjer, alle klassiske turneringer, flerspiller, oppdateringer inkludert. Takk.';
 
   @override
   String get settingsFromDeveloperTitle => 'Fra utvikleren';
@@ -19990,6 +19990,10 @@ class AppLocalizationsNb extends AppLocalizations {
       'Hver karrieresyklus etter den gratis, så lenge du har lyst til å fortsette.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Flerspiller: opptil 4 trenere i et rom, som spiller etter tur, i opptil 5 rom samtidig. Alle i rommet trenger Unlimited.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Alle kampanjer, også de med Unlimited, fra den første briefingen til den endelige dommen.';
 
@@ -25175,4 +25179,461 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Spill alene';
+
+  @override
+  String get onlineOffline => 'Du er frakoblet';
+
+  @override
+  String get onlineOfflineNote => 'Sjekk internettforbindelsen og prøv igjen.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Serveren er under vedlikehold. Prøv igjen senere.';
+
+  @override
+  String get onlineUpdate => 'Oppdater spillet';
+
+  @override
+  String get onlineUpdateNote => 'Nettspill krever den nyeste versjonen.';
+
+  @override
+  String get onlineErrorNote => 'Noe gikk galt. Prøv igjen.';
+
+  @override
+  String get onlineNickname => 'Kallenavn';
+
+  @override
+  String get onlineNicknameHint => '3 til 16 tegn';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Bruk bokstaver, tall, mellomrom, punktum, bindestreker og understreker.';
+
+  @override
+  String get onlineNicknameRefused => 'Dette navnet kan ikke brukes.';
+
+  @override
+  String get onlineNicknameTaken => 'Dette kallenavnet er opptatt.';
+
+  @override
+  String get onlineNicknameFree => 'Dette kallenavnet er ledig.';
+
+  @override
+  String get onlineFlag => 'Flagg';
+
+  @override
+  String get onlineFlagPick => 'Velg et flagg';
+
+  @override
+  String get onlineFlagNote => 'Flagget avgjør ikke hvilke lag du kan trene.';
+
+  @override
+  String get onlineProfileCreate => 'Opprett profil';
+
+  @override
+  String get onlineProfileEdit => 'Rediger profil';
+
+  @override
+  String get onlineProfileSave => 'Lagre profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Ingen e-post og ikke noe passord. Profilen blir på denne enheten.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Andre spillere kjenner deg på kallenavnet og flagget. Du trenger dem for å spille på nett.';
+
+  @override
+  String get onlineProfilePreview => 'Slik ser andre deg';
+
+  @override
+  String get onlineProfileMine => 'Min profil';
+
+  @override
+  String get onlineProfileOther => 'Spillerprofil';
+
+  @override
+  String get onlineProfileDelete => 'Slett profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Fjerner alt fra serveren';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Kallenavnet, resultatene og statistikken din slettes for godt, og du forlater alle rom. Karrierene på denne enheten blir.';
+
+  @override
+  String get onlineDeletedPlayer => 'Slettet spiller';
+
+  @override
+  String onlineSince(String date) {
+    return 'Spiller siden: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Motstandere: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Beste plassering: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Tap';
+
+  @override
+  String get onlineAgainstYou => 'Mot deg';
+
+  @override
+  String get onlineRecordsEmpty => 'Du har ikke møtt en annen spiller ennå.';
+
+  @override
+  String get onlineBlock => 'Blokker';
+
+  @override
+  String get onlineUnblock => 'Opphev blokkering';
+
+  @override
+  String get onlineBlocked => 'Blokkerte spillere';
+
+  @override
+  String get onlineBlockedNote => 'De kan ikke invitere deg';
+
+  @override
+  String get onlineBlockedEmpty => 'Du har ikke blokkert noen.';
+
+  @override
+  String get onlineReport => 'Rapporter';
+
+  @override
+  String get onlineReported => 'Takk, vi ser på det.';
+
+  @override
+  String get onlineReportNickname => 'Støtende kallenavn';
+
+  @override
+  String get onlineReportDatabase => 'Støtende database';
+
+  @override
+  String get onlineReportBehaviour => 'Urettferdig spill';
+
+  @override
+  String get onlineBoard => 'Toppliste';
+
+  @override
+  String get onlineBoardMates => 'Mine motstandere';
+
+  @override
+  String get onlineBoardEmpty => 'Ingen har et resultat ennå.';
+
+  @override
+  String get onlineBoardTies =>
+      'Ved poenglikhet teller færre spilte kamper, deretter det tidligste resultatet.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Spillere: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours t';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klassisk turnering';
+
+  @override
+  String get onlineRooms => 'Rom';
+
+  @override
+  String get onlineRoomsEmpty => 'Du er ikke i noe annet rom.';
+
+  @override
+  String get onlineRoomsFull => 'Du er allerede i 5 rom.';
+
+  @override
+  String get onlineRoomNew => 'Nytt rom';
+
+  @override
+  String get onlineRoomCreate => 'Opprett rom';
+
+  @override
+  String get onlineRoomCode => 'Romkode';
+
+  @override
+  String get onlineRoomOver => 'Ferdig';
+
+  @override
+  String get onlineEnterCode => 'Skriv inn kode';
+
+  @override
+  String get onlineJoin => 'Bli med';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Bli med i rommet mitt i FNM. Kode: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Det finnes ikke noe rom med denne koden.';
+
+  @override
+  String get onlineRoomFull => 'Rommet er fullt.';
+
+  @override
+  String get onlineAlreadyStarted => 'Dette rommet har allerede startet.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Dette rommet bruker en annen versjon av spillet.';
+
+  @override
+  String get onlineTeamTaken => 'En annen spiller har dette laget.';
+
+  @override
+  String get onlineNoPlayer =>
+      'Det finnes ingen spiller med dette kallenavnet.';
+
+  @override
+  String get onlineAlreadyIn => 'Spilleren er allerede i rommet.';
+
+  @override
+  String get onlineNoInvite => 'Invitasjonen gjelder ikke lenger.';
+
+  @override
+  String get onlineYourTurn => 'Det er din tur';
+
+  @override
+  String onlinePlaying(String player) {
+    return '$player har turen';
+  }
+
+  @override
+  String get onlineSending => 'Sender resultatet';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count av $size spillere';
+  }
+
+  @override
+  String get onlineTeams => 'Lag';
+
+  @override
+  String get onlineTeamsOwn => 'Eget valg';
+
+  @override
+  String get onlineTeamsRandom => 'Tilfeldige';
+
+  @override
+  String get onlineTurnLimit => 'Tid per tur';
+
+  @override
+  String get onlineNoLimit => 'Ingen grense';
+
+  @override
+  String get onlineExpiry => 'Når tiden går ut';
+
+  @override
+  String get onlineExpiryAssistant => 'Assistenten spiller';
+
+  @override
+  String get onlineExpiryForfeit => 'Tap 0-3';
+
+  @override
+  String get onlineDatabase => 'Database';
+
+  @override
+  String get onlineHost => 'Vert';
+
+  @override
+  String get onlinePickTeam => 'Velg et lag';
+
+  @override
+  String get onlineChoosing => 'Velger et lag';
+
+  @override
+  String get onlineInvite => 'Inviter';
+
+  @override
+  String get onlineInvitePlayer => 'Inviter en spiller';
+
+  @override
+  String get onlineInvited => 'Invitasjon sendt.';
+
+  @override
+  String get onlineDrawTeams => 'Tilfeldige lag til alle';
+
+  @override
+  String get onlineRedraw => 'Trekk på nytt';
+
+  @override
+  String get onlineTeamsBack => 'La alle velge selv';
+
+  @override
+  String get onlineReady => 'Jeg er klar';
+
+  @override
+  String get onlineNotReady => 'Ikke klar ennå';
+
+  @override
+  String get onlineStart => 'Start turneringen';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Turneringen kan starte når alle er klare.';
+
+  @override
+  String get onlineEveryoneReady => 'Alle er klare.';
+
+  @override
+  String get onlineHostStarts => 'Alle er klare. Venter på verten.';
+
+  @override
+  String get onlineLeave => 'Forlat rommet';
+
+  @override
+  String get onlineLeaveBody =>
+      'Assistenten tar over laget ditt. Du kan ikke komme tilbake.';
+
+  @override
+  String get onlineManagers => 'Landslagstrenere';
+
+  @override
+  String get onlineOut => 'Ute';
+
+  @override
+  String get onlineLastMatches => 'Siste kamper';
+
+  @override
+  String get onlineByAssistant => 'spilt av assistenten';
+
+  @override
+  String get onlineByForfeit => 'tiden gikk ut';
+
+  @override
+  String get onlineInvites => 'Invitasjoner';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Invitasjoner: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Ingen invitasjoner.';
+
+  @override
+  String get onlineInvitesWaiting => 'Venter på deg';
+
+  @override
+  String get onlineInvitesSent => 'Sendt';
+
+  @override
+  String get onlineInvitation => 'Invitasjon';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player inviterer deg';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Gjelder i $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player har ikke svart ennå';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Gå inn i rommet';
+
+  @override
+  String get onlineWhoPlays => 'Hvem spiller';
+
+  @override
+  String get livePlay => 'Spill direkte';
+
+  @override
+  String liveOffer(String player) {
+    return 'Din neste kamp er mot $player. Dere kan spille den direkte sammen.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player venter på deg til en direktekamp';
+  }
+
+  @override
+  String get liveUnderWay => 'Direktekampen er i gang';
+
+  @override
+  String get liveBack => 'Gå tilbake';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Venter på $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Kampen starter når dere begge er her.';
+
+  @override
+  String get liveGone => 'Denne kampen er allerede avgjort.';
+
+  @override
+  String get liveReconnecting => 'Kobler til kampen';
+
+  @override
+  String get liveLeave => 'Forlat kampen';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player har mistet forbindelsen. Kampen fortsetter likevel om litt.';
+  }
+
+  @override
+  String get livePauseMine => 'Din pause';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player har pause';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Du kan også endre lag og taktikk nå. Det koster deg ingen pause.';
+
+  @override
+  String get livePauses => 'Dine gjenværende pauser';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauser igjen: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauser i en direktekamp';
+
+  @override
+  String get liveKnock => 'Skade eller rødt kort';
+
+  @override
+  String get liveGoesOn => 'Deretter fortsetter kampen av seg selv';
+
+  @override
+  String get liveNameTakers => 'Velg straffeskyttere';
+
+  @override
+  String get liveDone => 'Ferdig, spill videre';
 }

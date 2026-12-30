@@ -1925,6 +1925,10 @@ class HalfTimePrompt extends StatelessWidget {
     required this.onTactics,
     required this.onContinue,
     required this.maxSubs,
+    this.under,
+    this.tacticsLabel,
+    this.continueLabel,
+    this.canContinue = true,
   });
 
   /// Which interval this is — half time, the break before extra time, or the
@@ -1950,8 +1954,22 @@ class HalfTimePrompt extends StatelessWidget {
   /// rather than every tone in a fixed order.
   final List<TeamTalkTone> options;
   final ValueChanged<TeamTalkTone> onTalk;
-  final VoidCallback onTactics;
+
+  /// Null leaves the button out.
+  final VoidCallback? onTactics;
+
   final VoidCallback onContinue;
+
+  /// Whether the Continue button works; greyed out when not.
+  final bool canContinue;
+
+  /// What a live match against another manager adds under the score: the time
+  /// left and the pauses.
+  final Widget? under;
+
+  /// The two buttons' words, where they are not the usual ones.
+  final String? tacticsLabel;
+  final String? continueLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -1997,12 +2015,16 @@ class HalfTimePrompt extends StatelessWidget {
                 Text(
                   heading,
                   textAlign: TextAlign.center,
-                  style: AppTypography.labelMedium.copyWith(
-                    color: AppColors.primary,
-                    // No tracking: its trailing gap pushes a centred caps
-                    // heading ("PRODLOUŽENÍ · POLOČAS") off the middle.
-                    letterSpacing: 0,
-                  ),
+                  style:
+                      (under == null
+                              ? AppTypography.labelMedium
+                              : AppTypography.plainMedium)
+                          .copyWith(
+                            color: AppColors.primary,
+                            // No tracking: its trailing gap pushes a centred caps
+                            // heading ("PRODLOUŽENÍ · POLOČAS") off the middle.
+                            letterSpacing: 0,
+                          ),
                 ),
                 const SizedBox(height: AppSpacing.xs),
                 // Centred on the dash, not as a block: each side takes an
@@ -2038,61 +2060,70 @@ class HalfTimePrompt extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppTypography.bodySmall.copyWith(color: stateColor),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    l10n.teamTalkHeading,
-                    style: AppTypography.labelSmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                // The only part that scrolls, and only when it must.
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (final tone in options)
-                          _TalkOption(
-                            label: teamTalkLabel(l10n, tone),
-                            blurb: teamTalkBlurb(l10n, tone),
-                            effect: tone.effect,
-                            selected: selectedTalk == tone,
-                            onTap: () => onTalk(tone),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    onPressed: onTactics,
-                    icon: const Icon(Icons.tune, size: 18),
-                    label: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        l10n.matchTacticsWithSubs(subsUsed, maxSubs),
-                        maxLines: 1,
-                        softWrap: false,
+                if (under case final under?) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  under,
+                ],
+                if (options.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      l10n.teamTalkHeading,
+                      style: AppTypography.labelSmall.copyWith(
+                        color: AppColors.onSurfaceVariant,
                       ),
                     ),
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppColors.primary,
-                      side: const BorderSide(color: AppColors.outlineVariant),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  // The only part that scrolls, and only when it must.
+                  Flexible(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final tone in options)
+                            _TalkOption(
+                              label: teamTalkLabel(l10n, tone),
+                              blurb: teamTalkBlurb(l10n, tone),
+                              effect: tone.effect,
+                              selected: selectedTalk == tone,
+                              onTap: () => onTalk(tone),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
-                ),
+                ],
+                if (onTactics != null) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: onTactics,
+                      icon: const Icon(Icons.tune, size: 18),
+                      label: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          tacticsLabel ??
+                              l10n.matchTacticsWithSubs(subsUsed, maxSubs),
+                          maxLines: 1,
+                          softWrap: false,
+                        ),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.outlineVariant),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.sm),
                 PrimaryButton(
-                  label: l10n.matchContinue,
+                  label: continueLabel ?? l10n.matchContinue,
                   icon: Icons.play_arrow_rounded,
                   height: 48,
-                  onPressed: onContinue,
+                  onPressed: canContinue ? onContinue : null,
                 ),
               ],
             ),

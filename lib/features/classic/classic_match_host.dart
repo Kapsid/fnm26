@@ -518,7 +518,9 @@ class _ClassicMatchHostState extends ConsumerState<ClassicMatchHost> {
       _overrides = classicMatchOverrides(
         preview: preview,
         season: ClassicSeasonService(play: play, tournament: t, fixture: f),
-        fullTimeRoute: '${Routes.classicRun}?year=${widget.year}',
+        fullTimeRoute: ref
+            .read(classicHostProvider)
+            .to(Routes.classicRun, widget.year),
         salt: ref.read(classicMatchSaltProvider),
         sessionSpeed: ref.read(matchSpeedProvider),
         occasion: classicOccasionLabel(l, t.edition, f),

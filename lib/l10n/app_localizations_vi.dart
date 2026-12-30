@@ -3475,7 +3475,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Không quảng cáo, không giao dịch vi mô, không đăng ký định kỳ. Một lần thanh toán, đã bao gồm các bản cập nhật.';
+      'Không quảng cáo, không đăng ký định kỳ. Một lần thanh toán, đã bao gồm các bản cập nhật.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9338,14 +9338,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Một chu kỳ trọn vẹn (vòng loại, giải vô địch châu lục của bạn và Giải vô địch thế giới) trên hai bản lưu, mọi quốc gia trên thế giới, không giấu giếm gì. Chu kỳ không giới hạn và bản lưu không giới hạn chỉ là một lần thanh toán duy nhất, đã bao gồm các bản cập nhật.';
+      'Một chu kỳ trọn vẹn (vòng loại, giải vô địch châu lục của bạn và Giải vô địch thế giới) trên hai bản lưu, mọi quốc gia trên thế giới, không giấu giếm gì. Chu kỳ không giới hạn và bản lưu không giới hạn chỉ là một lần thanh toán duy nhất, đã bao gồm các bản cập nhật. Cùng khoản thanh toán đó còn mở mọi chiến dịch, mọi giải đấu kinh điển và chế độ nhiều người chơi.';
 
   @override
   String get settingsUnlockedTitle => 'Đã mở khóa';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Chu kỳ không giới hạn, bản lưu không giới hạn, đã bao gồm các bản cập nhật. Cảm ơn bạn.';
+      'Chu kỳ không giới hạn, bản lưu không giới hạn, mọi chiến dịch, mọi giải đấu kinh điển, chế độ nhiều người chơi, đã bao gồm các bản cập nhật. Cảm ơn bạn.';
 
   @override
   String get settingsFromDeveloperTitle => 'Từ nhà phát triển';
@@ -19842,6 +19842,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mọi chu kỳ sự nghiệp sau chu kỳ miễn phí, chừng nào bạn còn muốn dẫn dắt đội.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Nhiều người chơi: tối đa 4 huấn luyện viên trong một phòng, chơi theo lượt, tối đa 5 phòng cùng lúc. Mọi người trong phòng đều cần Unlimited.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Mọi chiến dịch, kể cả các chiến dịch Unlimited, từ buổi giao nhiệm vụ đầu tiên đến phán quyết cuối cùng.';
 
@@ -25028,4 +25032,459 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Chơi một mình';
+
+  @override
+  String get onlineOffline => 'Bạn đang ngoại tuyến';
+
+  @override
+  String get onlineOfflineNote => 'Kiểm tra kết nối internet rồi thử lại.';
+
+  @override
+  String get onlineMaintenanceNote => 'Máy chủ đang bảo trì. Hãy thử lại sau.';
+
+  @override
+  String get onlineUpdate => 'Cập nhật trò chơi';
+
+  @override
+  String get onlineUpdateNote => 'Chơi trực tuyến cần phiên bản mới nhất.';
+
+  @override
+  String get onlineErrorNote => 'Đã xảy ra lỗi. Hãy thử lại.';
+
+  @override
+  String get onlineNickname => 'Biệt danh';
+
+  @override
+  String get onlineNicknameHint => '3 đến 16 ký tự';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Dùng chữ cái, chữ số, dấu cách, dấu chấm, gạch nối và gạch dưới.';
+
+  @override
+  String get onlineNicknameRefused => 'Không thể dùng tên này.';
+
+  @override
+  String get onlineNicknameTaken => 'Biệt danh này đã có người dùng.';
+
+  @override
+  String get onlineNicknameFree => 'Biệt danh này còn trống.';
+
+  @override
+  String get onlineFlag => 'Lá cờ';
+
+  @override
+  String get onlineFlagPick => 'Chọn lá cờ';
+
+  @override
+  String get onlineFlagNote =>
+      'Lá cờ không quyết định bạn được dẫn dắt đội nào.';
+
+  @override
+  String get onlineProfileCreate => 'Tạo hồ sơ';
+
+  @override
+  String get onlineProfileEdit => 'Sửa hồ sơ';
+
+  @override
+  String get onlineProfileSave => 'Lưu hồ sơ';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Không cần email và mật khẩu. Hồ sơ nằm trên thiết bị này.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Người chơi khác nhận ra bạn qua biệt danh và lá cờ. Bạn cần chúng để chơi trực tuyến.';
+
+  @override
+  String get onlineProfilePreview => 'Người khác thấy bạn như thế này';
+
+  @override
+  String get onlineProfileMine => 'Hồ sơ của tôi';
+
+  @override
+  String get onlineProfileOther => 'Hồ sơ người chơi';
+
+  @override
+  String get onlineProfileDelete => 'Xóa hồ sơ';
+
+  @override
+  String get onlineProfileDeleteNote => 'Xóa mọi thứ khỏi máy chủ';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Biệt danh, kết quả và thành tích đối đầu của bạn sẽ bị xóa vĩnh viễn và bạn sẽ rời mọi phòng. Sự nghiệp trên thiết bị này vẫn còn.';
+
+  @override
+  String get onlineDeletedPlayer => 'Người chơi đã xóa';
+
+  @override
+  String onlineSince(String date) {
+    return 'Chơi từ: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Đối thủ: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Thứ hạng tốt nhất: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Thua';
+
+  @override
+  String get onlineAgainstYou => 'Đối đầu với bạn';
+
+  @override
+  String get onlineRecordsEmpty => 'Bạn chưa đấu với người chơi nào.';
+
+  @override
+  String get onlineBlock => 'Chặn';
+
+  @override
+  String get onlineUnblock => 'Bỏ chặn';
+
+  @override
+  String get onlineBlocked => 'Người chơi bị chặn';
+
+  @override
+  String get onlineBlockedNote => 'Họ không thể mời bạn';
+
+  @override
+  String get onlineBlockedEmpty => 'Bạn chưa chặn ai.';
+
+  @override
+  String get onlineReport => 'Báo cáo';
+
+  @override
+  String get onlineReported => 'Cảm ơn, chúng tôi sẽ xem xét.';
+
+  @override
+  String get onlineReportNickname => 'Biệt danh xúc phạm';
+
+  @override
+  String get onlineReportDatabase => 'Cơ sở dữ liệu xúc phạm';
+
+  @override
+  String get onlineReportBehaviour => 'Chơi không đẹp';
+
+  @override
+  String get onlineBoard => 'Bảng xếp hạng';
+
+  @override
+  String get onlineBoardMates => 'Đối thủ của tôi';
+
+  @override
+  String get onlineBoardEmpty => 'Chưa ai có kết quả.';
+
+  @override
+  String get onlineBoardTies =>
+      'Bằng điểm: ít trận hơn xếp trên, sau đó là kết quả sớm hơn.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Người chơi: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours giờ';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String get onlineClassicCup => 'Giải đấu kinh điển';
+
+  @override
+  String get onlineRooms => 'Phòng';
+
+  @override
+  String get onlineRoomsEmpty => 'Bạn không ở phòng nào khác.';
+
+  @override
+  String get onlineRoomsFull => 'Bạn đã ở trong 5 phòng.';
+
+  @override
+  String get onlineRoomNew => 'Phòng mới';
+
+  @override
+  String get onlineRoomCreate => 'Tạo phòng';
+
+  @override
+  String get onlineRoomCode => 'Mã phòng';
+
+  @override
+  String get onlineRoomOver => 'Đã kết thúc';
+
+  @override
+  String get onlineEnterCode => 'Nhập mã';
+
+  @override
+  String get onlineJoin => 'Tham gia';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Vào phòng của tôi trong FNM nhé. Mã: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Không có phòng nào với mã này.';
+
+  @override
+  String get onlineRoomFull => 'Phòng đã đầy.';
+
+  @override
+  String get onlineAlreadyStarted => 'Phòng này đã bắt đầu.';
+
+  @override
+  String get onlineRoomOlder => 'Phòng này dùng phiên bản khác của trò chơi.';
+
+  @override
+  String get onlineTeamTaken => 'Người chơi khác đã có đội này.';
+
+  @override
+  String get onlineNoPlayer => 'Không có người chơi nào với biệt danh này.';
+
+  @override
+  String get onlineAlreadyIn => 'Người chơi này đã ở trong phòng.';
+
+  @override
+  String get onlineNoInvite => 'Lời mời này không còn hiệu lực.';
+
+  @override
+  String get onlineYourTurn => 'Đến lượt bạn';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Đến lượt $player';
+  }
+
+  @override
+  String get onlineSending => 'Đang gửi kết quả';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count/$size người chơi';
+  }
+
+  @override
+  String get onlineTeams => 'Đội';
+
+  @override
+  String get onlineTeamsOwn => 'Tự chọn';
+
+  @override
+  String get onlineTeamsRandom => 'Ngẫu nhiên';
+
+  @override
+  String get onlineTurnLimit => 'Giới hạn mỗi lượt';
+
+  @override
+  String get onlineNoLimit => 'Không giới hạn';
+
+  @override
+  String get onlineExpiry => 'Khi hết giờ';
+
+  @override
+  String get onlineExpiryAssistant => 'Trợ lý chơi';
+
+  @override
+  String get onlineExpiryForfeit => 'Thua 0-3';
+
+  @override
+  String get onlineDatabase => 'Cơ sở dữ liệu';
+
+  @override
+  String get onlineHost => 'Chủ phòng';
+
+  @override
+  String get onlinePickTeam => 'Chọn một đội';
+
+  @override
+  String get onlineChoosing => 'Đang chọn đội';
+
+  @override
+  String get onlineInvite => 'Mời';
+
+  @override
+  String get onlineInvitePlayer => 'Mời người chơi';
+
+  @override
+  String get onlineInvited => 'Đã gửi lời mời.';
+
+  @override
+  String get onlineDrawTeams => 'Đội ngẫu nhiên cho mọi người';
+
+  @override
+  String get onlineRedraw => 'Bốc thăm lại';
+
+  @override
+  String get onlineTeamsBack => 'Để mọi người tự chọn';
+
+  @override
+  String get onlineReady => 'Tôi đã sẵn sàng';
+
+  @override
+  String get onlineNotReady => 'Chưa sẵn sàng';
+
+  @override
+  String get onlineStart => 'Bắt đầu giải';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Giải có thể bắt đầu khi mọi người đã sẵn sàng.';
+
+  @override
+  String get onlineEveryoneReady => 'Mọi người đã sẵn sàng.';
+
+  @override
+  String get onlineHostStarts => 'Mọi người đã sẵn sàng. Đang chờ chủ phòng.';
+
+  @override
+  String get onlineLeave => 'Rời phòng';
+
+  @override
+  String get onlineLeaveBody =>
+      'Trợ lý sẽ tiếp quản đội của bạn. Bạn không thể quay lại.';
+
+  @override
+  String get onlineManagers => 'Huấn luyện viên';
+
+  @override
+  String get onlineOut => 'Bị loại';
+
+  @override
+  String get onlineLastMatches => 'Các trận gần nhất';
+
+  @override
+  String get onlineByAssistant => 'trợ lý đã chơi';
+
+  @override
+  String get onlineByForfeit => 'hết giờ';
+
+  @override
+  String get onlineInvites => 'Lời mời';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Lời mời: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Không có lời mời.';
+
+  @override
+  String get onlineInvitesWaiting => 'Đang chờ bạn';
+
+  @override
+  String get onlineInvitesSent => 'Đã gửi';
+
+  @override
+  String get onlineInvitation => 'Lời mời';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player mời bạn';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Còn hiệu lực $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player chưa trả lời';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Vào phòng';
+
+  @override
+  String get onlineWhoPlays => 'Ai chơi';
+
+  @override
+  String get livePlay => 'Chơi trực tiếp';
+
+  @override
+  String liveOffer(String player) {
+    return 'Trận tới bạn gặp $player. Hai bạn có thể cùng chơi trực tiếp.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player đang chờ bạn chơi trực tiếp';
+  }
+
+  @override
+  String get liveUnderWay => 'Trận trực tiếp đang diễn ra';
+
+  @override
+  String get liveBack => 'Quay lại';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Đang chờ $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Trận đấu bắt đầu khi cả hai cùng có mặt.';
+
+  @override
+  String get liveGone => 'Trận này đã có kết quả.';
+
+  @override
+  String get liveReconnecting => 'Đang kết nối với trận đấu';
+
+  @override
+  String get liveLeave => 'Rời trận đấu';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player bị mất kết nối. Lát nữa trận đấu vẫn sẽ tiếp tục.';
+  }
+
+  @override
+  String get livePauseMine => 'Lượt tạm dừng của bạn';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player đang tạm dừng';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Bạn cũng có thể đổi đội hình và chiến thuật lúc này. Bạn không mất lượt tạm dừng.';
+
+  @override
+  String get livePauses => 'Lượt tạm dừng còn lại của bạn';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Lượt tạm dừng còn lại: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Tạm dừng trong trận trực tiếp';
+
+  @override
+  String get liveKnock => 'Chấn thương hoặc thẻ đỏ';
+
+  @override
+  String get liveGoesOn => 'Sau đó trận đấu tự tiếp tục';
+
+  @override
+  String get liveNameTakers => 'Chọn người đá luân lưu';
+
+  @override
+  String get liveDone => 'Xong, chơi tiếp';
 }

@@ -105,6 +105,17 @@ const Map<String, String> _outOfSaveParents = {
   Routes.monthly: Routes.home,
   Routes.monthlyChallenge: Routes.home,
   Routes.multiplayer: Routes.home,
+  Routes.onlineMe: Routes.multiplayer,
+  Routes.onlineProfileEdit: Routes.onlineMe,
+  Routes.onlineRecords: Routes.onlineMe,
+  Routes.onlinePlayer: Routes.onlineRecords,
+  Routes.onlineBlocked: Routes.onlineMe,
+  Routes.monthlyBoard: Routes.monthlyChallenge,
+  Routes.roomNew: Routes.multiplayer,
+  Routes.room: Routes.multiplayer,
+  Routes.roomTable: Routes.multiplayer,
+  Routes.roomInvites: Routes.multiplayer,
+  Routes.roomInvite: Routes.roomInvites,
 };
 
 /// Where system back goes from [uri] when the navigator has nothing to pop.
@@ -115,6 +126,10 @@ BackAction systemBackAction(Uri uri) {
 
   final careerId = uri.queryParameters['careerId'];
   if (careerId == null) {
+    // A cup played in a room belongs to the rooms, not to the home screen.
+    if (uri.queryParameters.containsKey('room')) {
+      return const GoBackTo(Routes.multiplayer);
+    }
     return GoBackTo(_outOfSaveParents[path] ?? Routes.home);
   }
   // The hub's own arrow leaves the save for the home screen.

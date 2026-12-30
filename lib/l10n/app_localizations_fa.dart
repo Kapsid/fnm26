@@ -3515,7 +3515,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'بدون تبلیغ، بدون خرید درون‌برنامه‌ای، بدون اشتراک. یک پرداخت، همراه با به‌روزرسانی‌ها.';
+      'بدون تبلیغ، بدون اشتراک. یک پرداخت، همراه با به‌روزرسانی‌ها.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9477,14 +9477,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'یک دوره کامل (مقدماتی، قهرمانی قاره‌تان و قهرمانی جهان) روی دو ذخیره، همه کشورهای جهان، بدون هیچ محدودیتی. دوره‌های بی‌پایان و ذخیره‌های نامحدود با یک پرداخت یکباره، همراه با به‌روزرسانی‌ها.';
+      'یک دوره کامل (مقدماتی، قهرمانی قاره‌تان و قهرمانی جهان) روی دو ذخیره، همه کشورهای جهان، بدون هیچ محدودیتی. دوره‌های بی‌پایان و ذخیره‌های نامحدود با یک پرداخت یکباره، همراه با به‌روزرسانی‌ها. همین پرداخت همه ماموریت‌ها، همه جام‌های کلاسیک و بازی چندنفره را هم باز می‌کند.';
 
   @override
   String get settingsUnlockedTitle => 'باز شده';
 
   @override
   String get settingsUnlockedBlurb =>
-      'دوره‌های بی‌پایان، ذخیره‌های نامحدود، همراه با به‌روزرسانی‌ها. ممنونیم.';
+      'دوره‌های بی‌پایان، ذخیره‌های نامحدود، همه ماموریت‌ها، همه جام‌های کلاسیک، بازی چندنفره، همراه با به‌روزرسانی‌ها. ممنونیم.';
 
   @override
   String get settingsFromDeveloperTitle => 'از طرف سازنده';
@@ -19980,6 +19980,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'همه دوره‌های دوران مربیگری پس از دوره رایگان، تا هر وقت که بخواهید مربیگری کنید.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'چندنفره: تا ۴ مربی در یک اتاق که نوبتی بازی می‌کنند، در حداکثر ۵ اتاق هم‌زمان. همه افراد اتاق به نسخه نامحدود نیاز دارند.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'همه ماموریت‌ها، از جمله ماموریت‌های نسخه نامحدود، از اولین شرح تا حکم نهایی.';
 
@@ -25155,4 +25159,460 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'تک‌نفره بازی کنید';
+
+  @override
+  String get onlineOffline => 'اتصال برقرار نیست';
+
+  @override
+  String get onlineOfflineNote =>
+      'اتصال اینترنت خود را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'سرور در حال تعمیر است. بعداً دوباره تلاش کنید.';
+
+  @override
+  String get onlineUpdate => 'بازی را به‌روز کنید';
+
+  @override
+  String get onlineUpdateNote => 'بازی آنلاین به آخرین نسخه نیاز دارد.';
+
+  @override
+  String get onlineErrorNote => 'مشکلی پیش آمد. دوباره تلاش کنید.';
+
+  @override
+  String get onlineNickname => 'نام مستعار';
+
+  @override
+  String get onlineNicknameHint => '۳ تا ۱۶ نویسه';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'از حروف، اعداد، فاصله، نقطه، خط تیره و زیرخط استفاده کنید.';
+
+  @override
+  String get onlineNicknameRefused => 'از این نام نمی‌توان استفاده کرد.';
+
+  @override
+  String get onlineNicknameTaken => 'این نام مستعار گرفته شده است.';
+
+  @override
+  String get onlineNicknameFree => 'این نام مستعار آزاد است.';
+
+  @override
+  String get onlineFlag => 'پرچم';
+
+  @override
+  String get onlineFlagPick => 'انتخاب پرچم';
+
+  @override
+  String get onlineFlagNote =>
+      'پرچم تعیین نمی‌کند هدایت کدام تیم‌ها را می‌توانید بر عهده بگیرید.';
+
+  @override
+  String get onlineProfileCreate => 'ساخت نمایه';
+
+  @override
+  String get onlineProfileEdit => 'ویرایش نمایه';
+
+  @override
+  String get onlineProfileSave => 'ذخیره نمایه';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'بدون ایمیل و رمز عبور. نمایه روی همین دستگاه می‌ماند.';
+
+  @override
+  String get onlineProfileWhy =>
+      'بازیکنان دیگر شما را با نام مستعار و پرچم می‌شناسند. برای بازی آنلاین به آن‌ها نیاز دارید.';
+
+  @override
+  String get onlineProfilePreview => 'دیگران شما را این‌گونه می‌بینند';
+
+  @override
+  String get onlineProfileMine => 'نمایه من';
+
+  @override
+  String get onlineProfileOther => 'نمایه بازیکن';
+
+  @override
+  String get onlineProfileDelete => 'حذف نمایه';
+
+  @override
+  String get onlineProfileDeleteNote => 'همه چیز را از سرور پاک می‌کند';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'نام مستعار، نتایج و سوابق شما برای همیشه پاک می‌شود و از همه اتاق‌ها خارج می‌شوید. دوران‌های کاری روی این دستگاه می‌ماند.';
+
+  @override
+  String get onlineDeletedPlayer => 'بازیکن حذف‌شده';
+
+  @override
+  String onlineSince(String date) {
+    return 'بازی از: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'حریفان: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'بهترین رتبه: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'باخت‌ها';
+
+  @override
+  String get onlineAgainstYou => 'در برابر شما';
+
+  @override
+  String get onlineRecordsEmpty => 'هنوز با بازیکن دیگری بازی نکرده‌اید.';
+
+  @override
+  String get onlineBlock => 'مسدود کردن';
+
+  @override
+  String get onlineUnblock => 'رفع مسدودی';
+
+  @override
+  String get onlineBlocked => 'بازیکنان مسدود';
+
+  @override
+  String get onlineBlockedNote => 'نمی‌توانند شما را دعوت کنند';
+
+  @override
+  String get onlineBlockedEmpty => 'کسی را مسدود نکرده‌اید.';
+
+  @override
+  String get onlineReport => 'گزارش';
+
+  @override
+  String get onlineReported => 'متشکریم، بررسی می‌کنیم.';
+
+  @override
+  String get onlineReportNickname => 'نام مستعار توهین‌آمیز';
+
+  @override
+  String get onlineReportDatabase => 'پایگاه داده توهین‌آمیز';
+
+  @override
+  String get onlineReportBehaviour => 'بازی ناجوانمردانه';
+
+  @override
+  String get onlineBoard => 'جدول برترین‌ها';
+
+  @override
+  String get onlineBoardMates => 'حریفان من';
+
+  @override
+  String get onlineBoardEmpty => 'هنوز کسی نتیجه‌ای ندارد.';
+
+  @override
+  String get onlineBoardTies =>
+      'در امتیاز برابر، بازی کمتر و سپس نتیجه زودتر ملاک است.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'بازیکنان: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours ساعت';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes دقیقه';
+  }
+
+  @override
+  String get onlineClassicCup => 'جام کلاسیک';
+
+  @override
+  String get onlineRooms => 'اتاق‌ها';
+
+  @override
+  String get onlineRoomsEmpty => 'در اتاق دیگری نیستید.';
+
+  @override
+  String get onlineRoomsFull => 'هم‌اکنون در ۵ اتاق هستید.';
+
+  @override
+  String get onlineRoomNew => 'اتاق جدید';
+
+  @override
+  String get onlineRoomCreate => 'ساخت اتاق';
+
+  @override
+  String get onlineRoomCode => 'کد اتاق';
+
+  @override
+  String get onlineRoomOver => 'پایان‌یافته';
+
+  @override
+  String get onlineEnterCode => 'وارد کردن کد';
+
+  @override
+  String get onlineJoin => 'پیوستن';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'در FNM به اتاق من بیا. کد: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'اتاقی با این کد وجود ندارد.';
+
+  @override
+  String get onlineRoomFull => 'اتاق پر است.';
+
+  @override
+  String get onlineAlreadyStarted => 'این اتاق شروع شده است.';
+
+  @override
+  String get onlineRoomOlder => 'این اتاق با نسخه دیگری از بازی کار می‌کند.';
+
+  @override
+  String get onlineTeamTaken => 'این تیم را بازیکن دیگری دارد.';
+
+  @override
+  String get onlineNoPlayer => 'بازیکنی با این نام مستعار وجود ندارد.';
+
+  @override
+  String get onlineAlreadyIn => 'این بازیکن در اتاق است.';
+
+  @override
+  String get onlineNoInvite => 'این دعوت دیگر معتبر نیست.';
+
+  @override
+  String get onlineYourTurn => 'نوبت شماست';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'نوبت $player است';
+  }
+
+  @override
+  String get onlineSending => 'در حال ارسال نتیجه';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count از $size بازیکن';
+  }
+
+  @override
+  String get onlineTeams => 'تیم‌ها';
+
+  @override
+  String get onlineTeamsOwn => 'انتخاب آزاد';
+
+  @override
+  String get onlineTeamsRandom => 'تصادفی';
+
+  @override
+  String get onlineTurnLimit => 'مهلت هر نوبت';
+
+  @override
+  String get onlineNoLimit => 'بدون محدودیت';
+
+  @override
+  String get onlineExpiry => 'وقتی زمان تمام شود';
+
+  @override
+  String get onlineExpiryAssistant => 'دستیار بازی می‌کند';
+
+  @override
+  String get onlineExpiryForfeit => 'باخت ۰:۳';
+
+  @override
+  String get onlineDatabase => 'پایگاه داده';
+
+  @override
+  String get onlineHost => 'میزبان';
+
+  @override
+  String get onlinePickTeam => 'یک تیم انتخاب کنید';
+
+  @override
+  String get onlineChoosing => 'در حال انتخاب تیم';
+
+  @override
+  String get onlineInvite => 'دعوت';
+
+  @override
+  String get onlineInvitePlayer => 'دعوت از بازیکن';
+
+  @override
+  String get onlineInvited => 'دعوت فرستاده شد.';
+
+  @override
+  String get onlineDrawTeams => 'تیم تصادفی برای همه';
+
+  @override
+  String get onlineRedraw => 'قرعه‌کشی دوباره';
+
+  @override
+  String get onlineTeamsBack => 'هر کس خودش انتخاب کند';
+
+  @override
+  String get onlineReady => 'آماده‌ام';
+
+  @override
+  String get onlineNotReady => 'هنوز نه';
+
+  @override
+  String get onlineStart => 'شروع جام';
+
+  @override
+  String get onlineStartWhenReady => 'جام وقتی شروع می‌شود که همه آماده باشند.';
+
+  @override
+  String get onlineEveryoneReady => 'همه آماده‌اند.';
+
+  @override
+  String get onlineHostStarts => 'همه آماده‌اند. در انتظار میزبان.';
+
+  @override
+  String get onlineLeave => 'ترک اتاق';
+
+  @override
+  String get onlineLeaveBody =>
+      'دستیار تیم شما را بر عهده می‌گیرد. نمی‌توانید برگردید.';
+
+  @override
+  String get onlineManagers => 'سرمربیان';
+
+  @override
+  String get onlineOut => 'حذف‌شده';
+
+  @override
+  String get onlineLastMatches => 'آخرین بازی‌ها';
+
+  @override
+  String get onlineByAssistant => 'دستیار بازی کرد';
+
+  @override
+  String get onlineByForfeit => 'زمان تمام شد';
+
+  @override
+  String get onlineInvites => 'دعوت‌ها';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'دعوت‌ها: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'دعوتی نیست.';
+
+  @override
+  String get onlineInvitesWaiting => 'در انتظار شما';
+
+  @override
+  String get onlineInvitesSent => 'فرستاده‌شده';
+
+  @override
+  String get onlineInvitation => 'دعوت';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player شما را دعوت می‌کند';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'معتبر تا $time دیگر';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player هنوز پاسخ نداده است';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'ورود به اتاق';
+
+  @override
+  String get onlineWhoPlays => 'چه کسانی بازی می‌کنند';
+
+  @override
+  String get livePlay => 'بازی زنده';
+
+  @override
+  String liveOffer(String player) {
+    return 'بازی بعدی شما با $player است. می‌توانید آن را زنده با هم بازی کنید.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player برای بازی زنده منتظر شماست';
+  }
+
+  @override
+  String get liveUnderWay => 'بازی زنده در جریان است';
+
+  @override
+  String get liveBack => 'بازگشت';
+
+  @override
+  String liveWaiting(String player) {
+    return 'در انتظار $player';
+  }
+
+  @override
+  String get liveWaitNote => 'بازی وقتی شروع می‌شود که هر دو اینجا باشید.';
+
+  @override
+  String get liveGone => 'نتیجهٔ این بازی مشخص شده است.';
+
+  @override
+  String get liveReconnecting => 'در حال اتصال به بازی';
+
+  @override
+  String get liveLeave => 'ترک بازی';
+
+  @override
+  String liveRivalAway(String player) {
+    return 'ارتباط $player قطع شد. بازی به‌زودی با این حال ادامه می‌یابد.';
+  }
+
+  @override
+  String get livePauseMine => 'توقف شما';
+
+  @override
+  String livePauseRival(String player) {
+    return 'توقف $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'شما هم اکنون می‌توانید ترکیب و تاکتیک را تغییر دهید. از توقف‌های شما کم نمی‌شود.';
+
+  @override
+  String get livePauses => 'توقف‌های باقی‌ماندهٔ شما';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'توقف‌های باقی‌مانده: $count';
+  }
+
+  @override
+  String get livePausesRule => 'توقف در بازی زنده';
+
+  @override
+  String get liveKnock => 'مصدومیت یا کارت قرمز';
+
+  @override
+  String get liveGoesOn => 'سپس بازی خودبه‌خود ادامه می‌یابد';
+
+  @override
+  String get liveNameTakers => 'انتخاب پنالتی‌زن‌ها';
+
+  @override
+  String get liveDone => 'تمام، ادامهٔ بازی';
 }

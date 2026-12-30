@@ -25,6 +25,7 @@ import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/monthly/monthly_record_store.dart';
 import 'package:fnm/features/monthly/monthly_ui.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
+import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -39,6 +40,7 @@ class MonthlyChallengeScreen extends ConsumerStatefulWidget {
 
   static const Key playKey = Key('monthly.play');
   static const Key abandonKey = Key('monthly.abandon');
+  static const Key boardKey = Key('monthly.board');
   static const Key playedKey = Key('monthly.played');
   static const Key scoreKey = Key('monthly.score');
 
@@ -149,6 +151,18 @@ class _MonthlyChallengeScreenState
                             const SizedBox(height: AppSpacing.md),
                             _result(l, record),
                           ],
+                          const SizedBox(height: AppSpacing.md),
+                          OnlineRows(
+                            rows: [
+                              OnlineRow(
+                                key: MonthlyChallengeScreen.boardKey,
+                                title: l.onlineBoard,
+                                onTap: () => context.go(
+                                  '${Routes.monthlyBoard}?id=${_c.id}',
+                                ),
+                              ),
+                            ],
+                          ),
                           const SizedBox(height: AppSpacing.md),
                         ],
                       ),
