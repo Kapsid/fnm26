@@ -320,6 +320,25 @@ abstract final class DormantNations {
     secondaryColor: '#4F86C6',
   );
 
+  /// Monaco, the twelfth: a sovereign state that is no member of the world
+  /// body, so no ordinary world has it. The next free id after Bali. In its
+  /// campaign's world it takes Andorra's place, as the Isle of Man does in
+  /// its own: one Alpine micro-state for another, so Europe's qualifying
+  /// keeps its shape. Its own men are a little better than Luxembourg's (see
+  /// `monacoAttributeFactor`), and it starts 100th. Red and white, its
+  /// flag's.
+  static const int monacoId = 228;
+
+  static const Nation monaco = Nation(
+    id: monacoId,
+    name: 'Monaco',
+    code: 'MON',
+    confederation: Confederation.europe,
+    ranking: 100,
+    primaryColor: '#CE1126',
+    secondaryColor: '#FFFFFF',
+  );
+
   static const List<Nation> all = [
     greenland,
     zanzibar,
@@ -333,6 +352,7 @@ abstract final class DormantNations {
     ...associateNations,
     kiribati,
     bali,
+    monaco,
   ];
 
   static const Set<int> ids = {
@@ -348,6 +368,7 @@ abstract final class DormantNations {
     ...associateNationIds,
     kiribatiId,
     baliId,
+    monacoId,
   };
 
   /// Dormant nations that join a world without standing in for anyone: the
@@ -376,6 +397,7 @@ abstract final class DormantNations {
     texasId: 66, // Anguilla
     vaticanId: 2, // Andorra, as for the Isle of Man
     siberiaId: 164, // Guam
+    monacoId: 2, // Andorra, as for the Isle of Man
   };
 
   /// The nation a dormant nation stood in for before it was moved to its

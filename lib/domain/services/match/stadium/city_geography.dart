@@ -474,6 +474,16 @@ abstract final class CityGeography {
       'Domagnano': '-',
       'Fiorentino': '-',
     },
+    // Monaco (dormant): the sea on one side, the Alps' last slopes on the
+    // other.
+    'MON': {
+      'Fontvieille': 'cm',
+      'Monaco-Ville': 'co',
+      'La Condamine': 'cm',
+      'Larvotto': 'cm',
+      'Moneghetti': 'cm',
+      'Saint-Roman': 'cm',
+    },
     'VAT': {
       'Vatican City': 'o',
       'Rome': 'ro',

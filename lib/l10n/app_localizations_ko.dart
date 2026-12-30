@@ -24467,4 +24467,107 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioPressNewYear => 'New Year';
+
+  @override
+  String get campaignCentenaryTitle => 'The Centenary';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, a hundred years after the first World Championship, for one cycle';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Reach the quarter-final of the centenary World Championship';
+
+  @override
+  String get campaignStars1Centenary => 'Reach the quarter-final';
+
+  @override
+  String get campaignStars2Centenary => 'Reach the final';
+
+  @override
+  String get campaignStars3Centenary => 'Win the World Championship';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'The centenary passed without its party. 1930 remains the story they tell in Montevideo.';
+
+  @override
+  String get campaignMonacoTitle => 'Stars of the Principality';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.';
+
+  @override
+  String get campaignMonacoGoal => 'Qualify for a European Championship';
+
+  @override
+  String get campaignStars1Monaco => 'Qualify for a European Championship';
+
+  @override
+  String get campaignStars2Monaco => 'Qualify for a World Championship';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Win the European or the World Championship';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Home Only';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazil, with players from the Brazilian league only, for two cycles';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Reach a World Championship semi-final';
+
+  @override
+  String get campaignStars1HomeOnly => 'Reach a World Championship semi-final';
+
+  @override
+  String get campaignStars2HomeOnly => 'Win the World Championship';
+
+  @override
+  String get campaignStars3HomeOnly => 'And win the South America Cup';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Nobody asks for the men in Europe any more. The league at home was enough.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'The federation has quietly dropped the rule, and the phones in Europe are ringing again.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.';
 }

@@ -192,6 +192,12 @@ abstract final class NationIdentity {
     // Vatican City, a dormant nation: the smallest of the minnows, which
     // can only keep the ball out and pray.
     'VAT': (nickname: null, style: NationStyle.defensive, pedigree: 5),
+    // Monaco, a dormant nation: the Rock its old town stands on.
+    'MON': (
+      nickname: 'The Rock',
+      style: NationStyle.balanced,
+      pedigree: 4,
+    ),
     // Zanzibar, a dormant nation (see DormantNations).
     'ZAN': (
       nickname: 'Zanzibar Heroes',

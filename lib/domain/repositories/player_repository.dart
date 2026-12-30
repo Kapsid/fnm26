@@ -234,6 +234,11 @@ abstract interface class PlayerRepository {
   /// say so.
   Future<int?> selectionAgeCap(int? careerId, int nationId);
 
+  /// The league [careerId] holds [nationId]'s selection to, as its country's
+  /// lower-case code (see `SelectionHomeLeague`), or null for no such rule
+  /// (every ordinary career). Read as [selectionAgeCap] is.
+  Future<String?> selectionHomeLeague(int? careerId, int nationId);
+
   /// [internationalRetirements] grouped by the nation each player retired
   /// from (0 for a marker that names none), then by player id.
   Future<Map<int, Map<int, IntlRetirement>>> internationalRetirementsByNation(

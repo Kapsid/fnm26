@@ -959,6 +959,29 @@ const Set<String> realBaliNames = {
   'Putu Antara',
 };
 
+/// Real people whose names no Monaco player may be given: Monegasque
+/// politicians, writers and athletes the pools could spell. The ruling
+/// house's surname is not in the pools at all (see [guardedNamesByNation]).
+const Set<String> realMonacoNames = {
+  'Louis Notari',
+  'Louis Aureglia',
+  'Fabrice Notari',
+  'Philippe Blanchy',
+  'Jean Médecin',
+  'Jacques Médecin',
+  'Michel Pastorelli',
+  'Julien Boscagli',
+  'Olivier Boscagli',
+  'Franck Biancheri',
+  'Charles Campana',
+  'Albert Lanteri',
+  'Enzo Marchisio',
+  'Lucas Tardieu',
+  'Hugo Gastaud',
+  'Marcel Tardieu',
+  'Marc Barral',
+};
+
 /// The real-name guard per nation, applied by the namer only to dormant
 /// nations (see `DormantNations`): widening it to an ordinary nation would
 /// rename players in that nation's existing saves.
@@ -980,6 +1003,7 @@ const Map<int, Set<String>> guardedNamesByNation = {
   225: realBonaireNames,
   226: realKiribatiNames,
   227: realBaliNames,
+  228: realMonacoNames,
 };
 
 /// The extra real-name guard per nation for careers on the full pools (see

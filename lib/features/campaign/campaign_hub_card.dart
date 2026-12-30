@@ -156,6 +156,7 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
         goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
         goal == CampaignGoal.regionalThenWorldThenContinental ||
+        goal == CampaignGoal.worldSemiThenTitleThenDouble ||
         goal == CampaignGoal.titleTreble ||
         goal == CampaignGoal.doubleCrown ||
         goal == CampaignGoal.longHaul;
@@ -165,7 +166,9 @@ class _CampaignHubCardState extends ConsumerState<CampaignHubCard> {
         goal == CampaignGoal.beatRivalsThenContinental ||
         goal == CampaignGoal.firstWinThenContinentalThenKnockout;
     // A host's World Championship is the whole of its goal: its one line.
-    final host = goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi;
+    final host =
+        goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
+        goal == CampaignGoal.worldQuarterThenFinalThenTitle;
     final cups = perCycle ? _cupTexts(l, progress) : const <String>[];
     final worlds = titles || host ? _worldTexts(l, progress) : const <String>[];
     // The Nations Cup comes between the two championships of the cycle.

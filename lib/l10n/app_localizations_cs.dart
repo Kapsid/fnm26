@@ -25688,4 +25688,106 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get studioPressNewYear => 'Nový rok';
+
+  @override
+  String get campaignCentenaryTitle => 'Sto let';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay sto let po prvním mistrovství světa, na jeden cyklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'V roce 1930 Uruguay uspořádalo první mistrovství světa a vyhrálo ho. O sto let později hostí turnaj Španělsko, Portugalsko a Maroko a místo Uruguayi nikdo nedaruje: musíte si ho vybojovat v kvalifikaci. Když se to povede, odehrajete první zápas závěrečného turnaje doma, v Montevideu. Tři miliony lidí, slavná minulost a jedno léto na to, připsat k ní další kapitolu.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Dojít do čtvrtfinále jubilejního mistrovství světa';
+
+  @override
+  String get campaignStars1Centenary => 'Dostat se do čtvrtfinále';
+
+  @override
+  String get campaignStars2Centenary => 'Dostat se do finále';
+
+  @override
+  String get campaignStars3Centenary => 'Vyhrát mistrovství světa';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'V Montevideu budou tohle léto vyprávět hned vedle roku 1930. Na novou kapitolu se čekalo sto let.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Výročí uteklo bez oslavy. V Montevideu se dál vypráví o roce 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Hvězdy knížectví';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako zaujímá místo Andorry v Evropě se šesti hvězdami místního klubu, na pět cyklů';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dva kilometry čtvereční mezi Alpami a mořem, slavný přístav a velký klub, ale nikdy místo v evropském fotbale. Teď Monako zaujalo místo Andorry a začíná na 100. místě žebříčku. Klub udělal, co mohl: šest jeho hvězd přijalo monacký pas a obléká červenobílý dres. Zbytek kádru tvoří místní hráči zhruba na úrovni Lucemburska. Dohromady je to průměrný tým s pár hvězdami, a hvězdy nebudou mladé věčně. Pět cyklů na postup na mistrovství Evropy, pak na mistrovství světa a na vítězství na jednom z nich.';
+
+  @override
+  String get campaignMonacoGoal => 'Postoupit na mistrovství Evropy';
+
+  @override
+  String get campaignStars1Monaco => 'Postoupit na mistrovství Evropy';
+
+  @override
+  String get campaignStars2Monaco => 'Postoupit na mistrovství světa';
+
+  @override
+  String get campaignStars3Monaco => 'Vyhrát mistrovství Evropy nebo světa';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Jachty v přístavu troubily celou noc. Nejmenší host u stolu zůstal až do večeře.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Hvězdy se vrátily do klubu a přístav ztichl. Skála ale stojí dál a čeká na dalšího.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Jen z domova';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazílie jen s hráči z brazilské ligy, na dva cykly';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Svaz má dost reprezentace, která se schází na letišti. Ode dneška smí žlutý dres obléct jen ten, kdo hraje v Brazílii. Slavná jména z Evropy končí, pokud se nevrátí domů, a místo nich nastupují kluci, o kterých svět nikdy neslyšel. A hlídejte i přestupy: kdo podepíše v zahraničí, z kádru vypadne. Dva cykly na to, ukázat, že domácí liga stačí.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Dojít do semifinále mistrovství světa';
+
+  @override
+  String get campaignStars1HomeOnly => 'Dojít do semifinále mistrovství světa';
+
+  @override
+  String get campaignStars2HomeOnly => 'Vyhrát mistrovství světa';
+
+  @override
+  String get campaignStars3HomeOnly => 'A k tomu Jihoamerický pohár';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Na hráče z Evropy už se nikdo neptá. Domácí liga stačila.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Svaz pravidlo potichu zrušil a v Evropě zase zvoní telefony.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Pravidlo: nominovat lze jen hráče z klubů ve vlastní zemi, ať vybíráte vy, nebo kdokoli za vás. Kdo podepíše v zahraničí, vypadne, a kdo se vrátí domů, může být znovu nominován.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Jen domácí liga: hráče ze zahraničního klubu nelze nominovat. Když se vrátí domů, může hrát znovu.';
 }

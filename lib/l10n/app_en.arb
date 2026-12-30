@@ -39046,5 +39046,121 @@
   "studioPressNewYear": "New Year",
   "@studioPressNewYear": {
     "description": "A press room."
+  },
+  "campaignCentenaryTitle": "The Centenary",
+  "@campaignCentenaryTitle": {
+    "description": "Campaign title: Uruguay at the 2030 World Championship, a hundred years after they hosted and won the first one in 1930. Short."
+  },
+  "campaignCentenaryTwist": "Uruguay, a hundred years after the first World Championship, for one cycle",
+  "@campaignCentenaryTwist": {
+    "description": "One-line twist of The Centenary campaign."
+  },
+  "campaignCentenaryIntro": "In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.",
+  "@campaignCentenaryIntro": {
+    "description": "Brief screen introduction of The Centenary: Uruguay hosted and won the first World Championship in 1930; a hundred years on, Spain, Portugal and Morocco host and Uruguay must qualify; if they do, their first finals match is played at home in Montevideo; one summer for a new chapter."
+  },
+  "campaignCentenaryGoal": "Reach the quarter-final of the centenary World Championship",
+  "@campaignCentenaryGoal": {
+    "description": "One-line goal of The Centenary (its first star)."
+  },
+  "campaignStars1Centenary": "Reach the quarter-final",
+  "@campaignStars1Centenary": {
+    "description": "First star of The Centenary, at the World Championship."
+  },
+  "campaignStars2Centenary": "Reach the final",
+  "@campaignStars2Centenary": {
+    "description": "Second star of The Centenary, at the World Championship."
+  },
+  "campaignStars3Centenary": "Win the World Championship",
+  "@campaignStars3Centenary": {
+    "description": "Third star of The Centenary."
+  },
+  "campaignVerdictCentenaryWon": "In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.",
+  "@campaignVerdictCentenaryWon": {
+    "description": "Campaign verdict, under the stamp, for a run of The Centenary with a star."
+  },
+  "campaignVerdictCentenaryLost": "The centenary passed without its party. 1930 remains the story they tell in Montevideo.",
+  "@campaignVerdictCentenaryLost": {
+    "description": "Campaign verdict, under the stamp, for a run of The Centenary with no star."
+  },
+  "campaignMonacoTitle": "Stars of the Principality",
+  "@campaignMonacoTitle": {
+    "description": "Campaign title: Monaco, a principality, with six stars from the big club that plays there. Short."
+  },
+  "campaignMonacoTwist": "Monaco take Andorra's place in Europe with six stars from the club next door, for five cycles",
+  "@campaignMonacoTwist": {
+    "description": "One-line twist of Stars of the Principality."
+  },
+  "campaignMonacoIntro": "Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra's seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg's level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.",
+  "@campaignMonacoIntro": {
+    "description": "Brief screen introduction of Stars of the Principality: Monaco take Andorra's place in Europe and start 100th; six stars of the club based there have been naturalised; the rest are local players about as good as Luxembourg's; an average side with a few ageing stars; five cycles to reach a European Championship, a World Championship and win one."
+  },
+  "campaignMonacoGoal": "Qualify for a European Championship",
+  "@campaignMonacoGoal": {
+    "description": "One-line goal of Stars of the Principality (its first star)."
+  },
+  "campaignStars1Monaco": "Qualify for a European Championship",
+  "@campaignStars1Monaco": {
+    "description": "First star of Stars of the Principality."
+  },
+  "campaignStars2Monaco": "Qualify for a World Championship",
+  "@campaignStars2Monaco": {
+    "description": "Second star of Stars of the Principality."
+  },
+  "campaignStars3Monaco": "Win the European or the World Championship",
+  "@campaignStars3Monaco": {
+    "description": "Third star of Stars of the Principality."
+  },
+  "campaignVerdictMonacoWon": "The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.",
+  "@campaignVerdictMonacoWon": {
+    "description": "Campaign verdict, under the stamp, for a Stars of the Principality run with a star: horns in the harbour, the small country has earned its place."
+  },
+  "campaignVerdictMonacoLost": "The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.",
+  "@campaignVerdictMonacoLost": {
+    "description": "Campaign verdict, under the stamp, for a Stars of the Principality run with no star. The Rock is the hill Monaco's old town stands on."
+  },
+  "campaignHomeOnlyTitle": "Home Only",
+  "@campaignHomeOnlyTitle": {
+    "description": "Campaign title: Brazil may only select players from clubs in Brazil. Short."
+  },
+  "campaignHomeOnlyTwist": "Brazil, with players from the Brazilian league only, for two cycles",
+  "@campaignHomeOnlyTwist": {
+    "description": "One-line twist of Home Only."
+  },
+  "campaignHomeOnlyIntro": "The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.",
+  "@campaignHomeOnlyIntro": {
+    "description": "Brief screen introduction of Home Only: the federation decides only players at clubs in Brazil may be picked; the stars in Europe are out unless they return; unknown league players take their place; a player who signs abroad drops out; two cycles."
+  },
+  "campaignHomeOnlyGoal": "Reach a World Championship semi-final",
+  "@campaignHomeOnlyGoal": {
+    "description": "One-line goal of Home Only (its first star)."
+  },
+  "campaignStars1HomeOnly": "Reach a World Championship semi-final",
+  "@campaignStars1HomeOnly": {
+    "description": "First star of Home Only."
+  },
+  "campaignStars2HomeOnly": "Win the World Championship",
+  "@campaignStars2HomeOnly": {
+    "description": "Second star of Home Only."
+  },
+  "campaignStars3HomeOnly": "And win the South America Cup",
+  "@campaignStars3HomeOnly": {
+    "description": "Third star of Home Only: the South American championship as well as the World Championship, in either of the two cycles."
+  },
+  "campaignVerdictHomeOnlyWon": "Nobody asks for the men in Europe any more. The league at home was enough.",
+  "@campaignVerdictHomeOnlyWon": {
+    "description": "Campaign verdict, under the stamp, for a Home Only run with a star."
+  },
+  "campaignVerdictHomeOnlyLost": "The federation has quietly dropped the rule, and the phones in Europe are ringing again.",
+  "@campaignVerdictHomeOnlyLost": {
+    "description": "Campaign verdict, under the stamp, for a Home Only run with no star."
+  },
+  "campaignRuleHomeLeague": "Rule: only players at clubs in the national side's own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.",
+  "@campaignRuleHomeLeague": {
+    "description": "The rule of the Home Only campaign, on its brief."
+  },
+  "callUpsHomeLeague": "Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.",
+  "@callUpsHomeLeague": {
+    "description": "Note above the call-ups in the Home Only campaign."
   }
 }
