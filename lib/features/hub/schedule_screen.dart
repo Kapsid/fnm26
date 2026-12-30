@@ -46,7 +46,7 @@ enum ScheduleFilter {
 
 /// Whose matches the schedule shows (1.2.0 youth teams): every side's, or
 /// one side's.
-enum ScheduleTeam { all, senior, u21, u19 }
+enum ScheduleTeam { all, senior, u23, u21, u19 }
 
 /// A draw ceremony still to be watched, placed in the month of the first
 /// match it decides.
@@ -212,10 +212,18 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     String label(ScheduleTeam t) => switch (t) {
       ScheduleTeam.all => l.youthFilterAll,
       ScheduleTeam.senior => l.teamSeniorLabel,
+      ScheduleTeam.u23 => l.teamU23Label,
       ScheduleTeam.u21 => l.teamU21Label,
       ScheduleTeam.u19 => l.teamU19Label,
     };
-    const teams = ScheduleTeam.values;
+    // The under-23s only in a cycle that has them play (the Summer Games).
+    final games =
+        _team == ScheduleTeam.u23 ||
+        (_youth?.matches.any((e) => e.level == TeamLevel.u23) ?? false);
+    final teams = [
+      for (final t in ScheduleTeam.values)
+        if (t != ScheduleTeam.u23 || games) t,
+    ];
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
       child: AppSegmentedControl(
@@ -267,6 +275,10 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     return switch (_team) {
       ScheduleTeam.all => all,
       ScheduleTeam.senior => const [],
+      ScheduleTeam.u23 => [
+        for (final e in all)
+          if (e.level == TeamLevel.u23) e,
+      ],
       ScheduleTeam.u21 => [
         for (final e in all)
           if (e.level == TeamLevel.u21) e,

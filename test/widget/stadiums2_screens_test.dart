@@ -205,6 +205,17 @@ void main() {
           .start(Campaigns.siberia, managerName: 'Me'),
     );
     final id = career!.id;
+    // Riverpod 2 throws "Future already completed" disposing a provider that
+    // was invalidated and never rebuilt (see phone_guard_y_test); not this
+    // screen's concern.
+    addTearDown(() {
+      try {
+        save.container.dispose();
+        // ignore: avoid_catching_errors, the one known error, named above.
+      } on StateError catch (e) {
+        if (!e.message.contains('Future already completed')) rethrow;
+      }
+    });
     // Its first home match.
     final fixtures = await tester.runAsync(
       () => save.container

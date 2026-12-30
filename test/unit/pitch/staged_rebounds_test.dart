@@ -208,9 +208,9 @@ void main() {
             away++;
           }
         }
-        final hit = NetRipples.frameHitsOf(pb.script)
-            .where((h) => h.t > rb.single.t && h.t < goal.first.t)
-            .firstOrNull;
+        final hit = NetRipples.frameHitsOf(
+          pb.script,
+        ).where((h) => h.t > rb.single.t && h.t < goal.first.t).firstOrNull;
         if (hit != null) offFrame++;
         expect(
           pb.lineAt(l, at, names, seed),

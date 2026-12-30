@@ -65,8 +65,6 @@ import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/squad/grievance_providers.dart';
 import 'package:fnm/features/squad/injury_cover_providers.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
-import 'package:fnm/features/squad/youth_competition_cards.dart'
-    show youthEditionLabel;
 import 'package:fnm/features/squad/youth_competition_providers.dart'
     show youthPendingMatchProvider;
 import 'package:fnm/features/squad/youth_identity.dart';
@@ -772,7 +770,8 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
         route:
             '${Routes.youthMatchPreview}?careerId=$careerId'
             '&fixtureId=${youth.id}',
-        subtitle: youthEditionLabel(l, youth.edition),
+        // No subtitle: the match's own card, right under the button, names
+        // the championship (owner, 2026-12-29).
         youthLevel: level,
       );
     }
@@ -1198,9 +1197,13 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
   // A host with nothing on its calendar yet still has warm-up windows to
   // fill (see `_hostedFinalsStart`), and they come before watching somebody
   // else's tournament: the watch steps the clock to that tournament's next
-  // match, and every window before it was lost unoffered.
+  // match, and every window before it was lost unoffered. So does a side whose
+  // next fixture is far behind that tournament: one straight in to the EURO
+  // had the autumn's Nations Cup next, and watching the March play-offs
+  // carried it past its own March window. (An older calendar's cycle keeps
+  // the order it was played in.)
   bool friendliesFirst(DateTime date) =>
-      next == null &&
+      (next == null || wcCal2) &&
       friendlies != null &&
       friendlies.windows.first.isBefore(date);
 
@@ -1253,7 +1256,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
       next.round != 'CGROUP' &&
       finalsDate.isBefore(next.date);
   if (finalsDate != null &&
-      !friendliesFirst(finalsDate) &&
+      (wcLive || !friendliesFirst(finalsDate)) &&
       (finalsRoundBeforeOwn ||
           (!nextIsFinalsMatch &&
               !playerInFinals &&
@@ -1523,7 +1526,10 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
             CompetitionKind.continentalFinals,
             confederation: playerConf,
           );
-      if (!euroUpcoming && !naCupUpcoming) {
+      // Nor before the friendlies he may still arrange ahead of it: they
+      // are asked about first, and a March window months before the cup is
+      // no reason to draw it early.
+      if (!euroUpcoming && !naCupUpcoming && !friendliesFirst(next.date)) {
         return drawEvent(
           l.hubEventWatchNationsCupDraw,
           '${Routes.nationsCupDraw}?careerId=$careerId',

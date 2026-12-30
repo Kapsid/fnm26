@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
+import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/pitch_mode_controller.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/features/match/pitch/pitch_replay.dart';
@@ -52,7 +53,7 @@ void main() {
     for (final pb in matches) {
       final breaks = [...pb.script.cuts, ...pb.script.resets];
       for (final m in ReplayMoment.of(pb)) {
-        expect(m.at - m.from, inInclusiveRange(1, ReplayMoment.leadMax));
+        expect(m.at - m.from, inInclusiveRange(0.8, 6));
         expect(m.to, greaterThan(m.at));
         expect(m.offerAt, greaterThan(m.at));
         expect(
@@ -69,6 +70,95 @@ void main() {
       }
     }
     expect(checked, greaterThan(0), reason: 'a goal the referee checked');
+  });
+
+  test('no offer or replay runs into the next attack, nor comes between a '
+      'penalty and its follow-up', () {
+    var cut = 0;
+    var followed = 0;
+    // 192: a penalty saved, the rebound put in. 55: the rebound blocked.
+    for (final pb in [...matches, _playback(55), _playback(192)]) {
+      final moments = ReplayMoment.of(pb);
+      for (final w in pb.script.windows) {
+        final shots = w.moments.whereType<ShotMoment>();
+        for (final m in moments) {
+          final own = m.at >= w.start && m.at <= w.end;
+          if (shots.isNotEmpty && w.start > m.at) {
+            expect(m.until, lessThanOrEqualTo(w.start), reason: '$m');
+            expect(m.to, lessThan(w.start), reason: '$m');
+          }
+          if (!own) continue;
+          expect(m.offerAt, lessThan(m.until), reason: '$m');
+          for (final c in w.cues) {
+            if (c.kind != PitchCueKind.followUp) continue;
+            followed++;
+            expect(m.offerAt, greaterThan(c.t), reason: '$m');
+          }
+        }
+      }
+
+      // Played through: never up once the next one is under way.
+      final c = PitchReplayController(vsync: const _Vsync(), onEnded: () {});
+      addTearDown(c.dispose);
+      for (final m in moments) {
+        c.onLive(pb, _at(m.offerAt - 0.1), AutoReplay.off);
+        for (var t = m.offerAt + 0.01; t < m.until + 0.5; t += 0.1) {
+          c.onLive(pb, _at(t), AutoReplay.off);
+          if (t < m.until) {
+            expect(c.offered?.at, m.at);
+          } else {
+            expect(c.offered?.at, isNot(m.at));
+            cut++;
+          }
+        }
+      }
+    }
+    expect(cut, greaterThan(0));
+    expect(followed, 2);
+  });
+
+  test('a replay is the finish and the last of its move: seconds long, from '
+      'before the first shot, never from the other half', () {
+    final seconds = <double>[];
+    for (final pb in [
+      ...matches,
+      // 37, 67, 72: a cut from the other end just before the shot. 192: a
+      // penalty saved, the rebound put in.
+      for (final seed in [37, 67, 72, 192]) _playback(seed),
+    ]) {
+      for (final m in ReplayMoment.of(pb)) {
+        final w = pb.script.windows.lastWhere((w) => w.start <= m.at);
+        final struck = [
+          for (final c in w.cues)
+            if (c.kind == PitchCueKind.shot && c.t <= m.at) c.t,
+        ];
+        expect(m.from, lessThan(struck.first), reason: '$m');
+        final goalX = pb.script.ballAt(m.at).$1.x < 52.5 ? 0.0 : 105.0;
+        final away = (pb.script.ballAt(m.from).$1.x - goalX).abs();
+        expect(away, lessThan(52.5), reason: '$m');
+        final slow = m.at + 0.3 - m.from;
+        seconds.add(
+          slow / ReplayPlan.slowRate +
+              (m.to - m.at - 0.3) / ReplayPlan.normalRate,
+        );
+      }
+    }
+    seconds.sort();
+    printOnFailure('$seconds');
+    expect(seconds[seconds.length ~/ 2], lessThan(8));
+    expect(seconds.last, lessThan(11));
+  });
+
+  test('a chance the next attack follows at once is neither '
+      'offered nor replayed by itself', () {
+    final pb = _playback(191);
+    final m = ReplayMoment.of(pb).firstWhere((m) => m.offerAt >= m.until);
+    final c = PitchReplayController(vsync: const _Vsync(), onEnded: () {});
+    addTearDown(c.dispose);
+    for (var t = m.from; t < m.offerAt + 1; t += 0.05) {
+      expect(c.onLive(pb, _at(t), AutoReplay.chances)?.at, isNot(m.at));
+      expect(c.offered?.at, isNot(m.at));
+    }
   });
 
   test('big chances: a good chance saved, the woodwork, a penalty missed', () {
@@ -100,7 +190,7 @@ void main() {
         expect((plan.from, plan.to), (m.from, m.to));
         expect(plan.rateAt(m.at), ReplayPlan.slowRate);
         expect(plan.rateAt(m.to), ReplayPlan.normalRate);
-        expect(ReplayPlan(m, seenTo: m.offerAt).to, m.offerAt);
+        expect(ReplayPlan(m, seenTo: m.at + 0.5).to, m.at + 0.5);
       }
     }
   });

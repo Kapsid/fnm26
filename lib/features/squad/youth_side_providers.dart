@@ -21,6 +21,8 @@ import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
+import 'package:fnm/features/tournaments/summer_games_providers.dart'
+    show summerGamesDrawSeen, summerGamesViewProvider;
 
 /// Which youth side of which career: the key of the side's own providers.
 typedef YouthSideKey = ({int careerId, TeamLevel level});
@@ -347,6 +349,7 @@ void invalidateYouthSide(WidgetRef ref, int careerId) {
     ..invalidate(youthWindowProvider(careerId))
     ..invalidate(youthSideViewProvider)
     ..invalidate(youthCalendarProvider(careerId))
+    ..invalidate(summerGamesViewProvider(careerId))
     ..invalidate(nextEventProvider(careerId));
 }
 
@@ -513,16 +516,33 @@ youthCalendarProvider = FutureProvider.autoDispose
       final career = hub.career;
       final repo = ref.watch(youthCompetitionRepositoryProvider);
       final mine = {
-        for (final level in youthLevels)
+        // The Summer Games' under-23s too: he plays their matches himself.
+        for (final level in [...youthLevels, TeamLevel.u23])
           TeamId.of(career.nationId, level): level,
       };
+      final fixtures = await repo.fixtures(
+        careerId,
+        cycle: career.cyclePointer,
+      );
+      final games = [
+        for (final f in fixtures)
+          if (f.edition.kind == YouthCompKind.summerGames) f,
+      ];
+      // Their groups stay out until he has watched the draw.
+      final drawSeen =
+          games.isNotEmpty &&
+          await summerGamesDrawSeen(
+            ref.watch(competitionRepositoryProvider),
+            careerId,
+            career.cyclePointer,
+            games,
+          );
       final matches = <YouthCalendarEntry>[
-        for (final f in await repo.fixtures(
-          careerId,
-          cycle: career.cyclePointer,
-        ))
+        for (final f in fixtures)
           for (final e in mine.entries)
-            if (f.involves(e.key)) (level: e.value, teamId: e.key, match: f),
+            if (f.involves(e.key) &&
+                (e.value != TeamLevel.u23 || f.group == null || drawSeen))
+              (level: e.value, teamId: e.key, match: f),
       ]..sort((a, b) => a.match.date.compareTo(b.match.date));
       return (matches: matches, nations: hub.nations);
     });

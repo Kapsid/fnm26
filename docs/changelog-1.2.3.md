@@ -13,6 +13,7 @@
 - **Pozvánky na přátelské turnaje** vysvětlí, proč tým nemůže.
 - **Hodnocení v dossieru** vlastní země sedí s kádrem; odpovědi na Y se neopakují; komentátoři jmenují jen fáze, přes které se titul vyhrál.
 - **Únava:** hráči jsou unavení méně často (čte se stav k dalšímu zápasu, mírnější kroky).
+- **Přáteláky i bez soutěžních zápasů:** tým, který nemá v kalendáři žádný soutěžní zápas (Kanada, USA, Mexiko a Panama na začátku kariéry, tým čekající na další kolo kvalifikace nebo už vyřazený), si může domluvit přáteláky ve všech volných termínech cyklu. Přátelák už nejde domluvit do termínu, kam se teprve bude losovat kvalifikace nebo baráž.
 
 ## 2D zápas
 
@@ -37,7 +38,7 @@
 - **Pevná čísla dresů** pro kádry manažera.
 - **Kampaně:** Kiribati (The Frigatebirds) a Bali (Island of the Gods, budovy od investorů na úrovni 3); po konci kampaně „Hrát dál" jako běžná kariéra.
 - **Mládež:** filtry a řazení v pyramidě.
-- **Naturalizace:** první report v 1. nebo 2. roce cyklu, druhý ve 3. nebo 4.
+- **Naturalizace:** první report v 1. nebo 2. roce cyklu, druhý ve 3. nebo 4. Hráči v jednom reportu jsou většinou z různých národů.
 - **Editor:** starty a góly hráčů v jejich historii na startu hry.
 - **Supporter packy:** TV grafika Paper, tvář manažera (16 odstínů pleti zdarma, víc účesů), podpis hráče na kartě, karta týmu na šířku na šampionátu.
 

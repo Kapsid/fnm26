@@ -266,6 +266,14 @@ liveTableZonesProvider = Provider((ref) => null);
 /// unless a Classic Cup of the two-point era says two.
 final Provider<int> liveTableWinPointsProvider = Provider((ref) => 3);
 
+/// How the live match's group is put in order, for a host whose tables have
+/// tiebreakers of their own (a youth championship's); null, as in a career:
+/// [GroupStanding.table]'s.
+final Provider<
+  List<GroupStanding> Function(List<int> members, List<Fixture> fixtures)?
+>
+liveTableOrderProvider = Provider((ref) => null);
+
 /// The places of a group the normal table marks, for [LiveGroupTableCard].
 class LiveTableZones {
   const LiveTableZones({

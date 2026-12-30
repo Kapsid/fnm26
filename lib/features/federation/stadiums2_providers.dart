@@ -722,6 +722,37 @@ class Stadiums2Service {
     );
   }
 
+  /// Whether the career's current cycle holds a home match played before the
+  /// 1.2.0 stadiums wrote crowds down: a save from an older build, updated in
+  /// the middle of its cycle. Its gates are not all known, so that one cycle
+  /// is paid, and its grounds kept up, as they were before.
+  Future<bool> cycleHasUnrecordedHomes(
+    int careerId,
+    int nationId,
+    int cycle,
+  ) async {
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    if (career == null ||
+        career.nationId != nationId ||
+        career.cyclePointer != cycle) {
+      return false;
+    }
+    final recorded = {
+      for (final r in await _repo.attendances(careerId, nationId: nationId))
+        r.fixtureId,
+    };
+    final nations = await _ref
+        .read(nationRepositoryProvider)
+        .forCareer(careerId);
+    final fixtures = await _comp.cycleFixturesForNation(careerId, nationId);
+    return fixtures.any(
+      (f) =>
+          f.hasResult &&
+          !recorded.contains(f.id) &&
+          isManagedHome(career, f, nations),
+    );
+  }
+
   /// The gates [nationId]'s home crowds paid in [cycle], what staging those
   /// matches cost, and what its open grounds cost to keep through it.
   Future<CycleMoney> cycleMoney(int careerId, int nationId, int cycle) async {
@@ -767,7 +798,9 @@ class Stadiums2Service {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return;
     final money = await cycleMoney(careerId, career.nationId, closing);
-    final maintained = money.gates - money.matchday >= money.upkeep;
+    final maintained =
+        money.gates - money.matchday >= money.upkeep ||
+        await cycleHasUnrecordedHomes(careerId, career.nationId, closing);
     final estate = await estate2(_ref, career);
     final orders = await moduleOrders(_comp, careerId);
     for (final g in estate) {

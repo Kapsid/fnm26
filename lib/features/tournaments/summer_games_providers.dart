@@ -169,6 +169,17 @@ summerGamesViewProvider = FutureProvider.autoDispose
       );
     });
 
+/// Whether the finals groups may be shown: their draw watched, or a match of
+/// theirs ([fixtures], the edition's) played.
+Future<bool> summerGamesDrawSeen(
+  CompetitionRepository comp,
+  int careerId,
+  int cycle,
+  Iterable<YouthMatch> fixtures,
+) async =>
+    fixtures.any((f) => f.group != null && f.played) ||
+    await comp.hasWatchedDraw(careerId, cycle, SummerGames.drawWatchedKind);
+
 /// What the Summer Games' page shows beyond [SummerGamesView], in the shapes
 /// the other tournaments' pages read: the edition's groups, the host's
 /// grounds, the holders and the scorers. Only the manager's own sides'
@@ -284,13 +295,12 @@ summerGamesPageProvider = FutureProvider.autoDispose
       return (
         view: view,
         edition: edition,
-        drawSeen:
-            await comp.hasWatchedDraw(
-              careerId,
-              career.cyclePointer,
-              SummerGames.drawWatchedKind,
-            ) ||
-            view.fixtures.any((f) => f.group != null && f.played),
+        drawSeen: await summerGamesDrawSeen(
+          comp,
+          careerId,
+          career.cyclePointer,
+          view.fixtures,
+        ),
         hostCities: {
           for (final h in hostIds) h: cities[h] ?? const <String>[],
         },

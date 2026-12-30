@@ -133,29 +133,37 @@ class YouthPendingMatchCard extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    key: assistantKey,
-                    onPressed: () => unawaited(_letAssistantPlay(ref, f)),
-                    child: Text(
-                      coachRuns ? l.youthLetCoachPlay : l.youthLetAssistantPlay,
-                      textAlign: TextAlign.center,
+            // Side by side at one height, the words on two lines clear of
+            // the button's edge.
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: assistantKey,
+                      style: youthLetPlayStyle,
+                      onPressed: () => unawaited(_letAssistantPlay(ref, f)),
+                      child: Text(
+                        coachRuns
+                            ? l.youthLetCoachPlay
+                            : l.youthLetAssistantPlay,
+                        textAlign: TextAlign.center,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(
-                  child: PrimaryButton(
-                    key: takeOverKey,
-                    label: l.tourSharedPlay,
-                    icon: Icons.play_arrow_rounded,
-                    onPressed: () =>
-                        context.go(youthMatchPreviewRoute(careerId, f.id)),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: PrimaryButton(
+                      key: takeOverKey,
+                      label: l.tourSharedPlay,
+                      icon: Icons.play_arrow_rounded,
+                      onPressed: () =>
+                          context.go(youthMatchPreviewRoute(careerId, f.id)),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),
