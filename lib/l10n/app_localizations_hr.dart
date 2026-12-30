@@ -3569,7 +3569,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Bez reklama, bez mikrotransakcija, bez pretplate. Jedna uplata, ažuriranja uključena.';
+      'Bez reklama, bez pretplate. Jedna uplata, ažuriranja uključena.';
 
   @override
   String get paywallBenefitSaves =>

@@ -3370,8 +3370,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'このセーブは中断したところからそのまま続きます。キャップも記録もライバル関係もすべてそのままです。';
 
   @override
-  String get paywallBenefitNoAds =>
-      '広告なし、課金アイテムなし、サブスクリプションなし。1回の支払いで、アップデートも含まれます。';
+  String get paywallBenefitNoAds => '広告なし、サブスクリプションなし。1回の支払いで、アップデートも含まれます。';
 
   @override
   String get paywallBenefitSaves =>

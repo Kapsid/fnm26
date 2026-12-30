@@ -3515,7 +3515,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Без реклами, мікротранзакцій і підписки. Один платіж, оновлення включено.';
+      'Без реклами й підписки. Один платіж, оновлення включено.';
 
   @override
   String get paywallBenefitSaves =>

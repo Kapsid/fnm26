@@ -3515,7 +3515,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Inga annonser, inga mikrotransaktioner, ingen prenumeration. En betalning, uppdateringar ingår.';
+      'Inga annonser, ingen prenumeration. En betalning, uppdateringar ingår.';
 
   @override
   String get paywallBenefitSaves =>

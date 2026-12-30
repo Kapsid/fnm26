@@ -3378,8 +3378,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 저장 파일은 멈춘 그 자리에서 이어집니다. 모든 출전 기록, 기록, 라이벌 관계가 그대로 남습니다.';
 
   @override
-  String get paywallBenefitNoAds =>
-      '광고, 소액 결제, 구독 모두 없습니다. 한 번 결제로 업데이트도 포함됩니다.';
+  String get paywallBenefitNoAds => '광고와 구독 모두 없습니다. 한 번 결제로 업데이트도 포함됩니다.';
 
   @override
   String get paywallBenefitSaves =>

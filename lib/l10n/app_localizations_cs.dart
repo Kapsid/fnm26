@@ -3592,7 +3592,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Žádné reklamy, žádné mikrotransakce, žádné předplatné. Jedna platba, aktualizace v ceně.';
+      'Žádné reklamy, žádné předplatné. Jedna platba, aktualizace v ceně.';
 
   @override
   String get paywallBenefitSaves =>

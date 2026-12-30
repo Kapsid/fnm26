@@ -3543,7 +3543,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Χωρίς διαφημίσεις, χωρίς μικροσυναλλαγές, χωρίς συνδρομή. Μία πληρωμή, οι ενημερώσεις περιλαμβάνονται.';
+      'Χωρίς διαφημίσεις, χωρίς συνδρομή. Μία πληρωμή, οι ενημερώσεις περιλαμβάνονται.';
 
   @override
   String get paywallBenefitSaves =>

@@ -5973,10 +5973,10 @@ abstract class AppLocalizations {
   /// **'This save carries on exactly where it stopped, with every cap, record and rivalry intact.'**
   String get paywallBenefitCarryOn;
 
-  /// Paywall benefit line: no ads or microtransactions, one payment covers every update.
+  /// Paywall benefit line: no ads, no subscription, one payment covers every update.
   ///
   /// In en, this message translates to:
-  /// **'No ads, no microtransactions, no subscription. One payment, updates included.'**
+  /// **'No ads, no subscription. One payment, updates included.'**
   String get paywallBenefitNoAds;
 
   /// Paywall benefit line: the save-slot limit goes away.

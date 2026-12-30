@@ -3537,7 +3537,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Niente pubblicità, niente microtransazioni, niente abbonamento. Un solo pagamento, aggiornamenti inclusi.';
+      'Niente pubblicità, niente abbonamento. Un solo pagamento, aggiornamenti inclusi.';
 
   @override
   String get paywallBenefitSaves =>

@@ -3487,7 +3487,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Tiada iklan, tiada transaksi mikro, tiada langganan. Satu bayaran, kemas kini disertakan.';
+      'Tiada iklan, tiada langganan. Satu bayaran, kemas kini disertakan.';
 
   @override
   String get paywallBenefitSaves =>
