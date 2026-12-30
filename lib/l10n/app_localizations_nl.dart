@@ -25770,4 +25770,179 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get liveDone => 'Klaar, verder spelen';
+
+  @override
+  String get studioTabPress => 'Pers';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Woordvoerder';
+
+  @override
+  String get studioTicketSeatPress => 'Voorste rij';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 ruimtes voor de persconferentie · Ruimte per seizoen · Kerst en Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Hier sta je de pers te woord. Kies een ruimte of laat het seizoen kiezen. Met het Bondscoach-pakket zit je zelf aan tafel.';
+
+  @override
+  String get studioPressClassic => 'Klassiek podium';
+
+  @override
+  String get studioPressBySeason => 'Per seizoen';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'De ruimte volgt de datum van vandaag: lente, zomer, herfst, winter, Halloween, Kerst en Nieuwjaar.';
+
+  @override
+  String get studioPressRooms => 'Ruimtes';
+
+  @override
+  String get studioPressSeasons => 'Seizoenen';
+
+  @override
+  String get studioPressOccasions => 'Feestdagen';
+
+  @override
+  String get studioPressWall => 'Perswand';
+
+  @override
+  String get studioPressPitchside => 'Langs het veld';
+
+  @override
+  String get studioPressHall => 'Bondszaal';
+
+  @override
+  String get studioPressTvStudio => 'Tv-studio';
+
+  @override
+  String get studioPressSpring => 'Lente';
+
+  @override
+  String get studioPressSummer => 'Zomer';
+
+  @override
+  String get studioPressAutumn => 'Herfst';
+
+  @override
+  String get studioPressWinter => 'Winter';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Kerst';
+
+  @override
+  String get studioPressNewYear => 'Nieuwjaar';
+
+  @override
+  String get campaignCentenaryTitle => 'Honderd jaar';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, honderd jaar na het eerste Wereldkampioenschap, voor één cyclus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'In 1930 organiseerde Uruguay het eerste Wereldkampioenschap en won het. Honderd jaar later zijn Spanje, Portugal en Marokko gastheer en niemand geeft Uruguay een plek cadeau: je moet je kwalificeren. Lukt dat, dan speel je je eerste wedstrijd van het eindtoernooi thuis, in Montevideo. Drie miljoen mensen, een trots oud verhaal en één zomer om het volgende hoofdstuk te schrijven.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Bereik de kwartfinale van het jubileum-Wereldkampioenschap';
+
+  @override
+  String get campaignStars1Centenary => 'Bereik de kwartfinale';
+
+  @override
+  String get campaignStars2Centenary => 'Bereik de finale';
+
+  @override
+  String get campaignStars3Centenary => 'Win het Wereldkampioenschap';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'In Montevideo vertellen ze dit straks naast 1930. Honderd jaar is lang wachten op een nieuw hoofdstuk.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Het jubileum ging voorbij zonder feest. In Montevideo blijft 1930 het verhaal.';
+
+  @override
+  String get campaignMonacoTitle => 'Sterren van het Prinsdom';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco neemt de plaats van Andorra in Europa in met zes sterren van de plaatselijke club, voor vijf cycli';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Twee vierkante kilometer tussen de Alpen en de zee, een beroemde haven en een grote club, maar nooit een plek in het Europese voetbal. Nu neemt Monaco de plaats van Andorra in en begint als nummer 100. De club heeft zijn deel gedaan: zes van zijn sterren hebben een Monegaskisch paspoort en trekken het rood-wit aan. De rest van de selectie komt uit de buurt en is ongeveer van het niveau van Luxemburg. Samen een gemiddelde ploeg met een paar sterren, en die sterren blijven niet eeuwig jong. Vijf cycli om een Europees Kampioenschap te halen, dan een Wereldkampioenschap, en er een te winnen.';
+
+  @override
+  String get campaignMonacoGoal => 'Plaats je voor een Europees Kampioenschap';
+
+  @override
+  String get campaignStars1Monaco =>
+      'Plaats je voor een Europees Kampioenschap';
+
+  @override
+  String get campaignStars2Monaco => 'Plaats je voor een Wereldkampioenschap';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Win het Europees Kampioenschap of het Wereldkampioenschap';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'De jachten in de haven toeterden de hele nacht. De kleinste gast aan tafel is blijven eten.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'De sterren zijn terug naar hun club en de haven is stil. De Rots staat er nog voor de volgende.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Alleen van thuis';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazilië, met alleen spelers uit de Braziliaanse competitie, voor twee cycli';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'De bond heeft genoeg van een nationale ploeg die elkaar op een vliegveld treft. Vanaf vandaag mag alleen wie in Brazilië speelt het gele shirt dragen. De beroemde namen in Europa liggen eruit, tenzij ze terugkomen, en op hun plek staan mannen van wie de wereld nooit heeft gehoord. Let ook op de transfers: wie in het buitenland tekent, verdwijnt uit je selectie. Twee cycli om te laten zien dat de eigen competitie genoeg is.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Bereik een halve finale van een Wereldkampioenschap';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Bereik een halve finale van een Wereldkampioenschap';
+
+  @override
+  String get campaignStars2HomeOnly => 'Win het Wereldkampioenschap';
+
+  @override
+  String get campaignStars3HomeOnly => 'En win de Zuid-Amerikaanse Beker';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Niemand vraagt nog naar de mannen in Europa. De eigen competitie was genoeg.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'De bond heeft de regel stilletjes geschrapt en in Europa gaan de telefoons weer.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Regel: alleen spelers van clubs in eigen land mogen worden geselecteerd, door jou of door wie voor jou kiest. Wie in het buitenland tekent valt af, en wie thuiskomt mag weer meedoen.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Alleen eigen competitie: een speler van een buitenlandse club kan niet worden opgeroepen. Komt hij thuis, dan mag hij weer meedoen.';
 }

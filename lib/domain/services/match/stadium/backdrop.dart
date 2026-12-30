@@ -195,6 +195,8 @@ abstract final class NationBackdrops {
     'IMN': (_st, _sea),
     'TCH': (_oe, _hills),
     'VAT': (_oe, _hills),
+    // Monaco (dormant): the harbour under the last of the Alps.
+    'MON': (_oe, _sea),
     'RUS': (_sb, _plains),
     // Siberia (dormant): its cities' blocks with the taiga behind them.
     'SIB': (_sb, _hills),

@@ -5029,4 +5029,29 @@ const Map<int, (String, List<String>, List<String>)> groundNameSeeds = {
       'Gede',
     ],
   ), // BAL
+  228: (
+    'fr',
+    [
+      'Gastaud',
+      'Crovetto',
+      'Médecin',
+      'Notari',
+      'Aureglia',
+      'Blanchy',
+      'Palmaro',
+      'Vatrican',
+      'Olivié',
+      'Lajoux',
+    ],
+    [
+      'Louis',
+      'Honoré',
+      'Rainier',
+      'Albert',
+      'Florestan',
+      'Lucien',
+      'Antoine',
+      'Hercule',
+    ],
+  ), // MON
 };

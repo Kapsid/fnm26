@@ -25868,4 +25868,180 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get liveDone => 'Terminé, on reprend';
+
+  @override
+  String get studioTabPress => 'Presse';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Porte-parole';
+
+  @override
+  String get studioTicketSeatPress => 'Premier rang';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 salles de conférence de presse · Salle selon la saison · Noël et Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'C’est ici que vous rencontrez la presse. Choisissez une salle ou laissez la saison décider. Avec le pack Sélectionneur, vous êtes vous-même assis à la table.';
+
+  @override
+  String get studioPressClassic => 'Estrade classique';
+
+  @override
+  String get studioPressBySeason => 'Selon la saison';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'La salle suit la date du jour : printemps, été, automne, hiver, Halloween, Noël et Nouvel An.';
+
+  @override
+  String get studioPressRooms => 'Salles';
+
+  @override
+  String get studioPressSeasons => 'Saisons';
+
+  @override
+  String get studioPressOccasions => 'Fêtes';
+
+  @override
+  String get studioPressWall => 'Mur de presse';
+
+  @override
+  String get studioPressPitchside => 'Bord du terrain';
+
+  @override
+  String get studioPressHall => 'Salle de la fédération';
+
+  @override
+  String get studioPressTvStudio => 'Studio TV';
+
+  @override
+  String get studioPressSpring => 'Printemps';
+
+  @override
+  String get studioPressSummer => 'Été';
+
+  @override
+  String get studioPressAutumn => 'Automne';
+
+  @override
+  String get studioPressWinter => 'Hiver';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Noël';
+
+  @override
+  String get studioPressNewYear => 'Nouvel An';
+
+  @override
+  String get campaignCentenaryTitle => 'Le Centenaire';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'L’Uruguay, cent ans après le premier Championnat du monde, pour un cycle';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'En 1930, l’Uruguay a organisé le premier Championnat du monde et l’a gagné. Cent ans plus tard, l’Espagne, le Portugal et le Maroc accueillent le tournoi et personne n’offre de place à l’Uruguay : il faut se qualifier. Si vous y parvenez, votre premier match de la phase finale se jouera à domicile, à Montevideo. Trois millions d’habitants, une vieille histoire dont on est fier et un été pour en écrire le prochain chapitre.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Atteindre les quarts de finale du Championnat du monde du centenaire';
+
+  @override
+  String get campaignStars1Centenary => 'Atteindre les quarts de finale';
+
+  @override
+  String get campaignStars2Centenary => 'Atteindre la finale';
+
+  @override
+  String get campaignStars3Centenary => 'Gagner le Championnat du monde';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'À Montevideo, on racontera cet été à côté de 1930. Cent ans, c’était long pour attendre un nouveau chapitre.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Le centenaire est passé sans fête. À Montevideo, on raconte toujours 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Les étoiles de la Principauté';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco prend la place d’Andorre en Europe avec six stars du club local, pour cinq cycles';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Deux kilomètres carrés entre les Alpes et la mer, un port célèbre et un grand club, mais jamais de place dans le football européen. Monaco prend désormais celle d’Andorre et débute à la 100e place. Le club a fait sa part : six de ses stars ont pris un passeport monégasque et enfilent le rouge et blanc. Le reste du groupe, ce sont des joueurs du cru, à peu près du niveau du Luxembourg. Cela donne une équipe moyenne avec quelques stars, et les stars ne resteront pas jeunes. Cinq cycles pour atteindre un Championnat d’Europe, puis un Championnat du monde, et en gagner un.';
+
+  @override
+  String get campaignMonacoGoal => 'Se qualifier pour un Championnat d’Europe';
+
+  @override
+  String get campaignStars1Monaco =>
+      'Se qualifier pour un Championnat d’Europe';
+
+  @override
+  String get campaignStars2Monaco =>
+      'Se qualifier pour un Championnat du monde';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Gagner le Championnat d’Europe ou le Championnat du monde';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Les yachts du port ont klaxonné toute la nuit. Le plus petit invité de la table est resté dîner.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Les stars ont retrouvé leur club et le port est silencieux. Le Rocher est toujours là pour le suivant.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Rien que du local';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Le Brésil, uniquement avec des joueurs du championnat brésilien, pour deux cycles';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'La fédération en a assez d’une sélection qui se retrouve à l’aéroport. À partir d’aujourd’hui, seuls ceux qui jouent au Brésil peuvent porter le maillot jaune. Les grands noms d’Europe sont écartés, sauf s’ils rentrent, et à leur place se tiennent des hommes dont le monde n’a jamais entendu parler. Surveillez aussi les transferts : un joueur qui signe à l’étranger quitte votre groupe. Deux cycles pour montrer que le championnat national suffit.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Atteindre une demi-finale de Championnat du monde';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Atteindre une demi-finale de Championnat du monde';
+
+  @override
+  String get campaignStars2HomeOnly => 'Gagner le Championnat du monde';
+
+  @override
+  String get campaignStars3HomeOnly => 'Et gagner la Coupe d’Amérique du Sud';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Plus personne ne réclame les joueurs d’Europe. Le championnat national a suffi.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'La fédération a discrètement supprimé la règle, et les téléphones sonnent de nouveau en Europe.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Règle : seuls les joueurs de clubs du pays de la sélection peuvent être retenus, par vous ou par quiconque choisit pour vous. Un joueur qui signe à l’étranger sort du groupe, et celui qui rentre redevient sélectionnable.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Championnat national uniquement : un joueur d’un club étranger ne peut pas être convoqué. S’il rentre au pays, il redevient sélectionnable.';
 }

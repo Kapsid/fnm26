@@ -362,6 +362,34 @@ abstract final class HostBidding {
   /// (`wc:` / `cont:`), a partner key (`wcp:`) nor a rules key.
   static String forcedWcKey(int cycle) => 'wcf:$cycle';
 
+  /// Prefix of the opening-match markers. It starts with none of the other
+  /// prefixes, so no other read sees one.
+  static const String openingHomePrefix = 'hostOpeningHome:';
+
+  /// Stamped (row cycle = [cycle]) at a save's creation when a designed
+  /// scenario gives [nationId] its first match of [cycle]'s World
+  /// Championship at home, though others host it (a campaign's
+  /// `CampaignDef.openingMatchAtHome`; see `venueForFixture`). No ordinary
+  /// save is ever stamped with one.
+  static String openingHomeKind(int cycle, int nationId) =>
+      '$openingHomePrefix$cycle:$nationId';
+
+  /// The cycle and nation an opening-match marker names, or null for any
+  /// other kind.
+  static ({int cycle, int nationId})? decodeOpeningHome(String kind) {
+    if (!kind.startsWith(openingHomePrefix)) return null;
+    final parts = kind.substring(openingHomePrefix.length).split(':');
+    if (parts.length != 2) return null;
+    final cycle = int.tryParse(parts[0]);
+    final nation = int.tryParse(parts[1]);
+    if (cycle == null || nation == null) return null;
+    return (cycle: cycle, nationId: nation);
+  }
+
+  /// `Nation.hostBids` key carrying an [openingHomeKind] marker on the nation
+  /// it names: `woh:<cycle>`.
+  static String openingHomeKey(int cycle) => 'woh:$cycle';
+
   /// Prefix of the forced continental championship host markers: the
   /// counterpart of [forcedWcPrefix] for a confederation's championship. It
   /// starts with none of the other prefixes, so no other read sees one.

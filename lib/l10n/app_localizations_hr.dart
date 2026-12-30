@@ -26000,4 +26000,175 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get liveDone => 'Gotovo, igraj dalje';
+
+  @override
+  String get studioTabPress => 'Novinari';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Glasnogovornik';
+
+  @override
+  String get studioTicketSeatPress => 'Prvi red';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 dvorana za konferenciju · Dvorana prema godišnjem dobu · Božić i Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Ovdje razgovaraš s novinarima. Odaberi dvoranu ili prepusti izbor godišnjem dobu. Uz paket Izbornik za stolom sjediš ti.';
+
+  @override
+  String get studioPressClassic => 'Klasični podij';
+
+  @override
+  String get studioPressBySeason => 'Prema godišnjem dobu';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Dvorana prati današnji datum: proljeće, ljeto, jesen, zima, Halloween, Božić i Nova godina.';
+
+  @override
+  String get studioPressRooms => 'Dvorane';
+
+  @override
+  String get studioPressSeasons => 'Godišnja doba';
+
+  @override
+  String get studioPressOccasions => 'Blagdani';
+
+  @override
+  String get studioPressWall => 'Novinarski zid';
+
+  @override
+  String get studioPressPitchside => 'Uz teren';
+
+  @override
+  String get studioPressHall => 'Dvorana saveza';
+
+  @override
+  String get studioPressTvStudio => 'TV studio';
+
+  @override
+  String get studioPressSpring => 'Proljeće';
+
+  @override
+  String get studioPressSummer => 'Ljeto';
+
+  @override
+  String get studioPressAutumn => 'Jesen';
+
+  @override
+  String get studioPressWinter => 'Zima';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Božić';
+
+  @override
+  String get studioPressNewYear => 'Nova godina';
+
+  @override
+  String get campaignCentenaryTitle => 'Stogodišnjica';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Urugvaj, sto godina nakon prvog Svjetskog prvenstva, kroz jedan ciklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Urugvaj je 1930. bio domaćin prvog Svjetskog prvenstva i osvojio ga. Sto godina kasnije domaćini su Španjolska, Portugal i Maroko, a mjesto Urugvaju nitko ne poklanja: moraš se kvalificirati. Uspiješ li, prvu utakmicu završnice igraš kod kuće, u Montevideu. Tri milijuna ljudi, ponosna stara priča i jedno ljeto da joj se dopiše novo poglavlje.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Stigni do četvrtfinala jubilarnog Svjetskog prvenstva';
+
+  @override
+  String get campaignStars1Centenary => 'Stigni do četvrtfinala';
+
+  @override
+  String get campaignStars2Centenary => 'Stigni do finala';
+
+  @override
+  String get campaignStars3Centenary => 'Osvoji Svjetsko prvenstvo';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'U Montevideu će se ovo pričati uz 1930. Sto godina dugo se čekalo na novo poglavlje.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Stogodišnjica je prošla bez slavlja. U Montevideu se i dalje priča o 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Zvijezde Kneževine';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako zauzima mjesto Andore u Europi sa šest zvijezda mjesnog kluba, kroz pet ciklusa';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dva četvorna kilometra između Alpa i mora, slavna luka i velik klub, ali nikad mjesto u europskom nogometu. Sada Monako preuzima mjesto Andore i kreće sa 100. mjesta. Klub je učinio svoje: šest njegovih zvijezda uzelo je monegašku putovnicu i oblači crveno-bijelo. Ostatak momčadi čine domaći igrači otprilike na razini Luksemburga. To je prosječna momčad s nekoliko zvijezda, a zvijezde neće vječno biti mlade. Pet ciklusa za plasman na Europsko prvenstvo, zatim na Svjetsko, i za osvajanje jednog od njih.';
+
+  @override
+  String get campaignMonacoGoal => 'Kvalificiraj se na Europsko prvenstvo';
+
+  @override
+  String get campaignStars1Monaco => 'Kvalificiraj se na Europsko prvenstvo';
+
+  @override
+  String get campaignStars2Monaco => 'Kvalificiraj se na Svjetsko prvenstvo';
+
+  @override
+  String get campaignStars3Monaco => 'Osvoji Europsko ili Svjetsko prvenstvo';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Jahte u luci trubile su cijelu noć. Najmanji gost za stolom ostao je na večeri.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Zvijezde su se vratile u klub i luka je utihnula. Stijena i dalje stoji i čeka sljedećeg.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Samo iz domovine';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazil, samo s igračima iz brazilske lige, kroz dva ciklusa';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Savezu je dosta reprezentacije koja se nalazi u zračnoj luci. Od danas žuti dres smije nositi samo onaj tko igra u Brazilu. Slavna imena iz Europe ispadaju, osim ako se ne vrate kući, a umjesto njih stoje ljudi za koje svijet nikad nije čuo. Pazi i na transfere: tko potpiše u inozemstvu, ispada iz tvog sastava. Dva ciklusa da pokažeš da je domaća liga dovoljna.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Dođi do polufinala Svjetskog prvenstva';
+
+  @override
+  String get campaignStars1HomeOnly => 'Dođi do polufinala Svjetskog prvenstva';
+
+  @override
+  String get campaignStars2HomeOnly => 'Osvoji Svjetsko prvenstvo';
+
+  @override
+  String get campaignStars3HomeOnly => 'I osvoji Kup Južne Amerike';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Za igrače u Europi više nitko ne pita. Domaća liga bila je dovoljna.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Savez je potiho ukinuo pravilo, a u Europi opet zvone telefoni.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Pravilo: birati se mogu samo igrači klubova iz vlastite zemlje, birao ti ili netko umjesto tebe. Tko potpiše u inozemstvu, ispada, a tko se vrati kući, opet može biti izabran.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Samo domaća liga: igrač stranog kluba ne može biti pozvan. Vrati li se kući, opet može biti pozvan.';
 }

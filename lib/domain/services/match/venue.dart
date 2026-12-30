@@ -6,7 +6,9 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
+import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/competition/national_stadium_data.dart';
 import 'package:fnm/domain/services/competition/qualification_format.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
@@ -172,6 +174,25 @@ int _monthsApart(int a, int b) {
   return d > 6 ? 12 - d : d;
 }
 
+/// The nation playing [fixture] at home though others host the World
+/// Championship: its first group match there, in a career that marks it (the
+/// Centenary's: Uruguay open the 2030 finals in Montevideo, see
+/// `HostBidding.openingHomeKind`). Null for every other fixture, and in every
+/// ordinary career.
+int? openingHomeOf(Fixture fixture, List<Nation> nations) {
+  if (fixture.round != 'GROUP' || fixture.matchday != 1) return null;
+  for (final n in nations) {
+    if (n.id != fixture.homeNationId && n.id != fixture.awayNationId) continue;
+    if (n.hostBids.isEmpty) continue;
+    final cycle = (fixture.date.year - _firstWcYear) ~/ 4;
+    if (n.hostBids.containsKey(HostBidding.openingHomeKey(cycle))) return n.id;
+  }
+  return null;
+}
+
+/// The first World Championship a career plays.
+const int _firstWcYear = 2030;
+
 /// Decides where a fixture is played: a normal home-and-away game (the listed
 /// home side enjoys home advantage), or a neutral finals match at the host
 /// nation's grounds (nobody enjoys home advantage, unless the host is one of
@@ -246,6 +267,12 @@ MatchVenue venueForFixture({
     return homeAndAway;
   }
 
+  // A first match given to a side at home: its own ground and crowd, whoever
+  // hosts the rest.
+  if (openingHomeOf(fixture, nations) case final home?) {
+    return (neutral: true, hostId: home, tournamentHostIds: <int>[home]);
+  }
+
   List<int> hosts;
   if (isWc) {
     List<int> wcHosts() => WorldCupHosts.hostsFor(
@@ -304,6 +331,16 @@ HostGroundPlan? groundPlanForFixture({
 }) {
   final round = fixture.round;
   if (round == null) return null;
+  // At home in its first match: the nation's biggest ground, and no other.
+  if (openingHomeOf(fixture, nations) case final home?) {
+    final grounds = nationalStadiumData[home];
+    if (grounds == null || grounds.isEmpty) return null;
+    return (
+      minSeats: grounds.first.$2,
+      promised: const <int, List<int>>{},
+      planned: const <int, List<int>>{},
+    );
+  }
   if (_wcFinalsRounds.contains(round) || _icPlayoffRounds.contains(round)) {
     return WorldCupHosts.worldCupGroundPlan(
       year: fixture.date.year,

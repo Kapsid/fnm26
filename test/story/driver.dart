@@ -13,6 +13,7 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/associate_seed.dart';
 import 'package:fnm/data/seed/bali_seed.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
+import 'package:fnm/data/seed/monaco_seed.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -262,6 +263,7 @@ ProviderContainer _storyContainer(
             ...associateSquads,
             ...kiribatiSquad,
             ...baliSquad,
+            ...monacoSquad,
           ],
         ),
       ),

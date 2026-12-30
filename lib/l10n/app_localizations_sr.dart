@@ -26018,4 +26018,176 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get liveDone => 'Готово, играј даље';
+
+  @override
+  String get studioTabPress => 'Новинари';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Портпарол';
+
+  @override
+  String get studioTicketSeatPress => 'Први ред';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 сала за конференцију · Сала према годишњем добу · Божић и Ноћ вештица';
+
+  @override
+  String get studioPressBlurb =>
+      'Овде разговараш с новинарима. Изабери салу или препусти избор годишњем добу. Уз пакет Селектор за столом седиш ти.';
+
+  @override
+  String get studioPressClassic => 'Класични подијум';
+
+  @override
+  String get studioPressBySeason => 'Према годишњем добу';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Сала прати данашњи датум: пролеће, лето, јесен, зима, Ноћ вештица, Божић и Нова година.';
+
+  @override
+  String get studioPressRooms => 'Сале';
+
+  @override
+  String get studioPressSeasons => 'Годишња доба';
+
+  @override
+  String get studioPressOccasions => 'Празници';
+
+  @override
+  String get studioPressWall => 'Новинарски зид';
+
+  @override
+  String get studioPressPitchside => 'Уз терен';
+
+  @override
+  String get studioPressHall => 'Сала савеза';
+
+  @override
+  String get studioPressTvStudio => 'ТВ студио';
+
+  @override
+  String get studioPressSpring => 'Пролеће';
+
+  @override
+  String get studioPressSummer => 'Лето';
+
+  @override
+  String get studioPressAutumn => 'Јесен';
+
+  @override
+  String get studioPressWinter => 'Зима';
+
+  @override
+  String get studioPressHalloween => 'Ноћ вештица';
+
+  @override
+  String get studioPressChristmas => 'Божић';
+
+  @override
+  String get studioPressNewYear => 'Нова година';
+
+  @override
+  String get campaignCentenaryTitle => 'Стогодишњица';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Уругвај, сто година после првог Светског првенства, кроз један циклус';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Уругвај је 1930. био домаћин првог Светског првенства и освојио га. Сто година касније домаћини су Шпанија, Португалија и Мароко, а место Уругвају нико не поклања: мораш да се квалификујеш. Ако успеш, прву утакмицу завршног турнира играш код куће, у Монтевидеу. Три милиона људи, поносна стара прича и једно лето да јој се допише ново поглавље.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Стигни до четвртфинала јубиларног Светског првенства';
+
+  @override
+  String get campaignStars1Centenary => 'Стигни до четвртфинала';
+
+  @override
+  String get campaignStars2Centenary => 'Стигни до финала';
+
+  @override
+  String get campaignStars3Centenary => 'Освоји Светско првенство';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'У Монтевидеу ће се ово причати уз 1930. Сто година се дуго чекало на ново поглавље.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Стогодишњица је прошла без славља. У Монтевидеу се и даље прича о 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Звезде Кнежевине';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Монако заузима место Андоре у Европи са шест звезда локалног клуба, кроз пет циклуса';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Два квадратна километра између Алпа и мора, чувена лука и велики клуб, али никад место у европском фудбалу. Сада Монако преузима место Андоре и креће са 100. места. Клуб је учинио своје: шест његових звезда узело је монегашки пасош и облачи црвено-бело. Остатак тима чине домаћи играчи отприлике на нивоу Луксембурга. То је просечан тим с неколико звезда, а звезде неће вечно бити младе. Пет циклуса за пласман на Европско првенство, затим на Светско, и за освајање једног од њих.';
+
+  @override
+  String get campaignMonacoGoal => 'Квалификуј се за Европско првенство';
+
+  @override
+  String get campaignStars1Monaco => 'Квалификуј се за Европско првенство';
+
+  @override
+  String get campaignStars2Monaco => 'Квалификуј се за Светско првенство';
+
+  @override
+  String get campaignStars3Monaco => 'Освоји Европско или Светско првенство';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Јахте у луци трубиле су целу ноћ. Најмањи гост за столом остао је на вечери.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Звезде су се вратиле у клуб и лука је утихнула. Стена и даље стоји и чека следећег.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Само из домовине';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Бразил, само с играчима из бразилске лиге, кроз два циклуса';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Савезу је доста репрезентације која се налази на аеродрому. Од данас жути дрес сме да носи само онај ко игра у Бразилу. Славна имена из Европе испадају, осим ако се не врате кући, а уместо њих стоје људи за које свет никад није чуо. Пази и на трансфере: ко потпише у иностранству, испада из твог састава. Два циклуса да покажеш да је домаћа лига довољна.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Стигни до полуфинала Светског првенства';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Стигни до полуфинала Светског првенства';
+
+  @override
+  String get campaignStars2HomeOnly => 'Освоји Светско првенство';
+
+  @override
+  String get campaignStars3HomeOnly => 'И освоји Куп Јужне Америке';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'За играче у Европи више нико не пита. Домаћа лига је била довољна.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Савез је тихо укинуо правило, а у Европи опет звоне телефони.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Правило: могу се бирати само играчи клубова из сопствене земље, бирао ти или неко уместо тебе. Ко потпише у иностранству, испада, а ко се врати кући, поново може бити изабран.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Само домаћа лига: играч страног клуба не може бити позван. Ако се врати кући, поново може бити позван.';
 }

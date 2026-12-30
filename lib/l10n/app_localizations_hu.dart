@@ -25592,4 +25592,177 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get liveDone => 'Kész, mehet tovább';
+
+  @override
+  String get studioTabPress => 'Sajtó';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Szóvivő';
+
+  @override
+  String get studioTicketSeatPress => 'Első sor';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 sajtóterem · Terem évszak szerint · Karácsony és Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Itt találkozol a sajtóval. Válassz termet, vagy bízd az évszakra. A Kapitány csomaggal te magad ülsz az asztalnál.';
+
+  @override
+  String get studioPressClassic => 'Klasszikus pódium';
+
+  @override
+  String get studioPressBySeason => 'Évszak szerint';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'A terem a mai dátumot követi: tavasz, nyár, ősz, tél, Halloween, karácsony és újév.';
+
+  @override
+  String get studioPressRooms => 'Termek';
+
+  @override
+  String get studioPressSeasons => 'Évszakok';
+
+  @override
+  String get studioPressOccasions => 'Ünnepek';
+
+  @override
+  String get studioPressWall => 'Sajtófal';
+
+  @override
+  String get studioPressPitchside => 'A pálya mellett';
+
+  @override
+  String get studioPressHall => 'Szövetségi terem';
+
+  @override
+  String get studioPressTvStudio => 'Tévéstúdió';
+
+  @override
+  String get studioPressSpring => 'Tavasz';
+
+  @override
+  String get studioPressSummer => 'Nyár';
+
+  @override
+  String get studioPressAutumn => 'Ősz';
+
+  @override
+  String get studioPressWinter => 'Tél';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Karácsony';
+
+  @override
+  String get studioPressNewYear => 'Újév';
+
+  @override
+  String get campaignCentenaryTitle => 'A századik év';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, száz évvel az első világbajnokság után, egy ciklusra';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930-ban Uruguay rendezte az első világbajnokságot, és meg is nyerte. Száz évvel később Spanyolország, Portugália és Marokkó a házigazda, és senki sem ajándékoz helyet Uruguaynak: ki kell harcolnod. Ha sikerül, a torna első meccsét otthon játszod, Montevideóban. Hárommillió ember, egy büszke régi történet és egyetlen nyár, hogy megírd a következő fejezetét.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Bejutni a jubileumi világbajnokság negyeddöntőjébe';
+
+  @override
+  String get campaignStars1Centenary => 'Bejutni a negyeddöntőbe';
+
+  @override
+  String get campaignStars2Centenary => 'Bejutni a döntőbe';
+
+  @override
+  String get campaignStars3Centenary => 'Megnyerni a világbajnokságot';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Montevideóban ezt 1930 mellett fogják mesélni. Száz év hosszú várakozás volt egy új fejezetre.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'A jubileum ünnep nélkül telt el. Montevideóban továbbra is 1930-ról mesélnek.';
+
+  @override
+  String get campaignMonacoTitle => 'A Hercegség csillagai';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco öt ciklusra átveszi Andorra helyét Európában, a helyi klub hat csillagával';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Két négyzetkilométer az Alpok és a tenger között, híres kikötő és nagy klub, de sosem jutott hely az európai futballban. Most Monaco átveszi Andorra helyét, és a 100. helyről indul. A klub megtette a magáét: hat csillaga monacói útlevelet kapott, és magára ölti a piros-fehéret. A keret többi része helyi játékos, nagyjából luxemburgi szinten. Ebből egy átlagos csapat lesz néhány csillaggal, és a csillagok nem maradnak örökké fiatalok. Öt ciklus, hogy kijuss egy Európa-bajnokságra, majd egy világbajnokságra, és az egyiket meg is nyerd.';
+
+  @override
+  String get campaignMonacoGoal => 'Kijutni egy Európa-bajnokságra';
+
+  @override
+  String get campaignStars1Monaco => 'Kijutni egy Európa-bajnokságra';
+
+  @override
+  String get campaignStars2Monaco => 'Kijutni egy világbajnokságra';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Megnyerni az Európa-bajnokságot vagy a világbajnokságot';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'A kikötő jachtjai egész éjjel dudáltak. Az asztal legkisebb vendége ott maradt vacsorára.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'A csillagok visszatértek a klubjukhoz, a kikötő elcsendesedett. A Szikla még ott áll, és várja a következőt.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Csak hazai';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazília, csak a brazil bajnokság játékosaival, két ciklusra';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'A szövetség megelégelte a válogatottat, amely a repülőtéren találkozik. Mától csak az húzhatja fel a sárga mezt, aki Brazíliában játszik. Az Európában játszó híres nevek kimaradnak, hacsak haza nem térnek, a helyükön pedig olyanok állnak, akikről a világ sosem hallott. Figyeld az átigazolásokat is: aki külföldre szerződik, kikerül a keretedből. Két ciklus, hogy megmutasd: a hazai bajnokság is elég.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Bejutni egy világbajnokság elődöntőjébe';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Bejutni egy világbajnokság elődöntőjébe';
+
+  @override
+  String get campaignStars2HomeOnly => 'Megnyerni a világbajnokságot';
+
+  @override
+  String get campaignStars3HomeOnly => 'És megnyerni a Dél-amerikai Kupát';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Az Európában játszókat már senki sem emlegeti. Elég volt a hazai bajnokság.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'A szövetség csendben eltörölte a szabályt, és Európában újra csörögnek a telefonok.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Szabály: csak a saját ország klubjaiban játszók válogathatók, akár te választasz, akár más helyetted. Aki külföldre szerződik, kiesik, aki hazatér, újra válogatható.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Csak hazai bajnokság: külföldi klub játékosa nem hívható meg. Ha hazatér, újra meghívható.';
 }

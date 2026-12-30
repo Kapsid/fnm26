@@ -24777,4 +24777,166 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get liveDone => '完了、再開する';
+
+  @override
+  String get studioTabPress => 'メディア';
+
+  @override
+  String get supporterBadgeSpokesperson => 'スポークスマン';
+
+  @override
+  String get studioTicketSeatPress => '最前列';
+
+  @override
+  String get studioTicketPerksPress => '11種類の記者会見場 · 季節に合わせた会場 · クリスマスとハロウィン';
+
+  @override
+  String get studioPressBlurb =>
+      'ここが報道陣と向き合う場所です。会場を選ぶか、季節に任せましょう。監督パックがあれば、あなた自身が席に着きます。';
+
+  @override
+  String get studioPressClassic => 'クラシックな壇上';
+
+  @override
+  String get studioPressBySeason => '季節に合わせる';
+
+  @override
+  String get studioPressBySeasonNote => '会場は今日の日付に従います：春、夏、秋、冬、ハロウィン、クリスマス、新年。';
+
+  @override
+  String get studioPressRooms => '会場';
+
+  @override
+  String get studioPressSeasons => '季節';
+
+  @override
+  String get studioPressOccasions => '行事';
+
+  @override
+  String get studioPressWall => 'プレスウォール';
+
+  @override
+  String get studioPressPitchside => 'ピッチサイド';
+
+  @override
+  String get studioPressHall => '協会ホール';
+
+  @override
+  String get studioPressTvStudio => 'テレビスタジオ';
+
+  @override
+  String get studioPressSpring => '春';
+
+  @override
+  String get studioPressSummer => '夏';
+
+  @override
+  String get studioPressAutumn => '秋';
+
+  @override
+  String get studioPressWinter => '冬';
+
+  @override
+  String get studioPressHalloween => 'ハロウィン';
+
+  @override
+  String get studioPressChristmas => 'クリスマス';
+
+  @override
+  String get studioPressNewYear => '新年';
+
+  @override
+  String get campaignCentenaryTitle => '百年';
+
+  @override
+  String get campaignCentenaryTwist => '最初の世界選手権から百年後のウルグアイ、1サイクル';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930年、ウルグアイは最初の世界選手権を開催し、優勝した。百年後の開催国はスペイン、ポルトガル、モロッコ。ウルグアイに出場枠を譲る者はいない。予選を勝ち抜くしかない。突破すれば、本大会の初戦は地元モンテビデオで行われる。300万の人々、誇り高い古い物語、そして次の章を書くためのひと夏。';
+
+  @override
+  String get campaignCentenaryGoal => '百年記念の世界選手権で準々決勝に進出';
+
+  @override
+  String get campaignStars1Centenary => '準々決勝進出';
+
+  @override
+  String get campaignStars2Centenary => '決勝進出';
+
+  @override
+  String get campaignStars3Centenary => '世界選手権優勝';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'モンテビデオでは、この夏が1930年と並んで語られるだろう。新しい章まで百年、長い待ち時間だった。';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      '百年の節目は祝宴のないまま過ぎた。モンテビデオで語られるのは、今も1930年だ。';
+
+  @override
+  String get campaignMonacoTitle => '公国のスターたち';
+
+  @override
+  String get campaignMonacoTwist => 'モナコが地元クラブのスター6人とともにアンドラに代わり欧州へ、5サイクル';
+
+  @override
+  String get campaignMonacoIntro =>
+      'アルプスと海に挟まれた2平方キロメートル。名高い港と大きなクラブはあっても、欧州サッカーに居場所はなかった。今、モナコがアンドラに代わり、100位から始める。クラブは役目を果たした。6人のスターがモナコのパスポートを受け取り、赤と白をまとう。残りはルクセンブルクほどの実力の地元選手たち。数人のスターがいる平均的なチームだが、スターもいつまでも若くはない。5サイクルで欧州選手権、続いて世界選手権に出場し、どちらかで優勝せよ。';
+
+  @override
+  String get campaignMonacoGoal => '欧州選手権出場';
+
+  @override
+  String get campaignStars1Monaco => '欧州選手権出場';
+
+  @override
+  String get campaignStars2Monaco => '世界選手権出場';
+
+  @override
+  String get campaignStars3Monaco => '欧州選手権または世界選手権優勝';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      '港のヨットは一晩中汽笛を鳴らした。食卓でいちばん小さな客は、夕食まで残った。';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'スターたちはクラブへ戻り、港は静かになった。岩山は今もそこに立ち、次の者を待っている。';
+
+  @override
+  String get campaignHomeOnlyTitle => '国内組だけ';
+
+  @override
+  String get campaignHomeOnlyTwist => 'ブラジル、国内リーグの選手だけで2サイクル';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      '空港で集合する代表に、協会はうんざりしている。今日から黄色いユニフォームを着られるのは、ブラジルでプレーする者だけ。欧州の有名選手は、帰国しない限り対象外。代わりに立つのは、世界が聞いたこともない男たちだ。移籍にも目を配ろう。国外のクラブと契約した選手は代表から外れる。国内リーグだけで十分だと示すための2サイクル。';
+
+  @override
+  String get campaignHomeOnlyGoal => '世界選手権ベスト4';
+
+  @override
+  String get campaignStars1HomeOnly => '世界選手権ベスト4';
+
+  @override
+  String get campaignStars2HomeOnly => '世界選手権優勝';
+
+  @override
+  String get campaignStars3HomeOnly => 'さらに南米カップで優勝';
+
+  @override
+  String get campaignVerdictHomeOnlyWon => '欧州の選手のことは、もう誰も尋ねない。国内リーグで十分だった。';
+
+  @override
+  String get campaignVerdictHomeOnlyLost => '協会はひっそりと規則を取り下げ、欧州ではまた電話が鳴っている。';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'ルール：選べるのは自国のクラブに所属する選手だけ。自分で選んでも、誰かに任せても同じ。国外のクラブと契約した選手は外れ、帰国した選手は再び選べる。';
+
+  @override
+  String get callUpsHomeLeague => '国内リーグ限定：国外クラブの選手は招集できない。帰国すれば再び招集できる。';
 }

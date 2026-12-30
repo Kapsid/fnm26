@@ -175,13 +175,13 @@ void main() {
   });
 
   group('tickets, with the store', () {
-    testWidgets('three tickets on sale (broadcast, cards, manager), each '
+    testWidgets('four tickets on sale (broadcast, cards, manager, press), each '
         'with its own price and badge; no retired pack offered', (
       tester,
     ) async {
       await pumpStudio(tester, toggles: false, products: allProducts());
-      expect(find.byType(SupporterTicket), findsNWidgets(3));
-      expect(find.text('€0.99'), findsNWidgets(3));
+      expect(find.byType(SupporterTicket), findsNWidgets(4));
+      expect(find.text('€0.99'), findsNWidgets(4));
       // In Studio order.
       final tops = [
         for (final p in SupporterPack.sold)
@@ -215,7 +215,12 @@ void main() {
           findsOneWidget,
         );
       }
-      for (final badge in ['COMMENTATOR', 'COLLECTOR', 'GAFFER']) {
+      for (final badge in [
+        'COMMENTATOR',
+        'COLLECTOR',
+        'GAFFER',
+        'SPOKESPERSON',
+      ]) {
         expect(
           find.descendant(
             of: find.byType(SupporterTag),
@@ -239,7 +244,7 @@ void main() {
       tester,
     ) async {
       await pumpStudio(tester, toggles: false);
-      expect(find.byType(SupporterTicket), findsNWidgets(3));
+      expect(find.byType(SupporterTicket), findsNWidgets(4));
       expect(find.textContaining('€'), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -256,7 +261,7 @@ void main() {
       );
       expect(find.text('OWNED'), findsOneWidget);
       expect(find.textContaining('NO. '), findsOneWidget);
-      expect(find.text('€0.99'), findsNWidgets(2));
+      expect(find.text('€0.99'), findsNWidgets(3));
       expect(
         find.ancestor(
           of: find.byKey(SupporterTicket.keyFor(SupporterPack.cards)),
@@ -281,7 +286,7 @@ void main() {
         expect(c.read(supporterOwnedPacksProvider), [retired]);
         expect(c.read(supporterBadgeProvider), retired);
         expect(find.byKey(SupporterTicket.keyFor(retired)), findsNothing);
-        expect(find.byType(SupporterTicket), findsNWidgets(3));
+        expect(find.byType(SupporterTicket), findsNWidgets(4));
         expect(find.text('OWNED'), findsNothing);
         // The picker shows the badge the buyer keeps.
         expect(find.byKey(StudioSupportTab.badgePickerKey), findsOneWidget);
@@ -386,13 +391,13 @@ void main() {
   });
 
   group('the test switches', () {
-    testWidgets('three tickets, each with its list price and an Off switch; '
+    testWidgets('four tickets, each with its list price and an Off switch; '
         'no store, no restore', (tester) async {
       await pumpStudio(tester, toggles: true);
-      expect(find.byType(SupporterTicket), findsNWidgets(3));
-      expect(find.byType(Switch), findsNWidgets(3));
-      expect(find.text('OFF'), findsNWidgets(3));
-      expect(find.text('€0.99'), findsNWidgets(3));
+      expect(find.byType(SupporterTicket), findsNWidgets(4));
+      expect(find.byType(Switch), findsNWidgets(4));
+      expect(find.text('OFF'), findsNWidgets(4));
+      expect(find.text('€0.99'), findsNWidgets(4));
       expect(find.byKey(StudioSupportTab.testNoteKey), findsOneWidget);
       expect(find.byKey(StudioSupportTab.restoreKey), findsNothing);
       expect(find.byKey(StudioSupportTab.noPricesKey), findsNothing);
@@ -581,17 +586,32 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the shop fits 320 px in every language', (tester) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      await tester.pumpWidget(const SizedBox());
+      await pumpStudio(
+        tester,
+        toggles: false,
+        products: allProducts(),
+        size: const Size(320, 2400),
+        locale: locale,
+      );
+      expect(tester.takeException(), isNull, reason: '$locale');
+    }
+  });
+
   testWidgets('every tab is live and listed; Cards opens its own page', (
     tester,
   ) async {
     expect(kStudioLiveTabs, StudioTab.values.toSet());
     expect(studioVisibleTabs, StudioTab.values);
-    // Exactly four: the Theme and Kits tabs are gone.
+    // Exactly five: the Theme and Kits tabs are gone.
     expect(StudioTab.values, const [
       StudioTab.support,
       StudioTab.broadcast,
       StudioTab.cards,
       StudioTab.manager,
+      StudioTab.press,
     ]);
     await pumpStudio(
       tester,
@@ -643,6 +663,7 @@ void main() {
       SupporterPack.kits: 'KITMAN',
       SupporterPack.cards: 'COLLECTOR',
       SupporterPack.manager: 'GAFFER',
+      SupporterPack.press: 'SPOKESPERSON',
     };
 
     testWidgets('flat silver with its name per pack, nothing for none', (

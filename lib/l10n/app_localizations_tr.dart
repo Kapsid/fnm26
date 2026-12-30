@@ -25559,4 +25559,181 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get liveDone => 'Tamam, devam et';
+
+  @override
+  String get studioTabPress => 'Basın';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Sözcü';
+
+  @override
+  String get studioTicketSeatPress => 'Ön sıra';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 basın toplantısı salonu · Mevsime göre salon · Noel ve Cadılar Bayramı';
+
+  @override
+  String get studioPressBlurb =>
+      'Basınla burada buluşursun. Bir salon seç ya da seçimi mevsime bırak. Teknik Direktör paketiyle masada sen oturursun.';
+
+  @override
+  String get studioPressClassic => 'Klasik kürsü';
+
+  @override
+  String get studioPressBySeason => 'Mevsime göre';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Salon bugünün tarihini izler: ilkbahar, yaz, sonbahar, kış, Cadılar Bayramı, Noel ve Yeni Yıl.';
+
+  @override
+  String get studioPressRooms => 'Salonlar';
+
+  @override
+  String get studioPressSeasons => 'Mevsimler';
+
+  @override
+  String get studioPressOccasions => 'Özel günler';
+
+  @override
+  String get studioPressWall => 'Basın duvarı';
+
+  @override
+  String get studioPressPitchside => 'Saha kenarı';
+
+  @override
+  String get studioPressHall => 'Federasyon salonu';
+
+  @override
+  String get studioPressTvStudio => 'TV stüdyosu';
+
+  @override
+  String get studioPressSpring => 'İlkbahar';
+
+  @override
+  String get studioPressSummer => 'Yaz';
+
+  @override
+  String get studioPressAutumn => 'Sonbahar';
+
+  @override
+  String get studioPressWinter => 'Kış';
+
+  @override
+  String get studioPressHalloween => 'Cadılar Bayramı';
+
+  @override
+  String get studioPressChristmas => 'Noel';
+
+  @override
+  String get studioPressNewYear => 'Yeni Yıl';
+
+  @override
+  String get campaignCentenaryTitle => 'Yüzüncü Yıl';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'İlk Dünya Şampiyonası\'ndan yüz yıl sonra Uruguay, bir dönem boyunca';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Uruguay 1930\'da ilk Dünya Şampiyonası\'na ev sahipliği yaptı ve kazandı. Yüz yıl sonra turnuvanın ev sahipleri İspanya, Portekiz ve Fas; Uruguay\'a da kimse yer hediye etmiyor: elemeleri geçmen gerek. Başarırsan finallerdeki ilk maçını evinde, Montevideo\'da oynarsın. Üç milyon insan, gururlu eski bir hikâye ve sonraki bölümünü yazmak için tek bir yaz.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Yüzüncü yıl Dünya Şampiyonası\'nda çeyrek finale çık';
+
+  @override
+  String get campaignStars1Centenary => 'Çeyrek finale çık';
+
+  @override
+  String get campaignStars2Centenary => 'Finale çık';
+
+  @override
+  String get campaignStars3Centenary => 'Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Montevideo\'da bunu 1930\'un yanında anlatacaklar. Yeni bir bölüm için yüz yıl uzun bir bekleyişti.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Yüzüncü yıl kutlamasız geçti. Montevideo\'da hâlâ 1930 anlatılıyor.';
+
+  @override
+  String get campaignMonacoTitle => 'Prensliğin Yıldızları';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako, yerel kulübün altı yıldızıyla beş dönem boyunca Avrupa\'da Andorra\'nın yerini alıyor';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Alpler ile deniz arasında iki kilometrekare, ünlü bir liman ve büyük bir kulüp, ama Avrupa futbolunda hiç yer yok. Şimdi Monako, Andorra\'nın yerini alıyor ve 100. sıradan başlıyor. Kulüp üzerine düşeni yaptı: altı yıldızı Monako pasaportu aldı ve kırmızı beyazı giyiyor. Kadronun geri kalanı aşağı yukarı Lüksemburg düzeyinde yerel oyuncular. Ortaya birkaç yıldızı olan ortalama bir takım çıkıyor ve yıldızlar sonsuza dek genç kalmayacak. Bir Avrupa Şampiyonası\'na, sonra bir Dünya Şampiyonası\'na katılmak ve birini kazanmak için beş dönem.';
+
+  @override
+  String get campaignMonacoGoal =>
+      'Bir Avrupa Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars1Monaco =>
+      'Bir Avrupa Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars2Monaco =>
+      'Bir Dünya Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Avrupa Şampiyonası\'nı ya da Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Limandaki yatlar bütün gece korna çaldı. Masanın en küçük konuğu akşam yemeğine kaldı.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Yıldızlar kulüplerine döndü, liman sessizliğe büründü. Kaya hâlâ orada, sıradakini bekliyor.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Sadece Yurttan';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brezilya, iki dönem boyunca yalnızca Brezilya ligindeki oyuncularla';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Federasyon havaalanında buluşan milli takımdan bıktı. Bugünden itibaren sarı formayı yalnızca Brezilya\'da oynayanlar giyebilir. Avrupa\'daki ünlü isimler yurda dönmedikçe dışarıda ve yerlerinde dünyanın hiç duymadığı adamlar var. Transferleri de izle: yurt dışına imza atan kadrondan çıkar. Yurttaki ligin yettiğini göstermek için iki dönem.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Bir Dünya Şampiyonası\'nda yarı finale çık';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Bir Dünya Şampiyonası\'nda yarı finale çık';
+
+  @override
+  String get campaignStars2HomeOnly => 'Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignStars3HomeOnly => 'Ve Güney Amerika Kupası\'nı kazan';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Artık kimse Avrupa\'dakileri sormuyor. Yurttaki lig yetti.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Federasyon kuralı sessizce kaldırdı ve Avrupa\'da telefonlar yine çalıyor.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Kural: ister sen seç ister senin yerine başkası, yalnızca kendi ülkesindeki kulüplerde oynayanlar seçilebilir. Yurt dışına imza atan dışarıda kalır, yurda dönen yeniden seçilebilir.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Yalnızca yerel lig: yabancı bir kulübün oyuncusu davet edilemez. Yurda dönerse yeniden davet edilebilir.';
 }

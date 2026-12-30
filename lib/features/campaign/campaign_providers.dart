@@ -24,6 +24,7 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
+import 'package:fnm/domain/services/player/selection_home_league.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/campaign/campaign_record_store.dart';
@@ -373,6 +374,8 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
           def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
           def.goal == CampaignGoal.regionalThenWorldThenContinental ||
+          def.goal == CampaignGoal.worldQuarterThenFinalThenTitle ||
+          def.goal == CampaignGoal.worldSemiThenTitleThenDouble ||
           def.goal == CampaignGoal.doubleCrown ||
           def.goal == CampaignGoal.longHaul;
       final cycleRuns = <({int ordinal, bool over})>[];
@@ -558,6 +561,15 @@ campaignProgressProvider = FutureProvider.autoDispose
             qualifiedWorld: worldRuns.any((r) => r.ordinal >= 2),
             wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
           ),
+        CampaignGoal.worldQuarterThenFinalThenTitle =>
+          quarterThenFinalThenTitleStars(worldRuns.last.ordinal),
+        CampaignGoal.worldSemiThenTitleThenDouble =>
+          semiThenTitleThenDoubleStars(
+            bestWorld: worldRuns
+                .map((r) => r.ordinal)
+                .reduce((a, b) => a > b ? a : b),
+            wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
+          ),
         // The monthly challenges are graded by points; the stars only say
         // whether there is something to show for the run.
         CampaignGoal.doubleCrown =>
@@ -616,6 +628,12 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.firstWinThenContinentalThenKnockout => reached == 3,
         // The Asian title ends Island of the Gods' run.
         CampaignGoal.regionalThenWorldThenContinental => reached == 3,
+        // Judged the moment the centenary's World Championship is over for
+        // Uruguay; not reaching it is judged at the end of the cycle.
+        CampaignGoal.worldQuarterThenFinalThenTitle =>
+          worldRuns.last.over && worldRuns.last.ordinal >= 2,
+        // Both titles end Home Only; anything less runs to the last cycle.
+        CampaignGoal.worldSemiThenTitleThenDouble => reached == 3,
         // Both titles in: nothing left to be quicker at.
         CampaignGoal.doubleCrown => reached == 3,
         // Every cycle counts, so only the last one's end settles it.
@@ -934,6 +952,12 @@ class CampaignService {
             // from the capped pool.
             if (def.selectionUnderAge case final age?)
               SelectionAgeCap.markerFor(def.nationId, age),
+            // Or a selection held to its own league (Home Only's).
+            if (def.selectionHomeLeague)
+              SelectionHomeLeague.markerFor(def.nationId),
+            // And a first World Championship match at home (the Centenary's).
+            if (def.openingMatchAtHome)
+              HostBidding.openingHomeKind(0, def.nationId),
           ],
           startingRanks: startingRanks,
           // A run starts on the current starting ranking, the same one a
@@ -1034,6 +1058,29 @@ class CampaignService {
         // The default XI was picked when the career was created, before the
         // transplant: re-pick it, or the new arrivals start on the bench
         // until the manager thinks to redo the lineup by hand.
+        await _repickLineup(career, def.nationId);
+      }
+      if (def.transplantPlayerIds.isNotEmpty) {
+        // A club's gift to its state (Monaco's six): each man by id, from
+        // whatever nation he plays for.
+        final players = _ref.read(playerRepositoryProvider);
+        final repo = _ref.read(careerRepositoryProvider);
+        for (final id in def.transplantPlayerIds) {
+          final p = await players.byId(
+            id,
+            saveSeed: career.rngSeed,
+            careerId: career.id,
+          );
+          // A custom database may have dropped him.
+          if (p == null) continue;
+          await repo.addNaturalizationOffer(
+            careerId: career.id,
+            playerId: p.id,
+            sourceNationId: p.nationId,
+            cycle: 0,
+          );
+          await repo.setNaturalizationStatus(career.id, p.id, 'accepted');
+        }
         await _repickLineup(career, def.nationId);
       }
       if (def.donorNationIds.isNotEmpty) {
