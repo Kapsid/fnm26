@@ -23,5 +23,24 @@
   "durable_objects": {
     "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }],
+  "env": {
+    // The trial server, apart from the real one, with a database of its own:
+    // `wrangler deploy --env test`. It takes any purchase as genuine, so it
+    // must never be the address of a game in the stores.
+    "test": {
+      "name": "fnm-server-test",
+      "vars": { "MIN_API": "1", "MAINTENANCE": "0", "TRUST_PURCHASES": "1" },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "fnm-test",
+          "database_id": "32cfb30f-dd4d-4aeb-a80d-41d153c3313d"
+        }
+      ],
+      "durable_objects": {
+        "bindings": [{ "name": "ROOMS", "class_name": "Room" }]
+      }
+    }
+  }
 }
