@@ -1,0 +1,381 @@
+import { DurableObject } from "cloudflare:workers";
+import { type Env, type Json, shuffled } from "./util";
+
+export const MODES = ["classic", "career"] as const;
+export const LIMITS = [0, 300, 3600, 86_400] as const;
+
+export interface Settings {
+  mode: (typeof MODES)[number];
+  /** The classic cup's year. */
+  year: number;
+  /** The database's name, or null for the game's own world. */
+  world: string | null;
+  size: number;
+  pauses: number;
+  /** Seconds a turn may take; 0 for as long as it needs. */
+  limit: number;
+  expiry: "assistant" | "forfeit";
+  teams: "own" | "random";
+}
+
+interface Member {
+  id: string;
+  nation: number | null;
+  ready: boolean;
+  /** Left after the start: the assistant leads the team from then on. */
+  left: boolean;
+  lineup: unknown;
+}
+
+interface Turn {
+  player: string;
+  since: number;
+  deadline: number | null;
+}
+
+interface LogEntry {
+  at: number;
+  player: string;
+  /** Whether the assistant played it, or it was lost to the clock. */
+  by: "player" | "assistant" | "forfeit";
+  match: Json | null;
+}
+
+interface Meta {
+  id: string;
+  code: string;
+  name: string;
+  host: string;
+  engine: number;
+  settings: Settings;
+  phase: "lobby" | "playing" | "finished";
+  /** Set once the host has drawn the teams. */
+  drawn: boolean;
+  members: Member[];
+  version: number;
+  turn: Turn | null;
+  log: LogEntry[];
+}
+
+export type Reply = { ok: Json } | { error: string; status: number };
+
+const no = (status: number, error: string): Reply => ({ status, error });
+
+/** How long a room nobody touches is kept. */
+const IDLE = 60 * 86_400_000;
+
+/**
+ * One room: who sits in it, whose turn it is and the game itself. Everything
+ * that changes a room goes through here, one call at a time, so two players
+ * can never take one team or play one turn. The game ([state]) is text the
+ * server does not read: the matches are played on the players' phones.
+ */
+export class Room extends DurableObject<Env> {
+  private meta: Meta | undefined;
+
+  constructor(ctx: DurableObjectState, env: Env) {
+    super(ctx, env);
+    void ctx.blockConcurrencyWhile(async () => {
+      this.meta = await ctx.storage.get<Meta>("meta");
+    });
+  }
+
+  async create(meta: Pick<Meta, "id" | "code" | "name" | "host" | "engine" | "settings">, world: string | null) {
+    this.meta = {
+      ...meta,
+      phase: "lobby",
+      drawn: false,
+      members: [seat(meta.host)],
+      version: 0,
+      turn: null,
+      log: [],
+    };
+    if (world !== null) await this.ctx.storage.put("world", world);
+    await this.save();
+  }
+
+  async view(player: string): Promise<Reply> {
+    const m = this.meta;
+    if (!m) return no(404, "no_room");
+    if (!this.member(player)) return no(403, "not_member");
+    return { ok: this.shown() };
+  }
+
+  async world(player: string): Promise<string | null> {
+    if (!this.member(player)) return null;
+    return (await this.ctx.storage.get<string>("world")) ?? null;
+  }
+
+  async game(player: string): Promise<{ version: number; state: string } | null> {
+    if (!this.member(player) || this.meta!.version === 0) return null;
+    return {
+      version: this.meta!.version,
+      state: (await this.ctx.storage.get<string>("state"))!,
+    };
+  }
+
+  async join(player: string, engine: number): Promise<Reply> {
+    const m = this.meta;
+    if (!m) return no(404, "no_room");
+    if (this.member(player)) return { ok: this.shown() };
+    // One phone's result is everyone's, so all must run the same rules.
+    if (engine !== m.engine) return no(409, engine < m.engine ? "update_needed" : "room_older");
+    if (m.phase !== "lobby") return no(409, "already_started");
+    if (m.members.length >= m.settings.size) return no(409, "room_full");
+    m.members.push(seat(player));
+    // Whoever comes after the draw has no team: it has to be drawn again.
+    this.undraw();
+    await this.save();
+    return { ok: this.shown() };
+  }
+
+  /** Lets [player] go. The room goes with the last one. */
+  async leave(player: string): Promise<{ gone: boolean }> {
+    const m = this.meta;
+    const member = this.member(player);
+    if (!m || !member) return { gone: false };
+    if (m.phase === "lobby") {
+      m.members = m.members.filter((x) => x.id !== player);
+      if (m.drawn) this.undraw();
+    } else {
+      member.left = true;
+      member.lineup = null;
+      // Their turn is the assistant's at once, not when the time runs out.
+      if (m.turn?.player === player) m.turn.deadline = Date.now();
+    }
+    const next = m.members.find((x) => !x.left);
+    if (!next) {
+      await this.wipe();
+      return { gone: true };
+    }
+    if (m.host === player) m.host = next.id;
+    await this.save();
+    return { gone: false };
+  }
+
+  async act(player: string, action: string, body: Json): Promise<Reply> {
+    const m = this.meta;
+    const member = this.member(player);
+    if (!m) return no(404, "no_room");
+    if (!member) return no(403, "not_member");
+    let result: Reply | null;
+    switch (action) {
+      case "team":
+        result = this.pickTeam(member, body);
+        break;
+      case "ready":
+        result = this.setReady(member, body);
+        break;
+      case "draw":
+        result = this.draw(player, body);
+        break;
+      case "start":
+        result = await this.start(player, body);
+        break;
+      case "lineup":
+        // At any time: it is what the team plays when they are not there.
+        if (m.phase !== "playing") return no(409, "not_playing");
+        if (JSON.stringify(body["lineup"] ?? null).length > 20_000) return no(413, "too_large");
+        member.lineup = body["lineup"] ?? null;
+        result = null;
+        break;
+      case "turn":
+        result = await this.playTurn(player, body);
+        break;
+      default:
+        return no(404, "not_found");
+    }
+    if (result) return result;
+    await this.save();
+    return { ok: this.shown() };
+  }
+
+  private pickTeam(member: Member, body: Json): Reply | null {
+    const m = this.meta!;
+    const nation = body["nation"];
+    if (m.phase !== "lobby") return no(409, "already_started");
+    if (m.drawn || m.settings.teams === "random") return no(409, "teams_drawn");
+    if (nation !== null && !isNation(nation)) return no(400, "bad_request");
+    if (nation !== null && m.members.some((x) => x !== member && x.nation === nation)) {
+      return no(409, "team_taken");
+    }
+    member.nation = nation;
+    member.ready = false;
+    return null;
+  }
+
+  private setReady(member: Member, body: Json): Reply | null {
+    const m = this.meta!;
+    if (m.phase !== "lobby") return no(409, "already_started");
+    const on = body["ready"] === true;
+    // With random teams there may be nothing to pick yet.
+    if (on && member.nation === null && m.settings.teams === "own") return no(409, "no_team");
+    member.ready = on;
+    return null;
+  }
+
+  /** The host deals everybody a team of [nations]; none puts the choice back. */
+  private draw(player: string, body: Json): Reply | null {
+    const m = this.meta!;
+    if (m.host !== player) return no(403, "host_only");
+    if (m.phase !== "lobby") return no(409, "already_started");
+    const nations = body["nations"];
+    if (nations === null) {
+      m.settings.teams = "own";
+      this.undraw();
+      return null;
+    }
+    if (!Array.isArray(nations) || nations.length > 300 || !nations.every(isNation)) {
+      return no(400, "bad_request");
+    }
+    const pool = shuffled([...new Set(nations)]);
+    if (pool.length < m.members.length) return no(400, "bad_request");
+    m.members.forEach((x, i) => (x.nation = pool[i]!));
+    m.drawn = true;
+    return null;
+  }
+
+  private undraw() {
+    const m = this.meta!;
+    if (!m.drawn) return;
+    m.drawn = false;
+    for (const x of m.members) {
+      x.nation = null;
+      x.ready = false;
+    }
+  }
+
+  private async start(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    if (m.host !== player) return no(403, "host_only");
+    if (m.phase !== "lobby") return no(409, "already_started");
+    if (m.members.length < 2) return no(409, "too_few");
+    if (m.members.some((x) => !x.ready || x.nation === null)) return no(409, "not_ready");
+    // The game was made for the teams the host saw, which must still be so.
+    const seats = body["seats"];
+    if (
+      seats === null || typeof seats !== "object" ||
+      m.members.some((x) => (seats as Json)[x.id] !== x.nation)
+    ) {
+      return no(409, "stale");
+    }
+    if (typeof body["state"] !== "string") return no(400, "bad_request");
+    if (!this.setTurn(body["next"])) return no(400, "bad_request");
+    m.phase = "playing";
+    await this.keep(body["state"]);
+    return null;
+  }
+
+  private async playTurn(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    const turn = m.turn;
+    if (m.phase !== "playing" || !turn) return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    const mine = turn.player === player;
+    if (!mine && !this.expired(turn)) return no(409, "not_your_turn");
+    if (typeof body["state"] !== "string") return no(400, "bad_request");
+    const over = body["next"] === null;
+    if (over) m.turn = null;
+    else if (!this.setTurn(body["next"])) return no(400, "bad_request");
+    const match = body["match"];
+    const kept = match !== null && typeof match === "object" ? (match as Json) : null;
+    if (JSON.stringify(kept).length > 2000) return no(413, "too_large");
+    m.log.push({
+      at: Date.now(),
+      player: turn.player,
+      by: mine ? "player" : m.settings.expiry,
+      match: kept,
+    });
+    m.log = m.log.slice(-60);
+    if (over) m.phase = "finished";
+    await this.keep(body["state"]);
+    if (kept) await this.fileMatch(turn.player, kept);
+    return null;
+  }
+
+  /** Files a match two players had against each other in their records. */
+  private async fileMatch(player: string, match: Json) {
+    const m = this.meta!;
+    const rival = m.members.find((x) => x.nation === match["opponent"]);
+    const [fixture, gf, ga, outcome] = ["fixture", "goalsFor", "goalsAgainst", "outcome"].map(
+      (k) => match[k],
+    ) as number[];
+    if (!rival || rival.id === player) return;
+    if (![fixture, gf, ga].every((n) => Number.isInteger(n) && n! >= 0 && n! < 100_000)) return;
+    if (![-1, 0, 1].includes(outcome!)) return;
+    await this.env.DB.prepare(
+      `INSERT OR IGNORE INTO matches (room, fixture, a, b, goals_a, goals_b, outcome, is_final, mode, at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(m.id, fixture, player, rival.id, gf, ga, outcome, match["final"] === true ? 1 : 0, m.settings.mode, Date.now())
+      .run();
+  }
+
+  /** Hands the turn to [player], who has to be playing still. */
+  private setTurn(player: unknown): boolean {
+    const m = this.meta!;
+    const next = m.members.find((x) => x.id === player);
+    if (!next) return false;
+    const now = Date.now();
+    m.turn = {
+      player: next.id,
+      since: now,
+      deadline: next.left ? now : m.settings.limit === 0 ? null : now + m.settings.limit * 1000,
+    };
+    return true;
+  }
+
+  private expired(turn: Turn): boolean {
+    return turn.deadline !== null && Date.now() >= turn.deadline;
+  }
+
+  private member(player: string): Member | undefined {
+    return this.meta?.members.find((x) => x.id === player && !x.left);
+  }
+
+  private async keep(state: string) {
+    this.meta!.version++;
+    await this.ctx.storage.put("state", state);
+  }
+
+  private shown(): Json {
+    const m = this.meta!;
+    return { ...m, turn: m.turn && { ...m.turn, expired: this.expired(m.turn) }, now: Date.now() };
+  }
+
+  /** Keeps the room, and what the lists of rooms say about it. */
+  private async save() {
+    const m = this.meta!;
+    await this.ctx.storage.put("meta", m);
+    await this.ctx.storage.setAlarm(Date.now() + IDLE);
+    await this.env.DB.batch([
+      this.env.DB.prepare(
+        "UPDATE rooms SET host = ?, settings = ?, phase = ?, turn = ?, deadline = ?, updated_at = ? WHERE id = ?",
+      ).bind(m.host, JSON.stringify(m.settings), m.phase, m.turn?.player ?? null, m.turn?.deadline ?? null, Date.now(), m.id),
+      ...m.members.map((x) =>
+        this.env.DB.prepare("UPDATE members SET nation = ? WHERE room = ? AND player = ?").bind(x.nation, m.id, x.id),
+      ),
+    ]);
+  }
+
+  private async wipe() {
+    const id = this.meta!.id;
+    this.meta = undefined;
+    await this.ctx.storage.deleteAll();
+    await this.ctx.storage.deleteAlarm();
+    await this.env.DB.batch(
+      ["DELETE FROM rooms WHERE id = ?", "DELETE FROM members WHERE room = ?", "DELETE FROM invites WHERE room = ?"].map(
+        (sql) => this.env.DB.prepare(sql).bind(id),
+      ),
+    );
+  }
+
+  override async alarm() {
+    if (this.meta) await this.wipe();
+  }
+}
+
+const seat = (id: string): Member => ({ id, nation: null, ready: false, left: false, lineup: null });
+
+const isNation = (n: unknown): n is number =>
+  typeof n === "number" && Number.isInteger(n) && n > 0 && n < 1_000_000;

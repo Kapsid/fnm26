@@ -341,6 +341,7 @@ class ClassicTournament {
     required this.edition,
     required this.run,
     required this.squads,
+    this.rivals = const {},
   });
 
   /// Starts a run of [edition] with [nationId]: the group stage drawn and
@@ -365,6 +366,10 @@ class ClassicTournament {
 
   /// Every nation's squad, by nation id.
   final Map<int, List<Player>> squads;
+
+  /// The set-ups of the other teams led by people, by nation id: an online
+  /// room's other players. Empty when the manager plays alone.
+  final Map<int, ClassicLineup> rivals;
 
   int get me => run.nationId;
 
@@ -417,6 +422,7 @@ class ClassicTournament {
       edition: edition,
       run: ClassicRun.fromJson(j),
       squads: squads,
+      rivals: rivals,
     );
   }
 
@@ -428,21 +434,25 @@ class ClassicTournament {
 
   /// The manager's XI for the next match: his own pick where every man is
   /// fit and free, filled from the best fit otherwise.
-  List<Player> myXi() {
-    final byId = {for (final p in availableOf(me)) p.id: p};
-    return [for (final id in myLineup()) ?byId[id ?? -1]];
+  List<Player> myXi() => _xiOf(me, run.lineup);
+
+  List<Player> _xiOf(int nationId, ClassicLineup lineup) {
+    final byId = {for (final p in availableOf(nationId)) p.id: p};
+    return [for (final id in _slotsOf(nationId, lineup)) ?byId[id ?? -1]];
   }
 
   /// [myXi] by slot, as the tactics screen lays it out: each of the eleven
   /// slots' man (null only when nobody is left to fill one).
-  List<int?> myLineup() {
-    final pool = availableOf(me);
+  List<int?> myLineup() => _slotsOf(me, run.lineup);
+
+  List<int?> _slotsOf(int nationId, ClassicLineup lineup) {
+    final pool = availableOf(nationId);
     final byId = {for (final p in pool) p.id: p};
-    final slots = run.lineup.positions;
+    final slots = lineup.positions;
     final chosen = <int?>[
       for (var i = 0; i < 11; i++)
-        if (i < run.lineup.xi.length && byId.containsKey(run.lineup.xi[i]))
-          run.lineup.xi[i]
+        if (i < lineup.xi.length && byId.containsKey(lineup.xi[i]))
+          lineup.xi[i]
         else
           null,
     ];
@@ -451,7 +461,7 @@ class ClassicTournament {
         if (!chosen.contains(p.id)) p,
     ];
     // Each open slot takes the best fit for it among the men not picked.
-    final fill = bestEleven(run.lineup.formation, rest, slots: slots);
+    final fill = bestEleven(lineup.formation, rest, slots: slots);
     return [for (var i = 0; i < 11; i++) chosen[i] ?? fill[i]];
   }
 
@@ -495,31 +505,32 @@ class ClassicTournament {
   ({MatchTeam team, List<Player> bench}) _side(
     int nationId,
     int opponentId,
-    int fixtureId, {
-    required bool mine,
-  }) {
+    int fixtureId,
+  ) {
     final pool = availableOf(nationId);
-    if (mine) {
-      final xi = myXi();
+    // The manager's own set-up, or an online rival's; the AI's below.
+    final lineup = nationId == me ? run.lineup : rivals[nationId];
+    if (lineup != null) {
+      final xi = _xiOf(nationId, lineup);
       final ids = {for (final p in xi) p.id};
       return (
         team: MatchTeam(
           nationId: nationId,
           xi: xi,
-          formation: run.lineup.formation,
-          instructions: run.lineup.dials,
+          formation: lineup.formation,
+          instructions: lineup.dials,
           // Everything the tactics screen set, read as a career's match
           // reads its tactic: the switched places, each slot's role and
           // run, the full-backs, the throw-ins and the named takers.
-          switches: run.lineup.switches,
-          slotRoles: run.lineup.roles,
-          arrows: run.lineup.arrows,
-          fullBacks: run.lineup.fullBacks,
-          throwInStyle: run.lineup.throwInStyle,
-          penaltyTakerId: _ifIn(run.lineup.penaltyTaker, xi),
-          cornerTakerId: _ifIn(run.lineup.cornerTaker, xi),
-          freeKickTakerId: _ifIn(run.lineup.freeKickTaker, xi),
-          throwInTakerId: _ifIn(run.lineup.throwInTaker, xi),
+          switches: lineup.switches,
+          slotRoles: lineup.roles,
+          arrows: lineup.arrows,
+          fullBacks: lineup.fullBacks,
+          throwInStyle: lineup.throwInStyle,
+          penaltyTakerId: _ifIn(lineup.penaltyTaker, xi),
+          cornerTakerId: _ifIn(lineup.cornerTaker, xi),
+          freeKickTakerId: _ifIn(lineup.freeKickTaker, xi),
+          throwInTakerId: _ifIn(lineup.throwInTaker, xi),
         ),
         bench: [
           for (final p in pool)
@@ -566,7 +577,6 @@ class ClassicTournament {
     nationId,
     nationId == f.home ? f.away : f.home,
     f.id,
-    mine: nationId == me,
   );
 
   /// The host whose crowd [f] is played in front of: a host nation playing
@@ -582,8 +592,8 @@ class ClassicTournament {
   /// are fixed by the run's seed.
   ClassicPlayed play(ClassicFixture f, {int salt = 0}) {
     final rng = SeededRng.forFixture(run.seed ^ salt, f.id);
-    final home = _side(f.home, f.away, f.id, mine: f.home == me);
-    final away = _side(f.away, f.home, f.id, mine: f.away == me);
+    final home = _side(f.home, f.away, f.id);
+    final away = _side(f.away, f.home, f.id);
     final subs = [
       ...AiSubstitutions.plan(
         nationId: f.home,
@@ -719,10 +729,11 @@ class ClassicTournament {
         run.fixtures.every((x) => x.round != f.round || x.played)) {
       run.yellows.clear();
     }
-    if (f.involves(me)) _judge(f);
+    if (f.involves(me)) judge(f);
   }
 
-  void _judge(ClassicFixture f) {
+  /// What [f], a match of the manager's just recorded, means for his run.
+  void judge(ClassicFixture f) {
     final mine = f.home == me ? f.homeScore! : f.awayScore!;
     final theirs = f.home == me ? f.awayScore! : f.homeScore!;
     final shootout = f.homePens != null;
@@ -753,6 +764,39 @@ class ClassicTournament {
         if (!won) run.status = ClassicRunStatus.eliminated;
     }
   }
+
+  /// Ends the manager's run when a round he did not reach has been drawn, or
+  /// 1950's final group is over: what [advanceRounds] settles as it draws,
+  /// for a run whose rounds were drawn through another's (an online room's).
+  void settle() {
+    if (run.finished) return;
+    if (edition.hasSecondGroupStage && _round(_second).isNotEmpty) {
+      if (!secondRoundGroups()!.values.any((g) => g.contains(me))) {
+        run.status = ClassicRunStatus.eliminated;
+        return;
+      }
+      if (edition.hasFinalGroup) _settleFinalGroup();
+    }
+    final rounds = ClassicFormat.knockoutRounds(edition);
+    if (rounds.isEmpty || run.finished) return;
+    final drawn = edition.groupWinnersToFinal
+        ? _inRoundDrawn([ClassicFormat.third, ClassicFormat.finalRound])
+        : _inRoundDrawn([rounds.first]);
+    if (drawn == false && !_hasBye(me)) {
+      run.status = ClassicRunStatus.eliminated;
+    }
+  }
+
+  static const String _second = ClassicFormat.secondGroupRound;
+
+  /// Whether the manager plays in one of [rounds]; null before any of them
+  /// has been drawn.
+  bool? _inRoundDrawn(List<String> rounds) =>
+      rounds.every(
+        (r) => _round(r).isEmpty,
+      )
+      ? null
+      : rounds.any((r) => _inRound(r, me));
 
   /// Plays every match before the manager's next one (the same day's other
   /// games included), drawing the knockout rounds as they fill.
