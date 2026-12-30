@@ -820,7 +820,7 @@ abstract final class Campaigns {
   /// of the big club that plays there in the French league (the game's
   /// Monte Carlo FC) have taken its passport
   /// ([CampaignDef.transplantPlayerIds]); the men beside them are a little
-  /// better than Luxembourg's (`monacoAttributeFactor`), so the side is an
+  /// below Luxembourg's (`monacoAttributeFactor`), so the side is an
   /// average one with a few stars, and six men who will age. Pro, medium,
   /// five cycles. The European finals, the World Championship finals, either
   /// title. Seed 138 puts six men of six nations and six positions, rated

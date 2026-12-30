@@ -21,7 +21,7 @@ import 'package:fnm/domain/entities/player_attributes.dart';
 
 /// The factor on Luxembourg's attributes that [monacoSquad] was written
 /// with. A test re-derives the squad from this factor.
-const double monacoAttributeFactor = 1.05;
+const double monacoAttributeFactor = 0.92;
 
 /// Monaco's first names: French ones, a few of them Italian. Mirrors
 /// `"228".first` in `assets/data/country_names.json`, and is the fringe's
@@ -205,9 +205,9 @@ const List<Player> monacoSquad = [
     age: 19,
     position: PlayerPosition.gk,
     attributes: PlayerAttributes(
-      physical: 60,
-      technical: 54,
-      stamina: 57,
+      physical: 52,
+      technical: 47,
+      stamina: 50,
     ),
   ),
   Player(
@@ -217,9 +217,9 @@ const List<Player> monacoSquad = [
     age: 34,
     position: PlayerPosition.rb,
     attributes: PlayerAttributes(
-      physical: 67,
-      technical: 63,
-      stamina: 68,
+      physical: 59,
+      technical: 55,
+      stamina: 60,
     ),
   ),
   Player(
@@ -229,9 +229,9 @@ const List<Player> monacoSquad = [
     age: 19,
     position: PlayerPosition.cb,
     attributes: PlayerAttributes(
-      physical: 68,
-      technical: 60,
-      stamina: 60,
+      physical: 60,
+      technical: 52,
+      stamina: 52,
     ),
   ),
   Player(
@@ -241,9 +241,9 @@ const List<Player> monacoSquad = [
     age: 18,
     position: PlayerPosition.cb,
     attributes: PlayerAttributes(
-      physical: 65,
-      technical: 60,
-      stamina: 63,
+      physical: 57,
+      technical: 52,
+      stamina: 55,
     ),
   ),
   Player(
@@ -253,9 +253,9 @@ const List<Player> monacoSquad = [
     age: 31,
     position: PlayerPosition.lb,
     attributes: PlayerAttributes(
-      physical: 65,
-      technical: 60,
-      stamina: 65,
+      physical: 57,
+      technical: 52,
+      stamina: 57,
     ),
   ),
   Player(
@@ -265,9 +265,9 @@ const List<Player> monacoSquad = [
     age: 30,
     position: PlayerPosition.dm,
     attributes: PlayerAttributes(
-      physical: 62,
-      technical: 63,
-      stamina: 67,
+      physical: 54,
+      technical: 55,
+      stamina: 59,
     ),
   ),
   Player(
@@ -277,9 +277,9 @@ const List<Player> monacoSquad = [
     age: 30,
     position: PlayerPosition.cm,
     attributes: PlayerAttributes(
-      physical: 62,
-      technical: 62,
-      stamina: 68,
+      physical: 54,
+      technical: 54,
+      stamina: 60,
     ),
   ),
   Player(
@@ -289,9 +289,9 @@ const List<Player> monacoSquad = [
     age: 34,
     position: PlayerPosition.am,
     attributes: PlayerAttributes(
-      physical: 64,
-      technical: 66,
-      stamina: 65,
+      physical: 56,
+      technical: 58,
+      stamina: 57,
     ),
   ),
   Player(
@@ -301,9 +301,9 @@ const List<Player> monacoSquad = [
     age: 22,
     position: PlayerPosition.rw,
     attributes: PlayerAttributes(
-      physical: 62,
-      technical: 60,
-      stamina: 61,
+      physical: 54,
+      technical: 52,
+      stamina: 53,
     ),
   ),
   Player(
@@ -313,9 +313,9 @@ const List<Player> monacoSquad = [
     age: 32,
     position: PlayerPosition.st,
     attributes: PlayerAttributes(
-      physical: 66,
-      technical: 62,
-      stamina: 58,
+      physical: 58,
+      technical: 54,
+      stamina: 51,
     ),
   ),
   Player(
@@ -325,9 +325,9 @@ const List<Player> monacoSquad = [
     age: 22,
     position: PlayerPosition.lw,
     attributes: PlayerAttributes(
-      physical: 64,
-      technical: 63,
-      stamina: 62,
+      physical: 56,
+      technical: 55,
+      stamina: 54,
     ),
   ),
   Player(
@@ -337,9 +337,9 @@ const List<Player> monacoSquad = [
     age: 18,
     position: PlayerPosition.gk,
     attributes: PlayerAttributes(
-      physical: 55,
-      technical: 46,
-      stamina: 50,
+      physical: 48,
+      technical: 40,
+      stamina: 44,
     ),
   ),
   Player(
@@ -349,9 +349,9 @@ const List<Player> monacoSquad = [
     age: 25,
     position: PlayerPosition.gk,
     attributes: PlayerAttributes(
-      physical: 53,
-      technical: 45,
-      stamina: 44,
+      physical: 46,
+      technical: 40,
+      stamina: 39,
     ),
   ),
   Player(
@@ -361,9 +361,9 @@ const List<Player> monacoSquad = [
     age: 30,
     position: PlayerPosition.rb,
     attributes: PlayerAttributes(
-      physical: 62,
-      technical: 57,
-      stamina: 65,
+      physical: 54,
+      technical: 50,
+      stamina: 57,
     ),
   ),
   Player(
@@ -373,9 +373,9 @@ const List<Player> monacoSquad = [
     age: 30,
     position: PlayerPosition.lb,
     attributes: PlayerAttributes(
-      physical: 60,
-      technical: 54,
-      stamina: 60,
+      physical: 52,
+      technical: 47,
+      stamina: 52,
     ),
   ),
   Player(
@@ -385,9 +385,9 @@ const List<Player> monacoSquad = [
     age: 26,
     position: PlayerPosition.cb,
     attributes: PlayerAttributes(
-      physical: 59,
-      technical: 51,
-      stamina: 54,
+      physical: 52,
+      technical: 45,
+      stamina: 47,
     ),
   ),
   Player(
@@ -397,9 +397,9 @@ const List<Player> monacoSquad = [
     age: 28,
     position: PlayerPosition.cm,
     attributes: PlayerAttributes(
-      physical: 55,
-      technical: 57,
-      stamina: 61,
+      physical: 48,
+      technical: 50,
+      stamina: 53,
     ),
   ),
   Player(
@@ -409,9 +409,9 @@ const List<Player> monacoSquad = [
     age: 27,
     position: PlayerPosition.dm,
     attributes: PlayerAttributes(
-      physical: 55,
-      technical: 55,
-      stamina: 59,
+      physical: 48,
+      technical: 48,
+      stamina: 52,
     ),
   ),
   Player(
@@ -421,9 +421,9 @@ const List<Player> monacoSquad = [
     age: 29,
     position: PlayerPosition.lm,
     attributes: PlayerAttributes(
-      physical: 58,
-      technical: 57,
-      stamina: 60,
+      physical: 51,
+      technical: 50,
+      stamina: 52,
     ),
   ),
   Player(
@@ -433,9 +433,9 @@ const List<Player> monacoSquad = [
     age: 31,
     position: PlayerPosition.rm,
     attributes: PlayerAttributes(
-      physical: 55,
-      technical: 53,
-      stamina: 55,
+      physical: 48,
+      technical: 46,
+      stamina: 48,
     ),
   ),
   Player(
@@ -445,9 +445,9 @@ const List<Player> monacoSquad = [
     age: 28,
     position: PlayerPosition.st,
     attributes: PlayerAttributes(
-      physical: 57,
-      technical: 55,
-      stamina: 50,
+      physical: 50,
+      technical: 48,
+      stamina: 44,
     ),
   ),
   Player(
@@ -457,9 +457,9 @@ const List<Player> monacoSquad = [
     age: 21,
     position: PlayerPosition.rw,
     attributes: PlayerAttributes(
-      physical: 55,
-      technical: 57,
-      stamina: 57,
+      physical: 48,
+      technical: 50,
+      stamina: 50,
     ),
   ),
   Player(
@@ -469,9 +469,9 @@ const List<Player> monacoSquad = [
     age: 30,
     position: PlayerPosition.am,
     attributes: PlayerAttributes(
-      physical: 54,
-      technical: 55,
-      stamina: 50,
+      physical: 47,
+      technical: 48,
+      stamina: 44,
     ),
   ),
 ];

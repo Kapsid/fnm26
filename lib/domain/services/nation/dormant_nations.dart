@@ -324,7 +324,7 @@ abstract final class DormantNations {
   /// body, so no ordinary world has it. The next free id after Bali. In its
   /// campaign's world it takes Andorra's place, as the Isle of Man does in
   /// its own: one Alpine micro-state for another, so Europe's qualifying
-  /// keeps its shape. Its own men are a little better than Luxembourg's (see
+  /// keeps its shape. Its own men are a little below Luxembourg's (see
   /// `monacoAttributeFactor`), and it starts 100th. Red and white, its
   /// flag's.
   static const int monacoId = 228;
