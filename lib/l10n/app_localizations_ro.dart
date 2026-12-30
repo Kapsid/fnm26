@@ -3572,7 +3572,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Fără reclame, fără microtranzacții, fără abonament. O singură plată, actualizări incluse.';
+      'Fără reclame, fără abonament. O singură plată, actualizări incluse.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9770,14 +9770,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Un ciclu complet (preliminariile, campionatul continental și Campionatul Mondial) pe două salvări, toate națiunile lumii, nimic ascuns. Ciclurile nelimitate și salvările nelimitate costă o singură plată, o dată, cu actualizări incluse.';
+      'Un ciclu complet (preliminariile, campionatul continental și Campionatul Mondial) pe două salvări, toate națiunile lumii, nimic ascuns. Ciclurile nelimitate și salvările nelimitate costă o singură plată, o dată, cu actualizări incluse. Aceeași plată deschide și toate campaniile, toate cupele clasice și modul multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Deblocat';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Cicluri nelimitate, salvări nelimitate, actualizări incluse. Vă mulțumim.';
+      'Cicluri nelimitate, salvări nelimitate, toate campaniile, toate cupele clasice, multiplayer, actualizări incluse. Vă mulțumim.';
 
   @override
   String get settingsFromDeveloperTitle => 'De la dezvoltator';
@@ -20431,6 +20431,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Fiecare ciclu de carieră după cel gratuit, cât timp doriți să antrenați în continuare.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: până la 4 selecționeri într-o cameră, pe rând, în cel mult 5 camere simultan. Toți cei din cameră au nevoie de Unlimited.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Toate campaniile, inclusiv cele din Unlimited, de la primul briefing până la verdictul final.';
 
@@ -25648,6 +25652,462 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Jucați singur';
+
+  @override
+  String get onlineOffline => 'Sunteți offline';
+
+  @override
+  String get onlineOfflineNote =>
+      'Verificați conexiunea la internet și încercați din nou.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Serverul este în mentenanță. Încercați mai târziu.';
+
+  @override
+  String get onlineUpdate => 'Actualizați jocul';
+
+  @override
+  String get onlineUpdateNote => 'Jocul online are nevoie de ultima versiune.';
+
+  @override
+  String get onlineErrorNote => 'Ceva nu a mers. Încercați din nou.';
+
+  @override
+  String get onlineNickname => 'Poreclă';
+
+  @override
+  String get onlineNicknameHint => 'Între 3 și 16 caractere';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Folosiți litere, cifre, spații, puncte, cratime și liniuțe de subliniere.';
+
+  @override
+  String get onlineNicknameRefused => 'Acest nume nu poate fi folosit.';
+
+  @override
+  String get onlineNicknameTaken => 'Această poreclă este luată.';
+
+  @override
+  String get onlineNicknameFree => 'Această poreclă este liberă.';
+
+  @override
+  String get onlineFlag => 'Steag';
+
+  @override
+  String get onlineFlagPick => 'Alegeți un steag';
+
+  @override
+  String get onlineFlagNote => 'Steagul nu decide ce echipe puteți antrena.';
+
+  @override
+  String get onlineProfileCreate => 'Creați profilul';
+
+  @override
+  String get onlineProfileEdit => 'Editați profilul';
+
+  @override
+  String get onlineProfileSave => 'Salvați profilul';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Fără e-mail și fără parolă. Profilul rămâne pe acest dispozitiv.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Ceilalți jucători vă recunosc după poreclă și steag. Sunt necesare pentru jocul online.';
+
+  @override
+  String get onlineProfilePreview => 'Așa vă văd ceilalți';
+
+  @override
+  String get onlineProfileMine => 'Profilul meu';
+
+  @override
+  String get onlineProfileOther => 'Profilul jucătorului';
+
+  @override
+  String get onlineProfileDelete => 'Ștergeți profilul';
+
+  @override
+  String get onlineProfileDeleteNote => 'Elimină totul de pe server';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Porecla, rezultatele și bilanțurile vor fi șterse definitiv și veți ieși din toate camerele. Carierele de pe acest dispozitiv rămân.';
+
+  @override
+  String get onlineDeletedPlayer => 'Jucător șters';
+
+  @override
+  String onlineSince(String date) {
+    return 'Joacă din: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Adversari: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Cel mai bun loc: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Înfrângeri';
+
+  @override
+  String get onlineAgainstYou => 'Împotriva dvs.';
+
+  @override
+  String get onlineRecordsEmpty => 'Nu ați jucat încă împotriva altui jucător.';
+
+  @override
+  String get onlineBlock => 'Blocați';
+
+  @override
+  String get onlineUnblock => 'Deblocați';
+
+  @override
+  String get onlineBlocked => 'Jucători blocați';
+
+  @override
+  String get onlineBlockedNote => 'Nu vă pot invita';
+
+  @override
+  String get onlineBlockedEmpty => 'Nu ați blocat pe nimeni.';
+
+  @override
+  String get onlineReport => 'Raportați';
+
+  @override
+  String get onlineReported => 'Mulțumim, vom verifica.';
+
+  @override
+  String get onlineReportNickname => 'Poreclă ofensatoare';
+
+  @override
+  String get onlineReportDatabase => 'Bază de date ofensatoare';
+
+  @override
+  String get onlineReportBehaviour => 'Joc incorect';
+
+  @override
+  String get onlineBoard => 'Clasament';
+
+  @override
+  String get onlineBoardMates => 'Adversarii mei';
+
+  @override
+  String get onlineBoardEmpty => 'Nimeni nu are încă un rezultat.';
+
+  @override
+  String get onlineBoardTies =>
+      'La puncte egale contează mai puține meciuri jucate, apoi rezultatul mai vechi.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Jucători: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Cupă clasică';
+
+  @override
+  String get onlineRooms => 'Camere';
+
+  @override
+  String get onlineRoomsEmpty => 'Nu sunteți în nicio altă cameră.';
+
+  @override
+  String get onlineRoomsFull => 'Sunteți deja în 5 camere.';
+
+  @override
+  String get onlineRoomNew => 'Cameră nouă';
+
+  @override
+  String get onlineRoomCreate => 'Creați camera';
+
+  @override
+  String get onlineRoomCode => 'Codul camerei';
+
+  @override
+  String get onlineRoomOver => 'Încheiat';
+
+  @override
+  String get onlineEnterCode => 'Introduceți codul';
+
+  @override
+  String get onlineJoin => 'Intrați';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Intră în camera mea din FNM. Cod: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Nu există nicio cameră cu acest cod.';
+
+  @override
+  String get onlineRoomFull => 'Camera este plină.';
+
+  @override
+  String get onlineAlreadyStarted => 'Această cameră a început deja.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Această cameră folosește altă versiune a jocului.';
+
+  @override
+  String get onlineTeamTaken => 'Alt jucător are deja această echipă.';
+
+  @override
+  String get onlineNoPlayer => 'Nu există niciun jucător cu această poreclă.';
+
+  @override
+  String get onlineAlreadyIn => 'Acest jucător este deja în cameră.';
+
+  @override
+  String get onlineNoInvite => 'Această invitație nu mai este valabilă.';
+
+  @override
+  String get onlineYourTurn => 'Este rândul dvs.';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Este rândul lui $player';
+  }
+
+  @override
+  String get onlineSending => 'Se trimite rezultatul';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count din $size jucători';
+  }
+
+  @override
+  String get onlineTeams => 'Echipe';
+
+  @override
+  String get onlineTeamsOwn => 'La alegere';
+
+  @override
+  String get onlineTeamsRandom => 'La întâmplare';
+
+  @override
+  String get onlineTurnLimit => 'Limită pe tură';
+
+  @override
+  String get onlineNoLimit => 'Fără limită';
+
+  @override
+  String get onlineExpiry => 'Când expiră timpul';
+
+  @override
+  String get onlineExpiryAssistant => 'Joacă secundul';
+
+  @override
+  String get onlineExpiryForfeit => 'Înfrângere 0-3';
+
+  @override
+  String get onlineDatabase => 'Bază de date';
+
+  @override
+  String get onlineHost => 'Gazdă';
+
+  @override
+  String get onlinePickTeam => 'Alegeți o echipă';
+
+  @override
+  String get onlineChoosing => 'Alege o echipă';
+
+  @override
+  String get onlineInvite => 'Invitați';
+
+  @override
+  String get onlineInvitePlayer => 'Invitați un jucător';
+
+  @override
+  String get onlineInvited => 'Invitație trimisă.';
+
+  @override
+  String get onlineDrawTeams => 'Echipe la întâmplare pentru toți';
+
+  @override
+  String get onlineRedraw => 'Trageți din nou la sorți';
+
+  @override
+  String get onlineTeamsBack => 'Lăsați-i pe toți să aleagă';
+
+  @override
+  String get onlineReady => 'Totul e gata';
+
+  @override
+  String get onlineNotReady => 'Încă nu';
+
+  @override
+  String get onlineStart => 'Începeți cupa';
+
+  @override
+  String get onlineStartWhenReady => 'Cupa poate începe când toți sunt gata.';
+
+  @override
+  String get onlineEveryoneReady => 'Toți sunt gata.';
+
+  @override
+  String get onlineHostStarts => 'Toți sunt gata. Se așteaptă gazda.';
+
+  @override
+  String get onlineLeave => 'Ieșiți din cameră';
+
+  @override
+  String get onlineLeaveBody =>
+      'Secundul va prelua echipa dvs. Nu puteți reveni.';
+
+  @override
+  String get onlineManagers => 'Selecționeri';
+
+  @override
+  String get onlineOut => 'Eliminat';
+
+  @override
+  String get onlineLastMatches => 'Ultimele meciuri';
+
+  @override
+  String get onlineByAssistant => 'jucat de secund';
+
+  @override
+  String get onlineByForfeit => 'timpul a expirat';
+
+  @override
+  String get onlineInvites => 'Invitații';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Invitații: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Nicio invitație.';
+
+  @override
+  String get onlineInvitesWaiting => 'Vă așteaptă';
+
+  @override
+  String get onlineInvitesSent => 'Trimise';
+
+  @override
+  String get onlineInvitation => 'Invitație';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player vă invită';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Valabilă încă $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player nu a răspuns încă';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Intrați în cameră';
+
+  @override
+  String get onlineWhoPlays => 'Cine joacă';
+
+  @override
+  String get livePlay => 'Joacă live';
+
+  @override
+  String liveOffer(String player) {
+    return 'Următorul dvs. meci este cu $player. Îl puteți juca live împreună.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player vă așteaptă pentru un meci live';
+  }
+
+  @override
+  String get liveUnderWay => 'Meciul live este în desfășurare';
+
+  @override
+  String get liveBack => 'Reveniți';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Se așteaptă $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Meciul începe când sunteți amândoi aici.';
+
+  @override
+  String get liveGone => 'Acest meci este deja decis.';
+
+  @override
+  String get liveReconnecting => 'Conectare la meci';
+
+  @override
+  String get liveLeave => 'Părăsiți meciul';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player a pierdut conexiunea. Meciul va continua oricum în scurt timp.';
+  }
+
+  @override
+  String get livePauseMine => 'Pauza dvs.';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player are pauză';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Și dvs. puteți schimba acum echipa și tactica. Nu vă costă o pauză.';
+
+  @override
+  String get livePauses => 'Pauzele dvs. rămase';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauze rămase: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauze într-un meci live';
+
+  @override
+  String get liveKnock => 'Accidentare sau cartonaș roșu';
+
+  @override
+  String get liveGoesOn => 'Apoi meciul continuă singur';
+
+  @override
+  String get liveNameTakers => 'Alegeți executanții penaltyurilor';
+
+  @override
+  String get liveDone => 'Gata, continuăm';
 
   @override
   String get studioTabPress => 'Presă';

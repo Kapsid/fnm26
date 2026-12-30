@@ -69,7 +69,7 @@ import 'package:fnm/features/messages/messages_screen.dart';
 import 'package:fnm/features/monthly/monthly_challenge_screen.dart';
 import 'package:fnm/features/monthly/monthly_list_screen.dart';
 import 'package:fnm/features/monthly/monthly_providers.dart';
-import 'package:fnm/features/multiplayer/multiplayer_screen.dart';
+import 'package:fnm/features/multiplayer/online_routes.dart';
 import 'package:fnm/features/nations/nation_select_screen.dart';
 import 'package:fnm/features/nations/nation_vitrine_screen.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
@@ -444,8 +444,41 @@ abstract final class Routes {
   /// One month's challenge, by its `id`.
   static const monthlyChallenge = '/monthly-challenge';
 
-  /// Multiplayer: its lock, or that it is not available.
+  /// Multiplayer: its lock, my rooms, or that it is not available.
   static const multiplayer = '/multiplayer';
+
+  /// Online: my profile and its parts, other players, a month's leaderboard,
+  /// and the rooms.
+  static const onlineMe = '/online-me';
+  static const onlineProfileEdit = '/online-profile';
+  static const onlineRecords = '/online-records';
+  static const onlinePlayer = '/online-player';
+  static const onlineBlocked = '/online-blocked';
+  static const monthlyBoard = '/monthly-board';
+  static const roomNew = '/room-new';
+  static const room = '/room';
+  static const roomTable = '/room-table';
+  static const roomInvites = '/room-invites';
+  static const roomInvite = '/room-invite';
+
+  /// A room's match played live by its two managers. Expects `?id=`.
+  static const roomLive = '/room-live';
+
+  static const List<String> onlineRoutes = [
+    multiplayer,
+    onlineMe,
+    onlineProfileEdit,
+    onlineRecords,
+    onlinePlayer,
+    onlineBlocked,
+    monthlyBoard,
+    roomNew,
+    room,
+    roomTable,
+    roomInvites,
+    roomInvite,
+    roomLive,
+  ];
 
   /// A campaign's brief, before its run starts. Expects `?id=` (the campaign).
   static const campaignBrief = '/campaign-brief';
@@ -577,7 +610,7 @@ abstract final class Routes {
     campaignVerdict,
     monthly,
     monthlyChallenge,
-    multiplayer,
+    ...onlineRoutes,
     ...classicRoutes,
     saveLocked,
     editor,
@@ -639,10 +672,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         );
       },
     ),
-    GoRoute(
-      path: Routes.multiplayer,
-      builder: (context, state) => const MultiplayerScreen(),
-    ),
+    ...onlineGoRoutes(ref.read(monthlyClockProvider)),
     ...classicGoRoutes(),
     GoRoute(
       path: Routes.saveLocked,

@@ -10,22 +10,24 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/monthly/monthly_ui.dart';
+import 'package:fnm/features/multiplayer/online_ui.dart';
+import 'package:fnm/features/multiplayer/profile_screens.dart';
+import 'package:fnm/features/multiplayer/rooms_screens.dart';
 import 'package:fnm/features/paywall/paywall_parts.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/silver_plate.dart';
-import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 /// Where the menu's Multiplayer leads. Without Unlimited it says what
 /// multiplayer is and sells it; the menu itself never shows a lock. With it,
-/// the rooms, which have no server yet: until they do, a page that says they
-/// are not available and that the rest of the game is.
+/// my rooms, once I have a nickname and a flag; and when the server cannot be
+/// had, a page that says so and that the rest of the game can.
 class MultiplayerScreen extends ConsumerWidget {
   const MultiplayerScreen({super.key});
 
   static const Key lockKey = Key('multiplayer.lock');
-  static const Key unavailableKey = Key('multiplayer.unavailable');
-  static const Key leaveKey = Key('multiplayer.leave');
+  static const Key leaveKey = OnlineOutagePage.leaveKey;
+  static const Key unavailableKey = OnlineOutagePage.pageKey;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,7 +37,12 @@ class MultiplayerScreen extends ConsumerWidget {
         !ref.watch(premiumUnlockedProvider);
     final l = AppLocalizations.of(context);
     void home() => context.go(Routes.home);
-    return locked ? _lock(l, home) : _unavailable(l, home);
+    if (locked) return _lock(l, home);
+    return ProfileGate(
+      title: l.multiplayerTitle,
+      setup: ProfileEditScreen(back: Routes.home, onSaved: () {}),
+      builder: (me) => RoomsScreen(me: me),
+    );
   }
 
   Widget _lock(AppLocalizations l, VoidCallback leave) => MonthlyPage(
@@ -127,68 +134,6 @@ class MultiplayerScreen extends ConsumerWidget {
               ),
             ),
           ],
-        ),
-      ),
-    ],
-  );
-
-  Widget _unavailable(AppLocalizations l, VoidCallback leave) => MonthlyPage(
-    key: unavailableKey,
-    title: l.multiplayerTitle,
-    onBack: leave,
-    centred: true,
-    footer: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          l.multiplayerRestWorks,
-          textAlign: TextAlign.center,
-          style: AppTypography.plainSmall.copyWith(
-            color: AppColors.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: 12),
-        PrimaryButton(
-          key: leaveKey,
-          label: l.multiplayerPlaySolo,
-          onPressed: leave,
-        ),
-      ],
-    ),
-    children: [
-      Center(
-        child: Container(
-          width: 104,
-          height: 104,
-          decoration: BoxDecoration(
-            gradient: SilverPlate.gradient,
-            border: Border.all(color: SilverPlate.edge),
-            borderRadius: AppRadii.xlAll,
-          ),
-          child: const Icon(
-            Icons.build_rounded,
-            size: 48,
-            color: SilverPlate.ink,
-          ),
-        ),
-      ),
-      const SizedBox(height: AppSpacing.lg),
-      Text(
-        l.multiplayerUnavailable,
-        textAlign: TextAlign.center,
-        style: AppTypography.headlineMedium.copyWith(
-          fontSize: 26,
-          height: 1.2,
-          fontWeight: FontWeight.w800,
-        ),
-      ),
-      const SizedBox(height: AppSpacing.sm),
-      Text(
-        l.multiplayerUnavailableNote,
-        textAlign: TextAlign.center,
-        style: AppTypography.bodyLarge.copyWith(
-          color: AppColors.onSurfaceVariant,
         ),
       ),
     ],

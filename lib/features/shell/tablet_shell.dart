@@ -113,7 +113,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.campaignVerdict,
   Routes.monthly,
   Routes.monthlyChallenge,
-  Routes.multiplayer,
+  ...Routes.onlineRoutes,
   ...Routes.classicRoutes,
   Routes.editor,
   Routes.editorPack,

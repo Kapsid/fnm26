@@ -3487,7 +3487,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Tiada iklan, tiada transaksi mikro, tiada langganan. Satu bayaran, kemas kini disertakan.';
+      'Tiada iklan, tiada langganan. Satu bayaran, kemas kini disertakan.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9414,14 +9414,14 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Satu kitaran lengkap (kelayakan, kejohanan benua anda dan Kejohanan Dunia) pada dua simpanan, setiap negara di dunia, tiada yang disekat. Kitaran tanpa had dan simpanan tanpa had ialah satu bayaran, sekali sahaja, dengan kemas kini disertakan.';
+      'Satu kitaran lengkap (kelayakan, kejohanan benua anda dan Kejohanan Dunia) pada dua simpanan, setiap negara di dunia, tiada yang disekat. Kitaran tanpa had dan simpanan tanpa had ialah satu bayaran, sekali sahaja, dengan kemas kini disertakan. Bayaran yang sama turut membuka semua kempen, semua kejohanan klasik dan mod berbilang pemain.';
 
   @override
   String get settingsUnlockedTitle => 'Dibuka';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Kitaran tanpa had, simpanan tanpa had, kemas kini disertakan. Terima kasih.';
+      'Kitaran tanpa had, simpanan tanpa had, semua kempen, semua kejohanan klasik, berbilang pemain, kemas kini disertakan. Terima kasih.';
 
   @override
   String get settingsFromDeveloperTitle => 'Daripada pembangun';
@@ -19966,6 +19966,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Setiap kitaran kerjaya selepas kitaran percuma, selama mana anda mahu terus mengurus pasukan.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Berbilang pemain: sehingga 4 pengurus dalam satu bilik, bermain mengikut giliran, dalam sehingga 5 bilik serentak. Semua orang dalam bilik memerlukan Tanpa Had.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Semua kempen, termasuk kempen Tanpa Had, dari taklimat pertama hingga keputusan akhir.';
 
@@ -25124,7 +25128,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Setiap pemain dalam bilik memerlukan Unlimited.';
+      'Setiap pemain dalam bilik memerlukan Tanpa Had.';
 
   @override
   String get multiplayerPlayers => 'Sehingga 4 pemain dalam satu bilik';
@@ -25163,6 +25167,466 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Main sendiri';
+
+  @override
+  String get onlineOffline => 'Anda di luar talian';
+
+  @override
+  String get onlineOfflineNote =>
+      'Semak sambungan internet anda dan cuba lagi.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Pelayan sedang diselenggara. Cuba lagi nanti.';
+
+  @override
+  String get onlineUpdate => 'Kemas kini permainan';
+
+  @override
+  String get onlineUpdateNote =>
+      'Bermain dalam talian memerlukan versi terkini.';
+
+  @override
+  String get onlineErrorNote => 'Ada masalah. Cuba lagi.';
+
+  @override
+  String get onlineNickname => 'Nama samaran';
+
+  @override
+  String get onlineNicknameHint => '3 hingga 16 aksara';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Gunakan huruf, nombor, ruang, titik, sempang dan garis bawah.';
+
+  @override
+  String get onlineNicknameRefused => 'Nama ini tidak boleh digunakan.';
+
+  @override
+  String get onlineNicknameTaken => 'Nama samaran ini sudah diambil.';
+
+  @override
+  String get onlineNicknameFree => 'Nama samaran ini masih kosong.';
+
+  @override
+  String get onlineFlag => 'Bendera';
+
+  @override
+  String get onlineFlagPick => 'Pilih bendera';
+
+  @override
+  String get onlineFlagNote =>
+      'Bendera tidak menentukan pasukan yang boleh anda kendalikan.';
+
+  @override
+  String get onlineProfileCreate => 'Cipta profil';
+
+  @override
+  String get onlineProfileEdit => 'Edit profil';
+
+  @override
+  String get onlineProfileSave => 'Simpan profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Tanpa e-mel dan kata laluan. Profil kekal pada peranti ini.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Pemain lain mengenali anda melalui nama samaran dan bendera. Kedua-duanya perlu untuk bermain dalam talian.';
+
+  @override
+  String get onlineProfilePreview => 'Beginilah orang lain melihat anda';
+
+  @override
+  String get onlineProfileMine => 'Profil saya';
+
+  @override
+  String get onlineProfileOther => 'Profil pemain';
+
+  @override
+  String get onlineProfileDelete => 'Padam profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Membuang semuanya daripada pelayan';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Nama samaran, keputusan dan rekod anda akan dipadam selamanya dan anda akan keluar dari semua bilik. Kerjaya pada peranti ini kekal.';
+
+  @override
+  String get onlineDeletedPlayer => 'Pemain dipadam';
+
+  @override
+  String onlineSince(String date) {
+    return 'Bermain sejak: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Lawan: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Tempat terbaik: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Kalah';
+
+  @override
+  String get onlineAgainstYou => 'Menentang anda';
+
+  @override
+  String get onlineRecordsEmpty => 'Anda belum bermain dengan pemain lain.';
+
+  @override
+  String get onlineBlock => 'Sekat';
+
+  @override
+  String get onlineUnblock => 'Nyahsekat';
+
+  @override
+  String get onlineBlocked => 'Pemain disekat';
+
+  @override
+  String get onlineBlockedNote => 'Mereka tidak boleh menjemput anda';
+
+  @override
+  String get onlineBlockedEmpty => 'Anda belum menyekat sesiapa.';
+
+  @override
+  String get onlineReport => 'Lapor';
+
+  @override
+  String get onlineReported => 'Terima kasih, kami akan semak.';
+
+  @override
+  String get onlineReportNickname => 'Nama samaran menyinggung';
+
+  @override
+  String get onlineReportDatabase => 'Pangkalan data menyinggung';
+
+  @override
+  String get onlineReportBehaviour => 'Permainan tidak adil';
+
+  @override
+  String get onlineBoard => 'Papan kedudukan';
+
+  @override
+  String get onlineBoardMates => 'Lawan saya';
+
+  @override
+  String get onlineBoardEmpty => 'Belum ada sesiapa yang mempunyai keputusan.';
+
+  @override
+  String get onlineBoardTies =>
+      'Jika mata sama, kurang perlawanan mendahului, kemudian keputusan yang lebih awal.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Pemain: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Kejohanan Klasik';
+
+  @override
+  String get onlineRooms => 'Bilik';
+
+  @override
+  String get onlineRoomsEmpty => 'Anda tiada dalam bilik lain.';
+
+  @override
+  String get onlineRoomsFull => 'Anda sudah berada dalam 5 bilik.';
+
+  @override
+  String get onlineRoomNew => 'Bilik baharu';
+
+  @override
+  String get onlineRoomCreate => 'Cipta bilik';
+
+  @override
+  String get onlineRoomCode => 'Kod bilik';
+
+  @override
+  String get onlineRoomOver => 'Tamat';
+
+  @override
+  String get onlineEnterCode => 'Masukkan kod';
+
+  @override
+  String get onlineJoin => 'Sertai';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Sertai bilik saya dalam FNM. Kod: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Tiada bilik dengan kod ini.';
+
+  @override
+  String get onlineRoomFull => 'Bilik sudah penuh.';
+
+  @override
+  String get onlineAlreadyStarted => 'Bilik ini sudah bermula.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Bilik ini menggunakan versi permainan yang lain.';
+
+  @override
+  String get onlineTeamTaken => 'Pemain lain sudah memegang pasukan ini.';
+
+  @override
+  String get onlineNoPlayer => 'Tiada pemain dengan nama samaran ini.';
+
+  @override
+  String get onlineAlreadyIn => 'Pemain ini sudah berada dalam bilik.';
+
+  @override
+  String get onlineNoInvite => 'Jemputan ini tidak lagi sah.';
+
+  @override
+  String get onlineYourTurn => 'Giliran anda';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Giliran $player';
+  }
+
+  @override
+  String get onlineSending => 'Menghantar keputusan';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count daripada $size pemain';
+  }
+
+  @override
+  String get onlineTeams => 'Pasukan';
+
+  @override
+  String get onlineTeamsOwn => 'Pilihan sendiri';
+
+  @override
+  String get onlineTeamsRandom => 'Rawak';
+
+  @override
+  String get onlineTurnLimit => 'Had masa giliran';
+
+  @override
+  String get onlineNoLimit => 'Tiada had';
+
+  @override
+  String get onlineExpiry => 'Apabila masa tamat';
+
+  @override
+  String get onlineExpiryAssistant => 'Pembantu bermain';
+
+  @override
+  String get onlineExpiryForfeit => 'Kalah 0-3';
+
+  @override
+  String get onlineDatabase => 'Pangkalan data';
+
+  @override
+  String get onlineHost => 'Hos';
+
+  @override
+  String get onlinePickTeam => 'Pilih pasukan';
+
+  @override
+  String get onlineChoosing => 'Sedang memilih pasukan';
+
+  @override
+  String get onlineInvite => 'Jemput';
+
+  @override
+  String get onlineInvitePlayer => 'Jemput pemain';
+
+  @override
+  String get onlineInvited => 'Jemputan dihantar.';
+
+  @override
+  String get onlineDrawTeams => 'Pasukan rawak untuk semua';
+
+  @override
+  String get onlineRedraw => 'Undi semula';
+
+  @override
+  String get onlineTeamsBack => 'Biar semua memilih';
+
+  @override
+  String get onlineReady => 'Saya sedia';
+
+  @override
+  String get onlineNotReady => 'Belum sedia';
+
+  @override
+  String get onlineStart => 'Mulakan kejohanan';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Kejohanan boleh bermula apabila semua sudah sedia.';
+
+  @override
+  String get onlineEveryoneReady => 'Semua sudah sedia.';
+
+  @override
+  String get onlineHostStarts => 'Semua sudah sedia. Menunggu hos.';
+
+  @override
+  String get onlineLeave => 'Tinggalkan bilik';
+
+  @override
+  String get onlineLeaveBody =>
+      'Pasukan anda akan diambil alih oleh pembantu. Anda tidak boleh kembali.';
+
+  @override
+  String get onlineManagers => 'Jurulatih';
+
+  @override
+  String get onlineOut => 'Tersingkir';
+
+  @override
+  String get onlineLastMatches => 'Perlawanan terakhir';
+
+  @override
+  String get onlineByAssistant => 'dimainkan oleh pembantu';
+
+  @override
+  String get onlineByForfeit => 'masa tamat';
+
+  @override
+  String get onlineInvites => 'Jemputan';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Jemputan: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Tiada jemputan.';
+
+  @override
+  String get onlineInvitesWaiting => 'Menunggu anda';
+
+  @override
+  String get onlineInvitesSent => 'Dihantar';
+
+  @override
+  String get onlineInvitation => 'Jemputan';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player menjemput anda';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Sah selama $time lagi';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player belum menjawab';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Masuk ke bilik';
+
+  @override
+  String get onlineWhoPlays => 'Siapa bermain';
+
+  @override
+  String get livePlay => 'Main secara langsung';
+
+  @override
+  String liveOffer(String player) {
+    return 'Perlawanan anda seterusnya menentang $player. Anda berdua boleh memainkannya secara langsung.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player menunggu anda untuk perlawanan langsung';
+  }
+
+  @override
+  String get liveUnderWay => 'Perlawanan langsung sedang berlangsung';
+
+  @override
+  String get liveBack => 'Kembali';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Menunggu $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'Perlawanan bermula apabila anda berdua ada di sini.';
+
+  @override
+  String get liveGone => 'Perlawanan ini sudah diputuskan.';
+
+  @override
+  String get liveReconnecting => 'Menyambung ke perlawanan';
+
+  @override
+  String get liveLeave => 'Tinggalkan perlawanan';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player terputus sambungan. Perlawanan tetap diteruskan sebentar lagi.';
+  }
+
+  @override
+  String get livePauseMine => 'Jeda anda';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player mengambil jeda';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Anda juga boleh menukar kesebelasan dan taktik sekarang. Jeda anda tidak berkurang.';
+
+  @override
+  String get livePauses => 'Baki jeda anda';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Baki jeda: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Jeda dalam perlawanan langsung';
+
+  @override
+  String get liveKnock => 'Kecederaan atau kad merah';
+
+  @override
+  String get liveGoesOn => 'Kemudian perlawanan bersambung sendiri';
+
+  @override
+  String get liveNameTakers => 'Pilih penendang penalti';
+
+  @override
+  String get liveDone => 'Selesai, teruskan';
 
   @override
   String get studioTabPress => 'Media';

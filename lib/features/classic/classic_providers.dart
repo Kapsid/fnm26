@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
@@ -335,6 +336,33 @@ final FutureProvider<List<ClassicHistoryEntry>> classicHistoryProvider =
     FutureProvider<List<ClassicHistoryEntry>>(
       (ref) => ref.read(classicStoreProvider).history(),
     );
+
+/// Whom the Classic Cup screens are working for: the manager's own run on
+/// this device, or a cup played online in a room, whose scope overrides this
+/// (and the run, its world and its service with it).
+class ClassicHost {
+  const ClassicHost({this.query = '', this.exitRoute, this.waitingFor});
+
+  /// Added to every link between the run's screens (`&room=…`).
+  final String query;
+
+  /// Where the run screen's arrow leads; null for the edition's own page.
+  final String? exitRoute;
+
+  /// Why the next match cannot be played yet, in words; null when it can.
+  final String? waitingFor;
+
+  bool get online => query.isNotEmpty;
+
+  /// The run's screen [path], of the edition of [year].
+  String to(String path, int year) => '$path?year=$year$query';
+
+  String exitOf(int year) => exitRoute ?? to(Routes.classicEdition, year);
+}
+
+final Provider<ClassicHost> classicHostProvider = Provider(
+  (ref) => const ClassicHost(),
+);
 
 /// Whether [edition] may be played now: free, or Unlimited is unlocked.
 bool classicPlayable(WidgetRef ref, ClassicEdition edition) =>

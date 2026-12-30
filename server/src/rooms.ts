@@ -158,6 +158,15 @@ export async function act(env: Env, me: Player, id: string, action: string, body
   return withNames(env, ok(await stub(env, id).act(me.id, action, body)));
 }
 
+/** Opens [me]'s line to the live match: a WebSocket straight to the room. */
+export async function line(env: Env, me: Player, id: string, request: Request): Promise<Response> {
+  needsUnlimited(me);
+  const headers = new Headers(request.headers);
+  headers.delete("authorization");
+  headers.set("x-player", me.id);
+  return stub(env, id).fetch(new Request(request.url, { headers }));
+}
+
 export async function game(env: Env, me: Player, id: string) {
   const g = await stub(env, id).game(me.id);
   if (!g) throw new ApiError(404, "no_game");

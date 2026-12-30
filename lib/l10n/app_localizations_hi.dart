@@ -3465,7 +3465,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'न विज्ञापन, न माइक्रोट्रांज़ैक्शन, न सब्सक्रिप्शन। एक भुगतान, अपडेट शामिल।';
+      'न विज्ञापन, न सब्सक्रिप्शन। एक भुगतान, अपडेट शामिल।';
 
   @override
   String get paywallBenefitSaves =>
@@ -9388,14 +9388,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'एक पूरा चक्र (क्वालिफ़ाइंग, आपकी महाद्वीपीय चैंपियनशिप और विश्व चैंपियनशिप) दो सेव पर, दुनिया का हर देश, कुछ भी रोका नहीं गया। अनंत चक्र और असीमित सेव एक ही भुगतान में मिलते हैं, बस एक बार, और इसमें अपडेट शामिल हैं।';
+      'एक पूरा चक्र (क्वालिफ़ाइंग, आपकी महाद्वीपीय चैंपियनशिप और विश्व चैंपियनशिप) दो सेव पर, दुनिया का हर देश, कुछ भी रोका नहीं गया। अनंत चक्र और असीमित सेव एक ही भुगतान में मिलते हैं, बस एक बार, और इसमें अपडेट शामिल हैं। इसी भुगतान से हर अभियान, हर क्लासिक कप और मल्टीप्लेयर भी खुल जाते हैं।';
 
   @override
   String get settingsUnlockedTitle => 'अनलॉक';
 
   @override
   String get settingsUnlockedBlurb =>
-      'अनंत चक्र, असीमित सेव, अपडेट शामिल। धन्यवाद।';
+      'अनंत चक्र, असीमित सेव, हर अभियान, हर क्लासिक कप, मल्टीप्लेयर, अपडेट शामिल। धन्यवाद।';
 
   @override
   String get settingsFromDeveloperTitle => 'डेवलपर की ओर से';
@@ -19902,6 +19902,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'मुफ़्त चक्र के बाद करियर का हर चक्र, जब तक आप मैनेजर बने रहना चाहें।';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'मल्टीप्लेयर: एक कमरे में 4 तक मैनेजर, बारी-बारी से, और एक साथ 5 तक कमरे। कमरे में हर किसी को अनलिमिटेड चाहिए।';
+
+  @override
   String get paywallBenefitCampaigns =>
       'हर अभियान, अनलिमिटेड वाले भी, पहली ब्रीफ़िंग से अंतिम फ़ैसले तक।';
 
@@ -25049,7 +25053,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get multiplayerTitle => 'मल्टीप्लेयर';
 
   @override
-  String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को Unlimited चाहिए।';
+  String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को अनलिमिटेड चाहिए।';
 
   @override
   String get multiplayerPlayers => 'एक कमरे में 4 तक खिलाड़ी';
@@ -25084,6 +25088,462 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'अकेले खेलें';
+
+  @override
+  String get onlineOffline => 'आप ऑफ़लाइन हैं';
+
+  @override
+  String get onlineOfflineNote =>
+      'अपना इंटरनेट कनेक्शन जाँचें और दोबारा कोशिश करें।';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'सर्वर का रखरखाव चल रहा है। बाद में कोशिश करें।';
+
+  @override
+  String get onlineUpdate => 'गेम अपडेट करें';
+
+  @override
+  String get onlineUpdateNote => 'ऑनलाइन खेलने के लिए नया संस्करण चाहिए।';
+
+  @override
+  String get onlineErrorNote => 'कुछ गड़बड़ हुई। दोबारा कोशिश करें।';
+
+  @override
+  String get onlineNickname => 'उपनाम';
+
+  @override
+  String get onlineNicknameHint => '3 से 16 अक्षर';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'अक्षर, अंक, खाली जगह, बिंदु, डैश और अंडरस्कोर का इस्तेमाल करें।';
+
+  @override
+  String get onlineNicknameRefused => 'यह नाम इस्तेमाल नहीं किया जा सकता।';
+
+  @override
+  String get onlineNicknameTaken => 'यह उपनाम लिया जा चुका है।';
+
+  @override
+  String get onlineNicknameFree => 'यह उपनाम उपलब्ध है।';
+
+  @override
+  String get onlineFlag => 'झंडा';
+
+  @override
+  String get onlineFlagPick => 'झंडा चुनें';
+
+  @override
+  String get onlineFlagNote =>
+      'झंडे से यह तय नहीं होता कि आप कौन-सी टीमें संभाल सकते हैं।';
+
+  @override
+  String get onlineProfileCreate => 'प्रोफ़ाइल बनाएँ';
+
+  @override
+  String get onlineProfileEdit => 'प्रोफ़ाइल बदलें';
+
+  @override
+  String get onlineProfileSave => 'प्रोफ़ाइल सहेजें';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'न ईमेल, न पासवर्ड। प्रोफ़ाइल इसी डिवाइस पर रहती है।';
+
+  @override
+  String get onlineProfileWhy =>
+      'दूसरे खिलाड़ी आपको उपनाम और झंडे से पहचानेंगे। ऑनलाइन खेलने के लिए ये ज़रूरी हैं।';
+
+  @override
+  String get onlineProfilePreview => 'दूसरों को आप ऐसे दिखते हैं';
+
+  @override
+  String get onlineProfileMine => 'मेरी प्रोफ़ाइल';
+
+  @override
+  String get onlineProfileOther => 'खिलाड़ी की प्रोफ़ाइल';
+
+  @override
+  String get onlineProfileDelete => 'प्रोफ़ाइल मिटाएँ';
+
+  @override
+  String get onlineProfileDeleteNote => 'सर्वर से सब कुछ हटाता है';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'आपका उपनाम, नतीजे और रिकॉर्ड हमेशा के लिए मिट जाएँगे और आप सभी कमरों से निकल जाएँगे। इस डिवाइस के करियर बने रहेंगे।';
+
+  @override
+  String get onlineDeletedPlayer => 'मिटाया गया खिलाड़ी';
+
+  @override
+  String onlineSince(String date) {
+    return 'कब से: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'प्रतिद्वंद्वी: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'सर्वश्रेष्ठ स्थान: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'हार';
+
+  @override
+  String get onlineAgainstYou => 'आपके ख़िलाफ़';
+
+  @override
+  String get onlineRecordsEmpty =>
+      'आपने अभी किसी दूसरे खिलाड़ी से नहीं खेला है।';
+
+  @override
+  String get onlineBlock => 'ब्लॉक करें';
+
+  @override
+  String get onlineUnblock => 'अनब्लॉक करें';
+
+  @override
+  String get onlineBlocked => 'ब्लॉक किए खिलाड़ी';
+
+  @override
+  String get onlineBlockedNote => 'वे आपको न्योता नहीं दे सकते';
+
+  @override
+  String get onlineBlockedEmpty => 'आपने किसी को ब्लॉक नहीं किया है।';
+
+  @override
+  String get onlineReport => 'शिकायत करें';
+
+  @override
+  String get onlineReported => 'धन्यवाद, हम इसे देखेंगे।';
+
+  @override
+  String get onlineReportNickname => 'आपत्तिजनक उपनाम';
+
+  @override
+  String get onlineReportDatabase => 'आपत्तिजनक डेटाबेस';
+
+  @override
+  String get onlineReportBehaviour => 'बेईमानी से खेलना';
+
+  @override
+  String get onlineBoard => 'लीडरबोर्ड';
+
+  @override
+  String get onlineBoardMates => 'मेरे प्रतिद्वंद्वी';
+
+  @override
+  String get onlineBoardEmpty => 'अभी किसी का नतीजा नहीं है।';
+
+  @override
+  String get onlineBoardTies =>
+      'बराबर अंकों पर कम मैच, फिर पहले आया नतीजा आगे रहता है।';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'खिलाड़ी: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours घं.';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes मि.';
+  }
+
+  @override
+  String get onlineClassicCup => 'क्लासिक कप';
+
+  @override
+  String get onlineRooms => 'कमरे';
+
+  @override
+  String get onlineRoomsEmpty => 'आप किसी और कमरे में नहीं हैं।';
+
+  @override
+  String get onlineRoomsFull => 'आप पहले से 5 कमरों में हैं।';
+
+  @override
+  String get onlineRoomNew => 'नया कमरा';
+
+  @override
+  String get onlineRoomCreate => 'कमरा बनाएँ';
+
+  @override
+  String get onlineRoomCode => 'कमरे का कोड';
+
+  @override
+  String get onlineRoomOver => 'समाप्त';
+
+  @override
+  String get onlineEnterCode => 'कोड डालें';
+
+  @override
+  String get onlineJoin => 'शामिल हों';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'FNM में मेरे कमरे में आएँ। कोड: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'इस कोड का कोई कमरा नहीं है।';
+
+  @override
+  String get onlineRoomFull => 'कमरा भरा है।';
+
+  @override
+  String get onlineAlreadyStarted => 'यह कमरा शुरू हो चुका है।';
+
+  @override
+  String get onlineRoomOlder => 'यह कमरा गेम के दूसरे संस्करण पर चलता है।';
+
+  @override
+  String get onlineTeamTaken => 'यह टीम दूसरे खिलाड़ी के पास है।';
+
+  @override
+  String get onlineNoPlayer => 'इस उपनाम का कोई खिलाड़ी नहीं है।';
+
+  @override
+  String get onlineAlreadyIn => 'यह खिलाड़ी पहले से कमरे में है।';
+
+  @override
+  String get onlineNoInvite => 'यह न्योता अब मान्य नहीं है।';
+
+  @override
+  String get onlineYourTurn => 'आपकी बारी है';
+
+  @override
+  String onlinePlaying(String player) {
+    return '$player की बारी है';
+  }
+
+  @override
+  String get onlineSending => 'नतीजा भेजा जा रहा है';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$size में से $count खिलाड़ी';
+  }
+
+  @override
+  String get onlineTeams => 'टीमें';
+
+  @override
+  String get onlineTeamsOwn => 'अपनी पसंद';
+
+  @override
+  String get onlineTeamsRandom => 'यादृच्छिक';
+
+  @override
+  String get onlineTurnLimit => 'बारी की समय सीमा';
+
+  @override
+  String get onlineNoLimit => 'कोई नहीं';
+
+  @override
+  String get onlineExpiry => 'समय ख़त्म होने पर';
+
+  @override
+  String get onlineExpiryAssistant => 'सहायक खेलेगा';
+
+  @override
+  String get onlineExpiryForfeit => '0-3 से हार';
+
+  @override
+  String get onlineDatabase => 'डेटाबेस';
+
+  @override
+  String get onlineHost => 'मेज़बान';
+
+  @override
+  String get onlinePickTeam => 'टीम चुनें';
+
+  @override
+  String get onlineChoosing => 'टीम चुन रहे हैं';
+
+  @override
+  String get onlineInvite => 'न्योता दें';
+
+  @override
+  String get onlineInvitePlayer => 'खिलाड़ी को न्योता दें';
+
+  @override
+  String get onlineInvited => 'न्योता भेजा गया।';
+
+  @override
+  String get onlineDrawTeams => 'सबको यादृच्छिक टीमें';
+
+  @override
+  String get onlineRedraw => 'फिर से ड्रॉ करें';
+
+  @override
+  String get onlineTeamsBack => 'सबको ख़ुद चुनने दें';
+
+  @override
+  String get onlineReady => 'मैं तैयार हूँ';
+
+  @override
+  String get onlineNotReady => 'अभी नहीं';
+
+  @override
+  String get onlineStart => 'कप शुरू करें';
+
+  @override
+  String get onlineStartWhenReady => 'सबके तैयार होने पर कप शुरू हो सकता है।';
+
+  @override
+  String get onlineEveryoneReady => 'सब तैयार हैं।';
+
+  @override
+  String get onlineHostStarts => 'सब तैयार हैं। मेज़बान का इंतज़ार है।';
+
+  @override
+  String get onlineLeave => 'कमरा छोड़ें';
+
+  @override
+  String get onlineLeaveBody => 'आपकी टीम सहायक संभालेगा। आप वापस नहीं आ सकते।';
+
+  @override
+  String get onlineManagers => 'मैनेजर';
+
+  @override
+  String get onlineOut => 'बाहर';
+
+  @override
+  String get onlineLastMatches => 'पिछले मैच';
+
+  @override
+  String get onlineByAssistant => 'सहायक ने खेला';
+
+  @override
+  String get onlineByForfeit => 'समय ख़त्म हुआ';
+
+  @override
+  String get onlineInvites => 'न्योते';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'न्योते: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'कोई न्योता नहीं।';
+
+  @override
+  String get onlineInvitesWaiting => 'आपका इंतज़ार है';
+
+  @override
+  String get onlineInvitesSent => 'भेजे गए';
+
+  @override
+  String get onlineInvitation => 'न्योता';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player का न्योता';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return '$time तक मान्य';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player का जवाब अभी नहीं आया';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'कमरे में जाएँ';
+
+  @override
+  String get onlineWhoPlays => 'कौन खेल रहा है';
+
+  @override
+  String get livePlay => 'लाइव खेलें';
+
+  @override
+  String liveOffer(String player) {
+    return 'आपका अगला मैच $player से है। आप दोनों इसे लाइव खेल सकते हैं।';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player लाइव मैच के लिए आपका इंतज़ार कर रहे हैं';
+  }
+
+  @override
+  String get liveUnderWay => 'लाइव मैच जारी है';
+
+  @override
+  String get liveBack => 'वापस जाएँ';
+
+  @override
+  String liveWaiting(String player) {
+    return '$player का इंतज़ार';
+  }
+
+  @override
+  String get liveWaitNote => 'आप दोनों के आने पर मैच शुरू होगा।';
+
+  @override
+  String get liveGone => 'इस मैच का फ़ैसला हो चुका है।';
+
+  @override
+  String get liveReconnecting => 'मैच से जुड़ रहे हैं';
+
+  @override
+  String get liveLeave => 'मैच छोड़ें';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player का कनेक्शन टूट गया। मैच थोड़ी देर में फिर भी जारी रहेगा।';
+  }
+
+  @override
+  String get livePauseMine => 'आपका विराम';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player का विराम';
+  }
+
+  @override
+  String get livePauseNote =>
+      'आप भी अभी टीम और रणनीति बदल सकते हैं। इससे आपका विराम कम नहीं होगा।';
+
+  @override
+  String get livePauses => 'आपके बचे विराम';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'बचे विराम: $count';
+  }
+
+  @override
+  String get livePausesRule => 'लाइव मैच में विराम';
+
+  @override
+  String get liveKnock => 'चोट या लाल कार्ड';
+
+  @override
+  String get liveGoesOn => 'फिर मैच अपने आप जारी रहता है';
+
+  @override
+  String get liveNameTakers => 'पेनल्टी लेने वाले चुनें';
+
+  @override
+  String get liveDone => 'हो गया, आगे खेलें';
 
   @override
   String get studioTabPress => 'प्रेस';

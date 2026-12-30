@@ -3592,7 +3592,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Žádné reklamy, žádné mikrotransakce, žádné předplatné. Jedna platba, aktualizace v ceně.';
+      'Žádné reklamy, žádné předplatné. Jedna platba, aktualizace v ceně.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9779,14 +9779,14 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Celý cyklus (kvalifikace, kontinentální šampionát i mistrovství světa) na dvou uložených hrách, všechny země světa, nic není zamčené. Nekonečné cykly a neomezený počet uložených her jsou jednorázová platba, jednou, a aktualizace jsou v ceně.';
+      'Celý cyklus (kvalifikace, kontinentální šampionát i mistrovství světa) na dvou uložených hrách, všechny země světa, nic není zamčené. Nekonečné cykly a neomezený počet uložených her jsou jednorázová platba, jednou, a aktualizace jsou v ceně. Stejná platba odemkne i všechny kampaně, všechny klasické poháry a multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Odemčeno';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Nekonečné cykly, neomezená uložení, aktualizace v ceně. Děkujeme.';
+      'Nekonečné cykly, neomezená uložení, všechny kampaně, všechny klasické poháry, multiplayer, aktualizace v ceně. Děkujeme.';
 
   @override
   String get settingsFromDeveloperTitle => 'Od vývojáře';
@@ -20406,6 +20406,10 @@ class AppLocalizationsCs extends AppLocalizations {
       'Každý další cyklus kariéry po tom bezplatném, dokud vás bude trénování bavit.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: až 4 trenéři v místnosti, hraje se na tahy a až v 5 místnostech najednou. Neomezené FNM potřebuje každý v místnosti.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Všechny kampaně včetně těch z neomezeného FNM, od prvního zadání až po závěrečný verdikt.';
 
@@ -25585,7 +25589,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Unlimited potřebuje každý hráč v místnosti.';
+      'Neomezené FNM potřebuje každý hráč v místnosti.';
 
   @override
   String get multiplayerPlayers => 'Až 4 hráči v místnosti';
@@ -25619,6 +25623,463 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get multiplayerPlaySolo => 'Hrát sám';
+
+  @override
+  String get onlineOffline => 'Jste offline';
+
+  @override
+  String get onlineOfflineNote =>
+      'Zkontrolujte připojení k internetu a zkuste to znovu.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Na serveru probíhá údržba. Zkuste to později.';
+
+  @override
+  String get onlineUpdate => 'Aktualizujte hru';
+
+  @override
+  String get onlineUpdateNote => 'Hraní online potřebuje nejnovější verzi.';
+
+  @override
+  String get onlineErrorNote => 'Něco se nepovedlo. Zkuste to znovu.';
+
+  @override
+  String get onlineNickname => 'Přezdívka';
+
+  @override
+  String get onlineNicknameHint => '3 až 16 znaků';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Použijte písmena, číslice, mezery, tečky, pomlčky a podtržítka.';
+
+  @override
+  String get onlineNicknameRefused => 'Toto jméno nelze použít.';
+
+  @override
+  String get onlineNicknameTaken => 'Tato přezdívka je obsazená.';
+
+  @override
+  String get onlineNicknameFree => 'Tato přezdívka je volná.';
+
+  @override
+  String get onlineFlag => 'Vlajka';
+
+  @override
+  String get onlineFlagPick => 'Vybrat vlajku';
+
+  @override
+  String get onlineFlagNote => 'Vlajka neurčuje, které týmy můžete vést.';
+
+  @override
+  String get onlineProfileCreate => 'Vytvořit profil';
+
+  @override
+  String get onlineProfileEdit => 'Upravit profil';
+
+  @override
+  String get onlineProfileSave => 'Uložit profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Bez e-mailu a hesla. Profil zůstává v tomto zařízení.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Ostatní hráči vás poznají podle přezdívky a vlajky. Bez nich online hrát nejde.';
+
+  @override
+  String get onlineProfilePreview => 'Takto vás uvidí ostatní';
+
+  @override
+  String get onlineProfileMine => 'Můj profil';
+
+  @override
+  String get onlineProfileOther => 'Profil hráče';
+
+  @override
+  String get onlineProfileDelete => 'Smazat profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Odstraní vše ze serveru';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Vaše přezdívka, výsledky a bilance se nenávratně smažou a opustíte všechny místnosti. Kariéry v tomto zařízení zůstanou.';
+
+  @override
+  String get onlineDeletedPlayer => 'Smazaný hráč';
+
+  @override
+  String onlineSince(String date) {
+    return 'Hraje od: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Soupeři: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Nejlepší umístění: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Prohry';
+
+  @override
+  String get onlineAgainstYou => 'Proti vám';
+
+  @override
+  String get onlineRecordsEmpty => 'S žádným hráčem jste ještě nehráli.';
+
+  @override
+  String get onlineBlock => 'Zablokovat';
+
+  @override
+  String get onlineUnblock => 'Odblokovat';
+
+  @override
+  String get onlineBlocked => 'Zablokovaní hráči';
+
+  @override
+  String get onlineBlockedNote => 'Nemohou vás pozvat';
+
+  @override
+  String get onlineBlockedEmpty => 'Nikoho jste nezablokovali.';
+
+  @override
+  String get onlineReport => 'Nahlásit';
+
+  @override
+  String get onlineReported => 'Děkujeme, podíváme se na to.';
+
+  @override
+  String get onlineReportNickname => 'Urážlivá přezdívka';
+
+  @override
+  String get onlineReportDatabase => 'Urážlivá databáze';
+
+  @override
+  String get onlineReportBehaviour => 'Nečestná hra';
+
+  @override
+  String get onlineBoard => 'Žebříček';
+
+  @override
+  String get onlineBoardMates => 'Moji soupeři';
+
+  @override
+  String get onlineBoardEmpty => 'Zatím nikdo nemá výsledek.';
+
+  @override
+  String get onlineBoardTies =>
+      'Při rovnosti bodů rozhoduje méně odehraných zápasů, potom dřívější výsledek.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Hráči: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasický pohár';
+
+  @override
+  String get onlineRooms => 'Místnosti';
+
+  @override
+  String get onlineRoomsEmpty => 'Nejste v žádné další místnosti.';
+
+  @override
+  String get onlineRoomsFull => 'Už jste v 5 místnostech.';
+
+  @override
+  String get onlineRoomNew => 'Nová místnost';
+
+  @override
+  String get onlineRoomCreate => 'Vytvořit místnost';
+
+  @override
+  String get onlineRoomCode => 'Kód místnosti';
+
+  @override
+  String get onlineRoomOver => 'Dohráno';
+
+  @override
+  String get onlineEnterCode => 'Zadat kód';
+
+  @override
+  String get onlineJoin => 'Připojit se';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Přidej se do mé místnosti ve FNM. Kód: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Místnost s tímto kódem neexistuje.';
+
+  @override
+  String get onlineRoomFull => 'Místnost je plná.';
+
+  @override
+  String get onlineAlreadyStarted => 'Tato místnost už začala.';
+
+  @override
+  String get onlineRoomOlder => 'Tato místnost běží na jiné verzi hry.';
+
+  @override
+  String get onlineTeamTaken => 'Tento tým už má jiný hráč.';
+
+  @override
+  String get onlineNoPlayer => 'Hráč s touto přezdívkou neexistuje.';
+
+  @override
+  String get onlineAlreadyIn => 'Tento hráč už v místnosti je.';
+
+  @override
+  String get onlineNoInvite => 'Tato pozvánka už neplatí.';
+
+  @override
+  String get onlineYourTurn => 'Jste na tahu';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Na tahu je $player';
+  }
+
+  @override
+  String get onlineSending => 'Odesílá se výsledek';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count z $size hráčů';
+  }
+
+  @override
+  String get onlineTeams => 'Týmy';
+
+  @override
+  String get onlineTeamsOwn => 'Vlastní volba';
+
+  @override
+  String get onlineTeamsRandom => 'Náhodné';
+
+  @override
+  String get onlineTurnLimit => 'Limit na tah';
+
+  @override
+  String get onlineNoLimit => 'Bez limitu';
+
+  @override
+  String get onlineExpiry => 'Když vyprší čas';
+
+  @override
+  String get onlineExpiryAssistant => 'Hraje asistent';
+
+  @override
+  String get onlineExpiryForfeit => 'Prohra 0:3';
+
+  @override
+  String get onlineDatabase => 'Databáze';
+
+  @override
+  String get onlineHost => 'Hostitel';
+
+  @override
+  String get onlinePickTeam => 'Vyberte tým';
+
+  @override
+  String get onlineChoosing => 'Vybírá tým';
+
+  @override
+  String get onlineInvite => 'Pozvat';
+
+  @override
+  String get onlineInvitePlayer => 'Pozvat hráče';
+
+  @override
+  String get onlineInvited => 'Pozvánka odeslána.';
+
+  @override
+  String get onlineDrawTeams => 'Náhodné týmy všem';
+
+  @override
+  String get onlineRedraw => 'Losovat znovu';
+
+  @override
+  String get onlineTeamsBack => 'Ať si každý vybere';
+
+  @override
+  String get onlineReady => 'Připraveno';
+
+  @override
+  String get onlineNotReady => 'Ještě ne';
+
+  @override
+  String get onlineStart => 'Zahájit pohár';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Pohár může začít, až budou všichni připraveni.';
+
+  @override
+  String get onlineEveryoneReady => 'Všichni jsou připraveni.';
+
+  @override
+  String get onlineHostStarts =>
+      'Všichni jsou připraveni. Čeká se na hostitele.';
+
+  @override
+  String get onlineLeave => 'Opustit místnost';
+
+  @override
+  String get onlineLeaveBody =>
+      'Váš tým převezme asistent. Vrátit se nemůžete.';
+
+  @override
+  String get onlineManagers => 'Trenéři';
+
+  @override
+  String get onlineOut => 'Vyřazen';
+
+  @override
+  String get onlineLastMatches => 'Poslední zápasy';
+
+  @override
+  String get onlineByAssistant => 'odehrál asistent';
+
+  @override
+  String get onlineByForfeit => 'vypršel čas';
+
+  @override
+  String get onlineInvites => 'Pozvánky';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Pozvánky: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Žádné pozvánky.';
+
+  @override
+  String get onlineInvitesWaiting => 'Čekají na vás';
+
+  @override
+  String get onlineInvitesSent => 'Odeslané';
+
+  @override
+  String get onlineInvitation => 'Pozvánka';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player vás zve';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Platí ještě $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return 'Čeká se na odpověď: $player';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Vstoupit do místnosti';
+
+  @override
+  String get onlineWhoPlays => 'Kdo hraje';
+
+  @override
+  String get livePlay => 'Hrát živě';
+
+  @override
+  String liveOffer(String player) {
+    return 'Příští zápas hrajete proti hráči $player. Můžete ho odehrát živě spolu.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player na vás čeká u živého zápasu';
+  }
+
+  @override
+  String get liveUnderWay => 'Živý zápas se právě hraje';
+
+  @override
+  String get liveBack => 'Vrátit se';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Čeká se: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Zápas začne, jakmile tu budete oba.';
+
+  @override
+  String get liveGone => 'O tomto zápasu je už rozhodnuto.';
+
+  @override
+  String get liveReconnecting => 'Připojování k zápasu';
+
+  @override
+  String get liveLeave => 'Opustit zápas';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player ztrácí spojení. Zápas bude po chvíli pokračovat i tak.';
+  }
+
+  @override
+  String get livePauseMine => 'Vaše pauza';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player má pauzu';
+  }
+
+  @override
+  String get livePauseNote =>
+      'I vy teď můžete měnit sestavu a taktiku. Vaše pauza se tím neubere.';
+
+  @override
+  String get livePauses => 'Vaše zbývající pauzy';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Zbývající pauzy: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauzy v živém zápase';
+
+  @override
+  String get liveKnock => 'Zranění nebo červená karta';
+
+  @override
+  String get liveGoesOn => 'Pak zápas sám pokračuje';
+
+  @override
+  String get liveNameTakers => 'Vybrat střelce penalt';
+
+  @override
+  String get liveDone => 'Hotovo, hrát dál';
 
   @override
   String get studioTabPress => 'Tisk';

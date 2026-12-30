@@ -114,12 +114,13 @@ Future<void> _open(
 void main() {
   final en = lookupAppLocalizations(const Locale('en'));
 
-  test('every door lists campaigns and the Classic Cups editions; only a '
+  test('every door lists campaigns, Classic Cups and multiplayer; only a '
       'save in hand gets the career-only lines', () {
     for (final reason in PaywallContext.values) {
       final lines = paywallBenefitsFor(reason);
       expect(lines, contains(PaywallBenefit.campaigns), reason: '$reason');
       expect(lines, contains(PaywallBenefit.classicCups), reason: '$reason');
+      expect(lines, contains(PaywallBenefit.multiplayer), reason: '$reason');
       expect(lines, contains(PaywallBenefit.saves), reason: '$reason');
       expect(
         lines.contains(PaywallBenefit.endless) ||
@@ -184,6 +185,7 @@ void main() {
         // What it unlocks, whichever door: campaigns and the Classic years.
         expect(find.text(en.paywallBenefitCampaigns), findsOneWidget);
         expect(find.text(en.paywallBenefitClassicCups), findsOneWidget);
+        expect(find.text(en.paywallBenefitMultiplayer), findsOneWidget);
         expect(
           en.paywallBenefitClassicCups,
           allOf(contains('1930'), contains('1986'), contains('2010')),
