@@ -20,6 +20,7 @@ import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
@@ -36,6 +37,7 @@ import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/press/conference.dart';
 import 'package:fnm/domain/services/squad/grievances.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
+import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
@@ -51,6 +53,7 @@ import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
+import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
@@ -368,6 +371,11 @@ class StoryDriver {
     /// every new career.
     bool naCupQualifying = true,
 
+    /// North America's Nations Cup every two years
+    /// (`Calendar2.northAmericaTwiceKind`) from cycle 0, with
+    /// [naCupQualifying]. Off by default, as [afcQualifying].
+    bool naCupTwice = false,
+
     /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
     /// Off by default, as [continentalBiennial].
     bool afcQualifying = false,
@@ -406,6 +414,7 @@ class StoryDriver {
                   euro28: euro28,
                   continentalBiennial: continentalBiennial,
                   naCupQualifying: naCupQualifying,
+                  naCupTwice: naCupTwice,
                   afcQualifying: afcQualifying,
                   southAmericaEarly: southAmericaEarly,
                   saCupLate: saCupLate,
@@ -496,6 +505,9 @@ class StoryDriver {
               ? worldCupKickoffKind
               : continentalKickoffKind,
         );
+      case HubEventKind.callUp when e.youthLevel == TeamLevel.u23:
+        // The Summer Games squad: left to his assistant.
+        await _watch(SummerGames.squadNamedKind);
       case HubEventKind.callUp:
         if (uri!.path == Routes.injuryCover) {
           // Keep the injured man and play on.
@@ -645,6 +657,7 @@ class StoryDriver {
         if (pending != null) {
           await c.read(youthSeasonServiceProvider).quickSim(careerId, pending);
         }
+        c.invalidate(youthPendingMatchProvider(careerId));
       case HubEventKind.match:
         await _match();
       case HubEventKind.watchTournament:
@@ -689,6 +702,7 @@ class StoryDriver {
         uri.queryParameters['ic'] == '1'
             ? worldCupPlayoffKind
             : UefaWcPlayoffs.drawWatchedKind,
+      Routes.summerGamesDraw => SummerGames.drawWatchedKind,
       _ => throw StateError('unknown draw ${uri.path}'),
     };
   }

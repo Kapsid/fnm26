@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/squad_selection.dart';
 import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
@@ -208,8 +209,6 @@ String _injured(AppLocalizations l, PlayerAbsence a) {
     return l.absenceInjured;
   }
   return l.absenceInjuredWith(
-    TeamId.levelOf(injuryTeam) == TeamLevel.u21
-        ? l.teamU21Label
-        : l.teamU19Label,
+    teamLevelLabel(l, TeamId.levelOf(injuryTeam)),
   );
 }

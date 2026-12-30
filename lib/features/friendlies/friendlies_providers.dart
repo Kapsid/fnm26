@@ -9,6 +9,7 @@ import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/friendly_invites.dart';
@@ -18,6 +19,7 @@ import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/friendlies/undrawn_windows.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
@@ -59,8 +61,9 @@ enum FriendlyReason {
 }
 
 /// The friendlies the manager can arrange in the current gap before their next
-/// competitive fixture: every open window in that gap and a shortlist of
-/// suggested [opponents] (by ranking proximity). Null when there is no gap.
+/// competitive fixture (or the rest of the cycle, with none on the calendar):
+/// every open window in that gap and a shortlist of suggested [opponents] (by
+/// ranking proximity). Null when there is no gap.
 class FriendliesPlan {
   const FriendliesPlan({
     required this.windows,
@@ -121,6 +124,17 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     // the next fixture alone offered it nothing at all through a whole
     // qualifying campaign, every window empty, so the gap runs to the finals.
     nextComp ??= await _hostedFinalsStart(comp, career, nations);
+    // Any other side with nothing on its calendar has the rest of the cycle
+    // to fill: one straight in to its championship that sits the Nations
+    // Cup's groups out as a seed (Canada in a new career, which had nothing
+    // to play and nothing to arrange until the next summer), one waiting for
+    // a later round of qualifying, and one knocked out. Only the windows a
+    // match of its own may still be drawn into are held back.
+    // (A cycle on an older calendar keeps the gap it had.)
+    final calendar2 = await isCalendar2(comp, careerId, career.cyclePointer);
+    if (calendar2) {
+      nextComp ??= CareerService.cycleOpens(career.cyclePointer + 1);
+    }
     if (nextComp == null) return null;
 
     // Windows that a finals tournament will swallow, even though nothing is on
@@ -133,8 +147,14 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     // tournament. The finals calendar is deterministic, so those months are
     // blocked up front and only released once the draw proves the nation isn't
     // in the field (at which point its fixtures, or the absence of them, speak
-    // for themselves).
-    final blocked = await _finalsWindows(comp, career, nations);
+    // for themselves). So are the windows a qualifier, a Nations Cup tie or
+    // a play-off may still be drawn into: Africa's second qualifying of a
+    // cycle is drawn in August for that September, and a friendly booked
+    // before it landed five days after a qualifier.
+    final blocked = {
+      ...await _finalsWindows(comp, career, nations),
+      if (calendar2) ...await undrawnWindows(comp, career, nations),
+    };
 
     final now = career.inGameDate;
     final candidates = <DateTime>[];

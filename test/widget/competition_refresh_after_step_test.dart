@@ -15,6 +15,7 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/match/match_providers.dart';
+import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/nations/nation_vitrine_providers.dart';
 import 'package:fnm/features/player/club_history_providers.dart';
 import 'package:fnm/features/player/player_detail_screen.dart';
@@ -175,6 +176,9 @@ Future<void> _expectRefreshedBy(
       // database work is left pending when the test ends.
       await after;
     }
+    // The hub's views start the inbox's sync without waiting for it: wait
+    // here, or it reads a container the test has already disposed.
+    await c.read(messageInboxProvider(save.careerId).future);
   });
 }
 

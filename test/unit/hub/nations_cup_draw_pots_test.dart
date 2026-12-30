@@ -90,7 +90,7 @@ void main() {
         wcYear,
         Confederation.northAmerica,
         Calendar2.firstEdition,
-        calendar2: true,
+        twice: Calendar2.europeTwice,
       ),
       rankById: frozen,
       nationsCupTiers: await careers.nationsCupTiers(career.id),

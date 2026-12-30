@@ -594,7 +594,7 @@ class TournamentsScreen extends ConsumerWidget {
         label: decided
             ? l.tourStatusDecided
             : started
-            ? '${l.compSummerGames} ${v.year}'.capsIn(l.localeName)
+            ? l.tourStatusInProgress
             : l.tourStatusUpcoming,
         championId: champ,
         championYear: latest?.year,

@@ -37,6 +37,8 @@ List<ElsewhereGoal> elsewhereGoalsBetween({
   required int ourNationId,
   ({List<int> members, List<Fixture> before})? group,
   ({int home, int away}) Function(int minute)? ourScoreAt,
+  List<GroupStanding> Function(List<int> members, List<Fixture> fixtures)?
+  order,
 }) {
   final out = <ElsewhereGoal>[];
   for (final s in sameDay) {
@@ -54,6 +56,7 @@ List<ElsewhereGoal> elsewhereGoalsBetween({
             ourScore: ourScoreAt(minute),
             minute: minute,
             fullTime: false,
+            order: order,
           );
           return t.now.indexWhere((x) => x.nationId == ourNationId) + 1;
         }

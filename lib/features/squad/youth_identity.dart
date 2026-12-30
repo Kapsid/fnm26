@@ -34,6 +34,15 @@ String teamLevelLabel(AppLocalizations l, TeamLevel level) => switch (level) {
   TeamLevel.senior => l.teamSeniorLabel,
 };
 
+/// The "Let the assistant play it" button beside Play: its words need two
+/// lines on a phone, so the room is above and below them, not at the sides.
+final ButtonStyle youthLetPlayStyle = OutlinedButton.styleFrom(
+  padding: const EdgeInsets.symmetric(
+    horizontal: AppSpacing.sm + 4,
+    vertical: AppSpacing.sm,
+  ),
+);
+
 /// A filled "U-21" / "U-19" badge in the side's accent: solid, dark type.
 /// [onAccent]: set on a fill of the accent itself (the header band), the
 /// badge turns over, dark with the accent's type, so it still stands out.

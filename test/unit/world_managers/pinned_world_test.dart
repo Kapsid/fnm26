@@ -10,6 +10,11 @@ import 'package:fnm/features/world_managers/world_manager_providers.dart';
 
 import '../../story/driver.dart';
 
+/// [d]'s day and time as they read on the calendar, whatever the machine's
+/// time zone: the golden was written on one that keeps UTC.
+DateTime _wallClock(DateTime d) =>
+    DateTime.utc(d.year, d.month, d.day, d.hour, d.minute, d.second);
+
 /// The world of seed 42 (England) after its first 120 hub events, pinned
 /// before world managers: with manager style switched off, the world must
 /// stay exactly this. FNM_GOLDEN=1 writes the golden; a plain run compares.
@@ -123,6 +128,12 @@ void main() {
     // results from that day on do, and the draws with them. 3580 to 3589
     // rows: the cup's seven, and two more of 2030 (14 March and 2 June)
     // on the calendar as the results after the cup move.
+    // Re-pinned again on 2026-12-30 (1.3): a cycle opened from now on plays
+    // North America's Nations Cup twice (Calendar2.northAmericaTwiceKind),
+    // so the second cycle draws it for the autumn of 2030, not 2032, and its
+    // first North America Cup waits for it (the March 2031 preliminaries are
+    // drawn from its table). The first cycle, 2741 fixtures, is unchanged;
+    // the results from September 2030 on move (3589 to 3585 rows).
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.
@@ -153,7 +164,7 @@ void main() {
       for (final r in rows)
         [
           r.read<int>('id'),
-          r.read<DateTime>('date').toUtc().toIso8601String(),
+          _wallClock(r.read<DateTime>('date')).toIso8601String(),
           r.read<int>('home_nation_id'),
           r.read<int>('away_nation_id'),
           r.readNullable<int>('home_score'),

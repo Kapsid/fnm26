@@ -426,7 +426,7 @@ campaignProgressProvider = FutureProvider.autoDispose
               confederation: conf,
               year: CareerService.continentalFinalsYear(cyclePointer),
               fixtures: fixtures,
-              calendar2: await isCalendar2(comp, careerId, cyclePointer),
+              twice: await Calendar2.twiceIn(comp, careerId, cyclePointer),
             )
           : null;
       final bestOrdinal = cycleRuns
@@ -697,18 +697,18 @@ Future<({int ordinal, bool over})> campaignNationsCupRun({
   required int year,
   required List<Fixture> fixtures,
 
-  /// A calendar2 cycle plays Europe's cup twice: the second edition (the one
-  /// filed under [year], the old slot) is the cycle's cup here, as it is for
-  /// the board.
-  bool calendar2 = false,
+  /// The confederations whose cup the cycle plays twice (see
+  /// [Calendar2.twiceIn]): the second edition (the one filed under [year],
+  /// the old slot) is the cycle's cup here, as it is for the board.
+  Set<Confederation> twice = const {},
 }) async {
   final cup = NationsCups.forConfederation(confederation);
   if (cup == null) return (ordinal: 0, over: true);
   final edition = Calendar2.gradedEdition(
     confederation,
-    calendar2: calendar2,
+    twice: twice,
   );
-  if (calendar2 && Calendar2.twoEditions(confederation)) {
+  if (twice.contains(confederation)) {
     final compId = await comp.competitionIdOf(
       careerId,
       CompetitionKind.nationsLeague,
@@ -748,7 +748,7 @@ Future<({int ordinal, bool over})> campaignNationsCupRun({
     careerId,
     CompetitionKind.nationsLeague,
     confederation: confederation,
-    edition: calendar2 ? edition : null,
+    edition: twice.isEmpty ? null : edition,
   );
   final table = tables
       .where((t) => t.standings.any((s) => s.nationId == nationId))

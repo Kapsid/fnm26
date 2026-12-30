@@ -213,9 +213,14 @@ extension SeasonRollover on SeasonService {
     // Read the tables BEFORE advancing the cycle (they are scoped to the
     // current, finishing cycle). A save from before a confederation had a cup
     // has no tables for it and is skipped.
-    // A calendar2 cycle moved Europe's ladder once already, on its first
-    // edition: this one reads the second, the cup in the old slot.
+    // A cycle with two of a confederation's cups moved its ladder once
+    // already, on the first: this one reads the second, in the old slot.
     final closingCal2 = await isCalendar2(
+      _comp,
+      careerId,
+      career.cyclePointer,
+    );
+    final closingTwice = await Calendar2.twiceIn(
       _comp,
       careerId,
       career.cyclePointer,
@@ -233,13 +238,13 @@ extension SeasonRollover on SeasonService {
           careerId,
           CompetitionKind.nationsLeague,
           confederation: conf,
-          edition: Calendar2.gradedEdition(conf, calendar2: closingCal2),
+          edition: Calendar2.gradedEdition(conf, twice: closingTwice),
         );
         if (ncTables.isEmpty) continue;
         // North America's edition on the real 2026-27 shape moves its own
         // way (see NaNationsCup.promoteRelegate), off the ladder it was
         // drawn in (its associates and League A's seeds included).
-        final ncEdition = Calendar2.gradedEdition(conf, calendar2: closingCal2);
+        final ncEdition = Calendar2.gradedEdition(conf, twice: closingTwice);
         if (conf == Confederation.northAmerica &&
             await NaNationsCup.isOn(
               _comp,
@@ -270,7 +275,7 @@ extension SeasonRollover on SeasonService {
           _comp,
           careerId,
           conf,
-          Calendar2.gradedEdition(conf, calendar2: closingCal2),
+          Calendar2.gradedEdition(conf, twice: closingTwice),
         );
         allPlayoffs.addAll(playoffs);
         ncTiers = NationsCup.promoteRelegate(
@@ -318,7 +323,7 @@ extension SeasonRollover on SeasonService {
             after: ncTiers,
             dedupKey:
                 'ncmove:${career.cyclePointer}:'
-                '${Calendar2.gradedEdition(myConf!, calendar2: true)}',
+                '${Calendar2.gradedEdition(myConf!, twice: closingTwice)}',
             playoffs: allPlayoffs,
           );
         }
@@ -337,14 +342,14 @@ extension SeasonRollover on SeasonService {
         careerId,
         CompetitionKind.nationsLeague,
         confederation: na,
-        edition: Calendar2.gradedEdition(na, calendar2: closingCal2),
+        edition: Calendar2.gradedEdition(na, twice: closingTwice),
       );
       final leagueA = [
         for (final t in naTables)
           if (NationsCup.tierOfGroupName(t.name) == 0 && t.standings.isNotEmpty)
             [for (final s in t.standings) s.nationId],
       ];
-      final ncEdition = Calendar2.gradedEdition(na, calendar2: closingCal2);
+      final ncEdition = Calendar2.gradedEdition(na, twice: closingTwice);
       if (leagueA.isNotEmpty &&
           await NaNationsCup.isOn(
             _comp,
@@ -367,7 +372,7 @@ extension SeasonRollover on SeasonService {
         // (drawn before them) sends its Finals Four, else its League A
         // group winners.
         const ncKind = CompetitionKind.nationsLeague;
-        final ncEdition = Calendar2.gradedEdition(na, calendar2: closingCal2);
+        final ncEdition = Calendar2.gradedEdition(na, twice: closingTwice);
         final qfLegs = [
           for (final r in const [
             NaCupQualifying.qfLeg1,
@@ -589,6 +594,15 @@ extension SeasonRollover on SeasonService {
     await _ref
         .read(seedRankingRepositoryProvider)
         .snapshot(careerId, nextCycle, seedRank);
+    // North America's Nations Cup every two years (1.3): from the next
+    // cycle on, never the one under way.
+    if (NaNationsCup.fits(nations.values)) {
+      await _comp.markDrawWatched(
+        careerId,
+        nextCycle,
+        Calendar2.northAmericaTwiceKind,
+      );
+    }
 
     // Build the whole next cycle in real-world order (continental qualifying →
     // continental finals → World Cup qualifying → World Cup finals) plus
@@ -1498,9 +1512,8 @@ extension SeasonRollover on SeasonService {
     final seen = <int>{};
     const tries = 25;
     const enough = 60;
-    for (var i = 0; i < tries && pool.length < enough; i++) {
-      final n = NaturalizationSuitors.pick(sources, rng)!;
-      if (!seen.add(n.id)) continue;
+    Future<List<Player>> eligible(Nation n) async {
+      final men = <Player>[];
       for (final p in await playerRepo.byNation(
         n.id,
         agingYears: years,
@@ -1520,8 +1533,15 @@ extension SeasonRollover on SeasonService {
         )) {
           continue;
         }
-        pool.add(p);
+        men.add(p);
       }
+      return men;
+    }
+
+    for (var i = 0; i < tries && pool.length < enough; i++) {
+      final n = NaturalizationSuitors.pick(sources, rng)!;
+      if (!seen.add(n.id)) continue;
+      pool.addAll(await eligible(n));
     }
     final out = <Player>[];
     final draws = NaturalizationScout.qualityDraws(score);
@@ -1546,7 +1566,7 @@ extension SeasonRollover on SeasonService {
                 cycle,
                 NaturalizationScout.starKind,
               ));
-      final picked = NaturalizationScout.pickForSquad(
+      var picked = NaturalizationScout.pickForSquad(
         pool,
         own,
         count: count,
@@ -1557,6 +1577,24 @@ extension SeasonRollover on SeasonService {
         starBlocked: starBlocked,
         extraWindow: window == NaturalizationScout.extraWindow,
       );
+      // Names sharing a nation give way to equals from elsewhere (Martin,
+      // 2026-12-29), looked for in further nations when the pool has none.
+      // A stream of its own: how good the names are is settled above.
+      final spreadRng = rng.fork(0x5B8EAD);
+      picked = NaturalizationScout.spreadNations(picked, pool, spreadRng);
+      for (
+        var i = 0;
+        i < 6 * tries && NaturalizationScout.sharesNation(picked);
+        i++
+      ) {
+        final n = NaturalizationSuitors.pick(sources, spreadRng)!;
+        if (!seen.add(n.id)) continue;
+        picked = NaturalizationScout.spreadNations(
+          picked,
+          await eligible(n),
+          spreadRng,
+        );
+      }
       final best = own.map((p) => p.overall).reduce((a, b) => a > b ? a : b);
       if (!probe && picked.any((p) => p.overall > best)) {
         await _comp.markDrawWatched(

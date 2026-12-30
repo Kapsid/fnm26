@@ -175,7 +175,7 @@ void main() {
         2030,
         na,
         0,
-        calendar2: true,
+        twice: Calendar2.europeTwice,
       );
       Future<bool> crowned(String name) async =>
           (await comp.honours(id)).any((h) => h.competition == name);
@@ -298,6 +298,12 @@ void main() {
       }
       expect(up, 8);
       expect(down, 8);
+      // This cycle keeps its one cup; the next plays two.
+      expect(
+        await comp.hasWatchedDraw(id, 0, Calendar2.northAmericaTwiceKind),
+        isFalse,
+      );
+      expect(await Calendar2.twiceIn(comp, id, 1), contains(na));
       // And the next edition is drawn on the shape again.
       expect(await NaNationsCup.isOn(comp, id, 1, 0), isTrue);
     },

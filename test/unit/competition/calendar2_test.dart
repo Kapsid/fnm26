@@ -2,6 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
+import 'package:fnm/domain/services/competition/continental_biennial.dart';
+import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
+import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/schedule_generator.dart';
 import 'package:fnm/domain/services/competition/window_plan.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -15,35 +18,55 @@ void main() {
   group('Calendar2 dates for the cycle to 2030', () {
     test("Europe's two Nations Cups: autumn 2026 and autumn 2028", () {
       expect(
-        Calendar2.nationsCupLeagueYear(wc, europe, 0, calendar2: true),
+        Calendar2.nationsCupLeagueYear(
+          wc,
+          europe,
+          0,
+          twice: Calendar2.europeTwice,
+        ),
         2026,
       );
       expect(
-        Calendar2.nationsCupLeagueYear(wc, europe, 1, calendar2: true),
+        Calendar2.nationsCupLeagueYear(
+          wc,
+          europe,
+          1,
+          twice: Calendar2.europeTwice,
+        ),
         2028,
       );
       // North America and Africa keep their one cup in the old slot.
       for (final conf in [Confederation.northAmerica, Confederation.africa]) {
         expect(
-          Calendar2.editionsOf(conf, calendar2: true),
+          Calendar2.editionsOf(conf, twice: Calendar2.europeTwice),
           [Calendar2.firstEdition],
         );
         expect(
-          Calendar2.nationsCupLeagueYear(wc, conf, 0, calendar2: true),
+          Calendar2.nationsCupLeagueYear(
+            wc,
+            conf,
+            0,
+            twice: Calendar2.europeTwice,
+          ),
           2028,
         );
       }
       // A cycle without the mark: one cup, autumn 2028, as before.
-      expect(Calendar2.editionsOf(europe, calendar2: false), [0]);
+      expect(Calendar2.editionsOf(europe, twice: const {}), [0]);
       expect(
-        Calendar2.nationsCupLeagueYear(wc, europe, 0, calendar2: false),
+        Calendar2.nationsCupLeagueYear(wc, europe, 0, twice: const {}),
         2028,
       );
       // Edition 1 is filed under its Finals Four's year: under its league
       // year (2026, the save's opening) every honour reader took it for the
       // seeded real history.
       expect(
-        Calendar2.nationsCupHonourYear(wc, europe, 0, calendar2: true),
+        Calendar2.nationsCupHonourYear(
+          wc,
+          europe,
+          0,
+          twice: Calendar2.europeTwice,
+        ),
         2027,
       );
       expect(CareerService.isOwnHonourYear(2027), isTrue);
@@ -53,17 +76,32 @@ void main() {
         expect(Calendar2.isLegacyFirstEditionYear(y), isFalse, reason: '$y');
       }
       expect(
-        Calendar2.nationsCupHonourYear(wc, europe, 1, calendar2: true),
+        Calendar2.nationsCupHonourYear(
+          wc,
+          europe,
+          1,
+          twice: Calendar2.europeTwice,
+        ),
         2028,
       );
     });
 
     test('Finals Fours on 4/5 and 8 June 2027 and 2029', () {
-      final first = Calendar2.finalsFour(wc, europe, 0, calendar2: true)!;
+      final first = Calendar2.finalsFour(
+        wc,
+        europe,
+        0,
+        twice: Calendar2.europeTwice,
+      )!;
       expect(first.semi1, DateTime(2027, 6, 4));
       expect(first.semi2, DateTime(2027, 6, 5));
       expect(first.finalDay, DateTime(2027, 6, 8));
-      final second = Calendar2.finalsFour(wc, europe, 1, calendar2: true)!;
+      final second = Calendar2.finalsFour(
+        wc,
+        europe,
+        1,
+        twice: Calendar2.europeTwice,
+      )!;
       expect(second.semi1, DateTime(2029, 6, 4));
       expect(second.semi2, DateTime(2029, 6, 5));
       expect(second.finalDay, DateTime(2029, 6, 8));
@@ -73,11 +111,11 @@ void main() {
           wc,
           Confederation.northAmerica,
           0,
-          calendar2: true,
+          twice: Calendar2.europeTwice,
         ),
         isNull,
       );
-      expect(Calendar2.finalsFour(wc, europe, 0, calendar2: false), isNull);
+      expect(Calendar2.finalsFour(wc, europe, 0, twice: const {}), isNull);
       // The second edition is drawn from July 2027, once the first is
       // crowned (January 2028 at the latest).
       expect(Calendar2.secondEditionDue(wc), DateTime(2027, 7));
@@ -119,11 +157,64 @@ void main() {
       expect(Calendar2.wcQualifyingDrawDue(wc), DateTime(2028, 12));
     });
 
-    test('the board grades the second edition, as the old slot', () {
-      expect(Calendar2.gradedEdition(europe, calendar2: true), 1);
-      expect(Calendar2.gradedEdition(europe, calendar2: false), 0);
+    test('North America twice in a cycle marked for it: autumn 2026 and '
+        'autumn 2028, the first filed under its March 2027 Finals', () {
+      const na = Confederation.northAmerica;
+      const twice = Calendar2.bothTwice;
+      expect(Calendar2.editionsOf(na, twice: twice), [0, 1]);
+      expect(Calendar2.nationsCupLeagueYear(wc, na, 0, twice: twice), 2026);
+      expect(Calendar2.nationsCupLeagueYear(wc, na, 1, twice: twice), 2028);
+      expect(Calendar2.nationsCupHonourYear(wc, na, 0, twice: twice), 2027);
+      expect(Calendar2.nationsCupHonourYear(wc, na, 1, twice: twice), 2028);
+      expect(Calendar2.gradedEdition(na, twice: twice), 1);
+      // Its Finals are its own shape's, in March.
+      expect(Calendar2.finalsFour(wc, na, 0, twice: twice), isNull);
+      // Europe's as ever, Africa's one.
+      expect(Calendar2.editionsOf(europe, twice: twice), [0, 1]);
       expect(
-        Calendar2.gradedEdition(Confederation.northAmerica, calendar2: true),
+        Calendar2.editionsOf(Confederation.africa, twice: twice),
+        [0],
+      );
+      // Every two years without a gap, cycle after cycle.
+      final years = [
+        for (final w in [2030, 2034, 2038])
+          for (final e in [0, 1])
+            Calendar2.nationsCupLeagueYear(w, na, e, twice: twice),
+      ];
+      expect(years, [2026, 2028, 2030, 2032, 2034, 2036]);
+    });
+
+    test('its first edition is over before the championship it fills', () {
+      const na = Confederation.northAmerica;
+      final league = Calendar2.nationsCupLeagueYear(
+        wc,
+        na,
+        0,
+        twice: Calendar2.bothTwice,
+      );
+      final days = [
+        NaNationsCup.leagueBDates(league).last,
+        NaNationsCup.novemberLegs(league).leg1,
+        NaNationsCup.novemberLegs(league).leg2,
+        NaNationsCup.finalsDates(league, 0).semi,
+        NaNationsCup.finalsDates(league, 2).finalDay,
+        NaCupQualifying.prelimDates(wc, 0).leg1,
+        NaCupQualifying.prelimDates(wc, 0).leg2,
+        ContinentalBiennial.opener(na, wc, 0, 6, biennial: true),
+      ];
+      for (var i = 1; i < days.length; i++) {
+        expect(days[i].isAfter(days[i - 1]), isTrue, reason: '$days');
+      }
+    });
+
+    test('the board grades the second edition, as the old slot', () {
+      expect(Calendar2.gradedEdition(europe, twice: Calendar2.europeTwice), 1);
+      expect(Calendar2.gradedEdition(europe, twice: const {}), 0);
+      expect(
+        Calendar2.gradedEdition(
+          Confederation.northAmerica,
+          twice: Calendar2.europeTwice,
+        ),
         0,
       );
     });

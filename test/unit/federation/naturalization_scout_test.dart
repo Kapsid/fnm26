@@ -242,6 +242,41 @@ void main() {
       expect(strong(2), lessThan(strong(0)));
     });
 
+    test('names sharing a nation give way to equals from elsewhere', () {
+      // The same men again, from five other nations.
+      final elsewhere = [
+        for (var n = 0; n < 5; n++)
+          for (final p in pool)
+            player(
+              id: p.id + 10000 * (n + 1),
+              nationId: 20 + n,
+              age: p.age,
+              position: p.position,
+              attributes: p.attributes,
+            ),
+      ];
+      for (var s = 0; s < 100; s++) {
+        final names = report(s);
+        expect(NaturalizationScout.sharesNation(names), isTrue);
+        final spread = NaturalizationScout.spreadNations(
+          names,
+          elsewhere,
+          SeededRng(s),
+        );
+        expect(NaturalizationScout.sharesNation(spread), isFalse);
+        // Only the nations change: not the number, the rating or the line.
+        expect(
+          [for (final p in spread) (p.overall, p.position.category)],
+          [for (final p in names) (p.overall, p.position.category)],
+        );
+        // Nobody equal elsewhere: the report stays as it was.
+        expect(
+          NaturalizationScout.spreadNations(names, pool, SeededRng(s)),
+          names,
+        );
+      }
+    });
+
     test('the floor follows the squad', () {
       expect(NaturalizationScout.poolFloor(41), 40);
       expect(NaturalizationScout.poolFloor(55.6), 49);

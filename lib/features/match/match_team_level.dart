@@ -51,6 +51,18 @@ String matchSideCode(BuildContext context, String label) {
   return '$label ${teamLevelLabel(AppLocalizations.of(context), level)}';
 }
 
+/// [name] of the side [teamId] without its level ("Egypt" of "Egypt U-23"),
+/// for a place that shows the level in some other way: beside it on a badge,
+/// or once for a whole table of one level.
+String matchBareName(AppLocalizations l, int teamId, String name) {
+  final level = MatchTeamLevel.ofTeam(teamId);
+  if (level == TeamLevel.senior) return name;
+  final tail = ' ${teamLevelLabel(l, level)}';
+  return name.endsWith(tail)
+      ? name.substring(0, name.length - tail.length)
+      : name;
+}
+
 /// The key of a [MatchLevelTag] that shows (a youth match).
 const Key matchLevelTagKey = Key('match.levelTag');
 
