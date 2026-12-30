@@ -69,8 +69,9 @@ void main() {
     final row = find.byWidgetPredicate(
       (w) => w is WholeText && w.text == 'Burgerland',
     );
-    expect(row, findsOneWidget);
-    expect(tester.widget<WholeText>(row).shortText, 'BGL');
+    // The row, and the team's own plate above the table.
+    expect(row, findsNWidgets(2));
+    expect(tester.widget<WholeText>(row.last).shortText, 'BGL');
     final real = _realCode(save);
     expect(
       find.byWidgetPredicate((w) => w is FlagDisc && w.code == real),
@@ -92,7 +93,7 @@ void main() {
     );
     expect(
       find.byWidgetPredicate((w) => w is WholeText && w.text == 'Burgerland'),
-      findsOneWidget,
+      findsNWidgets(2),
     );
   });
 
@@ -268,8 +269,9 @@ void main() {
     final row = find.byWidgetPredicate(
       (w) => w is WholeText && w.text == real.name,
     );
-    expect(row, findsOneWidget);
-    expect(tester.widget<WholeText>(row).shortText, real.code);
+    // The row, and the team's own plate above the table.
+    expect(row, findsNWidgets(2));
+    expect(tester.widget<WholeText>(row.last).shortText, real.code);
   });
 
   testWidgets('switching the app language re-labels the open career', (
