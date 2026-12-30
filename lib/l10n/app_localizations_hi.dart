@@ -9388,14 +9388,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'एक पूरा चक्र (क्वालिफ़ाइंग, आपकी महाद्वीपीय चैंपियनशिप और विश्व चैंपियनशिप) दो सेव पर, दुनिया का हर देश, कुछ भी रोका नहीं गया। अनंत चक्र और असीमित सेव एक ही भुगतान में मिलते हैं, बस एक बार, और इसमें अपडेट शामिल हैं।';
+      'एक पूरा चक्र (क्वालिफ़ाइंग, आपकी महाद्वीपीय चैंपियनशिप और विश्व चैंपियनशिप) दो सेव पर, दुनिया का हर देश, कुछ भी रोका नहीं गया। अनंत चक्र और असीमित सेव एक ही भुगतान में मिलते हैं, बस एक बार, और इसमें अपडेट शामिल हैं। इसी भुगतान से हर अभियान, हर क्लासिक कप और मल्टीप्लेयर भी खुल जाते हैं।';
 
   @override
   String get settingsUnlockedTitle => 'अनलॉक';
 
   @override
   String get settingsUnlockedBlurb =>
-      'अनंत चक्र, असीमित सेव, अपडेट शामिल। धन्यवाद।';
+      'अनंत चक्र, असीमित सेव, हर अभियान, हर क्लासिक कप, मल्टीप्लेयर, अपडेट शामिल। धन्यवाद।';
 
   @override
   String get settingsFromDeveloperTitle => 'डेवलपर की ओर से';
@@ -19902,6 +19902,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'मुफ़्त चक्र के बाद करियर का हर चक्र, जब तक आप मैनेजर बने रहना चाहें।';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'मल्टीप्लेयर: एक कमरे में 4 तक मैनेजर, बारी-बारी से, और एक साथ 5 तक कमरे। कमरे में हर किसी को अनलिमिटेड चाहिए।';
+
+  @override
   String get paywallBenefitCampaigns =>
       'हर अभियान, अनलिमिटेड वाले भी, पहली ब्रीफ़िंग से अंतिम फ़ैसले तक।';
 
@@ -25049,7 +25053,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get multiplayerTitle => 'मल्टीप्लेयर';
 
   @override
-  String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को Unlimited चाहिए।';
+  String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को अनलिमिटेड चाहिए।';
 
   @override
   String get multiplayerPlayers => 'एक कमरे में 4 तक खिलाड़ी';

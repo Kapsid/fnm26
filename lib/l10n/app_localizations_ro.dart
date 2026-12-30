@@ -9770,14 +9770,14 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Un ciclu complet (preliminariile, campionatul continental și Campionatul Mondial) pe două salvări, toate națiunile lumii, nimic ascuns. Ciclurile nelimitate și salvările nelimitate costă o singură plată, o dată, cu actualizări incluse.';
+      'Un ciclu complet (preliminariile, campionatul continental și Campionatul Mondial) pe două salvări, toate națiunile lumii, nimic ascuns. Ciclurile nelimitate și salvările nelimitate costă o singură plată, o dată, cu actualizări incluse. Aceeași plată deschide și toate campaniile, toate cupele clasice și modul multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Deblocat';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Cicluri nelimitate, salvări nelimitate, actualizări incluse. Vă mulțumim.';
+      'Cicluri nelimitate, salvări nelimitate, toate campaniile, toate cupele clasice, multiplayer, actualizări incluse. Vă mulțumim.';
 
   @override
   String get settingsFromDeveloperTitle => 'De la dezvoltator';
@@ -20429,6 +20429,10 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Fiecare ciclu de carieră după cel gratuit, cât timp doriți să antrenați în continuare.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: până la 4 selecționeri într-o cameră, pe rând, în cel mult 5 camere simultan. Toți cei din cameră au nevoie de Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

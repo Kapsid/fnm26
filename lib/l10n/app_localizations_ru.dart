@@ -9641,14 +9641,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Полный цикл (отбор, континентальный чемпионат и чемпионат мира) в двух сохранениях, все сборные мира, без ограничений. Бесконечные циклы и безлимитные сохранения – это один платёж, один раз, с обновлениями.';
+      'Полный цикл (отбор, континентальный чемпионат и чемпионат мира) в двух сохранениях, все сборные мира, без ограничений. Бесконечные циклы и безлимитные сохранения – это один платёж, один раз, с обновлениями. Тот же платёж открывает все кампании, все классические кубки и мультиплеер.';
 
   @override
   String get settingsUnlockedTitle => 'Открыто';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Бесконечные циклы, безлимитные сохранения, обновления включены. Спасибо.';
+      'Бесконечные циклы, безлимитные сохранения, все кампании, все классические кубки, мультиплеер, обновления включены. Спасибо.';
 
   @override
   String get settingsFromDeveloperTitle => 'От разработчика';
@@ -20273,6 +20273,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Каждый цикл карьеры после бесплатного, сколько бы ты ни хотел оставаться у руля.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Мультиплеер: до 4 тренеров в комнате, игра по очереди, до 5 комнат одновременно. Unlimited нужен каждому в комнате.';
 
   @override
   String get paywallBenefitCampaigns =>

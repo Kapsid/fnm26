@@ -9498,14 +9498,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included.';
+      'A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included. The same payment opens every campaign, every Classic Cup and multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Unlocked';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endless cycles, unlimited saves, updates included. Thank you.';
+      'Endless cycles, unlimited saves, every campaign, every Classic Cup, multiplayer, updates included. Thank you.';
 
   @override
   String get settingsFromDeveloperTitle => 'From the developer';
@@ -20032,6 +20032,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Every career cycle after the free one, for as long as you care to keep managing.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

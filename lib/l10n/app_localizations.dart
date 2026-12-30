@@ -14647,7 +14647,7 @@ abstract class AppLocalizations {
   /// Settings: what the free game covers.
   ///
   /// In en, this message translates to:
-  /// **'A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included.'**
+  /// **'A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included. The same payment opens every campaign, every Classic Cup and multiplayer.'**
   String get settingsFreeScopeBlurb;
 
   /// Settings: what the free game covers.
@@ -14659,7 +14659,7 @@ abstract class AppLocalizations {
   /// Settings: what the free game covers.
   ///
   /// In en, this message translates to:
-  /// **'Endless cycles, unlimited saves, updates included. Thank you.'**
+  /// **'Endless cycles, unlimited saves, every campaign, every Classic Cup, multiplayer, updates included. Thank you.'**
   String get settingsUnlockedBlurb;
 
   /// Settings: heading of the developer's note on long-term support, shown to every player.
@@ -30333,6 +30333,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every career cycle after the free one, for as long as you care to keep managing.'**
   String get paywallBenefitCareer;
+
+  /// Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.'**
+  String get paywallBenefitMultiplayer;
 
   /// Paywall benefit line: every campaign is playable, including those that need Unlimited, from the opening brief to the verdict at the end. A sentence, not a label.
   ///

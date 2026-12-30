@@ -9216,13 +9216,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      '一个完整周期（预选赛、你所在大洲的锦标赛和世界锦标赛），两个存档，全世界所有国家，毫无保留。无限周期和无限存档只需一次付费，包含后续更新。';
+      '一个完整周期（预选赛、你所在大洲的锦标赛和世界锦标赛），两个存档，全世界所有国家，毫无保留。无限周期和无限存档只需一次付费，包含后续更新。同一次付费还会解锁所有征程、全部经典赛事和多人游戏。';
 
   @override
   String get settingsUnlockedTitle => '已解锁';
 
   @override
-  String get settingsUnlockedBlurb => '无限周期、无限存档，包含后续更新。谢谢你。';
+  String get settingsUnlockedBlurb => '无限周期、无限存档、所有征程、全部经典赛事、多人游戏，包含后续更新。谢谢你。';
 
   @override
   String get settingsFromDeveloperTitle => '来自开发者';
@@ -19292,6 +19292,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallBenefitCareer => '免费周期之后的所有生涯周期，想执教多久就多久。';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      '多人游戏：每个房间最多4名主教练轮流进行，最多可同时加入5个房间。房间内每个人都需要无限版。';
 
   @override
   String get paywallBenefitCampaigns => '所有征程，包括无限版专属的，从第一份简报到最终评判。';

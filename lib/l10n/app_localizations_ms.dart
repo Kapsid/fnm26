@@ -9414,14 +9414,14 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Satu kitaran lengkap (kelayakan, kejohanan benua anda dan Kejohanan Dunia) pada dua simpanan, setiap negara di dunia, tiada yang disekat. Kitaran tanpa had dan simpanan tanpa had ialah satu bayaran, sekali sahaja, dengan kemas kini disertakan.';
+      'Satu kitaran lengkap (kelayakan, kejohanan benua anda dan Kejohanan Dunia) pada dua simpanan, setiap negara di dunia, tiada yang disekat. Kitaran tanpa had dan simpanan tanpa had ialah satu bayaran, sekali sahaja, dengan kemas kini disertakan. Bayaran yang sama turut membuka semua kempen, semua kejohanan klasik dan mod berbilang pemain.';
 
   @override
   String get settingsUnlockedTitle => 'Dibuka';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Kitaran tanpa had, simpanan tanpa had, kemas kini disertakan. Terima kasih.';
+      'Kitaran tanpa had, simpanan tanpa had, semua kempen, semua kejohanan klasik, berbilang pemain, kemas kini disertakan. Terima kasih.';
 
   @override
   String get settingsFromDeveloperTitle => 'Daripada pembangun';
@@ -19966,6 +19966,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Setiap kitaran kerjaya selepas kitaran percuma, selama mana anda mahu terus mengurus pasukan.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Berbilang pemain: sehingga 4 pengurus dalam satu bilik, bermain mengikut giliran, dalam sehingga 5 bilik serentak. Semua orang dalam bilik memerlukan Tanpa Had.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Semua kempen, termasuk kempen Tanpa Had, dari taklimat pertama hingga keputusan akhir.';
 
@@ -25124,7 +25128,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Setiap pemain dalam bilik memerlukan Unlimited.';
+      'Setiap pemain dalam bilik memerlukan Tanpa Had.';
 
   @override
   String get multiplayerPlayers => 'Sehingga 4 pemain dalam satu bilik';

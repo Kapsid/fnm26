@@ -9468,14 +9468,14 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'En komplet cyklus (kvalifikation, dit kontinentale mesterskab og Verdensmesterskabet) på to gemte spil, alle lande i verden, intet holdt tilbage. Endeløse cyklusser og ubegrænsede gemte spil er en enkelt betaling, én gang, med opdateringer inkluderet.';
+      'En komplet cyklus (kvalifikation, dit kontinentale mesterskab og Verdensmesterskabet) på to gemte spil, alle lande i verden, intet holdt tilbage. Endeløse cyklusser og ubegrænsede gemte spil er en enkelt betaling, én gang, med opdateringer inkluderet. Den samme betaling åbner også alle kampagner, alle klassiske turneringer og multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Låst op';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endeløse cyklusser, ubegrænsede gemte spil, opdateringer inkluderet. Tak.';
+      'Endeløse cyklusser, ubegrænsede gemte spil, alle kampagner, alle klassiske turneringer, multiplayer, opdateringer inkluderet. Tak.';
 
   @override
   String get settingsFromDeveloperTitle => 'Fra udvikleren';
@@ -19998,6 +19998,10 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Hver karrierecyklus efter den gratis, så længe du har lyst til at blive ved.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: op til 4 trænere i et rum, som skiftes til at spille, i op til 5 rum på én gang. Alle i rummet skal have Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

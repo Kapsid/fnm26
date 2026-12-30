@@ -9561,14 +9561,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Un cycle complet (qualifications, votre championnat continental et le Championnat du monde) sur deux sauvegardes, avec toutes les nations du monde, sans restriction. Les cycles infinis et les sauvegardes illimitées s’obtiennent en un seul paiement, mises à jour incluses.';
+      'Un cycle complet (qualifications, votre championnat continental et le Championnat du monde) sur deux sauvegardes, avec toutes les nations du monde, sans restriction. Les cycles infinis et les sauvegardes illimitées s’obtiennent en un seul paiement, mises à jour incluses. Le même paiement ouvre aussi toutes les campagnes, toutes les coupes classiques et le multijoueur.';
 
   @override
   String get settingsUnlockedTitle => 'Débloqué';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Cycles infinis, sauvegardes illimitées, mises à jour incluses. Merci.';
+      'Cycles infinis, sauvegardes illimitées, toutes les campagnes, toutes les coupes classiques, multijoueur, mises à jour incluses. Merci.';
 
   @override
   String get settingsFromDeveloperTitle => 'Le mot du développeur';
@@ -20191,6 +20191,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Chaque cycle de carrière après le cycle gratuit, aussi longtemps que vous voulez continuer.';
 
   @override
+  String get paywallBenefitMultiplayer =>
+      'Multijoueur : jusqu’à 4 sélectionneurs par salon, à tour de rôle, dans 5 salons à la fois au maximum. Chacun dans le salon a besoin d’Illimité.';
+
+  @override
   String get paywallBenefitCampaigns =>
       'Toutes les campagnes, y compris celles d’Illimité, du premier briefing au verdict final.';
 
@@ -25365,7 +25369,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get multiplayerEveryone =>
-      'Chaque joueur d’un salon a besoin d’Unlimited.';
+      'Chaque joueur d’un salon a besoin d’Illimité.';
 
   @override
   String get multiplayerPlayers => 'Jusqu’à 4 joueurs par salon';

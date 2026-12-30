@@ -14846,7 +14846,7 @@
   "@settingsFreeScopeTitle": {
     "description": "Settings: what the free game covers."
   },
-  "settingsFreeScopeBlurb": "A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included.",
+  "settingsFreeScopeBlurb": "A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included. The same payment opens every campaign, every Classic Cup and multiplayer.",
   "@settingsFreeScopeBlurb": {
     "description": "Settings: what the free game covers."
   },
@@ -14854,7 +14854,7 @@
   "@settingsUnlockedTitle": {
     "description": "Settings: what the free game covers."
   },
-  "settingsUnlockedBlurb": "Endless cycles, unlimited saves, updates included. Thank you.",
+  "settingsUnlockedBlurb": "Endless cycles, unlimited saves, every campaign, every Classic Cup, multiplayer, updates included. Thank you.",
   "@settingsUnlockedBlurb": {
     "description": "Settings: what the free game covers."
   },
@@ -30787,6 +30787,10 @@
   "paywallBenefitCareer": "Every career cycle after the free one, for as long as you care to keep managing.",
   "@paywallBenefitCareer": {
     "description": "Paywall benefit line, shown where no save is in hand (settings, Classic Cups, campaigns): careers go on past the one free four-year cycle. A sentence, not a label."
+  },
+  "paywallBenefitMultiplayer": "Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.",
+  "@paywallBenefitMultiplayer": {
+    "description": "Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label."
   },
   "paywallBenefitCampaigns": "Every campaign, the Unlimited ones included, from the first brief to the final verdict.",
   "@paywallBenefitCampaigns": {

@@ -9675,14 +9675,14 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Cijeli ciklus (kvalifikacije, tvoje kontinentalno prvenstvo i Svjetsko prvenstvo) na dvije spremljene igre, sve zemlje svijeta, bez ograničenja. Neograničeni ciklusi i spremljene igre dolaze uz jednu uplatu, samo jednom, s uključenim ažuriranjima.';
+      'Cijeli ciklus (kvalifikacije, tvoje kontinentalno prvenstvo i Svjetsko prvenstvo) na dvije spremljene igre, sve zemlje svijeta, bez ograničenja. Neograničeni ciklusi i spremljene igre dolaze uz jednu uplatu, samo jednom, s uključenim ažuriranjima. Ista uplata otključava i sve kampanje, sve klasične turnire i igru za više igrača.';
 
   @override
   String get settingsUnlockedTitle => 'Otključano';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Neograničeni ciklusi, neograničene spremljene igre, ažuriranja uključena. Hvala ti.';
+      'Neograničeni ciklusi, neograničene spremljene igre, sve kampanje, svi klasični turniri, igra za više igrača, ažuriranja uključena. Hvala ti.';
 
   @override
   String get settingsFromDeveloperTitle => 'Od autora igre';
@@ -20335,6 +20335,10 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Svaki ciklus karijere nakon besplatnog, dokle god želiš voditi momčad.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Igra za više igrača: do 4 izbornika u sobi, igra se naizmjence, u najviše 5 soba odjednom. Svatko u sobi treba Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -9376,14 +9376,14 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Satu siklus lengkap (kualifikasi, kejuaraan benua Anda, dan Kejuaraan Dunia) dengan dua simpanan, setiap negara di dunia, tanpa ada yang ditahan. Siklus tanpa akhir dan simpanan tanpa batas cukup dengan sekali bayar, sudah termasuk pembaruan.';
+      'Satu siklus lengkap (kualifikasi, kejuaraan benua Anda, dan Kejuaraan Dunia) dengan dua simpanan, setiap negara di dunia, tanpa ada yang ditahan. Siklus tanpa akhir dan simpanan tanpa batas cukup dengan sekali bayar, sudah termasuk pembaruan. Pembayaran yang sama juga membuka semua kampanye, semua turnamen klasik, dan mode multipemain.';
 
   @override
   String get settingsUnlockedTitle => 'Terbuka';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Siklus tanpa akhir, simpanan tanpa batas, pembaruan sudah termasuk. Terima kasih.';
+      'Siklus tanpa akhir, simpanan tanpa batas, semua kampanye, semua turnamen klasik, multipemain, pembaruan sudah termasuk. Terima kasih.';
 
   @override
   String get settingsFromDeveloperTitle => 'Dari pengembang';
@@ -19903,6 +19903,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Setiap siklus karier setelah siklus gratis, selama Anda masih ingin terus melatih.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multipemain: hingga 4 pelatih dalam satu ruang, bermain bergiliran, di hingga 5 ruang sekaligus. Semua orang di ruang itu memerlukan Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

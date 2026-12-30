@@ -9518,14 +9518,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Een complete cyclus (kwalificatie, je continentale kampioenschap en het Wereldkampioenschap) op twee opslagen, met elk land ter wereld, niets achtergehouden. Eindeloze cycli en onbeperkt opslaan zijn één betaling, eenmalig, updates inbegrepen.';
+      'Een complete cyclus (kwalificatie, je continentale kampioenschap en het Wereldkampioenschap) op twee opslagen, met elk land ter wereld, niets achtergehouden. Eindeloze cycli en onbeperkt opslaan zijn één betaling, eenmalig, updates inbegrepen. Dezelfde betaling opent ook alle campagnes, alle klassieke toernooien en multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Ontgrendeld';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Eindeloze cycli, onbeperkt opslaan, updates inbegrepen. Bedankt.';
+      'Eindeloze cycli, onbeperkt opslaan, alle campagnes, alle klassieke toernooien, multiplayer, updates inbegrepen. Bedankt.';
 
   @override
   String get settingsFromDeveloperTitle => 'Van de ontwikkelaar';
@@ -20100,6 +20100,10 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Elke carrièrecyclus na de gratis cyclus, zolang je zin hebt om door te gaan.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: tot 4 bondscoaches in een kamer, om de beurt, in maximaal 5 kamers tegelijk. Iedereen in de kamer heeft Unlimited nodig.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -9469,14 +9469,14 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'En hel syklus (kvalifisering, ditt kontinentale mesterskap og Verdensmesterskapet) på to lagringer, alle land i verden, ingenting holdt tilbake. Endeløse sykluser og ubegrensede lagringer er én enkelt betaling, én gang, med oppdateringer inkludert.';
+      'En hel syklus (kvalifisering, ditt kontinentale mesterskap og Verdensmesterskapet) på to lagringer, alle land i verden, ingenting holdt tilbake. Endeløse sykluser og ubegrensede lagringer er én enkelt betaling, én gang, med oppdateringer inkludert. Den samme betalingen åpner også alle kampanjer, alle klassiske turneringer og flerspiller.';
 
   @override
   String get settingsUnlockedTitle => 'Låst opp';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endeløse sykluser, ubegrensede lagringer, oppdateringer inkludert. Takk.';
+      'Endeløse sykluser, ubegrensede lagringer, alle kampanjer, alle klassiske turneringer, flerspiller, oppdateringer inkludert. Takk.';
 
   @override
   String get settingsFromDeveloperTitle => 'Fra utvikleren';
@@ -19988,6 +19988,10 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Hver karrieresyklus etter den gratis, så lenge du har lyst til å fortsette.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Flerspiller: opptil 4 trenere i et rom, som spiller etter tur, i opptil 5 rom samtidig. Alle i rommet trenger Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

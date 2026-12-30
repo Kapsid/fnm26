@@ -9466,14 +9466,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'En hel cykel (kval, din kontinentala mästerskapsturnering och Världsmästerskapet) på två sparplatser, alla länder i världen, inget undanhållet. Obegränsade cykler och obegränsat antal sparfiler köper du med en enda betalning, en gång, och uppdateringar ingår.';
+      'En hel cykel (kval, din kontinentala mästerskapsturnering och Världsmästerskapet) på två sparplatser, alla länder i världen, inget undanhållet. Obegränsade cykler och obegränsat antal sparfiler köper du med en enda betalning, en gång, och uppdateringar ingår. Samma betalning öppnar också alla kampanjer, alla klassiska turneringar och flerspelarläget.';
 
   @override
   String get settingsUnlockedTitle => 'Upplåst';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Obegränsade cykler, obegränsat antal sparfiler, uppdateringar ingår. Tack.';
+      'Obegränsade cykler, obegränsat antal sparfiler, alla kampanjer, alla klassiska turneringar, flerspelarläge, uppdateringar ingår. Tack.';
 
   @override
   String get settingsFromDeveloperTitle => 'Från utvecklaren';
@@ -19988,6 +19988,10 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Varje karriärcykel efter den gratis, så länge du vill fortsätta leda laget.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Flerspelarläge: upp till 4 tränare i ett rum, som turas om, i upp till 5 rum samtidigt. Alla i rummet behöver Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
