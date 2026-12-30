@@ -111,7 +111,10 @@ class FigureLayer {
     _homeOf = [
       for (final a in script.actorList) a.teamNationId == script.homeNationId,
     ];
-    _looks = [for (final a in script.actorList) FigureLook.forId(a.playerId)];
+    _looks = [
+      for (final a in script.actorList)
+        FigureLook.forId(a.playerId, nationId: a.teamNationId),
+    ];
   }
 
   /// What the four men in each side's colours wear in a match between

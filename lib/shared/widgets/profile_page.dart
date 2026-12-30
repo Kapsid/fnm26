@@ -3,7 +3,6 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
@@ -217,7 +216,10 @@ class ProfileHeaderCard extends StatelessWidget {
   });
 
   final String disc;
-  final Widget? portrait;
+
+  /// His portrait at the size it is given, with [disc] on its corner; null
+  /// shows the disc alone.
+  final Widget Function(double size)? portrait;
   final String name;
 
   /// The muted line under the name, laid out in one row; give its text
@@ -274,7 +276,14 @@ class ProfileHeaderCard extends StatelessWidget {
               final narrow = box.maxWidth < narrowNameFrom;
               return Row(
                 children: [
-                  portrait ?? ProfileDisc(disc),
+                  if (portrait case final p?)
+                    _PortraitWithDisc(
+                      portrait: p,
+                      size: narrow ? 60 : 84,
+                      disc: disc,
+                    )
+                  else
+                    ProfileDisc(disc),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
@@ -324,6 +333,38 @@ class ProfileHeaderCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A header's portrait with the rating disc over its lower corner.
+class _PortraitWithDisc extends StatelessWidget {
+  const _PortraitWithDisc({
+    required this.portrait,
+    required this.size,
+    required this.disc,
+  });
+
+  final Widget Function(double size) portrait;
+  final double size;
+  final String disc;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: size + 4,
+    height: size + 8,
+    child: Stack(
+      children: [
+        portrait(size),
+        PositionedDirectional(
+          end: 0,
+          bottom: 0,
+          child: SizedBox.square(
+            dimension: size * 0.42,
+            child: FittedBox(child: ProfileDisc(disc)),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The muted text style of the header's line under the name.

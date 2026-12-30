@@ -1053,7 +1053,7 @@ class MatchLineups extends StatelessWidget {
             child: Row(
               children: [
                 ?_number(p.id),
-                if (protoFaces > 0) ProtoLead(p, width: 34) else SizedBox(width: 36, child: TacticalChip(p.position.label)),
+                PlayerPosTile(p, width: PlayerPosTile.lineupWidth),
                 const SizedBox(width: AppSpacing.sm),
                 // The name and his markers share what the fixed columns
                 // leave, the name first. In a narrow column the markers go
@@ -1122,7 +1122,7 @@ class MatchLineups extends StatelessWidget {
               child: Row(
                 children: [
                   ?_number(p.id),
-                  if (protoFaces > 0) ProtoLead(p, width: 34) else SizedBox(width: 36, child: TacticalChip(p.position.label)),
+                  PlayerPosTile(p, width: PlayerPosTile.lineupWidth),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(

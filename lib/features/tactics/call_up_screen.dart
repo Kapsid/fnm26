@@ -6,7 +6,6 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -47,6 +46,7 @@ import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -1384,7 +1384,7 @@ class _PlayerToggle extends StatelessWidget {
     return ListTile(
       dense: true,
       onTap: change == null ? null : () => change(!selected),
-      leading: protoFaces > 0 ? ProtoLead(player) : SizedBox(width: 40, child: TacticalChip(player.position.label)),
+      leading: PlayerPosTile(player),
       title: Row(
         children: [
           Flexible(
@@ -1446,7 +1446,6 @@ class _PlayerToggle extends StatelessWidget {
         children: [
           // Position is already shown by the leading chip — no role text;
           // the positions he also plays follow it, "(LB)".
-          if (protoFaces == 2) Text(player.position.label, style: AppTypography.labelSmall.copyWith(fontWeight: FontWeight.w800)),
           if (SecondaryTag.textOf(player) != null) SecondaryTag(player),
           Text(
             l.tacticsAgeValue(player.age, _money(player.value)),

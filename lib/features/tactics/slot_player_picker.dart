@@ -20,6 +20,7 @@ import 'package:fnm/features/squad/youth_screen.dart' show YouthStars;
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// How the slot picker's men are ordered. [rating] is the rating in the slot
@@ -346,7 +347,7 @@ class _SlotPlayerPickerState extends ConsumerState<SlotPlayerPicker> {
       // what needs the width.
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       horizontalTitleGap: 10,
-      leading: TacticalChip(p.position.label),
+      leading: PlayerPosTile(p),
       // ONE line: the trailing side is kept to the numbers, so the name has
       // most of the row.
       title: Text(

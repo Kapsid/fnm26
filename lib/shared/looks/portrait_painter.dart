@@ -10,7 +10,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 
-import 'player_face.dart';
+import 'package:fnm/shared/looks/player_face.dart';
 
 const Color _deep = Color(0xFF1A0E08);
 

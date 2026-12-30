@@ -15,7 +15,7 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
-import 'nation_looks.dart';
+import 'package:fnm/shared/looks/nation_looks.dart';
 
 /// How a man wears his hair.
 enum HairStyle {
@@ -110,7 +110,7 @@ class PlayerFace {
 
   /// The face of player [id]. [age], when known, keeps boys clean-shaven and
   /// puts grey, lines and a receding hairline on the older men; the features
-  /// themselves never change. [origin] sets how likely each skin tone, hair
+  /// themselves never change. [origin] (his birth nation's code) sets how likely each skin tone, hair
   /// and eye colour is; without it every tone is as common as the next.
   factory PlayerFace.of(int id, {int? age, String? origin}) {
     // Each trait has its own draw, so a new one never moves the others.
@@ -211,16 +211,14 @@ class PlayerFace {
       browTilt: spread(23),
       browArch: unit(24),
       noseLength: spread(25),
-      noseWidth: (spread(26) * 0.75 + tone / (skins.length - 1) * 0.25),
+      noseWidth: spread(26) * 0.75 + tone / (skins.length - 1) * 0.25,
       nose: draw(27, 4),
       mouth: draw(28, 5),
       mouthWidth: spread(29),
-      lips: (spread(30) * 0.7 + tone / (skins.length - 1) * 0.3),
+      lips: spread(30) * 0.7 + tone / (skins.length - 1) * 0.3,
       freckles: tone < 4 && draw(31, 100) < 16,
       mole: draw(32, 100) < 9,
-      lines: age == null
-          ? 0
-          : ((age - 27 - unit(33) * 4) / 9).clamp(0.0, 1.0).toDouble(),
+      lines: age == null ? 0 : ((age - 27 - unit(33) * 4) / 9).clamp(0.0, 1.0),
     );
   }
 
@@ -342,18 +340,18 @@ class PlayerFace {
   };
 
   static final _eyesLight = <Color, int>{
-    Color(0xFF3B2417): 22,
-    Color(0xFF6A4424): 24,
-    Color(0xFF6F6A35): 12,
-    Color(0xFF4E7A52): 12,
-    Color(0xFF4A7FA8): 20,
-    Color(0xFF7C8D98): 10,
+    const Color(0xFF3B2417): 22,
+    const Color(0xFF6A4424): 24,
+    const Color(0xFF6F6A35): 12,
+    const Color(0xFF4E7A52): 12,
+    const Color(0xFF4A7FA8): 20,
+    const Color(0xFF7C8D98): 10,
   };
   static final _eyesDark = <Color, int>{
-    Color(0xFF24150E): 50,
-    Color(0xFF3B2417): 36,
-    Color(0xFF6A4424): 12,
-    Color(0xFF6F6A35): 2,
+    const Color(0xFF24150E): 50,
+    const Color(0xFF3B2417): 36,
+    const Color(0xFF6A4424): 12,
+    const Color(0xFF6F6A35): 2,
   };
 
   static const _bands = [
