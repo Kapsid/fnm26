@@ -409,7 +409,7 @@ class _BestRow extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: 38, child: TacticalChip(p.position.label)),
+            PlayerPosTile(p),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(

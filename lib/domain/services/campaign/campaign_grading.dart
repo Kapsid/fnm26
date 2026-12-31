@@ -194,3 +194,30 @@ int regionalThenWorldThenContinentalStars({
     : wonRegional
     ? 1
     : 0;
+
+/// Stars for the Centenary (Uruguay's), off [worldOrdinal], the deepest
+/// round reached at its one World Championship on the board's scale (4
+/// quarter-final, 5 semi-final or the third-place match, 6 final, 7
+/// champions): the quarter-final is one, the final two, the title three. A
+/// semi-final lost is still one.
+int quarterThenFinalThenTitleStars(int worldOrdinal) => worldOrdinal >= 7
+    ? 3
+    : worldOrdinal >= 6
+    ? 2
+    : worldOrdinal >= 4
+    ? 1
+    : 0;
+
+/// Stars for Home Only (Brazil's), each judged across all the campaign's
+/// cycles: a World Championship semi-final ([bestWorld] 5 or more on the
+/// board's scale) is one, the title (7) two, the title with the continental
+/// one beside it ([wonContinental], in either cycle) three. A continental
+/// title without the world's earns nothing of its own.
+int semiThenTitleThenDoubleStars({
+  required int bestWorld,
+  required bool wonContinental,
+}) => bestWorld >= 7
+    ? (wonContinental ? 3 : 2)
+    : bestWorld >= 5
+    ? 1
+    : 0;

@@ -35,6 +35,7 @@ import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/tactic_preset_tile.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -1882,7 +1883,7 @@ class _InMatchTacticsEditorState extends State<_InMatchTacticsEditor> {
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       horizontalTitleGap: 10,
       enabled: !standing.blocked,
-      leading: TacticalChip(p.position.label),
+      leading: PlayerPosTile(p),
       title: playerNameWithCard(
         p.name,
         widget.cardsByPlayer[p.id],
@@ -2413,7 +2414,7 @@ class _OnPitchRow extends StatelessWidget {
           ),
           child: Row(
             children: [
-              SizedBox(width: 40, child: TacticalChip(player.position.label)),
+              PlayerPosTile(player),
               const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Column(

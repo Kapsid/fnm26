@@ -39,11 +39,12 @@ List<Override> classicPreMatchOverrides({
   required ClassicTournament t,
   required ClassicPlayService play,
   required Future<MatchPreview?> Function() preview,
+  ClassicHost host = const ClassicHost(),
   List<Color>? teamColors,
   String? stageLabel,
 }) {
   final year = t.edition.year;
-  final run = '${Routes.classicRun}?year=$year';
+  final run = host.to(Routes.classicRun, year);
   return [
     // The run's tactic, squad and takers, as its tactics screen reads them.
     ...classicTacticsOverrides(
@@ -59,9 +60,9 @@ List<Override> classicPreMatchOverrides({
         career: false,
         exitRoute: run,
         tacticsRoute:
-            '${Routes.classicTactics}?year=$year'
+            '${host.to(Routes.classicTactics, year)}'
             '&${ClassicTacticsHost.fromPreMatchParam}',
-        kickOffRoute: '${Routes.classicMatch}?year=$year',
+        kickOffRoute: host.to(Routes.classicMatch, year),
         stageLabel: stageLabel,
       ),
     ),
@@ -138,6 +139,7 @@ class _ClassicPreMatchHostState extends ConsumerState<ClassicPreMatchHost> {
         t: t,
         play: play,
         preview: preview,
+        host: ref.read(classicHostProvider),
         teamColors: KitColors.discFill(kit.primary, kit.secondary),
         stageLabel: switch (t.nextMatch) {
           final f? => classicOccasionLabel(l, t.edition, f),

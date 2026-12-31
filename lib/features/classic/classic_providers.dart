@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
+import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
@@ -16,6 +17,7 @@ import 'package:fnm/domain/services/classic/classic_history.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -336,6 +338,33 @@ final FutureProvider<List<ClassicHistoryEntry>> classicHistoryProvider =
       (ref) => ref.read(classicStoreProvider).history(),
     );
 
+/// Whom the Classic Cup screens are working for: the manager's own run on
+/// this device, or a cup played online in a room, whose scope overrides this
+/// (and the run, its world and its service with it).
+class ClassicHost {
+  const ClassicHost({this.query = '', this.exitRoute, this.waitingFor});
+
+  /// Added to every link between the run's screens (`&room=…`).
+  final String query;
+
+  /// Where the run screen's arrow leads; null for the edition's own page.
+  final String? exitRoute;
+
+  /// Why the next match cannot be played yet, in words; null when it can.
+  final String? waitingFor;
+
+  bool get online => query.isNotEmpty;
+
+  /// The run's screen [path], of the edition of [year].
+  String to(String path, int year) => '$path?year=$year$query';
+
+  String exitOf(int year) => exitRoute ?? to(Routes.classicEdition, year);
+}
+
+final Provider<ClassicHost> classicHostProvider = Provider(
+  (ref) => const ClassicHost(),
+);
+
 /// Whether [edition] may be played now: free, or Unlimited is unlocked.
 bool classicPlayable(WidgetRef ref, ClassicEdition edition) =>
     edition.free || ref.watch(premiumUnlockedProvider);
@@ -413,6 +442,13 @@ class ClassicPlayService {
       squads: world.squads(run.year),
     );
   }
+
+  /// The match [f] of [t] as it is walked out for: the cup its two sides are
+  /// read from, and where the match is kept while it is on (here nowhere).
+  Future<({ClassicTournament view, MatchMemory? memory})> walkOut(
+    ClassicTournament t,
+    ClassicFixture f,
+  ) async => (view: t, memory: null);
 
   /// Files the manager's own match [f] as [played], then plays the world on
   /// to his next one (or, his run over, to the end) and saves.

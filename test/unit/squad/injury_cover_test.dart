@@ -21,7 +21,7 @@ import 'package:fnm/features/squad/injury_cover_screen.dart';
 import 'package:fnm/features/tactics/nomination_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/widgets/widgets.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/test_database.dart';
@@ -266,8 +266,8 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    TacticalChip chipIn(WidgetTester tester, Finder row) => tester.widget(
-      find.descendant(of: row, matching: find.byType(TacticalChip)),
+    PlayerPosTile chipIn(WidgetTester tester, Finder row) => tester.widget(
+      find.descendant(of: row, matching: find.byType(PlayerPosTile)),
     );
 
     testWidgets('an injury: preview, banner and same-position marking', (

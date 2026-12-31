@@ -21,6 +21,8 @@ import 'package:fnm/features/studio/pack_emblem.dart';
 import 'package:fnm/features/studio/studio_broadcast.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
+import 'package:fnm/features/press/press_backdrop.dart';
+import 'package:fnm/features/studio/studio_press.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/features/studio/team_card_providers.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
@@ -400,6 +402,14 @@ void main() {
             mode: SignatureMode.typed,
             text: 'J. Novak',
           ),
+        ),
+      ],
+    ),
+    SupporterPack.press: (
+      StudioTab.press,
+      [
+        storedPressRoomProvider.overrideWith(
+          (ref) => const PressRoomChoice.room(PressBackdrop.wall),
         ),
       ],
     ),

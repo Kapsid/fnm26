@@ -88,6 +88,12 @@ void main() {
       false,
     ),
     (
+      VarReview.redCancelled,
+      en.pitchVarCheckingRed,
+      en.pitchVarRedCancelled,
+      false,
+    ),
+    (
       VarReview.yellowToRed,
       en.pitchVarCheckingChallenge,
       en.pitchVarYellowToRed,

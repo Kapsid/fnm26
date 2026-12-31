@@ -28,8 +28,9 @@ Future<bool> isCalendar2(CompetitionRepository comp, int careerId, int cycle) =>
 /// * 21 and 26 March W-2: the play-offs; the EURO is created from the stored
 ///   draw once every path is won.
 /// * Jun-Jul W-2: the EURO and the other championships, as before.
-/// * Sep-Nov W-2: Nations Cup edition 2 (North America's and Africa's only
-///   cup); South America's league comes back from its championship (an older
+/// * Sep-Nov W-2: Nations Cup edition 2 (Africa's only cup, and North
+///   America's in a cycle without [Calendar2.northAmericaTwiceKind]; with
+///   it, its first is played in Sep-Nov W-4 too); South America's league comes back from its championship (an older
 ///   calendar2 cycle opens it here).
 /// * End of Europe's league phase: every other confederation's qualifying is
 ///   drawn.
@@ -43,43 +44,93 @@ abstract final class Calendar2 {
   /// The per-cycle marker (a `draws_watched` kind, like `fluidWindows1`).
   static const String kind = 'calendar2';
 
-  /// Edition 1 of a two-edition cycle (Europe, autumn of the opening year).
+  /// Edition 1 of a two-edition cycle (autumn of the opening year).
   static const int firstEdition = 0;
 
   /// Edition 2 (autumn after the continental finals), the one the board
   /// grades: the slot every cycle's only Nations Cup used to have.
   static const int secondEdition = 1;
 
-  /// Whether [conf] plays two Nations Cups in a calendar2 cycle. The owner's
-  /// call: Europe only; North America and Africa keep one.
-  static bool twoEditions(Confederation conf) => conf == Confederation.europe;
+  /// The confederations playing two Nations Cups in a calendar2 cycle
+  /// without [northAmericaTwiceKind]: Europe alone.
+  static const Set<Confederation> europeTwice = {Confederation.europe};
 
-  /// The editions [conf]'s Nations Cup has in a cycle.
-  static List<int> editionsOf(Confederation conf, {required bool calendar2}) =>
-      calendar2 && twoEditions(conf)
+  /// And in a cycle marked with it.
+  static const Set<Confederation> bothTwice = {
+    Confederation.europe,
+    Confederation.northAmerica,
+  };
+
+  /// Marks a calendar2 cycle in which North America plays its Nations Cup
+  /// every two years, as in reality (2026-27, 2028-29, ...; the owner's
+  /// call, 1.3): a first edition in the autumn the cycle opens, filling the
+  /// cycle's first North America Cup, and the second in the old slot,
+  /// filling the second. Stamped before the cycle's calendar is built, at
+  /// creation and at every rollover, never on a cycle under way, and only
+  /// where the cup plays its 2026-27 shape (`NaNationsCup.fits`), whose
+  /// Finals are in March. Africa keeps one cup a cycle.
+  static const String northAmericaTwiceKind = 'naNcTwice1';
+
+  /// The confederations playing two Nations Cups in [cycle] of [careerId]:
+  /// none in a cycle off the calendar2 rhythm.
+  static Future<Set<Confederation>> twiceIn(
+    CompetitionRepository comp,
+    int careerId,
+    int cycle,
+  ) async {
+    if (!await isCalendar2(comp, careerId, cycle)) return const {};
+    return await comp.hasWatchedDraw(careerId, cycle, northAmericaTwiceKind)
+        ? bothTwice
+        : europeTwice;
+  }
+
+  /// The editions [conf]'s Nations Cup has in a cycle whose two-cup
+  /// confederations are [twice] (see [twiceIn]).
+  static List<int> editionsOf(
+    Confederation conf, {
+    required Set<Confederation> twice,
+  }) => twice.contains(conf)
       ? const [firstEdition, secondEdition]
       : const [firstEdition];
 
   /// The edition the board grades and the campaigns read: the second for a
   /// two-edition cup, the only one otherwise.
-  static int gradedEdition(Confederation conf, {required bool calendar2}) =>
-      calendar2 && twoEditions(conf) ? secondEdition : firstEdition;
+  static int gradedEdition(
+    Confederation conf, {
+    required Set<Confederation> twice,
+  }) => twice.contains(conf) ? secondEdition : firstEdition;
+
+  /// The edition of [conf]'s Nations Cup a lookup that names none reads in
+  /// the current cycle: the latest drawn.
+  static Future<int> latestEdition(
+    CompetitionRepository comp,
+    int careerId,
+    Confederation conf,
+  ) async =>
+      await comp.hasTournament(
+        careerId,
+        CompetitionKind.nationsLeague,
+        confederation: conf,
+        edition: secondEdition,
+      )
+      ? secondEdition
+      : firstEdition;
 
   /// The year a Nations Cup [edition]'s league phase is played (Sep-Nov).
-  /// Only a calendar2 cycle's first European edition moves; every other cup
+  /// Only the first edition of a cup played twice moves; every other cup
   /// keeps the old slot, the autumn after the continental finals.
   static int nationsCupLeagueYear(
     int wcYear,
     Confederation conf,
     int edition, {
-    required bool calendar2,
-  }) => calendar2 && twoEditions(conf) && edition == firstEdition
-      ? wcYear - 4
-      : wcYear - 2;
+    required Set<Confederation> twice,
+  }) =>
+      twice.contains(conf) && edition == firstEdition ? wcYear - 4 : wcYear - 2;
 
   /// The year an edition's honour is filed under: its league phase's year,
-  /// except a calendar2 cycle's first European edition, filed under the year
-  /// of its Finals Four (W-3, the June after its league phase).
+  /// except the first edition of a cup played twice, filed under the year of
+  /// its Finals Four (W-3, the June after its league phase; March in North
+  /// America).
   ///
   /// That edition's league phase is played in the autumn a cycle opens, the
   /// World Championship year W-4 — 2026 for a new save — and every "is this
@@ -95,10 +146,10 @@ abstract final class Calendar2 {
     int wcYear,
     Confederation conf,
     int edition, {
-    required bool calendar2,
-  }) => calendar2 && twoEditions(conf) && edition == firstEdition
-      ? nationsCupLeagueYear(wcYear, conf, edition, calendar2: true) + 1
-      : nationsCupLeagueYear(wcYear, conf, edition, calendar2: calendar2);
+    required Set<Confederation> twice,
+  }) => twice.contains(conf) && edition == firstEdition
+      ? nationsCupLeagueYear(wcYear, conf, edition, twice: twice) + 1
+      : nationsCupLeagueYear(wcYear, conf, edition, twice: twice);
 
   /// The year a save opens (`CareerService.cycleStart`): cycle 0's World
   /// Championship year minus four, and so every cycle's W-4 is four on.
@@ -145,18 +196,17 @@ abstract final class Calendar2 {
   /// The once-per-save marker of [healFirstEditionHonourYears].
   static const String honourYearHealKind = 'ncHonourYear1';
 
-  /// A two-edition cup's Finals Four in a calendar2 cycle: semi-finals on 4
+  /// Europe's Finals Four in a calendar2 cycle: semi-finals on 4
   /// and 5 June and the final on 8 June, the June after the league phase.
-  /// Null for any other cup, which keeps its 18/21 June dates.
+  /// Null for any other cup, which keeps its own dates.
   static ({DateTime semi1, DateTime semi2, DateTime finalDay})? finalsFour(
     int wcYear,
     Confederation conf,
     int edition, {
-    required bool calendar2,
+    required Set<Confederation> twice,
   }) {
-    if (!calendar2 || !twoEditions(conf)) return null;
-    final year =
-        nationsCupLeagueYear(wcYear, conf, edition, calendar2: true) + 1;
+    if (conf != Confederation.europe || !twice.contains(conf)) return null;
+    final year = nationsCupLeagueYear(wcYear, conf, edition, twice: twice) + 1;
     return (
       semi1: DateTime(year, 6, 4),
       semi2: DateTime(year, 6, 5),

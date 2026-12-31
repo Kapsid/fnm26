@@ -135,7 +135,10 @@ void main() {
   group('the Studio tab, phone', () {
     testWidgets('listed after Cards; without the pack everything but the '
         'free look is locked with its ticket', (tester) async {
-      expect(StudioTab.values.last, StudioTab.manager);
+      expect(
+        StudioTab.values.indexOf(StudioTab.manager),
+        StudioTab.values.indexOf(StudioTab.cards) + 1,
+      );
       expect(kStudioLiveTabs, contains(StudioTab.manager));
       await pumpStudio(tester);
       expect(find.byType(StudioManagerTab), findsOneWidget);

@@ -54,6 +54,7 @@ import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/tactics/player_form_look.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -430,6 +431,7 @@ _playerSections(
   final header = ProfileHeaderCard(
     key: PlayerDetailScreen.headerKey,
     disc: '${p.overall}',
+    portrait: (size) => PlayerPortrait(p, size: size),
     name: p.name,
     meta: [
       if (view.nation != null) ...[

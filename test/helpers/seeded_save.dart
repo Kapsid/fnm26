@@ -19,6 +19,7 @@ import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show kMatchViewModePrefsKey;
 import 'package:fnm/features/messages/message_providers.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/tournaments/city_providers.dart';
 import 'package:fnm/features/tournaments/qualifying_draw_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart'
@@ -105,6 +106,10 @@ class SeededSave {
   List<Nation> get nations => _nations;
 }
 
+/// The device's day in every seeded save: twelve days left of the January
+/// challenge, Portugal's.
+final DateTime kSeededToday = DateTime(2027, 1, 19);
+
 /// The seeded manager's age as his career starts (2026).
 const int seededManagerAge = 45;
 
@@ -132,6 +137,8 @@ const int seededManagerAge = 45;
 /// asks for one). [salt] is the match attempt's salt (0: the fixture's own
 /// seed), for a test that needs its match to have something in it.
 /// [nationId] starts the career with another nation than [seededNationId].
+/// The months' clock stands at [kSeededToday], so a golden never depends on
+/// the day it is drawn; pass [monthlyClock] false to override it yourself.
 Future<SeededSave> seedSave(
   WidgetTester tester, {
   int? nationId,
@@ -141,6 +148,7 @@ Future<SeededSave> seedSave(
   bool withoutManagerAge = false,
   int salt = 0,
   bool premium = true,
+  bool monthlyClock = true,
 }) async {
   // Matches on the Timeline, as before the Pitch view: no Pitch or
   // Timeline question before kick-off.
@@ -158,6 +166,9 @@ Future<SeededSave> seedSave(
       ),
       formFactorProvider.overrideWithValue(formFactor),
       countryCitiesProvider.overrideWith((ref) async => _cities),
+      // The home screen shows the challenge of the month and its days left.
+      if (monthlyClock)
+        monthlyClockProvider.overrideWithValue(() => kSeededToday),
       if (!managerStyle)
         worldManagerStyleEnabledProvider.overrideWithValue(false),
       ...overrides,

@@ -4744,9 +4744,9 @@
   "@paywallBenefitCarryOn": {
     "description": "Paywall benefit line: the existing career continues."
   },
-  "paywallBenefitNoAds": "No ads, no microtransactions, no subscription. One payment, updates included.",
+  "paywallBenefitNoAds": "No ads, no subscription. One payment, updates included.",
   "@paywallBenefitNoAds": {
-    "description": "Paywall benefit line: no ads or microtransactions, one payment covers every update."
+    "description": "Paywall benefit line: no ads, no subscription, one payment covers every update."
   },
   "paywallBenefitSaves": "As many saves as you want. Run a favourite and a minnow at once, and find out how differently the same game reads.",
   "@paywallBenefitSaves": {
@@ -14846,7 +14846,7 @@
   "@settingsFreeScopeTitle": {
     "description": "Settings: what the free game covers."
   },
-  "settingsFreeScopeBlurb": "A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included.",
+  "settingsFreeScopeBlurb": "A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included. The same payment opens every campaign, every Classic Cup and multiplayer.",
   "@settingsFreeScopeBlurb": {
     "description": "Settings: what the free game covers."
   },
@@ -14854,7 +14854,7 @@
   "@settingsUnlockedTitle": {
     "description": "Settings: what the free game covers."
   },
-  "settingsUnlockedBlurb": "Endless cycles, unlimited saves, updates included. Thank you.",
+  "settingsUnlockedBlurb": "Endless cycles, unlimited saves, every campaign, every Classic Cup, multiplayer, updates included. Thank you.",
   "@settingsUnlockedBlurb": {
     "description": "Settings: what the free game covers."
   },
@@ -14862,13 +14862,13 @@
   "@settingsFromDeveloperTitle": {
     "description": "Settings: heading of the developer's note on long-term support, shown to every player."
   },
-  "settingsFromDeveloperBlurb": "Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.",
+  "settingsFromDeveloperBlurb": "Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.",
   "@settingsFromDeveloperBlurb": {
-    "description": "Settings: the developer's note. No ads or microtransactions ever, please consider buying the full version."
+    "description": "Settings: the developer's note. No ads ever, please consider buying the full version."
   },
-  "settingsFromDeveloperThanksBlurb": "Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. Thank you for buying the full version. It is what keeps the updates coming.",
+  "settingsFromDeveloperThanksBlurb": "Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. Thank you for buying the full version. It is what keeps the updates coming.",
   "@settingsFromDeveloperThanksBlurb": {
-    "description": "Settings: the developer's note for a player who has bought the full version. No ads or microtransactions ever, thank you for buying."
+    "description": "Settings: the developer's note for a player who has bought the full version. No ads ever, thank you for buying."
   },
   "friendliesLikeYourCampaign": "Marked below: sides who play like {rivals}, who you still have to face.",
   "@friendliesLikeYourCampaign": {
@@ -26716,6 +26716,10 @@
   "@pitchCalloutRedCard": {
     "description": "Pitch view: short on-pitch callout when the referee shows a red card (also a second yellow). Shown in capitals (write it in capitals where the script has them)."
   },
+  "pitchCalloutHandball": "HANDBALL",
+  "@pitchCalloutHandball": {
+    "description": "Pitch view: short on-pitch callout when a handball is given. Shown in capitals (write it in capitals where the script has them); one or two words."
+  },
   "pitchVarCheckingGoal": "Checking goal",
   "@pitchVarCheckingGoal": {
     "description": "Pitch view broadcast caption: the video referee is checking a goal that has just gone in."
@@ -26743,6 +26747,10 @@
   "pitchVarRedToYellow": "Red card overturned: yellow",
   "@pitchVarRedToYellow": {
     "description": "Pitch view broadcast caption: after the video referee's check the red card is taken back and the player gets a yellow card instead."
+  },
+  "pitchVarRedCancelled": "Second yellow cancelled",
+  "@pitchVarRedCancelled": {
+    "description": "Pitch view broadcast caption, also beside a man's name in the match Timeline: after the video referee's check a second yellow card, and the red it brought, is taken back; no card is shown. Keep it short."
   },
   "pitchVarYellowToRed": "Upgraded to red card",
   "@pitchVarYellowToRed": {
@@ -26816,6 +26824,19 @@
   "pitchComVarYellowToRed1": "The referee goes to the screen and upgrades it to a red card!",
   "@pitchComVarYellowToRed1": {
     "description": "Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. Variant 1 of 2."
+  },
+  "pitchComVarRedCancelled1": "The referee goes to the screen and takes the second yellow back. No red card!",
+  "@pitchComVarRedCancelled1": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. Variant 1 of 2."
+  },
+  "pitchComVarRedCancelled2": "Reprieve for {player}! The second yellow is cancelled and he plays on.",
+  "@pitchComVarRedCancelled2": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. {player} is the man who stays on. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
   },
   "pitchComVarYellowToRed2": "VAR steps in and {player} is sent off: the yellow becomes red.",
   "@pitchComVarYellowToRed2": {
@@ -30787,6 +30808,10 @@
   "paywallBenefitCareer": "Every career cycle after the free one, for as long as you care to keep managing.",
   "@paywallBenefitCareer": {
     "description": "Paywall benefit line, shown where no save is in hand (settings, Classic Cups, campaigns): careers go on past the one free four-year cycle. A sentence, not a label."
+  },
+  "paywallBenefitMultiplayer": "Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.",
+  "@paywallBenefitMultiplayer": {
+    "description": "Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label."
   },
   "paywallBenefitCampaigns": "Every campaign, the Unlimited ones included, from the first brief to the final verdict.",
   "@paywallBenefitCampaigns": {
@@ -38795,6 +38820,1063 @@
   "rankingBiggestFall": "Biggest fall",
   "@rankingBiggestFall": {
     "description": "Ranking screen: the nation that has dropped the most places."
+  },
+  "monthlyTitle": "Challenge of the month",
+  "@monthlyTitle": {
+    "description": "Home screen and hub: what the card of this month's challenge is called."
+  },
+  "monthlyListTitle": "Monthly challenges",
+  "@monthlyListTitle": {
+    "description": "Title of the page listing the monthly challenges."
+  },
+  "monthlyDaysLeft": "{days, plural, one{Last day} other{{days} days left}}",
+  "@monthlyDaysLeft": {
+    "description": "Monthly challenge: days left in it, today included. Follows a middle dot.",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyOver": "Month over",
+  "@monthlyOver": {
+    "description": "Monthly challenge: shown in place of the days left once its month has ended."
+  },
+  "monthlyDoubleCrown": "Double Crown",
+  "@monthlyDoubleCrown": {
+    "description": "Name of a monthly challenge: win both championships. The nation's name follows it."
+  },
+  "monthlyDoubleCrownBrief": "Win your continental championship and the World Championship as early as you can.",
+  "@monthlyDoubleCrownBrief": {
+    "description": "Monthly challenge: what the Double Crown asks."
+  },
+  "monthlyLongHaulBrief": "Stay in charge for all {cycles} cycles. Wins and championship runs earn points.",
+  "@monthlyLongHaulBrief": {
+    "description": "Monthly challenge: what the long run of cycles asks.",
+    "placeholders": {
+      "cycles": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyWonIn": "won in {year}",
+  "@monthlyWonIn": {
+    "description": "Monthly challenge checklist, beside a championship: the year it was won.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyNextIn": "next in {year}",
+  "@monthlyNextIn": {
+    "description": "Monthly challenge checklist, beside a championship not won yet: the year of the next one.",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlySpeedPoints": "Points for speed",
+  "@monthlySpeedPoints": {
+    "description": "Monthly challenge: heading over what each cycle is worth."
+  },
+  "monthlyCycle": "Cycle {cycle}",
+  "@monthlyCycle": {
+    "description": "Monthly challenge: label under a cycle's points. The cycle is '1', '2', '3' or '4+'.",
+    "placeholders": {
+      "cycle": {
+        "type": "String"
+      }
+    }
+  },
+  "monthlyHaulPoints": "A win is worth {points} points. Reaching a championship and going far in it adds more.",
+  "@monthlyHaulPoints": {
+    "description": "Monthly challenge: how the long run of cycles earns points.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyOffline": "Can be played offline",
+  "@monthlyOffline": {
+    "description": "Monthly challenge: note over the button."
+  },
+  "monthlyStart": "Start the challenge",
+  "@monthlyStart": {
+    "description": "Monthly challenge: button."
+  },
+  "monthlyContinue": "Continue the challenge",
+  "@monthlyContinue": {
+    "description": "Monthly challenge: button back into the run in progress."
+  },
+  "monthlyPlayed": "Your challenges",
+  "@monthlyPlayed": {
+    "description": "Heading over the monthly challenges the manager has played."
+  },
+  "monthlyPlayedEmpty": "The challenges you play stay here for good.",
+  "@monthlyPlayedEmpty": {
+    "description": "Under the list of played monthly challenges."
+  },
+  "monthlyFinal": "This challenge is over and your result is final.",
+  "@monthlyFinal": {
+    "description": "Monthly challenge whose month has ended."
+  },
+  "monthlyPoints": "{points, plural, one{{points} point} other{{points} points}}",
+  "@monthlyPoints": {
+    "description": "A monthly challenge's result.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "multiplayerTitle": "Multiplayer",
+  "@multiplayerTitle": {
+    "description": "Home tile and page title."
+  },
+  "multiplayerEveryone": "Every player in a room needs Unlimited.",
+  "@multiplayerEveryone": {
+    "description": "Multiplayer lock: who needs the purchase. Unlimited is the product's name."
+  },
+  "multiplayerPlayers": "Up to 4 players in a room",
+  "@multiplayerPlayers": {
+    "description": "Multiplayer lock: first thing it offers."
+  },
+  "multiplayerPlayersNote": "Take turns and play each other live",
+  "@multiplayerPlayersNote": {
+    "description": "Multiplayer lock: under 'Up to 4 players in a room'."
+  },
+  "multiplayerRooms": "Up to 5 rooms at once",
+  "@multiplayerRooms": {
+    "description": "Multiplayer lock: second thing it offers."
+  },
+  "multiplayerRoomsNote": "Each with its own turn limit",
+  "@multiplayerRoomsNote": {
+    "description": "Multiplayer lock: under 'Up to 5 rooms at once'."
+  },
+  "multiplayerRecords": "Head-to-head records",
+  "@multiplayerRecords": {
+    "description": "Multiplayer lock: third thing it offers."
+  },
+  "multiplayerRecordsNote": "Wins, draws and defeats against every player",
+  "@multiplayerRecordsNote": {
+    "description": "Multiplayer lock: under 'Head-to-head records'."
+  },
+  "multiplayerNotNow": "Not now",
+  "@multiplayerNotNow": {
+    "description": "Multiplayer lock: button back to the menu."
+  },
+  "multiplayerUnavailable": "Multiplayer is not available right now",
+  "@multiplayerUnavailable": {
+    "description": "Multiplayer: title when it cannot be opened."
+  },
+  "multiplayerUnavailableNote": "The rooms are not open yet.",
+  "@multiplayerUnavailableNote": {
+    "description": "Multiplayer: why it cannot be opened, while its rooms have not launched."
+  },
+  "multiplayerRestWorks": "Everything else in the game works as usual.",
+  "@multiplayerRestWorks": {
+    "description": "Multiplayer not available: the single-player game is unaffected."
+  },
+  "multiplayerPlaySolo": "Play solo",
+  "@multiplayerPlaySolo": {
+    "description": "Multiplayer not available: button back to the menu."
+  },
+  "onlineOffline": "You are offline",
+  "@onlineOffline": {
+    "description": "Online page: title when there is no connection."
+  },
+  "onlineOfflineNote": "Check your internet connection and try again.",
+  "@onlineOfflineNote": {
+    "description": "Online: why it cannot be opened."
+  },
+  "onlineMaintenanceNote": "The server is under maintenance. Try again later.",
+  "@onlineMaintenanceNote": {
+    "description": "Online: why it cannot be opened."
+  },
+  "onlineUpdate": "Update the game",
+  "@onlineUpdate": {
+    "description": "Online page: title when the app is too old for the server."
+  },
+  "onlineUpdateNote": "Playing online needs the latest version.",
+  "@onlineUpdateNote": {
+    "description": "Online: why it cannot be opened."
+  },
+  "onlineErrorNote": "Something went wrong. Try again.",
+  "@onlineErrorNote": {
+    "description": "Online: any other error."
+  },
+  "onlineNickname": "Nickname",
+  "@onlineNickname": {
+    "description": "Online profile: field label."
+  },
+  "onlineNicknameHint": "3 to 16 characters",
+  "@onlineNicknameHint": {
+    "description": "Online profile: allowed length of the nickname."
+  },
+  "onlineNicknameCharacters": "Use letters, numbers, spaces, dots, dashes and underscores.",
+  "@onlineNicknameCharacters": {
+    "description": "Online profile: error, the nickname has a character that is not allowed."
+  },
+  "onlineNicknameRefused": "This name cannot be used.",
+  "@onlineNicknameRefused": {
+    "description": "Online: error, the nickname or room name is offensive or reserved."
+  },
+  "onlineNicknameTaken": "This nickname is taken.",
+  "@onlineNicknameTaken": {
+    "description": "Online profile: error."
+  },
+  "onlineNicknameFree": "This nickname is free.",
+  "@onlineNicknameFree": {
+    "description": "Online profile: under the field."
+  },
+  "onlineFlag": "Flag",
+  "@onlineFlag": {
+    "description": "Online profile: heading above the chosen flag."
+  },
+  "onlineFlagPick": "Choose a flag",
+  "@onlineFlagPick": {
+    "description": "Online profile: page title and row."
+  },
+  "onlineFlagNote": "The flag does not decide which teams you can manage.",
+  "@onlineFlagNote": {
+    "description": "Online profile: note in the list of flags."
+  },
+  "onlineProfileCreate": "Create profile",
+  "@onlineProfileCreate": {
+    "description": "Online profile: page title and button."
+  },
+  "onlineProfileEdit": "Edit profile",
+  "@onlineProfileEdit": {
+    "description": "Online profile: page title and row."
+  },
+  "onlineProfileSave": "Save profile",
+  "@onlineProfileSave": {
+    "description": "Online profile: button."
+  },
+  "onlineProfileNoPassword": "No email and no password. The profile stays on this device.",
+  "@onlineProfileNoPassword": {
+    "description": "Online profile: note under the create button."
+  },
+  "onlineProfileWhy": "Other players will know you by your nickname and flag. You need them to play online.",
+  "@onlineProfileWhy": {
+    "description": "Online profile: introduction."
+  },
+  "onlineProfilePreview": "This is how others see you",
+  "@onlineProfilePreview": {
+    "description": "Online profile: under the preview card."
+  },
+  "onlineProfileMine": "My profile",
+  "@onlineProfileMine": {
+    "description": "Online profile: page title and row."
+  },
+  "onlineProfileOther": "Player profile",
+  "@onlineProfileOther": {
+    "description": "Online: page title for another player."
+  },
+  "onlineProfileDelete": "Delete profile",
+  "@onlineProfileDelete": {
+    "description": "Online profile: row and dialog button."
+  },
+  "onlineProfileDeleteNote": "Removes everything from the server",
+  "@onlineProfileDeleteNote": {
+    "description": "Online profile: under 'Delete profile'."
+  },
+  "onlineProfileDeleteBody": "Your nickname, results and records will be deleted for good and you will leave all rooms. Your careers on this device stay.",
+  "@onlineProfileDeleteBody": {
+    "description": "Online profile: dialog text."
+  },
+  "onlineDeletedPlayer": "Deleted player",
+  "@onlineDeletedPlayer": {
+    "description": "Online: shown instead of the nickname of a player who has deleted their profile."
+  },
+  "onlineSince": "Playing since {date}",
+  "@onlineSince": {
+    "description": "Online profile: when it was made. {date} is a month and a year.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineOpponents": "Opponents: {count}",
+  "@onlineOpponents": {
+    "description": "Online profile: how many players I have met.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineBestRank": "Best place: {rank}",
+  "@onlineBestRank": {
+    "description": "Online profile: my best place in a monthly challenge.",
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineDefeats": "Defeats",
+  "@onlineDefeats": {
+    "description": "Online record: label of the number of matches lost."
+  },
+  "onlineAgainstYou": "Against you",
+  "@onlineAgainstYou": {
+    "description": "Player profile: heading above our matches; the numbers are mine."
+  },
+  "onlineRecordsEmpty": "You have not played another player yet.",
+  "@onlineRecordsEmpty": {
+    "description": "Head-to-head records: empty."
+  },
+  "onlineBlock": "Block",
+  "@onlineBlock": {
+    "description": "Online: button that blocks a player."
+  },
+  "onlineUnblock": "Unblock",
+  "@onlineUnblock": {
+    "description": "Online: button."
+  },
+  "onlineBlocked": "Blocked players",
+  "@onlineBlocked": {
+    "description": "Online: page title and row."
+  },
+  "onlineBlockedNote": "They cannot invite you",
+  "@onlineBlockedNote": {
+    "description": "Online: under 'Blocked players'."
+  },
+  "onlineBlockedEmpty": "You have not blocked anyone.",
+  "@onlineBlockedEmpty": {
+    "description": "Blocked players: empty."
+  },
+  "onlineReport": "Report",
+  "@onlineReport": {
+    "description": "Online: button that reports a player."
+  },
+  "onlineReported": "Thank you, we will look into it.",
+  "@onlineReported": {
+    "description": "Online: after a report was sent."
+  },
+  "onlineReportNickname": "Offensive nickname",
+  "@onlineReportNickname": {
+    "description": "Online: reason of a report."
+  },
+  "onlineReportDatabase": "Offensive database",
+  "@onlineReportDatabase": {
+    "description": "Online: reason of a report; the custom database used in a room."
+  },
+  "onlineReportBehaviour": "Unfair play",
+  "@onlineReportBehaviour": {
+    "description": "Online: reason of a report."
+  },
+  "onlineBoard": "Leaderboard",
+  "@onlineBoard": {
+    "description": "Monthly challenge: page title and row."
+  },
+  "onlineBoardMates": "My opponents",
+  "@onlineBoardMates": {
+    "description": "Leaderboard: filter, only the players I have been in a room with."
+  },
+  "onlineBoardEmpty": "Nobody has a result yet.",
+  "@onlineBoardEmpty": {
+    "description": "Leaderboard: empty."
+  },
+  "onlineBoardTies": "Equal points: fewer matches played wins, then the earlier result.",
+  "@onlineBoardTies": {
+    "description": "Leaderboard: how ties are decided."
+  },
+  "onlineBoardPlayers": "Players: {count}",
+  "@onlineBoardPlayers": {
+    "description": "Leaderboard: how many players have a result.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineHoursShort": "{hours} h",
+  "@onlineHoursShort": {
+    "description": "Time left or a time limit in hours, short.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineMinutesShort": "{minutes} min",
+  "@onlineMinutesShort": {
+    "description": "Time left or a time limit in minutes, short.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineClassicCup": "Classic Cup",
+  "@onlineClassicCup": {
+    "description": "Online room: the kind of game played."
+  },
+  "onlineRooms": "Rooms",
+  "@onlineRooms": {
+    "description": "Multiplayer: heading above my rooms."
+  },
+  "onlineRoomsEmpty": "You are not in any other room.",
+  "@onlineRoomsEmpty": {
+    "description": "Multiplayer: no other rooms than those listed above."
+  },
+  "onlineRoomsFull": "You are already in 5 rooms.",
+  "@onlineRoomsFull": {
+    "description": "Online: error."
+  },
+  "onlineRoomNew": "New room",
+  "@onlineRoomNew": {
+    "description": "Multiplayer: button and page title."
+  },
+  "onlineRoomCreate": "Create room",
+  "@onlineRoomCreate": {
+    "description": "New room: button."
+  },
+  "onlineRoomCode": "Room code",
+  "@onlineRoomCode": {
+    "description": "Lobby: label above the code."
+  },
+  "onlineRoomOver": "Finished",
+  "@onlineRoomOver": {
+    "description": "Multiplayer: a room whose cup is over."
+  },
+  "onlineEnterCode": "Enter code",
+  "@onlineEnterCode": {
+    "description": "Multiplayer: button and dialog title; the code of a room."
+  },
+  "onlineJoin": "Join",
+  "@onlineJoin": {
+    "description": "Multiplayer: button that enters a room."
+  },
+  "onlineShareCode": "Join my room in FNM. Code: {code}",
+  "@onlineShareCode": {
+    "description": "Text shared with friends. FNM is the game's name.",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineNoRoom": "There is no room with this code.",
+  "@onlineNoRoom": {
+    "description": "Online: error."
+  },
+  "onlineRoomFull": "The room is full.",
+  "@onlineRoomFull": {
+    "description": "Online: error."
+  },
+  "onlineAlreadyStarted": "This room has already started.",
+  "@onlineAlreadyStarted": {
+    "description": "Online: error."
+  },
+  "onlineRoomOlder": "This room runs on another version of the game.",
+  "@onlineRoomOlder": {
+    "description": "Online: error."
+  },
+  "onlineTeamTaken": "Another player has this team.",
+  "@onlineTeamTaken": {
+    "description": "Online: error."
+  },
+  "onlineNoPlayer": "There is no player with this nickname.",
+  "@onlineNoPlayer": {
+    "description": "Online: error."
+  },
+  "onlineAlreadyIn": "This player is already in the room.",
+  "@onlineAlreadyIn": {
+    "description": "Online: error."
+  },
+  "onlineNoInvite": "This invitation is no longer valid.",
+  "@onlineNoInvite": {
+    "description": "Online: error."
+  },
+  "onlineYourTurn": "You are on turn",
+  "@onlineYourTurn": {
+    "description": "Online: heading and the bar over the game."
+  },
+  "onlinePlaying": "{player} is on turn",
+  "@onlinePlaying": {
+    "description": "Online: who we are waiting for.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineSending": "Sending the result",
+  "@onlineSending": {
+    "description": "Online: my match has not reached the server yet."
+  },
+  "onlinePlayersOf": "{count} of {size} players",
+  "@onlinePlayersOf": {
+    "description": "Online room: how many have joined.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineTeams": "Teams",
+  "@onlineTeams": {
+    "description": "New room: heading, how teams are handed out."
+  },
+  "onlineTeamsOwn": "Own choice",
+  "@onlineTeamsOwn": {
+    "description": "New room: everybody picks a team."
+  },
+  "onlineTeamsRandom": "Random",
+  "@onlineTeamsRandom": {
+    "description": "New room: everybody gets a random team."
+  },
+  "onlineTurnLimit": "Turn limit",
+  "@onlineTurnLimit": {
+    "description": "Online room: how long a turn may take."
+  },
+  "onlineNoLimit": "None",
+  "@onlineNoLimit": {
+    "description": "Online room: no turn limit."
+  },
+  "onlineExpiry": "When time runs out",
+  "@onlineExpiry": {
+    "description": "Online room: heading."
+  },
+  "onlineExpiryAssistant": "Assistant plays",
+  "@onlineExpiryAssistant": {
+    "description": "Online room: what happens when time runs out."
+  },
+  "onlineExpiryForfeit": "0:3 defeat",
+  "@onlineExpiryForfeit": {
+    "description": "Online room: what happens when time runs out."
+  },
+  "onlineDatabase": "Database",
+  "@onlineDatabase": {
+    "description": "Online room: the player database used."
+  },
+  "onlineHost": "Host",
+  "@onlineHost": {
+    "description": "Lobby: the player who made the room."
+  },
+  "onlinePickTeam": "Choose a team",
+  "@onlinePickTeam": {
+    "description": "Lobby: on my row until I have a team."
+  },
+  "onlineChoosing": "Choosing a team",
+  "@onlineChoosing": {
+    "description": "Lobby: another player has no team yet."
+  },
+  "onlineInvite": "Invite",
+  "@onlineInvite": {
+    "description": "Lobby: dialog button."
+  },
+  "onlineInvitePlayer": "Invite a player",
+  "@onlineInvitePlayer": {
+    "description": "Lobby: button."
+  },
+  "onlineInvited": "Invitation sent.",
+  "@onlineInvited": {
+    "description": "Lobby: after inviting a player."
+  },
+  "onlineDrawTeams": "Random teams for everyone",
+  "@onlineDrawTeams": {
+    "description": "Lobby: the host's button."
+  },
+  "onlineRedraw": "Draw again",
+  "@onlineRedraw": {
+    "description": "Lobby: the host's button once teams were drawn."
+  },
+  "onlineTeamsBack": "Let everyone choose",
+  "@onlineTeamsBack": {
+    "description": "Lobby: the host's button that undoes the draw of teams."
+  },
+  "onlineReady": "I am ready",
+  "@onlineReady": {
+    "description": "Lobby: button."
+  },
+  "onlineNotReady": "Not ready yet",
+  "@onlineNotReady": {
+    "description": "Lobby: button that takes 'I am ready' back."
+  },
+  "onlineStart": "Start the cup",
+  "@onlineStart": {
+    "description": "Lobby: the host's button."
+  },
+  "onlineStartWhenReady": "The cup can start once everyone is ready.",
+  "@onlineStartWhenReady": {
+    "description": "Lobby: above the button."
+  },
+  "onlineEveryoneReady": "Everyone is ready.",
+  "@onlineEveryoneReady": {
+    "description": "Lobby: above the host's start button."
+  },
+  "onlineHostStarts": "Everyone is ready. Waiting for the host.",
+  "@onlineHostStarts": {
+    "description": "Lobby: shown to players other than the host."
+  },
+  "onlineLeave": "Leave the room",
+  "@onlineLeave": {
+    "description": "Online room: button and dialog title."
+  },
+  "onlineLeaveBody": "Your team will be taken over by the assistant. You cannot come back.",
+  "@onlineLeaveBody": {
+    "description": "Online room: dialog text."
+  },
+  "onlineManagers": "Managers",
+  "@onlineManagers": {
+    "description": "Online room: heading above the standings of its players."
+  },
+  "onlineOut": "Out",
+  "@onlineOut": {
+    "description": "Online room: this player's team is eliminated."
+  },
+  "onlineLastMatches": "Last matches",
+  "@onlineLastMatches": {
+    "description": "Online room: heading above the log."
+  },
+  "onlineByAssistant": "played by the assistant",
+  "@onlineByAssistant": {
+    "description": "Online room log: after the player's name."
+  },
+  "onlineByForfeit": "time ran out",
+  "@onlineByForfeit": {
+    "description": "Online room log: after the player's name."
+  },
+  "onlineInvites": "Invitations",
+  "@onlineInvites": {
+    "description": "Page title."
+  },
+  "onlineInvitesCount": "Invitations: {count}",
+  "@onlineInvitesCount": {
+    "description": "Multiplayer: button; how many wait for an answer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onlineInvitesEmpty": "No invitations.",
+  "@onlineInvitesEmpty": {
+    "description": "Invitations: empty."
+  },
+  "onlineInvitesWaiting": "Waiting for you",
+  "@onlineInvitesWaiting": {
+    "description": "Invitations: heading above those received."
+  },
+  "onlineInvitesSent": "Sent",
+  "@onlineInvitesSent": {
+    "description": "Invitations: heading above those sent."
+  },
+  "onlineInvitation": "Invitation",
+  "@onlineInvitation": {
+    "description": "Page title."
+  },
+  "onlineInvitedBy": "{player} invites you",
+  "@onlineInvitedBy": {
+    "description": "Invitation: who sent it.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineValidFor": "Valid for {time}",
+  "@onlineValidFor": {
+    "description": "Invitation: how long it can be accepted.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineNoAnswer": "{player} has not answered yet",
+  "@onlineNoAnswer": {
+    "description": "Invitations: under one I have sent.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineAcceptInvite": "Join the room",
+  "@onlineAcceptInvite": {
+    "description": "Invitation: button."
+  },
+  "onlineWhoPlays": "Who plays",
+  "@onlineWhoPlays": {
+    "description": "Invitation: heading above the players."
+  },
+  "livePlay": "Play live",
+  "@livePlay": {
+    "description": "Online room: button and page title; two players play their match against each other at the same time."
+  },
+  "liveOffer": "Your next match is against {player}. You can play it live together.",
+  "@liveOffer": {
+    "description": "Online room: above the button Play live.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "liveRivalWaits": "{player} is waiting for you to play live",
+  "@liveRivalWaits": {
+    "description": "Online room: the other player has opened the live match.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "liveUnderWay": "Live match under way",
+  "@liveUnderWay": {
+    "description": "Online room: the match has kicked off."
+  },
+  "liveBack": "Return",
+  "@liveBack": {
+    "description": "Online room: button back into the live match."
+  },
+  "liveWaiting": "Waiting for {player}",
+  "@liveWaiting": {
+    "description": "Live match: the other player is not here or not ready yet.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "liveWaitNote": "The match kicks off once you are both here.",
+  "@liveWaitNote": {
+    "description": "Live match: under the line about waiting."
+  },
+  "liveGone": "This match has already been decided.",
+  "@liveGone": {
+    "description": "Live match: it was finished or played without me."
+  },
+  "liveReconnecting": "Connecting to the match",
+  "@liveReconnecting": {
+    "description": "Live match: connection being made or lost."
+  },
+  "liveLeave": "Leave the match",
+  "@liveLeave": {
+    "description": "Live match: button while the connection is down."
+  },
+  "liveRivalAway": "{player} has lost connection. The match goes on without them after a while.",
+  "@liveRivalAway": {
+    "description": "Live match: over the stopped match.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "livePauseMine": "Your pause",
+  "@livePauseMine": {
+    "description": "Live match: heading while I use one of my pauses."
+  },
+  "livePauseRival": "{player} has a pause",
+  "@livePauseRival": {
+    "description": "Live match: heading while the other player uses a pause.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "livePauseNote": "You can change your line-up and tactics now, too. It does not cost you a pause.",
+  "@livePauseNote": {
+    "description": "Live match: during the other player's pause."
+  },
+  "livePauses": "Your pauses left",
+  "@livePauses": {
+    "description": "Live match: label before a number."
+  },
+  "livePausesLeft": "Pauses left: {count}",
+  "@livePausesLeft": {
+    "description": "Live match: tooltip of the pause key.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "livePausesRule": "Pauses in a live match",
+  "@livePausesRule": {
+    "description": "New room and room rules: how many pauses each player has."
+  },
+  "liveKnock": "Injury or red card",
+  "@liveKnock": {
+    "description": "Live match: heading, play has stopped because a player of either side is hurt or sent off."
+  },
+  "liveGoesOn": "Then the match goes on by itself",
+  "@liveGoesOn": {
+    "description": "Live match: under the countdown."
+  },
+  "liveNameTakers": "Choose penalty takers",
+  "@liveNameTakers": {
+    "description": "Live match: button before the shootout."
+  },
+  "liveDone": "Done, play on",
+  "@liveDone": {
+    "description": "Live match: button that ends my part of the stop."
+  },
+  "studioTabPress": "Press",
+  "@studioTabPress": {
+    "description": "The Studio's tab for the press conference room."
+  },
+  "supporterBadgeSpokesperson": "Spokesperson",
+  "@supporterBadgeSpokesperson": {
+    "description": "The supporter badge of the press pack."
+  },
+  "studioTicketSeatPress": "Front row",
+  "@studioTicketSeatPress": {
+    "description": "The seat printed on the press pack's ticket."
+  },
+  "studioTicketPerksPress": "11 press conference rooms · Rooms by season · Christmas and Halloween",
+  "@studioTicketPerksPress": {
+    "description": "What the press pack holds, on its ticket."
+  },
+  "studioPressBlurb": "This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.",
+  "@studioPressBlurb": {
+    "description": "Under the preview on the Studio's Press tab."
+  },
+  "studioPressClassic": "Classic stage",
+  "@studioPressClassic": {
+    "description": "The game's own free press conference stage."
+  },
+  "studioPressBySeason": "By season",
+  "@studioPressBySeason": {
+    "description": "The choice that changes the press room with the time of year."
+  },
+  "studioPressBySeasonNote": "The room follows today's date: spring, summer, autumn, winter, Halloween, Christmas and New Year.",
+  "@studioPressBySeasonNote": {
+    "description": "Under the By season choice."
+  },
+  "studioPressRooms": "Rooms",
+  "@studioPressRooms": {
+    "description": "Heading over the year-round press rooms."
+  },
+  "studioPressSeasons": "Seasons",
+  "@studioPressSeasons": {
+    "description": "Heading over the press rooms of the four seasons."
+  },
+  "studioPressOccasions": "Occasions",
+  "@studioPressOccasions": {
+    "description": "Heading over the Halloween, Christmas and New Year press rooms."
+  },
+  "studioPressWall": "Press wall",
+  "@studioPressWall": {
+    "description": "A press room: the wall printed with the nation's colours."
+  },
+  "studioPressPitchside": "Pitchside",
+  "@studioPressPitchside": {
+    "description": "A press room: beside the pitch under the floodlights."
+  },
+  "studioPressHall": "Federation hall",
+  "@studioPressHall": {
+    "description": "A press room: the federation's formal hall."
+  },
+  "studioPressTvStudio": "TV studio",
+  "@studioPressTvStudio": {
+    "description": "A press room: a television studio."
+  },
+  "studioPressSpring": "Spring",
+  "@studioPressSpring": {
+    "description": "A press room."
+  },
+  "studioPressSummer": "Summer",
+  "@studioPressSummer": {
+    "description": "A press room."
+  },
+  "studioPressAutumn": "Autumn",
+  "@studioPressAutumn": {
+    "description": "A press room."
+  },
+  "studioPressWinter": "Winter",
+  "@studioPressWinter": {
+    "description": "A press room."
+  },
+  "studioPressHalloween": "Halloween",
+  "@studioPressHalloween": {
+    "description": "A press room."
+  },
+  "studioPressChristmas": "Christmas",
+  "@studioPressChristmas": {
+    "description": "A press room."
+  },
+  "studioPressNewYear": "New Year",
+  "@studioPressNewYear": {
+    "description": "A press room."
+  },
+  "campaignCentenaryTitle": "The Centenary",
+  "@campaignCentenaryTitle": {
+    "description": "Campaign title: Uruguay at the 2030 World Championship, a hundred years after they hosted and won the first one in 1930. Short."
+  },
+  "campaignCentenaryTwist": "Uruguay, a hundred years after the first World Championship, for one cycle",
+  "@campaignCentenaryTwist": {
+    "description": "One-line twist of The Centenary campaign."
+  },
+  "campaignCentenaryIntro": "In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.",
+  "@campaignCentenaryIntro": {
+    "description": "Brief screen introduction of The Centenary: Uruguay hosted and won the first World Championship in 1930; a hundred years on, Spain, Portugal and Morocco host and Uruguay must qualify; if they do, their first finals match is played at home in Montevideo; one summer for a new chapter."
+  },
+  "campaignCentenaryGoal": "Reach the quarter-final of the centenary World Championship",
+  "@campaignCentenaryGoal": {
+    "description": "One-line goal of The Centenary (its first star)."
+  },
+  "campaignStars1Centenary": "Reach the quarter-final",
+  "@campaignStars1Centenary": {
+    "description": "First star of The Centenary, at the World Championship."
+  },
+  "campaignStars2Centenary": "Reach the final",
+  "@campaignStars2Centenary": {
+    "description": "Second star of The Centenary, at the World Championship."
+  },
+  "campaignStars3Centenary": "Win the World Championship",
+  "@campaignStars3Centenary": {
+    "description": "Third star of The Centenary."
+  },
+  "campaignVerdictCentenaryWon": "In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.",
+  "@campaignVerdictCentenaryWon": {
+    "description": "Campaign verdict, under the stamp, for a run of The Centenary with a star."
+  },
+  "campaignVerdictCentenaryLost": "The centenary passed without its party. 1930 remains the story they tell in Montevideo.",
+  "@campaignVerdictCentenaryLost": {
+    "description": "Campaign verdict, under the stamp, for a run of The Centenary with no star."
+  },
+  "campaignMonacoTitle": "Stars of the Principality",
+  "@campaignMonacoTitle": {
+    "description": "Campaign title: Monaco, a principality, with six stars from the big club that plays there. Short."
+  },
+  "campaignMonacoTwist": "Monaco take Andorra's place in Europe with six stars from the club next door, for five cycles",
+  "@campaignMonacoTwist": {
+    "description": "One-line twist of Stars of the Principality."
+  },
+  "campaignMonacoIntro": "Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra's seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg's level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.",
+  "@campaignMonacoIntro": {
+    "description": "Brief screen introduction of Stars of the Principality: Monaco take Andorra's place in Europe and start 100th; six stars of the club based there have been naturalised; the rest are local players about as good as Luxembourg's; an average side with a few ageing stars; five cycles to reach a European Championship, a World Championship and win one."
+  },
+  "campaignMonacoGoal": "Qualify for a European Championship",
+  "@campaignMonacoGoal": {
+    "description": "One-line goal of Stars of the Principality (its first star)."
+  },
+  "campaignStars1Monaco": "Qualify for a European Championship",
+  "@campaignStars1Monaco": {
+    "description": "First star of Stars of the Principality."
+  },
+  "campaignStars2Monaco": "Qualify for a World Championship",
+  "@campaignStars2Monaco": {
+    "description": "Second star of Stars of the Principality."
+  },
+  "campaignStars3Monaco": "Win the European or the World Championship",
+  "@campaignStars3Monaco": {
+    "description": "Third star of Stars of the Principality."
+  },
+  "campaignVerdictMonacoWon": "The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.",
+  "@campaignVerdictMonacoWon": {
+    "description": "Campaign verdict, under the stamp, for a Stars of the Principality run with a star: horns in the harbour, the small country has earned its place."
+  },
+  "campaignVerdictMonacoLost": "The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.",
+  "@campaignVerdictMonacoLost": {
+    "description": "Campaign verdict, under the stamp, for a Stars of the Principality run with no star. The Rock is the hill Monaco's old town stands on."
+  },
+  "campaignHomeOnlyTitle": "Home Only",
+  "@campaignHomeOnlyTitle": {
+    "description": "Campaign title: Brazil may only select players from clubs in Brazil. Short."
+  },
+  "campaignHomeOnlyTwist": "Brazil, with players from the Brazilian league only, for two cycles",
+  "@campaignHomeOnlyTwist": {
+    "description": "One-line twist of Home Only."
+  },
+  "campaignHomeOnlyIntro": "The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.",
+  "@campaignHomeOnlyIntro": {
+    "description": "Brief screen introduction of Home Only: the federation decides only players at clubs in Brazil may be picked; the stars in Europe are out unless they return; unknown league players take their place; a player who signs abroad drops out; two cycles."
+  },
+  "campaignHomeOnlyGoal": "Reach a World Championship semi-final",
+  "@campaignHomeOnlyGoal": {
+    "description": "One-line goal of Home Only (its first star)."
+  },
+  "campaignStars1HomeOnly": "Reach a World Championship semi-final",
+  "@campaignStars1HomeOnly": {
+    "description": "First star of Home Only."
+  },
+  "campaignStars2HomeOnly": "Win the World Championship",
+  "@campaignStars2HomeOnly": {
+    "description": "Second star of Home Only."
+  },
+  "campaignStars3HomeOnly": "And win the South America Cup",
+  "@campaignStars3HomeOnly": {
+    "description": "Third star of Home Only: the South American championship as well as the World Championship, in either of the two cycles."
+  },
+  "campaignVerdictHomeOnlyWon": "Nobody asks for the men in Europe any more. The league at home was enough.",
+  "@campaignVerdictHomeOnlyWon": {
+    "description": "Campaign verdict, under the stamp, for a Home Only run with a star."
+  },
+  "campaignVerdictHomeOnlyLost": "The federation has quietly dropped the rule, and the phones in Europe are ringing again.",
+  "@campaignVerdictHomeOnlyLost": {
+    "description": "Campaign verdict, under the stamp, for a Home Only run with no star."
+  },
+  "campaignRuleHomeLeague": "Rule: only players at clubs in the national side's own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.",
+  "@campaignRuleHomeLeague": {
+    "description": "The rule of the Home Only campaign, on its brief."
+  },
+  "callUpsHomeLeague": "Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.",
+  "@callUpsHomeLeague": {
+    "description": "Note above the call-ups in the Home Only campaign."
+  },
+  "onlineBackupTitle": "Backup code",
+  "@onlineBackupTitle": {
+    "description": "Online profile: heading and menu line, the code that moves the profile to another phone."
+  },
+  "onlineBackupNote": "Moves your profile to a new device",
+  "@onlineBackupNote": {
+    "description": "Under backupTitle in the profile's menu."
+  },
+  "onlineBackupWhy": "Write this code down. If you lose your device, it brings back your nickname, rooms and records.",
+  "@onlineBackupWhy": {
+    "description": "On the backup code page."
+  },
+  "onlineBackupSecret": "Do not show it to anyone. Whoever has the code can take your profile.",
+  "@onlineBackupSecret": {
+    "description": "On the backup code page, under the code."
+  },
+  "onlineBackupCopy": "Copy code",
+  "@onlineBackupCopy": {
+    "description": "Button."
+  },
+  "onlineBackupCopied": "Code copied",
+  "@onlineBackupCopied": {
+    "description": "Short message after copying."
+  },
+  "onlineBackupNew": "Make a new code",
+  "@onlineBackupNew": {
+    "description": "Button, and heading of its confirmation."
+  },
+  "onlineBackupNewBody": "The old code will stop working.",
+  "@onlineBackupNewBody": {
+    "description": "Confirmation before making a new backup code."
+  },
+  "onlineBackupHave": "I already have a profile",
+  "@onlineBackupHave": {
+    "description": "Line on the page where an online profile is made; leads to restoring one."
+  },
+  "onlineBackupRestore": "Restore profile",
+  "@onlineBackupRestore": {
+    "description": "Heading and button: bring an online profile back with its backup code."
+  },
+  "onlineBackupRestoreWhy": "Enter the backup code from your old device. The profile will then work only on this device.",
+  "@onlineBackupRestoreWhy": {
+    "description": "On the page for restoring a profile."
+  },
+  "onlineBackupWrong": "This code does not work. Check it and try again.",
+  "@onlineBackupWrong": {
+    "description": "Error under the field for the backup code."
   },
   "settingsFullscreenTitle": "Fullscreen",
   "@settingsFullscreenTitle": {

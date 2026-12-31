@@ -438,7 +438,10 @@ class MatchOfficials {
       signal = switch (v.stageAt(t)) {
         null => RefereeSignal.none,
         VarStage.checking => RefereeSignal.ear,
-        // A card's call is the card he shows, nothing more.
+        // A second booking taken back: no card to show, his arm up for it.
+        VarStage.decided when v.review == VarReview.redCancelled =>
+          RefereeSignal.armUp,
+        // Any other card's call is the card he shows, nothing more.
         VarStage.decided when v.onCard => RefereeSignal.none,
         VarStage.decided =>
           v.disallowed ? RefereeSignal.armUp : RefereeSignal.toCentre,

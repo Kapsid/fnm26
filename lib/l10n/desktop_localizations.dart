@@ -583,6 +583,9 @@ mixin _SentenceCase on AppLocalizations {
   String get injuryCoverTitle => _s(super.injuryCoverTitle);
 
   @override
+  String get liveNameTakers => _s(super.liveNameTakers);
+
+  @override
   String get managerSkills => _s(super.managerSkills);
 
   @override
@@ -928,6 +931,9 @@ mixin _SentenceCase on AppLocalizations {
   String get newsYouthStrengthFwdStamina => _s(super.newsYouthStrengthFwdStamina);
 
   @override
+  String onlineShareCode(String code) => _s(super.onlineShareCode(code));
+
+  @override
   String get paywallGoPro => _s(super.paywallGoPro);
 
   @override
@@ -941,6 +947,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get pitchCalloutCrossbar => _s(super.pitchCalloutCrossbar);
+
+  @override
+  String get pitchCalloutHandball => _s(super.pitchCalloutHandball);
 
   @override
   String get pitchCalloutPost => _s(super.pitchCalloutPost);
@@ -1463,6 +1472,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get studioKitsCollarVNeck => _s(super.studioKitsCollarVNeck);
+
+  @override
+  String get studioPressTvStudio => _s(super.studioPressTvStudio);
 
   @override
   String get studioTicketPerksBroadcast => _s(super.studioTicketPerksBroadcast);

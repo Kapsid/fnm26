@@ -44,7 +44,12 @@ void main() {
   test('read off the script: the post, the bar and the cards, each from '
       'its moment', () {
     final kinds = all.map((c) => c.kind).toSet();
-    expect(kinds, containsAll(PitchCalloutKind.values));
+    expect(
+      kinds,
+      containsAll(
+        PitchCalloutKind.values.where((k) => k != PitchCalloutKind.handball),
+      ),
+    );
     // Every shot off the woodwork has its callout, no more but the balls off
     // the frame that go in or are followed up.
     var woodwork = 0;
@@ -64,7 +69,7 @@ void main() {
       inInclusiveRange(woodwork, woodwork + others),
     );
     for (final c in all) {
-      if (!c.woodwork) {
+      if (!c.woodwork && c.kind != PitchCalloutKind.handball) {
         expect(c.playerId, isNotNull);
         expect(c.card, isNotNull);
       }
@@ -73,6 +78,7 @@ void main() {
 
   test('up as it happens, gone after its hold, and absent otherwise', () {
     for (final k in PitchCalloutKind.values) {
+      if (k == PitchCalloutKind.handball) continue;
       final c = first(k);
       expect(PitchCallouts.activeAt(all, c.t - 0.01)?.callout, isNot(c));
       final on = PitchCallouts.activeAt(all, c.t + 0.5);

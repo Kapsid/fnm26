@@ -66,6 +66,7 @@ void main() {
         l.paywallBenefitNoAds,
         l.paywallBenefitCareer,
         l.paywallBenefitCampaigns,
+        l.paywallBenefitMultiplayer,
         l.gateLead,
         l.gateSaveLead,
       ]) {

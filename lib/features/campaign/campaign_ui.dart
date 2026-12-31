@@ -8,7 +8,9 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/features/monthly/monthly_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The words a campaign wears on screen. The registry is pure domain and
@@ -22,7 +24,22 @@ typedef CampaignWords = ({
   List<String> stars,
 });
 
-CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
+CampaignWords campaignWords(AppLocalizations l, CampaignDef def) {
+  // A monthly challenge is graded by points: it has no stars to list.
+  if (MonthlyChallenges.byId(def.id) case final monthly?) {
+    final brief = monthlyBrief(l, monthly);
+    return (
+      title: monthlyTaskName(l, monthly),
+      twist: l.monthlyTitle,
+      intro: brief,
+      goal: brief,
+      stars: const [],
+    );
+  }
+  return _campaignWords(l, def);
+}
+
+CampaignWords _campaignWords(AppLocalizations l, CampaignDef def) =>
     switch (def.id) {
       'grudge' => (
         title: l.campaignGrudgeTitle,
@@ -200,6 +217,39 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
           l.campaignStars3Bali,
         ],
       ),
+      'centenary' => (
+        title: l.campaignCentenaryTitle,
+        twist: l.campaignCentenaryTwist,
+        intro: l.campaignCentenaryIntro,
+        goal: l.campaignCentenaryGoal,
+        stars: [
+          l.campaignStars1Centenary,
+          l.campaignStars2Centenary,
+          l.campaignStars3Centenary,
+        ],
+      ),
+      'monaco' => (
+        title: l.campaignMonacoTitle,
+        twist: l.campaignMonacoTwist,
+        intro: l.campaignMonacoIntro,
+        goal: l.campaignMonacoGoal,
+        stars: [
+          l.campaignStars1Monaco,
+          l.campaignStars2Monaco,
+          l.campaignStars3Monaco,
+        ],
+      ),
+      'homeOnly' => (
+        title: l.campaignHomeOnlyTitle,
+        twist: l.campaignHomeOnlyTwist,
+        intro: l.campaignHomeOnlyIntro,
+        goal: l.campaignHomeOnlyGoal,
+        stars: [
+          l.campaignStars1HomeOnly,
+          l.campaignStars2HomeOnly,
+          l.campaignStars3HomeOnly,
+        ],
+      ),
       _ => (
         title: l.campaignTransplantTitle,
         twist: l.campaignTransplantTwist,
@@ -214,18 +264,19 @@ CampaignWords campaignWords(AppLocalizations l, CampaignDef def) =>
     };
 
 /// The rule [def] plays under that its story alone does not carry, said in
-/// full on its brief: the Fallen Giant's age cap. Null for every other
-/// campaign.
+/// full on its brief: the Fallen Giant's age cap, Home Only's own league.
+/// Null for every other campaign.
 String? campaignRuleText(AppLocalizations l, CampaignDef def) =>
     switch (def.selectionUnderAge) {
       final age? => l.campaignRuleUnderAge(age),
+      null when def.selectionHomeLeague => l.campaignRuleHomeLeague,
       null => null,
     };
 
 /// The board's and the press's word on a settled run of [def], under its
 /// stamp: [stars] above 0 is the success line. Null for a campaign with
 /// none (every one but the Fallen Giant, Antarctica XI, the Long Road, the
-/// Frigatebirds and Island of the Gods).
+/// Frigatebirds, Island of the Gods and the three of 1.3).
 String? campaignVerdictLine(
   AppLocalizations l,
   CampaignDef def,
@@ -244,6 +295,12 @@ String? campaignVerdictLine(
   'kiribati' =>
     stars > 0 ? l.campaignVerdictKiribatiWon : l.campaignVerdictKiribatiLost,
   'bali' => stars > 0 ? l.campaignVerdictBaliWon : l.campaignVerdictBaliLost,
+  'centenary' =>
+    stars > 0 ? l.campaignVerdictCentenaryWon : l.campaignVerdictCentenaryLost,
+  'monaco' =>
+    stars > 0 ? l.campaignVerdictMonacoWon : l.campaignVerdictMonacoLost,
+  'homeOnly' =>
+    stars > 0 ? l.campaignVerdictHomeOnlyWon : l.campaignVerdictHomeOnlyLost,
   _ => null,
 };
 

@@ -543,16 +543,18 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
   // wanted from it.
   final ncConf = NationsCups.ofManager(conf);
   final ncCup = ncConf == null ? null : NationsCups.forConfederation(ncConf);
-  // A calendar2 cycle plays Europe's cup twice; the board grades the second,
+  // A cycle may play the cup twice (see Calendar2.twiceIn); the board grades the second,
   // the one in the slot every cycle's only cup had (owner, 2026-11-13). Its
   // fixtures alone are read: the first edition's are in the cycle too.
-  final ncCal2 =
-      ncConf != null &&
-      Calendar2.twoEditions(ncConf) &&
-      await isCalendar2(comp, careerId, career.cyclePointer);
+  final ncTwice = await Calendar2.twiceIn(
+    comp,
+    careerId,
+    career.cyclePointer,
+  );
+  final ncCal2 = ncConf != null && ncTwice.contains(ncConf);
   final ncEdition = ncConf == null
       ? null
-      : Calendar2.gradedEdition(ncConf, calendar2: ncCal2);
+      : Calendar2.gradedEdition(ncConf, twice: ncTwice);
   final ncCompId = !ncCal2
       ? null
       : await comp.competitionIdOf(
@@ -1234,12 +1236,15 @@ cycleObjectiveGapsProvider = FutureProvider.autoDispose
       // opened before the cup existed) or one already drawn without the
       // nation in it gets no row: no draw is coming to set a target.
       final comp = ref.watch(competitionRepositoryProvider);
-      // A calendar2 cycle's graded cup (Europe's second) is drawn only once
+      // The graded cup of a cycle with two (the second) is drawn only once
       // the first is crowned: until then it is a draw still to come.
       final twoCups =
           ncCup != null &&
-          Calendar2.twoEditions(conf) &&
-          await isCalendar2(comp, careerId, career.cyclePointer);
+          (await Calendar2.twiceIn(
+            comp,
+            careerId,
+            career.cyclePointer,
+          )).contains(conf);
       final ncLaterEdition =
           ncCup != null &&
           !have.contains(TournamentTier.nationsCup) &&

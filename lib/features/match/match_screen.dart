@@ -32,6 +32,8 @@ import 'package:fnm/domain/entities/player_role.dart';
 import 'package:fnm/domain/entities/tactic_preset.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/classic/classic_run.dart'
+    show ClassicLineup;
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/finals.dart';
 import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
@@ -71,11 +73,13 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/features/match/full_time_tabs.dart';
 import 'package:fnm/features/match/ground_card.dart';
+import 'package:fnm/features/match/live_duel.dart';
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/live_momentum.dart';
 import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_flow_charts.dart';
+import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_team_level.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
@@ -109,11 +113,14 @@ import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, surnameOf, TacticsPitch;
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_app_frame.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 part 'match_broadcast_board.dart';
+part 'match_duel.dart';
+part 'match_recall.dart';
 part 'match_elsewhere_banner.dart';
 part 'match_event_flash.dart';
 part 'match_frame.dart';
@@ -210,6 +217,7 @@ abstract interface class MatchScreenProbe {
   PitchModeController get pitchMode;
   PitchReplayController get replays;
   MatchResult? get result;
+  KnockoutOutcome? get knockout;
   MatchViewMode? get mode;
 
   /// The minute on the match clock.
@@ -385,12 +393,67 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Whether the clock is stopped at any interval — half time or either
   /// extra-time break. Anything that would otherwise restart play (a goal
   /// flash clearing, an injury sub being made) has to respect all three.
-  bool get _atInterval => _atHalfTime || _atExtraTimeStart || _atExtraTimeHalf;
+  bool get _atInterval =>
+      _atHalfTime || _atExtraTimeStart || _atExtraTimeHalf || _duelHeld;
 
   /// The talk given at the extra-time turnaround. It is a [TeamTalk] at 106'
   /// for the second period, and it also steadies the takers: it moves the
   /// shootout as well as the last fifteen minutes.
   TeamTalkTone? _extraTimeHalfTalk;
+
+  // --- Another manager on the other bench (see [_MatchDuel]) ----------------
+
+  /// The live match against another manager, or null against the game.
+  late final LiveDuel? _duel = ref.read(liveDuelProvider);
+
+  /// Play stands still for both managers, at a stop.
+  bool _duelHeld = false;
+
+  /// Play waits: at a stop, or for the other device to catch up.
+  bool _duelWait = false;
+
+  /// The last step the server was told this device has shown.
+  int _duelSaid = 0;
+
+  /// The step the server was last asked to stop at.
+  int _duelAsked = -1;
+
+  /// The line that was said on (see [LiveDuel.lines]).
+  int _duelLines = 0;
+
+  /// How many of the managers' decisions the match is played with.
+  int _duelMoves = 0;
+
+  /// What I have decided in this stop, not sent yet.
+  final Map<String, Map<String, Object?>> _duelDraft = {};
+  bool _duelReady = false;
+  bool _duelWantsTactics = false;
+
+  /// The takers each side's manager has named.
+  final Map<int, List<int>> _duelTakers = {};
+
+  /// The sheet the takers are named on, while it is open.
+  BuildContext? _duelSheet;
+
+  // --- A match kept as it is played (see [_MatchRecall]) --------------------
+
+  /// Where this match is kept, or null: most are not.
+  late final MatchMemory? _memory = ref.read(matchMemoryProvider);
+
+  /// Whether this match goes on from where it was left.
+  bool _recalled = false;
+
+  /// Every new set-up, as it is kept.
+  final List<Map<String, Object?>> _memoSets = [];
+
+  /// How many decisions (set-ups and talks) there have been.
+  int _memoDecisions = 0;
+
+  /// What was kept last: the step and the decisions made by then.
+  (int, (int, bool))? _remembered;
+
+  /// `setState` for [_MatchDuel].
+  void _update(VoidCallback change) => setState(change);
 
   // --- Live extra time / penalties -----------------------------------------
   // A level knockout plays on: the engine plays minutes 91-120 (its extra-time
@@ -489,6 +552,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   PitchReplayController get replays => _replays;
   @override
   MatchResult? get result => _result;
+  @override
+  KnockoutOutcome? get knockout => _koOutcome;
   @override
   MatchViewMode? get mode => _mode;
 
@@ -592,6 +657,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   @override
   void initState() {
     super.initState();
+    _duel?.addListener(_onDuel);
     _pc = PitchModeController(
       vsync: this,
       builder: ref.read(pitchPlaybackBuilderProvider),
@@ -646,6 +712,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   @override
   void dispose() {
+    _duel?.removeListener(_onDuel);
     _lifecycle.dispose();
     _timer?.cancel();
     _flashTimer?.cancel();
@@ -804,8 +871,17 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   void _begin() {
     _started = true;
-    MatchFeedback.kickoff(ref.read(soundHapticsEnabledProvider));
+    if (_recalled) {
+      _resumeRecalled();
+    } else {
+      MatchFeedback.kickoff(ref.read(soundHapticsEnabledProvider));
+      // Kept from kick-off on: nothing has been shown before it.
+      final preview = _livePreview;
+      final r = _result;
+      if (preview != null && r != null) _remember(preview, r);
+    }
     _restartTimer();
+    _duelGate();
   }
 
   /// The base tick length for the current speed.
@@ -821,7 +897,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       return;
     }
     // Never under a goal flash: its timer restarts play when it clears.
-    if (!_playing || _clockDone || _goalFlash != null) return;
+    if (!_playing || _clockDone || _goalFlash != null || _duelWait) return;
     _scheduleTick(_tick);
   }
 
@@ -870,6 +946,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         _checkElsewhere();
         if (_clockDone) _whistleFullTime();
       });
+      // Against another manager play stops where it does for both.
+      if (_duel != null) {
+        _duelGate();
+        if (_duelWait || !_playing || _clockDone || scored) return;
+        _scheduleTick(_tick);
+        return;
+      }
       // An injury opens the squad (paused) with the hurt player flagged — play
       // resumes when the manager is done, whether or not they made a sub.
       _checkInjuryAt(_minute, tickStoppage);
@@ -895,6 +978,12 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // A level knockout that reached the shootout: name the takers first,
     // then reveal the kicks. The order is asked once, and only of a
     // manager who is actually in the tie.
+    if (_duel != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _duelGate();
+      });
+      return;
+    }
     if (_isShootout) {
       if (_penOrderAsked) {
         _startShootout();
@@ -1080,6 +1169,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// Whether [e] is an injury to, or a red card for, one of the manager's
   /// own players that has not yet stopped play.
   bool _stopsForSquad(MatchEvent e) {
+    if (_duel != null) return false;
     if (_playerNationId == null || e.teamNationId != _playerNationId) {
       return false;
     }
@@ -1127,7 +1217,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// paused. Guarded so a paused-and-resumed clock never re-triggers, and keyed
   /// on `>= 45` so a tick that jumps past the 45th minute still catches it.
   bool _checkHalfTime() {
-    if (_halfTimeTaken || _minute < 45 || _minute >= 90) return false;
+    if (_duel != null || _halfTimeTaken || _minute < 45 || _minute >= 90)
+      return false;
     _halfTimeTaken = true;
     _stopClock();
     setState(() {
@@ -1151,7 +1242,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// turnaround at 105'. Each fires once; a match settled inside 90 minutes
   /// never sees either.
   bool _checkExtraTimeBreaks() {
-    if (_fullTimeMinute <= 90) return false;
+    if (_duel != null || _fullTimeMinute <= 90) return false;
     // The end of regulation, stoppage played out — the players are on the grass
     // and the manager has the huddle.
     if (!_extraTimeStartTaken && _minute >= 90 && _added >= _stoppage) {
@@ -1188,13 +1279,15 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// How much the extra-time turnaround talk steadies the manager's takers, as
   /// a multiplier on their per-kick conversion, at most
   /// [MatchPreview.composureCap] (1.04 in a `difficulty2` cycle, else 1.08).
-  double _shootoutComposure(MatchPreview preview) {
-    final tone = _extraTimeHalfTalk;
+  double _shootoutComposure(MatchPreview preview) =>
+      _composureOf(_extraTimeHalfTalk, preview.composureCap);
+
+  static double _composureOf(TeamTalkTone? tone, double cap) {
     if (tone == null) return 1;
     // Composure, not aggression: settling the side is worth more from the spot
     // than demanding more of it.
     final (atk, def) = tone.effect;
-    return (1 + (def - atk * 0.5) * 0.02).clamp(0.94, preview.composureCap);
+    return (1 + (def - atk * 0.5) * 0.02).clamp(0.94, cap);
   }
 
   /// Applies a talk given at one of the extra-time intervals.
@@ -1209,6 +1302,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // takers ([_shootoutComposure]), read when the kicks are drawn.
     final minute = atStart ? 91 : 106;
     setState(() {
+      _memoDecisions++;
       if (atStart) {
         _extraTimeTalk = tone;
       } else {
@@ -1257,6 +1351,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         awayKicks: const [],
       );
     }
+    if (_duel != null) return _duelShootout(preview, r, et);
     // Who takes them decides them. The kicks have a stream of their own, so
     // naming takers changes the kicks and never the extra time the manager
     // just watched.
@@ -1484,6 +1579,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   void _togglePlay() {
+    if (_duel != null) return;
     setState(() => _playing = !_playing);
     if (_replays.replaying) _replays.hold(paused: !_playing);
     _restartTimer();
@@ -1602,6 +1698,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     if (!shown) return;
     if (!_onPitch) return;
     _syncPitchState(announce: true);
+    _duelGate();
     _restartTimer();
   }
 
@@ -1702,6 +1799,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         _goalFlash == null &&
         !_replays.replaying &&
         !_atInterval &&
+        !_duelWait &&
         !_clockDone;
     if (go) {
       c.play();
@@ -1733,14 +1831,18 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // An interval stops play on its whistle, not a frame past it.
     final extra = _fullTimeMinute > 90;
     final whistle = PitchModeController.dueWhistle(clock.value, [
-      (pb.halfTime, _halfTimeTaken),
-      (extra ? pb.extraTimeStart : null, _extraTimeStartTaken),
-      (extra ? pb.extraTimeHalf : null, _extraTimeHalfTaken),
+      if (_duel == null) ...[
+        (pb.halfTime, _halfTimeTaken),
+        (extra ? pb.extraTimeStart : null, _extraTimeStartTaken),
+        (extra ? pb.extraTimeHalf : null, _extraTimeHalfTaken),
+      ],
     ]);
     if (whistle != null) {
       clock.pause();
       _pc.jump(whistle - const Duration(microseconds: 1));
     } else {
+      // So does the step two managers have to wait at for each other.
+      final gate = _duelBarrier(pb);
       // So does a goal, or an injury or red card to one of his own, which pause play
       // as they show: on its own minute, never a frame into the next, however
       // long the frame. A goal holds play once the ball is in and the net
@@ -1755,13 +1857,21 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
           _ => !_reached(e) && _stopsForSquad(e),
         },
       );
-      if (stop != null) _pc.jump(stop);
+      if (gate != null &&
+          clock.value >= gate &&
+          (stop == null || gate < stop)) {
+        clock.pause();
+        _pc.jump(gate);
+      } else if (stop != null) {
+        _pc.jump(stop);
+      }
     }
     _pc.markRead();
     _syncPitchState(announce: true);
     if (whistle != null && !_checkHalfTime()) _checkExtraTimeBreaks();
     if (clock.finished && !_whistled) setState(_whistleFullTime);
     if (_whistled) return;
+    _duelGate();
     final again = _replays.onLive(
       pb,
       clock.value,
@@ -2356,44 +2466,55 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
         : r;
   }
 
-  MatchResult _play(MatchPreview preview) => playWithAiExtraTimeSub(
-    play: (subs) => MatchEngine(balance: preview.balance).play(
-      home: preview.homeTeam,
-      away: preview.awayTeam,
-      rng: SeededRng.forFixture(_seed(preview), preview.fixture.id),
-      subs: subs,
-      changes: _changes,
-      talks: _talks,
-      aiManagedNationIds: {_opponentNationId(preview)},
-      injuryFactorByNation: preview.injuryFactorByNation,
-      chemistryByNation: preview.chemistryByNation,
-      talkScaleByNation: preview.talkScaleByNation,
-      neutralVenue: preview.neutralVenue,
-      venueHostId: preview.venueHostId,
-      // Carried through so a re-sim after a substitution or team talk keeps
-      // the big-game trait and the crowd applied exactly as the first
-      // simulation did.
-      bigMatch: preview.bigMatch,
-      atmosphere: preview.atmosphere,
-      crowdLevel: preview.crowdEdgeLevel,
-      extraTimeIfLevel: _isKnockoutFixture(preview.fixture),
-      extraTimeAtMargin: TwoLegged.isSecondLeg(preview.fixture.round)
-          ? preview.secondLegMargin
-          : null,
-      conditions: preview.conditions,
-    ),
-    aiSubs: preview.opponentSubs,
-    aiTeam: _opponentTeam(preview),
-    aiBench: preview.opponentBench,
-    saveSeed: preview.saveSeed,
-    fixtureId: preview.fixture.id,
-  );
+  MatchResult _play(MatchPreview preview) => _duel != null
+      ? _simulate(preview, const [])
+      : playWithAiExtraTimeSub(
+          play: (subs) => _simulate(preview, subs),
+          aiSubs: preview.opponentSubs,
+          aiTeam: _opponentTeam(preview),
+          aiBench: preview.opponentBench,
+          saveSeed: preview.saveSeed,
+          fixtureId: preview.fixture.id,
+        );
 
-  Future<void> _applyTactics(
-    MatchPreview preview,
-    InMatchTacticsResult r,
-  ) async {
-    final byId = {for (final p in _playerPool(preview)) p.id: p};
+  MatchResult _simulate(MatchPreview preview, List<Substitution> subs) =>
+      MatchEngine(balance: preview.balance).play(
+        home: preview.homeTeam,
+        away: preview.awayTeam,
+        rng: SeededRng.forFixture(_seed(preview), preview.fixture.id),
+        subs: subs,
+        changes: _changes,
+        talks: _talks,
+        aiManagedNationIds: {if (_duel == null) _opponentNationId(preview)},
+        injuryFactorByNation: preview.injuryFactorByNation,
+        chemistryByNation: preview.chemistryByNation,
+        talkScaleByNation: preview.talkScaleByNation,
+        neutralVenue: preview.neutralVenue,
+        venueHostId: preview.venueHostId,
+        // Carried through so a re-sim after a substitution or team talk keeps
+        // the big-game trait and the crowd applied exactly as the first
+        // simulation did.
+        bigMatch: preview.bigMatch,
+        atmosphere: preview.atmosphere,
+        crowdLevel: preview.crowdEdgeLevel,
+        extraTimeIfLevel: _isKnockoutFixture(preview.fixture),
+        extraTimeAtMargin: TwoLegged.isSecondLeg(preview.fixture.round)
+            ? preview.secondLegMargin
+            : null,
+        conditions: preview.conditions,
+      );
+
+  /// [r] as the engine takes it for [nation], whose squad is [pool], from
+  /// [minute] on.
+  static TacticalChange _changeOf(
+    InMatchTacticsResult r, {
+    required List<Player> pool,
+    required int nation,
+    required int minute,
+    required ({int? penalty, int? corner, int? freeKick})? takers,
+    required ({ThrowInStyle style, int? taker})? throwIn,
+  }) {
+    final byId = {for (final p in pool) p.id: p};
     // Each man with the place he was put in, so a hole a red card left stays
     // where the manager moved it rather than sliding to the last slot.
     final xi = <Player>[];
@@ -2409,6 +2530,44 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       roles.add(r.roles.at(i, r.positions[i]));
       arrows.add(r.arrows.at(i, r.positions[i]));
     }
+    return TacticalChange(
+      teamNationId: nation,
+      minute: minute,
+      formation: r.formation,
+      instructions: r.instructions,
+      fullBacks: r.fullBacks,
+      switches: r.switches,
+      xi: xi,
+      slots: slots,
+      roles: roles,
+      arrows: arrows,
+      // From this minute on, never retroactively: the penalty already
+      // taken stays taken by whoever took it.
+      takers: takers,
+      throwIn: throwIn,
+    );
+  }
+
+  /// Puts [r] on the manager's own side of the screen.
+  void _showTactics(InMatchTacticsResult r) {
+    _liveFormation = r.formation;
+    _liveLineup = r.lineup;
+    _liveInstructions = r.instructions;
+    _liveFullBacks = r.fullBacks;
+    _liveSwitches = r.switches;
+    _liveRoles = r.roles;
+    _liveArrows = r.arrows;
+    _takers = r.takers;
+    _throwIn = r.throwIn;
+    // Any hurt player taken off is no longer flagged as an unaddressed injury.
+    _injuredIds.removeWhere((id) => !r.lineup.contains(id));
+  }
+
+  Future<void> _applyTactics(
+    MatchPreview preview,
+    InMatchTacticsResult r,
+  ) async {
+    if (_duel != null) return _duelDecide(r);
     // Take effect from the NEXT minute, never the one just played. A change
     // stamped on the current minute made the re-sim replay that minute with the
     // new XI — so a goal the manager had already watched go in (popup and all)
@@ -2424,35 +2583,24 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     final throwInChanged = r.throwIn != _throwIn;
     final throwerChanged = r.throwIn.taker != _throwIn?.taker;
     setState(() {
-      _liveFormation = r.formation;
-      _liveLineup = r.lineup;
-      _liveInstructions = r.instructions;
-      _liveFullBacks = r.fullBacks;
-      _liveSwitches = r.switches;
-      _liveRoles = r.roles;
-      _liveArrows = r.arrows;
-      _takers = r.takers;
-      _throwIn = r.throwIn;
-      // Any hurt player taken off is no longer flagged as an unaddressed injury.
-      _injuredIds.removeWhere((id) => !r.lineup.contains(id));
+      _showTactics(r);
       _changes.add(
-        TacticalChange(
-          teamNationId: preview.playerNationId,
+        _changeOf(
+          r,
+          pool: _playerPool(preview),
+          nation: preview.playerNationId,
           minute: minute,
-          formation: r.formation,
-          instructions: r.instructions,
-          fullBacks: r.fullBacks,
-          switches: r.switches,
-          xi: xi,
-          slots: slots,
-          roles: roles,
-          arrows: arrows,
-          // From this minute on, never retroactively: the penalty already
-          // taken stays taken by whoever took it.
           takers: takersChanged ? r.takers : null,
           throwIn: throwInChanged ? r.throwIn : null,
         ),
       );
+      _memoSets.add({
+        'm': minute,
+        'set': _setUpJson(r),
+        'takers': takersChanged,
+        'throwIn': throwInChanged,
+      });
+      _memoDecisions++;
       _result = _resim(preview);
     });
     _afterPitchChange(preview);
@@ -2478,8 +2626,10 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   /// from the second-half restart, and the match is re-simulated so the rest of
   /// the game reflects it.
   void _applyTeamTalk(MatchPreview preview, TeamTalkTone tone) {
+    if (_duel != null) return;
     setState(() {
       _halfTimeTalk = tone;
+      _memoDecisions++;
       // Effective from the second-half kick-off (minute 46), so the first half
       // the manager already watched is untouched.
       _talks
@@ -2614,6 +2764,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               }
               // Played from this attempt's own seed. The preview's result is
               // the bare fixture seed's match, so it only stands at salt 0.
+              if (_duel != null && _result == null) {
+                _livePreview = preview;
+                _duelBegin(preview);
+              }
+              if (_result == null) _recall(preview);
               _result ??= _attemptSalt == 0 ? preview.result : _resim(preview);
               _livePreview = preview;
               // Loaded ahead of kick-off for the Pitch view's ground.
@@ -2624,6 +2779,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               final r = _result!;
               _stoppage = r.stoppage;
               _ensureKnockoutSetup(preview, r);
+              _remember(preview, r);
               // The way the manager last chose to watch, on a tablet as on a
               // phone. Never having chosen, he watches the Pitch view (the
               // classic 2D picture at 1x, in shirts: see the Pitch view's
@@ -3282,6 +3438,14 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     onTactics: () => _openTactics(preview),
                     onContinue: _resumeFromHalfTime,
                   ),
+                if (_duel != null)
+                  ?_duelCard(
+                    l,
+                    preview,
+                    r,
+                    home: (code: code(homeId), score: homeScore),
+                    away: (code: code(awayId), score: awayScore),
+                  ),
                 // The two extra-time intervals of a level knockout: the huddle
                 // before the first period, and the turnaround at 105'.
                 if (_atExtraTimeStart || _atExtraTimeHalf)
@@ -3737,16 +3901,20 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                     subsUsed: _subsUsed(preview),
                     maxSubs: _maxSubsFor(preview),
                     spent: _spentCount(preview, r),
-                    onPlayPause: _togglePlay,
+                    onPlayPause: _duel?.pause ?? _togglePlay,
+                    canPause: _duel?.canPause ?? true,
+                    pausesLeft: _duel?.state?.pauses[_duel.side],
                     onSpeed: _cycleSpeed,
                     // Down to the shootout: nothing left to change, so no
                     // tactics key (nor its tired legs and subs count).
                     onTactics: _isShootout && _clockDone
                         ? null
+                        : _duel != null
+                        ? _duelTacticsKey()
                         : () => _openTactics(preview),
                     // The only wiring of the skip aid: off here is off
                     // everywhere, and the pill is absent rather than dead.
-                    onSkip: kShowSkipMatch ? _skip : null,
+                    onSkip: kShowSkipMatch && _duel == null ? _skip : null,
                     viewToggle: toggle,
                   );
             final dock = MatchBarDock(
@@ -3764,10 +3932,18 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 actions: _fullTime
                     ? const <LogicalKeyboardKey, VoidCallback?>{}
                     : {
-                        LogicalKeyboardKey.keyP: _togglePlay,
+                        // Against another manager as the keys do: a pause is
+                        // asked of the server, not taken.
+                        LogicalKeyboardKey.keyP: _duel == null
+                            ? _togglePlay
+                            : _duel.canPause
+                            ? _duel.pause
+                            : null,
                         LogicalKeyboardKey.keyS: _cycleSpeed,
                         LogicalKeyboardKey.keyT: _isShootout && _clockDone
                             ? null
+                            : _duel != null
+                            ? _duelTacticsKey()
                             : () => _openTactics(preview),
                       },
                 child: dock,

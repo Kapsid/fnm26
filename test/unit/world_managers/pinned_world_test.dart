@@ -128,6 +128,12 @@ void main() {
     // results from that day on do, and the draws with them. 3580 to 3589
     // rows: the cup's seven, and two more of 2030 (14 March and 2 June)
     // on the calendar as the results after the cup move.
+    // Re-pinned again on 2026-12-30 (1.3): a cycle opened from now on plays
+    // North America's Nations Cup twice (Calendar2.northAmericaTwiceKind),
+    // so the second cycle draws it for the autumn of 2030, not 2032, and its
+    // first North America Cup waits for it (the March 2031 preliminaries are
+    // drawn from its table). The first cycle, 2741 fixtures, is unchanged;
+    // the results from September 2030 on move (3589 to 3585 rows).
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

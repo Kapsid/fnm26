@@ -3559,7 +3559,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Keine Werbung, keine Mikrotransaktionen, kein Abo. Eine Zahlung, Updates inklusive.';
+      'Keine Werbung, kein Abo. Eine Zahlung, Updates inklusive.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9549,25 +9549,25 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Ein kompletter Zyklus (Qualifikation, Ihre Kontinentalmeisterschaft und die Weltmeisterschaft) mit zwei Spielständen, jede Nation der Welt, nichts zurückgehalten. Endlose Zyklen und unbegrenzte Spielstände kosten eine einmalige Zahlung, Updates inklusive.';
+      'Ein kompletter Zyklus (Qualifikation, Ihre Kontinentalmeisterschaft und die Weltmeisterschaft) mit zwei Spielständen, jede Nation der Welt, nichts zurückgehalten. Endlose Zyklen und unbegrenzte Spielstände kosten eine einmalige Zahlung, Updates inklusive. Dieselbe Zahlung öffnet auch alle Kampagnen, alle klassischen Turniere und den Mehrspielermodus.';
 
   @override
   String get settingsUnlockedTitle => 'Freigeschaltet';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endlose Zyklen, unbegrenzte Spielstände, Updates inklusive. Vielen Dank.';
+      'Endlose Zyklen, unbegrenzte Spielstände, alle Kampagnen, alle klassischen Turniere, Mehrspielermodus, Updates inklusive. Vielen Dank.';
 
   @override
   String get settingsFromDeveloperTitle => 'Vom Entwickler';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager wird von einer einzigen Person entwickelt und langfristig weiter betreut. Es wird nie Werbung oder Mikrotransaktionen geben. Wenn Ihnen das Spiel gefällt, ziehen Sie bitte den Kauf der Vollversion in Betracht. Sie macht die weiteren Updates möglich.';
+      'Football Nations Manager wird von einer einzigen Person entwickelt und langfristig weiter betreut. Es wird nie Werbung geben. Wenn Ihnen das Spiel gefällt, ziehen Sie bitte den Kauf der Vollversion in Betracht. Sie macht die weiteren Updates möglich.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager wird von einer einzigen Person entwickelt und langfristig weiter betreut. Es wird nie Werbung oder Mikrotransaktionen geben. Danke, dass Sie die Vollversion gekauft haben. Sie macht die weiteren Updates möglich.';
+      'Football Nations Manager wird von einer einzigen Person entwickelt und langfristig weiter betreut. Es wird nie Werbung geben. Danke, dass Sie die Vollversion gekauft haben. Sie macht die weiteren Updates möglich.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17453,6 +17453,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pitchCalloutRedCard => 'ROTE KARTE';
 
   @override
+  String get pitchCalloutHandball => 'HANDSPIEL';
+
+  @override
   String get pitchVarCheckingGoal => 'Tor wird geprüft';
 
   @override
@@ -17472,6 +17475,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get pitchVarRedToYellow => 'Rot zurückgenommen: Gelb';
+
+  @override
+  String get pitchVarRedCancelled => 'Zweite Gelbe zurückgenommen';
 
   @override
   String get pitchVarYellowToRed => 'Rot statt Gelb';
@@ -17523,6 +17529,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Der Schiedsrichter geht an den Bildschirm und zeigt nun Rot!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Der Schiedsrichter geht an den Bildschirm und nimmt die zweite Gelbe zurück. Kein Platzverweis!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Glück für $player! Die zweite Gelbe zählt nicht, er spielt weiter.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20154,6 +20169,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Jeder weitere Karrierezyklus nach dem kostenlosen, so lange Sie Lust aufs Trainieren haben.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Mehrspieler: bis zu 4 Trainer in einem Raum, die abwechselnd ziehen, in bis zu 5 Räumen gleichzeitig. Jeder im Raum braucht Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25235,6 +25254,812 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Größter Absturz';
+
+  @override
+  String get monthlyTitle => 'Herausforderung des Monats';
+
+  @override
+  String get monthlyListTitle => 'Monatliche Herausforderungen';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Noch $days Tage',
+      one: 'Letzter Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Monat vorbei';
+
+  @override
+  String get monthlyDoubleCrown => 'Doppelkrone';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Gewinnen Sie so früh wie möglich die Kontinentalmeisterschaft und die Weltmeisterschaft.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Bleiben Sie alle $cycles Zyklen im Amt. Siege und Turniererfolge bringen Punkte.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'gewonnen $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'wieder $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Punkte für Schnelligkeit';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Zyklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Ein Sieg bringt $points Punkte. Eine Turnierteilnahme und jede weitere Runde bringen mehr.';
+  }
+
+  @override
+  String get monthlyOffline => 'Auch offline spielbar';
+
+  @override
+  String get monthlyStart => 'Herausforderung starten';
+
+  @override
+  String get monthlyContinue => 'Herausforderung fortsetzen';
+
+  @override
+  String get monthlyPlayed => 'Ihre Herausforderungen';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Gespielte Herausforderungen bleiben für immer hier.';
+
+  @override
+  String get monthlyFinal =>
+      'Diese Herausforderung ist vorbei, Ihr Ergebnis steht fest.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points Punkte',
+      one: '$points Punkt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Mehrspieler';
+
+  @override
+  String get multiplayerEveryone =>
+      'Jeder Spieler in einem Raum braucht Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Bis zu 4 Spieler in einem Raum';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Abwechselnd ziehen, direkte Duelle live spielen';
+
+  @override
+  String get multiplayerRooms => 'Bis zu 5 Räume gleichzeitig';
+
+  @override
+  String get multiplayerRoomsNote => 'Jeder mit eigenem Zeitlimit pro Zug';
+
+  @override
+  String get multiplayerRecords => 'Direkte Bilanzen';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Siege, Remis und Niederlagen gegen jeden Spieler';
+
+  @override
+  String get multiplayerNotNow => 'Jetzt nicht';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Der Mehrspielermodus ist gerade nicht verfügbar';
+
+  @override
+  String get multiplayerUnavailableNote =>
+      'Die Räume sind noch nicht geöffnet.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Alles andere im Spiel funktioniert wie gewohnt.';
+
+  @override
+  String get multiplayerPlaySolo => 'Allein spielen';
+
+  @override
+  String get onlineOffline => 'Sie sind offline';
+
+  @override
+  String get onlineOfflineNote =>
+      'Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Der Server wird gewartet. Versuchen Sie es später erneut.';
+
+  @override
+  String get onlineUpdate => 'Aktualisieren Sie das Spiel';
+
+  @override
+  String get onlineUpdateNote =>
+      'Für das Onlinespiel ist die neueste Version nötig.';
+
+  @override
+  String get onlineErrorNote =>
+      'Etwas ist schiefgelaufen. Versuchen Sie es erneut.';
+
+  @override
+  String get onlineNickname => 'Spitzname';
+
+  @override
+  String get onlineNicknameHint => '3 bis 16 Zeichen';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Verwenden Sie Buchstaben, Ziffern, Leerzeichen, Punkte, Binde- und Unterstriche.';
+
+  @override
+  String get onlineNicknameRefused =>
+      'Dieser Name kann nicht verwendet werden.';
+
+  @override
+  String get onlineNicknameTaken => 'Dieser Spitzname ist vergeben.';
+
+  @override
+  String get onlineNicknameFree => 'Dieser Spitzname ist frei.';
+
+  @override
+  String get onlineFlag => 'Flagge';
+
+  @override
+  String get onlineFlagPick => 'Flagge wählen';
+
+  @override
+  String get onlineFlagNote =>
+      'Die Flagge bestimmt nicht, welche Teams Sie trainieren können.';
+
+  @override
+  String get onlineProfileCreate => 'Profil erstellen';
+
+  @override
+  String get onlineProfileEdit => 'Profil bearbeiten';
+
+  @override
+  String get onlineProfileSave => 'Profil speichern';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Ohne E-Mail und Passwort. Das Profil bleibt auf diesem Gerät.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Andere Spieler erkennen Sie an Spitzname und Flagge. Für das Onlinespiel brauchen Sie beides.';
+
+  @override
+  String get onlineProfilePreview => 'So sehen Sie die anderen';
+
+  @override
+  String get onlineProfileMine => 'Mein Profil';
+
+  @override
+  String get onlineProfileOther => 'Spielerprofil';
+
+  @override
+  String get onlineProfileDelete => 'Profil löschen';
+
+  @override
+  String get onlineProfileDeleteNote => 'Entfernt alles vom Server';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Ihr Spitzname, Ihre Ergebnisse und Bilanzen werden endgültig gelöscht und Sie verlassen alle Räume. Ihre Karrieren auf diesem Gerät bleiben.';
+
+  @override
+  String get onlineDeletedPlayer => 'Gelöschter Spieler';
+
+  @override
+  String onlineSince(String date) {
+    return 'Spielt seit: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Gegner: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Bester Platz: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Niederlagen';
+
+  @override
+  String get onlineAgainstYou => 'Gegen Sie';
+
+  @override
+  String get onlineRecordsEmpty =>
+      'Sie haben noch gegen keinen anderen Spieler gespielt.';
+
+  @override
+  String get onlineBlock => 'Blockieren';
+
+  @override
+  String get onlineUnblock => 'Freigeben';
+
+  @override
+  String get onlineBlocked => 'Blockierte Spieler';
+
+  @override
+  String get onlineBlockedNote => 'Sie können Sie nicht einladen';
+
+  @override
+  String get onlineBlockedEmpty => 'Sie haben niemanden blockiert.';
+
+  @override
+  String get onlineReport => 'Melden';
+
+  @override
+  String get onlineReported => 'Danke, wir sehen uns das an.';
+
+  @override
+  String get onlineReportNickname => 'Beleidigender Spitzname';
+
+  @override
+  String get onlineReportDatabase => 'Beleidigende Datenbank';
+
+  @override
+  String get onlineReportBehaviour => 'Unfaires Spiel';
+
+  @override
+  String get onlineBoard => 'Bestenliste';
+
+  @override
+  String get onlineBoardMates => 'Meine Gegner';
+
+  @override
+  String get onlineBoardEmpty => 'Noch hat niemand ein Ergebnis.';
+
+  @override
+  String get onlineBoardTies =>
+      'Bei Punktgleichheit zählen weniger Spiele, dann das frühere Ergebnis.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Spieler: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours Std.';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes Min.';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klassisches Turnier';
+
+  @override
+  String get onlineRooms => 'Räume';
+
+  @override
+  String get onlineRoomsEmpty => 'Sie sind in keinem anderen Raum.';
+
+  @override
+  String get onlineRoomsFull => 'Sie sind bereits in 5 Räumen.';
+
+  @override
+  String get onlineRoomNew => 'Neuer Raum';
+
+  @override
+  String get onlineRoomCreate => 'Raum erstellen';
+
+  @override
+  String get onlineRoomCode => 'Raumcode';
+
+  @override
+  String get onlineRoomOver => 'Beendet';
+
+  @override
+  String get onlineEnterCode => 'Code eingeben';
+
+  @override
+  String get onlineJoin => 'Beitreten';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Komm in meinen Raum in FNM. Code: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Es gibt keinen Raum mit diesem Code.';
+
+  @override
+  String get onlineRoomFull => 'Der Raum ist voll.';
+
+  @override
+  String get onlineAlreadyStarted => 'Dieser Raum hat bereits begonnen.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Dieser Raum läuft mit einer anderen Spielversion.';
+
+  @override
+  String get onlineTeamTaken => 'Dieses Team hat ein anderer Spieler.';
+
+  @override
+  String get onlineNoPlayer => 'Es gibt keinen Spieler mit diesem Spitznamen.';
+
+  @override
+  String get onlineAlreadyIn => 'Dieser Spieler ist bereits im Raum.';
+
+  @override
+  String get onlineNoInvite => 'Diese Einladung ist nicht mehr gültig.';
+
+  @override
+  String get onlineYourTurn => 'Sie sind am Zug';
+
+  @override
+  String onlinePlaying(String player) {
+    return '$player ist am Zug';
+  }
+
+  @override
+  String get onlineSending => 'Ergebnis wird gesendet';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count von $size Spielern';
+  }
+
+  @override
+  String get onlineTeams => 'Teams';
+
+  @override
+  String get onlineTeamsOwn => 'Eigene Wahl';
+
+  @override
+  String get onlineTeamsRandom => 'Zufällig';
+
+  @override
+  String get onlineTurnLimit => 'Zeitlimit pro Zug';
+
+  @override
+  String get onlineNoLimit => 'Keines';
+
+  @override
+  String get onlineExpiry => 'Wenn die Zeit abläuft';
+
+  @override
+  String get onlineExpiryAssistant => 'Co-Trainer spielt';
+
+  @override
+  String get onlineExpiryForfeit => '0:3-Niederlage';
+
+  @override
+  String get onlineDatabase => 'Datenbank';
+
+  @override
+  String get onlineHost => 'Gastgeber';
+
+  @override
+  String get onlinePickTeam => 'Team wählen';
+
+  @override
+  String get onlineChoosing => 'Wählt ein Team';
+
+  @override
+  String get onlineInvite => 'Einladen';
+
+  @override
+  String get onlineInvitePlayer => 'Spieler einladen';
+
+  @override
+  String get onlineInvited => 'Einladung gesendet.';
+
+  @override
+  String get onlineDrawTeams => 'Zufallsteams für alle';
+
+  @override
+  String get onlineRedraw => 'Neu auslosen';
+
+  @override
+  String get onlineTeamsBack => 'Alle selbst wählen lassen';
+
+  @override
+  String get onlineReady => 'Ich bin bereit';
+
+  @override
+  String get onlineNotReady => 'Noch nicht bereit';
+
+  @override
+  String get onlineStart => 'Turnier starten';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Das Turnier kann beginnen, sobald alle bereit sind.';
+
+  @override
+  String get onlineEveryoneReady => 'Alle sind bereit.';
+
+  @override
+  String get onlineHostStarts => 'Alle sind bereit. Warten auf den Gastgeber.';
+
+  @override
+  String get onlineLeave => 'Raum verlassen';
+
+  @override
+  String get onlineLeaveBody =>
+      'Ihr Team übernimmt der Co-Trainer. Sie können nicht zurückkehren.';
+
+  @override
+  String get onlineManagers => 'Trainer';
+
+  @override
+  String get onlineOut => 'Ausgeschieden';
+
+  @override
+  String get onlineLastMatches => 'Letzte Spiele';
+
+  @override
+  String get onlineByAssistant => 'vom Co-Trainer gespielt';
+
+  @override
+  String get onlineByForfeit => 'Zeit abgelaufen';
+
+  @override
+  String get onlineInvites => 'Einladungen';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Einladungen: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Keine Einladungen.';
+
+  @override
+  String get onlineInvitesWaiting => 'Warten auf Sie';
+
+  @override
+  String get onlineInvitesSent => 'Gesendet';
+
+  @override
+  String get onlineInvitation => 'Einladung';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player lädt Sie ein';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Noch gültig: $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player hat noch nicht geantwortet';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Raum betreten';
+
+  @override
+  String get onlineWhoPlays => 'Wer spielt';
+
+  @override
+  String get livePlay => 'Live spielen';
+
+  @override
+  String liveOffer(String player) {
+    return 'Ihr nächstes Spiel ist gegen $player. Sie können es live gegeneinander spielen.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player wartet auf das Live-Spiel';
+  }
+
+  @override
+  String get liveUnderWay => 'Live-Spiel läuft';
+
+  @override
+  String get liveBack => 'Zurück';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Warten auf $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Das Spiel beginnt, sobald Sie beide hier sind.';
+
+  @override
+  String get liveGone => 'Dieses Spiel ist bereits entschieden.';
+
+  @override
+  String get liveReconnecting => 'Verbindung zum Spiel wird hergestellt';
+
+  @override
+  String get liveLeave => 'Spiel verlassen';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player hat die Verbindung verloren. Das Spiel geht nach einer Weile trotzdem weiter.';
+  }
+
+  @override
+  String get livePauseMine => 'Ihre Pause';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player hat eine Pause';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Auch Sie können jetzt Aufstellung und Taktik ändern. Es kostet Sie keine Pause.';
+
+  @override
+  String get livePauses => 'Ihre übrigen Pausen';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Übrige Pausen: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pausen im Live-Spiel';
+
+  @override
+  String get liveKnock => 'Verletzung oder Rote Karte';
+
+  @override
+  String get liveGoesOn => 'Danach geht das Spiel von selbst weiter';
+
+  @override
+  String get liveNameTakers => 'Elfmeterschützen wählen';
+
+  @override
+  String get liveDone => 'Fertig, weiterspielen';
+
+  @override
+  String get studioTabPress => 'Presse';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Pressesprecher';
+
+  @override
+  String get studioTicketSeatPress => 'Erste Reihe';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 Räume für die Pressekonferenz · Raum je nach Jahreszeit · Weihnachten und Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Hier sprechen Sie mit der Presse. Wählen Sie einen Raum oder überlassen Sie ihn der Jahreszeit. Mit dem Trainer-Paket sitzen Sie selbst am Tisch.';
+
+  @override
+  String get studioPressClassic => 'Klassisches Podium';
+
+  @override
+  String get studioPressBySeason => 'Nach Jahreszeit';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Der Raum folgt dem heutigen Datum: Frühling, Sommer, Herbst, Winter, Halloween, Weihnachten und Neujahr.';
+
+  @override
+  String get studioPressRooms => 'Räume';
+
+  @override
+  String get studioPressSeasons => 'Jahreszeiten';
+
+  @override
+  String get studioPressOccasions => 'Anlässe';
+
+  @override
+  String get studioPressWall => 'Pressewand';
+
+  @override
+  String get studioPressPitchside => 'Am Spielfeld';
+
+  @override
+  String get studioPressHall => 'Verbandssaal';
+
+  @override
+  String get studioPressTvStudio => 'TV-Studio';
+
+  @override
+  String get studioPressSpring => 'Frühling';
+
+  @override
+  String get studioPressSummer => 'Sommer';
+
+  @override
+  String get studioPressAutumn => 'Herbst';
+
+  @override
+  String get studioPressWinter => 'Winter';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Weihnachten';
+
+  @override
+  String get studioPressNewYear => 'Neujahr';
+
+  @override
+  String get campaignCentenaryTitle => 'Hundert Jahre';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, hundert Jahre nach der ersten Weltmeisterschaft, für einen Zyklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930 richtete Uruguay die erste Weltmeisterschaft aus und gewann sie. Hundert Jahre später sind Spanien, Portugal und Marokko Gastgeber, und niemand schenkt Uruguay einen Platz: Sie müssen sich qualifizieren. Gelingt es, findet Ihr erstes Endrundenspiel zu Hause statt, in Montevideo. Drei Millionen Menschen, eine stolze alte Geschichte und ein Sommer, um das nächste Kapitel zu schreiben.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Das Viertelfinale der Jubiläums-Weltmeisterschaft erreichen';
+
+  @override
+  String get campaignStars1Centenary => 'Viertelfinale erreichen';
+
+  @override
+  String get campaignStars2Centenary => 'Finale erreichen';
+
+  @override
+  String get campaignStars3Centenary => 'Die Weltmeisterschaft gewinnen';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'In Montevideo wird man davon in einem Atemzug mit 1930 erzählen. Hundert Jahre hat man auf ein neues Kapitel gewartet.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Das Jubiläum verging ohne Fest. In Montevideo erzählt man weiter von 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Stars des Fürstentums';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco nimmt mit sechs Stars des örtlichen Klubs Andorras Platz in Europa ein, für fünf Zyklen';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Zwei Quadratkilometer zwischen Alpen und Meer, ein berühmter Hafen und ein großer Klub, aber nie ein Platz im europäischen Fußball. Jetzt übernimmt Monaco den Platz Andorras und startet auf Rang 100. Der Klub hat seinen Teil getan: Sechs seiner Stars haben den monegassischen Pass angenommen und tragen Rot und Weiß. Der Rest des Kaders sind Einheimische etwa auf dem Niveau Luxemburgs. Das ergibt eine durchschnittliche Mannschaft mit ein paar Stars, und die Stars bleiben nicht ewig jung. Fünf Zyklen, um eine Europameisterschaft zu erreichen, dann eine Weltmeisterschaft, und eine davon zu gewinnen.';
+
+  @override
+  String get campaignMonacoGoal => 'Für eine Europameisterschaft qualifizieren';
+
+  @override
+  String get campaignStars1Monaco =>
+      'Für eine Europameisterschaft qualifizieren';
+
+  @override
+  String get campaignStars2Monaco => 'Für eine Weltmeisterschaft qualifizieren';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Die Europameisterschaft oder die Weltmeisterschaft gewinnen';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Die Jachten im Hafen ließen die ganze Nacht ihre Hörner ertönen. Der kleinste Gast am Tisch ist zum Abendessen geblieben.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Die Stars sind zu ihrem Klub zurückgekehrt, und der Hafen ist still. Der Felsen steht noch und wartet auf den Nächsten.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Nur aus der Heimat';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brasilien, nur mit Spielern aus der brasilianischen Liga, für zwei Zyklen';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Der Verband hat genug von einer Nationalmannschaft, die sich am Flughafen trifft. Ab heute darf nur noch das gelbe Trikot tragen, wer in Brasilien spielt. Die großen Namen in Europa sind draußen, es sei denn, sie kehren heim, und an ihrer Stelle stehen Männer, von denen die Welt nie gehört hat. Achten Sie auch auf die Transfers: Wer im Ausland unterschreibt, fällt aus Ihrem Kader. Zwei Zyklen, um zu zeigen, dass die heimische Liga reicht.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Ein WM-Halbfinale erreichen';
+
+  @override
+  String get campaignStars1HomeOnly => 'Ein WM-Halbfinale erreichen';
+
+  @override
+  String get campaignStars2HomeOnly => 'Die Weltmeisterschaft gewinnen';
+
+  @override
+  String get campaignStars3HomeOnly => 'Und den Südamerika-Pokal gewinnen';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Nach den Spielern in Europa fragt niemand mehr. Die heimische Liga hat gereicht.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Der Verband hat die Regel still gestrichen, und in Europa klingeln wieder die Telefone.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Regel: Nur Spieler von Klubs im eigenen Land dürfen nominiert werden, von Ihnen oder von allen, die für Sie auswählen. Wer im Ausland unterschreibt, fällt heraus, und wer heimkehrt, ist wieder spielberechtigt.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Nur heimische Liga: Ein Spieler eines ausländischen Klubs kann nicht nominiert werden. Kehrt er heim, ist er wieder spielberechtigt.';
+
+  @override
+  String get onlineBackupTitle => 'Sicherungscode';
+
+  @override
+  String get onlineBackupNote => 'Bringt Ihr Profil auf ein neues Gerät';
+
+  @override
+  String get onlineBackupWhy =>
+      'Notieren Sie diesen Code. Wenn Sie Ihr Gerät verlieren, bringt er Spitznamen, Räume und Bilanzen zurück.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Zeigen Sie ihn niemandem. Wer den Code hat, kann Ihr Profil übernehmen.';
+
+  @override
+  String get onlineBackupCopy => 'Code kopieren';
+
+  @override
+  String get onlineBackupCopied => 'Code kopiert';
+
+  @override
+  String get onlineBackupNew => 'Neuen Code erstellen';
+
+  @override
+  String get onlineBackupNewBody => 'Der alte Code gilt dann nicht mehr.';
+
+  @override
+  String get onlineBackupHave => 'Ich habe schon ein Profil';
+
+  @override
+  String get onlineBackupRestore => 'Profil wiederherstellen';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Geben Sie den Sicherungscode von Ihrem alten Gerät ein. Das Profil funktioniert danach nur noch auf diesem Gerät.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Dieser Code gilt nicht. Prüfen Sie ihn und versuchen Sie es erneut.';
 
   @override
   String get settingsFullscreenTitle => 'Vollbild';

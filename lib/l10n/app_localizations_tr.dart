@@ -3470,7 +3470,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Reklam yok, mikro ödeme yok, abonelik yok. Tek ödeme, güncellemeler dahil.';
+      'Reklam yok, abonelik yok. Tek ödeme, güncellemeler dahil.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9381,25 +9381,25 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Tam bir dönem (elemeler, kıta şampiyonan ve Dünya Şampiyonası) iki kayıtta, dünyadaki her ülke, hiçbir şey kısıtlanmadan. Sınırsız dönemler ve sınırsız kayıtlar tek seferlik bir ödemeyle gelir, güncellemeler dahil.';
+      'Tam bir dönem (elemeler, kıta şampiyonan ve Dünya Şampiyonası) iki kayıtta, dünyadaki her ülke, hiçbir şey kısıtlanmadan. Sınırsız dönemler ve sınırsız kayıtlar tek seferlik bir ödemeyle gelir, güncellemeler dahil. Aynı ödeme tüm kampanyaları, tüm klasik turnuvaları ve çok oyunculu modu da açar.';
 
   @override
   String get settingsUnlockedTitle => 'Kilidi açıldı';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Sınırsız dönemler, sınırsız kayıtlar, güncellemeler dahil. Teşekkürler.';
+      'Sınırsız dönemler, sınırsız kayıtlar, tüm kampanyalar, tüm klasik turnuvalar, çok oyunculu mod, güncellemeler dahil. Teşekkürler.';
 
   @override
   String get settingsFromDeveloperTitle => 'Geliştiriciden';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam ya da mikro ödeme olmayacak. Oyunu beğeniyorsan lütfen tam sürümü almayı düşün. Güncellemelerin gelmesini sağlayan bu.';
+      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam olmayacak. Oyunu beğeniyorsan lütfen tam sürümü almayı düşün. Güncellemelerin gelmesini sağlayan bu.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam ya da mikro ödeme olmayacak. Tam sürümü aldığın için teşekkürler. Güncellemelerin gelmesini sağlayan bu.';
+      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam olmayacak. Tam sürümü aldığın için teşekkürler. Güncellemelerin gelmesini sağlayan bu.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17224,6 +17224,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pitchCalloutRedCard => 'KIRMIZI KART';
 
   @override
+  String get pitchCalloutHandball => 'ELLE OYNAMA';
+
+  @override
   String get pitchVarCheckingGoal => 'Gol inceleniyor';
 
   @override
@@ -17243,6 +17246,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pitchVarRedToYellow => 'Kırmızı iptal: sarı kart';
+
+  @override
+  String get pitchVarRedCancelled => 'İkinci sarı iptal';
 
   @override
   String get pitchVarYellowToRed => 'Sarı kart kırmızıya çevrildi';
@@ -17293,6 +17299,15 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Hakem monitöre gidiyor ve sarıyı kırmızıya çeviriyor!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Hakem monitöre gidiyor ve ikinci sarıyı iptal ediyor. Kırmızı yok!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player için büyük şans! İkinci sarı iptal edildi, oyuna devam ediyor.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -19910,6 +19925,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Ücretsiz dönemden sonraki her kariyer dönemi, teknik direktörlüğe devam etmek istediğin sürece.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Çok oyunculu: bir odada en fazla 4 teknik direktör, sırayla, aynı anda en fazla 5 odada. Odadaki herkesin Unlimited sahibi olması gerekir.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -24971,6 +24990,807 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'En büyük düşüş';
+
+  @override
+  String get monthlyTitle => 'Ayın meydan okuması';
+
+  @override
+  String get monthlyListTitle => 'Aylık meydan okumalar';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days gün kaldı',
+      one: 'Son gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Ay sona erdi';
+
+  @override
+  String get monthlyDoubleCrown => 'Çifte Taç';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Kıta şampiyonasını ve Dünya Şampiyonası\'nı olabildiğince erken kazan.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '$cycles döngünün tamamında görevde kal. Galibiyetler ve şampiyona başarıları puan getirir.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year yılında kazanıldı';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'sıradaki $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Hız puanları';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Döngü $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Bir galibiyet $points puan değerindedir. Bir şampiyonaya katılmak ve ilerlemek daha fazlasını ekler.';
+  }
+
+  @override
+  String get monthlyOffline => 'Çevrimdışı oynanabilir';
+
+  @override
+  String get monthlyStart => 'Meydan okumayı başlat';
+
+  @override
+  String get monthlyContinue => 'Meydan okumaya devam et';
+
+  @override
+  String get monthlyPlayed => 'Meydan okumaların';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Oynadığın meydan okumalar burada kalıcı olarak durur.';
+
+  @override
+  String get monthlyFinal => 'Bu meydan okuma bitti ve sonucun kesinleşti.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puan',
+      one: '$points puan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Çok oyunculu';
+
+  @override
+  String get multiplayerEveryone =>
+      'Odadaki her oyuncunun Unlimited sahibi olması gerekir.';
+
+  @override
+  String get multiplayerPlayers => 'Bir odada en fazla 4 oyuncu';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Sırayla oynayın, birbirinizle canlı karşılaşın';
+
+  @override
+  String get multiplayerRooms => 'Aynı anda en fazla 5 oda';
+
+  @override
+  String get multiplayerRoomsNote => 'Her birinin kendi hamle süresi var';
+
+  @override
+  String get multiplayerRecords => 'İkili karneler';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Her oyuncuya karşı galibiyet, beraberlik ve mağlubiyet';
+
+  @override
+  String get multiplayerNotNow => 'Şimdi değil';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Çok oyunculu mod şu anda kullanılamıyor';
+
+  @override
+  String get multiplayerUnavailableNote => 'Odalar henüz açılmadı.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Oyundaki diğer her şey her zamanki gibi çalışıyor.';
+
+  @override
+  String get multiplayerPlaySolo => 'Tek başına oyna';
+
+  @override
+  String get onlineOffline => 'Çevrimdışısın';
+
+  @override
+  String get onlineOfflineNote =>
+      'İnternet bağlantını kontrol edip tekrar dene.';
+
+  @override
+  String get onlineMaintenanceNote => 'Sunucu bakımda. Daha sonra tekrar dene.';
+
+  @override
+  String get onlineUpdate => 'Oyunu güncelle';
+
+  @override
+  String get onlineUpdateNote => 'Çevrimiçi oynamak için en son sürüm gerekir.';
+
+  @override
+  String get onlineErrorNote => 'Bir şeyler ters gitti. Tekrar dene.';
+
+  @override
+  String get onlineNickname => 'Takma ad';
+
+  @override
+  String get onlineNicknameHint => '3 ila 16 karakter';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.';
+
+  @override
+  String get onlineNicknameRefused => 'Bu ad kullanılamaz.';
+
+  @override
+  String get onlineNicknameTaken => 'Bu takma ad alınmış.';
+
+  @override
+  String get onlineNicknameFree => 'Bu takma ad boşta.';
+
+  @override
+  String get onlineFlag => 'Bayrak';
+
+  @override
+  String get onlineFlagPick => 'Bayrak seç';
+
+  @override
+  String get onlineFlagNote =>
+      'Bayrak, hangi takımları yönetebileceğini belirlemez.';
+
+  @override
+  String get onlineProfileCreate => 'Profil oluştur';
+
+  @override
+  String get onlineProfileEdit => 'Profili düzenle';
+
+  @override
+  String get onlineProfileSave => 'Profili kaydet';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'E-posta ve şifre yok. Profil bu cihazda kalır.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Diğer oyuncular seni takma adın ve bayrağınla tanır. Çevrimiçi oynamak için bunlar gerekir.';
+
+  @override
+  String get onlineProfilePreview => 'Diğerleri seni böyle görür';
+
+  @override
+  String get onlineProfileMine => 'Profilim';
+
+  @override
+  String get onlineProfileOther => 'Oyuncu profili';
+
+  @override
+  String get onlineProfileDelete => 'Profili sil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Sunucudaki her şeyi kaldırır';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Takma adın, sonuçların ve karnelerin kalıcı olarak silinir ve tüm odalardan çıkarsın. Bu cihazdaki kariyerlerin kalır.';
+
+  @override
+  String get onlineDeletedPlayer => 'Silinmiş oyuncu';
+
+  @override
+  String onlineSince(String date) {
+    return 'Başlangıç: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Rakipler: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'En iyi sıra: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Yenilgiler';
+
+  @override
+  String get onlineAgainstYou => 'Sana karşı';
+
+  @override
+  String get onlineRecordsEmpty => 'Henüz başka bir oyuncuyla oynamadın.';
+
+  @override
+  String get onlineBlock => 'Engelle';
+
+  @override
+  String get onlineUnblock => 'Engeli kaldır';
+
+  @override
+  String get onlineBlocked => 'Engellenen oyuncular';
+
+  @override
+  String get onlineBlockedNote => 'Seni davet edemezler';
+
+  @override
+  String get onlineBlockedEmpty => 'Kimseyi engellemedin.';
+
+  @override
+  String get onlineReport => 'Bildir';
+
+  @override
+  String get onlineReported => 'Teşekkürler, inceleyeceğiz.';
+
+  @override
+  String get onlineReportNickname => 'Saldırgan takma ad';
+
+  @override
+  String get onlineReportDatabase => 'Saldırgan veritabanı';
+
+  @override
+  String get onlineReportBehaviour => 'Haksız oyun';
+
+  @override
+  String get onlineBoard => 'Sıralama';
+
+  @override
+  String get onlineBoardMates => 'Rakiplerim';
+
+  @override
+  String get onlineBoardEmpty => 'Henüz kimsenin sonucu yok.';
+
+  @override
+  String get onlineBoardTies =>
+      'Puan eşitliğinde daha az maç, ardından daha erken sonuç öne geçer.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Oyuncular: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes dk';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasik Turnuva';
+
+  @override
+  String get onlineRooms => 'Odalar';
+
+  @override
+  String get onlineRoomsEmpty => 'Başka bir odada değilsin.';
+
+  @override
+  String get onlineRoomsFull => 'Zaten 5 odadasın.';
+
+  @override
+  String get onlineRoomNew => 'Yeni oda';
+
+  @override
+  String get onlineRoomCreate => 'Oda oluştur';
+
+  @override
+  String get onlineRoomCode => 'Oda kodu';
+
+  @override
+  String get onlineRoomOver => 'Bitti';
+
+  @override
+  String get onlineEnterCode => 'Kod gir';
+
+  @override
+  String get onlineJoin => 'Katıl';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'FNM’de odama katıl. Kod: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Bu koda sahip bir oda yok.';
+
+  @override
+  String get onlineRoomFull => 'Oda dolu.';
+
+  @override
+  String get onlineAlreadyStarted => 'Bu oda çoktan başladı.';
+
+  @override
+  String get onlineRoomOlder => 'Bu oda oyunun başka bir sürümünü kullanıyor.';
+
+  @override
+  String get onlineTeamTaken => 'Bu takım başka bir oyuncuda.';
+
+  @override
+  String get onlineNoPlayer => 'Bu takma ada sahip bir oyuncu yok.';
+
+  @override
+  String get onlineAlreadyIn => 'Bu oyuncu zaten odada.';
+
+  @override
+  String get onlineNoInvite => 'Bu davet artık geçerli değil.';
+
+  @override
+  String get onlineYourTurn => 'Sıra sende';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Sıra: $player';
+  }
+
+  @override
+  String get onlineSending => 'Sonuç gönderiliyor';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count / $size oyuncu';
+  }
+
+  @override
+  String get onlineTeams => 'Takımlar';
+
+  @override
+  String get onlineTeamsOwn => 'Kendi seçimi';
+
+  @override
+  String get onlineTeamsRandom => 'Rastgele';
+
+  @override
+  String get onlineTurnLimit => 'Tur süresi';
+
+  @override
+  String get onlineNoLimit => 'Sınırsız';
+
+  @override
+  String get onlineExpiry => 'Süre dolunca';
+
+  @override
+  String get onlineExpiryAssistant => 'Yardımcı oynar';
+
+  @override
+  String get onlineExpiryForfeit => '0-3 yenilgi';
+
+  @override
+  String get onlineDatabase => 'Veritabanı';
+
+  @override
+  String get onlineHost => 'Kurucu';
+
+  @override
+  String get onlinePickTeam => 'Bir takım seç';
+
+  @override
+  String get onlineChoosing => 'Takım seçiyor';
+
+  @override
+  String get onlineInvite => 'Davet et';
+
+  @override
+  String get onlineInvitePlayer => 'Oyuncu davet et';
+
+  @override
+  String get onlineInvited => 'Davet gönderildi.';
+
+  @override
+  String get onlineDrawTeams => 'Herkese rastgele takım';
+
+  @override
+  String get onlineRedraw => 'Yeniden çek';
+
+  @override
+  String get onlineTeamsBack => 'Herkes kendisi seçsin';
+
+  @override
+  String get onlineReady => 'Hazırım';
+
+  @override
+  String get onlineNotReady => 'Henüz değil';
+
+  @override
+  String get onlineStart => 'Turnuvayı başlat';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Turnuva, herkes hazır olunca başlayabilir.';
+
+  @override
+  String get onlineEveryoneReady => 'Herkes hazır.';
+
+  @override
+  String get onlineHostStarts => 'Herkes hazır. Kurucu bekleniyor.';
+
+  @override
+  String get onlineLeave => 'Odadan ayrıl';
+
+  @override
+  String get onlineLeaveBody => 'Takımını yardımcı devralır. Geri dönemezsin.';
+
+  @override
+  String get onlineManagers => 'Teknik direktörler';
+
+  @override
+  String get onlineOut => 'Elendi';
+
+  @override
+  String get onlineLastMatches => 'Son maçlar';
+
+  @override
+  String get onlineByAssistant => 'yardımcı oynadı';
+
+  @override
+  String get onlineByForfeit => 'süre doldu';
+
+  @override
+  String get onlineInvites => 'Davetler';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Davetler: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Davet yok.';
+
+  @override
+  String get onlineInvitesWaiting => 'Seni bekleyenler';
+
+  @override
+  String get onlineInvitesSent => 'Gönderilenler';
+
+  @override
+  String get onlineInvitation => 'Davet';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player seni davet ediyor';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Kalan geçerlilik: $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player henüz yanıt vermedi';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Odaya gir';
+
+  @override
+  String get onlineWhoPlays => 'Kimler oynuyor';
+
+  @override
+  String get livePlay => 'Canlı oyna';
+
+  @override
+  String liveOffer(String player) {
+    return 'Sıradaki maçın $player ile. Maçı birlikte canlı oynayabilirsiniz.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player canlı maç için seni bekliyor';
+  }
+
+  @override
+  String get liveUnderWay => 'Canlı maç sürüyor';
+
+  @override
+  String get liveBack => 'Geri dön';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Bekleniyor: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'İkiniz de burada olunca maç başlar.';
+
+  @override
+  String get liveGone => 'Bu maçın sonucu zaten belli.';
+
+  @override
+  String get liveReconnecting => 'Maça bağlanılıyor';
+
+  @override
+  String get liveLeave => 'Maçtan ayrıl';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player bağlantısını kaybetti. Maç yine de birazdan devam edecek.';
+  }
+
+  @override
+  String get livePauseMine => 'Senin molan';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player mola aldı';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Sen de şimdi kadronu ve taktiğini değiştirebilirsin. Molandan düşmez.';
+
+  @override
+  String get livePauses => 'Kalan molaların';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Kalan mola: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Canlı maçta mola';
+
+  @override
+  String get liveKnock => 'Sakatlık veya kırmızı kart';
+
+  @override
+  String get liveGoesOn => 'Sonra maç kendiliğinden devam eder';
+
+  @override
+  String get liveNameTakers => 'Penaltıcıları seç';
+
+  @override
+  String get liveDone => 'Tamam, devam et';
+
+  @override
+  String get studioTabPress => 'Basın';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Sözcü';
+
+  @override
+  String get studioTicketSeatPress => 'Ön sıra';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 basın toplantısı salonu · Mevsime göre salon · Noel ve Cadılar Bayramı';
+
+  @override
+  String get studioPressBlurb =>
+      'Basınla burada buluşursun. Bir salon seç ya da seçimi mevsime bırak. Teknik Direktör paketiyle masada sen oturursun.';
+
+  @override
+  String get studioPressClassic => 'Klasik kürsü';
+
+  @override
+  String get studioPressBySeason => 'Mevsime göre';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Salon bugünün tarihini izler: ilkbahar, yaz, sonbahar, kış, Cadılar Bayramı, Noel ve Yeni Yıl.';
+
+  @override
+  String get studioPressRooms => 'Salonlar';
+
+  @override
+  String get studioPressSeasons => 'Mevsimler';
+
+  @override
+  String get studioPressOccasions => 'Özel günler';
+
+  @override
+  String get studioPressWall => 'Basın duvarı';
+
+  @override
+  String get studioPressPitchside => 'Saha kenarı';
+
+  @override
+  String get studioPressHall => 'Federasyon salonu';
+
+  @override
+  String get studioPressTvStudio => 'TV stüdyosu';
+
+  @override
+  String get studioPressSpring => 'İlkbahar';
+
+  @override
+  String get studioPressSummer => 'Yaz';
+
+  @override
+  String get studioPressAutumn => 'Sonbahar';
+
+  @override
+  String get studioPressWinter => 'Kış';
+
+  @override
+  String get studioPressHalloween => 'Cadılar Bayramı';
+
+  @override
+  String get studioPressChristmas => 'Noel';
+
+  @override
+  String get studioPressNewYear => 'Yeni Yıl';
+
+  @override
+  String get campaignCentenaryTitle => 'Yüzüncü Yıl';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'İlk Dünya Şampiyonası\'ndan yüz yıl sonra Uruguay, bir dönem boyunca';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Uruguay 1930\'da ilk Dünya Şampiyonası\'na ev sahipliği yaptı ve kazandı. Yüz yıl sonra turnuvanın ev sahipleri İspanya, Portekiz ve Fas; Uruguay\'a da kimse yer hediye etmiyor: elemeleri geçmen gerek. Başarırsan finallerdeki ilk maçını evinde, Montevideo\'da oynarsın. Üç milyon insan, gururlu eski bir hikâye ve sonraki bölümünü yazmak için tek bir yaz.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Yüzüncü yıl Dünya Şampiyonası\'nda çeyrek finale çık';
+
+  @override
+  String get campaignStars1Centenary => 'Çeyrek finale çık';
+
+  @override
+  String get campaignStars2Centenary => 'Finale çık';
+
+  @override
+  String get campaignStars3Centenary => 'Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Montevideo\'da bunu 1930\'un yanında anlatacaklar. Yeni bir bölüm için yüz yıl uzun bir bekleyişti.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Yüzüncü yıl kutlamasız geçti. Montevideo\'da hâlâ 1930 anlatılıyor.';
+
+  @override
+  String get campaignMonacoTitle => 'Prensliğin Yıldızları';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako, yerel kulübün altı yıldızıyla beş dönem boyunca Avrupa\'da Andorra\'nın yerini alıyor';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Alpler ile deniz arasında iki kilometrekare, ünlü bir liman ve büyük bir kulüp, ama Avrupa futbolunda hiç yer yok. Şimdi Monako, Andorra\'nın yerini alıyor ve 100. sıradan başlıyor. Kulüp üzerine düşeni yaptı: altı yıldızı Monako pasaportu aldı ve kırmızı beyazı giyiyor. Kadronun geri kalanı aşağı yukarı Lüksemburg düzeyinde yerel oyuncular. Ortaya birkaç yıldızı olan ortalama bir takım çıkıyor ve yıldızlar sonsuza dek genç kalmayacak. Bir Avrupa Şampiyonası\'na, sonra bir Dünya Şampiyonası\'na katılmak ve birini kazanmak için beş dönem.';
+
+  @override
+  String get campaignMonacoGoal =>
+      'Bir Avrupa Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars1Monaco =>
+      'Bir Avrupa Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars2Monaco =>
+      'Bir Dünya Şampiyonası\'na katılma hakkı kazan';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Avrupa Şampiyonası\'nı ya da Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Limandaki yatlar bütün gece korna çaldı. Masanın en küçük konuğu akşam yemeğine kaldı.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Yıldızlar kulüplerine döndü, liman sessizliğe büründü. Kaya hâlâ orada, sıradakini bekliyor.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Sadece Yurttan';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brezilya, iki dönem boyunca yalnızca Brezilya ligindeki oyuncularla';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Federasyon havaalanında buluşan milli takımdan bıktı. Bugünden itibaren sarı formayı yalnızca Brezilya\'da oynayanlar giyebilir. Avrupa\'daki ünlü isimler yurda dönmedikçe dışarıda ve yerlerinde dünyanın hiç duymadığı adamlar var. Transferleri de izle: yurt dışına imza atan kadrondan çıkar. Yurttaki ligin yettiğini göstermek için iki dönem.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Bir Dünya Şampiyonası\'nda yarı finale çık';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Bir Dünya Şampiyonası\'nda yarı finale çık';
+
+  @override
+  String get campaignStars2HomeOnly => 'Dünya Şampiyonası\'nı kazan';
+
+  @override
+  String get campaignStars3HomeOnly => 'Ve Güney Amerika Kupası\'nı kazan';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Artık kimse Avrupa\'dakileri sormuyor. Yurttaki lig yetti.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Federasyon kuralı sessizce kaldırdı ve Avrupa\'da telefonlar yine çalıyor.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Kural: ister sen seç ister senin yerine başkası, yalnızca kendi ülkesindeki kulüplerde oynayanlar seçilebilir. Yurt dışına imza atan dışarıda kalır, yurda dönen yeniden seçilebilir.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Yalnızca yerel lig: yabancı bir kulübün oyuncusu davet edilemez. Yurda dönerse yeniden davet edilebilir.';
+
+  @override
+  String get onlineBackupTitle => 'Yedek kod';
+
+  @override
+  String get onlineBackupNote => 'Profilinizi yeni bir cihaza taşır';
+
+  @override
+  String get onlineBackupWhy =>
+      'Bu kodu bir yere yazın. Cihazınızı kaybederseniz takma adınızı, odalarınızı ve sonuçlarınızı geri getirir.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Kimseye göstermeyin. Koda sahip olan profilinizi alabilir.';
+
+  @override
+  String get onlineBackupCopy => 'Kodu kopyala';
+
+  @override
+  String get onlineBackupCopied => 'Kod kopyalandı';
+
+  @override
+  String get onlineBackupNew => 'Yeni kod oluştur';
+
+  @override
+  String get onlineBackupNewBody => 'Eski kod artık çalışmayacak.';
+
+  @override
+  String get onlineBackupHave => 'Zaten bir profilim var';
+
+  @override
+  String get onlineBackupRestore => 'Profili geri yükle';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Eski cihazınızdaki yedek kodu girin. Profil bundan sonra yalnızca bu cihazda çalışır.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Bu kod çalışmıyor. Kontrol edip yeniden deneyin.';
 
   @override
   String get settingsFullscreenTitle => 'Tam ekran';

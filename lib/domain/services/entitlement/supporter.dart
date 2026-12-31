@@ -10,8 +10,9 @@ import 'package:fnm/core/config/testing_flags.dart';
 /// player who already owns Unlimited may buy to chip in. Each is bought on
 /// its own, unlocks one Studio tab and carries its own badge.
 ///
-/// Only three are sold: [SupporterPack.broadcast], [SupporterPack.cards] and
-/// [SupporterPack.manager] (owner, 2026-12). The others are retired
+/// Four are sold: [SupporterPack.broadcast], [SupporterPack.cards],
+/// [SupporterPack.manager] (owner, 2026-12) and, from 1.3,
+/// [SupporterPack.press]. The others are retired
 /// ([SupporterPack.retired]):
 ///
 ///  * [SupporterPack.kits]: the kit designer is now part of the game, free
@@ -66,7 +67,12 @@ enum SupporterPack {
   /// his signature (drawn or typed), on the card and on shared images.
   /// EUR 0.99. It replaces the retired [kits] on sale with an id of its own
   /// (`...pack.manager`); the kits id is never reused.
-  manager(99);
+  manager(99),
+
+  /// The rooms the press conference is held in: serious ones, the seasons
+  /// and a few occasions, with the manager himself at the desk for whoever
+  /// owns [manager] too. EUR 0.99, from 1.3.
+  press(99);
 
   const SupporterPack(this.euroCents);
 
@@ -91,7 +97,7 @@ enum SupporterPack {
   static const Set<SupporterPack> retired = {supporter, themes, kits};
 
   /// The packs still sold, in the order the Studio lists them: broadcast,
-  /// cards, manager.
+  /// cards, manager, press.
   static final List<SupporterPack> sold = List.unmodifiable([
     for (final p in values)
       if (p.onSale) p,
@@ -198,7 +204,10 @@ enum SupporterPerk {
   /// The manager's face beyond its first options: hair styles and colours,
   /// brows, eyes, nose, mouth, beard, glasses and marks. Every skin tone is
   /// free for everyone (see `ManagerFace`).
-  managerFaces(SupporterPack.manager);
+  managerFaces(SupporterPack.manager),
+
+  /// Every press conference room beyond the game's own stage.
+  pressRooms(SupporterPack.press);
 
   const SupporterPerk(this.pack);
 
@@ -269,6 +278,7 @@ class SupporterPerks {
   bool get managerFrames => allows(SupporterPerk.managerFrames);
   bool get managerSignature => allows(SupporterPerk.managerSignature);
   bool get managerFaces => allows(SupporterPerk.managerFaces);
+  bool get pressRooms => allows(SupporterPerk.pressRooms);
 
   /// The card looks unlocked: both with the cards pack.
   Set<CardLook> get cardLooks =>
@@ -306,17 +316,28 @@ final Provider<bool> supporterPackTestTogglesProvider = Provider<bool>(
 final StateProvider<List<SupporterPack>> supporterTestPacksProvider =
     StateProvider<List<SupporterPack>>((ref) => const <SupporterPack>[]);
 
+/// Whether the Press Pack is given to everyone for now; see
+/// [kPressPackUnlocked]. A provider only so tests can try both.
+final Provider<bool> pressPackUnlockedProvider = Provider<bool>(
+  (ref) => kPressPackUnlocked,
+);
+
 /// The packs owned, in the order they were obtained (the last is the
 /// newest). While the test switches are on they alone decide; otherwise the
-/// store does.
+/// store does, and [pressPackUnlockedProvider] adds the Press Pack as the
+/// oldest, so a bought pack's badge still comes first.
 final Provider<List<SupporterPack>> supporterOwnedPacksProvider =
     Provider<List<SupporterPack>>((ref) {
       if (ref.watch(supporterPackTestTogglesProvider)) {
         return List.unmodifiable(ref.watch(supporterTestPacksProvider));
       }
-      return List.unmodifiable(
-        packsFromOwned(ref.watch(supporterOwnedProductsProvider)),
-      );
+      final bought = packsFromOwned(ref.watch(supporterOwnedProductsProvider));
+      return List.unmodifiable([
+        if (ref.watch(pressPackUnlockedProvider) &&
+            !bought.contains(SupporterPack.press))
+          SupporterPack.press,
+        ...bought,
+      ]);
     });
 
 /// What the owned packs unlock. The one gate every Studio tab reads.
@@ -332,11 +353,22 @@ final StateProvider<SupporterPack?> supporterBadgeChoiceProvider =
 
 /// The one badge shown beside the manager's name and on shared cards: the
 /// picked one while it is owned, else the pack obtained most recently; null
-/// when nothing is owned.
+/// when nothing is bought.
 final Provider<SupporterPack?> supporterBadgeProvider =
     Provider<SupporterPack?>((ref) {
       final owned = ref.watch(supporterOwnedPacksProvider);
       if (owned.isEmpty) return null;
       final chosen = ref.watch(supporterBadgeChoiceProvider);
-      return chosen != null && owned.contains(chosen) ? chosen : owned.last;
+      if (chosen != null && owned.contains(chosen)) return chosen;
+      // The Press Pack given for free ([kPressPackUnlocked]) stands first:
+      // its badge shows only when picked, never by itself.
+      final given =
+          !ref.watch(supporterPackTestTogglesProvider) &&
+          ref.watch(pressPackUnlockedProvider) &&
+          !ref
+              .watch(supporterOwnedProductsProvider)
+              .contains(SupporterPack.press.productId);
+      return given && owned.length == 1 && owned.single == SupporterPack.press
+          ? null
+          : owned.last;
     });
