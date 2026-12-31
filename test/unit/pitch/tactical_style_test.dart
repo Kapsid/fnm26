@@ -591,8 +591,19 @@ void main() {
       'next moment, in the flow and with no line', () {
     var staged = 0;
     var goalKicks = 0;
+    // A goal kick into a counter is rare (6 to 8 in 1200 matches), so when
+    // the shared matches hold none, more are played until one comes.
+    Iterable<PitchScript> scriptsOf(_Style style) sync* {
+      yield* style.scripts;
+      if (!identical(style, _direct)) return;
+      for (var seed = _matches; seed < 6 * _matches; seed++) {
+        if (goalKicks > 0) return;
+        yield style._build(seed);
+      }
+    }
+
     for (final style in [_balanced, _counter, _direct]) {
-      for (final s in style.scripts) {
+      for (final s in scriptsOf(style)) {
         final perMinute = <int, int>{};
         for (final x in s.restarts) {
           staged++;
@@ -698,7 +709,7 @@ void main() {
     // ignore: avoid_print
     print(
       'restarts staged: $staged ($goalKicks goal kicks into a counter) over '
-      '${3 * _matches} matches',
+      '${3 * _matches} matches or a few more',
     );
     expect(staged, greaterThan(20));
     expect(goalKicks, greaterThan(0));
