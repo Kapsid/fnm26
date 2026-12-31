@@ -24881,12 +24881,32 @@ class AppLocalizationsDa extends AppLocalizations {
       'Fodbold ved Sommerlegene starter fra næste cyklus.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: hvert fjerde år, 16 U23-hold med højst $max overårige spillere hver. Den tæller ikke med på verdensranglisten.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: slået fra i denne karriere. Slå turneringen til under Indstillinger: den starter fra næste cyklus.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: starter fra næste cyklus.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Værtslandet og de bedste hold fra de kontinentale U21-mesterskaber $year kvalificerer sig.';
   }
 
   @override
   String get summerGamesNameSquad => 'Udtag truppen';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Udtag truppen';
+  }
 
   @override
   String get summerGamesNotQualified =>

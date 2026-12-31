@@ -27,6 +27,7 @@
 
 ## Úpravy
 
+- **Letní hry jdou v Editoru přejmenovat** jako ostatní soutěže; vlastní název se ukáže všude ve hře.
 - Nabídky práce po velmi dobrém cyklu jsou o něco skromnější.
 - **Slabé a střední země mohou dlouhodobě růst.** Lepší tým vychová lepší mladé v každé zemi mimo 50 nejlepších, pokud má akademii aspoň na 2. úrovni. Ročníky mladých se v každé kariéře liší. Rozehrané kariéry od dalšího ročníku.
 - Popis Neomezeného FNM uvádí multiplayer, kampaně i Klasické poháry.

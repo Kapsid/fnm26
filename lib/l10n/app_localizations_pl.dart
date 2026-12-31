@@ -25101,12 +25101,32 @@ class AppLocalizationsPl extends AppLocalizations {
       'Piłka nożna na Igrzyskach Letnich zacznie się od następnego cyklu.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: co cztery lata 16 drużyn U-23, każda z najwyżej $max starszymi zawodnikami. Nie liczy się do rankingu światowego.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: wyłączone w tej karierze. Włącz turniej w Ustawieniach: zacznie się od następnego cyklu.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: start od następnego cyklu.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Awansują gospodarz i najlepsze drużyny kontynentalnych mistrzostw U-21 $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Powołaj kadrę';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Powołaj kadrę';
+  }
 
   @override
   String get summerGamesNotQualified =>

@@ -19,6 +19,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
@@ -263,11 +264,11 @@ class CareerSettingsCard extends ConsumerWidget {
             onChanged: (v) => setSummerGamesSetting(ref, careerId, on: v),
             activeColor: AppColors.primary,
             title: Text(
-              l.settingsSummerGamesTitle,
+              SummerGamesCopy.settingTitle(l),
               style: AppTypography.bodyMedium,
             ),
             subtitle: Text(
-              l.settingsSummerGamesBlurb,
+              withWorldNames(l, l.settingsSummerGamesBlurb),
               style: AppTypography.labelSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),

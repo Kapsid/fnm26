@@ -25016,12 +25016,32 @@ class AppLocalizationsEs extends AppLocalizations {
       'El fútbol de los Juegos de Verano empieza en el próximo ciclo.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: cada cuatro años, 16 selecciones sub-23 con hasta $max jugadores mayores cada una. No cuenta para el ranking mundial.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: desactivado en esta carrera. Activa el torneo en Ajustes: empezará en el próximo ciclo.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: empieza en el próximo ciclo.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Se clasifican el anfitrión y las mejores selecciones de los campeonatos continentales sub-21 de $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Convoca tu plantilla';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Convoca tu plantilla';
+  }
 
   @override
   String get summerGamesNotQualified =>

@@ -24790,12 +24790,32 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yaz Oyunları futbolu bir sonraki döngüden başlar.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: dört yılda bir, her biri en fazla $max yaş üstü oyuncuyla 16 U-23 takımı. Dünya sıralamasına sayılmaz.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: bu kariyerde kapalı. Turnuvayı Ayarlar\'dan aç: bir sonraki döngüden başlar.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: bir sonraki döngüden başlar.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Ev sahibi ve $year kıtasal U-21 şampiyonalarının en iyi takımları katılır.';
   }
 
   @override
   String get summerGamesNameSquad => 'Kadronu belirle';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Kadronu belirle';
+  }
 
   @override
   String get summerGamesNotQualified => 'Takımın bu turnuvaya katılamadı.';
