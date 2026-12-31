@@ -10,7 +10,6 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
-import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -25,6 +24,7 @@ import 'package:fnm/features/squad/youth_squad_list.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -405,10 +405,7 @@ class YouthTeamPage extends ConsumerWidget {
             children: [
               for (final p in pool)
                 ListTile(
-                  leading: SizedBox(
-                    width: 38,
-                    child: TacticalChip(p.position.label),
-                  ),
+                  leading: PlayerPosTile(p),
                   title: Text(p.name),
                   trailing: Text('${p.overall}'),
                   onTap: () => Navigator.of(sheetContext).pop(p),

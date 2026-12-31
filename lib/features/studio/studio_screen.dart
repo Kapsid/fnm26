@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/studio/broadcast_tab.dart';
 import 'package:fnm/features/studio/cards_tab.dart';
 import 'package:fnm/features/studio/manager_tab.dart';
+import 'package:fnm/features/studio/press_tab.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -22,7 +23,7 @@ import 'package:go_router/go_router.dart';
 /// The Supporter Studio's tabs, in the order they are listed. The Theme and
 /// Kits tabs are gone (owner, 2026-12): the nation themes with them, and the
 /// kit designer lives on in the game (Squad's shirt, [Routes.kitDesigner]).
-enum StudioTab { support, broadcast, cards, manager }
+enum StudioTab { support, broadcast, cards, manager, press }
 
 /// The tabs that are built: all of them.
 const Set<StudioTab> kStudioLiveTabs = {
@@ -30,6 +31,7 @@ const Set<StudioTab> kStudioLiveTabs = {
   StudioTab.broadcast,
   StudioTab.cards,
   StudioTab.manager,
+  StudioTab.press,
 };
 
 /// The tabs the Studio lists: the live ones, in order.
@@ -43,6 +45,7 @@ String studioTabLabel(AppLocalizations l, StudioTab tab) => switch (tab) {
   StudioTab.broadcast => l.studioTabBroadcast,
   StudioTab.cards => l.studioTabCards,
   StudioTab.manager => l.studioTabManager,
+  StudioTab.press => l.studioTabPress,
 };
 
 /// The Supporter Studio: cosmetic extras for players who already own
@@ -77,6 +80,7 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
     StudioTab.broadcast => StudioBroadcastTab(onOpenSupport: _openSupport),
     StudioTab.cards => StudioCardsTab(onOpenSupport: _openSupport),
     StudioTab.manager => StudioManagerTab(onOpenSupport: _openSupport),
+    StudioTab.press => StudioPressTab(onOpenSupport: _openSupport),
   };
 
   @override

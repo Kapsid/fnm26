@@ -487,6 +487,8 @@ abstract final class MatchClimate {
     // Vatican City (dormant), in Andorra's place: Rome's hot, dry
     // summers and mild, wet winters.
     217: ClimateBand.mediterranean,
+    // Monaco (dormant), in Andorra's place: the Riviera's.
+    228: ClimateBand.mediterranean,
     // Antarctica (dormant), added to Oceania: the coldest place a
     // match is played.
     218: ClimateBand.polar,

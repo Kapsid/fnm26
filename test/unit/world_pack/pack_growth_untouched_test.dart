@@ -111,6 +111,37 @@ void main() {
   );
 
   test(
+    'the 1.3 climb rules: a new career from its first intake, an older save '
+    'from the next one, once',
+    () async {
+      Future<int> make({required bool growth3}) async =>
+          (await container
+                  .read(careerServiceProvider)
+                  .create(
+                    nationId: georgia,
+                    managerName: 'D',
+                    growth3: growth3,
+                  ))
+              .valueOrNull!
+              .id;
+      final players = container.read(playerRepositoryProvider);
+      final fresh = await make(growth3: true);
+      expect((await players.growthEraOf(fresh))!.climbFrom, 0);
+      await players.settleClubsFrom(fresh, 3);
+      expect((await players.growthEraOf(fresh))!.climbFrom, 0);
+
+      final older = await make(growth3: false);
+      final before = (await players.growthEraOf(older))!;
+      expect((before.from, before.climbFrom), (0, null));
+      await players.settleClubsFrom(older, 3);
+      await players.settleClubsFrom(older, 5);
+      final after = (await players.growthEraOf(older))!;
+      expect((after.from, after.climbFrom), (0, 3));
+      expect(after.strongNations, hasLength(50));
+    },
+  );
+
+  test(
     'a custom-database career gets no growth2 and no starting buildings, '
     'and its intakes are the old ones',
     () async {
@@ -136,6 +167,12 @@ void main() {
         await container
             .read(competitionRepositoryProvider)
             .watchedKindsWithPrefix(GrowthEra.kind),
+        isEmpty,
+      );
+      expect(
+        await container
+            .read(competitionRepositoryProvider)
+            .watchedKindsWithPrefix(GrowthEra.climbKind),
         isEmpty,
       );
 

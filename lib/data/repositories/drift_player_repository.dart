@@ -50,6 +50,7 @@ import 'package:fnm/domain/services/player/learned_positions.dart';
 import 'package:fnm/domain/services/player/player_aging.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
+import 'package:fnm/domain/services/player/selection_home_league.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 
@@ -436,17 +437,26 @@ class DriftPlayerRepository implements PlayerRepository {
       avoidReturns: avoidReturns,
       abroadFrom: abroadFrom,
     );
+    final settled = await _settledClubs(
+      [for (final p in selectable) name(p)],
+      careerId: careerId,
+      seeded: seeded,
+      agingYears: agingYears,
+      saveSeed: saveSeed,
+      youthBonusByCycle: youthBonusByCycle,
+      careerStartsByPlayer: careerStartsByPlayer,
+      finish: finish,
+    );
     return _withLearned(
-      await _settledClubs(
-        [for (final p in selectable) name(p)],
-        careerId: careerId,
-        seeded: seeded,
-        agingYears: agingYears,
-        saveSeed: saveSeed,
-        youthBonusByCycle: youthBonusByCycle,
-        careerStartsByPlayer: careerStartsByPlayer,
-        finish: finish,
-      ),
+      // Last, once everyone's club is known: a career that holds the
+      // nation's selection to its own league (see [SelectionHomeLeague])
+      // leaves out everyone at a club abroad, on the same selection reads.
+      includeIntlRetired
+          ? settled
+          : SelectionHomeLeague.filter(
+              settled,
+              await selectionHomeLeague(careerId, nationId),
+            ),
       careerId,
       agingYears,
     );
@@ -867,16 +877,7 @@ class DriftPlayerRepository implements PlayerRepository {
       return GrowthEra.active = known;
     }
     if (await _worldFor(careerId) != null) return GrowthEra.active = null;
-    final t = _db.drawsWatched;
-    final first = t.cycle.min();
-    final from =
-        await (_db.selectOnly(t)
-              ..addColumns([first])
-              ..where(
-                t.careerId.equals(careerId) & t.kind.equals(GrowthEra.kind),
-              ))
-            .map((r) => r.read(first))
-            .getSingle();
+    final from = await _firstMarked(careerId, GrowthEra.kind);
     if (from == null) return GrowthEra.active = null;
     final career = await (_db.select(
       _db.careers,
@@ -886,6 +887,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final era = GrowthEraData(
       from: from,
       seed: career.rngSeed,
+      climbFrom: await _firstMarked(careerId, GrowthEra.climbKind),
       strongNations: {
         for (final n in rows)
           if (n.ranking > 0 && n.ranking <= GrowthEra.strongRank) n.id,
@@ -893,6 +895,17 @@ class DriftPlayerRepository implements PlayerRepository {
     );
     _growthEras[careerId] = era;
     return GrowthEra.active = era;
+  }
+
+  /// The lowest cycle [kind] is marked at in [careerId], or null.
+  Future<int?> _firstMarked(int careerId, String kind) {
+    final t = _db.drawsWatched;
+    final first = t.cycle.min();
+    return (_db.selectOnly(t)
+          ..addColumns([first])
+          ..where(t.careerId.equals(careerId) & t.kind.equals(kind)))
+        .map((r) => r.read(first))
+        .getSingle();
   }
 
   final Map<int, GrowthEraData> _growthEras = {};
@@ -906,21 +919,23 @@ class DriftPlayerRepository implements PlayerRepository {
 
   @override
   Future<void> settleClubsFrom(int careerId, int fromAging) async {
-    // The 1.2.1 growth rules from the first intake not yet drawn (see
-    // [GrowthEra]); a mark already there (a new career's, from 0) stays.
-    // Never on a custom world: its database stays as its editor made it.
+    // The 1.2.1 growth rules and the 1.3 climb rules from the first intake
+    // not yet drawn (see [GrowthEra]); a mark already there (a new career's,
+    // from 0) stays. Never on a custom world: its database stays as its
+    // editor made it.
     if (await _worldFor(careerId) == null &&
-        await _growthEraFor(careerId) == null) {
-      await _db
-          .into(_db.drawsWatched)
-          .insert(
-            DrawWatchedRow(
-              careerId: careerId,
-              cycle: fromAging,
-              kind: GrowthEra.kind,
-            ),
-            mode: InsertMode.insertOrIgnore,
-          );
+        (await _growthEraFor(careerId))?.climbFrom == null) {
+      for (final kind in const [GrowthEra.kind, GrowthEra.climbKind]) {
+        if (await _firstMarked(careerId, kind) != null) continue;
+        await _db
+            .into(_db.drawsWatched)
+            .insert(
+              DrawWatchedRow(careerId: careerId, cycle: fromAging, kind: kind),
+              mode: InsertMode.insertOrIgnore,
+            );
+      }
+      // The era kept without the climb rules is out of date now.
+      _growthEras.remove(careerId);
     }
     for (final (kind, known) in [
       (clubSettledKind, await _clubsSettledFrom(careerId)),
@@ -984,6 +999,7 @@ class DriftPlayerRepository implements PlayerRepository {
       homeRegion: homeRegion,
       exports: exports,
       avoidReturns: avoidReturns,
+      homeBound: GoldenGeneration.isHomeBound(p.id),
       settledAge: settledAge,
       grownFrom: agingYears == null
           ? null
@@ -2013,33 +2029,53 @@ class DriftPlayerRepository implements PlayerRepository {
     return true;
   }
 
-  /// Each career's selection age caps by nation (see [SelectionAgeCap]),
-  /// read once. Only a career with a cap is kept: the campaign writes the
-  /// marker right after creating the career, and a read in between must not
-  /// pin a no (one small indexed query asks again).
-  final Map<int, Map<int, int>> _ageCaps = {};
+  /// Each career's selection rules by nation: the age caps (see
+  /// [SelectionAgeCap]) and the nations held to their own league (see
+  /// [SelectionHomeLeague]), read once. Only a career with a rule is kept:
+  /// the campaign writes the markers right after creating the career, and a
+  /// read in between must not pin a no (one small indexed query asks again).
+  final Map<int, ({Map<int, int> ageCaps, Set<int> homeLeague})>
+  _selectionRules = {};
 
-  @override
-  Future<int?> selectionAgeCap(int? careerId, int nationId) async {
-    if (careerId == null) return null;
-    final known = _ageCaps[careerId];
-    if (known != null) return known[nationId];
+  Future<({Map<int, int> ageCaps, Set<int> homeLeague})> _selectionRulesOf(
+    int careerId,
+  ) async {
+    if (_selectionRules[careerId] case final known?) return known;
     final rows =
         await (_db.select(_db.drawsWatched)..where(
               (t) =>
                   t.careerId.equals(careerId) &
                   t.cycle.equals(0) &
-                  t.kind.like('${SelectionAgeCap.prefix}%'),
+                  (t.kind.like('${SelectionAgeCap.prefix}%') |
+                      t.kind.like('${SelectionHomeLeague.prefix}%')),
             ))
             .get();
-    final caps = {
-      for (final r in rows)
-        if (SelectionAgeCap.decode(r.kind) case final c?)
-          c.nationId: c.underAge,
-    };
-    if (caps.isNotEmpty) _ageCaps[careerId] = caps;
-    return caps[nationId];
+    final rules = (
+      ageCaps: {
+        for (final r in rows)
+          if (SelectionAgeCap.decode(r.kind) case final c?)
+            c.nationId: c.underAge,
+      },
+      homeLeague: {
+        for (final r in rows) ?SelectionHomeLeague.decode(r.kind),
+      },
+    );
+    if (rows.isNotEmpty) _selectionRules[careerId] = rules;
+    return rules;
   }
+
+  @override
+  Future<int?> selectionAgeCap(int? careerId, int nationId) async =>
+      careerId == null
+      ? null
+      : (await _selectionRulesOf(careerId)).ageCaps[nationId];
+
+  @override
+  Future<String?> selectionHomeLeague(int? careerId, int nationId) async =>
+      careerId != null &&
+          (await _selectionRulesOf(careerId)).homeLeague.contains(nationId)
+      ? (await _home(nationId)).code
+      : null;
 
   /// Careers known to carry a golden generation, per nation (see
   /// [GoldenGeneration.markerFor]). Only the yes is kept, for the reason

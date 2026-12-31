@@ -14,8 +14,7 @@
 /// tapered panel in the kit, the number on the back.
 /// The poses themselves are `FigurePoses`'.
 ///
-/// Looks (skin, hair) are picked per player from a hash of his id, never
-/// from his nationality.
+/// Looks (skin, hair) are those of the player's portrait (`PlayerFace`).
 library;
 
 import 'dart:math' as math;
@@ -27,6 +26,8 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/kit_design.dart';
 import 'package:fnm/features/match/pitch/figure_poses.dart';
+import 'package:fnm/shared/looks/nation_dress.dart';
+import 'package:fnm/shared/looks/player_face.dart';
 
 export 'package:fnm/features/match/pitch/figure_poses.dart';
 
@@ -211,7 +212,8 @@ class FigureKit {
   );
 }
 
-enum HairStyle { shaved, buzz, crop, curly, long, bun }
+/// The cuts a figure is drawn with.
+enum FigureHair { shaved, buzz, crop, curly, long, bun }
 
 /// A man's own look: skin, hair and boots.
 class FigureLook {
@@ -222,78 +224,42 @@ class FigureLook {
     required this.boots,
   });
 
-  /// A look picked for player [id] by hash (never by nationality).
-  factory FigureLook.forId(int id) {
+  /// The look of player [id]: the skin and hair of the face his portrait
+  /// shows ([PlayerFace]), in the nearest of the six cuts a figure this small
+  /// is drawn with. [nationId] is the side he plays for, for an id that does
+  /// not say where he was born. Officials have ids below zero.
+  factory FigureLook.forId(int id, {int? nationId}) {
+    final face = PlayerFace.of(id, origin: originCodeOf(id, nationId ?? 0));
     var h = (id * 0x9E3779B1 + 0x7F4A7C15) & 0xFFFFFFFF;
-    int next(int n) {
-      h = (h ^ (h >> 15)) * 0x2C1B3C6D & 0xFFFFFFFF;
-      h = (h ^ (h >> 12)) * 0x297A2D39 & 0xFFFFFFFF;
-      h ^= h >> 15;
-      return h % n;
-    }
-
-    final skin = skins[next(skins.length)];
-    // Grey is rare; blond and ginger less common than dark.
-    final hr = next(100);
-    final hair = hr < 30
-        ? hairs[0]
-        : hr < 55
-        ? hairs[1]
-        : hr < 75
-        ? hairs[2]
-        : hr < 85
-        ? hairs[3]
-        : hr < 93
-        ? hairs[4]
-        : hr < 98
-        ? hairs[5]
-        : hairs[6];
-    final sr = next(100);
-    final style = sr < 8
-        ? HairStyle.shaved
-        : sr < 30
-        ? HairStyle.buzz
-        : sr < 62
-        ? HairStyle.crop
-        : sr < 82
-        ? HairStyle.curly
-        : sr < 93
-        ? HairStyle.long
-        : HairStyle.bun;
+    h = (h ^ (h >> 15)) * 0x2C1B3C6D & 0xFFFFFFFF;
+    h ^= h >> 13;
     return FigureLook(
-      skin: skin,
-      hair: hair,
-      style: style,
-      boots: _boots[next(_boots.length)],
+      skin: face.skin,
+      hair: face.style == HairStyle.bald ? face.skin : face.hair,
+      style: switch (face.style) {
+        HairStyle.bald || HairStyle.shaved => FigureHair.shaved,
+        HairStyle.buzz || HairStyle.cornrows => FigureHair.buzz,
+        HairStyle.curly ||
+        HairStyle.afro ||
+        HairStyle.twists ||
+        HairStyle.wavy => FigureHair.curly,
+        HairStyle.long ||
+        HairStyle.dreads ||
+        HairStyle.curtains ||
+        HairStyle.ponytail ||
+        HairStyle.mullet => FigureHair.long,
+        HairStyle.bun => FigureHair.bun,
+        _ => FigureHair.crop,
+      },
+      boots: _boots[h % _boots.length],
     );
   }
 
   final Color skin, hair, boots;
-  final HairStyle style;
+  final FigureHair style;
 
   /// One number for the whole look (the sprite cache's key).
   int get code => Object.hash(skin, hair, boots, style);
-
-  static const skins = [
-    Color(0xFFF3D3BC),
-    Color(0xFFE9BE9C),
-    Color(0xFFD9A57E),
-    Color(0xFFC38A62),
-    Color(0xFFA66E46),
-    Color(0xFF8A5633),
-    Color(0xFF6B4026),
-    Color(0xFF4E2E1C),
-  ];
-
-  static const hairs = [
-    Color(0xFF17120F), // black
-    Color(0xFF2E2019), // dark brown
-    Color(0xFF5A3A24), // brown
-    Color(0xFF8C6A3F), // dark blond
-    Color(0xFFCDAA6A), // blond
-    Color(0xFF9C4A22), // ginger
-    Color(0xFF8E8A86), // grey
-  ];
 
   static const _boots = [
     Color(0xFF151515),
@@ -308,7 +274,7 @@ class FigureLook {
   static const referee = FigureLook(
     skin: Color(0xFFD9A57E),
     hair: Color(0xFF2E2019),
-    style: HairStyle.buzz,
+    style: FigureHair.buzz,
     boots: Color(0xFF151515),
   );
 }
@@ -692,7 +658,7 @@ abstract final class FigurePainter {
     }
 
     void drawLongHair(Offset hc, double r) {
-      if (look.style != HairStyle.long) return;
+      if (look.style != FigureHair.long) return;
       final back = Offset(-fx * r * 0.35, 0);
       final rr = RRect.fromRectAndRadius(
         Rect.fromLTWH(
@@ -732,7 +698,7 @@ abstract final class FigurePainter {
       if (part == FigurePart.head) drawLongHair(hc, r);
       final head = Path()..addOval(Rect.fromCircle(center: hc, radius: r));
       var hair = Path();
-      if (look.style == HairStyle.curly) {
+      if (look.style == FigureHair.curly) {
         hair.addOval(
           Rect.fromCircle(
             center: hc.translate(-fx * r * 0.08, -r * 0.14),
@@ -742,7 +708,7 @@ abstract final class FigurePainter {
       } else {
         hair.addPath(head, Offset.zero);
       }
-      if (look.style == HairStyle.bun) {
+      if (look.style == FigureHair.bun) {
         hair.addOval(
           Rect.fromCircle(
             center: hc.translate(
@@ -758,7 +724,7 @@ abstract final class FigurePainter {
       final onBack = p.lying && p.yaw.abs() > 2;
       final vis = onBack ? 0.85 : (fz + 1) / 2; // 0 back, 1 front
       final faceR =
-          r * (0.28 + 0.72 * vis) * (look.style == HairStyle.curly ? 0.96 : 1);
+          r * (0.28 + 0.72 * vis) * (look.style == FigureHair.curly ? 0.96 : 1);
       final face = Path()
         ..addOval(
           Rect.fromCircle(
@@ -780,11 +746,11 @@ abstract final class FigurePainter {
             ..color = outline,
         )
         ..drawPath(head, Paint()..color = look.skin);
-      if (look.style != HairStyle.shaved) {
+      if (look.style != FigureHair.shaved) {
         canvas.drawPath(
           hair,
           Paint()
-            ..color = look.style == HairStyle.buzz
+            ..color = look.style == FigureHair.buzz
                 ? Color.lerp(look.skin, look.hair, 0.72)!
                 : look.hair,
         );

@@ -331,13 +331,14 @@ class _ClassicTacticsHostState extends ConsumerState<ClassicTacticsHost> {
     if (!mounted) return;
     final kit = world.kitOf(widget.year, t.me);
     final year = widget.year;
+    final host = ref.read(classicHostProvider);
     setState(() {
       _overrides = classicTacticsOverrides(
         t: t,
         play: play,
         teamColors: KitColors.discFill(kit.primary, kit.secondary),
-        exitRoute: '${Routes.classicRun}?year=$year',
-        footer: t.nextMatch == null
+        exitRoute: host.to(Routes.classicRun, year),
+        footer: t.nextMatch == null || host.waitingFor != null
             ? null
             : (context) => SafeArea(
                 top: false,
@@ -356,7 +357,7 @@ class _ClassicTacticsHostState extends ConsumerState<ClassicTacticsHost> {
                     // back to it when it opened these, afresh when not.
                     onPressed: () => widget.fromPreMatch && context.canPop()
                         ? context.pop()
-                        : context.go('${Routes.classicPreMatch}?year=$year'),
+                        : context.go(host.to(Routes.classicPreMatch, year)),
                   ),
                 ),
               ),

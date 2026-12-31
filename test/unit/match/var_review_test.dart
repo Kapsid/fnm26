@@ -60,7 +60,8 @@ final List<MatchResult> _results = [for (var s = 0; s < _n; s++) _match(s)];
 bool _changesTheMatch(MatchEvent e) =>
     e.type == MatchEventType.disallowedGoal ||
     e.varReview == VarReview.redToYellow ||
-    e.varReview == VarReview.yellowToRed;
+    e.varReview == VarReview.yellowToRed ||
+    e.varReview == VarReview.redCancelled;
 
 /// More matches, for the cards he checks: a straight red is rare.
 const _cardN = 5000;
@@ -221,7 +222,8 @@ void main() {
         expect(a.playerId, b.playerId, reason: 'match $s');
       }
       final was = switch (d.varReview) {
-        VarReview.redToYellow => MatchEventType.redCard,
+        VarReview.redToYellow ||
+        VarReview.redCancelled => MatchEventType.redCard,
         VarReview.yellowToRed => MatchEventType.yellowCard,
         _ => MatchEventType.goal,
       };
@@ -259,12 +261,28 @@ void main() {
         if (v == null || v.onGoal) continue;
         checks++;
         calls.update(v, (n) => n + 1, ifAbsent: () => 1);
-        // The event is the card the check ended on, never a second booking.
-        expect(
-          e.type,
-          v.redFinal ? MatchEventType.redCard : MatchEventType.yellowCard,
-        );
-        expect(e.secondYellow, isFalse);
+        // The event is the card the check ended on (or none, for a second
+        // booking taken back); a card changed for another is no second one.
+        expect(e.type, switch (v) {
+          VarReview.redCancelled => MatchEventType.cancelledCard,
+          VarReview.redToYellow => MatchEventType.yellowCard,
+          _ => MatchEventType.redCard,
+        });
+        if (v == VarReview.redCancelled) {
+          expect(e.secondYellow, isTrue);
+          // He was booked before it, and it sent nobody off: any red of his
+          // is a later one.
+          expect(
+            r.events.any(
+              (y) =>
+                  y.type == MatchEventType.yellowCard &&
+                  y.playerId == e.playerId,
+            ),
+            isTrue,
+          );
+        } else if (v != VarReview.redUpheld) {
+          expect(e.secondYellow, isFalse);
+        }
       }
       redsBefore += _match(
         s,
@@ -276,20 +294,24 @@ void main() {
     final upheld = calls[VarReview.redUpheld] ?? 0;
     final rescinded = calls[VarReview.redToYellow] ?? 0;
     final upgraded = calls[VarReview.yellowToRed] ?? 0;
+    final cancelled = calls[VarReview.redCancelled] ?? 0;
     // ignore: avoid_print
     print(
       'VAR cards over $_cardN matches: $checks checks '
       '(${(checks / _cardN).toStringAsFixed(4)} a match), $upheld upheld, '
-      '$rescinded rescinded, $upgraded upgraded; reds a team '
+      '$rescinded rescinded, $upgraded upgraded, $cancelled second yellows '
+      'cancelled; reds a team '
       '${perTeam.toStringAsFixed(4)} (without VAR '
       '${perTeamBefore.toStringAsFixed(4)}), straight ${straight / _cardN / 2}',
     );
     expect(upheld, greaterThan(0));
     expect(rescinded, greaterThan(0));
     expect(upgraded, greaterThan(0));
+    expect(cancelled, greaterThan(0));
+    // Now and then (owner 1.3): a card checked about once in twelve matches.
+    expect(checks / _cardN, inInclusiveRange(0.06, 0.11));
     // Far more checks than changes, and all of it rare.
     expect(upheld, greaterThan(rescinded));
-    expect(checks / _cardN, lessThan(0.05));
     // The reds he takes back are about the reds he adds: the tuned rate
     // stands.
     expect(perTeam, inInclusiveRange(0.065, 0.095));
@@ -363,6 +385,39 @@ void main() {
     }
     expect(rescinded, greaterThan(0));
     expect(upgraded, greaterThan(0));
+  });
+
+  test('a second booking taken back: he keeps his one yellow and plays on', () {
+    var seen = 0;
+    for (final r in _many) {
+      for (final e in r.events) {
+        if (e.type != MatchEventType.cancelledCard) continue;
+        final sentOff = r.events.any(
+          (x) => x.type == MatchEventType.redCard && x.playerId == e.playerId,
+        );
+        if (sentOff) continue;
+        seen++;
+        expect(
+          cardStatusFor(
+            r.events,
+            nationId: e.teamNationId,
+            upToMinute: 120,
+          )[e.playerId],
+          MatchCard.yellow,
+        );
+        final tally = MatchTally.of(r.events, r.moments);
+        expect(tally.reds, isNot(contains(e.playerId)));
+        expect(tally.yellows, contains(e.playerId));
+        // The foul is there for the picture, with the card it points at.
+        final foul = r.moments.whereType<FoulMoment>().firstWhere(
+          (f) =>
+              f.cardEventIndex != null &&
+              identical(r.events[f.cardEventIndex!], e),
+        );
+        expect(foul.foulerId, e.playerId);
+      }
+    }
+    expect(seen, greaterThan(0));
   });
 
   test('a goal restored after the flag counts: score, scorer, tally', () {

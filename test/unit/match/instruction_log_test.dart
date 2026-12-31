@@ -126,5 +126,7 @@ void main() {
 // checks, more of them chalking a goal off: only matches where a goal was
 // taken away moved), and for lighter in-match fatigue (2026-12-11: the base
 // drain a sixth lower, so every rating late in a match moves; e2231642
-// before).
-const _before = 'db32ddb2';
+// before), and for the video referee's more frequent looks at cards, a
+// second booking's red too (1.3: only matches where he changes one moved;
+// db32ddb2 before).
+const _before = 'd7aa1c51';

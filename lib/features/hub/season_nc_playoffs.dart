@@ -27,7 +27,7 @@ extension SeasonNcPlayoffs on SeasonService {
     int careerId,
     Confederation conf,
     int edition, {
-    required bool calendar2,
+    required Set<Confederation> twice,
   }) async {
     const kind = CompetitionKind.nationsLeague;
     if (NationsCups.forConfederation(conf)?.format != NationsCupFormat.ladder) {
@@ -79,7 +79,7 @@ extension SeasonNcPlayoffs on SeasonService {
           SeasonService.finalsYear(cycle),
           conf,
           edition,
-          calendar2: calendar2,
+          twice: twice,
         ),
       );
       final leg1 = SeasonCycle._notBeforeToday(dates.leg1, career.inGameDate);

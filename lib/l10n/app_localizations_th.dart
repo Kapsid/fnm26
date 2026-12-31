@@ -3431,7 +3431,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'ไม่มีโฆษณา ไม่มีไมโครทรานแซกชัน ไม่มีการสมัครสมาชิก จ่ายครั้งเดียว รวมอัปเดต';
+      'ไม่มีโฆษณา ไม่มีการสมัครสมาชิก จ่ายครั้งเดียว รวมอัปเดต';
 
   @override
   String get paywallBenefitSaves =>
@@ -9287,25 +9287,25 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'หนึ่งรอบเต็ม (รอบคัดเลือก ชิงแชมป์ทวีปของคุณ และชิงแชมป์โลก) ได้ 2 เซฟ ทุกชาติทั่วโลก ไม่มีกั๊ก รอบไม่จำกัดและเซฟไม่จำกัดจ่ายครั้งเดียว และรวมอัปเดต';
+      'หนึ่งรอบเต็ม (รอบคัดเลือก ชิงแชมป์ทวีปของคุณ และชิงแชมป์โลก) ได้ 2 เซฟ ทุกชาติทั่วโลก ไม่มีกั๊ก รอบไม่จำกัดและเซฟไม่จำกัดจ่ายครั้งเดียว และรวมอัปเดต การจ่ายครั้งเดียวกันนี้ยังเปิดทุกแคมเปญ ทัวร์นาเมนต์คลาสสิกทุกรายการ และโหมดผู้เล่นหลายคน';
 
   @override
   String get settingsUnlockedTitle => 'ปลดล็อกแล้ว';
 
   @override
   String get settingsUnlockedBlurb =>
-      'รอบไม่จำกัด เซฟไม่จำกัด รวมอัปเดต ขอบคุณ';
+      'รอบไม่จำกัด เซฟไม่จำกัด ทุกแคมเปญ ทัวร์นาเมนต์คลาสสิกทุกรายการ โหมดผู้เล่นหลายคน รวมอัปเดต ขอบคุณ';
 
   @override
   String get settingsFromDeveloperTitle => 'จากผู้พัฒนา';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาหรือไมโครทรานแซกชันเด็ดขาด ถ้าคุณชอบเกมนี้ โปรดพิจารณาซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
+      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาเด็ดขาด ถ้าคุณชอบเกมนี้ โปรดพิจารณาซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาหรือไมโครทรานแซกชันเด็ดขาด ขอบคุณที่ซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
+      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาเด็ดขาด ขอบคุณที่ซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -16995,6 +16995,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchCalloutRedCard => 'ใบแดง';
 
   @override
+  String get pitchCalloutHandball => 'แฮนด์บอล';
+
+  @override
   String get pitchVarCheckingGoal => 'ตรวจสอบประตู';
 
   @override
@@ -17014,6 +17017,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pitchVarRedToYellow => 'ยกเลิกใบแดง: ใบเหลือง';
+
+  @override
+  String get pitchVarRedCancelled => 'ยกเลิกใบเหลืองที่สอง';
 
   @override
   String get pitchVarYellowToRed => 'เปลี่ยนเป็นใบแดง';
@@ -17062,6 +17068,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => 'ผู้ตัดสินไปดูจอและเปลี่ยนเป็นใบแดง!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'ผู้ตัดสินไปดูจอและยกเลิกใบเหลืองที่สอง ไม่มีใบแดง!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player รอดไป! ใบเหลืองที่สองถูกยกเลิกและได้เล่นต่อ';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -19651,6 +19666,10 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'ทุกรอบของอาชีพหลังรอบฟรี เล่นต่อได้นานเท่าที่คุณอยากคุมทีม';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'ผู้เล่นหลายคน: ผู้จัดการทีมสูงสุด 4 คนต่อห้อง ผลัดกันเล่น ได้พร้อมกันสูงสุด 5 ห้อง ทุกคนในห้องต้องมี Unlimited';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -24672,6 +24691,790 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'ตกมากที่สุด';
+
+  @override
+  String get monthlyTitle => 'ความท้าทายประจำเดือน';
+
+  @override
+  String get monthlyListTitle => 'ความท้าทายรายเดือน';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'เหลือ $days วัน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'หมดเดือนแล้ว';
+
+  @override
+  String get monthlyDoubleCrown => 'ดับเบิลแชมป์';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'คว้าแชมป์ทวีปและชิงแชมป์โลกให้เร็วที่สุด';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'คุมทีมให้ครบทั้ง $cycles รอบ ชัยชนะและผลงานในรายการชิงแชมป์ให้คะแนน';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'คว้าแชมป์ปี $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'ครั้งต่อไปปี $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'คะแนนความเร็ว';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'รอบที่ $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'ชนะหนึ่งนัดได้ $points คะแนน การได้ไปรายการชิงแชมป์และเข้ารอบลึกได้คะแนนเพิ่ม';
+  }
+
+  @override
+  String get monthlyOffline => 'เล่นแบบออฟไลน์ได้';
+
+  @override
+  String get monthlyStart => 'เริ่มความท้าทาย';
+
+  @override
+  String get monthlyContinue => 'เล่นความท้าทายต่อ';
+
+  @override
+  String get monthlyPlayed => 'ความท้าทายของคุณ';
+
+  @override
+  String get monthlyPlayedEmpty => 'ความท้าทายที่คุณเล่นจะอยู่ที่นี่ตลอดไป';
+
+  @override
+  String get monthlyFinal => 'ความท้าทายนี้จบแล้วและผลของคุณเป็นที่สิ้นสุด';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points คะแนน',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'ผู้เล่นหลายคน';
+
+  @override
+  String get multiplayerEveryone => 'ผู้เล่นทุกคนในห้องต้องมี Unlimited';
+
+  @override
+  String get multiplayerPlayers => 'สูงสุด 4 คนต่อห้อง';
+
+  @override
+  String get multiplayerPlayersNote => 'ผลัดกันเล่น และเจอกันเองแบบสด';
+
+  @override
+  String get multiplayerRooms => 'สูงสุด 5 ห้องพร้อมกัน';
+
+  @override
+  String get multiplayerRoomsNote => 'แต่ละห้องมีเวลาจำกัดต่อตาของตัวเอง';
+
+  @override
+  String get multiplayerRecords => 'สถิติเจอกัน';
+
+  @override
+  String get multiplayerRecordsNote => 'ชนะ เสมอ และแพ้กับผู้เล่นแต่ละคน';
+
+  @override
+  String get multiplayerNotNow => 'ไว้ก่อน';
+
+  @override
+  String get multiplayerUnavailable => 'โหมดผู้เล่นหลายคนยังใช้ไม่ได้ในขณะนี้';
+
+  @override
+  String get multiplayerUnavailableNote => 'ห้องยังไม่เปิด';
+
+  @override
+  String get multiplayerRestWorks => 'ส่วนอื่นของเกมใช้งานได้ตามปกติ';
+
+  @override
+  String get multiplayerPlaySolo => 'เล่นคนเดียว';
+
+  @override
+  String get onlineOffline => 'คุณออฟไลน์อยู่';
+
+  @override
+  String get onlineOfflineNote =>
+      'ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง';
+
+  @override
+  String get onlineMaintenanceNote => 'เซิร์ฟเวอร์กำลังปรับปรุง ลองใหม่ภายหลัง';
+
+  @override
+  String get onlineUpdate => 'อัปเดตเกม';
+
+  @override
+  String get onlineUpdateNote => 'การเล่นออนไลน์ต้องใช้เวอร์ชันล่าสุด';
+
+  @override
+  String get onlineErrorNote => 'เกิดข้อผิดพลาด ลองอีกครั้ง';
+
+  @override
+  String get onlineNickname => 'ชื่อเล่น';
+
+  @override
+  String get onlineNicknameHint => '3 ถึง 16 ตัวอักษร';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'ใช้ตัวอักษร ตัวเลข เว้นวรรค จุด ขีดกลาง และขีดล่าง';
+
+  @override
+  String get onlineNicknameRefused => 'ใช้ชื่อนี้ไม่ได้';
+
+  @override
+  String get onlineNicknameTaken => 'ชื่อเล่นนี้มีคนใช้แล้ว';
+
+  @override
+  String get onlineNicknameFree => 'ชื่อเล่นนี้ว่างอยู่';
+
+  @override
+  String get onlineFlag => 'ธง';
+
+  @override
+  String get onlineFlagPick => 'เลือกธง';
+
+  @override
+  String get onlineFlagNote => 'ธงไม่ได้กำหนดว่าคุณคุมทีมใดได้';
+
+  @override
+  String get onlineProfileCreate => 'สร้างโปรไฟล์';
+
+  @override
+  String get onlineProfileEdit => 'แก้ไขโปรไฟล์';
+
+  @override
+  String get onlineProfileSave => 'บันทึกโปรไฟล์';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'ไม่ต้องใช้อีเมลหรือรหัสผ่าน โปรไฟล์อยู่ในอุปกรณ์นี้';
+
+  @override
+  String get onlineProfileWhy =>
+      'ผู้เล่นคนอื่นจะรู้จักคุณจากชื่อเล่นและธง ต้องมีทั้งสองอย่างเพื่อเล่นออนไลน์';
+
+  @override
+  String get onlineProfilePreview => 'คนอื่นเห็นคุณแบบนี้';
+
+  @override
+  String get onlineProfileMine => 'โปรไฟล์ของฉัน';
+
+  @override
+  String get onlineProfileOther => 'โปรไฟล์ผู้เล่น';
+
+  @override
+  String get onlineProfileDelete => 'ลบโปรไฟล์';
+
+  @override
+  String get onlineProfileDeleteNote => 'ลบทุกอย่างออกจากเซิร์ฟเวอร์';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'ชื่อเล่น ผลงาน และสถิติของคุณจะถูกลบถาวร และคุณจะออกจากทุกห้อง อาชีพในอุปกรณ์นี้ยังอยู่';
+
+  @override
+  String get onlineDeletedPlayer => 'ผู้เล่นที่ถูกลบ';
+
+  @override
+  String onlineSince(String date) {
+    return 'เล่นตั้งแต่: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'คู่แข่ง: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'อันดับดีที่สุด: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'แพ้';
+
+  @override
+  String get onlineAgainstYou => 'เมื่อเจอกับคุณ';
+
+  @override
+  String get onlineRecordsEmpty => 'คุณยังไม่เคยเล่นกับผู้เล่นคนอื่น';
+
+  @override
+  String get onlineBlock => 'บล็อก';
+
+  @override
+  String get onlineUnblock => 'เลิกบล็อก';
+
+  @override
+  String get onlineBlocked => 'ผู้เล่นที่บล็อก';
+
+  @override
+  String get onlineBlockedNote => 'พวกเขาเชิญคุณไม่ได้';
+
+  @override
+  String get onlineBlockedEmpty => 'คุณยังไม่ได้บล็อกใคร';
+
+  @override
+  String get onlineReport => 'รายงาน';
+
+  @override
+  String get onlineReported => 'ขอบคุณ เราจะตรวจสอบ';
+
+  @override
+  String get onlineReportNickname => 'ชื่อเล่นไม่เหมาะสม';
+
+  @override
+  String get onlineReportDatabase => 'ฐานข้อมูลไม่เหมาะสม';
+
+  @override
+  String get onlineReportBehaviour => 'เล่นไม่ยุติธรรม';
+
+  @override
+  String get onlineBoard => 'ตารางอันดับ';
+
+  @override
+  String get onlineBoardMates => 'คู่แข่งของฉัน';
+
+  @override
+  String get onlineBoardEmpty => 'ยังไม่มีใครมีผลงาน';
+
+  @override
+  String get onlineBoardTies =>
+      'ถ้าคะแนนเท่ากัน ผู้ที่เล่นน้อยนัดกว่าอยู่เหนือกว่า แล้วจึงดูผลที่มาก่อน';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'ผู้เล่น: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours ชม.';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes นาที';
+  }
+
+  @override
+  String get onlineClassicCup => 'ทัวร์นาเมนต์คลาสสิก';
+
+  @override
+  String get onlineRooms => 'ห้อง';
+
+  @override
+  String get onlineRoomsEmpty => 'คุณไม่ได้อยู่ในห้องอื่น';
+
+  @override
+  String get onlineRoomsFull => 'คุณอยู่ใน 5 ห้องแล้ว';
+
+  @override
+  String get onlineRoomNew => 'ห้องใหม่';
+
+  @override
+  String get onlineRoomCreate => 'สร้างห้อง';
+
+  @override
+  String get onlineRoomCode => 'รหัสห้อง';
+
+  @override
+  String get onlineRoomOver => 'จบแล้ว';
+
+  @override
+  String get onlineEnterCode => 'ใส่รหัส';
+
+  @override
+  String get onlineJoin => 'เข้าร่วม';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'มาเข้าห้องของฉันใน FNM รหัส: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'ไม่มีห้องที่ใช้รหัสนี้';
+
+  @override
+  String get onlineRoomFull => 'ห้องเต็มแล้ว';
+
+  @override
+  String get onlineAlreadyStarted => 'ห้องนี้เริ่มไปแล้ว';
+
+  @override
+  String get onlineRoomOlder => 'ห้องนี้ใช้เกมคนละเวอร์ชัน';
+
+  @override
+  String get onlineTeamTaken => 'ผู้เล่นคนอื่นคุมทีมนี้แล้ว';
+
+  @override
+  String get onlineNoPlayer => 'ไม่มีผู้เล่นที่ใช้ชื่อเล่นนี้';
+
+  @override
+  String get onlineAlreadyIn => 'ผู้เล่นนี้อยู่ในห้องแล้ว';
+
+  @override
+  String get onlineNoInvite => 'คำเชิญนี้ใช้ไม่ได้แล้ว';
+
+  @override
+  String get onlineYourTurn => 'ถึงตาคุณแล้ว';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'ตาของ $player';
+  }
+
+  @override
+  String get onlineSending => 'กำลังส่งผล';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return 'ผู้เล่น $count จาก $size คน';
+  }
+
+  @override
+  String get onlineTeams => 'ทีม';
+
+  @override
+  String get onlineTeamsOwn => 'เลือกเอง';
+
+  @override
+  String get onlineTeamsRandom => 'สุ่ม';
+
+  @override
+  String get onlineTurnLimit => 'เวลาต่อตา';
+
+  @override
+  String get onlineNoLimit => 'ไม่จำกัด';
+
+  @override
+  String get onlineExpiry => 'เมื่อหมดเวลา';
+
+  @override
+  String get onlineExpiryAssistant => 'ผู้ช่วยเล่นแทน';
+
+  @override
+  String get onlineExpiryForfeit => 'แพ้ 0-3';
+
+  @override
+  String get onlineDatabase => 'ฐานข้อมูล';
+
+  @override
+  String get onlineHost => 'เจ้าของห้อง';
+
+  @override
+  String get onlinePickTeam => 'เลือกทีม';
+
+  @override
+  String get onlineChoosing => 'กำลังเลือกทีม';
+
+  @override
+  String get onlineInvite => 'เชิญ';
+
+  @override
+  String get onlineInvitePlayer => 'เชิญผู้เล่น';
+
+  @override
+  String get onlineInvited => 'ส่งคำเชิญแล้ว';
+
+  @override
+  String get onlineDrawTeams => 'สุ่มทีมให้ทุกคน';
+
+  @override
+  String get onlineRedraw => 'จับสลากใหม่';
+
+  @override
+  String get onlineTeamsBack => 'ให้ทุกคนเลือกเอง';
+
+  @override
+  String get onlineReady => 'พร้อมแล้ว';
+
+  @override
+  String get onlineNotReady => 'ยังไม่พร้อม';
+
+  @override
+  String get onlineStart => 'เริ่มทัวร์นาเมนต์';
+
+  @override
+  String get onlineStartWhenReady => 'ทัวร์นาเมนต์เริ่มได้เมื่อทุกคนพร้อม';
+
+  @override
+  String get onlineEveryoneReady => 'ทุกคนพร้อมแล้ว';
+
+  @override
+  String get onlineHostStarts => 'ทุกคนพร้อมแล้ว กำลังรอเจ้าของห้อง';
+
+  @override
+  String get onlineLeave => 'ออกจากห้อง';
+
+  @override
+  String get onlineLeaveBody => 'ผู้ช่วยจะคุมทีมของคุณต่อ คุณจะกลับมาไม่ได้';
+
+  @override
+  String get onlineManagers => 'ผู้จัดการทีม';
+
+  @override
+  String get onlineOut => 'ตกรอบ';
+
+  @override
+  String get onlineLastMatches => 'นัดล่าสุด';
+
+  @override
+  String get onlineByAssistant => 'ผู้ช่วยเล่น';
+
+  @override
+  String get onlineByForfeit => 'หมดเวลา';
+
+  @override
+  String get onlineInvites => 'คำเชิญ';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'คำเชิญ: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'ไม่มีคำเชิญ';
+
+  @override
+  String get onlineInvitesWaiting => 'รอคุณอยู่';
+
+  @override
+  String get onlineInvitesSent => 'ส่งแล้ว';
+
+  @override
+  String get onlineInvitation => 'คำเชิญ';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player เชิญคุณ';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'ใช้ได้อีก $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player ยังไม่ตอบ';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'เข้าห้อง';
+
+  @override
+  String get onlineWhoPlays => 'ใครเล่นบ้าง';
+
+  @override
+  String get livePlay => 'เล่นสด';
+
+  @override
+  String liveOffer(String player) {
+    return 'นัดต่อไปคุณพบกับ $player คุณเล่นสดด้วยกันได้';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player กำลังรอคุณเล่นสด';
+  }
+
+  @override
+  String get liveUnderWay => 'กำลังแข่งสดอยู่';
+
+  @override
+  String get liveBack => 'กลับไป';
+
+  @override
+  String liveWaiting(String player) {
+    return 'กำลังรอ $player';
+  }
+
+  @override
+  String get liveWaitNote => 'การแข่งขันจะเริ่มเมื่อคุณทั้งสองอยู่ที่นี่';
+
+  @override
+  String get liveGone => 'นัดนี้ตัดสินไปแล้ว';
+
+  @override
+  String get liveReconnecting => 'กำลังเชื่อมต่อกับการแข่งขัน';
+
+  @override
+  String get liveLeave => 'ออกจากการแข่งขัน';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player ขาดการเชื่อมต่อ อีกสักครู่การแข่งขันจะดำเนินต่อไป';
+  }
+
+  @override
+  String get livePauseMine => 'ช่วงพักของคุณ';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player ขอพัก';
+  }
+
+  @override
+  String get livePauseNote =>
+      'ตอนนี้คุณเปลี่ยนตัวและแทคติกได้เช่นกัน โดยไม่เสียสิทธิ์พัก';
+
+  @override
+  String get livePauses => 'สิทธิ์พักที่เหลือของคุณ';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'สิทธิ์พักที่เหลือ: $count';
+  }
+
+  @override
+  String get livePausesRule => 'การพักในการแข่งสด';
+
+  @override
+  String get liveKnock => 'บาดเจ็บหรือใบแดง';
+
+  @override
+  String get liveGoesOn => 'จากนั้นการแข่งขันจะเล่นต่อเอง';
+
+  @override
+  String get liveNameTakers => 'เลือกผู้ยิงจุดโทษ';
+
+  @override
+  String get liveDone => 'เรียบร้อย เล่นต่อ';
+
+  @override
+  String get studioTabPress => 'สื่อมวลชน';
+
+  @override
+  String get supporterBadgeSpokesperson => 'โฆษก';
+
+  @override
+  String get studioTicketSeatPress => 'แถวหน้า';
+
+  @override
+  String get studioTicketPerksPress =>
+      'ห้องแถลงข่าว 11 แบบ · ห้องตามฤดูกาล · คริสต์มาสและฮาโลวีน';
+
+  @override
+  String get studioPressBlurb =>
+      'ที่นี่คือที่ที่คุณพบสื่อ เลือกห้องเอง หรือให้ฤดูกาลเลือกให้ ถ้ามีแพ็กผู้จัดการทีม คุณจะได้นั่งที่โต๊ะเอง';
+
+  @override
+  String get studioPressClassic => 'เวทีคลาสสิก';
+
+  @override
+  String get studioPressBySeason => 'ตามฤดูกาล';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'ห้องเปลี่ยนตามวันที่วันนี้: ฤดูใบไม้ผลิ ฤดูร้อน ฤดูใบไม้ร่วง ฤดูหนาว ฮาโลวีน คริสต์มาส และปีใหม่';
+
+  @override
+  String get studioPressRooms => 'ห้อง';
+
+  @override
+  String get studioPressSeasons => 'ฤดูกาล';
+
+  @override
+  String get studioPressOccasions => 'เทศกาล';
+
+  @override
+  String get studioPressWall => 'กำแพงสื่อ';
+
+  @override
+  String get studioPressPitchside => 'ข้างสนาม';
+
+  @override
+  String get studioPressHall => 'ห้องโถงสมาคม';
+
+  @override
+  String get studioPressTvStudio => 'สตูดิโอทีวี';
+
+  @override
+  String get studioPressSpring => 'ฤดูใบไม้ผลิ';
+
+  @override
+  String get studioPressSummer => 'ฤดูร้อน';
+
+  @override
+  String get studioPressAutumn => 'ฤดูใบไม้ร่วง';
+
+  @override
+  String get studioPressWinter => 'ฤดูหนาว';
+
+  @override
+  String get studioPressHalloween => 'ฮาโลวีน';
+
+  @override
+  String get studioPressChristmas => 'คริสต์มาส';
+
+  @override
+  String get studioPressNewYear => 'ปีใหม่';
+
+  @override
+  String get campaignCentenaryTitle => 'หนึ่งร้อยปี';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'อุรุกวัย หนึ่งร้อยปีหลังชิงแชมป์โลกครั้งแรก หนึ่งรอบ';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'ปี 1930 อุรุกวัยเป็นเจ้าภาพชิงแชมป์โลกครั้งแรกและคว้าแชมป์ หนึ่งร้อยปีต่อมา สเปน โปรตุเกส และโมร็อกโกเป็นเจ้าภาพ และไม่มีใครยกที่ว่างให้อุรุกวัย คุณต้องผ่านรอบคัดเลือกเอง ถ้าทำได้ นัดแรกในรอบสุดท้ายของคุณจะเล่นในบ้านที่มอนเตวิเดโอ คนสามล้านคน เรื่องราวเก่าแก่ที่น่าภูมิใจ และหนึ่งฤดูร้อนเพื่อเขียนบทต่อไป';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'เข้ารอบก่อนรองชนะเลิศในชิงแชมป์โลกครบร้อยปี';
+
+  @override
+  String get campaignStars1Centenary => 'เข้ารอบ 8 ทีม';
+
+  @override
+  String get campaignStars2Centenary => 'เข้าชิงชนะเลิศ';
+
+  @override
+  String get campaignStars3Centenary => 'คว้าแชมป์ชิงแชมป์โลก';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'ที่มอนเตวิเดโอ ผู้คนจะเล่าเรื่องนี้เคียงข้างปี 1930 หนึ่งร้อยปีเป็นการรอคอยบทใหม่ที่ยาวนาน';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'ครบร้อยปีผ่านไปโดยไม่มีงานฉลอง ที่มอนเตวิเดโอยังคงเล่าเรื่องปี 1930';
+
+  @override
+  String get campaignMonacoTitle => 'ดาวแห่งราชรัฐ';
+
+  @override
+  String get campaignMonacoTwist =>
+      'โมนาโกเข้ามาแทนที่อันดอร์ราในยุโรปพร้อมดาวหกคนจากสโมสรท้องถิ่น ห้ารอบ';
+
+  @override
+  String get campaignMonacoIntro =>
+      'สองตารางกิโลเมตรระหว่างเทือกเขาแอลป์กับทะเล ท่าเรือชื่อดังและสโมสรใหญ่ แต่ไม่เคยมีที่ในฟุตบอลยุโรป ตอนนี้โมนาโกเข้ามาแทนที่อันดอร์ราและเริ่มที่อันดับ 100 สโมสรทำหน้าที่ของตนแล้ว ดาวหกคนรับหนังสือเดินทางโมนาโกและสวมเสื้อแดงขาว ที่เหลือในทีมเป็นคนท้องถิ่นฝีเท้าราวลักเซมเบิร์ก รวมแล้วเป็นทีมระดับกลางที่มีดาวไม่กี่คน และดาวจะไม่หนุ่มตลอดไป ห้ารอบเพื่อไปชิงแชมป์ยุโรป จากนั้นชิงแชมป์โลก และคว้าแชมป์หนึ่งในสองรายการ';
+
+  @override
+  String get campaignMonacoGoal => 'ผ่านเข้ารอบชิงแชมป์ยุโรป';
+
+  @override
+  String get campaignStars1Monaco => 'ผ่านเข้ารอบชิงแชมป์ยุโรป';
+
+  @override
+  String get campaignStars2Monaco => 'ผ่านเข้ารอบชิงแชมป์โลก';
+
+  @override
+  String get campaignStars3Monaco => 'คว้าแชมป์ชิงแชมป์ยุโรปหรือชิงแชมป์โลก';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'เรือยอชต์ในท่าเรือบีบแตรทั้งคืน แขกตัวเล็กที่สุดของโต๊ะอยู่จนถึงมื้อค่ำ';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'เหล่าดาวกลับสู่สโมสรและท่าเรือเงียบสงบ หน้าผาหินยังตั้งอยู่ รอคนต่อไป';
+
+  @override
+  String get campaignHomeOnlyTitle => 'เฉพาะในบ้าน';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'บราซิล ใช้เฉพาะผู้เล่นจากลีกบราซิล สองรอบ';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'สมาคมเบื่อทีมชาติที่นัดเจอกันที่สนามบิน ตั้งแต่วันนี้ มีเพียงคนที่เล่นในบราซิลเท่านั้นที่สวมเสื้อเหลืองได้ ชื่อดังในยุโรปหมดสิทธิ์ เว้นแต่จะกลับบ้าน และคนที่โลกไม่เคยได้ยินชื่อเข้ามาแทน จับตาการย้ายทีมด้วย ใครเซ็นสัญญาในต่างประเทศจะหลุดจากทีมของคุณ สองรอบเพื่อพิสูจน์ว่าลีกในบ้านก็เพียงพอ';
+
+  @override
+  String get campaignHomeOnlyGoal => 'เข้ารอบรองชนะเลิศชิงแชมป์โลก';
+
+  @override
+  String get campaignStars1HomeOnly => 'เข้ารอบรองชนะเลิศชิงแชมป์โลก';
+
+  @override
+  String get campaignStars2HomeOnly => 'คว้าแชมป์ชิงแชมป์โลก';
+
+  @override
+  String get campaignStars3HomeOnly => 'และคว้าแชมป์ถ้วยอเมริกาใต้';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'ไม่มีใครถามหาผู้เล่นในยุโรปอีกแล้ว ลีกในบ้านก็เพียงพอ';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'สมาคมยกเลิกกฎอย่างเงียบ ๆ และโทรศัพท์ในยุโรปก็ดังขึ้นอีกครั้ง';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'กฎ: เลือกได้เฉพาะผู้เล่นของสโมสรในประเทศของทีมชาติ ไม่ว่าคุณจะเลือกเองหรือให้คนอื่นเลือกแทน ใครเซ็นสัญญาในต่างประเทศจะหลุดไป และใครกลับบ้านก็เลือกได้อีกครั้ง';
+
+  @override
+  String get callUpsHomeLeague =>
+      'เฉพาะลีกในประเทศ: เรียกตัวผู้เล่นของสโมสรต่างประเทศไม่ได้ ถ้าเขากลับบ้าน ก็เรียกได้อีกครั้ง';
+
+  @override
+  String get onlineBackupTitle => 'รหัสสำรอง';
+
+  @override
+  String get onlineBackupNote => 'ย้ายโปรไฟล์ของคุณไปยังอุปกรณ์เครื่องใหม่';
+
+  @override
+  String get onlineBackupWhy =>
+      'จดรหัสนี้ไว้ หากอุปกรณ์หาย รหัสนี้จะนำชื่อเล่น ห้อง และสถิติของคุณกลับมา';
+
+  @override
+  String get onlineBackupSecret =>
+      'อย่าให้ใครเห็น ใครที่มีรหัสนี้สามารถเอาโปรไฟล์ของคุณไปได้';
+
+  @override
+  String get onlineBackupCopy => 'คัดลอกรหัส';
+
+  @override
+  String get onlineBackupCopied => 'คัดลอกรหัสแล้ว';
+
+  @override
+  String get onlineBackupNew => 'สร้างรหัสใหม่';
+
+  @override
+  String get onlineBackupNewBody => 'รหัสเก่าจะใช้ไม่ได้อีก';
+
+  @override
+  String get onlineBackupHave => 'ฉันมีโปรไฟล์อยู่แล้ว';
+
+  @override
+  String get onlineBackupRestore => 'กู้คืนโปรไฟล์';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'ใส่รหัสสำรองจากอุปกรณ์เครื่องเก่า จากนั้นโปรไฟล์จะใช้ได้เฉพาะในอุปกรณ์เครื่องนี้';
+
+  @override
+  String get onlineBackupWrong => 'รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง';
 
   @override
   String get settingsFullscreenTitle => 'เต็มหน้าจอ';

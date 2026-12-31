@@ -375,3 +375,46 @@ Through 2034 none and youth are identical to before: the first boys on the new
 rules (intake age 11) are only 19 at the end of cycle 2, so rules 1-2 show in
 the senior side from cycle 3 on. The 12-cycle trend run was not done within
 the time budget.
+
+## The climb rules (1.3, 2026-12-31)
+
+Players' complaint: a weak side can never be top. The owner's target: San
+Marino among the best after some 30 to 40 cycles, not the same way twice, with
+progress to see all the way for a manager who does things well.
+
+What was wrong: compounding (`GrowthEra.anchorScale`) was only for the 56
+nations whose day-one top 30 stands below 52. A nation that started a little
+better (Faroe Islands, Kenya, Luxembourg) stood still whatever its manager did,
+and the intakes of a nation were drawn alike in every save. Changing the split
+between the cycle's money and the building does not help: more weight on the
+building slows a small nation, and those at the wall stay there.
+
+The rules, gated by the `growth3` marker (`GrowthEra.climbKind`; from the first
+intake for a new career, from the next one for an older save, never on a custom
+database):
+
+| rule | constant(s) |
+|---|---|
+| every nation outside the day-one top 50 compounds, from Youth level 2 | `strongRank`, `compoundingLevel` |
+| the senior side is read halfway between its best 23 and its best 30 | `coreStrength`, `coreKey` |
+| compounding stops at an anchor of 80 (a best 23 of about 84) | `climbCeiling` |
+| each save draws its own intakes (from year 1) | `intakeSalt` |
+
+Squad growth alone (no matches, no naturalisation), average of the best 23,
+median of 12 careers; "top" is 81 or more:
+
+| nation, manager | start | c5 | c10 | c20 | c30 | c40 | top in cycle |
+|---|---|---|---|---|---|---|---|
+| San Marino, good | 43 | 53 | 59 | 67 | 74 | 83 | 30-42 |
+| San Marino, average | 43 | 49 | 52 | 56 | 60 | 65 | never |
+| Malta, good | 52 | 60 | 65 | 75 | 83 | 85 | 23-33 |
+| Faroe Islands, good | 58 | 61 | 66 | 74 | 82 | 85 | 21-35 |
+| Faroe Islands, average | 58 | 58 | 61 | 66 | 72 | 77 | 38-never |
+| Kenya, good | 61 | 65 | 67 | 75 | 81 | 84 | 26-34 |
+
+A manager who puts nothing into youth stays where he started or slides. Good:
+EUR 9M a cycle into Youth, up to 30M as the side climbs, and points into youth
+development; average: EUR 4M to 10M.
+
+The world ranking lags the squad: most of a minnow's matches are against far
+stronger sides.

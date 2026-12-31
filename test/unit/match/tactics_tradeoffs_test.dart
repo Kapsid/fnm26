@@ -343,10 +343,16 @@ void main() {
       // Before the 2026-10-16 tuning it conceded LESS than the base. What
       // must hold: a press is never a free defensive gain, and never a
       // scoring loss.
-      final base = _plan(const TacticalInstructions());
-      final press = _plan(const TacticalInstructions(pressing: 90));
+      // Read over 8000 seeds since 1.3: the gap is 0.014 there, with or
+      // without the video referee's more frequent card checks. The 2000 read
+      // before had it on 0.015 by chance, and any change tipped it over.
+      final base = _plan(const TacticalInstructions(), seeds: 8000);
+      final press = _plan(
+        const TacticalInstructions(pressing: 90),
+        seeds: 8000,
+      );
       expect(press.goalsFor, greaterThan(base.goalsFor - 0.02));
-      expect(press.goalsAgainst, greaterThan(base.goalsAgainst + 0.015));
+      expect(press.goalsAgainst, greaterThan(base.goalsAgainst + 0.01));
     });
     test('a press is punished by direct pace', () {
       const press = TacticalInstructions(pressing: 90, defensiveLine: 80);
@@ -468,10 +474,12 @@ void main() {
         // chalk a goal off (1.8% of goals against 1.3%). Again at 10684
         // (+0.6%) for lighter in-match fatigue (2026-12-11, the base drain
         // a sixth lower): legs last longer, so the last half hour is played
-        // a touch nearer full strength at both ends.
+        // a touch nearer full strength at both ends. Again at 10660 (-0.2%)
+        // for the video referee's more frequent looks at cards (1.3): the
+        // reds are as many, given and taken back in other matches.
         final n = _lab('neutral');
         final m = _mirror(n, n);
-        expect(m.total * 4000, closeTo(10684, 1e-6));
+        expect(m.total * 4000, closeTo(10660, 1e-6));
       },
     );
     // +0.092 on average (counter +0.127, highPress +0.020, possession +0.171,

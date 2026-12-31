@@ -16,10 +16,9 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/competition/afc_qualifying.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
-import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
-import 'package:fnm/domain/services/competition/hosts.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -32,10 +31,10 @@ import 'driver.dart';
 /// A save from before the biennial championships (see [ContinentalBiennial])
 /// keeps one edition a confederation in the cycle under way and switches at
 /// its rollover: the next cycle carries the marker, North America's first
-/// edition has its preliminary round and Africa's its own qualifying, both
-/// drawn with the new cycle; the second editions come later in it. Asia's
-/// five-round qualifying (see [AfcQualifying]) switches at the same
-/// rollover: its first round is drawn with the new cycle.
+/// edition waits for the Nations Cup that opens the cycle and Africa's has
+/// its own qualifying, drawn with the new cycle; the second editions come
+/// later in it. Asia's five-round qualifying (see [AfcQualifying]) switches
+/// at the same rollover: its first round is drawn with the new cycle.
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   const build = 'v110_37';
@@ -140,19 +139,17 @@ void main() {
       isFalse,
     );
 
-    // North America's first edition: filled from the Nations Cup the
-    // closing cycle played, its League A kept at the rollover. On the real
-    // region's shape from the cycle the rollover opens (1.2.2, see
-    // NaCupQualifying): that Nations Cup's Finals Four sides (an edition
-    // drawn before the quarter-finals) and the hosts straight in, the rest
-    // in a preliminary round of two-legged ties in March W-3, drawn with the
-    // cycle. No more qualifying groups.
-    final prevA = await CareerService.naPreviousLeagueA(comp, id, next);
-    expect(prevA, isNotNull);
+    // North America's first edition: on the real region's shape from the
+    // cycle the rollover opens (1.2.2, see NaCupQualifying), so no
+    // qualifying groups. From 1.3 on that cycle plays two Nations Cups, the
+    // first in the autumn it opens, and that one fills the cup: nothing of
+    // its preliminary round is drawn at the rollover.
     expect(await NaCupQualifying.isOn(comp, id, next, 0), isTrue);
     expect(await NaCupQualifying.isOn(comp, id, next, 1), isTrue);
-    final direct = await CareerService.naPreviousQfWinners(comp, id, next);
-    expect(direct, hasLength(4));
+    expect(
+      await comp.hasWatchedDraw(id, next, Calendar2.northAmericaTwiceKind),
+      isTrue,
+    );
     expect(
       await comp.hasTournament(
         id,
@@ -162,30 +159,20 @@ void main() {
       ),
       isFalse,
     );
-    final naHosts = WorldCupHosts.continentalHostsFor(
-      confederation: Confederation.northAmerica,
-      cycle: next,
-      seed: (await c.read(careerRepositoryProvider).byId(id))!.rngSeed,
-      nations: await c.read(nationRepositoryProvider).forCareer(id),
+    final naNc = await comps(db, id, next, CompetitionKind.nationsLeague);
+    expect(
+      naNc.where((r) => r.confederation == Confederation.northAmerica),
+      isNotEmpty,
     );
-    final directIn = direct.where((d) => !naHosts.contains(d)).toList();
-    final prelims = await CareerService.naCupPrelimLegs(
-      comp,
-      id,
-      wcYear: CareerService.worldCupYear(next),
-      edition: 0,
+    expect(
+      await CareerService.naCupPrelimLegs(
+        comp,
+        id,
+        wcYear: CareerService.worldCupYear(next),
+        edition: 0,
+      ),
+      isEmpty,
     );
-    final size =
-        ContinentalCups.byConfederation[Confederation.northAmerica]!.size;
-    expect(prelims, hasLength((size - naHosts.length - directIn.length) * 2));
-    final entrants = {
-      for (final f in prelims) ...[f.homeNationId, f.awayNationId],
-    };
-    expect(entrants.intersection({...naHosts, ...directIn}), isEmpty);
-    for (final f in prelims) {
-      expect(f.date.year, CareerService.worldCupYear(next) - 3);
-      expect(f.date.month, 3);
-    }
     final af = await comp.tournamentGroupTables(
       id,
       CompetitionKind.continentalQualifying,

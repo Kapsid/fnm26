@@ -10,7 +10,6 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
-import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
@@ -25,6 +24,7 @@ import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -212,10 +212,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
                   padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                   child: Row(
                     children: [
-                      SizedBox(
-                        width: 38,
-                        child: TacticalChip(p.position.label),
-                      ),
+                      PlayerPosTile(p),
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
                         child: Text(
@@ -452,10 +449,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
         ),
         child: Row(
           children: [
-            SizedBox(
-              width: YouthPoolScreen.positionWidth,
-              child: TacticalChip(p.position.label),
-            ),
+            PlayerPosTile(p),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(

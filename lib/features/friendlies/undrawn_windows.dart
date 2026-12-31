@@ -41,6 +41,7 @@ Future<Set<(int, int)>> undrawnWindows(
   final now = career.inGameDate;
   final wcYear = CareerService.worldCupYear(cycle);
   final list = nations.values.toList();
+  final twice = await Calendar2.twiceIn(comp, id, cycle);
   final out = <(int, int)>{};
   void block(int year, List<int> months) {
     for (final m in months) {
@@ -98,8 +99,12 @@ Future<Set<(int, int)>> undrawnWindows(
         block(wcYear - 2, const [3, 6]);
       }
     case Confederation.northAmerica:
-      // The second edition's preliminary round, and the Nations Cup's
-      // Finals, all in March once the autumn is over.
+      // A championship's preliminary round, and the Nations Cup's Finals,
+      // all in March once the cup's autumn is over: the second edition's,
+      // and the first's where it is filled from a cup of its own cycle.
+      if (twice.contains(conf) && now.isBefore(DateTime(wcYear - 4, 12))) {
+        block(wcYear - 3, const [3]);
+      }
       if (now.isBefore(DateTime(wcYear - 2, 12))) {
         block(wcYear - 1, const [3]);
       }
@@ -111,10 +116,17 @@ Future<Set<(int, int)>> undrawnWindows(
   // ------------------------------------------------------ the Nations Cup
   if (NationsCups.ofManager(conf) == conf) {
     const cup = CompetitionKind.nationsLeague;
-    final edition = Calendar2.gradedEdition(conf, calendar2: true);
-    if (!await drawn(cup, edition: edition)) {
-      block(wcYear - 2, const [9, 10, 11]);
-    } else {
+    for (final edition in Calendar2.editionsOf(conf, twice: twice)) {
+      final year = Calendar2.nationsCupLeagueYear(
+        wcYear,
+        conf,
+        edition,
+        twice: twice,
+      );
+      if (!await drawn(cup, edition: edition)) {
+        block(year, const [9, 10, 11]);
+        continue;
+      }
       // Its ties in November: North America's quarter-finals and Play-In,
       // Africa's knockouts, drawn once the groups are over.
       final ties = conf == Confederation.africa
@@ -132,9 +144,10 @@ Future<Set<(int, int)>> undrawnWindows(
               round,
               kind: cup,
               confederation: conf,
+              edition: edition,
             )).isNotEmpty;
       }
-      if (!made) block(wcYear - 2, const [11]);
+      if (!made) block(year, const [11]);
     }
   }
 

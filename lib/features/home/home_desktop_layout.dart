@@ -70,6 +70,12 @@ class _HomeDesktopLayout extends StatelessWidget {
                           onTap: () => context.go(Routes.classic),
                         ),
                         _MenuRow(
+                          key: HomeScreen.multiplayerKey,
+                          label: l.multiplayerTitle,
+                          onTap: () => context.go(Routes.multiplayer),
+                        ),
+                        const _MonthlyRow(),
+                        _MenuRow(
                           key: HomeScreen.editorKey,
                           label: l.homeEditor,
                           onTap: () => context.go(Routes.editor),
@@ -213,6 +219,26 @@ class _MenuRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The challenge of the month, as a line of the menu: the task, the days left
+/// over it and its nation's flag.
+class _MonthlyRow extends ConsumerWidget {
+  const _MonthlyRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final now = ref.watch(monthlyClockProvider)();
+    final challenge = MonthlyChallenges.at(now);
+    return _MenuRow(
+      key: HomeScreen.monthlyKey,
+      above: '${l.monthlyTitle} · ${monthlyTimeLeft(l, challenge, now)}',
+      label: monthlyName(l, ref, challenge),
+      flag: ref.watch(nationByIdProvider(challenge.nationId)).valueOrNull?.code,
+      onTap: () => context.go(monthlyLocation(challenge)),
     );
   }
 }

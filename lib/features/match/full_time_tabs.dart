@@ -61,6 +61,7 @@ PlayerMatchLine playerMatchLine(MatchResult r, int playerId) {
       case MatchEventType.injury:
         if (e.playerId == playerId && e.minute < off) off = e.minute;
       case MatchEventType.disallowedGoal:
+      case MatchEventType.cancelledCard:
         break;
     }
   }

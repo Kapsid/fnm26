@@ -32,4 +32,6 @@ abstract final class NightColors {
   static const medalSilver = Color(0xFFBFC7CE);
   static const medalBronze = Color(0xFFCD8B62);
   static const medalPlatinum = Color(0xFF8AD9D2);
+  static const ySilver = Color(0xFFC9CDD2);
+  static const ySilverMuted = Color(0xFF8F949A);
 }

@@ -938,7 +938,8 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
     );
   }
 
-  /// The callouts of the script on show (the woodwork, the cards), and
+  /// The callouts of the script on show (the woodwork, the cards, a
+  /// handball), and
   /// their painter.
   ({PitchScript script, List<PitchCallout> callouts})? _callouts;
   PitchCalloutPainter? _calloutPainter;
@@ -959,6 +960,7 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       crossbar: l.pitchCalloutCrossbar,
       yellowCard: l.pitchCalloutYellowCard,
       redCard: l.pitchCalloutRedCard,
+      handball: l.pitchCalloutHandball,
     );
     final projection = PitchMatchView.projectionFor(drawSize);
     final p = _calloutPainter;

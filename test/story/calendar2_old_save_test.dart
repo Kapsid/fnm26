@@ -11,6 +11,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -229,15 +230,22 @@ void main() {
         ),
         isEmpty,
       );
-      // North America keeps its one cup in the old slot.
-      for (final f in await fixturesOf(
+      // North America's too, from 1.3 on: the cycle a rollover opens plays
+      // two, the first in the autumn it opens.
+      expect(
+        await comp.hasWatchedDraw(id, next, Calendar2.northAmericaTwiceKind),
+        isTrue,
+      );
+      final naNc = await fixturesOf(
         db,
         id,
         next,
         CompetitionKind.nationsLeague,
         Confederation.northAmerica,
-      )) {
-        expect(f.date.year, opens + 2, reason: '${f.date}');
+      );
+      expect(naNc, isNotEmpty);
+      for (final f in naNc) {
+        expect(f.date.year, opens, reason: '${f.date}');
       }
     },
     timeout: const Timeout(Duration(minutes: 10)),

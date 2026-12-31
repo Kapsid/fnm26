@@ -112,10 +112,11 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
         career.cyclePointer,
         nationsCupDrawKind,
       );
-  // Europe's second edition (calendar2) is built in the July after the first
+  // The second edition of a cycle with two is built in the summer after the first
   // is crowned but drawn only before its first match, more than a year on.
   // Until that draw the cup shows the first edition, whose tables decided
-  // the Euro's play-off paths, rather than nothing at all.
+  // the Euro's play-off paths (or North America's championship), rather
+  // than nothing at all.
   int? edition;
   if (!drawWatched &&
       await comp.hasTournament(
@@ -205,7 +206,8 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
           ...await round(NaCupQualifying.qfLeg2),
         ];
   // North America's cup on the real 2026-27 shape.
-  final ncEdition = edition ?? Calendar2.firstEdition;
+  final ncEdition =
+      edition ?? await Calendar2.latestEdition(comp, careerId, conf);
   final na27 =
       conf == Confederation.northAmerica &&
       await NaNationsCup.isOn(comp, careerId, career.cyclePointer, ncEdition);
@@ -242,7 +244,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
       await comp.hasWatchedDraw(
         careerId,
         career.cyclePointer,
-        NationsCup.playoffsKind(conf, edition ?? Calendar2.firstEdition),
+        NationsCup.playoffsKind(conf, ncEdition),
       );
   final maxTier = NationsCup.lowestTier(
     tiers: tiers,
@@ -312,6 +314,7 @@ nationsCupProvider = FutureProvider.autoDispose.family<NationsCupData?, NationsC
             rngSeed: career.rngSeed,
             nations: nations,
             groups: groups,
+            ncEdition: ncEdition,
           )
         : null,
     hasPlayoffs: hasPlayoffs,

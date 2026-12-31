@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
@@ -103,7 +104,7 @@ nationsCupDrawProvider = FutureProvider.autoDispose
               comp,
               careerId,
               career.cyclePointer,
-              0,
+              await Calendar2.latestEdition(comp, careerId, conf),
             )
           : const <int, int>{};
       int rank(int id) =>

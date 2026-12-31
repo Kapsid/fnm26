@@ -99,7 +99,12 @@ void main() {
       ];
       expect(years, [w - 3, w - 1]);
       final prelim = ContinentalBiennial.naPrelim(w);
-      final ncYear = Calendar2.nationsCupLeagueYear(w, na, 0, calendar2: true);
+      final ncYear = Calendar2.nationsCupLeagueYear(
+        w,
+        na,
+        0,
+        twice: Calendar2.europeTwice,
+      );
       final e0 = finals(na, w, 0);
       expect(prelim.deadline.isBefore(e0.first), isTrue);
       expectApart([
@@ -148,7 +153,7 @@ void main() {
         w,
         africa,
         0,
-        calendar2: true,
+        twice: Calendar2.europeTwice,
       );
       expectApart([
         finals(africa, w, 0),
