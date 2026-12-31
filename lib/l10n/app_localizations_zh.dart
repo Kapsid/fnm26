@@ -16688,6 +16688,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pitchCalloutRedCard => '红牌';
 
   @override
+  String get pitchCalloutHandball => '手球';
+
+  @override
   String get pitchVarCheckingGoal => '检查进球';
 
   @override

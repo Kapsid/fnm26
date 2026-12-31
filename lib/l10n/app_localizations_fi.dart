@@ -17385,6 +17385,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchCalloutRedCard => 'PUNAINEN KORTTI';
 
   @override
+  String get pitchCalloutHandball => 'KÄSIVIRHE';
+
+  @override
   String get pitchVarCheckingGoal => 'Maalia tarkistetaan';
 
   @override

@@ -17410,6 +17410,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchCalloutRedCard => 'ΚΟΚΚΙΝΗ ΚΑΡΤΑ';
 
   @override
+  String get pitchCalloutHandball => 'ΧΕΡΙ';
+
+  @override
   String get pitchVarCheckingGoal => 'Έλεγχος γκολ';
 
   @override

@@ -17733,6 +17733,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pitchCalloutRedCard => 'CARTONAȘ ROȘU';
 
   @override
+  String get pitchCalloutHandball => 'HENȚ';
+
+  @override
   String get pitchVarCheckingGoal => 'Verificare gol';
 
   @override

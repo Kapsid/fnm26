@@ -17480,6 +17480,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get pitchCalloutRedCard => 'CARTON ROUGE';
 
   @override
+  String get pitchCalloutHandball => 'MAIN';
+
+  @override
   String get pitchVarCheckingGoal => 'Vérification du but';
 
   @override

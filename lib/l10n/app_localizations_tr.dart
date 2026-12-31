@@ -17224,6 +17224,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pitchCalloutRedCard => 'KIRMIZI KART';
 
   @override
+  String get pitchCalloutHandball => 'ELLE OYNAMA';
+
+  @override
   String get pitchVarCheckingGoal => 'Gol inceleniyor';
 
   @override

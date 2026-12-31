@@ -17393,6 +17393,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pitchCalloutRedCard => 'ЧЕРВЕН КАРТОН';
 
   @override
+  String get pitchCalloutHandball => 'ИГРА С РЪКА';
+
+  @override
   String get pitchVarCheckingGoal => 'Проверка на гола';
 
   @override

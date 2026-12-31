@@ -17422,6 +17422,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pitchCalloutRedCard => 'CARTÃO VERMELHO';
 
   @override
+  String get pitchCalloutHandball => 'MÃO NA BOLA';
+
+  @override
   String get pitchVarCheckingGoal => 'A rever o golo';
 
   @override

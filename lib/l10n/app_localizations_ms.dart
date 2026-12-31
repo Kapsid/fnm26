@@ -17271,6 +17271,9 @@ class AppLocalizationsMs extends AppLocalizations {
   String get pitchCalloutRedCard => 'KAD MERAH';
 
   @override
+  String get pitchCalloutHandball => 'BOLA TANGAN';
+
+  @override
   String get pitchVarCheckingGoal => 'Menyemak gol';
 
   @override
