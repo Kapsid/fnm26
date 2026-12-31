@@ -56,10 +56,9 @@ language, forgetting a phone) is written.
 ## Before 1.3 is released
 
 - The real server, and its address in the build commands.
-- `docs/site/privacy.html` is rewritten for the online part in English and
-  Czech. The other 32 languages still say the old text: translate them once
-  the English is final. The site goes out with every push to `main`, so none
-  of it is public before 1.3 is merged.
+- The privacy policy for 1.3 waits in `docs/privacy-1.3` in English and Czech.
+  It goes into `docs/site`, in all 34 languages, on the day 1.3 is released:
+  that folder is public with every push to `main`.
 - The answers in `docs/app-store-connect-checklist.md` (section 3 and 5) and
   `docs/google-play-checklist.md` (section 5 and 6).
 - `kPressPackUnlocked` back to `false` (`lib/core/config/testing_flags.dart`).
