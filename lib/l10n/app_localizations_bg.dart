@@ -24958,12 +24958,32 @@ class AppLocalizationsBg extends AppLocalizations {
       'Футболът на Летните игри започва от следващия цикъл.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: на всеки четири години, 16 отбора до 23 г. с най-много $max по-възрастни играчи всеки. Не се брои за световната ранглиста.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: изключено в тази кариера. Включи турнира в Настройки: започва от следващия цикъл.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: начало от следващия цикъл.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Класират се домакинът и най-добрите отбори от континенталните първенства до 21 г. през $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Обяви състава';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Обяви състава';
+  }
 
   @override
   String get summerGamesNotQualified =>

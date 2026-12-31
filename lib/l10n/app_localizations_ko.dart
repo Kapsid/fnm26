@@ -24100,12 +24100,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String get summerGamesNextCycleNote => '하계 경기대회 축구는 다음 사이클부터 시작합니다.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: 4년마다 U-23 16개 팀이 팀당 최대 $max명의 와일드카드와 함께 출전한다. 세계 랭킹에는 반영되지 않는다.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: 이 커리어에서는 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: 다음 사이클부터 시작합니다.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return '개최국과 $year년 대륙별 U-21 선수권 상위 팀이 본선에 오른다.';
   }
 
   @override
   String get summerGamesNameSquad => '명단 발표';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: 명단 발표';
+  }
 
   @override
   String get summerGamesNotQualified => '당신의 팀은 이번 대회 본선에 오르지 못했다.';

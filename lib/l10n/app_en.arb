@@ -38499,6 +38499,36 @@
   "@summerGamesNextCycleNote": {
     "description": "Summer Games page: the setting is on but the current cycle has no tournament."
   },
+  "summerGamesAboutNamed": "{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.",
+  "@summerGamesAboutNamed": {
+    "description": "Summer Games page: the tournament under the name the player gave it in the database editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesOffNoteNamed": "{name}: off in this career. Turn it on in Settings: it starts from the next cycle.",
+  "@summerGamesOffNoteNamed": {
+    "description": "Summer Games page: the career has the setting off, the tournament renamed in the editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "summerGamesNextCycleNoteNamed": "{name}: starts from the next cycle.",
+  "@summerGamesNextCycleNoteNamed": {
+    "description": "Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "summerGamesQualifyingNote": "The host and the best sides of the {year} continental U-21 championships qualify.",
   "@summerGamesQualifyingNote": {
     "description": "Summer Games page: how sides qualify.",
@@ -38511,6 +38541,15 @@
   "summerGamesNameSquad": "Name your squad",
   "@summerGamesNameSquad": {
     "description": "Summer Games page: button to the call-up screen."
+  },
+  "summerGamesNameSquadNamed": "{name}: Name your squad",
+  "@summerGamesNameSquadNamed": {
+    "description": "Hub button: name the squad for the tournament, renamed in the editor to {name}.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "summerGamesNotQualified": "Your side did not qualify for this edition.",
   "@summerGamesNotQualified": {

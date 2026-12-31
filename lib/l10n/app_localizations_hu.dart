@@ -24820,12 +24820,32 @@ class AppLocalizationsHu extends AppLocalizations {
       'A Nyári Játékok labdarúgása a következő ciklustól indul.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: négyévente 16 U23-as csapat, mindegyikben legfeljebb $max korhatár feletti játékossal. Nem számít bele a világranglistába.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: ebben a karrierben kikapcsolva. Kapcsold be a tornát a Beállításokban: a következő ciklustól indul.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: a következő ciklustól indul.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'A rendező és a $year. évi kontinentális U21-es bajnokságok legjobb csapatai jutnak ki.';
   }
 
   @override
   String get summerGamesNameSquad => 'Keret kihirdetése';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Keret kihirdetése';
+  }
 
   @override
   String get summerGamesNotQualified =>

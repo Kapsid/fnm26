@@ -24777,12 +24777,32 @@ class AppLocalizationsId extends AppLocalizations {
       'Sepak bola Pesta Olahraga Musim Panas dimulai pada siklus berikutnya.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: setiap empat tahun, 16 tim U-23 dengan paling banyak $max pemain senior per tim. Tidak dihitung untuk peringkat dunia.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: nonaktif di karier ini. Aktifkan turnamen ini di Pengaturan: dimulai pada siklus berikutnya.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: dimulai pada siklus berikutnya.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Tuan rumah dan tim terbaik kejuaraan kontinental U-21 $year lolos.';
   }
 
   @override
   String get summerGamesNameSquad => 'Pilih skuad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Pilih skuad';
+  }
 
   @override
   String get summerGamesNotQualified => 'Timmu tidak lolos ke edisi ini.';

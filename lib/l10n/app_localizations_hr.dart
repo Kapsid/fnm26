@@ -25228,12 +25228,32 @@ class AppLocalizationsHr extends AppLocalizations {
       'Nogomet na Ljetnim igrama počinje od sljedećeg ciklusa.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: svake četiri godine 16 momčadi do 23 godine, svaka s najviše $max starija igrača. Ne računa se za svjetsku ljestvicu.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: isključeno u ovoj karijeri. Uključi turnir u Postavkama: počinje od sljedećeg ciklusa.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: početak od sljedećeg ciklusa.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Kvalificiraju se domaćin i najbolje momčadi kontinentalnih prvenstava do 21 godine $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Odaberi momčad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Odaberi momčad';
+  }
 
   @override
   String get summerGamesNotQualified =>

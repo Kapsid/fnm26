@@ -24996,12 +24996,32 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il calcio dei Giochi estivi parte dal prossimo ciclo.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: ogni quattro anni, 16 nazionali U-23 con al massimo $max fuori quota ciascuna. Non conta per il ranking mondiale.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: disattivato in questa carriera. Attiva il torneo nelle Impostazioni: partirà dal prossimo ciclo.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: si parte dal prossimo ciclo.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Si qualificano il paese ospitante e le migliori nazionali dei campionati continentali U-21 del $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Convoca la rosa';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Convoca la rosa';
+  }
 
   @override
   String get summerGamesNotQualified =>

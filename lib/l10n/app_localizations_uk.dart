@@ -25231,12 +25231,32 @@ class AppLocalizationsUk extends AppLocalizations {
       'Футбол на Літніх іграх почнеться з наступного циклу.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: раз на чотири роки, 16 команд U-23, у кожної не більше $max старших гравців. До світового рейтингу не зараховується.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: вимкнено в цій кар\'єрі. Увімкніть турнір у налаштуваннях: він почнеться з наступного циклу.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: початок з наступного циклу.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Проходять господарі та найкращі команди континентальних чемпіонатів U-21 $year року.';
   }
 
   @override
   String get summerGamesNameSquad => 'Назвати склад';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Назвати склад';
+  }
 
   @override
   String get summerGamesNotQualified =>

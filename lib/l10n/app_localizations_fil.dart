@@ -24928,12 +24928,32 @@ class AppLocalizationsFil extends AppLocalizations {
       'Magsisimula ang football ng Palarong Pantag-init sa susunod na cycle.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: tuwing apat na taon, 16 na koponang U-23 na may hanggang $max na manlalarong lampas sa edad bawat isa. Hindi ito binibilang sa world ranking.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: naka-off sa career na ito. I-on ang paligsahan sa Settings: magsisimula ito sa susunod na cycle.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: magsisimula sa susunod na cycle.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Pasok ang host at ang pinakamahuhusay na koponan ng mga kontinental na kampeonatong U-21 ng $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Piliin ang squad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Piliin ang squad';
+  }
 
   @override
   String get summerGamesNotQualified =>

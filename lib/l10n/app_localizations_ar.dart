@@ -25214,12 +25214,32 @@ class AppLocalizationsAr extends AppLocalizations {
       'كرة القدم في الألعاب الصيفية تبدأ من الدورة التالية.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: كل أربع سنوات، 16 منتخبًا تحت 23 سنة، لكل منها ما يصل إلى $max لاعبين فوق السن. لا تُحتسب في التصنيف العالمي.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: متوقفة في هذه المسيرة. فعّل البطولة من الإعدادات: تبدأ من الدورة التالية.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: تبدأ من الدورة التالية.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'يتأهل البلد المضيف وأفضل المنتخبات في البطولات القارية تحت 21 سنة لعام $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'اختر تشكيلتك';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: اختر تشكيلتك';
+  }
 
   @override
   String get summerGamesNotQualified => 'لم يتأهل منتخبك إلى هذه النسخة.';

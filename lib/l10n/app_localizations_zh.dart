@@ -24007,12 +24007,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name：每四年一届，16支U23球队参赛，每队最多$max名超龄球员。不计入世界排名。';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name：本生涯已关闭。可在设置中开启：将从下一周期开始。';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name：将从下一周期开始。';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return '东道主和$year年各大洲U21锦标赛的最佳球队获得参赛资格。';
   }
 
   @override
   String get summerGamesNameSquad => '选定大名单';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name：选定大名单';
+  }
 
   @override
   String get summerGamesNotQualified => '你的球队未能获得本届参赛资格。';

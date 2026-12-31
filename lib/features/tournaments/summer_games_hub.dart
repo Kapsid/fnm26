@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -175,7 +176,7 @@ class SummerGamesGroupCard extends StatelessWidget {
   static const Key cardKey = Key('hub.summerGames.group');
 
   static String title(AppLocalizations l, SummerGamesHub g) =>
-      '${l.compSummerGames} ${g.year}';
+      '${summerGamesLabel(l)} ${g.year}';
 
   static void open(BuildContext context, int careerId) =>
       context.push('${Routes.summerGames}?careerId=$careerId');

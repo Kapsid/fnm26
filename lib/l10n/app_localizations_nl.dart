@@ -24995,12 +24995,32 @@ class AppLocalizationsNl extends AppLocalizations {
       'Voetbal op de Zomerspelen begint vanaf de volgende cyclus.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: elke vier jaar 16 U-23-teams met elk maximaal $max dispensatiespelers. Het telt niet mee voor de wereldranglijst.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: uit in deze carrière. Zet het toernooi aan bij Instellingen: het begint vanaf de volgende cyclus.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: begint vanaf de volgende cyclus.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Het gastland en de beste teams van de continentale U-21-kampioenschappen van $year plaatsen zich.';
   }
 
   @override
   String get summerGamesNameSquad => 'Selecteer je ploeg';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Selecteer je ploeg';
+  }
 
   @override
   String get summerGamesNotQualified =>
