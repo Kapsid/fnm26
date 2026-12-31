@@ -245,11 +245,59 @@ void main() {
     expect(c.read(supporterPackTestTogglesProvider), kSupporterPackTestToggles);
   });
 
+  test('the Press Pack given to everyone: its rooms open, the others stay '
+      'for sale, a bought badge comes first', () {
+    ProviderContainer make({required bool unlocked}) {
+      final c = ProviderContainer(
+        overrides: [
+          supporterPackTestTogglesProvider.overrideWithValue(false),
+          pressPackUnlockedProvider.overrideWithValue(unlocked),
+        ],
+      );
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    final open = make(unlocked: true);
+    expect(open.read(supporterOwnedPacksProvider), [SupporterPack.press]);
+    expect(open.read(supporterPerksProvider).pressRooms, isTrue);
+    expect(open.read(supporterPerksProvider).managerOutfits, isFalse);
+    // Its badge is his to pick, but never put on by itself.
+    expect(open.read(supporterBadgeProvider), isNull);
+    open.read(supporterBadgeChoiceProvider.notifier).state =
+        SupporterPack.press;
+    expect(open.read(supporterBadgeProvider), SupporterPack.press);
+    open.read(supporterBadgeChoiceProvider.notifier).state = null;
+    open.read(supporterOwnedProductsProvider.notifier).state = {
+      SupporterPack.manager.productId,
+    };
+    expect(open.read(supporterOwnedPacksProvider), [
+      SupporterPack.press,
+      SupporterPack.manager,
+    ]);
+    expect(open.read(supporterBadgeProvider), SupporterPack.manager);
+    // Bought for real as well: once, where it was obtained.
+    open.read(supporterOwnedProductsProvider.notifier).state = {
+      SupporterPack.manager.productId,
+      SupporterPack.press.productId,
+    };
+    expect(open.read(supporterOwnedPacksProvider), [
+      SupporterPack.manager,
+      SupporterPack.press,
+    ]);
+
+    final locked = make(unlocked: false);
+    expect(locked.read(supporterOwnedPacksProvider), isEmpty);
+    expect(locked.read(supporterPerksProvider).pressRooms, isFalse);
+  });
+
   group('owned packs and the badge', () {
     ProviderContainer make({required bool toggles}) {
       final c = ProviderContainer(
         overrides: [
           supporterPackTestTogglesProvider.overrideWithValue(toggles),
+          // As sold: the temporary gift (kPressPackUnlocked) off.
+          pressPackUnlockedProvider.overrideWithValue(false),
         ],
       );
       addTearDown(c.dispose);
@@ -430,6 +478,8 @@ void main() {
       final c = ProviderContainer(
         overrides: [
           supporterPackTestTogglesProvider.overrideWithValue(false),
+          // As sold: the temporary gift (kPressPackUnlocked) off.
+          pressPackUnlockedProvider.overrideWithValue(false),
           supporterServiceProvider.overrideWith((ref) {
             final s = SupporterService(
               ref,
