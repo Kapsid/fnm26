@@ -9,6 +9,7 @@ import 'package:fnm/features/home/home_screen.dart';
 import 'package:fnm/features/monthly/monthly_challenge_screen.dart';
 import 'package:fnm/features/monthly/monthly_list_screen.dart';
 import 'package:fnm/features/multiplayer/multiplayer_screen.dart';
+import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/seeded_save.dart';
@@ -126,7 +127,10 @@ void main() {
     save.container.read(premiumUnlockedProvider.notifier).state = true;
     await settle(tester);
     expect(find.byKey(MultiplayerScreen.lockKey), findsNothing);
+    // Built without a server's address: no use in trying again.
     expect(find.byKey(MultiplayerScreen.unavailableKey), findsOneWidget);
+    expect(find.text(enL.multiplayerUnavailableNote), findsOneWidget);
+    expect(find.byKey(OnlineOutagePage.retryKey), findsNothing);
     await tapOn(tester, MultiplayerScreen.leaveKey);
     expect(at(save).path, Routes.home);
     await close(tester, save);

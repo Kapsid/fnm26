@@ -5,6 +5,21 @@ Durable Object a room. The game is told its address when it is built:
 `--dart-define=FNM_ONLINE_URL=https://…`. Without it the game says that
 multiplayer is not available; everything else works.
 
+For trying it out, TestFlight's closed testing included:
+
+```
+flutter build ipa --release --build-number=<higher than the last> \
+  --dart-define=FNM_ONLINE_URL=https://fnm-server-test.urbanczyk-martin1.workers.dev
+```
+
+Testers who do not own Unlimited buy it for free in TestFlight's sandbox. For a
+simulator without a store add `--dart-define=FNM_TEST_UNLIMITED=true`, which
+opens it for everybody.
+
+Such a build must never be submitted from TestFlight to the App Store. Flutter
+leaves the values of the last build in `ios/Flutter/Generated.xcconfig`, and an
+archive made in Xcode takes them: build with `flutter build ipa` every time.
+
 | | Trial | Real |
 |---|---|---|
 | Worker | `fnm-server-test` | `fnm-server` (not made yet) |
