@@ -51,7 +51,8 @@ void main() {
       for (var i = 0; i < r.events.length; i++) {
         final e = r.events[i];
         if (e.type != MatchEventType.yellowCard &&
-            e.type != MatchEventType.redCard) {
+            e.type != MatchEventType.redCard &&
+            e.type != MatchEventType.cancelledCard) {
           continue;
         }
         cards++;
@@ -74,6 +75,7 @@ void main() {
             isIn([
               MatchEventType.yellowCard,
               MatchEventType.redCard,
+              MatchEventType.cancelledCard,
             ]),
           );
         }
@@ -477,6 +479,7 @@ void main() {
           case MatchEventType.goal:
           case MatchEventType.yellowCard:
           case MatchEventType.disallowedGoal:
+          case MatchEventType.cancelledCard:
             break;
         }
       }
