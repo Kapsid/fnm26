@@ -299,19 +299,32 @@ _Swaps _worldSwaps(AppLocalizations l, ActiveWorld world) {
   }
   final to = <String, String>{};
   final every = <String>{};
-  // Two competitions can share a name in a language (English calls Europe's
-  // and Africa's both "Nations Cup"): the manager's own is meant.
-  final own = conf == null ? null : NationsCups.forConfederation(conf)?.name;
-  final names = _gameNames(l)
-    ..sort((a, b) => (b.$1 == own ? 1 : 0) - (a.$1 == own ? 1 : 0));
-  for (final (stored, game) in names) {
-    final named = world.competition(stored);
-    for (final form in {game, game.toUpperCase()}) {
-      if (form.trim().isEmpty || !every.add(form)) continue;
-      if (named != null) {
-        to[form] = form == game ? named : named.toUpperCase();
-      }
+  void swap(String form, String? named) {
+    for (final (from, name) in [
+      (form, named),
+      (form.toUpperCase(), named?.toUpperCase()),
+    ]) {
+      if (from.trim().isEmpty || !every.add(from)) continue;
+      if (name != null) to[from] = name;
     }
+  }
+
+  // Copy saying plain "Nations Cup" means the manager's own, whatever its
+  // full name ("North America Nations Cup") and even where two share one
+  // (English calls Europe's and Africa's both "Nations Cup"). A continent
+  // without such a cup keeps the plain words: Europe's name is not its own.
+  if (conf != null) {
+    final own = NationsCups.forConfederation(conf)?.name;
+    swap(l.compNationsCup, own == null ? null : world.competition(own));
+  }
+  for (final (stored, game) in _gameNames(l)) {
+    swap(game, world.competition(stored));
+  }
+  // A new name can hold a game name inside it ("UEFA European
+  // Championship"): text that already carries it is left as it is.
+  for (final (stored, _) in _gameNames(l)) {
+    final named = world.competition(stored);
+    if (named != null) swap(named, null);
   }
   // Names that were not renamed still take part, mapped to themselves, so a
   // longer one ("African Nations Cup") shields the shorter inside it.

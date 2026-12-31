@@ -89,8 +89,12 @@ class _NationsCupTabletLayout extends ConsumerWidget {
           )),
         )
         .valueOrNull;
-    // Europe's cup keeps the title it always had; the others are named.
-    final title = view == null || view.cupName == NationsCups.europe
+    // Europe's cup keeps the title it always had, unless a custom world
+    // renamed it; the others are named.
+    final title =
+        view == null ||
+            (view.cupName == NationsCups.europe &&
+                ActiveWorld.current.competition(view.cupName) == null)
         ? l.tourContNationsCup
         : competitionLabel(l, view.cupName).capsIn(l.localeName);
     return TabletDetailPage(
