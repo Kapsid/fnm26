@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Die Europameisterschaft oder die Weltmeisterschaft gewinnen",
   "campaignHomeOnlyGoal": "Ein WM-Halbfinale erreichen",
   "campaignStars1HomeOnly": "Ein WM-Halbfinale erreichen",
-  "campaignStars2HomeOnly": "Die Weltmeisterschaft gewinnen"
+  "campaignStars2HomeOnly": "Die Weltmeisterschaft gewinnen",
+  "onlineBackupTitle": "Sicherungscode",
+  "onlineBackupNote": "Bringt Ihr Profil auf ein neues Handy",
+  "onlineBackupWhy": "Notieren Sie diesen Code. Wenn Sie Ihr Handy verlieren, bringt er Spitznamen, Räume und Bilanzen zurück.",
+  "onlineBackupSecret": "Zeigen Sie ihn niemandem. Wer den Code hat, kann Ihr Profil übernehmen.",
+  "onlineBackupCopy": "Code kopieren",
+  "onlineBackupCopied": "Code kopiert",
+  "onlineBackupNew": "Neuen Code erstellen",
+  "onlineBackupNewBody": "Der alte Code gilt dann nicht mehr.",
+  "onlineBackupHave": "Ich habe schon ein Profil",
+  "onlineBackupRestore": "Profil wiederherstellen",
+  "onlineBackupRestoreWhy": "Geben Sie den Sicherungscode von Ihrem alten Handy ein. Das Profil funktioniert danach nur noch auf diesem Handy.",
+  "onlineBackupWrong": "Dieser Code gilt nicht. Prüfen Sie ihn und versuchen Sie es erneut."
 }

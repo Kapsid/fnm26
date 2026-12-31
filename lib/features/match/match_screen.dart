@@ -76,6 +76,7 @@ import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/live_momentum.dart';
 import 'package:fnm/features/match/match_feedback.dart';
 import 'package:fnm/features/match/match_flow_charts.dart';
+import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_team_level.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
@@ -115,6 +116,7 @@ import 'package:go_router/go_router.dart';
 
 part 'match_broadcast_board.dart';
 part 'match_duel.dart';
+part 'match_recall.dart';
 part 'match_elsewhere_banner.dart';
 part 'match_event_flash.dart';
 part 'match_frame.dart';
@@ -428,6 +430,23 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   /// The sheet the takers are named on, while it is open.
   BuildContext? _duelSheet;
+
+  // --- A match kept as it is played (see [_MatchRecall]) --------------------
+
+  /// Where this match is kept, or null: most are not.
+  late final MatchMemory? _memory = ref.read(matchMemoryProvider);
+
+  /// Whether this match goes on from where it was left.
+  bool _recalled = false;
+
+  /// Every new set-up, as it is kept.
+  final List<Map<String, Object?>> _memoSets = [];
+
+  /// How many decisions (set-ups and talks) there have been.
+  int _memoDecisions = 0;
+
+  /// What was kept last: the step and the decisions made by then.
+  (int, (int, bool))? _remembered;
 
   /// `setState` for [_MatchDuel].
   void _update(VoidCallback change) => setState(change);
@@ -848,7 +867,15 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
 
   void _begin() {
     _started = true;
-    MatchFeedback.kickoff(ref.read(soundHapticsEnabledProvider));
+    if (_recalled) {
+      _resumeRecalled();
+    } else {
+      MatchFeedback.kickoff(ref.read(soundHapticsEnabledProvider));
+      // Kept from kick-off on: nothing has been shown before it.
+      final preview = _livePreview;
+      final r = _result;
+      if (preview != null && r != null) _remember(preview, r);
+    }
     _restartTimer();
     _duelGate();
   }
@@ -1271,6 +1298,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     // takers ([_shootoutComposure]), read when the kicks are drawn.
     final minute = atStart ? 91 : 106;
     setState(() {
+      _memoDecisions++;
       if (atStart) {
         _extraTimeTalk = tone;
       } else {
@@ -2562,6 +2590,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
           throwIn: throwInChanged ? r.throwIn : null,
         ),
       );
+      _memoSets.add({
+        'm': minute,
+        'set': _setUpJson(r),
+        'takers': takersChanged,
+        'throwIn': throwInChanged,
+      });
+      _memoDecisions++;
       _result = _resim(preview);
     });
     _afterPitchChange(preview);
@@ -2590,6 +2625,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     if (_duel != null) return;
     setState(() {
       _halfTimeTalk = tone;
+      _memoDecisions++;
       // Effective from the second-half kick-off (minute 46), so the first half
       // the manager already watched is untouched.
       _talks
@@ -2728,6 +2764,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                 _livePreview = preview;
                 _duelBegin(preview);
               }
+              if (_result == null) _recall(preview);
               _result ??= _attemptSalt == 0 ? preview.result : _resim(preview);
               _livePreview = preview;
               // Loaded ahead of kick-off for the Pitch view's ground.
@@ -2738,6 +2775,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               final r = _result!;
               _stoppage = r.stoppage;
               _ensureKnockoutSetup(preview, r);
+              _remember(preview, r);
               // The way the manager last chose to watch, on a tablet as on a
               // phone. Never having chosen, he watches the Pitch view (the
               // classic 2D picture at 1x, in shirts: see the Pitch view's

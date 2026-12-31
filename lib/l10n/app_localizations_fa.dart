@@ -25786,4 +25786,44 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'فقط لیگ داخلی: بازیکن باشگاه خارجی قابل دعوت نیست. اگر به خانه برگردد، دوباره قابل دعوت است.';
+
+  @override
+  String get onlineBackupTitle => 'کد پشتیبان';
+
+  @override
+  String get onlineBackupNote => 'نمایه شما را به گوشی جدید می‌برد';
+
+  @override
+  String get onlineBackupWhy =>
+      'این کد را یادداشت کنید. اگر گوشی را گم کنید، نام مستعار، اتاق‌ها و کارنامه‌تان را برمی‌گرداند.';
+
+  @override
+  String get onlineBackupSecret =>
+      'آن را به کسی نشان ندهید. هر کس کد را داشته باشد می‌تواند نمایه شما را بگیرد.';
+
+  @override
+  String get onlineBackupCopy => 'کپی کردن کد';
+
+  @override
+  String get onlineBackupCopied => 'کد کپی شد';
+
+  @override
+  String get onlineBackupNew => 'ساخت کد جدید';
+
+  @override
+  String get onlineBackupNewBody => 'کد قبلی دیگر کار نخواهد کرد.';
+
+  @override
+  String get onlineBackupHave => 'از قبل نمایه دارم';
+
+  @override
+  String get onlineBackupRestore => 'بازیابی نمایه';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'کد پشتیبان گوشی قبلی را وارد کنید. پس از آن نمایه فقط در این گوشی کار می‌کند.';
+
+  @override
+  String get onlineBackupWrong =>
+      'این کد کار نمی‌کند. آن را بررسی و دوباره تلاش کنید.';
 }

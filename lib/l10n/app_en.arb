@@ -39808,5 +39808,53 @@
   "callUpsHomeLeague": "Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.",
   "@callUpsHomeLeague": {
     "description": "Note above the call-ups in the Home Only campaign."
+  },
+  "onlineBackupTitle": "Backup code",
+  "@onlineBackupTitle": {
+    "description": "Online profile: heading and menu line, the code that moves the profile to another phone."
+  },
+  "onlineBackupNote": "Moves your profile to a new phone",
+  "@onlineBackupNote": {
+    "description": "Under backupTitle in the profile's menu."
+  },
+  "onlineBackupWhy": "Write this code down. If you lose your phone, it brings back your nickname, rooms and records.",
+  "@onlineBackupWhy": {
+    "description": "On the backup code page."
+  },
+  "onlineBackupSecret": "Do not show it to anyone. Whoever has the code can take your profile.",
+  "@onlineBackupSecret": {
+    "description": "On the backup code page, under the code."
+  },
+  "onlineBackupCopy": "Copy code",
+  "@onlineBackupCopy": {
+    "description": "Button."
+  },
+  "onlineBackupCopied": "Code copied",
+  "@onlineBackupCopied": {
+    "description": "Short message after copying."
+  },
+  "onlineBackupNew": "Make a new code",
+  "@onlineBackupNew": {
+    "description": "Button, and heading of its confirmation."
+  },
+  "onlineBackupNewBody": "The old code will stop working.",
+  "@onlineBackupNewBody": {
+    "description": "Confirmation before making a new backup code."
+  },
+  "onlineBackupHave": "I already have a profile",
+  "@onlineBackupHave": {
+    "description": "Line on the page where an online profile is made; leads to restoring one."
+  },
+  "onlineBackupRestore": "Restore profile",
+  "@onlineBackupRestore": {
+    "description": "Heading and button: bring an online profile back with its backup code."
+  },
+  "onlineBackupRestoreWhy": "Enter the backup code from your old phone. The profile will then work only on this phone.",
+  "@onlineBackupRestoreWhy": {
+    "description": "On the page for restoring a profile."
+  },
+  "onlineBackupWrong": "This code does not work. Check it and try again.",
+  "@onlineBackupWrong": {
+    "description": "Error under the field for the backup code."
   }
 }

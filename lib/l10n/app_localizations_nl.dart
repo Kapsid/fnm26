@@ -25945,4 +25945,44 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Alleen eigen competitie: een speler van een buitenlandse club kan niet worden opgeroepen. Komt hij thuis, dan mag hij weer meedoen.';
+
+  @override
+  String get onlineBackupTitle => 'Back-upcode';
+
+  @override
+  String get onlineBackupNote => 'Zet je profiel op een nieuwe telefoon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Schrijf deze code op. Als je je telefoon kwijtraakt, krijg je er je bijnaam, kamers en resultaten mee terug.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Laat hem aan niemand zien. Wie de code heeft, kan je profiel overnemen.';
+
+  @override
+  String get onlineBackupCopy => 'Code kopiëren';
+
+  @override
+  String get onlineBackupCopied => 'Code gekopieerd';
+
+  @override
+  String get onlineBackupNew => 'Nieuwe code maken';
+
+  @override
+  String get onlineBackupNewBody => 'De oude code werkt dan niet meer.';
+
+  @override
+  String get onlineBackupHave => 'Ik heb al een profiel';
+
+  @override
+  String get onlineBackupRestore => 'Profiel herstellen';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Voer de back-upcode van je oude telefoon in. Het profiel werkt daarna alleen nog op deze telefoon.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Deze code werkt niet. Controleer hem en probeer het opnieuw.';
 }

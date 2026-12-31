@@ -26282,4 +26282,44 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Doar campionatul intern: un jucător de la un club din străinătate nu poate fi convocat. Dacă se întoarce acasă, poate fi convocat din nou.';
+
+  @override
+  String get onlineBackupTitle => 'Cod de rezervă';
+
+  @override
+  String get onlineBackupNote => 'Mută profilul pe un telefon nou';
+
+  @override
+  String get onlineBackupWhy =>
+      'Notați acest cod. Dacă pierdeți telefonul, vă aduce înapoi porecla, camerele și bilanțurile.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nu îl arătați nimănui. Cine are codul vă poate lua profilul.';
+
+  @override
+  String get onlineBackupCopy => 'Copiază codul';
+
+  @override
+  String get onlineBackupCopied => 'Cod copiat';
+
+  @override
+  String get onlineBackupNew => 'Creează un cod nou';
+
+  @override
+  String get onlineBackupNewBody => 'Codul vechi nu va mai funcționa.';
+
+  @override
+  String get onlineBackupHave => 'Am deja un profil';
+
+  @override
+  String get onlineBackupRestore => 'Restaurează profilul';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Introduceți codul de rezervă de pe telefonul vechi. Apoi profilul va funcționa doar pe acest telefon.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Codul nu funcționează. Verificați-l și încercați din nou.';
 }

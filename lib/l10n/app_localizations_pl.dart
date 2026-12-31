@@ -26049,4 +26049,44 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Tylko liga krajowa: piłkarza z zagranicznego klubu nie można powołać. Jeśli wróci do domu, znów może grać.';
+
+  @override
+  String get onlineBackupTitle => 'Kod zapasowy';
+
+  @override
+  String get onlineBackupNote => 'Przenosi profil na nowy telefon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Zapisz ten kod. Jeśli stracisz telefon, odzyskasz dzięki niemu pseudonim, pokoje i bilanse.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nikomu go nie pokazuj. Kto ma kod, może przejąć twój profil.';
+
+  @override
+  String get onlineBackupCopy => 'Kopiuj kod';
+
+  @override
+  String get onlineBackupCopied => 'Kod skopiowany';
+
+  @override
+  String get onlineBackupNew => 'Utwórz nowy kod';
+
+  @override
+  String get onlineBackupNewBody => 'Stary kod przestanie działać.';
+
+  @override
+  String get onlineBackupHave => 'Mam już profil';
+
+  @override
+  String get onlineBackupRestore => 'Przywróć profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Wpisz kod zapasowy ze starego telefonu. Potem profil będzie działać tylko na tym telefonie.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Ten kod nie działa. Sprawdź go i spróbuj ponownie.';
 }

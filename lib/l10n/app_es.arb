@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Ganar el Campeonato de Europa o el Campeonato del Mundo",
   "campaignHomeOnlyGoal": "Llegar a unas semifinales del Campeonato del Mundo",
   "campaignStars1HomeOnly": "Llegar a unas semifinales del Campeonato del Mundo",
-  "campaignStars2HomeOnly": "Ganar el Campeonato del Mundo"
+  "campaignStars2HomeOnly": "Ganar el Campeonato del Mundo",
+  "onlineBackupTitle": "Código de respaldo",
+  "onlineBackupNote": "Lleva tu perfil a un teléfono nuevo",
+  "onlineBackupWhy": "Anota este código. Si pierdes el teléfono, recuperarás tu apodo, tus salas y tus balances.",
+  "onlineBackupSecret": "No se lo enseñes a nadie. Quien tenga el código puede quedarse con tu perfil.",
+  "onlineBackupCopy": "Copiar código",
+  "onlineBackupCopied": "Código copiado",
+  "onlineBackupNew": "Crear un código nuevo",
+  "onlineBackupNewBody": "El código anterior dejará de funcionar.",
+  "onlineBackupHave": "Ya tengo un perfil",
+  "onlineBackupRestore": "Recuperar perfil",
+  "onlineBackupRestoreWhy": "Introduce el código de respaldo de tu teléfono anterior. Después, el perfil solo funcionará en este teléfono.",
+  "onlineBackupWrong": "Este código no funciona. Revísalo e inténtalo de nuevo."
 }

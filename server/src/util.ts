@@ -89,6 +89,12 @@ export function randomInt(n: number): number {
   return buf[0]! % n;
 }
 
+// No letters or digits that are mistaken for each other.
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export const randomCode = (length: number) =>
+  Array.from({ length }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
+
 export function shuffled<T>(items: readonly T[]): T[] {
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {

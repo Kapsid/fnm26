@@ -45,6 +45,7 @@ class OnlineIdentityNotifier extends AsyncNotifier<OnlineIdentity?> {
     final prefs = await SharedPreferences.getInstance();
     if (me == null) {
       await prefs.remove(prefsKey);
+      await prefs.remove(BackupCodeNotifier.prefsKey);
     } else {
       await prefs.setString(prefsKey, '${me.id}.${me.secret}');
     }
@@ -101,6 +102,32 @@ final AutoDisposeFutureProvider<OnlineProfile?> onlineProfileProvider =
       }
       return OnlineProfile.fromJson(profile);
     });
+
+/// My profile's backup code. Kept on the device once made, so that it stays
+/// the same each time it is looked at; the server knows only its hash.
+class BackupCodeNotifier extends AutoDisposeAsyncNotifier<String> {
+  static const String prefsKey = 'online_backup_code_v1';
+
+  @override
+  Future<String> build() async {
+    final api = await ref.watch(onlineApiProvider.future);
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(prefsKey) ?? await _make(api);
+  }
+
+  static Future<String> _make(OnlineApi api) async {
+    final code = (await api.post('code'))['code']! as String;
+    await (await SharedPreferences.getInstance()).setString(prefsKey, code);
+    return code;
+  }
+
+  /// Makes a new code; the old one stops working.
+  Future<void> renew() async =>
+      state = AsyncData(await _make(await ref.read(onlineApiProvider.future)));
+}
+
+final AutoDisposeAsyncNotifierProvider<BackupCodeNotifier, String>
+backupCodeProvider = AsyncNotifierProvider.autoDispose(BackupCodeNotifier.new);
 
 final AutoDisposeFutureProviderFamily<RivalProfile, String>
 rivalProfileProvider = FutureProvider.autoDispose.family(
@@ -179,6 +206,24 @@ class OnlineProfileService {
             ),
           );
     }
+    _ref.invalidate(onlineProfileProvider);
+  }
+
+  /// Brings the profile of a backup [code] to this device, off any other.
+  Future<void> restore(String code) async {
+    final j = await (await _api).post('restore', {'code': code});
+    await (await SharedPreferences.getInstance()).setString(
+      BackupCodeNotifier.prefsKey,
+      j['code']! as String,
+    );
+    await _ref
+        .read(onlineIdentityProvider.notifier)
+        .set(
+          OnlineIdentity(
+            id: j['id']! as String,
+            secret: j['secret']! as String,
+          ),
+        );
     _ref.invalidate(onlineProfileProvider);
   }
 

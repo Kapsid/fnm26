@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Vind Europamesterskabet eller Verdensmesterskabet",
   "campaignHomeOnlyGoal": "Nå en VM-semifinale",
   "campaignStars1HomeOnly": "Nå en VM-semifinale",
-  "campaignStars2HomeOnly": "Vind Verdensmesterskabet"
+  "campaignStars2HomeOnly": "Vind Verdensmesterskabet",
+  "onlineBackupTitle": "Sikkerhedskode",
+  "onlineBackupNote": "Flytter din profil til en ny telefon",
+  "onlineBackupWhy": "Skriv koden ned. Hvis du mister din telefon, giver den dig dit kaldenavn, dine rum og dine resultater tilbage.",
+  "onlineBackupSecret": "Vis den ikke til nogen. Den, der har koden, kan overtage din profil.",
+  "onlineBackupCopy": "Kopiér kode",
+  "onlineBackupCopied": "Koden er kopieret",
+  "onlineBackupNew": "Lav en ny kode",
+  "onlineBackupNewBody": "Den gamle kode holder op med at virke.",
+  "onlineBackupHave": "Jeg har allerede en profil",
+  "onlineBackupRestore": "Gendan profil",
+  "onlineBackupRestoreWhy": "Indtast sikkerhedskoden fra din gamle telefon. Derefter virker profilen kun på denne telefon.",
+  "onlineBackupWrong": "Koden virker ikke. Tjek den, og prøv igen."
 }

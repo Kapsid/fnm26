@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "الفوز ببطولة أوروبا أو بطولة العالم",
   "campaignHomeOnlyGoal": "بلوغ نصف نهائي بطولة العالم",
   "campaignStars1HomeOnly": "بلوغ نصف نهائي بطولة العالم",
-  "campaignStars2HomeOnly": "الفوز ببطولة العالم"
+  "campaignStars2HomeOnly": "الفوز ببطولة العالم",
+  "onlineBackupTitle": "رمز الاسترداد",
+  "onlineBackupNote": "ينقل ملفك الشخصي إلى هاتف جديد",
+  "onlineBackupWhy": "اكتب هذا الرمز في مكان آمن. إذا فقدت هاتفك، فسيعيد إليك لقبك وغرفك وسجلاتك.",
+  "onlineBackupSecret": "لا تُظهره لأحد. من يملك الرمز يمكنه أخذ ملفك الشخصي.",
+  "onlineBackupCopy": "نسخ الرمز",
+  "onlineBackupCopied": "تم نسخ الرمز",
+  "onlineBackupNew": "إنشاء رمز جديد",
+  "onlineBackupNewBody": "سيتوقف الرمز القديم عن العمل.",
+  "onlineBackupHave": "لديّ ملف شخصي بالفعل",
+  "onlineBackupRestore": "استعادة الملف الشخصي",
+  "onlineBackupRestoreWhy": "أدخل رمز الاسترداد من هاتفك القديم. بعد ذلك سيعمل الملف الشخصي على هذا الهاتف فقط.",
+  "onlineBackupWrong": "هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى."
 }

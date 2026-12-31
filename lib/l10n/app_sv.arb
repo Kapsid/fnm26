@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Vinn Europamästerskapet eller Världsmästerskapet",
   "campaignHomeOnlyGoal": "Nå en VM-semifinal",
   "campaignStars1HomeOnly": "Nå en VM-semifinal",
-  "campaignStars2HomeOnly": "Vinn Världsmästerskapet"
+  "campaignStars2HomeOnly": "Vinn Världsmästerskapet",
+  "onlineBackupTitle": "Reservkod",
+  "onlineBackupNote": "Flyttar din profil till en ny telefon",
+  "onlineBackupWhy": "Skriv ner koden. Om du blir av med telefonen ger den tillbaka ditt smeknamn, dina rum och dina resultat.",
+  "onlineBackupSecret": "Visa den inte för någon. Den som har koden kan ta över din profil.",
+  "onlineBackupCopy": "Kopiera kod",
+  "onlineBackupCopied": "Koden har kopierats",
+  "onlineBackupNew": "Skapa en ny kod",
+  "onlineBackupNewBody": "Den gamla koden slutar fungera.",
+  "onlineBackupHave": "Jag har redan en profil",
+  "onlineBackupRestore": "Återställ profil",
+  "onlineBackupRestoreWhy": "Ange reservkoden från din gamla telefon. Sedan fungerar profilen bara på den här telefonen.",
+  "onlineBackupWrong": "Koden fungerar inte. Kontrollera den och försök igen."
 }

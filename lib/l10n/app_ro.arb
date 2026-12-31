@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Câștigarea Campionatului European sau Mondial",
   "campaignHomeOnlyGoal": "Atingerea semifinalelor unui Campionat Mondial",
   "campaignStars1HomeOnly": "Atingerea semifinalelor unui Campionat Mondial",
-  "campaignStars2HomeOnly": "Câștigarea Campionatului Mondial"
+  "campaignStars2HomeOnly": "Câștigarea Campionatului Mondial",
+  "onlineBackupTitle": "Cod de rezervă",
+  "onlineBackupNote": "Mută profilul pe un telefon nou",
+  "onlineBackupWhy": "Notați acest cod. Dacă pierdeți telefonul, vă aduce înapoi porecla, camerele și bilanțurile.",
+  "onlineBackupSecret": "Nu îl arătați nimănui. Cine are codul vă poate lua profilul.",
+  "onlineBackupCopy": "Copiază codul",
+  "onlineBackupCopied": "Cod copiat",
+  "onlineBackupNew": "Creează un cod nou",
+  "onlineBackupNewBody": "Codul vechi nu va mai funcționa.",
+  "onlineBackupHave": "Am deja un profil",
+  "onlineBackupRestore": "Restaurează profilul",
+  "onlineBackupRestoreWhy": "Introduceți codul de rezervă de pe telefonul vechi. Apoi profilul va funcționa doar pe acest telefon.",
+  "onlineBackupWrong": "Codul nu funcționează. Verificați-l și încercați din nou."
 }

@@ -25720,4 +25720,44 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'सिर्फ़ घरेलू लीग: विदेशी क्लब के खिलाड़ी को नहीं बुलाया जा सकता। घर लौटने पर उसे फिर बुलाया जा सकता है।';
+
+  @override
+  String get onlineBackupTitle => 'बैकअप कोड';
+
+  @override
+  String get onlineBackupNote => 'आपकी प्रोफ़ाइल को नए फ़ोन पर ले जाता है';
+
+  @override
+  String get onlineBackupWhy =>
+      'यह कोड लिख लें। फ़ोन खो जाने पर इससे आपका उपनाम, कमरे और रिकॉर्ड वापस मिल जाएँगे।';
+
+  @override
+  String get onlineBackupSecret =>
+      'इसे किसी को न दिखाएँ। जिसके पास कोड है, वह आपकी प्रोफ़ाइल ले सकता है।';
+
+  @override
+  String get onlineBackupCopy => 'कोड कॉपी करें';
+
+  @override
+  String get onlineBackupCopied => 'कोड कॉपी हो गया';
+
+  @override
+  String get onlineBackupNew => 'नया कोड बनाएँ';
+
+  @override
+  String get onlineBackupNewBody => 'पुराना कोड काम करना बंद कर देगा।';
+
+  @override
+  String get onlineBackupHave => 'मेरी प्रोफ़ाइल पहले से है';
+
+  @override
+  String get onlineBackupRestore => 'प्रोफ़ाइल वापस लाएँ';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'अपने पुराने फ़ोन का बैकअप कोड डालें। इसके बाद प्रोफ़ाइल सिर्फ़ इसी फ़ोन पर चलेगी।';
+
+  @override
+  String get onlineBackupWrong =>
+      'यह कोड काम नहीं करता। इसे जाँचकर फिर कोशिश करें।';
 }

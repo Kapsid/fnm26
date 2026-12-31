@@ -6552,5 +6552,17 @@
   "campaignVerdictHomeOnlyWon": "Na hráče z Evropy už se nikdo neptá. Domácí liga stačila.",
   "campaignVerdictHomeOnlyLost": "Svaz pravidlo potichu zrušil a v Evropě zase zvoní telefony.",
   "campaignRuleHomeLeague": "Pravidlo: nominovat lze jen hráče z klubů ve vlastní zemi, ať vybíráte vy, nebo kdokoli za vás. Kdo podepíše v zahraničí, vypadne, a kdo se vrátí domů, může být znovu nominován.",
-  "callUpsHomeLeague": "Jen domácí liga: hráče ze zahraničního klubu nelze nominovat. Když se vrátí domů, může hrát znovu."
+  "callUpsHomeLeague": "Jen domácí liga: hráče ze zahraničního klubu nelze nominovat. Když se vrátí domů, může hrát znovu.",
+  "onlineBackupTitle": "Záložní kód",
+  "onlineBackupNote": "Přenese profil do nového telefonu",
+  "onlineBackupWhy": "Kód si zapište. Když o telefon přijdete, vrátí vám přezdívku, místnosti i bilance.",
+  "onlineBackupSecret": "Nikomu ho neukazujte. Kdo má kód, může si váš profil vzít.",
+  "onlineBackupCopy": "Zkopírovat kód",
+  "onlineBackupCopied": "Kód zkopírován",
+  "onlineBackupNew": "Vytvořit nový kód",
+  "onlineBackupNewBody": "Starý kód přestane platit.",
+  "onlineBackupHave": "Už profil mám",
+  "onlineBackupRestore": "Obnovit profil",
+  "onlineBackupRestoreWhy": "Zadejte záložní kód ze starého telefonu. Profil pak bude fungovat jen v tomto telefonu.",
+  "onlineBackupWrong": "Tento kód neplatí. Zkontrolujte ho a zkuste to znovu."
 }

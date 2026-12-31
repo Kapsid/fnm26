@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "คว้าแชมป์ชิงแชมป์ยุโรปหรือชิงแชมป์โลก",
   "campaignHomeOnlyGoal": "เข้ารอบรองชนะเลิศชิงแชมป์โลก",
   "campaignStars1HomeOnly": "เข้ารอบรองชนะเลิศชิงแชมป์โลก",
-  "campaignStars2HomeOnly": "คว้าแชมป์ชิงแชมป์โลก"
+  "campaignStars2HomeOnly": "คว้าแชมป์ชิงแชมป์โลก",
+  "onlineBackupTitle": "รหัสสำรอง",
+  "onlineBackupNote": "ย้ายโปรไฟล์ของคุณไปยังโทรศัพท์เครื่องใหม่",
+  "onlineBackupWhy": "จดรหัสนี้ไว้ หากโทรศัพท์หาย รหัสนี้จะนำชื่อเล่น ห้อง และสถิติของคุณกลับมา",
+  "onlineBackupSecret": "อย่าให้ใครเห็น ใครที่มีรหัสนี้สามารถเอาโปรไฟล์ของคุณไปได้",
+  "onlineBackupCopy": "คัดลอกรหัส",
+  "onlineBackupCopied": "คัดลอกรหัสแล้ว",
+  "onlineBackupNew": "สร้างรหัสใหม่",
+  "onlineBackupNewBody": "รหัสเก่าจะใช้ไม่ได้อีก",
+  "onlineBackupHave": "ฉันมีโปรไฟล์อยู่แล้ว",
+  "onlineBackupRestore": "กู้คืนโปรไฟล์",
+  "onlineBackupRestoreWhy": "ใส่รหัสสำรองจากโทรศัพท์เครื่องเก่า จากนั้นโปรไฟล์จะใช้ได้เฉพาะในโทรศัพท์เครื่องนี้",
+  "onlineBackupWrong": "รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง"
 }

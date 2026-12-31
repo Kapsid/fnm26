@@ -25825,4 +25825,43 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Kun hjemlig liga: en spiller i en udenlandsk klub kan ikke udtages. Vender han hjem, kan han udtages igen.';
+
+  @override
+  String get onlineBackupTitle => 'Sikkerhedskode';
+
+  @override
+  String get onlineBackupNote => 'Flytter din profil til en ny telefon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Skriv koden ned. Hvis du mister din telefon, giver den dig dit kaldenavn, dine rum og dine resultater tilbage.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Vis den ikke til nogen. Den, der har koden, kan overtage din profil.';
+
+  @override
+  String get onlineBackupCopy => 'Kopiér kode';
+
+  @override
+  String get onlineBackupCopied => 'Koden er kopieret';
+
+  @override
+  String get onlineBackupNew => 'Lav en ny kode';
+
+  @override
+  String get onlineBackupNewBody => 'Den gamle kode holder op med at virke.';
+
+  @override
+  String get onlineBackupHave => 'Jeg har allerede en profil';
+
+  @override
+  String get onlineBackupRestore => 'Gendan profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Indtast sikkerhedskoden fra din gamle telefon. Derefter virker profilen kun på denne telefon.';
+
+  @override
+  String get onlineBackupWrong => 'Koden virker ikke. Tjek den, og prøv igen.';
 }

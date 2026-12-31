@@ -1,5 +1,5 @@
 import { checkFlag, checkNickname, nickKey } from "./names";
-import { ApiError, type Env, type Json, bad, oneOf, randomHex, sha256, str } from "./util";
+import { ApiError, type Env, type Json, bad, oneOf, randomCode, randomHex, sha256, str } from "./util";
 
 export interface Player {
   id: string;
@@ -63,6 +63,31 @@ export async function updateProfile(env: Env, me: Player, body: Json) {
     throw taken(e);
   }
   return { nickname, flag };
+}
+
+/**
+ * Gives [me] a new backup code, which ends the one before it. 16 letters and
+ * digits of 32 are 80 random bits: like the secret, kept as a plain hash.
+ */
+export async function backupCode(env: Env, me: Player) {
+  const code = randomCode(16);
+  await env.DB.prepare("UPDATE players SET code_hash = ? WHERE id = ?")
+    .bind(await sha256(code), me.id)
+    .run();
+  return { code };
+}
+
+/** Brings the profile of a backup code to this phone, off any other one. */
+export async function restore(env: Env, body: Json) {
+  const code = str(body, "code", 40).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const secret = randomHex(32);
+  const row = await env.DB.prepare(
+    "UPDATE players SET secret_hash = ? WHERE code_hash = ? RETURNING id",
+  )
+    .bind(await sha256(secret), await sha256(code))
+    .first<{ id: string }>();
+  if (!row) throw new ApiError(404, "wrong_code");
+  return { id: row.id, secret, code };
 }
 
 /** Whether a nickname can be had, by [me] too, who may keep their own. */

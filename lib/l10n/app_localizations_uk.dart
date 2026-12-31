@@ -26178,4 +26178,44 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Лише домашня ліга: гравця закордонного клубу викликати не можна. Якщо він повернеться додому, його знову можна викликати.';
+
+  @override
+  String get onlineBackupTitle => 'Резервний код';
+
+  @override
+  String get onlineBackupNote => 'Переносить профіль на новий телефон';
+
+  @override
+  String get onlineBackupWhy =>
+      'Запишіть цей код. Якщо ви втратите телефон, він поверне ваш нік, кімнати та статистику зустрічей.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Нікому його не показуйте. Той, хто має код, може забрати ваш профіль.';
+
+  @override
+  String get onlineBackupCopy => 'Скопіювати код';
+
+  @override
+  String get onlineBackupCopied => 'Код скопійовано';
+
+  @override
+  String get onlineBackupNew => 'Створити новий код';
+
+  @override
+  String get onlineBackupNewBody => 'Старий код перестане діяти.';
+
+  @override
+  String get onlineBackupHave => 'У мене вже є профіль';
+
+  @override
+  String get onlineBackupRestore => 'Відновити профіль';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Введіть резервний код зі старого телефону. Після цього профіль працюватиме лише на цьому телефоні.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Цей код не підходить. Перевірте його та спробуйте ще раз.';
 }

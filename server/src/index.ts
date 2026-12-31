@@ -40,6 +40,8 @@ async function route(request: Request, env: Env): Promise<unknown> {
       return players.nicknameFree(env, url.searchParams.get("name"));
     case "POST profile":
       return players.createProfile(env, body);
+    case "POST restore":
+      return players.restore(env, body);
   }
 
   const me = await players.signedIn(request, env);
@@ -48,6 +50,8 @@ async function route(request: Request, env: Env): Promise<unknown> {
       return players.myProfile(env, me);
     case "PATCH profile":
       return players.updateProfile(env, me, body);
+    case "POST code":
+      return players.backupCode(env, me);
     case "DELETE profile":
       return rooms.deleteProfile(env, me);
     case "POST unlimited":

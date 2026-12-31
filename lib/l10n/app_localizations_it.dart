@@ -25945,4 +25945,44 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Solo campionato nazionale: un giocatore di un club straniero non può essere convocato. Se torna a casa, è di nuovo selezionabile.';
+
+  @override
+  String get onlineBackupTitle => 'Codice di recupero';
+
+  @override
+  String get onlineBackupNote => 'Porta il tuo profilo su un nuovo telefono';
+
+  @override
+  String get onlineBackupWhy =>
+      'Annota questo codice. Se perdi il telefono, ti restituisce nickname, stanze e bilanci.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Non mostrarlo a nessuno. Chi ha il codice può prendersi il tuo profilo.';
+
+  @override
+  String get onlineBackupCopy => 'Copia codice';
+
+  @override
+  String get onlineBackupCopied => 'Codice copiato';
+
+  @override
+  String get onlineBackupNew => 'Crea un nuovo codice';
+
+  @override
+  String get onlineBackupNewBody => 'Il vecchio codice non funzionerà più.';
+
+  @override
+  String get onlineBackupHave => 'Ho già un profilo';
+
+  @override
+  String get onlineBackupRestore => 'Ripristina profilo';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Inserisci il codice di recupero del vecchio telefono. Il profilo funzionerà poi solo su questo telefono.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Questo codice non funziona. Controllalo e riprova.';
 }

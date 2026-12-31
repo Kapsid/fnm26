@@ -7,13 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/entities/formation.dart';
+import 'package:fnm/domain/services/classic/classic_run.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/classic/classic_run_screen.dart';
 import 'package:fnm/features/match/match_screen.dart';
+import 'package:fnm/features/multiplayer/backup_screens.dart';
 import 'package:fnm/features/multiplayer/live_match.dart';
 import 'package:fnm/features/multiplayer/multiplayer_screen.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
+import 'package:fnm/features/multiplayer/profile_screens.dart';
 import 'package:fnm/features/multiplayer/room_game.dart';
 import 'package:fnm/features/multiplayer/rooms_screens.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -261,6 +266,112 @@ void main() {
     await close(tester, save);
   });
 
+  testWidgets('a match closed half-way goes on where it was, with the side it '
+      'kicked off with', (tester) async {
+    final save = await seed(tester);
+    Future<RoomGame> game() async {
+      save.container.invalidate(roomGameProvider('r1'));
+      return (await tester.runAsync(
+        () => save.container.read(roomGameProvider('r1').future),
+      ))!;
+    }
+
+    server.start();
+    for (var n = 1; server.turn != FakeOnline.me; n++) {
+      server.log.clear();
+      server.start(turns: n);
+    }
+    expect((await game()).begun, isFalse);
+    const match = '${Routes.classicMatch}?year=2006&room=r1';
+    MatchScreenProbe screen() =>
+        tester.state(find.byType(MatchScreen)) as MatchScreenProbe;
+    await pumpRoute(tester, save, match);
+    for (var i = 0; screen().liveMinute < 20; i++) {
+      expect(i, lessThan(2000));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(server.asked, contains('POST rooms/r1/draft'));
+    final before = screen().result!;
+    final minute = screen().liveMinute;
+
+    // Gone from the match, and another line-up set meanwhile.
+    save.container
+        .read(routerProvider)
+        .go('${Routes.classicRun}?year=2006&room=r1');
+    await settle(tester);
+    server.members.first['lineup'] = const ClassicLineup(
+      formation: Formation.f343,
+    ).toJson();
+    final again = await game();
+    expect(again.begun, isTrue);
+    expect(again.rival, isNull);
+    expect(again.view.run.lineup.formation, Formation.f343);
+    save.container.read(routerProvider).go(match);
+    await settle(tester);
+    expect(screen().liveMinute, greaterThanOrEqualTo(minute));
+    List<Object> told(MatchResult r) => [
+      r.homeScore,
+      r.awayScore,
+      for (final e in r.events) (e.type, e.minute, e.playerId),
+    ];
+    expect(told(screen().result!), told(before));
+    expect(tester.takeException(), isNull);
+
+    // Once the room has moved on, nothing is left of it.
+    server.version += 1;
+    save.container
+        .read(routerProvider)
+        .go('${Routes.classicRun}?year=2006&room=r1');
+    await settle(tester);
+    expect((await game()).begun, isFalse);
+    await close(tester, save);
+  });
+
+  testWidgets('the backup code: shown, renewed, and the way back in', (
+    tester,
+  ) async {
+    final save = await seed(tester);
+    await pumpRoute(tester, save, Routes.onlineMe);
+    await tapOn(tester, MyProfileScreen.backupKey);
+    expect(at(save).path, Routes.onlineBackup);
+    expect(find.text('K7MP XR2Q WERT 9YHN'), findsOneWidget);
+    expect(server.asked, ['POST code']);
+    // Looked at again it is the same one, not a new one.
+    save.container.invalidate(backupCodeProvider);
+    await settle(tester);
+    expect(server.asked, ['POST code']);
+    await tapOn(tester, BackupCodeScreen.newKey);
+    await tester.tap(find.text(enL.onlineBackupNew).last);
+    await settle(tester);
+    expect(server.asked, ['POST code', 'POST code']);
+
+    // A phone without a profile.
+    await tester.runAsync(
+      () => save.container.read(onlineIdentityProvider.notifier).set(null),
+    );
+    save.container.read(routerProvider).go(Routes.multiplayer);
+    await settle(tester);
+    await tapOn(tester, ProfileEditScreen.restoreKey);
+    expect(at(save).path, Routes.onlineRestore);
+    await tester.enterText(
+      find.byKey(RestoreProfileScreen.codeKey),
+      'k7mp xr2q wert',
+    );
+    await tapOn(tester, RestoreProfileScreen.restoreKey);
+    expect(server.asked, isNot(contains('POST restore')));
+    await tester.enterText(
+      find.byKey(RestoreProfileScreen.codeKey),
+      'k7mp xr2q wert 9yhn',
+    );
+    await tester.pump();
+    await tapOn(tester, RestoreProfileScreen.restoreKey);
+    expect(server.asked.last, 'POST restore');
+    expect(at(save).path, Routes.onlineMe);
+    expect(find.text('Marta K.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await close(tester, save);
+  });
+
   testWidgets('an invitation: its detail, then into the room', (tester) async {
     final save = await seed(tester);
     await pumpRoute(tester, save, Routes.roomInvites);
@@ -290,6 +401,8 @@ void main() {
     Routes.onlineRecords,
     '${Routes.onlinePlayer}?id=bo000000',
     Routes.onlineBlocked,
+    Routes.onlineBackup,
+    Routes.onlineRestore,
     '${Routes.monthlyBoard}?id=mc-2027-01',
     Routes.roomNew,
     '${Routes.room}?id=r1',

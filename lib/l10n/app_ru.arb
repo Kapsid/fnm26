@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Выиграть чемпионат Европы или чемпионат мира",
   "campaignHomeOnlyGoal": "Дойти до полуфинала чемпионата мира",
   "campaignStars1HomeOnly": "Дойти до полуфинала чемпионата мира",
-  "campaignStars2HomeOnly": "Выиграть чемпионат мира"
+  "campaignStars2HomeOnly": "Выиграть чемпионат мира",
+  "onlineBackupTitle": "Резервный код",
+  "onlineBackupNote": "Переносит профиль на новый телефон",
+  "onlineBackupWhy": "Запишите этот код. Если вы потеряете телефон, он вернёт ваш ник, комнаты и статистику встреч.",
+  "onlineBackupSecret": "Никому его не показывайте. Тот, у кого есть код, может забрать ваш профиль.",
+  "onlineBackupCopy": "Скопировать код",
+  "onlineBackupCopied": "Код скопирован",
+  "onlineBackupNew": "Создать новый код",
+  "onlineBackupNewBody": "Старый код перестанет действовать.",
+  "onlineBackupHave": "У меня уже есть профиль",
+  "onlineBackupRestore": "Восстановить профиль",
+  "onlineBackupRestoreWhy": "Введите резервный код со старого телефона. После этого профиль будет работать только на этом телефоне.",
+  "onlineBackupWrong": "Код не подходит. Проверьте его и попробуйте ещё раз."
 }

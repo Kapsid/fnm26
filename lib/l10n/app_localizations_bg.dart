@@ -25901,4 +25901,44 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Само домашно първенство: играч от чуждестранен клуб не може да бъде повикан. Ако се върне у дома, отново може да играе.';
+
+  @override
+  String get onlineBackupTitle => 'Резервен код';
+
+  @override
+  String get onlineBackupNote => 'Прехвърля профила на нов телефон';
+
+  @override
+  String get onlineBackupWhy =>
+      'Запишете този код. Ако изгубите телефона си, той ще ви върне прякора, стаите и балансите.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Не го показвайте на никого. Който има кода, може да вземе профила ви.';
+
+  @override
+  String get onlineBackupCopy => 'Копиране на кода';
+
+  @override
+  String get onlineBackupCopied => 'Кодът е копиран';
+
+  @override
+  String get onlineBackupNew => 'Създаване на нов код';
+
+  @override
+  String get onlineBackupNewBody => 'Старият код ще спре да работи.';
+
+  @override
+  String get onlineBackupHave => 'Вече имам профил';
+
+  @override
+  String get onlineBackupRestore => 'Възстановяване на профила';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Въведете резервния код от стария си телефон. След това профилът ще работи само на този телефон.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Този код не работи. Проверете го и опитайте отново.';
 }

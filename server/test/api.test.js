@@ -285,6 +285,50 @@ test("deleting a profile empties its rooms and records", async () => {
   assert.deepEqual([left.members[0].left, left.members[0].nickname, left.host], [true, null, b.id]);
 });
 
+test("a match begun counts as it stands when its player's time is up", async () => {
+  const [a, b, c] = [await player(), await player(), await player()];
+  const room = await playing([a, b, c]);
+  const at = `rooms/${room.id}`;
+  const match = { fixture: 7, opponent: 11, goalsFor: 0, goalsAgainst: 2, outcome: -1 };
+  const draft = { version: 1, state: "lost", next: b.id, match };
+  await refused("not_your_turn", b, "POST", `${at}/draft`, draft);
+  await refused("stale", a, "POST", `${at}/draft`, { ...draft, version: 9 });
+  await good(a, "POST", `${at}/draft`, { ...draft, state: "earlier" });
+  await good(a, "POST", `${at}/draft`, draft);
+  // Under way alone, it is not swapped for a live one.
+  await refused("not_your_turn", b, "POST", `${at}/live`, { version: 1, fixture: 7, players: [a.id, b.id] });
+  assert.equal((await good(b, "GET", at)).version, 1);
+  await good(a, "DELETE", at);
+  const seen = await good(b, "GET", at);
+  assert.deepEqual([seen.version, seen.turn.player, seen.log.length, seen.log[0].by], [2, b.id, 1, "player"]);
+  assert.equal((await good(b, "GET", `${at}/game`)).state, "lost");
+  assert.equal((await good(b, "GET", "records")).players[0].won, 1);
+  // Its own result takes a draft's place.
+  await good(b, "POST", `${at}/draft`, { version: 2, state: "x", next: c.id, match: null });
+  const next = await good(b, "POST", `${at}/turn`, { version: 2, state: "s2", next: c.id, match: null });
+  assert.equal(next.version, 3);
+  await good(b, "DELETE", at);
+  assert.equal((await good(c, "GET", at)).version, 3);
+  assert.equal((await good(c, "GET", `${at}/game`)).state, "s2");
+});
+
+test("a backup code brings the profile to another phone", async () => {
+  const a = await player();
+  const { code } = await good(a, "POST", "code");
+  assert.match(code, /^[A-Z2-9]{16}$/);
+  await refused("wrong_code", null, "POST", "restore", { code: "AAAA-BBBB-CCCC-DDDD" });
+  const typed = code.toLowerCase().replace(/(.{4})/g, "$1 ");
+  const back = await good(null, "POST", "restore", { code: typed });
+  assert.deepEqual([back.id, back.code], [a.id, code]);
+  await refused("no_profile", a, "GET", "profile");
+  const me = await good(back, "GET", "profile");
+  assert.deepEqual([me.nickname, me.unlimited], [a.nickname, true]);
+  // A new code ends the old one.
+  const fresh = await good(back, "POST", "code");
+  await refused("wrong_code", null, "POST", "restore", { code });
+  await good(null, "POST", "restore", { code: fresh.code });
+});
+
 /** One manager's line to a live match; [next] waits for the next message of [t]. */
 async function line(p, room) {
   const heard = [];

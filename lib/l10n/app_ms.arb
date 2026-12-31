@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Menangi Kejohanan Eropah atau Kejohanan Dunia",
   "campaignHomeOnlyGoal": "Mara ke separuh akhir Kejohanan Dunia",
   "campaignStars1HomeOnly": "Mara ke separuh akhir Kejohanan Dunia",
-  "campaignStars2HomeOnly": "Menangi Kejohanan Dunia"
+  "campaignStars2HomeOnly": "Menangi Kejohanan Dunia",
+  "onlineBackupTitle": "Kod sandaran",
+  "onlineBackupNote": "Memindahkan profil anda ke telefon baharu",
+  "onlineBackupWhy": "Catat kod ini. Jika telefon anda hilang, kod ini mengembalikan nama panggilan, bilik dan rekod anda.",
+  "onlineBackupSecret": "Jangan tunjukkan kepada sesiapa. Sesiapa yang ada kod ini boleh mengambil profil anda.",
+  "onlineBackupCopy": "Salin kod",
+  "onlineBackupCopied": "Kod disalin",
+  "onlineBackupNew": "Buat kod baharu",
+  "onlineBackupNewBody": "Kod lama tidak akan berfungsi lagi.",
+  "onlineBackupHave": "Saya sudah ada profil",
+  "onlineBackupRestore": "Pulihkan profil",
+  "onlineBackupRestoreWhy": "Masukkan kod sandaran daripada telefon lama anda. Selepas itu profil hanya berfungsi pada telefon ini.",
+  "onlineBackupWrong": "Kod ini tidak berfungsi. Semak dan cuba lagi."
 }

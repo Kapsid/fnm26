@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Vô địch Giải vô địch châu Âu hoặc Giải vô địch thế giới",
   "campaignHomeOnlyGoal": "Vào bán kết một kỳ Giải vô địch thế giới",
   "campaignStars1HomeOnly": "Vào bán kết một kỳ Giải vô địch thế giới",
-  "campaignStars2HomeOnly": "Vô địch Giải vô địch thế giới"
+  "campaignStars2HomeOnly": "Vô địch Giải vô địch thế giới",
+  "onlineBackupTitle": "Mã dự phòng",
+  "onlineBackupNote": "Chuyển hồ sơ của bạn sang điện thoại mới",
+  "onlineBackupWhy": "Hãy ghi lại mã này. Nếu mất điện thoại, mã sẽ trả lại biệt danh, các phòng và thành tích của bạn.",
+  "onlineBackupSecret": "Đừng cho ai xem. Ai có mã đều có thể lấy hồ sơ của bạn.",
+  "onlineBackupCopy": "Sao chép mã",
+  "onlineBackupCopied": "Đã sao chép mã",
+  "onlineBackupNew": "Tạo mã mới",
+  "onlineBackupNewBody": "Mã cũ sẽ không còn dùng được.",
+  "onlineBackupHave": "Tôi đã có hồ sơ",
+  "onlineBackupRestore": "Khôi phục hồ sơ",
+  "onlineBackupRestoreWhy": "Nhập mã dự phòng từ điện thoại cũ. Sau đó hồ sơ chỉ hoạt động trên điện thoại này.",
+  "onlineBackupWrong": "Mã này không dùng được. Hãy kiểm tra và thử lại."
 }

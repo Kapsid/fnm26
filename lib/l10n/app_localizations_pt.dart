@@ -25958,4 +25958,44 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Só campeonato nacional: um jogador de clube do exterior não pode ser convocado. Se voltar para casa, poderá ser chamado de novo.';
+
+  @override
+  String get onlineBackupTitle => 'Código de recuperação';
+
+  @override
+  String get onlineBackupNote => 'Leva seu perfil para um celular novo';
+
+  @override
+  String get onlineBackupWhy =>
+      'Anote este código. Se você perder o celular, ele traz de volta seu apelido, suas salas e seus retrospectos.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Não mostre a ninguém. Quem tiver o código pode ficar com seu perfil.';
+
+  @override
+  String get onlineBackupCopy => 'Copiar código';
+
+  @override
+  String get onlineBackupCopied => 'Código copiado';
+
+  @override
+  String get onlineBackupNew => 'Criar um novo código';
+
+  @override
+  String get onlineBackupNewBody => 'O código antigo vai parar de funcionar.';
+
+  @override
+  String get onlineBackupHave => 'Já tenho um perfil';
+
+  @override
+  String get onlineBackupRestore => 'Recuperar perfil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Digite o código de recuperação do celular antigo. Depois, o perfil só vai funcionar neste celular.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Este código não funciona. Verifique-o e tente novamente.';
 }

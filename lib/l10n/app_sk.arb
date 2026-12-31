@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Vyhrať majstrovstvá Európy alebo sveta",
   "campaignHomeOnlyGoal": "Dostať sa do semifinále majstrovstiev sveta",
   "campaignStars1HomeOnly": "Dostať sa do semifinále majstrovstiev sveta",
-  "campaignStars2HomeOnly": "Vyhrať majstrovstvá sveta"
+  "campaignStars2HomeOnly": "Vyhrať majstrovstvá sveta",
+  "onlineBackupTitle": "Záložný kód",
+  "onlineBackupNote": "Prenesie profil do nového telefónu",
+  "onlineBackupWhy": "Kód si zapíšte. Ak o telefón prídete, vráti vám prezývku, miestnosti aj bilancie.",
+  "onlineBackupSecret": "Nikomu ho neukazujte. Kto má kód, môže si váš profil vziať.",
+  "onlineBackupCopy": "Kopírovať kód",
+  "onlineBackupCopied": "Kód skopírovaný",
+  "onlineBackupNew": "Vytvoriť nový kód",
+  "onlineBackupNewBody": "Starý kód prestane platiť.",
+  "onlineBackupHave": "Už profil mám",
+  "onlineBackupRestore": "Obnoviť profil",
+  "onlineBackupRestoreWhy": "Zadajte záložný kód zo starého telefónu. Profil potom bude fungovať iba v tomto telefóne.",
+  "onlineBackupWrong": "Tento kód neplatí. Skontrolujte ho a skúste to znova."
 }

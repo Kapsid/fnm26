@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Osvoji Europsko ili Svjetsko prvenstvo",
   "campaignHomeOnlyGoal": "Dođi do polufinala Svjetskog prvenstva",
   "campaignStars1HomeOnly": "Dođi do polufinala Svjetskog prvenstva",
-  "campaignStars2HomeOnly": "Osvoji Svjetsko prvenstvo"
+  "campaignStars2HomeOnly": "Osvoji Svjetsko prvenstvo",
+  "onlineBackupTitle": "Sigurnosni kod",
+  "onlineBackupNote": "Prenosi profil na novi telefon",
+  "onlineBackupWhy": "Zapišite ovaj kod. Ako izgubite telefon, vratit će vam nadimak, sobe i omjere.",
+  "onlineBackupSecret": "Nikome ga ne pokazujte. Tko ima kod, može preuzeti vaš profil.",
+  "onlineBackupCopy": "Kopiraj kod",
+  "onlineBackupCopied": "Kod je kopiran",
+  "onlineBackupNew": "Izradi novi kod",
+  "onlineBackupNewBody": "Stari kod prestat će vrijediti.",
+  "onlineBackupHave": "Već imam profil",
+  "onlineBackupRestore": "Vrati profil",
+  "onlineBackupRestoreWhy": "Unesite sigurnosni kod sa starog telefona. Profil će nakon toga raditi samo na ovom telefonu.",
+  "onlineBackupWrong": "Ovaj kod ne vrijedi. Provjerite ga i pokušajte ponovno."
 }

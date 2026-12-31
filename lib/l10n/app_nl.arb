@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Win het Europees Kampioenschap of het Wereldkampioenschap",
   "campaignHomeOnlyGoal": "Bereik een halve finale van een Wereldkampioenschap",
   "campaignStars1HomeOnly": "Bereik een halve finale van een Wereldkampioenschap",
-  "campaignStars2HomeOnly": "Win het Wereldkampioenschap"
+  "campaignStars2HomeOnly": "Win het Wereldkampioenschap",
+  "onlineBackupTitle": "Back-upcode",
+  "onlineBackupNote": "Zet je profiel op een nieuwe telefoon",
+  "onlineBackupWhy": "Schrijf deze code op. Als je je telefoon kwijtraakt, krijg je er je bijnaam, kamers en resultaten mee terug.",
+  "onlineBackupSecret": "Laat hem aan niemand zien. Wie de code heeft, kan je profiel overnemen.",
+  "onlineBackupCopy": "Code kopiëren",
+  "onlineBackupCopied": "Code gekopieerd",
+  "onlineBackupNew": "Nieuwe code maken",
+  "onlineBackupNewBody": "De oude code werkt dan niet meer.",
+  "onlineBackupHave": "Ik heb al een profiel",
+  "onlineBackupRestore": "Profiel herstellen",
+  "onlineBackupRestoreWhy": "Voer de back-upcode van je oude telefoon in. Het profiel werkt daarna alleen nog op deze telefoon.",
+  "onlineBackupWrong": "Deze code werkt niet. Controleer hem en probeer het opnieuw."
 }

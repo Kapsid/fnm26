@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Megnyerni az Európa-bajnokságot vagy a világbajnokságot",
   "campaignHomeOnlyGoal": "Bejutni egy világbajnokság elődöntőjébe",
   "campaignStars1HomeOnly": "Bejutni egy világbajnokság elődöntőjébe",
-  "campaignStars2HomeOnly": "Megnyerni a világbajnokságot"
+  "campaignStars2HomeOnly": "Megnyerni a világbajnokságot",
+  "onlineBackupTitle": "Biztonsági kód",
+  "onlineBackupNote": "Új telefonra viszi át a profilodat",
+  "onlineBackupWhy": "Írd fel ezt a kódot. Ha elveszíted a telefonod, visszaadja a beceneved, a szobáidat és a mérlegeidet.",
+  "onlineBackupSecret": "Ne mutasd meg senkinek. Akinek megvan a kód, elveheti a profilodat.",
+  "onlineBackupCopy": "Kód másolása",
+  "onlineBackupCopied": "Kód kimásolva",
+  "onlineBackupNew": "Új kód készítése",
+  "onlineBackupNewBody": "A régi kód többé nem fog működni.",
+  "onlineBackupHave": "Már van profilom",
+  "onlineBackupRestore": "Profil visszaállítása",
+  "onlineBackupRestoreWhy": "Írd be a régi telefonod biztonsági kódját. A profil ezután csak ezen a telefonon fog működni.",
+  "onlineBackupWrong": "Ez a kód nem működik. Ellenőrizd, és próbáld újra."
 }

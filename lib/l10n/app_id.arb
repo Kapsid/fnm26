@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Juara Kejuaraan Eropa atau Kejuaraan Dunia",
   "campaignHomeOnlyGoal": "Mencapai semifinal Kejuaraan Dunia",
   "campaignStars1HomeOnly": "Mencapai semifinal Kejuaraan Dunia",
-  "campaignStars2HomeOnly": "Juara Kejuaraan Dunia"
+  "campaignStars2HomeOnly": "Juara Kejuaraan Dunia",
+  "onlineBackupTitle": "Kode cadangan",
+  "onlineBackupNote": "Memindahkan profil Anda ke ponsel baru",
+  "onlineBackupWhy": "Catat kode ini. Jika ponsel Anda hilang, kode ini mengembalikan nama panggilan, ruang, dan rekor Anda.",
+  "onlineBackupSecret": "Jangan tunjukkan kepada siapa pun. Siapa pun yang punya kode ini bisa mengambil profil Anda.",
+  "onlineBackupCopy": "Salin kode",
+  "onlineBackupCopied": "Kode disalin",
+  "onlineBackupNew": "Buat kode baru",
+  "onlineBackupNewBody": "Kode lama tidak akan berlaku lagi.",
+  "onlineBackupHave": "Saya sudah punya profil",
+  "onlineBackupRestore": "Pulihkan profil",
+  "onlineBackupRestoreWhy": "Masukkan kode cadangan dari ponsel lama Anda. Setelah itu profil hanya berfungsi di ponsel ini.",
+  "onlineBackupWrong": "Kode ini tidak berlaku. Periksa lalu coba lagi."
 }

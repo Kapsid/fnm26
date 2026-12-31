@@ -25876,4 +25876,44 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Sariling liga lang: hindi puwedeng i-call up ang manlalaro ng club sa ibang bansa. Kapag umuwi siya, puwede na siya ulit.';
+
+  @override
+  String get onlineBackupTitle => 'Backup code';
+
+  @override
+  String get onlineBackupNote => 'Inililipat ang profile mo sa bagong telepono';
+
+  @override
+  String get onlineBackupWhy =>
+      'Isulat ang code na ito. Kung mawala ang telepono mo, ibabalik nito ang palayaw, mga kuwarto at mga rekord mo.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Huwag itong ipakita kahit kanino. Maaaring kunin ng may hawak ng code ang profile mo.';
+
+  @override
+  String get onlineBackupCopy => 'Kopyahin ang code';
+
+  @override
+  String get onlineBackupCopied => 'Nakopya ang code';
+
+  @override
+  String get onlineBackupNew => 'Gumawa ng bagong code';
+
+  @override
+  String get onlineBackupNewBody => 'Hindi na gagana ang lumang code.';
+
+  @override
+  String get onlineBackupHave => 'May profile na ako';
+
+  @override
+  String get onlineBackupRestore => 'Ibalik ang profile';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Ilagay ang backup code mula sa luma mong telepono. Pagkatapos nito, sa teleponong ito na lang gagana ang profile.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Hindi gumagana ang code na ito. Suriin ito at subukan ulit.';
 }

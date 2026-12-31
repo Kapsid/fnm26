@@ -26251,4 +26251,44 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Jen domácí liga: hráče ze zahraničního klubu nelze nominovat. Když se vrátí domů, může hrát znovu.';
+
+  @override
+  String get onlineBackupTitle => 'Záložní kód';
+
+  @override
+  String get onlineBackupNote => 'Přenese profil do nového telefonu';
+
+  @override
+  String get onlineBackupWhy =>
+      'Kód si zapište. Když o telefon přijdete, vrátí vám přezdívku, místnosti i bilance.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nikomu ho neukazujte. Kdo má kód, může si váš profil vzít.';
+
+  @override
+  String get onlineBackupCopy => 'Zkopírovat kód';
+
+  @override
+  String get onlineBackupCopied => 'Kód zkopírován';
+
+  @override
+  String get onlineBackupNew => 'Vytvořit nový kód';
+
+  @override
+  String get onlineBackupNewBody => 'Starý kód přestane platit.';
+
+  @override
+  String get onlineBackupHave => 'Už profil mám';
+
+  @override
+  String get onlineBackupRestore => 'Obnovit profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Zadejte záložní kód ze starého telefonu. Profil pak bude fungovat jen v tomto telefonu.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Tento kód neplatí. Zkontrolujte ho a zkuste to znovu.';
 }

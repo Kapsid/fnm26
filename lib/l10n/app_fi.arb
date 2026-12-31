@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Voita EM-kisat tai MM-kisat",
   "campaignHomeOnlyGoal": "Pääse MM-kisojen välieriin",
   "campaignStars1HomeOnly": "Pääse MM-kisojen välieriin",
-  "campaignStars2HomeOnly": "Voita MM-kisat"
+  "campaignStars2HomeOnly": "Voita MM-kisat",
+  "onlineBackupTitle": "Varakoodi",
+  "onlineBackupNote": "Siirtää profiilisi uuteen puhelimeen",
+  "onlineBackupWhy": "Kirjoita koodi muistiin. Jos kadotat puhelimesi, sillä saat takaisin nimimerkkisi, huoneesi ja tilastosi.",
+  "onlineBackupSecret": "Älä näytä sitä kenellekään. Koodin haltija voi ottaa profiilisi.",
+  "onlineBackupCopy": "Kopioi koodi",
+  "onlineBackupCopied": "Koodi kopioitu",
+  "onlineBackupNew": "Luo uusi koodi",
+  "onlineBackupNewBody": "Vanha koodi lakkaa toimimasta.",
+  "onlineBackupHave": "Minulla on jo profiili",
+  "onlineBackupRestore": "Palauta profiili",
+  "onlineBackupRestoreWhy": "Anna vanhan puhelimesi varakoodi. Sen jälkeen profiili toimii vain tässä puhelimessa.",
+  "onlineBackupWrong": "Koodi ei toimi. Tarkista se ja yritä uudelleen."
 }

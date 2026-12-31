@@ -1,15 +1,11 @@
 import { checkNickname, isClean, nickKey } from "./names";
 import type { Player } from "./players";
 import { LIMITS, MODES, type Reply, type Settings } from "./room";
-import { ApiError, type Env, type Json, bad, int, oneOf, randomHex, randomInt, str } from "./util";
+import { ApiError, type Env, type Json, bad, int, oneOf, randomCode, randomHex, str } from "./util";
 
 /** How many rooms one player may sit in at once. */
 export const MAX_ROOMS = 5;
 const INVITE_LASTS = 48 * 3_600_000;
-
-// No letters or digits that are mistaken for each other.
-const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const newCode = () => Array.from({ length: 6 }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
 
 const stub = (env: Env, id: string) => env.ROOMS.get(env.ROOMS.idFromName(id));
 
@@ -78,7 +74,7 @@ export async function create(env: Env, me: Player, body: Json) {
   const id = randomHex(16);
   let code = "";
   for (let attempt = 0; code === ""; attempt++) {
-    const c = newCode();
+    const c = randomCode(6);
     try {
       await env.DB.prepare(
         "INSERT INTO rooms (id, code, name, host, settings, engine, phase, updated_at) VALUES (?, ?, ?, ?, ?, ?, 'lobby', ?)",

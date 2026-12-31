@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "قهرمانی اروپا یا جهان",
   "campaignHomeOnlyGoal": "رسیدن به نیمه‌نهایی قهرمانی جهان",
   "campaignStars1HomeOnly": "رسیدن به نیمه‌نهایی قهرمانی جهان",
-  "campaignStars2HomeOnly": "قهرمانی جهان"
+  "campaignStars2HomeOnly": "قهرمانی جهان",
+  "onlineBackupTitle": "کد پشتیبان",
+  "onlineBackupNote": "نمایه شما را به گوشی جدید می‌برد",
+  "onlineBackupWhy": "این کد را یادداشت کنید. اگر گوشی را گم کنید، نام مستعار، اتاق‌ها و کارنامه‌تان را برمی‌گرداند.",
+  "onlineBackupSecret": "آن را به کسی نشان ندهید. هر کس کد را داشته باشد می‌تواند نمایه شما را بگیرد.",
+  "onlineBackupCopy": "کپی کردن کد",
+  "onlineBackupCopied": "کد کپی شد",
+  "onlineBackupNew": "ساخت کد جدید",
+  "onlineBackupNewBody": "کد قبلی دیگر کار نخواهد کرد.",
+  "onlineBackupHave": "از قبل نمایه دارم",
+  "onlineBackupRestore": "بازیابی نمایه",
+  "onlineBackupRestoreWhy": "کد پشتیبان گوشی قبلی را وارد کنید. پس از آن نمایه فقط در این گوشی کار می‌کند.",
+  "onlineBackupWrong": "این کد کار نمی‌کند. آن را بررسی و دوباره تلاش کنید."
 }

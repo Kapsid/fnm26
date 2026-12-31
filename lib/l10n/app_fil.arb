@@ -6552,5 +6552,17 @@
   "campaignStars3Monaco": "Ipanalo ang Kampeonato ng Europa o ang Kampeonato ng Mundo",
   "campaignHomeOnlyGoal": "Umabot sa semi-final ng isang Kampeonato ng Mundo",
   "campaignStars1HomeOnly": "Umabot sa semi-final ng isang Kampeonato ng Mundo",
-  "campaignStars2HomeOnly": "Ipanalo ang Kampeonato ng Mundo"
+  "campaignStars2HomeOnly": "Ipanalo ang Kampeonato ng Mundo",
+  "onlineBackupTitle": "Backup code",
+  "onlineBackupNote": "Inililipat ang profile mo sa bagong telepono",
+  "onlineBackupWhy": "Isulat ang code na ito. Kung mawala ang telepono mo, ibabalik nito ang palayaw, mga kuwarto at mga rekord mo.",
+  "onlineBackupSecret": "Huwag itong ipakita kahit kanino. Maaaring kunin ng may hawak ng code ang profile mo.",
+  "onlineBackupCopy": "Kopyahin ang code",
+  "onlineBackupCopied": "Nakopya ang code",
+  "onlineBackupNew": "Gumawa ng bagong code",
+  "onlineBackupNewBody": "Hindi na gagana ang lumang code.",
+  "onlineBackupHave": "May profile na ako",
+  "onlineBackupRestore": "Ibalik ang profile",
+  "onlineBackupRestoreWhy": "Ilagay ang backup code mula sa luma mong telepono. Pagkatapos nito, sa teleponong ito na lang gagana ang profile.",
+  "onlineBackupWrong": "Hindi gumagana ang code na ito. Suriin ito at subukan ulit."
 }
