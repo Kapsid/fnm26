@@ -9575,11 +9575,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager est conçu par une seule personne et sera suivi sur le long terme. Il n’y aura jamais de publicités ni de microtransactions. Si le jeu vous plaît, pensez à acheter la version complète. C’est ce qui permet aux mises à jour de continuer.';
+      'Football Nations Manager est conçu par une seule personne et sera suivi sur le long terme. Il n’y aura jamais de publicités. Si le jeu vous plaît, pensez à acheter la version complète. C’est ce qui permet aux mises à jour de continuer.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager est conçu par une seule personne et sera suivi sur le long terme. Il n’y aura jamais de publicités ni de microtransactions. Merci d’avoir acheté la version complète. C’est ce qui permet aux mises à jour de continuer.';
+      'Football Nations Manager est conçu par une seule personne et sera suivi sur le long terme. Il n’y aura jamais de publicités. Merci d’avoir acheté la version complète. C’est ce qui permet aux mises à jour de continuer.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

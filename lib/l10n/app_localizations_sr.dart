@@ -9708,11 +9708,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама ни микротрансакција. Ако уживаш у игри, размисли о куповини пуне верзије. Тако се одржавају ажурирања.';
+      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама. Ако уживаш у игри, размисли о куповини пуне верзије. Тако се одржавају ажурирања.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама ни микротрансакција. Хвала ти што си купио пуну верзију. Тако се одржавају ажурирања.';
+      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама. Хвала ти што си купио пуну верзију. Тако се одржавају ажурирања.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

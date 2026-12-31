@@ -9428,11 +9428,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés vagy mikrotranzakció. Ha élvezed a játékot, kérlek, fontold meg a teljes verzió megvásárlását. Ez tartja életben a frissítéseket.';
+      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés. Ha élvezed a játékot, kérlek, fontold meg a teljes verzió megvásárlását. Ez tartja életben a frissítéseket.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés vagy mikrotranzakció. Köszönöm, hogy megvetted a teljes verziót. Ez tartja életben a frissítéseket.';
+      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés. Köszönöm, hogy megvetted a teljes verziót. Ez tartja életben a frissítéseket.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

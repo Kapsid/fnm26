@@ -9646,11 +9646,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager створює одна людина, і гру підтримуватимуть довго. Реклами й мікротранзакцій не буде ніколи. Якщо гра тобі подобається, подумай про купівлю повної версії. Саме вона забезпечує оновлення.';
+      'Football Nations Manager створює одна людина, і гру підтримуватимуть довго. Реклами не буде ніколи. Якщо гра тобі подобається, подумай про купівлю повної версії. Саме вона забезпечує оновлення.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager створює одна людина, і гру підтримуватимуть довго. Реклами й мікротранзакцій не буде ніколи. Дякуємо за купівлю повної версії. Саме вона забезпечує оновлення.';
+      'Football Nations Manager створює одна людина, і гру підтримуватимуть довго. Реклами не буде ніколи. Дякуємо за купівлю повної версії. Саме вона забезпечує оновлення.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

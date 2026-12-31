@@ -9717,11 +9717,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أو مشتريات صغيرة أبدًا. إن كنت تستمتع باللعبة، ففكّر في شراء النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
+      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أبدًا. إن كنت تستمتع باللعبة، ففكّر في شراء النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أو مشتريات صغيرة أبدًا. شكرًا لشرائك النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
+      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أبدًا. شكرًا لشرائك النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

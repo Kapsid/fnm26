@@ -9462,11 +9462,11 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads o microtransaction kailanman. Kung nasisiyahan ka sa laro, pag-isipan mong bilhin ang buong bersyon. Ito ang nagpapatuloy ng mga update.';
+      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads kailanman. Kung nasisiyahan ka sa laro, pag-isipan mong bilhin ang buong bersyon. Ito ang nagpapatuloy ng mga update.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads o microtransaction kailanman. Salamat sa pagbili ng buong bersyon. Ito ang nagpapatuloy ng mga update.';
+      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads kailanman. Salamat sa pagbili ng buong bersyon. Ito ang nagpapatuloy ng mga update.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

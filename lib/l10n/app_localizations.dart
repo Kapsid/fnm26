@@ -14668,16 +14668,16 @@ abstract class AppLocalizations {
   /// **'From the developer'**
   String get settingsFromDeveloperTitle;
 
-  /// Settings: the developer's note. No ads or microtransactions ever, please consider buying the full version.
+  /// Settings: the developer's note. No ads ever, please consider buying the full version.
   ///
   /// In en, this message translates to:
-  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.'**
+  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.'**
   String get settingsFromDeveloperBlurb;
 
-  /// Settings: the developer's note for a player who has bought the full version. No ads or microtransactions ever, thank you for buying.
+  /// Settings: the developer's note for a player who has bought the full version. No ads ever, thank you for buying.
   ///
   /// In en, this message translates to:
-  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. Thank you for buying the full version. It is what keeps the updates coming.'**
+  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. Thank you for buying the full version. It is what keeps the updates coming.'**
   String get settingsFromDeveloperThanksBlurb;
 
   /// Friendlies: why these opponents are suggested first, when the group is a qualifying campaign rather than a finals draw.

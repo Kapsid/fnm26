@@ -9191,11 +9191,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고나 소액 결제는 절대 없을 것입니다. 게임이 즐거우셨다면 정식 버전 구매를 고려해 주세요. 그것이 업데이트를 이어가는 힘입니다.';
+      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고는 절대 없을 것입니다. 게임이 즐거우셨다면 정식 버전 구매를 고려해 주세요. 그것이 업데이트를 이어가는 힘입니다.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고나 소액 결제는 절대 없을 것입니다. 정식 버전을 구매해 주셔서 감사합니다. 그것이 업데이트를 이어가는 힘입니다.';
+      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고는 절대 없을 것입니다. 정식 버전을 구매해 주셔서 감사합니다. 그것이 업데이트를 이어가는 힘입니다.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
