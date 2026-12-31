@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/settings/settings_screen.dart';
@@ -18,6 +20,7 @@ import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/features/tournaments/tournament_holders_row.dart';
 import 'package:fnm/features/tournaments/tournament_stats.dart';
 import 'package:fnm/features/tournaments/tournament_summary.dart';
+import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
 
 import '../helpers/seeded_save.dart';
@@ -97,6 +100,55 @@ void main() {
     expect(find.text(enL.tourSharedComingSoon), findsNothing);
     expect(find.byType(SummerGamesScreen), findsOneWidget);
     expect(find.byType(TournamentHistory), findsOneWidget);
+  });
+
+  testWidgets("a world that renamed them: its name on the tile, the page "
+      'and in Settings', (tester) async {
+    addTearDown(() => ActiveWorld.current = ActiveWorld.none);
+    const name = 'Olympia';
+    final save = await seedSave(tester);
+    final id = save.careerId;
+    await tester.runAsync(() async {
+      final packs = save.container.read(worldPackRepositoryProvider);
+      final pack = await packs.insert(
+        const WorldPack(
+          uuid: 'games',
+          name: 'Games',
+          author: '',
+          formatVersion: kPackFormatVersion,
+          madeWithVersion: '1.3.0',
+          competitions: {SummerGames.name: name},
+        ),
+        const {},
+      );
+      await packs.copyToCareer(pack, id);
+      await save.container.read(activeWorldSyncProvider).prime();
+    });
+    await pumpRoute(tester, save, '${Routes.tournaments}?careerId=$id');
+    final tile = find.text(name);
+    await tester.scrollUntilVisible(
+      tile,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(tile);
+    await settle(tester);
+    await tester.tap(tile);
+    await settle(tester);
+    expect(find.byType(SummerGamesScreen), findsOneWidget);
+    expect(find.textContaining(name.toUpperCase()), findsWidgets);
+    await _open(tester, SummerGamesTab.summary);
+    expect(find.text(enL.summerGamesNextCycleNoteNamed(name)), findsOneWidget);
+    expect(find.textContaining(enL.compSummerGames), findsNothing);
+
+    await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
+    expect(
+      find.descendant(
+        of: find.byKey(CareerSettingsCard.summerGamesKey),
+        matching: find.text(name),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a played edition: every tab, laid out as the other '

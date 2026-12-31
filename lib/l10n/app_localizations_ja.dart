@@ -24029,12 +24029,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name：4年に一度、U-23の16チームが出場し、各チーム最大$max人のオーバーエイジを登録できる。世界ランキングには反映されない。';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name：このキャリアではオフです。設定でオンにすると、次のサイクルから始まります。';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name：次のサイクルから始まります。';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return '開催国と、$year年の大陸別U-21選手権の上位チームが出場権を得る。';
   }
 
   @override
   String get summerGamesNameSquad => 'メンバーを選ぶ';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name：メンバーを選ぶ';
+  }
 
   @override
   String get summerGamesNotQualified => 'あなたのチームは今大会の出場権を得られなかった。';

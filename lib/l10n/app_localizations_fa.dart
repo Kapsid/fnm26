@@ -24850,12 +24850,32 @@ class AppLocalizationsFa extends AppLocalizations {
       'فوتبال بازی‌های تابستانی از دوره بعد شروع می‌شود.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: هر چهار سال، ۱۶ تیم زیر ۲۳ سال که هر کدام حداکثر $max بازیکن بزرگسال دارند. در رده‌بندی جهانی حساب نمی‌شود.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: در این دوران مربیگری خاموش است. مسابقات را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: از دوره بعد شروع می‌شود.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'میزبان و بهترین تیم‌های قهرمانی‌های قاره‌ای امیدهای سال $year راه پیدا می‌کنند.';
   }
 
   @override
   String get summerGamesNameSquad => 'اعلام فهرست';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: اعلام فهرست';
+  }
 
   @override
   String get summerGamesNotQualified => 'تیم تو به این دوره راه پیدا نکرد.';

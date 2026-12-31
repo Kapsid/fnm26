@@ -24721,12 +24721,32 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bóng đá Đại hội Thể thao Mùa hè bắt đầu từ chu kỳ tiếp theo.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: bốn năm một lần, 16 đội U-23, mỗi đội tối đa $max cầu thủ quá tuổi. Không tính vào bảng xếp hạng thế giới.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: đang tắt trong sự nghiệp này. Bật giải đấu trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: bắt đầu từ chu kỳ tiếp theo.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Đội chủ nhà và các đội mạnh nhất của các giải vô địch châu lục U-21 năm $year giành vé.';
   }
 
   @override
   String get summerGamesNameSquad => 'Chọn đội hình';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Chọn đội hình';
+  }
 
   @override
   String get summerGamesNotQualified => 'Đội của bạn không giành vé dự kỳ này.';

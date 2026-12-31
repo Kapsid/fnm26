@@ -24853,12 +24853,32 @@ class AppLocalizationsMs extends AppLocalizations {
       'Bola sepak Sukan Musim Panas bermula pada kitaran seterusnya.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: setiap empat tahun, 16 pasukan B-23 dengan paling banyak $max pemain senior setiap satu. Tidak dikira dalam ranking dunia.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: dimatikan dalam kerjaya ini. Hidupkan kejohanan ini dalam Tetapan: ia bermula pada kitaran seterusnya.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: bermula pada kitaran seterusnya.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Tuan rumah dan pasukan terbaik kejohanan benua B-21 $year layak.';
   }
 
   @override
   String get summerGamesNameSquad => 'Pilih skuad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Pilih skuad';
+  }
 
   @override
   String get summerGamesNotQualified =>

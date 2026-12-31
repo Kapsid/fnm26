@@ -38037,6 +38037,24 @@ abstract class AppLocalizations {
   /// **'Summer Games football starts from the next cycle.'**
   String get summerGamesNextCycleNote;
 
+  /// Summer Games page: the tournament under the name the player gave it in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
+  String summerGamesAboutNamed(String name, int max);
+
+  /// Summer Games page: the career has the setting off, the tournament renamed in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: off in this career. Turn it on in Settings: it starts from the next cycle.'**
+  String summerGamesOffNoteNamed(String name);
+
+  /// Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: starts from the next cycle.'**
+  String summerGamesNextCycleNoteNamed(String name);
+
   /// Summer Games page: how sides qualify.
   ///
   /// In en, this message translates to:
@@ -38048,6 +38066,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name your squad'**
   String get summerGamesNameSquad;
+
+  /// Hub button: name the squad for the tournament, renamed in the editor to {name}.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: Name your squad'**
+  String summerGamesNameSquadNamed(String name);
 
   /// Summer Games page: the manager's side is not in this edition.
   ///

@@ -25012,12 +25012,32 @@ class AppLocalizationsEl extends AppLocalizations {
       'Το ποδόσφαιρο των Θερινών Αγώνων ξεκινά από τον επόμενο κύκλο.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: κάθε τέσσερα χρόνια, 16 ομάδες U-23 με έως $max μεγαλύτερους παίκτες η καθεμία. Δεν μετράει στην παγκόσμια κατάταξη.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησε το τουρνουά στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: έναρξη από τον επόμενο κύκλο.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Προκρίνονται η διοργανώτρια και οι καλύτερες ομάδες των ηπειρωτικών πρωταθλημάτων U-21 του $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Δήλωσε την αποστολή';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Δήλωσε την αποστολή';
+  }
 
   @override
   String get summerGamesNotQualified =>

@@ -318,6 +318,15 @@ _Swaps _worldSwaps(AppLocalizations l, ActiveWorld world) {
   for (final form in every) {
     to.putIfAbsent(form, () => form);
   }
+  // The world's own names too, so copy that already carries one ("Summer
+  // Games Paris") is not renamed a second time.
+  for (final (stored, _) in names) {
+    final named = world.competition(stored);
+    if (named == null || named.trim().isEmpty) continue;
+    for (final form in {named, named.toUpperCase()}) {
+      if (every.add(form)) to[form] = form;
+    }
+  }
   final renamedAny = to.entries.any((e) => e.key != e.value);
   final sorted = every.toList()..sort((a, b) => b.length - a.length);
   final swaps = (
@@ -342,6 +351,7 @@ List<(String, String)> _gameNames(AppLocalizations l) => [
   (NationsCups.africa, l.compAfricanNationsCup),
   ('Continental Clash', l.compContinentalClash),
   ('Intercontinental Play-off', l.compIntercontinentalPlayoff),
+  (SummerGames.name, l.compSummerGames),
   (RegionalCups.gulf.name, l.compGulfCup),
   (RegionalCups.southeastAsia.name, l.compSoutheastAsianChampionship),
   (RegionalCups.southernAfrica.name, l.compSouthernAfricanCup),
@@ -350,6 +360,54 @@ List<(String, String)> _gameNames(AppLocalizations l) => [
   (RegionalCups.eastAsia.name, l.compEastAsiaCup),
   (RegionalCups.centralAsia.name, l.compCentralAsiaCup),
 ];
+
+/// The Summer Games' name, written for the manager: the career world's name
+/// for them if it has one, else the game's own.
+String summerGamesLabel(AppLocalizations l) =>
+    competitionLabel(l, SummerGames.name);
+
+/// The Summer Games' own copy. Many languages bend the name inside a sentence
+/// ("Los Letních her"), where [withWorldNames] cannot swap it, so a world that
+/// renamed them reads wording that leads with the name as it was given
+/// ("Los: Olympiáda"); every other career reads the game's own.
+abstract final class SummerGamesCopy {
+  static String? get _renamed =>
+      ActiveWorld.current.competition(SummerGames.name);
+
+  /// The hub's button to the draw, and the draw's title.
+  static String draw(AppLocalizations l) => switch (_renamed) {
+    final name? => l.scheduleDrawOf(name),
+    _ => l.hubEventSummerGamesDraw,
+  };
+
+  /// The hub's button to the squad.
+  static String nameSquad(AppLocalizations l) => switch (_renamed) {
+    final name? => l.summerGamesNameSquadNamed(name),
+    _ => l.hubEventSummerGamesSquad,
+  };
+
+  /// What the tournament is.
+  static String about(AppLocalizations l, int maxOverAge) => switch (_renamed) {
+    final name? => l.summerGamesAboutNamed(name, maxOverAge),
+    _ => l.summerGamesAbout(maxOverAge),
+  };
+
+  /// The career has them switched off.
+  static String offNote(AppLocalizations l) => switch (_renamed) {
+    final name? => l.summerGamesOffNoteNamed(name),
+    _ => l.summerGamesOffNote,
+  };
+
+  /// They are on, from the next cycle.
+  static String nextCycleNote(AppLocalizations l) => switch (_renamed) {
+    final name? => l.summerGamesNextCycleNoteNamed(name),
+    _ => l.summerGamesNextCycleNote,
+  };
+
+  /// The career setting's title.
+  static String settingTitle(AppLocalizations l) =>
+      _renamed ?? l.settingsSummerGamesTitle;
+}
 
 /// [withWorldNames] for copy written earlier in the active world's language
 /// (the app's), where no [AppLocalizations] is at hand: a hub event's line.

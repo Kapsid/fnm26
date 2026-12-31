@@ -25053,12 +25053,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fußball bei den Sommerspielen beginnt ab dem nächsten Zyklus.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: alle vier Jahre 16 U-23-Teams mit je bis zu $max älteren Spielern. Es zählt nicht für die Weltrangliste.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: in dieser Karriere aus. Schalte das Turnier in den Einstellungen ein: Es beginnt ab dem nächsten Zyklus.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: Beginn ab dem nächsten Zyklus.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Qualifiziert sind der Gastgeber und die besten Teams der kontinentalen U-21-Meisterschaften $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Kader nominieren';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Kader nominieren';
+  }
 
   @override
   String get summerGamesNotQualified =>

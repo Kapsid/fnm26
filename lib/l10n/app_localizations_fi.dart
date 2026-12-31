@@ -24960,12 +24960,32 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kesäkisojen jalkapallo alkaa seuraavasta syklistä.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: joka neljäs vuosi 16 U23-joukkuetta, kussakin enintään $max yli-ikäistä pelaajaa. Se ei vaikuta maailmanrankingiin.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: pois päältä tässä urassa. Kytke turnaus päälle asetuksista: se alkaa seuraavasta syklistä.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: alkaa seuraavasta syklistä.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Isäntämaa ja vuoden $year maanosien U21-mestaruuskilpailujen parhaat joukkueet pääsevät mukaan.';
   }
 
   @override
   String get summerGamesNameSquad => 'Valitse joukkue';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Valitse joukkue';
+  }
 
   @override
   String get summerGamesNotQualified =>

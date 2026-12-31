@@ -25332,12 +25332,32 @@ class AppLocalizationsRo extends AppLocalizations {
       'Fotbalul la Jocurile de Vară începe din ciclul următor.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: la fiecare patru ani, 16 echipe U-23 cu cel mult $max jucători peste limita de vârstă fiecare. Nu contează pentru clasamentul mondial.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: oprit în această carieră. Pornește turneul din Setări: începe din ciclul următor.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: începe din ciclul următor.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Se califică gazda și cele mai bune echipe ale campionatelor continentale U-21 din $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Convoacă lotul';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Convoacă lotul';
+  }
 
   @override
   String get summerGamesNotQualified =>

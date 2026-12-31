@@ -25173,12 +25173,32 @@ class AppLocalizationsRu extends AppLocalizations {
       'Футбол на Летних играх начнётся со следующего цикла.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: раз в четыре года, 16 команд U-23, у каждой не более $max старших игроков. В мировой рейтинг не идёт.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: выключено в этой карьере. Включите турнир в настройках: он начнётся со следующего цикла.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: начало со следующего цикла.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Проходят хозяева и лучшие команды континентальных чемпионатов U-21 $year года.';
   }
 
   @override
   String get summerGamesNameSquad => 'Назвать состав';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Назвать состав';
+  }
 
   @override
   String get summerGamesNotQualified =>

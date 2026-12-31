@@ -24924,12 +24924,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Summer Games football starts from the next cycle.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: every four years, 16 under-23 sides with up to $max over-age players each. It does not count toward the world ranking.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: off in this career. Turn it on in Settings: it starts from the next cycle.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: starts from the next cycle.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'The host and the best sides of the $year continental U-21 championships qualify.';
   }
 
   @override
   String get summerGamesNameSquad => 'Name your squad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Name your squad';
+  }
 
   @override
   String get summerGamesNotQualified =>

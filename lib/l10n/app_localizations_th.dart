@@ -24492,12 +24492,32 @@ class AppLocalizationsTh extends AppLocalizations {
       'ฟุตบอลมหกรรมกีฬาฤดูร้อนจะเริ่มตั้งแต่รอบถัดไป';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: ทุกสี่ปี ทีม U-23 สิบหกทีม แต่ละทีมมีนักเตะอายุเกินได้ไม่เกิน $max คน ไม่นับรวมในอันดับโลก';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: ปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: จะเริ่มตั้งแต่รอบถัดไป';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'เจ้าภาพและทีมที่ดีที่สุดจากการชิงแชมป์ทวีป U-21 ปี $year ได้สิทธิ์เข้าร่วม';
   }
 
   @override
   String get summerGamesNameSquad => 'เลือกนักเตะ';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: เลือกนักเตะ';
+  }
 
   @override
   String get summerGamesNotQualified => 'ทีมของคุณไม่ได้สิทธิ์เข้าร่วมครั้งนี้';

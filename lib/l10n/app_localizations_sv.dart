@@ -24871,12 +24871,32 @@ class AppLocalizationsSv extends AppLocalizations {
       'Fotboll i Sommarspelen börjar från nästa cykel.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: vart fjärde år, 16 U23-lag med högst $max överåriga spelare var. Den räknas inte in i världsrankingen.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: avstängt i den här karriären. Slå på turneringen i Inställningar: den börjar från nästa cykel.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: börjar från nästa cykel.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Värdlandet och de bästa lagen från de kontinentala U21-mästerskapen $year kvalificerar sig.';
   }
 
   @override
   String get summerGamesNameSquad => 'Ta ut truppen';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Ta ut truppen';
+  }
 
   @override
   String get summerGamesNotQualified =>

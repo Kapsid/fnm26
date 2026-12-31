@@ -9,6 +9,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart' show confederationLabel;
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -42,7 +43,7 @@ String youthKindLabel(AppLocalizations l, YouthCompKind kind) => switch (kind) {
   YouthCompKind.u21 => l.compYouthU21,
   YouthCompKind.u19 => l.compYouthU19,
   YouthCompKind.worldU20 => l.compWorldU20,
-  YouthCompKind.summerGames => l.compSummerGames,
+  YouthCompKind.summerGames => summerGamesLabel(l),
 };
 
 /// A youth championship's short name, for a place that already shows the
@@ -54,7 +55,7 @@ String youthKindShortLabel(AppLocalizations l, YouthCompKind kind) =>
     switch (kind) {
       YouthCompKind.u21 || YouthCompKind.u19 => l.compContinentalChampionship,
       YouthCompKind.worldU20 => l.compWorldCup,
-      YouthCompKind.summerGames => l.compSummerGames,
+      YouthCompKind.summerGames => summerGamesLabel(l),
     };
 
 /// [youthKindShortLabel] with the edition's year: "Continental
@@ -81,7 +82,7 @@ String youthScheduleCompetitionLabel(AppLocalizations l, YouthCompKind kind) =>
       YouthCompKind.u21 => l.scheduleYouthCompU21,
       YouthCompKind.u19 => l.scheduleYouthCompU19,
       YouthCompKind.worldU20 => l.scheduleYouthCompWorldU20,
-      YouthCompKind.summerGames => l.compSummerGames,
+      YouthCompKind.summerGames => summerGamesLabel(l),
     };
 
 /// The mono line under a youth match on the schedule, set like the senior

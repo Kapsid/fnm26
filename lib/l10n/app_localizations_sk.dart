@@ -25333,12 +25333,32 @@ class AppLocalizationsSk extends AppLocalizations {
       'Futbal na Letných hrách začne od budúceho cyklu.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: každé štyri roky 16 tímov do 23 rokov, každý s najviac $max staršími hráčmi. Do svetového rebríčka sa nezapočítava.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: v tejto kariére vypnuté. Zapni si turnaj v Nastaveniach: začne od budúceho cyklu.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: začína od budúceho cyklu.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Postupuje usporiadateľ a najlepšie tímy kontinentálnych šampionátov U-21 $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Nominuj káder';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Nominuj káder';
+  }
 
   @override
   String get summerGamesNotQualified =>
