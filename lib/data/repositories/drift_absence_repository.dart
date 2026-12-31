@@ -6,6 +6,8 @@ import 'package:drift/drift.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/domain/entities/player_absence.dart';
 import 'package:fnm/domain/repositories/absence_repository.dart';
+import 'package:fnm/domain/services/player/golden_generation.dart';
+import 'package:fnm/domain/services/player/player_lifecycle.dart';
 
 /// Drift-backed [AbsenceRepository].
 ///
@@ -86,6 +88,58 @@ class DriftAbsenceRepository implements AbsenceRepository {
     final own = await forCareer(careerId);
     if (!carry) return own;
     return withCarriedInjuries(own, await injuriesElsewhere(careerId));
+  }
+
+  /// Drops the standings, on every side, of the men who have retired by
+  /// [agingYears]: a ban or a booking nobody will ever serve. They used to
+  /// stay for good, so a long career read and copied ever more of them for
+  /// every match in the world. Retirement is final
+  /// ([PlayerLifecycle.hasRetiredAt]), so no pool ever holds one again.
+  ///
+  /// [seededToo] false leaves the database's own players alone (a career on a
+  /// custom world, which may have given them other ages).
+  Future<void> forgetRetired(
+    int careerId,
+    int agingYears, {
+    required bool seededToo,
+  }) async {
+    final t = _db.playerAbsences;
+    final ids =
+        await (_db.selectOnly(t, distinct: true)
+              ..addColumns([t.playerId])
+              ..where(t.careerId.equals(careerId)))
+            .map((r) => r.read(t.playerId)!)
+            .get();
+    final p = _db.players;
+    final ages = !seededToo
+        ? const <int, int>{}
+        : {
+            for (final r in await (_db.selectOnly(
+              p,
+            )..addColumns([p.id, p.age])).get())
+              r.read(p.id)!: r.read(p.age)!,
+          };
+    final gone = [
+      for (final id in ids)
+        if (!GoldenGeneration.isGoldenId(id))
+          if (PlayerLifecycle.isNewgenId(id)
+                  ? PlayerLifecycle.intakeAge - PlayerLifecycle.intakeYearOf(id)
+                  : ages[id]
+              case final dayOne?)
+            if (PlayerLifecycle.hasRetiredAt(
+              id,
+              dayOne + agingYears,
+              agingYears,
+            ))
+              id,
+    ];
+    for (var i = 0; i < gone.length; i += 500) {
+      final some = gone.skip(i).take(500);
+      await (_db.delete(t)..where(
+            (r) => r.careerId.equals(careerId) & r.playerId.isIn(some),
+          ))
+          .go();
+    }
   }
 
   /// One match of [careerId]'s nation played at any level: every injury on
