@@ -382,15 +382,17 @@ class OnlineOutagePage extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 12),
-          OutlinedButton(
-            key: retryKey,
-            style: OutlinedButton.styleFrom(
-              minimumSize: const Size.fromHeight(AppSpacing.minHitArea),
+          if (code != OnlineException.noServer) ...[
+            OutlinedButton(
+              key: retryKey,
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size.fromHeight(AppSpacing.minHitArea),
+              ),
+              onPressed: onRetry,
+              child: Text(l.commonRetry),
             ),
-            onPressed: onRetry,
-            child: Text(l.commonRetry),
-          ),
-          const SizedBox(height: AppSpacing.sm),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           PrimaryButton(
             key: leaveKey,
             label: l.multiplayerPlaySolo,
@@ -427,6 +429,7 @@ class OnlineOutagePage extends StatelessWidget {
             OnlineException.offline ||
             OnlineException.updateNeeded ||
             OnlineException.maintenance => onlineErrorText(l, error),
+            OnlineException.noServer => l.multiplayerUnavailableNote,
             _ => l.onlineErrorNote,
           },
           textAlign: TextAlign.center,

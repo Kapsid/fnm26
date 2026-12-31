@@ -34,13 +34,16 @@ class OnlineException implements Exception {
 
   /// The server answered with nothing sensible.
   static const String server = 'server';
+
+  /// This game was built without a server's address: asking again is no use.
+  static const String noServer = 'no_server';
   static const String maintenance = 'maintenance';
   static const String updateNeeded = 'update_needed';
   static const String noProfile = 'no_profile';
 
   /// Whether nothing online works now, whatever is asked for.
   bool get isOutage => switch (code) {
-    offline || server || maintenance || updateNeeded => true,
+    offline || server || noServer || maintenance || updateNeeded => true,
     _ => false,
   };
 
@@ -94,7 +97,9 @@ class OnlineApi {
     Map<String, String>? query,
     JsonMap? body,
   }) async {
-    if (baseUrl.isEmpty) throw const OnlineException(OnlineException.server);
+    if (baseUrl.isEmpty) {
+      throw const OnlineException(OnlineException.noServer);
+    }
     final request =
         http.Request(
             method,
