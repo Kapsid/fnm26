@@ -44,6 +44,7 @@ class ProfileEditScreen extends ConsumerStatefulWidget {
   static const Key nameKey = Key('online.profile.name');
   static const Key flagKey = Key('online.profile.flag');
   static const Key saveKey = Key('online.profile.save');
+  static const Key restoreKey = Key('online.profile.restore');
 
   @override
   ConsumerState<ProfileEditScreen> createState() => _ProfileEditScreenState();
@@ -230,6 +231,20 @@ class _ProfileEditScreenState extends ConsumerState<ProfileEditScreen> {
             ),
           ],
         ),
+        if (widget.me == null) ...[
+          const SizedBox(height: AppSpacing.md),
+          OnlineRows(
+            rows: [
+              OnlineRow(
+                key: ProfileEditScreen.restoreKey,
+                title: l.onlineBackupHave,
+                note: l.onlineBackupRestore,
+                onTap: () => context.go(Routes.onlineRestore),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
       ],
     );
   }
@@ -362,6 +377,7 @@ class MyProfileScreen extends ConsumerWidget {
 
   static const Key editKey = Key('online.me.edit');
   static const Key deleteKey = Key('online.me.delete');
+  static const Key backupKey = Key('online.me.backup');
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
@@ -428,6 +444,12 @@ class MyProfileScreen extends ConsumerWidget {
                 key: editKey,
                 title: l.onlineProfileEdit,
                 onTap: () => context.go(Routes.onlineProfileEdit),
+              ),
+              OnlineRow(
+                key: backupKey,
+                title: l.onlineBackupTitle,
+                note: l.onlineBackupNote,
+                onTap: () => context.go(Routes.onlineBackup),
               ),
               OnlineRow(
                 title: l.onlineBlocked,

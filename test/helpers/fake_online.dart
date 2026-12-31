@@ -207,6 +207,8 @@ class FakeOnline {
   JsonMap? _answer(String path) => switch (path) {
     'status' => {},
     'nickname' => {'free': true},
+    'code' => {'code': 'K7MPXR2QWERT9YHN'},
+    'restore' => {'id': me, 'secret': 'secret', 'code': 'K7MPXR2QWERT9YHN'},
     'profile' => {
       'id': me,
       'secret': 'secret',
@@ -261,6 +263,7 @@ class FakeOnline {
     'invites' => {'now': now.millisecondsSinceEpoch, 'invites': invites},
     'rooms/r1' => room,
     'rooms/r1/live' => {},
+    'rooms/r1/draft' => room,
     'rooms/r1/world' => {'edits': null},
     'rooms/r1/game' => cup == null ? null : {'version': version, 'state': cup},
     _ when path.startsWith('challenges/') => {

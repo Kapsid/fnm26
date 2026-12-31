@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { arrive, hear, type LiveState, newLive } from "./live";
+import { notify } from "./push";
 import { type Env, type Json, shuffled } from "./util";
 
 export const MODES = ["classic", "career"] as const;
@@ -75,6 +76,8 @@ export class Room extends DurableObject<Env> {
   private meta: Meta | undefined;
   /** The live match of this turn, if its managers play it together. */
   private live: LiveState | null = null;
+  /** The begun match of the turn, as it ends with nothing more decided. */
+  private draft: Json | null = null;
   private lines: [WebSocket | null, WebSocket | null] = [null, null];
 
   constructor(ctx: DurableObjectState, env: Env) {
@@ -82,6 +85,7 @@ export class Room extends DurableObject<Env> {
     void ctx.blockConcurrencyWhile(async () => {
       this.meta = await ctx.storage.get<Meta>("meta");
       this.live = (await ctx.storage.get<LiveState>("live")) ?? null;
+      this.draft = (await ctx.storage.get<Json>("draft")) ?? null;
       // Nobody is on the line of a room that has just been woken.
       const now = Date.now();
       if (this.live) this.live.away = this.live.away.map((t) => t ?? now) as [number, number];
@@ -106,6 +110,7 @@ export class Room extends DurableObject<Env> {
     const m = this.meta;
     if (!m) return no(404, "no_room");
     if (!this.member(player)) return no(403, "not_member");
+    await this.settle(player);
     return { ok: this.shown() };
   }
 
@@ -167,6 +172,7 @@ export class Room extends DurableObject<Env> {
     const member = this.member(player);
     if (!m) return no(404, "no_room");
     if (!member) return no(403, "not_member");
+    const before = m.turn;
     let result: Reply | null;
     switch (action) {
       case "team":
@@ -191,6 +197,9 @@ export class Room extends DurableObject<Env> {
       case "turn":
         result = await this.playTurn(player, body);
         break;
+      case "draft":
+        result = await this.keepDraft(player, body);
+        break;
       case "live":
         result = await this.openLive(player, body);
         break;
@@ -199,6 +208,10 @@ export class Room extends DurableObject<Env> {
     }
     if (result) return result;
     await this.save();
+    const { turn } = m;
+    if (turn && turn !== before && turn.player !== player && this.member(turn.player)) {
+      this.ctx.waitUntil(notify(this.env, turn.player, "turn", m));
+    }
     return { ok: this.shown() };
   }
 
@@ -289,6 +302,42 @@ export class Room extends DurableObject<Env> {
     if (together && body["live"] !== true) return no(409, "live_on");
     const mine = turn.player === player || together;
     if (!mine && !this.expired(turn)) return no(409, "not_your_turn");
+    // A match already begun is not played anew.
+    if (!mine && (await this.settle(player))) return no(409, "stale");
+    return this.file(mine ? "player" : m.settings.expiry, body);
+  }
+
+  /**
+   * How the match of the player on turn ends if they decide nothing more in
+   * it: sent at kick-off and after every decision. It counts if their time
+   * runs out, or they leave, with the match under way.
+   */
+  private async keepDraft(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    if (m.phase !== "playing" || !m.turn) return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    if (m.turn.player !== player || this.expired(m.turn)) return no(409, "not_your_turn");
+    if (this.live && this.live.phase !== "waiting") return no(409, "live_on");
+    if (typeof body["state"] !== "string") return no(400, "bad_request");
+    const { version, state, next, match } = body;
+    this.draft = { version, state, next, match };
+    await this.ctx.storage.put("draft", this.draft);
+    return null;
+  }
+
+  /** Files the begun match of a turn that has run out; true if there was one. */
+  private async settle(player: string): Promise<boolean> {
+    const turn = this.meta!.turn;
+    if (!this.draft || !turn || turn.player === player || !this.expired(turn)) return false;
+    if (await this.file("player", this.draft)) return false;
+    await this.save();
+    return true;
+  }
+
+  /** Takes a played match in and hands the turn on. */
+  private async file(by: LogEntry["by"], body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    const { player } = m.turn!;
     if (typeof body["state"] !== "string") return no(400, "bad_request");
     const over = body["next"] === null;
     if (over) m.turn = null;
@@ -298,14 +347,14 @@ export class Room extends DurableObject<Env> {
     if (JSON.stringify(kept).length > 2000) return no(413, "too_large");
     m.log.push({
       at: Date.now(),
-      player: turn.player,
-      by: mine ? "player" : m.settings.expiry,
+      player,
+      by,
       match: kept,
     });
     m.log = m.log.slice(-60);
     if (over) m.phase = "finished";
     await this.keep(body["state"]);
-    if (kept) await this.fileMatch(turn.player, kept);
+    if (kept) await this.fileMatch(player, kept);
     await this.endLive();
     return null;
   }
@@ -333,6 +382,8 @@ export class Room extends DurableObject<Env> {
     const m = this.meta!;
     if (m.phase !== "playing" || !m.turn) return no(409, "not_playing");
     if (body["version"] !== m.version) return no(409, "stale");
+    // Kicked off on their own already: that match is the one that counts.
+    if (this.draft) return no(409, "not_your_turn");
     if (this.live) return this.live.players.includes(player) ? null : no(409, "not_your_turn");
     const { fixture, players } = body;
     if (
@@ -438,6 +489,8 @@ export class Room extends DurableObject<Env> {
 
   private async keep(state: string) {
     this.meta!.version++;
+    this.draft = null;
+    await this.ctx.storage.delete("draft");
     await this.ctx.storage.put("state", state);
   }
 

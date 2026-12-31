@@ -9191,11 +9191,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고나 소액 결제는 절대 없을 것입니다. 게임이 즐거우셨다면 정식 버전 구매를 고려해 주세요. 그것이 업데이트를 이어가는 힘입니다.';
+      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고는 절대 없을 것입니다. 게임이 즐거우셨다면 정식 버전 구매를 고려해 주세요. 그것이 업데이트를 이어가는 힘입니다.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고나 소액 결제는 절대 없을 것입니다. 정식 버전을 구매해 주셔서 감사합니다. 그것이 업데이트를 이어가는 힘입니다.';
+      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고는 절대 없을 것입니다. 정식 버전을 구매해 주셔서 감사합니다. 그것이 업데이트를 이어가는 힘입니다.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -16725,6 +16725,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pitchCalloutRedCard => '레드카드';
+
+  @override
+  String get pitchCalloutHandball => '핸드볼';
 
   @override
   String get pitchVarCheckingGoal => '골 판독 중';
@@ -25016,4 +25019,43 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       '국내 리그만: 해외 클럽 선수는 소집할 수 없다. 돌아오면 다시 소집할 수 있다.';
+
+  @override
+  String get onlineBackupTitle => '백업 코드';
+
+  @override
+  String get onlineBackupNote => '프로필을 새 휴대폰으로 옮깁니다';
+
+  @override
+  String get onlineBackupWhy =>
+      '이 코드를 적어 두세요. 휴대폰을 잃어버려도 닉네임, 방, 전적을 되찾을 수 있습니다.';
+
+  @override
+  String get onlineBackupSecret =>
+      '아무에게도 보여 주지 마세요. 코드를 가진 사람은 프로필을 가져갈 수 있습니다.';
+
+  @override
+  String get onlineBackupCopy => '코드 복사';
+
+  @override
+  String get onlineBackupCopied => '코드를 복사했습니다';
+
+  @override
+  String get onlineBackupNew => '새 코드 만들기';
+
+  @override
+  String get onlineBackupNewBody => '이전 코드는 더 이상 작동하지 않습니다.';
+
+  @override
+  String get onlineBackupHave => '이미 프로필이 있어요';
+
+  @override
+  String get onlineBackupRestore => '프로필 복원';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      '이전 휴대폰의 백업 코드를 입력하세요. 이후 프로필은 이 휴대폰에서만 작동합니다.';
+
+  @override
+  String get onlineBackupWrong => '사용할 수 없는 코드입니다. 확인하고 다시 시도하세요.';
 }

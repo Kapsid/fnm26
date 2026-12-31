@@ -124,6 +124,179 @@ void main() {
     });
   });
 
+  group('the 1.3 climb rules', () {
+    // Outside the top 50 on day one, but too good for the 1.2.1 rules.
+    const era3 = GrowthEraData(
+      from: 0,
+      seed: 1000,
+      climbFrom: 0,
+      strongNations: {8},
+    );
+    final mid = side(7, 60);
+
+    Map<int, double> inputs(double core, {double level = 3}) => {
+      for (var c = 0; c < 12; c++) ...{
+        GrowthEra.levelKey(c): level,
+        GrowthEra.currentKey(c): core,
+        GrowthEra.coreKey(c): core,
+      },
+    };
+
+    List<Player> intake(
+      List<Player> s,
+      int nation,
+      int year,
+      GrowthEraData? era,
+      Map<int, double> map,
+    ) => GrowthEra.runFor(
+      era,
+      () => PlayerLifecycle.youthPoolAt(
+        s,
+        nation,
+        year,
+        youthBonusByCycle: map,
+      ),
+    ).where((p) => p.age == PlayerLifecycle.intakeAge).toList();
+
+    double mean(
+      List<Player> s,
+      int nation,
+      GrowthEraData? era,
+      Map<int, double> map,
+    ) {
+      var sum = 0.0;
+      var n = 0;
+      for (var y = 24; y < 44; y++) {
+        for (final p in intake(s, nation, y, era, map)) {
+          sum += p.overall;
+          n++;
+        }
+      }
+      return sum / n;
+    }
+
+    test('a mid-table nation compounds, with an academy to show for it', () {
+      expect(
+        GrowthEra.anchorScale(60, youthLevel: 2, current: 66, climbs: true),
+        closeTo(63 / 60, 1e-9),
+      );
+      expect(
+        GrowthEra.anchorScale(60, youthLevel: 1, current: 66, climbs: true),
+        1,
+      );
+      final flatline = mean(mid, 7, era3, inputs(top30(mid)));
+      expect(mean(mid, 7, era3, inputs(72)), greaterThan(flatline + 2));
+      expect(
+        mean(mid, 7, era3, inputs(72, level: 1)),
+        closeTo(flatline, 0.01),
+      );
+      // Before the climb rules it stood still.
+      expect(
+        mean(mid, 7, era0, inputs(72)),
+        closeTo(mean(mid, 7, era0, inputs(top30(mid))), 0.01),
+      );
+    });
+
+    test('a side that slid back takes its intakes down with it', () {
+      expect(
+        mean(mid, 7, era3, inputs(65)),
+        lessThan(mean(mid, 7, era3, inputs(75))),
+      );
+    });
+
+    test('compounding stops at the ceiling', () {
+      expect(
+        GrowthEra.anchorScale(
+          60,
+          youthLevel: 5,
+          current: 92,
+          cyclesIn: 40,
+          climbs: true,
+          ceiling: GrowthEra.climbCeiling,
+        ),
+        closeTo(80 / 60, 1e-9),
+      );
+    });
+
+    test('a day-one top-50 nation gains nothing', () {
+      final strong = side(8, 74);
+      expect(
+        mean(strong, 8, era3, inputs(80)),
+        closeTo(mean(strong, 8, era3, inputs(top30(strong))), 0.01),
+      );
+    });
+
+    test('two saves bring up different boys, the backfill excepted', () {
+      const other = GrowthEraData(
+        from: 0,
+        seed: 2000,
+        climbFrom: 0,
+        strongNations: {8},
+      );
+      List<Object> of(GrowthEraData era, int year) => [
+        for (final p in intake(mid, 7, year, era, const {}))
+          (p.id, p.name, p.attributes),
+      ];
+      expect(of(era3, 5), isNot(of(other, 5)));
+      expect(of(era3, 5), of(era3, 5));
+      // The nation pick's boys are the same (their stars aside, rule 5).
+      List<String> names(GrowthEraData era) => [
+        for (final p in intake(mid, 7, 0, era, const {})) p.name,
+      ];
+      expect(names(era3), names(other));
+      // The same ids either way.
+      expect(
+        intake(mid, 7, 5, era3, const {}).map((p) => p.id),
+        intake(mid, 7, 5, other, const {}).map((p) => p.id),
+      );
+    });
+
+    test('an upgraded save keeps every newgen it already had', () {
+      const before = GrowthEraData(from: 0, seed: 1000);
+      const after = GrowthEraData(from: 0, seed: 1000, climbFrom: 10);
+      final map = inputs(72);
+      List<Player> pool(GrowthEraData era) => GrowthEra.runFor(
+        era,
+        () => PlayerLifecycle.poolAt(
+          mid,
+          7,
+          12,
+          minAge: 11,
+          youthBonusByCycle: map,
+        ),
+      );
+      final old = {for (final p in pool(before)) p.id: p};
+      var changed = 0;
+      for (final p in pool(after)) {
+        if (PlayerLifecycle.isNewgenId(p.id) &&
+            PlayerLifecycle.intakeYearOf(p.id) >= 10) {
+          if (p != old[p.id]) changed++;
+        } else {
+          expect(p, old[p.id]);
+        }
+      }
+      expect(changed, greaterThan(0));
+    });
+
+    test('the core strength stands between the best 23 and the best 30', () {
+      expect(
+        GrowthEra.coreStrength([
+          for (var i = 0; i < 23; i++) 70,
+          for (var i = 0; i < 40; i++) 40,
+        ]),
+        closeTo((70 + (23 * 70 + 7 * 40) / 30) / 2, 1e-9),
+      );
+      expect(GrowthEra.coreStrength(const []), 0);
+      expect(
+        GrowthEra.coreByCycle([
+          GrowthEra.coreKind(3, 61.24),
+          GrowthEra.currentKind(3, 50),
+        ]),
+        {3: 61.2},
+      );
+    });
+  });
+
   group('rule 3: game time develops young players', () {
     test('a young minnow regular now gains from 30 starts', () {
       var gained = 0;

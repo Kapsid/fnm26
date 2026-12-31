@@ -73,6 +73,8 @@ void main() {
         premiumUnlockedProvider.overrideWith((ref) => premium),
         formFactorProvider.overrideWithValue(formFactor),
         supporterPackTestTogglesProvider.overrideWithValue(toggles),
+        // As sold: the temporary gift (kPressPackUnlocked) off.
+        pressPackUnlockedProvider.overrideWithValue(false),
         supporterServiceProvider.overrideWith((ref) {
           final s = SupporterService(
             ref,

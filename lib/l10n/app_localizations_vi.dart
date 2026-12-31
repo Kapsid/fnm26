@@ -9352,11 +9352,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo hay giao dịch vi mô. Nếu bạn thích game, hãy cân nhắc mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
+      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo. Nếu bạn thích game, hãy cân nhắc mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo hay giao dịch vi mô. Cảm ơn bạn đã mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
+      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo. Cảm ơn bạn đã mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17153,6 +17153,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get pitchCalloutRedCard => 'THẺ ĐỎ';
+
+  @override
+  String get pitchCalloutHandball => 'CHẠM TAY';
 
   @override
   String get pitchVarCheckingGoal => 'Kiểm tra bàn thắng';
@@ -25660,4 +25663,44 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Chỉ giải quốc nội: không thể triệu tập cầu thủ của câu lạc bộ nước ngoài. Nếu trở về, anh ấy lại có thể được triệu tập.';
+
+  @override
+  String get onlineBackupTitle => 'Mã dự phòng';
+
+  @override
+  String get onlineBackupNote => 'Chuyển hồ sơ của bạn sang điện thoại mới';
+
+  @override
+  String get onlineBackupWhy =>
+      'Hãy ghi lại mã này. Nếu mất điện thoại, mã sẽ trả lại biệt danh, các phòng và thành tích của bạn.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Đừng cho ai xem. Ai có mã đều có thể lấy hồ sơ của bạn.';
+
+  @override
+  String get onlineBackupCopy => 'Sao chép mã';
+
+  @override
+  String get onlineBackupCopied => 'Đã sao chép mã';
+
+  @override
+  String get onlineBackupNew => 'Tạo mã mới';
+
+  @override
+  String get onlineBackupNewBody => 'Mã cũ sẽ không còn dùng được.';
+
+  @override
+  String get onlineBackupHave => 'Tôi đã có hồ sơ';
+
+  @override
+  String get onlineBackupRestore => 'Khôi phục hồ sơ';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Nhập mã dự phòng từ điện thoại cũ. Sau đó hồ sơ chỉ hoạt động trên điện thoại này.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Mã này không dùng được. Hãy kiểm tra và thử lại.';
 }

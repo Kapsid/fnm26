@@ -9708,11 +9708,11 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама ни микротрансакција. Ако уживаш у игри, размисли о куповини пуне верзије. Тако се одржавају ажурирања.';
+      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама. Ако уживаш у игри, размисли о куповини пуне верзије. Тако се одржавају ажурирања.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама ни микротрансакција. Хвала ти што си купио пуну верзију. Тако се одржавају ажурирања.';
+      'Football Nations Manager прави једна особа и биће дугорочно подржаван. Никада неће бити реклама. Хвала ти што си купио пуну верзију. Тако се одржавају ажурирања.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17663,6 +17663,9 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get pitchCalloutRedCard => 'ЦРВЕНИ КАРТОН';
+
+  @override
+  String get pitchCalloutHandball => 'ИГРАЊЕ РУКОМ';
 
   @override
   String get pitchVarCheckingGoal => 'Провера гола';
@@ -26190,4 +26193,44 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Само домаћа лига: играч страног клуба не може бити позван. Ако се врати кући, поново може бити позван.';
+
+  @override
+  String get onlineBackupTitle => 'Резервни код';
+
+  @override
+  String get onlineBackupNote => 'Преноси профил на нови телефон';
+
+  @override
+  String get onlineBackupWhy =>
+      'Запишите овај код. Ако изгубите телефон, вратиће вам надимак, собе и билансе.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Никоме га не показујте. Ко има код, може да преузме ваш профил.';
+
+  @override
+  String get onlineBackupCopy => 'Копирај код';
+
+  @override
+  String get onlineBackupCopied => 'Код је копиран';
+
+  @override
+  String get onlineBackupNew => 'Направи нови код';
+
+  @override
+  String get onlineBackupNewBody => 'Стари код ће престати да важи.';
+
+  @override
+  String get onlineBackupHave => 'Већ имам профил';
+
+  @override
+  String get onlineBackupRestore => 'Врати профил';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Унесите резервни код са старог телефона. Профил ће после тога радити само на овом телефону.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Овај код не важи. Проверите га и покушајте поново.';
 }

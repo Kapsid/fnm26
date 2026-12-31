@@ -187,7 +187,6 @@ Future<Set<String>?> readGoogleEntitlements({
 ///
 /// Unreadable JSON counts as not revoked: the OS verified the transaction to
 /// get it this far, and a parse failure is our problem, not the buyer's.
-@visibleForTesting
 bool isRevokedTransaction(String? jsonRepresentation) {
   if (jsonRepresentation == null || jsonRepresentation.isEmpty) return false;
   try {

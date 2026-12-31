@@ -9395,11 +9395,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam ya da mikro ödeme olmayacak. Oyunu beğeniyorsan lütfen tam sürümü almayı düşün. Güncellemelerin gelmesini sağlayan bu.';
+      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam olmayacak. Oyunu beğeniyorsan lütfen tam sürümü almayı düşün. Güncellemelerin gelmesini sağlayan bu.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam ya da mikro ödeme olmayacak. Tam sürümü aldığın için teşekkürler. Güncellemelerin gelmesini sağlayan bu.';
+      'Football Nations Manager tek bir kişi tarafından yapıldı ve uzun vadede desteklenecek. Hiçbir zaman reklam olmayacak. Tam sürümü aldığın için teşekkürler. Güncellemelerin gelmesini sağlayan bu.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17222,6 +17222,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get pitchCalloutRedCard => 'KIRMIZI KART';
+
+  @override
+  String get pitchCalloutHandball => 'ELLE OYNAMA';
 
   @override
   String get pitchVarCheckingGoal => 'Gol inceleniyor';
@@ -25736,4 +25739,44 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Yalnızca yerel lig: yabancı bir kulübün oyuncusu davet edilemez. Yurda dönerse yeniden davet edilebilir.';
+
+  @override
+  String get onlineBackupTitle => 'Yedek kod';
+
+  @override
+  String get onlineBackupNote => 'Profilinizi yeni bir telefona taşır';
+
+  @override
+  String get onlineBackupWhy =>
+      'Bu kodu bir yere yazın. Telefonunuzu kaybederseniz takma adınızı, odalarınızı ve sonuçlarınızı geri getirir.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Kimseye göstermeyin. Koda sahip olan profilinizi alabilir.';
+
+  @override
+  String get onlineBackupCopy => 'Kodu kopyala';
+
+  @override
+  String get onlineBackupCopied => 'Kod kopyalandı';
+
+  @override
+  String get onlineBackupNew => 'Yeni kod oluştur';
+
+  @override
+  String get onlineBackupNewBody => 'Eski kod artık çalışmayacak.';
+
+  @override
+  String get onlineBackupHave => 'Zaten bir profilim var';
+
+  @override
+  String get onlineBackupRestore => 'Profili geri yükle';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Eski telefonunuzdaki yedek kodu girin. Profil bundan sonra yalnızca bu telefonda çalışır.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Bu kod çalışmıyor. Kontrol edip yeniden deneyin.';
 }

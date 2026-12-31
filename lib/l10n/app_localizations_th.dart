@@ -9301,11 +9301,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาหรือไมโครทรานแซกชันเด็ดขาด ถ้าคุณชอบเกมนี้ โปรดพิจารณาซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
+      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาเด็ดขาด ถ้าคุณชอบเกมนี้ โปรดพิจารณาซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาหรือไมโครทรานแซกชันเด็ดขาด ขอบคุณที่ซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
+      'Football Nations Manager สร้างโดยคนคนเดียว และจะได้รับการดูแลในระยะยาว จะไม่มีโฆษณาเด็ดขาด ขอบคุณที่ซื้อเวอร์ชันเต็ม นั่นคือสิ่งที่ทำให้อัปเดตยังคงมาเรื่อยๆ';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -16993,6 +16993,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pitchCalloutRedCard => 'ใบแดง';
+
+  @override
+  String get pitchCalloutHandball => 'แฮนด์บอล';
 
   @override
   String get pitchVarCheckingGoal => 'ตรวจสอบประตู';
@@ -25421,4 +25424,43 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'เฉพาะลีกในประเทศ: เรียกตัวผู้เล่นของสโมสรต่างประเทศไม่ได้ ถ้าเขากลับบ้าน ก็เรียกได้อีกครั้ง';
+
+  @override
+  String get onlineBackupTitle => 'รหัสสำรอง';
+
+  @override
+  String get onlineBackupNote => 'ย้ายโปรไฟล์ของคุณไปยังโทรศัพท์เครื่องใหม่';
+
+  @override
+  String get onlineBackupWhy =>
+      'จดรหัสนี้ไว้ หากโทรศัพท์หาย รหัสนี้จะนำชื่อเล่น ห้อง และสถิติของคุณกลับมา';
+
+  @override
+  String get onlineBackupSecret =>
+      'อย่าให้ใครเห็น ใครที่มีรหัสนี้สามารถเอาโปรไฟล์ของคุณไปได้';
+
+  @override
+  String get onlineBackupCopy => 'คัดลอกรหัส';
+
+  @override
+  String get onlineBackupCopied => 'คัดลอกรหัสแล้ว';
+
+  @override
+  String get onlineBackupNew => 'สร้างรหัสใหม่';
+
+  @override
+  String get onlineBackupNewBody => 'รหัสเก่าจะใช้ไม่ได้อีก';
+
+  @override
+  String get onlineBackupHave => 'ฉันมีโปรไฟล์อยู่แล้ว';
+
+  @override
+  String get onlineBackupRestore => 'กู้คืนโปรไฟล์';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'ใส่รหัสสำรองจากโทรศัพท์เครื่องเก่า จากนั้นโปรไฟล์จะใช้ได้เฉพาะในโทรศัพท์เครื่องนี้';
+
+  @override
+  String get onlineBackupWrong => 'รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง';
 }

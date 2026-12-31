@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/testing_flags.dart';
 
 /// Whether the premium upgrade is unlocked.
 ///
@@ -13,8 +14,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// offline cached grant at launch and from the store's purchase stream; it
 /// never flips it back. Nothing in the app writes `false` here, which is what
 /// "fail open" means in practice: a check that cannot run leaves a granted
-/// player granted.
-final premiumUnlockedProvider = StateProvider<bool>((ref) => false);
+/// player granted. Only a build made for testing ([kTestUnlimited]) starts
+/// unlocked.
+final premiumUnlockedProvider = StateProvider<bool>((ref) => kTestUnlimited);
 
 /// Whether the launch entitlement decision has been made: the store has
 /// answered (or could not, and the cached grant decided), so

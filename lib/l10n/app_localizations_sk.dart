@@ -9807,11 +9807,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy ani mikrotransakcie. Ak vás hra baví, zvážte, prosím, kúpu plnej verzie. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
+      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy. Ak vás hra baví, zvážte, prosím, kúpu plnej verzie. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy ani mikrotransakcie. Ďakujem, že ste si kúpili plnú verziu. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
+      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy. Ďakujem, že ste si kúpili plnú verziu. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17750,6 +17750,9 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get pitchCalloutRedCard => 'ČERVENÁ KARTA';
+
+  @override
+  String get pitchCalloutHandball => 'RUKA';
 
   @override
   String get pitchVarCheckingGoal => 'Kontrola gólu';
@@ -26296,4 +26299,44 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Len domáca liga: hráča zo zahraničného klubu nemožno nominovať. Keď sa vráti domov, môže hrať znovu.';
+
+  @override
+  String get onlineBackupTitle => 'Záložný kód';
+
+  @override
+  String get onlineBackupNote => 'Prenesie profil do nového telefónu';
+
+  @override
+  String get onlineBackupWhy =>
+      'Kód si zapíšte. Ak o telefón prídete, vráti vám prezývku, miestnosti aj bilancie.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nikomu ho neukazujte. Kto má kód, môže si váš profil vziať.';
+
+  @override
+  String get onlineBackupCopy => 'Kopírovať kód';
+
+  @override
+  String get onlineBackupCopied => 'Kód skopírovaný';
+
+  @override
+  String get onlineBackupNew => 'Vytvoriť nový kód';
+
+  @override
+  String get onlineBackupNewBody => 'Starý kód prestane platiť.';
+
+  @override
+  String get onlineBackupHave => 'Už profil mám';
+
+  @override
+  String get onlineBackupRestore => 'Obnoviť profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Zadajte záložný kód zo starého telefónu. Profil potom bude fungovať iba v tomto telefóne.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Tento kód neplatí. Skontrolujte ho a skúste to znova.';
 }

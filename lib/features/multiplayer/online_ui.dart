@@ -31,7 +31,7 @@ String onlineErrorText(AppLocalizations l, Object error) =>
       'nickname_characters' => l.onlineNicknameCharacters,
       'nickname_refused' || 'name_refused' => l.onlineNicknameRefused,
       'nickname_taken' => l.onlineNicknameTaken,
-      'needs_unlimited' || 'purchases_unchecked' => l.multiplayerEveryone,
+      'needs_unlimited' => l.multiplayerEveryone,
       'rooms_full' => l.onlineRoomsFull,
       'no_room' => l.onlineNoRoom,
       'room_full' => l.onlineRoomFull,
@@ -41,6 +41,7 @@ String onlineErrorText(AppLocalizations l, Object error) =>
       'no_player' => l.onlineNoPlayer,
       'already_in' => l.onlineAlreadyIn,
       'no_invite' => l.onlineNoInvite,
+      'wrong_code' => l.onlineBackupWrong,
       _ => l.onlineErrorNote,
     };
 

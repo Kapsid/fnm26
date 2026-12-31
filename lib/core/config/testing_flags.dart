@@ -59,3 +59,24 @@ const bool kShowStoreDiagnostics = false;
 /// price and buy as normal, the restore link returns, and the switches and
 /// the packs they granted are gone.
 const bool kSupporterPackTestToggles = false;
+
+/// Whether the Press Pack counts as owned by everyone, without a purchase:
+/// its rooms, its badge and its ticket.
+///
+/// Asked for by the game's owner while the store product
+/// (`com.fnm.fnm.supporter.pack.press`) does not exist yet. It works in
+/// RELEASE builds too. The other packs are untouched.
+///
+/// SET THIS TO `false` BEFORE RELEASE, once the product is in both stores.
+/// The Press tab then locks again and the ticket shows the store's price; a
+/// room picked meanwhile gives way to the classic stage until it is bought.
+const bool kPressPackUnlocked = true;
+
+/// Whether Unlimited counts as bought in this build, without a store: for
+/// trying multiplayer on phones and simulators that cannot buy anything.
+///
+/// Nothing to flip back: it is off unless the build itself asks for it with
+/// `--dart-define=FNM_TEST_UNLIMITED=true`, which a build for the stores never
+/// does. It leaves no trace on the device, and the real online server still
+/// wants the store's proof.
+const bool kTestUnlimited = bool.fromEnvironment('FNM_TEST_UNLIMITED');
