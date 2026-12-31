@@ -25736,7 +25736,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get campaignCentenaryIntro =>
-      '1930 stod Uruguay värd för det första Världsmästerskapet och vann det. Hundra år senare är Spanien, Portugal och Marocko värdar, och ingen skänker Uruguay en plats: du måste kvala in. Lyckas du spelar du din första slutspelsmatch hemma, i Montevideo. Tre miljoner människor, en stolt gammal historia och en sommar att skriva nästa kapitel på.';
+      '1930 stod Uruguay värd för det första Världsmästerskapet och vann det. Hundra år senare är Spanien, Portugal och Marocko värdar, och ingen ger Uruguay en plats: du måste kvala in. Lyckas du spelar du din första slutspelsmatch hemma, i Montevideo. Tre miljoner människor, en stolt gammal historia och en sommar att skriva nästa kapitel på.';
 
   @override
   String get campaignCentenaryGoal => 'Nå kvartsfinal i jubileums-VM';
