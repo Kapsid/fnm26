@@ -40,6 +40,11 @@ abstract final class PlayerLifecycle {
   /// How far either side of [retirementAge] a career can run, in years.
   static const retirementSpread = 3;
 
+  /// The oldest anyone can still be in a pool: the latest retirement age,
+  /// plus the two years [retireAgingAt] can hold the wave back for, less the
+  /// year he goes in.
+  static const lastPoolAge = retirementAge + retirementSpread + 2 - 1;
+
   /// The age [playerId] retires from internationals.
   ///
   /// A single hard cut-off made every squad turn over the same way: the manager
@@ -594,8 +599,14 @@ abstract final class PlayerLifecycle {
       }
     }
     // Every intake year that has happened, including the ones backfilled from
-    // before the save opened.
-    for (var year = -backfillYears; year <= agingYears; year++) {
+    // before the save opened, but none whose boys are all retired by now: a
+    // career of thirty cycles would draw a century of them again for every
+    // nation's pool, only to drop each man.
+    for (
+      var year = max(-backfillYears, agingYears - (lastPoolAge - intakeAge));
+      year <= agingYears;
+      year++
+    ) {
       final bonus = GrowthEra.bonusFor(
         youthBonusByCycle,
         cycleOfIntake(year),
