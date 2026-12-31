@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/shared/widgets/card_mark.dart';
 
@@ -16,7 +17,8 @@ import 'package:fnm/shared/widgets/card_mark.dart';
 ///
 /// Read off the match's events, timed by the referee's card cue where the
 /// card is staged (the moment he holds it up), else by the minute's start
-/// on the screen. The same yellow and red as every in-match screen
+/// on the screen. A card the video referee checks counts from his call: a
+/// mark that came up during the check told how it would end. The same yellow and red as every in-match screen
 /// ([kYellowCardColor], [kRedCardColor]).
 class PitchBookings {
   PitchBookings._(this._yellow, this._red);
@@ -31,7 +33,13 @@ class PitchBookings {
             c,
     ];
     final used = <PitchCue>{};
+    final calls = <MatchEvent, double>{
+      if (script.result.events.any((e) => !(e.varReview?.onGoal ?? true)))
+        for (final v in VarCheckShow.of(script))
+          if (v.onCard) script.result.events[v.eventIndex]: v.decisionAt,
+    };
     double when(MatchEvent e, PitchCueKind kind) {
+      if (calls[e] case final call?) return call;
       final minuteAt =
           script.pacer
               .screenAt(e.minute, e.stoppage, within: 0.5)
@@ -74,7 +82,8 @@ class PitchBookings {
         case MatchEventType.goal ||
             MatchEventType.substitution ||
             MatchEventType.injury ||
-            MatchEventType.disallowedGoal:
+            MatchEventType.disallowedGoal ||
+            MatchEventType.cancelledCard:
           break;
       }
     }

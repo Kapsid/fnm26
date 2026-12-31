@@ -84,7 +84,8 @@ abstract final class LearnedPositions {
           leaves(e.playerId, e.minute);
         case MatchEventType.goal ||
             MatchEventType.yellowCard ||
-            MatchEventType.disallowedGoal:
+            MatchEventType.disallowedGoal ||
+            MatchEventType.cancelledCard:
           break;
       }
     }

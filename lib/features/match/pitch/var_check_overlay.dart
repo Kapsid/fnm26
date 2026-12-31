@@ -57,26 +57,29 @@ class VarCheckOverlay extends StatefulWidget {
 
   /// The words for [v] at [stage], as written (the strip sets them in
   /// capitals).
-  static String textOf(AppLocalizations l, VarCheckShow v, VarStage stage) =>
-      switch ((stage, v.review)) {
-        (
-          VarStage.checking,
-          VarReview.redUpheld || VarReview.redToYellow,
-        ) =>
-          l.pitchVarCheckingRed,
-        (VarStage.checking, VarReview.yellowToRed) =>
-          l.pitchVarCheckingChallenge,
-        // Every goal's check reads the same, whatever the call: "checking
-        // offside" over a flag that went up only ever ended one way.
-        (VarStage.checking, _) => l.pitchVarCheckingGoal,
-        (VarStage.decided, VarReview.confirmed) => l.pitchVarConfirmed,
-        (VarStage.decided, VarReview.offside) => l.pitchVarDisallowedOffside,
-        (VarStage.decided, VarReview.foul) => l.pitchVarDisallowedFoul,
-        (VarStage.decided, VarReview.onside) => l.pitchVarOnside,
-        (VarStage.decided, VarReview.redUpheld) => l.pitchVarRedUpheld,
-        (VarStage.decided, VarReview.redToYellow) => l.pitchVarRedToYellow,
-        (VarStage.decided, VarReview.yellowToRed) => l.pitchVarYellowToRed,
-      };
+  static String textOf(
+    AppLocalizations l,
+    VarCheckShow v,
+    VarStage stage,
+  ) => switch ((stage, v.review)) {
+    (
+      VarStage.checking,
+      VarReview.redUpheld || VarReview.redToYellow || VarReview.redCancelled,
+    ) =>
+      l.pitchVarCheckingRed,
+    (VarStage.checking, VarReview.yellowToRed) => l.pitchVarCheckingChallenge,
+    // Every goal's check reads the same, whatever the call: "checking
+    // offside" over a flag that went up only ever ended one way.
+    (VarStage.checking, _) => l.pitchVarCheckingGoal,
+    (VarStage.decided, VarReview.confirmed) => l.pitchVarConfirmed,
+    (VarStage.decided, VarReview.offside) => l.pitchVarDisallowedOffside,
+    (VarStage.decided, VarReview.foul) => l.pitchVarDisallowedFoul,
+    (VarStage.decided, VarReview.onside) => l.pitchVarOnside,
+    (VarStage.decided, VarReview.redUpheld) => l.pitchVarRedUpheld,
+    (VarStage.decided, VarReview.redToYellow) => l.pitchVarRedToYellow,
+    (VarStage.decided, VarReview.yellowToRed) => l.pitchVarYellowToRed,
+    (VarStage.decided, VarReview.redCancelled) => l.pitchVarRedCancelled,
+  };
 
   /// Whether the call at [stage] reads as the decision standing (a goal
   /// given, a red upheld: green) rather than going against the call on the
@@ -88,7 +91,8 @@ class VarCheckOverlay extends StatefulWidget {
       VarReview.offside ||
       VarReview.foul ||
       VarReview.redToYellow ||
-      VarReview.yellowToRed => false,
+      VarReview.yellowToRed ||
+      VarReview.redCancelled => false,
     };
   }
 

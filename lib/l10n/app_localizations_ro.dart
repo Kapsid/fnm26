@@ -17757,6 +17757,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pitchVarRedToYellow => 'Roșu anulat: galben';
 
   @override
+  String get pitchVarRedCancelled => 'Al doilea galben anulat';
+
+  @override
   String get pitchVarYellowToRed => 'Galbenul devine roșu';
 
   @override
@@ -17806,6 +17809,15 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Arbitrul merge la monitor și transformă galbenul în roșu!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Arbitrul merge la monitor și anulează al doilea galben. Fără roșu!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Noroc pentru $player! Al doilea galben este anulat și rămâne pe teren.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

@@ -17019,6 +17019,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchVarRedToYellow => 'ยกเลิกใบแดง: ใบเหลือง';
 
   @override
+  String get pitchVarRedCancelled => 'ยกเลิกใบเหลืองที่สอง';
+
+  @override
   String get pitchVarYellowToRed => 'เปลี่ยนเป็นใบแดง';
 
   @override
@@ -17065,6 +17068,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => 'ผู้ตัดสินไปดูจอและเปลี่ยนเป็นใบแดง!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'ผู้ตัดสินไปดูจอและยกเลิกใบเหลืองที่สอง ไม่มีใบแดง!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player รอดไป! ใบเหลืองที่สองถูกยกเลิกและได้เล่นต่อ';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

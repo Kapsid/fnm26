@@ -42,7 +42,8 @@ Map<int, MatchCard> cardStatusFor(
       case MatchEventType.goal ||
           MatchEventType.substitution ||
           MatchEventType.injury ||
-          MatchEventType.disallowedGoal:
+          MatchEventType.disallowedGoal ||
+          MatchEventType.cancelledCard:
         break;
     }
   }

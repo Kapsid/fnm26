@@ -67,13 +67,15 @@ class RefereeCardShow {
   /// The video referee's check of this card, if he held one: [card] goes
   /// up at [cardAt] for [reviewHold] and comes down, he holds the check
   /// (a finger to his ear) for [checkFor], and at [reviewAt] shows the card
-  /// it ends on ([finalCard]: the same red for [VarReview.redUpheld]).
+  /// it ends on ([finalCard]: the same red for [VarReview.redUpheld], none
+  /// for [VarReview.redCancelled]).
   final VarReview? review;
   final double? reviewAt;
 
-  /// The card he ends on.
-  RefereeCard get finalCard => switch (review) {
+  /// The card he ends on, or null for a second booking taken back.
+  RefereeCard? get finalCard => switch (review) {
     null => card,
+    VarReview.redCancelled => null,
     final v => v.redFinal ? RefereeCard.red : RefereeCard.yellow,
   };
 
@@ -196,7 +198,11 @@ class RefereeCardShow {
       final review = e.varReview;
       final checked = review != null && !review.onGoal;
       // [of] is the sending-offs as they ended: a red taken back is not one.
-      if (e.type != MatchEventType.redCard && !(yellows && booking)) continue;
+      final cancelled = e.type == MatchEventType.cancelledCard;
+      if (e.type != MatchEventType.redCard &&
+          !(yellows && (booking || cancelled))) {
+        continue;
+      }
       final firstRed = checked ? review.redFirst : !booking;
       final kind = firstRed ? PitchCueKind.redCard : PitchCueKind.yellowCard;
       PitchCue? card;
@@ -305,7 +311,7 @@ class RefereeCardShow {
     final again = reviewAt;
     if (again != null && t >= again - lift && t < leave) {
       card = finalCard;
-      raise = math.min(up(again - lift), downAt(leave));
+      raise = card == null ? 0 : math.min(up(again - lift), downAt(leave));
     }
     return (at: at, alpha: alpha, card: card, raise: raise);
   }

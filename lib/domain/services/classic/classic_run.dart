@@ -717,7 +717,9 @@ class ClassicTournament {
               : roll < 9
               ? 2
               : 3;
-        case MatchEventType.substitution || MatchEventType.disallowedGoal:
+        case MatchEventType.substitution ||
+            MatchEventType.disallowedGoal ||
+            MatchEventType.cancelledCard:
           break;
       }
     }

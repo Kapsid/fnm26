@@ -299,6 +299,12 @@ enum MatchEventType {
   /// says which), and the score never counted it. [MatchEvent.playerId] is
   /// the man whose goal it would have been. Never a goal in any tally.
   disallowedGoal,
+
+  /// A sending-off for a second booking that the video referee had taken
+  /// back ([VarReview.redCancelled]): the second yellow never counts, and
+  /// [MatchEvent.playerId] plays on with the booking he already had. Never a
+  /// card in any tally.
+  cancelledCard,
 }
 
 /// What the video referee (VAR) made of something he checked.
@@ -313,7 +319,9 @@ enum MatchEventType {
 /// take back for a booking ([redToYellow], the event a
 /// [MatchEventType.yellowCard]: no sending-off, no ban); or a booking he
 /// had the referee upgrade to a straight red ([yellowToRed], the event a
-/// [MatchEventType.redCard]).
+/// [MatchEventType.redCard]). A second booking's red is checked too: upheld
+/// ([redUpheld]), or taken back with the yellow that brought it
+/// ([redCancelled], the event a [MatchEventType.cancelledCard]).
 enum VarReview {
   confirmed,
   offside,
@@ -321,7 +329,8 @@ enum VarReview {
   onside,
   redUpheld,
   redToYellow,
-  yellowToRed;
+  yellowToRed,
+  redCancelled;
 
   /// A goal's check, not a card's.
   bool get onGoal => index <= onside.index;
@@ -335,7 +344,8 @@ enum VarReview {
 
   /// For a card's check, whether the referee showed a red before it (a red
   /// he was asked to look at), not a yellow (a booking he upgraded).
-  bool get redFirst => this == redUpheld || this == redToYellow;
+  bool get redFirst =>
+      this == redUpheld || this == redToYellow || this == redCancelled;
 
   /// For a card's check, whether it ends on a red.
   bool get redFinal => this == redUpheld || this == yellowToRed;
@@ -400,7 +410,8 @@ class MatchEvent {
   final bool longThrow;
 
   /// For a [redCard], whether it was a second booking (a one-match ban) rather
-  /// than a straight red (which can carry a heavier, severity-based ban).
+  /// than a straight red (which can carry a heavier, severity-based ban). Set
+  /// on a [MatchEventType.cancelledCard] too: that red was a second booking's.
   final bool secondYellow;
 
   /// Whether a goal went in off a defender: it counts for [teamNationId] (the
@@ -438,15 +449,21 @@ class MatchEvent {
   );
 
   /// This card as the video referee left it ([review] a card's check):
-  /// a red, or for [VarReview.redToYellow] a booking. A card he changed is
-  /// a straight one either way, never a second booking.
+  /// a red, for [VarReview.redToYellow] a booking, or for
+  /// [VarReview.redCancelled] no card at all. A second booking he checked
+  /// stays one; a card he changed for another is a straight one either way.
   MatchEvent cardReviewed(VarReview review) => MatchEvent(
     minute: minute,
     stoppage: stoppage,
-    type: review.redFinal ? MatchEventType.redCard : MatchEventType.yellowCard,
+    type: review == VarReview.redCancelled
+        ? MatchEventType.cancelledCard
+        : review.redFinal
+        ? MatchEventType.redCard
+        : MatchEventType.yellowCard,
     teamNationId: teamNationId,
     playerId: playerId,
     playerName: playerName,
+    secondYellow: secondYellow,
     varReview: review,
   );
 }
@@ -1551,12 +1568,11 @@ class MatchEngine {
       if (!playRng.chance(_secondBookingChance * balance.redScale)) {
         return null;
       }
-      return _card(
+      return _secondBooking(
         minute,
         def,
         culprit,
-        MatchEventType.redCard,
-        secondYellow: true,
+        varCardRng,
         stoppage: stoppage,
       );
     }
@@ -2430,7 +2446,8 @@ class MatchEngine {
       void cardFouls(int from, _Live fouler, _Live fouled) {
         for (final e in events.skip(from)) {
           if (e.type != MatchEventType.yellowCard &&
-              e.type != MatchEventType.redCard) {
+              e.type != MatchEventType.redCard &&
+              e.type != MatchEventType.cancelledCard) {
             continue;
           }
           recordFoul(
@@ -2898,17 +2915,17 @@ class MatchEngine {
         if (rng.chance(_secondBookingChance * balance.redScale)) {
           // A second booking — a one-match ban, flagged so discipline doesn't
           // treat it as a violent-conduct straight red.
-          events.add(
-            _card(
-              minute,
-              live,
-              culprit,
-              MatchEventType.redCard,
-              secondYellow: true,
-              stoppage: stoppage,
-            ),
+          final card = _secondBooking(
+            minute,
+            live,
+            culprit,
+            varCards,
+            stoppage: stoppage,
           );
-          _leaveField(live, culprit.id);
+          events.add(card);
+          if (card.type == MatchEventType.redCard) {
+            _leaveField(live, culprit.id);
+          }
         }
       } else {
         final yellow = _card(
@@ -2990,6 +3007,33 @@ class MatchEngine {
     playerName: p.name,
     secondYellow: secondYellow,
   );
+
+  /// [p]'s second booking: a red, unless the video referee (on [varCards])
+  /// has it taken back, the man then playing on with the one yellow.
+  MatchEvent _secondBooking(
+    int minute,
+    _Live live,
+    Player p,
+    SeededRng? varCards, {
+    int stoppage = 0,
+  }) {
+    final card = _card(
+      minute,
+      live,
+      p,
+      MatchEventType.redCard,
+      secondYellow: true,
+      stoppage: stoppage,
+    );
+    if (varCards == null || !varCards.chance(varSecondYellowCheckShare)) {
+      return card;
+    }
+    return card.cardReviewed(
+      varCards.chance(varSecondYellowCancelShare)
+          ? VarReview.redCancelled
+          : VarReview.redUpheld,
+    );
+  }
 
   /// Removes [playerId] from the pitch — sent off or hurt — dropping their
   /// formation slot too, so the team plays on a man down for the rest of the
@@ -3878,16 +3922,25 @@ class MatchEngine {
   static const double varOnsideShare = 0.1;
 
   /// The share of straight reds he is seen to check, and of those the
-  /// share he has taken back for a booking: about one straight red in six
+  /// share he has taken back for a booking: about one straight red in four
   /// rescinded.
-  static const double varRedCheckShare = 0.55;
+  static const double varRedCheckShare = 0.9;
   static const double varRedRescindShare = 0.3;
+
+  /// The share of second bookings' reds he checks, and of those the share
+  /// he has taken back (the Laws let him since 2026/27). Most reds are
+  /// second bookings, so with the straight ones alone a check of a red came
+  /// once in seventy matches and nobody saw it (owner 1.3: "VAR should now
+  /// and then check a red too"). With these he checks a card about once in
+  /// twelve, and changes one once in forty or so.
+  static const double varSecondYellowCheckShare = 0.35;
+  static const double varSecondYellowCancelShare = 0.15;
 
   /// The share of first bookings he has upgraded to a straight red. Set so
   /// the reds he adds are about the reds he takes back: a team's reds a
   /// match stay where `_straightRedPerMinute` and `_secondBookingChance`
   /// put them (about 0.08).
-  static const double varYellowUpgradeShare = 0.0012;
+  static const double varYellowUpgradeShare = 0.0042;
 
   /// The video referee's look at a card just shown, on [rng] (his own
   /// stream; null when there is no video referee): for a straight [red],

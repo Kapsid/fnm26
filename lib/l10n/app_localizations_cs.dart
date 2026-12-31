@@ -17746,6 +17746,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pitchVarRedToYellow => 'Červená zrušena: žlutá';
 
   @override
+  String get pitchVarRedCancelled => 'Druhá žlutá zrušena';
+
+  @override
   String get pitchVarYellowToRed => 'Změněno na červenou kartu';
 
   @override
@@ -17794,6 +17797,15 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Rozhodčí jde k monitoru a mění žlutou na červenou kartu!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Rozhodčí jde k monitoru a druhou žlutou ruší. Červená neplatí!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player si oddechne! Druhá žlutá neplatí a hraje dál.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

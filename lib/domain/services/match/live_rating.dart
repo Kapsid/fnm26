@@ -41,10 +41,11 @@ final class MatchTally {
           t.yellows.add(e.playerId);
         case MatchEventType.redCard:
           t.reds.add(e.playerId);
-        // A goal chalked off is nobody's goal.
+        // A goal chalked off is nobody's goal, a card taken back nobody's card.
         case MatchEventType.substitution:
         case MatchEventType.injury:
         case MatchEventType.disallowedGoal:
+        case MatchEventType.cancelledCard:
           break;
       }
     }

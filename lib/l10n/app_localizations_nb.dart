@@ -17337,6 +17337,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rødt endret til gult';
 
   @override
+  String get pitchVarRedCancelled => 'Andre gule kort annullert';
+
+  @override
   String get pitchVarYellowToRed => 'Oppgradert til rødt kort';
 
   @override
@@ -17386,6 +17389,15 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Dommeren går til skjermen og gjør det gule kortet om til rødt!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Dommeren går til skjermen og annullerer det andre gule kortet. Ikke noe rødt!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Flaks for $player! Det andre gule kortet annulleres, og han spiller videre.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

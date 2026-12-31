@@ -17689,6 +17689,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get pitchVarRedToYellow => 'Црвени поништен: жути';
 
   @override
+  String get pitchVarRedCancelled => 'Други жути поништен';
+
+  @override
   String get pitchVarYellowToRed => 'Жути претворен у црвени';
 
   @override
@@ -17737,6 +17740,15 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Судија одлази до монитора и жути претвара у црвени!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Судија одлази до монитора и поништава други жути. Нема црвеног!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Олакшање за $player! Други жути је поништен и игра даље.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

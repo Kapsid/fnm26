@@ -17179,6 +17179,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchVarRedToYellow => 'Hủy thẻ đỏ: thẻ vàng';
 
   @override
+  String get pitchVarRedCancelled => 'Hủy thẻ vàng thứ hai';
+
+  @override
   String get pitchVarYellowToRed => 'Nâng thành thẻ đỏ';
 
   @override
@@ -17229,6 +17232,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Trọng tài ra xem màn hình và nâng thành thẻ đỏ!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Trọng tài ra xem màn hình và hủy thẻ vàng thứ hai. Không có thẻ đỏ!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Thật may cho $player! Thẻ vàng thứ hai bị hủy và anh được chơi tiếp.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

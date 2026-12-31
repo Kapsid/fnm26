@@ -4511,10 +4511,11 @@ class SeasonService implements LiveMatchSeason {
           yellowsBy.update(e.playerId, (v) => v + 1, ifAbsent: () => 1);
         case MatchEventType.redCard:
           redsBy.update(e.playerId, (v) => v + 1, ifAbsent: () => 1);
-        // A goal chalked off counts for nobody.
+        // A goal chalked off or a card taken back counts for nobody.
         case MatchEventType.substitution:
         case MatchEventType.injury:
         case MatchEventType.disallowedGoal:
+        case MatchEventType.cancelledCard:
           break;
       }
     }

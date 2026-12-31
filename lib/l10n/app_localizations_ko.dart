@@ -16751,6 +16751,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchVarRedToYellow => '레드카드 취소: 옐로카드';
 
   @override
+  String get pitchVarRedCancelled => '두 번째 옐로카드 취소';
+
+  @override
   String get pitchVarYellowToRed => '레드카드로 변경';
 
   @override
@@ -16795,6 +16798,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '주심이 모니터를 보고 레드카드로 바꿉니다!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      '주심이 모니터를 보고 두 번째 옐로카드를 취소합니다. 퇴장은 없습니다!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player 선수가 살았습니다! 두 번째 옐로카드가 취소되어 계속 뜁니다.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

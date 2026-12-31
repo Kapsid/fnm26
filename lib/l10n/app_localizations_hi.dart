@@ -17250,6 +17250,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pitchVarRedToYellow => 'लाल कार्ड रद्द: पीला';
 
   @override
+  String get pitchVarRedCancelled => 'दूसरा पीला कार्ड रद्द';
+
+  @override
   String get pitchVarYellowToRed => 'पीला कार्ड लाल में बदला';
 
   @override
@@ -17297,6 +17300,15 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'रेफ़री स्क्रीन पर जाते हैं और पीले को लाल कार्ड में बदल देते हैं!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'रेफ़री स्क्रीन पर जाते हैं और दूसरा पीला कार्ड रद्द करते हैं। लाल कार्ड नहीं!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player बच गए! दूसरा पीला कार्ड रद्द, वे खेलते रहेंगे।';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

@@ -17352,6 +17352,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchVarRedToYellow => 'Binawi ang pula: dilaw';
 
   @override
+  String get pitchVarRedCancelled => 'Binawi ang ikalawang dilaw';
+
+  @override
   String get pitchVarYellowToRed => 'Ginawang pulang kard';
 
   @override
@@ -17402,6 +17405,15 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Tumingin ang referee sa screen at ginawang pula ang dilaw!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Tumingin ang referee sa screen at binawi ang ikalawang dilaw. Walang pula!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Nakaligtas si $player! Binawi ang ikalawang dilaw at tuloy ang laro niya.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

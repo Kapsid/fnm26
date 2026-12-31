@@ -17639,6 +17639,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchVarRedToYellow => 'إلغاء الحمراء: صفراء';
 
   @override
+  String get pitchVarRedCancelled => 'إلغاء الصفراء الثانية';
+
+  @override
   String get pitchVarYellowToRed => 'تحويل إلى بطاقة حمراء';
 
   @override
@@ -17688,6 +17691,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'الحكم يتوجه إلى الشاشة ويحوّل الصفراء إلى حمراء!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'الحكم يتوجه إلى الشاشة ويلغي الصفراء الثانية. لا بطاقة حمراء!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'نجاة لـ⁨$player⁩! أُلغيت الصفراء الثانية ويواصل اللعب.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
