@@ -52,3 +52,13 @@ The game side waits for Firebase's settings. What is left when they come:
 
 Everything after the address (registering it, the words in the game's
 language, forgetting a phone) is written.
+
+## Before 1.3 is released
+
+- The real server, and its address in the build commands.
+- The privacy policy for 1.3 waits in `docs/privacy-1.3` in English and Czech.
+  It goes into `docs/site`, in all 34 languages, on the day 1.3 is released:
+  that folder is public with every push to `main`.
+- The answers in `docs/app-store-connect-checklist.md` (section 3 and 5) and
+  `docs/google-play-checklist.md` (section 5 and 6).
+- `kPressPackUnlocked` back to `false` (`lib/core/config/testing_flags.dart`).

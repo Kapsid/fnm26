@@ -1,7 +1,11 @@
 # Google Play Console: first release checklist
 
-For **Football Nations Manager** (`com.fnm.fnm`), phones, EN + CS, fully offline,
-one one-time unlock (`com.fnm.fnm.premium`).
+For **Football Nations Manager** (`com.fnm.fnm`), phones, EN + CS, one one-time
+unlock (`com.fnm.fnm.premium`).
+
+> **From 1.3 on** the game has multiplayer and a monthly leaderboard on a server
+> of ours. Sections 5 and 6 are written for that. Change them in Play Console
+> together with releasing 1.3, not before.
 
 > **Caveat.** Written by Claude from knowledge that runs to mid 2026. Google
 > renames Play Console menus often. **The app-specific answers below are
@@ -147,12 +151,29 @@ and are never charged. Test, on an **internal testing** install:
 |---|---|
 | Privacy policy | `https://footballnationsmanager.com/privacy.html` (now covers Google Play; **upload the updated `docs/site` first**) |
 | Ads | **No ads** |
-| App access | All functionality available without special access (no login) |
-| Content rating | IARC questionnaire, category **Game**. No violence, no sexual content, no gambling, no user interaction or chat, no location sharing. It **does** have digital purchases. Expected result: PEGI 3 / Everyone |
+| App access | No login. Add as a note: multiplayer needs Unlimited and an online profile (nickname and flag, no password), and a second device to join the room |
+| Content rating | IARC questionnaire, category **Game**. No violence, no sexual content, no gambling, no location sharing. From 1.3 **users interact: yes** (they play each other and see nicknames), chat: no, reporting and blocking: yes. It **does** have digital purchases. Expected result: PEGI 3 / Everyone, with the note "Users interact" |
 | Target audience | **13 and over** recommended. Including under-13 opts you into the Families policy and a stricter review; the app would pass, but it adds work for little gain |
 | News app | No |
-| Data safety | **No data collected, no data shared.** Everything stays on the device; the purchase is handled by Google Play itself, which Google declares, not you. Encryption in transit: not applicable. Deletion request: not applicable (no accounts) |
+| Data safety | See the table below |
 | Government app / financial features / health | No |
+
+**Data safety from 1.3** (only somebody who makes an online profile has any data
+collected, so mark each type as *optional*):
+
+| Question | Answer |
+|---|---|
+| Collects or shares user data | Yes, collects; shares nothing (Cloudflare and Firebase work for us) |
+| Encrypted in transit | Yes |
+| Account creation | Yes, other: a nickname without a password |
+| Deleting the account | In the game, and `https://footballnationsmanager.com/privacy.html#delete` |
+| Personal info → User IDs | nickname and the profile's random id |
+| Financial info → Purchase history | the number of the Unlimited purchase |
+| App activity → Other user-generated content | an Editor database picked by a host, reports |
+| App activity → Other actions | rooms, line-ups, results |
+| Device or other IDs | the phone's address for notifications (leave out if 1.3 has none) |
+
+Purpose of every one of them: **App functionality** only.
 
 ---
 
@@ -185,7 +206,7 @@ Category: **Games → Sports** (or *Simulation*). Contact email and website:
 ```
 Take a nation. Lead it to football Olympus.
 
-Football Nations Manager is an international football management game that plays entirely offline. Pick any of 209 nations, a giant or a minnow, and manage it through endless four-year cycles: qualifying, your continental cup, the World Championship, then round again.
+Football Nations Manager is an international football management game you can play entirely offline. Pick any of 209 nations, a giant or a minnow, and manage it through endless four-year cycles: qualifying, your continental cup, the World Championship, then round again.
 
 LIVE MATCHES
 Change shape, bring players on, and talk to your team at half time. When it goes to penalties, you choose the order and you take them yourself.
@@ -200,11 +221,14 @@ A WHOLE FOOTBALL WORLD
 A CAREER OF YOUR OWN
 Skills that grow, staff to hire, a federation budget to spend. Every cap and goal is kept, with thirty-seven challenges to chase.
 
+PLAY WITH FRIENDS
+Two to four managers in a room, each with their own team, taking turns in a Classic Cup. When you meet, play the match live against each other. Every month there is a new challenge with a leaderboard.
+
 PLAYS OFFLINE
-Every match runs on your phone. No account, no server, no signal needed.
+On your own you need no account and no signal. Every match runs on your phone.
 
 ONE PAYMENT
-Play a whole cycle free, with nothing held back. If it suits you, one payment unlocks endless cycles and more saves. No subscription, no adverts, no in-game currency, ever.
+Play a whole cycle free, with nothing held back. If it suits you, one payment unlocks endless cycles, more saves, every Classic Cup and multiplayer. No subscription and no adverts.
 
 English and Czech.
 ```
@@ -221,7 +245,7 @@ English and Czech.
 ```
 Vezměte reprezentaci. Doveďte ji na fotbalový Olymp.
 
-Football Nations Manager je manažerská hra o reprezentačním fotbale, která běží celá offline. Vyberte si kteroukoli z 209 zemí, velmoc i otloukánka, a veďte ji nekonečnými čtyřletými cykly: kvalifikace, kontinentální pohár, mistrovství světa, a zase od začátku.
+Football Nations Manager je manažerská hra o reprezentačním fotbale, kterou můžete hrát celou offline. Vyberte si kteroukoli z 209 zemí, velmoc i otloukánka, a veďte ji nekonečnými čtyřletými cykly: kvalifikace, kontinentální pohár, mistrovství světa, a zase od začátku.
 
 ŽIVÉ ZÁPASY
 Měňte rozestavení, střídejte a v poločase k hráčům promluvte. Když dojde na penalty, určíte pořadí exekutorů a kopete je sami.
@@ -236,11 +260,14 @@ CELÝ FOTBALOVÝ SVĚT
 VLASTNÍ KARIÉRA
 Dovednosti, které rostou, štáb k najmutí, rozpočet svazu k rozdělení. Každý start i gól se počítá a čeká na vás sedmatřicet výzev.
 
-HRAJE SE OFFLINE
-Každý zápas se počítá v telefonu. Žádný účet, žádný server, žádný signál.
+HRAJTE S PŘÁTELI
+Dva až čtyři trenéři v jedné místnosti, každý se svým týmem, se střídají v Klasickém poháru. Když na sebe narazíte, odehrajete zápas živě proti sobě. Každý měsíc čeká nová výzva s žebříčkem.
+
+HRAJE SE I OFFLINE
+Když hrajete sami, nepotřebujete účet ani signál. Každý zápas se počítá v telefonu.
 
 JEDNA PLATBA
-Zahrajte si celý cyklus zdarma a bez omezení. Když vám hra sedne, jedna platba odemkne nekonečné cykly a víc uložených her. Žádné předplatné, žádné reklamy, žádná herní měna.
+Zahrajte si celý cyklus zdarma a bez omezení. Když vám hra sedne, jedna platba odemkne nekonečné cykly, víc uložených her, všechny Klasické poháry a multiplayer. Žádné předplatné a žádné reklamy.
 
 Česky a anglicky.
 ```

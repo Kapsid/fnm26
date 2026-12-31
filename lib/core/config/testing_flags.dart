@@ -71,3 +71,12 @@ const bool kSupporterPackTestToggles = false;
 /// The Press tab then locks again and the ticket shows the store's price; a
 /// room picked meanwhile gives way to the classic stage until it is bought.
 const bool kPressPackUnlocked = true;
+
+/// Whether Unlimited counts as bought in this build, without a store: for
+/// trying multiplayer on phones and simulators that cannot buy anything.
+///
+/// Nothing to flip back: it is off unless the build itself asks for it with
+/// `--dart-define=FNM_TEST_UNLIMITED=true`, which a build for the stores never
+/// does. It leaves no trace on the device, and the real online server still
+/// wants the store's proof.
+const bool kTestUnlimited = bool.fromEnvironment('FNM_TEST_UNLIMITED');
