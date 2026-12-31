@@ -17313,6 +17313,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get pitchCalloutRedCard => 'RØDT KORT';
 
   @override
+  String get pitchCalloutHandball => 'HANDS';
+
+  @override
   String get pitchVarCheckingGoal => 'Målet sjekkes';
 
   @override

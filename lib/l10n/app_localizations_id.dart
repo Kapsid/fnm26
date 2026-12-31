@@ -17218,6 +17218,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchCalloutRedCard => 'KARTU MERAH';
 
   @override
+  String get pitchCalloutHandball => 'HANDBALL';
+
+  @override
   String get pitchVarCheckingGoal => 'Memeriksa gol';
 
   @override

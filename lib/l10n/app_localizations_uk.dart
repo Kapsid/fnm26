@@ -17638,6 +17638,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pitchCalloutRedCard => 'ЧЕРВОНА КАРТКА';
 
   @override
+  String get pitchCalloutHandball => 'ГРА РУКОЮ';
+
+  @override
   String get pitchVarCheckingGoal => 'Перевірка гола';
 
   @override

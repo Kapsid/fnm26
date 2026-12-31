@@ -17155,6 +17155,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchCalloutRedCard => 'THẺ ĐỎ';
 
   @override
+  String get pitchCalloutHandball => 'CHẠM TAY';
+
+  @override
   String get pitchVarCheckingGoal => 'Kiểm tra bàn thắng';
 
   @override

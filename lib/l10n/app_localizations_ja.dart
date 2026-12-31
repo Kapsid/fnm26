@@ -16682,6 +16682,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pitchCalloutRedCard => 'レッドカード';
 
   @override
+  String get pitchCalloutHandball => 'ハンド';
+
+  @override
   String get pitchVarCheckingGoal => 'ゴールを確認中';
 
   @override

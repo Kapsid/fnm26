@@ -26116,6 +26116,12 @@ abstract class AppLocalizations {
   /// **'RED CARD'**
   String get pitchCalloutRedCard;
 
+  /// Pitch view: short on-pitch callout when a handball is given. Shown in capitals (write it in capitals where the script has them); one or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'HANDBALL'**
+  String get pitchCalloutHandball;
+
   /// Pitch view broadcast caption: the video referee is checking a goal that has just gone in.
   ///
   /// In en, this message translates to:

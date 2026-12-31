@@ -17296,6 +17296,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pitchCalloutRedCard => 'کارت قرمز';
 
   @override
+  String get pitchCalloutHandball => 'هند';
+
+  @override
   String get pitchVarCheckingGoal => 'بررسی گل';
 
   @override

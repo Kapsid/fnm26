@@ -26716,6 +26716,10 @@
   "@pitchCalloutRedCard": {
     "description": "Pitch view: short on-pitch callout when the referee shows a red card (also a second yellow). Shown in capitals (write it in capitals where the script has them)."
   },
+  "pitchCalloutHandball": "HANDBALL",
+  "@pitchCalloutHandball": {
+    "description": "Pitch view: short on-pitch callout when a handball is given. Shown in capitals (write it in capitals where the script has them); one or two words."
+  },
   "pitchVarCheckingGoal": "Checking goal",
   "@pitchVarCheckingGoal": {
     "description": "Pitch view broadcast caption: the video referee is checking a goal that has just gone in."

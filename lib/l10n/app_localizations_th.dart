@@ -16995,6 +16995,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchCalloutRedCard => 'ใบแดง';
 
   @override
+  String get pitchCalloutHandball => 'แฮนด์บอล';
+
+  @override
   String get pitchVarCheckingGoal => 'ตรวจสอบประตู';
 
   @override
