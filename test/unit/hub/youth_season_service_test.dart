@@ -395,6 +395,7 @@ void main() {
     final mine = {
       TeamId.of(s.career.nationId, TeamLevel.u21),
       TeamId.of(s.career.nationId, TeamLevel.u19),
+      TeamId.of(s.career.nationId, TeamLevel.u17),
     };
     final reports = [
       for (final f in await repo.fixtures(s.career.id))

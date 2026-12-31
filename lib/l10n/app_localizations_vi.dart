@@ -20094,7 +20094,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get teamSeniorLabel => 'Đội tuyển';
 
   @override
-  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21 và U19';
+  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21, U19 và U17';
 
   @override
   String get tourYouthBody =>
@@ -25715,4 +25715,23 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Mã này không dùng được. Hãy kiểm tra và thử lại.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Giải vô địch U-17 châu lục';
+
+  @override
+  String get compWorldU17 => 'Giải vô địch thế giới U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'U-17 châu lục';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17 thế giới';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Các giải vô địch của đội này bắt đầu từ chu kỳ tiếp theo của bạn.';
 }

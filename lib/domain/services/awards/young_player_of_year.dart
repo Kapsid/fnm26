@@ -98,6 +98,8 @@ abstract final class YoungPlayerOfYear {
       YouthCompKind.worldU20 => 1.1,
       YouthCompKind.u19 => 0.7,
       YouthCompKind.summerGames => 1.3,
+      // Left out of the vote's year (`_youthYear`): boys of 14 to 17.
+      YouthCompKind.u17 || YouthCompKind.worldU17 => 0.0,
     };
     final conf = e.confederation;
     return kind * (conf == null ? 1.0 : AwardYear.prestigeOf(conf));

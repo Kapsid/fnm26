@@ -13,7 +13,6 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
-import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';

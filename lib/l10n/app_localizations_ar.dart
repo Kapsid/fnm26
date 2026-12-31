@@ -20578,7 +20578,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teamSeniorLabel => 'الأول';
 
   @override
-  String get hubEventYouthSetupSub => 'اختر من يدير منتخبي تحت 21 وتحت 19';
+  String get hubEventYouthSetupSub =>
+      'اختر من يدير منتخبات تحت 21 وتحت 19 وتحت 17';
 
   @override
   String get tourYouthBody =>
@@ -26213,4 +26214,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'البطولة القارية تحت 17 سنة';
+
+  @override
+  String get compWorldU17 => 'بطولة العالم تحت 17 سنة';
+
+  @override
+  String get scheduleYouthCompU17 => 'القارية تحت 17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'العالم تحت 17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'تبدأ بطولات هذا المنتخب مع دورتك القادمة.';
 }

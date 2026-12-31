@@ -20159,7 +20159,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Pilih siapa yang memimpin tim U-21 dan U-19';
+      'Pilih siapa yang memimpin tim U-21, U-19, dan U-17';
 
   @override
   String get tourYouthBody =>
@@ -25775,4 +25775,23 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Kode ini tidak berlaku. Periksa lalu coba lagi.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kejuaraan Kontinental U-17';
+
+  @override
+  String get compWorldU17 => 'Kejuaraan Dunia U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Dunia U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Kejuaraan tim ini dimulai pada siklus Anda berikutnya.';
 }

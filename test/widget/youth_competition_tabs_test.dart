@@ -322,6 +322,7 @@ void main() {
       setup: YouthTeamSetup.defaults,
       today: DateTime(2027, 6),
       next: null,
+      startsNextCycle: false,
       nextWaits: false,
       pendingToday: false,
       upcoming: const [],

@@ -20363,7 +20363,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Επιλέξτε ποιος κουμαντάρει την Κ-21 και την Κ-19';
+      'Επιλέξτε ποιος κουμαντάρει την Κ-21, την Κ-19 και την Κ-17';
 
   @override
   String get tourYouthBody =>
@@ -26021,4 +26021,23 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Αυτός ο κωδικός δεν ισχύει. Ελέγξτε τον και δοκιμάστε ξανά.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Ηπειρωτικό Πρωτάθλημα U-17';
+
+  @override
+  String get compWorldU17 => 'Παγκόσμιο Πρωτάθλημα U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Ηπειρωτικό U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Παγκόσμιο U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Τα πρωταθλήματα αυτής της ομάδας αρχίζουν με τον επόμενο κύκλο σας.';
 }

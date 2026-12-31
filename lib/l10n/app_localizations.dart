@@ -30766,10 +30766,10 @@ abstract class AppLocalizations {
   /// **'Senior'**
   String get teamSeniorLabel;
 
-  /// Hub event subtitle: choose who runs the two youth sides.
+  /// Hub event subtitle: choose who runs the youth sides.
   ///
   /// In en, this message translates to:
-  /// **'Choose who runs the U-21 and U-19 sides'**
+  /// **'Choose who runs the U-21, U-19 and U-17 sides'**
   String get hubEventYouthSetupSub;
 
   /// Guided tour step on the youth setup page.
@@ -39722,6 +39722,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code does not work. Check it and try again.'**
   String get onlineBackupWrong;
+
+  /// Short label of the national under-17 side.
+  ///
+  /// In en, this message translates to:
+  /// **'U-17'**
+  String get teamU17Label;
+
+  /// Competition name: the confederation's under-17 championship. Generic; no trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-17 Championship'**
+  String get compYouthU17;
+
+  /// Competition name: the world under-17 championship. Generic; no trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-17 Championship'**
+  String get compWorldU17;
+
+  /// Schedule row, short competition label of the continental under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-17'**
+  String get scheduleYouthCompU17;
+
+  /// Schedule row, short competition label of the world under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-17'**
+  String get scheduleYouthCompWorldU17;
+
+  /// A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'This side\'s championships start with your next cycle.'**
+  String get youthStartsNextCycle;
 }
 
 class _AppLocalizationsDelegate

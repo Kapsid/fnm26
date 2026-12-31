@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Der Verbandstrainer führt dieses Team",
   "youthCoachReadOnly": "Der Verbandstrainer führt dieses Team. Führen Sie es selbst, um Taktik und Nominierungen zu ändern.",
   "teamSeniorLabel": "A-Team",
-  "hubEventYouthSetupSub": "Legen Sie fest, wer U21 und U19 führt",
+  "hubEventYouthSetupSub": "Legen Sie fest, wer U21, U19 und U17 führt",
   "tourYouthBody": "Lassen Sie jedes Junioren-Team vom Verbandstrainer führen oder führen Sie es selbst. Sie können das jederzeit ändern.",
   "youthUseOwnTactic": "Eigene Taktik verwenden",
   "youthSetupFollow": "Juniorenergebnisse verfolgen",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Ich habe schon ein Profil",
   "onlineBackupRestore": "Profil wiederherstellen",
   "onlineBackupRestoreWhy": "Geben Sie den Sicherungscode von Ihrem alten Handy ein. Das Profil funktioniert danach nur noch auf diesem Handy.",
-  "onlineBackupWrong": "Dieser Code gilt nicht. Prüfen Sie ihn und versuchen Sie es erneut."
+  "onlineBackupWrong": "Dieser Code gilt nicht. Prüfen Sie ihn und versuchen Sie es erneut.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kontinentale U-17-Meisterschaft",
+  "compWorldU17": "U-17-Weltmeisterschaft",
+  "scheduleYouthCompU17": "Kontinental U-17",
+  "scheduleYouthCompWorldU17": "U-17-WM",
+  "youthStartsNextCycle": "Die Meisterschaften dieses Teams beginnen mit Ihrem nächsten Zyklus."
 }

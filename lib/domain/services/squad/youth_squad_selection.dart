@@ -37,10 +37,11 @@ abstract final class YouthSquadSelection {
   /// The fewest a side can field a window with (`kMinSquadSize`).
   static const int minSquad = 16;
 
-  /// Squad sizes (owner, 2026-12-02): 23 for the U-21, 20 for the U-19.
+  /// Squad sizes (owner, 2026-12-02): 23 for the U-21, 20 for the U-19; the
+  /// U-17's is the U-19's.
   static int squadSize(TeamLevel level) => switch (level) {
     TeamLevel.u21 => 23,
-    TeamLevel.u19 => 20,
+    TeamLevel.u19 || TeamLevel.u17 => 20,
     TeamLevel.u23 => SummerGames.squadSize,
     TeamLevel.senior => throw ArgumentError.value(level, 'level'),
   };

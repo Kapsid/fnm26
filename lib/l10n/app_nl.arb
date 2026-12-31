@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "De trainer van de bond leidt dit team",
   "youthCoachReadOnly": "De trainer van de bond leidt dit team. Leid het zelf om tactiek en selecties te wijzigen.",
   "teamSeniorLabel": "Senioren",
-  "hubEventYouthSetupSub": "Kies wie Jong en Onder 19 leidt",
+  "hubEventYouthSetupSub": "Kies wie Jong, Onder 19 en Onder 17 leidt",
   "tourYouthBody": "Laat elk jeugdteam leiden door de trainer van de bond of leid het zelf. Je kunt dit altijd wijzigen.",
   "youthUseOwnTactic": "Eigen tactiek gebruiken",
   "youthSetupFollow": "Jeugduitslagen volgen",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Ik heb al een profiel",
   "onlineBackupRestore": "Profiel herstellen",
   "onlineBackupRestoreWhy": "Voer de back-upcode van je oude telefoon in. Het profiel werkt daarna alleen nog op deze telefoon.",
-  "onlineBackupWrong": "Deze code werkt niet. Controleer hem en probeer het opnieuw."
+  "onlineBackupWrong": "Deze code werkt niet. Controleer hem en probeer het opnieuw.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Continentaal kampioenschap onder 17",
+  "compWorldU17": "Wereldkampioenschap onder 17",
+  "scheduleYouthCompU17": "Continentaal O17",
+  "scheduleYouthCompWorldU17": "WK O17",
+  "youthStartsNextCycle": "De kampioenschappen van dit team beginnen met je volgende cyclus."
 }

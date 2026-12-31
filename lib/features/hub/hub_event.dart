@@ -544,7 +544,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
           )) {
         continue;
       }
-      final side = s.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;
+      final side = teamLevelLabel(l, s.level);
       return HubEvent(
         kind: HubEventKind.youthPoolOver,
         label: l.hubEventYouthPoolOver(side),

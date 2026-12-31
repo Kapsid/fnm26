@@ -103,6 +103,9 @@ abstract final class AppColors {
   /// The U-19 side's accent: a soft violet, nothing else in the app uses it.
   static const youthU19 = Color(0xFFB39CF5);
 
+  /// The U-17 side's accent: a soft rose, lighter than any warning red.
+  static const youthU17 = Color(0xFFF2A0BE);
+
   /// The Summer Games' under-23 side's accent (1.2.3): a warm sand, flat.
   static const youthU23 = Color(0xFFE3B66B);
 

@@ -20231,7 +20231,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'انتخاب کنید چه کسی تیم‌های امید و جوانان را هدایت کند';
+      'انتخاب کنید چه کسی تیم‌های امید، جوانان و نوجوانان را هدایت کند';
 
   @override
   String get tourYouthBody =>
@@ -25841,4 +25841,23 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'این کد کار نمی‌کند. آن را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get teamU17Label => 'نوجوانان';
+
+  @override
+  String get compYouthU17 => 'قهرمانی نوجوانان قاره';
+
+  @override
+  String get compWorldU17 => 'قهرمانی نوجوانان جهان';
+
+  @override
+  String get scheduleYouthCompU17 => 'نوجوانان قاره';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'نوجوانان جهان';
+
+  @override
+  String get youthStartsNextCycle =>
+      'مسابقات قهرمانی این تیم از دورهٔ بعدی شما آغاز می‌شود.';
 }

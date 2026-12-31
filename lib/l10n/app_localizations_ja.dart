@@ -19519,7 +19519,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get teamSeniorLabel => 'A代表';
 
   @override
-  String get hubEventYouthSetupSub => 'U-21とU-19を誰が率いるか選ぶ';
+  String get hubEventYouthSetupSub => 'U-21、U-19、U-17を誰が率いるか選ぶ';
 
   @override
   String get tourYouthBody => '各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。';
@@ -24991,4 +24991,22 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'このコードは使えません。確認してもう一度お試しください。';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => '大陸U-17選手権';
+
+  @override
+  String get compWorldU17 => 'U-17世界選手権';
+
+  @override
+  String get scheduleYouthCompU17 => '大陸U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17世界';
+
+  @override
+  String get youthStartsNextCycle => 'このチームの選手権は次のサイクルから始まります。';
 }

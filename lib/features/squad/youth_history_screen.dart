@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/squad/youth_championship_history_screen.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
 import 'package:fnm/features/squad/youth_history_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -182,7 +183,7 @@ class _SideCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  s.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+                  teamLevelLabel(l, s.level),
                   style: AppTypography.titleMedium,
                 ),
               ),

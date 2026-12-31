@@ -20456,7 +20456,8 @@ class AppLocalizationsPl extends AppLocalizations {
   String get teamSeniorLabel => 'Seniorzy';
 
   @override
-  String get hubEventYouthSetupSub => 'Wybierz, kto poprowadzi U-21 i U-19';
+  String get hubEventYouthSetupSub =>
+      'Wybierz, kto poprowadzi U-21, U-19 i U-17';
 
   @override
   String get tourYouthBody =>
@@ -26104,4 +26105,23 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Ten kod nie działa. Sprawdź go i spróbuj ponownie.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Mistrzostwa kontynentu U-17';
+
+  @override
+  String get compWorldU17 => 'Mistrzostwa świata U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontynent U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'MŚ U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Mistrzostwa tej drużyny zaczną się wraz z następnym cyklem.';
 }

@@ -20327,7 +20327,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Valitse, kuka johtaa U21- ja U19-joukkueita';
+      'Valitse, kuka johtaa U21-, U19- ja U17-joukkueita';
 
   @override
   String get tourYouthBody =>
@@ -25956,4 +25956,23 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Koodi ei toimi. Tarkista se ja yritä uudelleen.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Mantereen U17-mestaruus';
+
+  @override
+  String get compWorldU17 => 'U17-maailmanmestaruus';
+
+  @override
+  String get scheduleYouthCompU17 => 'Mantereen U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-MM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi.';
 }

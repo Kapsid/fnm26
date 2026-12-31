@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Förbundets tränare leder det här laget",
   "youthCoachReadOnly": "Förbundets tränare leder det här laget. Led det själv för att ändra taktik och uttagningar.",
   "teamSeniorLabel": "A-landslaget",
-  "hubEventYouthSetupSub": "Välj vem som leder U21 och U19",
+  "hubEventYouthSetupSub": "Välj vem som leder U21, U19 och U17",
   "tourYouthBody": "Låt förbundets tränare leda varje ungdomslandslag eller led det själv. Du kan ändra det när som helst.",
   "youthUseOwnTactic": "Använd egen taktik",
   "youthSetupFollow": "Följ ungdomsresultat",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Jag har redan en profil",
   "onlineBackupRestore": "Återställ profil",
   "onlineBackupRestoreWhy": "Ange reservkoden från din gamla telefon. Sedan fungerar profilen bara på den här telefonen.",
-  "onlineBackupWrong": "Koden fungerar inte. Kontrollera den och försök igen."
+  "onlineBackupWrong": "Koden fungerar inte. Kontrollera den och försök igen.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kontinentala U17-mästerskapet",
+  "compWorldU17": "U17-världsmästerskapet",
+  "scheduleYouthCompU17": "Kontinentala U17",
+  "scheduleYouthCompWorldU17": "U17-VM",
+  "youthStartsNextCycle": "Det här lagets mästerskap börjar med din nästa cykel."
 }

@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Antrenorul federației conduce această echipă",
   "youthCoachReadOnly": "Antrenorul federației conduce această echipă. Condu-o chiar tu ca să-i schimbi tactica și convocările.",
   "teamSeniorLabel": "Seniori",
-  "hubEventYouthSetupSub": "Alege cine conduce U21 și U19",
+  "hubEventYouthSetupSub": "Alege cine conduce U21, U19 și U17",
   "tourYouthBody": "Lasă antrenorul federației să conducă fiecare echipă de tineret sau condu-o chiar tu. Poți schimba oricând.",
   "youthUseOwnTactic": "Folosește tactica noastră",
   "youthSetupFollow": "Urmărește rezultatele tinerilor",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Am deja un profil",
   "onlineBackupRestore": "Restaurează profilul",
   "onlineBackupRestoreWhy": "Introduceți codul de rezervă de pe telefonul vechi. Apoi profilul va funcționa doar pe acest telefon.",
-  "onlineBackupWrong": "Codul nu funcționează. Verificați-l și încercați din nou."
+  "onlineBackupWrong": "Codul nu funcționează. Verificați-l și încercați din nou.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Campionatul continental U-17",
+  "compWorldU17": "Campionatul mondial U-17",
+  "scheduleYouthCompU17": "Continental U-17",
+  "scheduleYouthCompWorldU17": "Mondial U-17",
+  "youthStartsNextCycle": "Campionatele acestei echipe încep cu următorul tău ciclu."
 }

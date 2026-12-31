@@ -19527,7 +19527,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get teamSeniorLabel => '成年队';
 
   @override
-  String get hubEventYouthSetupSub => '选择由谁执教U21和U19';
+  String get hubEventYouthSetupSub => '选择由谁执教U21、U19和U17';
 
   @override
   String get tourYouthBody => '让足协教练执教各支青年队，或者亲自执教。随时可以更改。';
@@ -24961,4 +24961,22 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => '此代码无效。请检查后重试。';
+
+  @override
+  String get teamU17Label => 'U17';
+
+  @override
+  String get compYouthU17 => '洲U17锦标赛';
+
+  @override
+  String get compWorldU17 => 'U17世界锦标赛';
+
+  @override
+  String get scheduleYouthCompU17 => '洲U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => '世界U17';
+
+  @override
+  String get youthStartsNextCycle => '该队的锦标赛将从你的下一个周期开始。';
 }

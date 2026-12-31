@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Liiton valmentaja johtaa tätä joukkuetta",
   "youthCoachReadOnly": "Liiton valmentaja johtaa tätä joukkuetta. Johda sitä itse muuttaaksesi taktiikkaa ja valintoja.",
   "teamSeniorLabel": "A-maajoukkue",
-  "hubEventYouthSetupSub": "Valitse, kuka johtaa U21- ja U19-joukkueita",
+  "hubEventYouthSetupSub": "Valitse, kuka johtaa U21-, U19- ja U17-joukkueita",
   "tourYouthBody": "Anna liiton valmentajan johtaa kutakin nuorisomaajoukkuetta tai johda itse. Voit muuttaa tätä milloin tahansa.",
   "youthUseOwnTactic": "Käytä omaa taktiikkaa",
   "youthSetupFollow": "Seuraa nuorten tuloksia",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Minulla on jo profiili",
   "onlineBackupRestore": "Palauta profiili",
   "onlineBackupRestoreWhy": "Anna vanhan puhelimesi varakoodi. Sen jälkeen profiili toimii vain tässä puhelimessa.",
-  "onlineBackupWrong": "Koodi ei toimi. Tarkista se ja yritä uudelleen."
+  "onlineBackupWrong": "Koodi ei toimi. Tarkista se ja yritä uudelleen.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Mantereen U17-mestaruus",
+  "compWorldU17": "U17-maailmanmestaruus",
+  "scheduleYouthCompU17": "Mantereen U17",
+  "scheduleYouthCompWorldU17": "U17-MM",
+  "youthStartsNextCycle": "Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi."
 }

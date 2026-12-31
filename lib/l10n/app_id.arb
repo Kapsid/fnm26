@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Pelatih federasi memimpin tim ini",
   "youthCoachReadOnly": "Pelatih federasi memimpin tim ini. Pimpin sendiri untuk mengubah taktik dan pemanggilannya.",
   "teamSeniorLabel": "Senior",
-  "hubEventYouthSetupSub": "Pilih siapa yang memimpin tim U-21 dan U-19",
+  "hubEventYouthSetupSub": "Pilih siapa yang memimpin tim U-21, U-19, dan U-17",
   "tourYouthBody": "Serahkan tiap tim muda kepada pelatih federasi, atau pimpin sendiri. Anda bisa mengubahnya kapan saja.",
   "youthUseOwnTactic": "Pakai taktik sendiri",
   "youthSetupFollow": "Ikuti hasil tim muda",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Saya sudah punya profil",
   "onlineBackupRestore": "Pulihkan profil",
   "onlineBackupRestoreWhy": "Masukkan kode cadangan dari ponsel lama Anda. Setelah itu profil hanya berfungsi di ponsel ini.",
-  "onlineBackupWrong": "Kode ini tidak berlaku. Periksa lalu coba lagi."
+  "onlineBackupWrong": "Kode ini tidak berlaku. Periksa lalu coba lagi.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kejuaraan Kontinental U-17",
+  "compWorldU17": "Kejuaraan Dunia U-17",
+  "scheduleYouthCompU17": "Kontinental U-17",
+  "scheduleYouthCompWorldU17": "Dunia U-17",
+  "youthStartsNextCycle": "Kejuaraan tim ini dimulai pada siklus Anda berikutnya."
 }

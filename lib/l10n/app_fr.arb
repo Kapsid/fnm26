@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Le sélectionneur de la fédération dirige cette équipe",
   "youthCoachReadOnly": "Le sélectionneur de la fédération dirige cette équipe. Dirigez-la vous-même pour changer sa tactique et ses convocations.",
   "teamSeniorLabel": "Équipe A",
-  "hubEventYouthSetupSub": "Choisissez qui dirige les Espoirs et les U19",
+  "hubEventYouthSetupSub": "Choisissez qui dirige les Espoirs, les U19 et les U17",
   "tourYouthBody": "Confiez chaque équipe de jeunes au sélectionneur de la fédération ou dirigez-la vous-même. Vous pouvez changer cela à tout moment.",
   "youthUseOwnTactic": "Utiliser notre propre tactique",
   "youthSetupFollow": "Suivre les résultats des jeunes",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "J’ai déjà un profil",
   "onlineBackupRestore": "Restaurer le profil",
   "onlineBackupRestoreWhy": "Saisissez le code de secours de votre ancien téléphone. Le profil ne fonctionnera ensuite que sur ce téléphone.",
-  "onlineBackupWrong": "Ce code ne fonctionne pas. Vérifiez-le et réessayez."
+  "onlineBackupWrong": "Ce code ne fonctionne pas. Vérifiez-le et réessayez.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Championnat continental U-17",
+  "compWorldU17": "Championnat du monde U-17",
+  "scheduleYouthCompU17": "Continental U-17",
+  "scheduleYouthCompWorldU17": "Mondial U-17",
+  "youthStartsNextCycle": "Les championnats de cette équipe commencent avec votre prochain cycle."
 }

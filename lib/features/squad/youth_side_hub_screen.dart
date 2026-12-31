@@ -24,6 +24,7 @@ import 'package:fnm/features/squad/youth_match_host.dart';
 import 'package:fnm/features/squad/youth_match_prompts.dart';
 import 'package:fnm/features/squad/youth_senior_adapter.dart';
 import 'package:fnm/features/squad/youth_side_providers.dart';
+import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -54,7 +55,7 @@ void goToSide(BuildContext context, int careerId, TeamLevel level) =>
 /// coach's last report, its scorers and the way to its tactics, call-ups,
 /// squad and pool. Reached from the team switcher, the senior hub's youth
 /// card and the hub event of a match waiting for him. Expects `?careerId=`
-/// and `&team=u21|u19`.
+/// and `&team=u21|u19|u17`.
 class YouthSideHubScreen extends ConsumerWidget {
   const YouthSideHubScreen({
     required this.careerId,
@@ -401,7 +402,7 @@ class _NextMatchCard extends ConsumerWidget {
       return AppCard(
         key: YouthSideHubScreen.nextMatchKey,
         child: Text(
-          l.youthNextMatchesEmpty,
+          v.startsNextCycle ? l.youthStartsNextCycle : l.youthNextMatchesEmpty,
           style: AppTypography.bodyMedium.copyWith(
             color: AppColors.onSurfaceVariant,
           ),
@@ -849,7 +850,6 @@ class _SquadStatusCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final v = view;
-    final max = YouthPools.maxPool(v.level);
     return AppCard(
       key: YouthSideHubScreen.squadStatusKey,
       child: Column(
@@ -863,9 +863,10 @@ class _SquadStatusCard extends StatelessWidget {
                   style: AppTypography.bodyMedium,
                 ),
               ),
-              if (v.poolSize != null)
+              // The U-17 has no pool of its own to keep under a limit.
+              if (v.poolSize != null && youthPoolLevels.contains(v.level))
                 Text(
-                  l.youthPoolCount(v.poolSize!, max),
+                  l.youthPoolCount(v.poolSize!, youthMost(v.level)),
                   style: AppTypography.labelMedium.copyWith(
                     color: AppColors.onSurfaceVariant,
                   ),
@@ -1123,7 +1124,7 @@ class YouthQuickLinks extends StatelessWidget {
         Icons.groups_rounded,
         l.sideSquad,
         '${Routes.youthHub}?careerId=$careerId'
-        '&tab=${level == TeamLevel.u21 ? 1 : 2}',
+        '&tab=${youthLevels.indexOf(level) + 1}',
       ),
       // A youth side has no wider squad to open (owner, 2026-12-09): just
       // its count against the most it may hold, as the senior squad's
@@ -1138,7 +1139,7 @@ class YouthQuickLinks extends StatelessWidget {
           borderRadius: AppRadii.smAll,
         ),
         child: Text(
-          '${view.poolSize ?? 0}/${YouthPools.maxPool(level)}',
+          '${view.poolSize ?? 0}/${youthMost(level)}',
           maxLines: 1,
           style: AppTypography.labelMedium.copyWith(
             color: AppColors.onSurfaceVariant,

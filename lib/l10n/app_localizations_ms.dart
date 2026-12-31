@@ -20221,7 +20221,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Pilih siapa yang mengendalikan B-21 dan B-19';
+      'Pilih siapa yang mengendalikan B-21, B-19 dan B-17';
 
   @override
   String get tourYouthBody =>
@@ -25854,4 +25854,23 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Kod ini tidak berfungsi. Semak dan cuba lagi.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kejohanan Benua B-17';
+
+  @override
+  String get compWorldU17 => 'Kejohanan Dunia B-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Benua B-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Dunia B-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Kejohanan pasukan ini bermula pada kitaran anda yang seterusnya.';
 }

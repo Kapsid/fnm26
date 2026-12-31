@@ -67,6 +67,7 @@ MatchPreview youthPreview(TeamLevel level) {
     TeamLevel.u21 => ' U-21',
     TeamLevel.u19 => ' U-19',
     TeamLevel.u23 => ' U-23',
+    TeamLevel.u17 => ' U-17',
     TeamLevel.senior => '',
   };
   Nation side(String code) {

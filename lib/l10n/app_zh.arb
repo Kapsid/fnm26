@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "由足协教练执教",
   "youthCoachReadOnly": "此队由足协教练执教。亲自执教才能更改战术和征召。",
   "teamSeniorLabel": "成年队",
-  "hubEventYouthSetupSub": "选择由谁执教U21和U19",
+  "hubEventYouthSetupSub": "选择由谁执教U21、U19和U17",
   "tourYouthBody": "让足协教练执教各支青年队，或者亲自执教。随时可以更改。",
   "youthUseOwnTactic": "使用自己的战术",
   "youthSetupFollow": "关注青年队赛果",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "我已有资料",
   "onlineBackupRestore": "恢复资料",
   "onlineBackupRestoreWhy": "请输入旧手机上的备份码。之后该资料只能在这部手机上使用。",
-  "onlineBackupWrong": "此代码无效。请检查后重试。"
+  "onlineBackupWrong": "此代码无效。请检查后重试。",
+  "teamU17Label": "U17",
+  "compYouthU17": "洲U17锦标赛",
+  "compWorldU17": "U17世界锦标赛",
+  "scheduleYouthCompU17": "洲U17",
+  "scheduleYouthCompWorldU17": "世界U17",
+  "youthStartsNextCycle": "该队的锦标赛将从你的下一个周期开始。"
 }

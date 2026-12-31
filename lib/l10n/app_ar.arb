@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "مدرب الاتحاد يدير هذا المنتخب",
   "youthCoachReadOnly": "مدرب الاتحاد يدير هذا المنتخب. أدره بنفسك لتغيير خططه واستدعاءاته.",
   "teamSeniorLabel": "الأول",
-  "hubEventYouthSetupSub": "اختر من يدير منتخبي تحت 21 وتحت 19",
+  "hubEventYouthSetupSub": "اختر من يدير منتخبات تحت 21 وتحت 19 وتحت 17",
   "tourYouthBody": "دع مدرب الاتحاد يدير كل منتخب شباب أو أدره بنفسك. يمكنك تغيير ذلك في أي وقت.",
   "youthUseOwnTactic": "استخدم خطتنا الخاصة",
   "youthSetupFollow": "متابعة نتائج الشباب",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "لديّ ملف شخصي بالفعل",
   "onlineBackupRestore": "استعادة الملف الشخصي",
   "onlineBackupRestoreWhy": "أدخل رمز الاسترداد من هاتفك القديم. بعد ذلك سيعمل الملف الشخصي على هذا الهاتف فقط.",
-  "onlineBackupWrong": "هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى."
+  "onlineBackupWrong": "هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "البطولة القارية تحت 17 سنة",
+  "compWorldU17": "بطولة العالم تحت 17 سنة",
+  "scheduleYouthCompU17": "القارية تحت 17",
+  "scheduleYouthCompWorldU17": "العالم تحت 17",
+  "youthStartsNextCycle": "تبدأ بطولات هذا المنتخب مع دورتك القادمة."
 }

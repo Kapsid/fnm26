@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Jurulatih persekutuan mengendalikan pasukan ini",
   "youthCoachReadOnly": "Jurulatih persekutuan mengendalikan pasukan ini. Kendalikan sendiri untuk mengubah taktik dan panggilannya.",
   "teamSeniorLabel": "Senior",
-  "hubEventYouthSetupSub": "Pilih siapa yang mengendalikan B-21 dan B-19",
+  "hubEventYouthSetupSub": "Pilih siapa yang mengendalikan B-21, B-19 dan B-17",
   "tourYouthBody": "Serahkan setiap pasukan remaja kepada jurulatih persekutuan, atau kendalikan sendiri. Anda boleh mengubahnya bila-bila masa.",
   "youthUseOwnTactic": "Guna taktik sendiri",
   "youthSetupFollow": "Ikuti keputusan remaja",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Saya sudah ada profil",
   "onlineBackupRestore": "Pulihkan profil",
   "onlineBackupRestoreWhy": "Masukkan kod sandaran daripada telefon lama anda. Selepas itu profil hanya berfungsi pada telefon ini.",
-  "onlineBackupWrong": "Kod ini tidak berfungsi. Semak dan cuba lagi."
+  "onlineBackupWrong": "Kod ini tidak berfungsi. Semak dan cuba lagi.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kejohanan Benua B-17",
+  "compWorldU17": "Kejohanan Dunia B-17",
+  "scheduleYouthCompU17": "Benua B-17",
+  "scheduleYouthCompWorldU17": "Dunia B-17",
+  "youthStartsNextCycle": "Kejohanan pasukan ini bermula pada kitaran anda yang seterusnya."
 }

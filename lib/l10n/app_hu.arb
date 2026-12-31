@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Ezt a csapatot a szövetség edzője vezeti",
   "youthCoachReadOnly": "Ezt a csapatot a szövetség edzője vezeti. Irányítsa maga, ha a taktikáján és a keretén változtatna.",
   "teamSeniorLabel": "Felnőtt",
-  "hubEventYouthSetupSub": "Döntse el, ki irányítja az U21-et és az U19-et",
+  "hubEventYouthSetupSub": "Döntse el, ki irányítja az U21-et, az U19-et és az U17-et",
   "tourYouthBody": "Bízza az utánpótlás-válogatottakat a szövetség edzőjére, vagy irányítsa őket maga. Bármikor módosíthatja.",
   "youthUseOwnTactic": "Saját taktika",
   "youthSetupFollow": "Utánpótlás-eredmények követése",
@@ -6568,5 +6568,11 @@
   "onlineBackupHave": "Már van profilom",
   "onlineBackupRestore": "Profil visszaállítása",
   "onlineBackupRestoreWhy": "Írd be a régi telefonod biztonsági kódját. A profil ezután csak ezen a telefonon fog működni.",
-  "onlineBackupWrong": "Ez a kód nem működik. Ellenőrizd, és próbáld újra."
+  "onlineBackupWrong": "Ez a kód nem működik. Ellenőrizd, és próbáld újra.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kontinentális U17-es bajnokság",
+  "compWorldU17": "U17-es világbajnokság",
+  "scheduleYouthCompU17": "Kontinentális U17",
+  "scheduleYouthCompWorldU17": "U17-es vb",
+  "youthStartsNextCycle": "Ennek a csapatnak a bajnokságai a következő ciklusával indulnak."
 }

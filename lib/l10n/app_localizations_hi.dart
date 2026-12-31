@@ -20155,7 +20155,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'चुनें कि अंडर-21 और अंडर-19 टीमें कौन चलाएगा';
+      'चुनें कि अंडर-21, अंडर-19 और अंडर-17 टीमें कौन चलाएगा';
 
   @override
   String get tourYouthBody =>
@@ -25775,4 +25775,23 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'यह कोड काम नहीं करता। इसे जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'महाद्वीपीय U-17 चैंपियनशिप';
+
+  @override
+  String get compWorldU17 => 'विश्व U-17 चैंपियनशिप';
+
+  @override
+  String get scheduleYouthCompU17 => 'महाद्वीपीय U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'विश्व U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।';
 }

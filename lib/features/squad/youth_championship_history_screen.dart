@@ -55,7 +55,7 @@ Color _finishColor(YouthFinish? f) => switch (f) {
 /// for the U-21 and U-19): every finished edition with its winner, the
 /// final, the runner-up, how far the manager's side went and its best
 /// scorer, under the side's record and the most successful nations.
-/// Expects `?careerId=`, and `&comp=u21|u19|worldU20` to open on one.
+/// Expects `?careerId=`, and `&comp=u21|u19|worldU20|u17|worldU17` to open on one.
 class YouthChampionshipHistoryScreen extends ConsumerStatefulWidget {
   const YouthChampionshipHistoryScreen({
     required this.careerId,
@@ -257,6 +257,8 @@ class _Filters extends StatelessWidget {
       YouthCompKind.u21,
       YouthCompKind.u19,
       YouthCompKind.worldU20,
+      YouthCompKind.u17,
+      YouthCompKind.worldU17,
     ];
     return AppSegmentedControl(
       tabs: [
