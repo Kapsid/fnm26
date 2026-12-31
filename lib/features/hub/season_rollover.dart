@@ -1253,7 +1253,8 @@ extension SeasonRollover on SeasonService {
 
   /// Records the senior side's strength (its top-30 overall) as the cycle
   /// [career] stands in opens, for a save on the 1.2.1 growth rules
-  /// ([GrowthEra.currentKind]): a better squad raises the next intakes'
+  /// ([GrowthEra.currentKind], and [GrowthEra.coreKind] for the 1.3 rules):
+  /// a better squad raises the next intakes'
   /// anchor, slowly (see [GrowthEra.anchorScale]).
   Future<void> _stampSeniorStrength(Career career) async {
     final players = _ref.read(playerRepositoryProvider);
@@ -1283,6 +1284,11 @@ extension SeasonRollover on SeasonService {
         career.cyclePointer,
         top.reduce((a, b) => a + b) / top.length,
       ),
+    );
+    await _comp.markDrawWatched(
+      career.id,
+      career.cyclePointer,
+      GrowthEra.coreKind(career.cyclePointer, GrowthEra.coreStrength(top)),
     );
     _ref
       ..invalidate(intakeStandingByCycleProvider(career.id))

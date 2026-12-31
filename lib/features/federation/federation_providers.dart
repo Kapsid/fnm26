@@ -144,6 +144,10 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
       ))
         if (m.careerId == careerId) m.kind,
     ]);
+    final core = GrowthEra.coreByCycle([
+      for (final m in await comp.watchedKindsWithPrefix(GrowthEra.corePrefix))
+        if (m.careerId == careerId) m.kind,
+    ]);
     final nations = await ref
         .watch(nationRepositoryProvider)
         .forCareer(careerId);
@@ -183,6 +187,7 @@ youthBonusByCycleProvider = FutureProvider.autoDispose.family<Map<int, double>, 
       ).toDouble();
       if (current[cycle] case final v?)
         bonuses[GrowthEra.currentKey(cycle)] = v;
+      if (core[cycle] case final v?) bonuses[GrowthEra.coreKey(cycle)] = v;
     }
   }
   // The academy's training focus rides along under keys of its own (see
@@ -301,6 +306,7 @@ expectedIntakeProvider = FutureProvider.autoDispose
             GrowthEra.academyKey,
             GrowthEra.levelKey,
             GrowthEra.currentKey,
+            GrowthEra.coreKey,
           ])
             if (bonuses[key(now)] case final v?) key(cycle): v,
       };
