@@ -1,6 +1,10 @@
 # App Store Connect — first submission checklist
 
-For **FNM** (`com.fnm.fnm`), iPhone only, EN + CS, fully offline, one non-consumable unlock.
+For **FNM** (`com.fnm.fnm`), iPhone only, EN + CS, one non-consumable unlock.
+
+> **From 1.3 on** the game has multiplayer and a monthly leaderboard on a server
+> of ours. Sections 3 and 5 below are written for that. Change them in App Store
+> Connect together with releasing 1.3, not before.
 
 > **Read this caveat first.** This was written by Claude, whose knowledge runs to
 > roughly **May 2026**. Apple reshuffles App Store Connect regularly: field names
@@ -87,20 +91,41 @@ It must reach **Ready to Submit** before it can go with your first build.
 
 **App Privacy → Get Started**
 
-This app is the easy case: it has no backend, makes no network call except to the
-store, and collects nothing.
+Until 1.2.x the answer was "No". From 1.3 an online profile exists:
 
-- **Do you collect data from this app?** → **No**
-- That should end the questionnaire.
+- **Do you collect data from this app?** → **Yes**, these types only:
+
+| Type in the form | What it is |
+|---|---|
+| Identifiers → User ID | nickname and the profile's random id |
+| Identifiers → Device ID | the phone's address for notifications |
+| Purchases → Purchase History | the number of the Unlimited purchase |
+| User Content → Gameplay Content | rooms, line-ups, results |
+| User Content → Other User Content | an Editor database picked by a host, reports |
+
+For every one of them: purpose **App Functionality** only, **linked** to the
+user's identity (to the profile), **not** used for tracking. If 1.3 goes out
+without notifications, leave Device ID out here and in `PrivacyInfo.xcprivacy`.
 
 If a later question asks about tracking: **no tracking, no tracking domains.** That
-matches the `PrivacyInfo.xcprivacy` shipped in the build, which declares no
-collected data types and `NSPrivacyAccessedAPICategoryUserDefaults` (`CA92.1`) as
+matches the `PrivacyInfo.xcprivacy` shipped in the build, which declares the same
+five data types and `NSPrivacyAccessedAPICategoryUserDefaults` (`CA92.1`) as
 the only required-reason API.
 
-**You still need the privacy policy URL** even answering "No" throughout. A page
-stating that the app collects nothing, stores everything on the device, and talks
-only to Apple for purchases is sufficient.
+**Privacy policy URL:** `https://footballnationsmanager.com/privacy.html`. The
+version for 1.3 has to be online before the build is sent for review.
+
+**App Review notes** (what the reviewer needs, since rooms take two people):
+
+```
+Multiplayer needs the Unlimited purchase and an online profile (nickname and
+flag, no e-mail or password). To see a room, make one, then join it from a
+second device with the room's code; the monthly challenge and its leaderboard
+need no purchase. There is no chat. Players see each other's nickname and,
+in a room, a custom database if its host picked one: offensive nicknames are
+refused, and any player can be reported and blocked from their profile. The
+profile is deleted in Multiplayer, My profile, Delete profile.
+```
 
 ---
 
@@ -161,7 +186,9 @@ with real data in them rather than empty states.
 
 **Description.** Lead with what it is — an offline international football
 management sim, one nation, endless cycles. Worth stating plainly, because they
-are genuinely unusual: **no accounts, no ads, no subscription, no network.**
+are genuinely unusual: **no ads, no subscription, and playing alone needs neither
+an account nor a connection.** The current texts are in
+`docs/google-play-checklist.md`, section 6.
 
 **Promotional text** (changeable without a new build) is a good place for "what's
 new this build" during testing.
@@ -169,8 +196,10 @@ new this build" during testing.
 **Keywords:** 100 characters, comma-separated, no spaces after commas. Do not
 repeat words already in your title.
 
-**Age rating:** a football management sim with no violence, gambling or user
-content should come out 4+. Answer the questionnaire honestly; **if you ever add
+**Age rating:** no violence and no gambling. From 1.3 answer **yes to user-generated
+content** (nicknames, custom databases in rooms) and **no to messaging or chat**.
+See what rating comes out and check that the listing still fits it. Answer the
+questionnaire honestly; **if you ever add
 loot-box-like mechanics that changes.**
 
 **Localisation:** you support EN and CS. Add both, with the Czech listing written
