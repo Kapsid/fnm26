@@ -1069,6 +1069,7 @@ class CampaignService {
           final p = await players.byId(
             id,
             saveSeed: career.rngSeed,
+            agingYears: CareerService.agingYears(career),
             careerId: career.id,
           );
           // A custom database may have dropped him.

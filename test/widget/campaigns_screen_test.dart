@@ -28,6 +28,9 @@ void main() {
 
   Finder tile(String id) => find.byKey(CampaignTile.keyFor(id));
 
+  /// The version Bali and Kiribati were new in.
+  final bali = [...free, appVersionProvider.overrideWithValue('1.2.3')];
+
   /// Taps [id]'s tile, scrolled into view, and settles on the brief.
   Future<void> openBrief(WidgetTester tester, String id) async {
     await tester.scrollUntilVisible(tile(id), 200);
@@ -81,7 +84,7 @@ void main() {
   testWidgets('the list: New on top (the campaigns of this version), then '
       'the unrecognised nations and the real ones, newest first; no stars '
       'yet', (tester) async {
-    final save = await seedSave(tester, overrides: free);
+    final save = await seedSave(tester, overrides: bali);
     await pumpRoute(tester, save, Routes.campaigns);
     expect(find.text('20 CAMPAIGNS'), findsOneWidget);
     expect(find.text('SORT: NEWEST'), findsOneWidget);
@@ -161,7 +164,7 @@ void main() {
   testWidgets('New goes once a campaign is started, and for good', (
     tester,
   ) async {
-    final save = await seedSave(tester, overrides: free);
+    final save = await seedSave(tester, overrides: bali);
     await tester.runAsync(
       () => save.container
           .read(campaignRecordStoreProvider)
@@ -204,6 +207,15 @@ void main() {
     expect(started, contains('grudge'));
   });
 
+  testWidgets('new in this version: the three of 1.3.0', (tester) async {
+    final save = await seedSave(tester, overrides: free);
+    await pumpRoute(tester, save, Routes.campaigns);
+    expect(find.text('NEW · 3'), findsOneWidget);
+    for (final id in ['homeOnly', 'monaco', 'centenary']) {
+      expect(tile(id), findsOneWidget, reason: id);
+    }
+  });
+
   testWidgets('in a later version nothing is new', (tester) async {
     final later = await seedSave(
       tester,
@@ -235,7 +247,7 @@ void main() {
   });
 
   testWidgets('the order: by name, and the shortest first', (tester) async {
-    final save = await seedSave(tester, overrides: free);
+    final save = await seedSave(tester, overrides: bali);
     await pumpRoute(tester, save, Routes.campaigns);
     await sortBy(tester, CampaignSort.title);
     expect(find.text('SORT: NAME'), findsOneWidget);
@@ -288,7 +300,7 @@ void main() {
   testWidgets('the filters: category, length, difficulty, continent', (
     tester,
   ) async {
-    final save = await seedSave(tester, overrides: free);
+    final save = await seedSave(tester, overrides: bali);
     await pumpRoute(tester, save, Routes.campaigns);
     Iterable<String> shown() => [
       for (final def in Campaigns.all)
