@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Ang coach ng federation ang humahawak sa team na ito",
   "youthCoachReadOnly": "Ang coach ng federation ang humahawak sa team na ito. Ikaw na ang humawak para baguhin ang taktika at call-ups.",
   "teamSeniorLabel": "Senior",
-  "hubEventYouthSetupSub": "Piliin kung sino ang hahawak sa U-21 at U-19",
+  "hubEventYouthSetupSub": "Piliin kung sino ang hahawak sa U-21, U-19 at U-17",
   "tourYouthBody": "Hayaang ang coach ng federation ang humawak sa bawat youth team, o ikaw na ang humawak. Mababago mo ito anumang oras.",
   "youthUseOwnTactic": "Gamitin ang sariling taktika",
   "youthSetupFollow": "Sundan ang resulta ng youth",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "May profile na ako",
   "onlineBackupRestore": "Ibalik ang profile",
   "onlineBackupRestoreWhy": "Ilagay ang backup code mula sa luma mong telepono. Pagkatapos nito, sa teleponong ito na lang gagana ang profile.",
-  "onlineBackupWrong": "Hindi gumagana ang code na ito. Suriin ito at subukan ulit."
+  "onlineBackupWrong": "Hindi gumagana ang code na ito. Suriin ito at subukan ulit.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kontinental na Kampeonato U-17",
+  "compWorldU17": "Pandaigdigang Kampeonato U-17",
+  "scheduleYouthCompU17": "Kontinental U-17",
+  "scheduleYouthCompWorldU17": "Pandaigdig U-17",
+  "youthStartsNextCycle": "Magsisimula ang mga kampeonato ng koponang ito sa susunod mong siklo."
 }

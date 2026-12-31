@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "โค้ชของสมาคมคุมทีมนี้",
   "youthCoachReadOnly": "โค้ชของสมาคมคุมทีมนี้ คุมเองหากต้องการเปลี่ยนแท็กติกและการเรียกตัว",
   "teamSeniorLabel": "ทีมชุดใหญ่",
-  "hubEventYouthSetupSub": "เลือกว่าใครจะคุมทีม U-21 และ U-19",
+  "hubEventYouthSetupSub": "เลือกว่าใครจะคุมทีม U-21, U-19 และ U-17",
   "tourYouthBody": "ให้โค้ชของสมาคมคุมแต่ละทีมเยาวชน หรือคุมเอง เปลี่ยนได้ทุกเมื่อ",
   "youthUseOwnTactic": "ใช้แท็กติกของเราเอง",
   "youthSetupFollow": "ติดตามผลทีมเยาวชน",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "ฉันมีโปรไฟล์อยู่แล้ว",
   "onlineBackupRestore": "กู้คืนโปรไฟล์",
   "onlineBackupRestoreWhy": "ใส่รหัสสำรองจากโทรศัพท์เครื่องเก่า จากนั้นโปรไฟล์จะใช้ได้เฉพาะในโทรศัพท์เครื่องนี้",
-  "onlineBackupWrong": "รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง"
+  "onlineBackupWrong": "รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง",
+  "teamU17Label": "U-17",
+  "compYouthU17": "ชิงแชมป์ทวีป U-17",
+  "compWorldU17": "ชิงแชมป์โลก U-17",
+  "scheduleYouthCompU17": "ทวีป U-17",
+  "scheduleYouthCompWorldU17": "โลก U-17",
+  "youthStartsNextCycle": "การแข่งขันชิงแชมป์ของทีมนี้เริ่มในรอบถัดไปของคุณ"
 }

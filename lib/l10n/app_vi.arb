@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "HLV của liên đoàn dẫn dắt đội này",
   "youthCoachReadOnly": "HLV của liên đoàn dẫn dắt đội này. Hãy tự dẫn dắt để thay đổi chiến thuật và danh sách triệu tập.",
   "teamSeniorLabel": "Đội tuyển",
-  "hubEventYouthSetupSub": "Chọn người dẫn dắt U21 và U19",
+  "hubEventYouthSetupSub": "Chọn người dẫn dắt U21, U19 và U17",
   "tourYouthBody": "Giao từng đội trẻ cho HLV của liên đoàn, hoặc tự dẫn dắt. Bạn có thể đổi bất cứ lúc nào.",
   "youthUseOwnTactic": "Dùng chiến thuật riêng",
   "youthSetupFollow": "Theo dõi kết quả đội trẻ",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "Tôi đã có hồ sơ",
   "onlineBackupRestore": "Khôi phục hồ sơ",
   "onlineBackupRestoreWhy": "Nhập mã dự phòng từ điện thoại cũ. Sau đó hồ sơ chỉ hoạt động trên điện thoại này.",
-  "onlineBackupWrong": "Mã này không dùng được. Hãy kiểm tra và thử lại."
+  "onlineBackupWrong": "Mã này không dùng được. Hãy kiểm tra và thử lại.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Giải vô địch U-17 châu lục",
+  "compWorldU17": "Giải vô địch thế giới U-17",
+  "scheduleYouthCompU17": "U-17 châu lục",
+  "scheduleYouthCompWorldU17": "U-17 thế giới",
+  "youthStartsNextCycle": "Các giải vô địch của đội này bắt đầu từ chu kỳ tiếp theo của bạn."
 }

@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "このチームは協会の監督が率いる",
   "youthCoachReadOnly": "このチームは協会の監督が率いる。戦術と招集を変えるには自分で率いてください。",
   "teamSeniorLabel": "A代表",
-  "hubEventYouthSetupSub": "U-21とU-19を誰が率いるか選ぶ",
+  "hubEventYouthSetupSub": "U-21、U-19、U-17を誰が率いるか選ぶ",
   "tourYouthBody": "各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。",
   "youthUseOwnTactic": "独自の戦術にする",
   "youthSetupFollow": "ユースの結果を追う",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "すでにプロフィールがあります",
   "onlineBackupRestore": "プロフィールを復元",
   "onlineBackupRestoreWhy": "前のスマホのバックアップコードを入力してください。以後、プロフィールはこのスマホでのみ使えます。",
-  "onlineBackupWrong": "このコードは使えません。確認してもう一度お試しください。"
+  "onlineBackupWrong": "このコードは使えません。確認してもう一度お試しください。",
+  "teamU17Label": "U-17",
+  "compYouthU17": "大陸U-17選手権",
+  "compWorldU17": "U-17世界選手権",
+  "scheduleYouthCompU17": "大陸U-17",
+  "scheduleYouthCompWorldU17": "U-17世界",
+  "youthStartsNextCycle": "このチームの選手権は次のサイクルから始まります。"
 }

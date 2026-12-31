@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "यह टीम फेडरेशन का कोच चलाता है",
   "youthCoachReadOnly": "यह टीम फेडरेशन का कोच चलाता है। इसकी रणनीति और चयन बदलने के लिए इसे खुद चलाएं।",
   "teamSeniorLabel": "सीनियर",
-  "hubEventYouthSetupSub": "चुनें कि अंडर-21 और अंडर-19 टीमें कौन चलाएगा",
+  "hubEventYouthSetupSub": "चुनें कि अंडर-21, अंडर-19 और अंडर-17 टीमें कौन चलाएगा",
   "tourYouthBody": "हर युवा टीम फेडरेशन के कोच को सौंपें या खुद चलाएं। आप इसे कभी भी बदल सकते हैं।",
   "youthUseOwnTactic": "अपनी रणनीति अपनाएं",
   "youthSetupFollow": "युवा नतीजों पर नज़र",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "मेरी प्रोफ़ाइल पहले से है",
   "onlineBackupRestore": "प्रोफ़ाइल वापस लाएँ",
   "onlineBackupRestoreWhy": "अपने पुराने फ़ोन का बैकअप कोड डालें। इसके बाद प्रोफ़ाइल सिर्फ़ इसी फ़ोन पर चलेगी।",
-  "onlineBackupWrong": "यह कोड काम नहीं करता। इसे जाँचकर फिर कोशिश करें।"
+  "onlineBackupWrong": "यह कोड काम नहीं करता। इसे जाँचकर फिर कोशिश करें।",
+  "teamU17Label": "U-17",
+  "compYouthU17": "महाद्वीपीय U-17 चैंपियनशिप",
+  "compWorldU17": "विश्व U-17 चैंपियनशिप",
+  "scheduleYouthCompU17": "महाद्वीपीय U-17",
+  "scheduleYouthCompWorldU17": "विश्व U-17",
+  "youthStartsNextCycle": "इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।"
 }

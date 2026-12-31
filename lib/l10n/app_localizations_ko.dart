@@ -19572,7 +19572,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get teamSeniorLabel => 'A대표';
 
   @override
-  String get hubEventYouthSetupSub => 'U-21과 U-19를 누가 이끌지 정하세요';
+  String get hubEventYouthSetupSub => 'U-21, U-19, U-17을 누가 이끌지 정하세요';
 
   @override
   String get tourYouthBody => '연령별 대표팀마다 협회 감독에게 맡기거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
@@ -25090,4 +25090,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => '사용할 수 없는 코드입니다. 확인하고 다시 시도하세요.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => '대륙 U-17 선수권';
+
+  @override
+  String get compWorldU17 => 'U-17 세계 선수권';
+
+  @override
+  String get scheduleYouthCompU17 => '대륙 U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17 세계';
+
+  @override
+  String get youthStartsNextCycle => '이 팀의 선수권은 다음 주기부터 시작됩니다.';
 }

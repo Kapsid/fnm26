@@ -66,7 +66,7 @@ void main() {
   testWidgets('phone: three tabs, each with its own part of the page', (
     tester,
   ) async {
-    await _open(tester, size: const Size(390, 1400), invested: true);
+    await _open(tester, size: const Size(390, 1500), invested: true);
     expect(tester.takeException(), isNull);
     for (final key in [
       FinancesScreen.tabOverviewKey,

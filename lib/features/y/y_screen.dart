@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/press/y_engagement.dart';
 import 'package:fnm/domain/services/press/y_feed.dart';
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
 import 'package:fnm/features/squad/youth_competition_cards.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/y/y_engagement_providers.dart';
 import 'package:fnm/features/y/y_post_detail.dart';
 import 'package:fnm/features/y/y_profile_sheet.dart';
@@ -33,9 +34,9 @@ import 'package:intl/intl.dart';
 part 'y_post_parts.dart';
 part 'y_tablet_layout.dart';
 
-/// A youth side as a youth title post stores it (`u21` or `u19`).
+/// A youth side as a youth title post stores it (`u21`, `u19` or `u17`).
 String _youthSide(AppLocalizations l, String side) =>
-    side == 'u21' ? l.teamU21Label : l.teamU19Label;
+    teamLevelLabel(l, youthLevelFromQuery(side));
 
 /// A youth championship's edition as a youth title post stores it (its key).
 String _youthComp(AppLocalizations l, String key) {

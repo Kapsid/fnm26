@@ -20586,7 +20586,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get teamSeniorLabel => 'A-momčad';
 
   @override
-  String get hubEventYouthSetupSub => 'Odaberite tko vodi U-21 i U-19';
+  String get hubEventYouthSetupSub => 'Odaberite tko vodi U-21, U-19 i U-17';
 
   @override
   String get tourYouthBody =>
@@ -26246,4 +26246,23 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Ovaj kod ne vrijedi. Provjerite ga i pokušajte ponovno.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentalno prvenstvo do 17 godina';
+
+  @override
+  String get compWorldU17 => 'Svjetsko prvenstvo do 17 godina';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentalno U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'SP U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Prvenstva ove momčadi počinju s vašim sljedećim ciklusom.';
 }

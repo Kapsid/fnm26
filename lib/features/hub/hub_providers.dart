@@ -1305,7 +1305,12 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _serveYouthInjuries(int careerId, int nationId) async {
     if (!_carryYouthInjuries) return;
     final db = _ref.read(appDatabaseProvider);
-    for (final level in [TeamLevel.u21, TeamLevel.u19, TeamLevel.u23]) {
+    for (final level in [
+      TeamLevel.u21,
+      TeamLevel.u19,
+      TeamLevel.u23,
+      TeamLevel.u17,
+    ]) {
       await DriftAbsenceRepository(
         db,
         team: TeamId.of(nationId, level),

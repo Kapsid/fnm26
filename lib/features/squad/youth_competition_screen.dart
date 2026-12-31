@@ -201,8 +201,7 @@ class YouthCompetitionView extends ConsumerWidget {
   /// senior cup the whole confederation plays has none).
   static List<YouthCompetitionTab> tabsFor(YouthCompKind kind) => [
     for (final t in YouthCompetitionTab.values)
-      if (t != YouthCompetitionTab.qualifying || kind != YouthCompKind.worldU20)
-        t,
+      if (t != YouthCompetitionTab.qualifying || kind.feeder == null) t,
   ];
 
   /// The tab to open on: wherever the edition is (its bracket once drawn,

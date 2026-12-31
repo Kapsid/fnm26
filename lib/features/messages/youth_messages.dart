@@ -43,7 +43,7 @@ String youthMessageKey(
 /// inbox can show the side it is about without a column of its own.
 String youthLevelTag(TeamLevel level) => level.name;
 
-/// The side a youth message is about (its U-21 / U-19 tag), or null for any
+/// The side a youth message is about (its U-21 / U-19 / U-17 tag), or null for any
 /// other message.
 TeamLevel? youthMessageLevelOf(String? spec) {
   final title = decodeMessageSpec(spec)?.title;
@@ -51,6 +51,7 @@ TeamLevel? youthMessageLevelOf(String? spec) {
   for (final a in title.args.reversed) {
     if (a == TeamLevel.u21.name) return TeamLevel.u21;
     if (a == TeamLevel.u19.name) return TeamLevel.u19;
+    if (a == TeamLevel.u17.name) return TeamLevel.u17;
   }
   return null;
 }

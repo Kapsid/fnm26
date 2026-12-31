@@ -19898,7 +19898,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get teamSeniorLabel => 'ทีมชุดใหญ่';
 
   @override
-  String get hubEventYouthSetupSub => 'เลือกว่าใครจะคุมทีม U-21 และ U-19';
+  String get hubEventYouthSetupSub => 'เลือกว่าใครจะคุมทีม U-21, U-19 และ U-17';
 
   @override
   String get tourYouthBody =>
@@ -25495,4 +25495,23 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'ชิงแชมป์ทวีป U-17';
+
+  @override
+  String get compWorldU17 => 'ชิงแชมป์โลก U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'ทวีป U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'โลก U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'การแข่งขันชิงแชมป์ของทีมนี้เริ่มในรอบถัดไปของคุณ';
 }

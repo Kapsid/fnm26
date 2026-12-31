@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Bu takımı federasyonun teknik direktörü yönetiyor",
   "youthCoachReadOnly": "Bu takımı federasyonun teknik direktörü yönetiyor. Taktiğini ve kadrosunu değiştirmek için kendiniz yönetin.",
   "teamSeniorLabel": "A Milli",
-  "hubEventYouthSetupSub": "U21 ve U19 takımlarını kimin yöneteceğini seçin",
+  "hubEventYouthSetupSub": "U21, U19 ve U17 takımlarını kimin yöneteceğini seçin",
   "tourYouthBody": "Her genç milli takımı federasyonun teknik direktörüne bırakın ya da kendiniz yönetin. Bunu istediğiniz zaman değiştirebilirsiniz.",
   "youthUseOwnTactic": "Kendi taktiğimizi kullan",
   "youthSetupFollow": "Genç takım sonuçlarını takip et",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "Zaten bir profilim var",
   "onlineBackupRestore": "Profili geri yükle",
   "onlineBackupRestoreWhy": "Eski telefonunuzdaki yedek kodu girin. Profil bundan sonra yalnızca bu telefonda çalışır.",
-  "onlineBackupWrong": "Bu kod çalışmıyor. Kontrol edip yeniden deneyin."
+  "onlineBackupWrong": "Bu kod çalışmıyor. Kontrol edip yeniden deneyin.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kıta U-17 Şampiyonası",
+  "compWorldU17": "Dünya U-17 Şampiyonası",
+  "scheduleYouthCompU17": "Kıta U-17",
+  "scheduleYouthCompWorldU17": "Dünya U-17",
+  "youthStartsNextCycle": "Bu takımın şampiyonaları bir sonraki döngünüzle başlar."
 }

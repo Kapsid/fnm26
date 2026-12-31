@@ -31130,9 +31130,9 @@
   "@teamSeniorLabel": {
     "description": "Team switcher segment: the senior national side (beside U-21 and U-19). Short."
   },
-  "hubEventYouthSetupSub": "Choose who runs the U-21 and U-19 sides",
+  "hubEventYouthSetupSub": "Choose who runs the U-21, U-19 and U-17 sides",
   "@hubEventYouthSetupSub": {
-    "description": "Hub event subtitle: choose who runs the two youth sides."
+    "description": "Hub event subtitle: choose who runs the youth sides."
   },
   "tourYouthBody": "Let the federation's coach run each youth side, or run it yourself. You can change it at any time.",
   "@tourYouthBody": {
@@ -39916,5 +39916,29 @@
   "onlineBackupWrong": "This code does not work. Check it and try again.",
   "@onlineBackupWrong": {
     "description": "Error under the field for the backup code."
+  },
+  "teamU17Label": "U-17",
+  "@teamU17Label": {
+    "description": "Short label of the national under-17 side."
+  },
+  "compYouthU17": "Continental U-17 Championship",
+  "@compYouthU17": {
+    "description": "Competition name: the confederation's under-17 championship. Generic; no trademark."
+  },
+  "compWorldU17": "World U-17 Championship",
+  "@compWorldU17": {
+    "description": "Competition name: the world under-17 championship. Generic; no trademark."
+  },
+  "scheduleYouthCompU17": "Continental U-17",
+  "@scheduleYouthCompU17": {
+    "description": "Schedule row, short competition label of the continental under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals."
+  },
+  "scheduleYouthCompWorldU17": "World U-17",
+  "@scheduleYouthCompWorldU17": {
+    "description": "Schedule row, short competition label of the world under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals."
+  },
+  "youthStartsNextCycle": "This side's championships start with your next cycle.",
+  "@youthStartsNextCycle": {
+    "description": "A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle."
   }
 }

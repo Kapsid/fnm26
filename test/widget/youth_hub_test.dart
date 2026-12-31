@@ -17,7 +17,7 @@ import 'package:fnm/domain/services/squad/youth_pools.dart';
 import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
-import 'package:fnm/features/squad/youth_side_hub_screen.dart' show YouthTable;
+import 'package:fnm/features/squad/youth_side_hub_screen.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
@@ -34,7 +34,7 @@ void main() {
     Locale locale = const Locale('en'),
   }) => pumpRoute(tester, save, route, size: size, locale: locale);
 
-  testWidgets('the hub: two team cards, the empty stage-2 cards, the tabs', (
+  testWidgets('the hub: three team cards, the empty stage-2 cards, the tabs', (
     tester,
   ) async {
     final save = await seedSave(tester);
@@ -44,7 +44,21 @@ void main() {
     await scrollHubTo(tester, find.byKey(const Key('youthHub.team.u19')));
     expect(find.byKey(const Key('youthHub.team.u21')), findsOneWidget);
     expect(find.byKey(const Key('youthHub.team.u19')), findsOneWidget);
+    await scrollHubTo(tester, find.byKey(const Key('youthHub.team.u17')));
+    // The seeded manager runs the U-21 and the U-19; the U-17 starts with
+    // the coach.
     expect(find.text(enL.youthBadgeMine), findsNWidgets(2));
+    expect(find.text(enL.youthBadgeCoach), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.text(enL.youthNextMatchesEmpty),
+      100,
+      scrollable: find
+          .ancestor(
+            of: find.byKey(const Key('youthHub.team.u17')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     expect(find.text(enL.youthNextMatchesEmpty), findsOneWidget);
     expect(tester.takeException(), isNull);
     // The U-21 page: who runs it and the instructions.
@@ -208,7 +222,7 @@ void main() {
     );
   });
 
-  testWidgets('setup: both start with the coach; take the U-19 himself', (
+  testWidgets('setup: all three start with the coach; take the U-19 himself', (
     tester,
   ) async {
     final save = await seedSave(tester);
@@ -216,8 +230,8 @@ void main() {
     await open(tester, save, '${Routes.youthSetup}?careerId=$id');
     expect(find.text(enL.youthSetupStepTitle), findsOneWidget);
     // Per side: the coach, or "I'll run it myself". No names, no list.
-    expect(find.text(enL.youthSetupCoach), findsNWidgets(2));
-    expect(find.text(enL.youthSetupRunMyself), findsNWidgets(2));
+    expect(find.text(enL.youthSetupCoach), findsNWidgets(3));
+    expect(find.text(enL.youthSetupRunMyself), findsNWidgets(3));
     // His quality is the Youth Academy's (a new save's academy is level 1).
     expect(
       find.text(enL.youthCoachQuality(enL.managerTierBasic)),
@@ -233,7 +247,9 @@ void main() {
       save.container.invalidate(youthTeamsProvider(id));
       final teams = await save.container.read(youthTeamsProvider(id).future);
       expect(teams.first.setup.runBy, YouthRunBy.coach);
-      expect(teams.last.setup.hasCoach, isFalse);
+      expect(teams[1].setup.hasCoach, isFalse);
+      expect(teams.last.level, TeamLevel.u17);
+      expect(teams.last.setup.runBy, YouthRunBy.coach);
     });
   });
 
@@ -261,7 +277,7 @@ void main() {
     expect(find.text(enL.youthTeamRunByCoach), findsOneWidget);
     await tester.runAsync(() async {
       final teams = await save.container.read(youthTeamsProvider(id).future);
-      expect(teams.last.setup.runBy, YouthRunBy.coach);
+      expect(teams[1].setup.runBy, YouthRunBy.coach);
       expect(teams.first.setup.runBy, YouthRunBy.manager);
     });
   });
@@ -319,6 +335,33 @@ void main() {
     );
     await scrollHubTo(tester, find.byKey(const Key('youthHub.team.u21')));
     expect(find.byKey(const Key('youthHub.team.u21')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets("the U-17's own hub renders whole", (
+    tester,
+  ) async {
+    final save = await seedSave(tester);
+    await open(
+      tester,
+      save,
+      youthSideRoute(save.careerId, TeamLevel.u17),
+      size: const Size(390, 2400),
+    );
+    expect(find.byKey(YouthSideHubScreen.squadStatusKey), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('setup: three sides fit a tablet in German', (tester) async {
+    final save = await seedSave(tester, formFactor: FormFactor.tablet);
+    await open(
+      tester,
+      save,
+      '${Routes.youthSetup}?careerId=${save.careerId}',
+      size: const Size(1024, 1366),
+      locale: const Locale('de'),
+    );
+    expect(find.byKey(const Key('youthSetup.self.u17')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

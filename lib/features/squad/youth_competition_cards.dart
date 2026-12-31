@@ -44,6 +44,8 @@ String youthKindLabel(AppLocalizations l, YouthCompKind kind) => switch (kind) {
   YouthCompKind.u19 => l.compYouthU19,
   YouthCompKind.worldU20 => l.compWorldU20,
   YouthCompKind.summerGames => summerGamesLabel(l),
+  YouthCompKind.u17 => l.compYouthU17,
+  YouthCompKind.worldU17 => l.compWorldU17,
 };
 
 /// A youth championship's short name, for a place that already shows the
@@ -53,8 +55,10 @@ String youthKindLabel(AppLocalizations l, YouthCompKind kind) => switch (kind) {
 /// reads "Continental Championship", the World U-20 "World Championship".
 String youthKindShortLabel(AppLocalizations l, YouthCompKind kind) =>
     switch (kind) {
-      YouthCompKind.u21 || YouthCompKind.u19 => l.compContinentalChampionship,
-      YouthCompKind.worldU20 => l.compWorldCup,
+      YouthCompKind.u21 ||
+      YouthCompKind.u19 ||
+      YouthCompKind.u17 => l.compContinentalChampionship,
+      YouthCompKind.worldU20 || YouthCompKind.worldU17 => l.compWorldCup,
       YouthCompKind.summerGames => summerGamesLabel(l),
     };
 
@@ -82,6 +86,8 @@ String youthScheduleCompetitionLabel(AppLocalizations l, YouthCompKind kind) =>
       YouthCompKind.u21 => l.scheduleYouthCompU21,
       YouthCompKind.u19 => l.scheduleYouthCompU19,
       YouthCompKind.worldU20 => l.scheduleYouthCompWorldU20,
+      YouthCompKind.u17 => l.scheduleYouthCompU17,
+      YouthCompKind.worldU17 => l.scheduleYouthCompWorldU17,
       YouthCompKind.summerGames => summerGamesLabel(l),
     };
 

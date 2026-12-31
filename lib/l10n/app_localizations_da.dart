@@ -20251,7 +20251,7 @@ class AppLocalizationsDa extends AppLocalizations {
   String get teamSeniorLabel => 'A-landshold';
 
   @override
-  String get hubEventYouthSetupSub => 'Vælg hvem der styrer U-21 og U-19';
+  String get hubEventYouthSetupSub => 'Vælg hvem der styrer U-21, U-19 og U-17';
 
   @override
   String get tourYouthBody =>
@@ -25899,4 +25899,23 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'Koden virker ikke. Tjek den, og prøv igen.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentalt U17-mesterskab';
+
+  @override
+  String get compWorldU17 => 'U17-verdensmesterskabet';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentalt U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-VM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Dette holds mesterskaber begynder med din næste cyklus.';
 }

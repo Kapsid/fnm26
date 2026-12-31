@@ -20327,7 +20327,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teamSeniorLabel => 'Мъже';
 
   @override
-  String get hubEventYouthSetupSub => 'Изберете кой води отборите U-21 и U-19';
+  String get hubEventYouthSetupSub =>
+      'Изберете кой води отборите U-21, U-19 и U-17';
 
   @override
   String get tourYouthBody =>
@@ -25976,4 +25977,23 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Този код не работи. Проверете го и опитайте отново.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Континентално първенство до 17 г.';
+
+  @override
+  String get compWorldU17 => 'Световно първенство до 17 г.';
+
+  @override
+  String get scheduleYouthCompU17 => 'Континентално до 17 г.';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Световно до 17 г.';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Първенствата на този отбор започват със следващия ви цикъл.';
 }

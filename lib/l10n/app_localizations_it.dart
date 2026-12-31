@@ -20350,7 +20350,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Scegli chi guida l\'Under 21 e l\'Under 19';
+      'Scegli chi guida l\'Under 21, l\'Under 19 e l\'Under 17';
 
   @override
   String get tourYouthBody =>
@@ -26020,4 +26020,23 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Questo codice non funziona. Controllalo e riprova.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Campionato continentale U-17';
+
+  @override
+  String get compWorldU17 => 'Campionato mondiale U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continentale U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Mondiale U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'I campionati di questa squadra iniziano con il tuo prossimo ciclo.';
 }

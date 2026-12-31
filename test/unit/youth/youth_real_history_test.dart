@@ -39,12 +39,14 @@ void main() {
       expect(e.champion, isNot(e.runnerUp));
     }
     final keys = {for (final e in YouthRealHistory.editions) e.competition};
-    // Each confederation's U-21 and U-19 and the World U-20.
+    // Each confederation's U-21, U-19 and U-17, the World U-20 and U-17.
     expect(keys, {
       'worldU20:world',
+      'worldU17:world',
       for (final c in Confederation.values) ...[
         'u21:${c.name}',
         'u19:${c.name}',
+        'u17:${c.name}',
       ],
     });
     // One edition a year per competition.
@@ -80,6 +82,16 @@ void main() {
     expect(
       real.any((h) => h.competition == 'worldU20:world' && h.year == 1977),
       isFalse,
+    );
+  });
+
+  test('the U-17 titles go to the U-17 sides', () {
+    final w = at('worldU17:world', 2025);
+    expect(w.championId, TeamId.of(id['Portugal']!, TeamLevel.u17));
+    expect(w.runnerUpId, TeamId.of(id['Austria']!, TeamLevel.u17));
+    expect(
+      at('u17:europe', 2024).championId,
+      TeamId.of(id['Italy']!, TeamLevel.u17),
     );
   });
 

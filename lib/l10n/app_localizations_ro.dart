@@ -20683,7 +20683,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get teamSeniorLabel => 'Seniori';
 
   @override
-  String get hubEventYouthSetupSub => 'Alege cine conduce U21 și U19';
+  String get hubEventYouthSetupSub => 'Alege cine conduce U21, U19 și U17';
 
   @override
   String get tourYouthBody =>
@@ -26357,4 +26357,23 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Codul nu funcționează. Verificați-l și încercați din nou.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Campionatul continental U-17';
+
+  @override
+  String get compWorldU17 => 'Campionatul mondial U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Mondial U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Campionatele acestei echipe încep cu următorul tău ciclu.';
 }

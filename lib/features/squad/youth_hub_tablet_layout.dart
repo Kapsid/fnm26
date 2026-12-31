@@ -40,7 +40,7 @@ class _YouthHubTabletLayoutState extends ConsumerState<_YouthHubTabletLayout> {
         m.playerId,
     };
     return DefaultTabController(
-      length: 5,
+      length: YouthHubScreen.tabCount,
       initialIndex: widget.initialTab,
       child: TabletPage(
         scaffoldKey: YouthHubScreen.tabletLayoutKey,
@@ -109,8 +109,8 @@ class _YouthHubTabletLayoutState extends ConsumerState<_YouthHubTabletLayout> {
                       TabletTabBar(
                         tabs: [
                           SegmentTab(l.youthTabOverview),
-                          SegmentTab(l.teamU21Label),
-                          SegmentTab(l.teamU19Label),
+                          for (final level in youthLevels)
+                            SegmentTab(teamLevelLabel(l, level)),
                           SegmentTab(l.youthTabPyramid),
                           SegmentTab(l.youthWatching),
                         ],
@@ -119,14 +119,8 @@ class _YouthHubTabletLayoutState extends ConsumerState<_YouthHubTabletLayout> {
                         child: TabBarView(
                           children: [
                             _YouthOverview(careerId: careerId),
-                            YouthTeamPage(
-                              careerId: careerId,
-                              level: TeamLevel.u21,
-                            ),
-                            YouthTeamPage(
-                              careerId: careerId,
-                              level: TeamLevel.u19,
-                            ),
+                            for (final level in youthLevels)
+                              YouthTeamPage(careerId: careerId, level: level),
                             async.when(
                               loading: () => const Center(
                                 child: CircularProgressIndicator(),

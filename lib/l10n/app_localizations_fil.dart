@@ -20281,7 +20281,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Piliin kung sino ang hahawak sa U-21 at U-19';
+      'Piliin kung sino ang hahawak sa U-21, U-19 at U-17';
 
   @override
   String get tourYouthBody =>
@@ -25951,4 +25951,23 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Hindi gumagana ang code na ito. Suriin ito at subukan ulit.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinental na Kampeonato U-17';
+
+  @override
+  String get compWorldU17 => 'Pandaigdigang Kampeonato U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Pandaigdig U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Magsisimula ang mga kampeonato ng koponang ito sa susunod mong siklo.';
 }

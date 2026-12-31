@@ -20525,7 +20525,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get teamSeniorLabel => 'Основная';
 
   @override
-  String get hubEventYouthSetupSub => 'Выберите, кто ведёт U-21 и U-19';
+  String get hubEventYouthSetupSub => 'Выберите, кто ведёт U-21, U-19 и U-17';
 
   @override
   String get tourYouthBody =>
@@ -26198,4 +26198,23 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Код не подходит. Проверьте его и попробуйте ещё раз.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Континентальный чемпионат U-17';
+
+  @override
+  String get compWorldU17 => 'Чемпионат мира U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Континентальный U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'ЧМ U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Чемпионаты этой команды начнутся со следующего цикла.';
 }

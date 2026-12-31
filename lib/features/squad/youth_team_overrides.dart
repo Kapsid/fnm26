@@ -99,8 +99,8 @@ Future<Map<int, PlayerAbsence>> _youthAbsences(
 }
 
 /// Who a youth side can name: the U-21 its own pool and the U-19's beneath
-/// it, the U-19 its own; the senior side's claim left out (it comes
-/// first).
+/// it, the U-19 its own, the U-17 the youngest ([youthEligible]); the
+/// senior side's claim left out (it comes first).
 Future<List<Player>> _eligible(
   ProviderContainer root,
   int careerId,
@@ -115,10 +115,10 @@ Future<List<Player>> _eligible(
   // squad was left out here, so with none named the screen let him name
   // boys the senior side then took, and his youth squad came up short.
   final named = await _get(root, youthSeniorClaimsProvider(careerId).future);
-  return [
-      if (level == TeamLevel.u21) ...pools.split.u21,
-      ...pools.split.u19,
-    ].where((p) => !named.contains(p.id)).toList()
+  return youthEligible(
+      pools,
+      level,
+    ).where((p) => !named.contains(p.id)).toList()
     ..sort((a, b) => b.overall.compareTo(a.overall));
 }
 
@@ -315,13 +315,13 @@ class _YouthSquadService extends SquadService {
   /// other's named squad and eleven, for he plays for one of them at most.
   /// A naming never lapses, so without this a boy once named for the U-21
   /// was offered and counted for the U-19 and then missing from its line-up
-  /// (player report, 2026-12-27). The Summer Games' side shares its men with
-  /// both, so it takes nobody from them.
+  /// (player report, 2026-12-27). The Summer Games' side and the U-17 share
+  /// their men with both, so they take nobody from them.
   Future<void> _releaseFromOtherSide(int careerId, Set<int> ids) async {
     final other = switch (level) {
       TeamLevel.u21 => TeamLevel.u19,
       TeamLevel.u19 => TeamLevel.u21,
-      TeamLevel.senior || TeamLevel.u23 => null,
+      TeamLevel.senior || TeamLevel.u23 || TeamLevel.u17 => null,
     };
     if (other == null) return;
     final career = await _r.read(careerRepositoryProvider).byId(careerId);

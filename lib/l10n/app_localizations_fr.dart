@@ -20445,7 +20445,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Choisissez qui dirige les Espoirs et les U19';
+      'Choisissez qui dirige les Espoirs, les U19 et les U17';
 
   @override
   String get tourYouthBody =>
@@ -26120,4 +26120,23 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Ce code ne fonctionne pas. Vérifiez-le et réessayez.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Championnat continental U-17';
+
+  @override
+  String get compWorldU17 => 'Championnat du monde U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Mondial U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Les championnats de cette équipe commencent avec votre prochain cycle.';
 }

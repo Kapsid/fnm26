@@ -20243,7 +20243,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get teamSeniorLabel => 'A-landslaget';
 
   @override
-  String get hubEventYouthSetupSub => 'Välj vem som leder U21 och U19';
+  String get hubEventYouthSetupSub => 'Välj vem som leder U21, U19 och U17';
 
   @override
   String get tourYouthBody =>
@@ -25888,4 +25888,23 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Koden fungerar inte. Kontrollera den och försök igen.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentala U17-mästerskapet';
+
+  @override
+  String get compWorldU17 => 'U17-världsmästerskapet';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentala U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-VM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Det här lagets mästerskap börjar med din nästa cykel.';
 }

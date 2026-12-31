@@ -20653,7 +20653,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teamSeniorLabel => 'A-tým';
 
   @override
-  String get hubEventYouthSetupSub => 'Zvolte, kdo povede týmy U21 a U19';
+  String get hubEventYouthSetupSub => 'Zvolte, kdo povede týmy U21, U19 a U17';
 
   @override
   String get tourYouthBody =>
@@ -26326,4 +26326,23 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Tento kód neplatí. Zkontrolujte ho a zkuste to znovu.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentální mistrovství do 17 let';
+
+  @override
+  String get compWorldU17 => 'Mistrovství světa do 17 let';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentální U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'MS U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Soutěže tohoto týmu začnou vaším příštím cyklem.';
 }

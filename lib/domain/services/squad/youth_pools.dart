@@ -44,7 +44,9 @@ abstract final class YouthPools {
   static int maxPool(TeamLevel level) => switch (level) {
     TeamLevel.u19 => 30,
     TeamLevel.u21 => 23,
+    // The U-17 has no pool of its own to cut ([u17Pool]).
     TeamLevel.senior ||
+    TeamLevel.u17 ||
     TeamLevel.u23 => throw ArgumentError.value(level, 'level'),
   };
 
@@ -64,7 +66,7 @@ abstract final class YouthPools {
           u19.add(p);
         case TeamLevel.u21:
           u21.add(p);
-        case TeamLevel.senior || TeamLevel.u23 || null:
+        case TeamLevel.senior || TeamLevel.u23 || TeamLevel.u17 || null:
           break;
       }
     }
@@ -84,6 +86,37 @@ abstract final class YouthPools {
       return TeamLevel.u21;
     }
     return TeamLevel.senior;
+  }
+
+  /// The youngest the U-17 side picks: a year under [minAge], from the
+  /// academy.
+  static const int u17MinAge = minAge - 1;
+
+  /// Who may play for the U-17 side: the boys of the U-19 pool ([u19Pool])
+  /// young enough for it, and the [academy]'s of [u17MinAge]. Best first.
+  ///
+  /// Not a third pool, on purpose: nobody is moved, cut or kept because of
+  /// the U-17, so the U-19 and U-21 pools, who graduates from them and the
+  /// senior side are exactly what they were without it.
+  static List<Player> u17Pool({
+    required List<Player> u19Pool,
+    required List<Player> academy,
+    required int agingYears,
+    Set<int> released = const {},
+  }) {
+    final seen = <int>{};
+    return [
+      for (final p in [...u19Pool, ...academy])
+        if (p.age >= u17MinAge &&
+            (p.age < minAge || u19Pool.contains(p)) &&
+            !released.contains(p.id) &&
+            YouthEligibility.isEligible(p, TeamLevel.u17, agingYears) &&
+            seen.add(p.id))
+          p,
+    ]..sort((a, b) {
+      final c = b.overall.compareTo(a.overall);
+      return c != 0 ? c : a.id.compareTo(b.id);
+    });
   }
 
   /// The pool of [level] in [split].

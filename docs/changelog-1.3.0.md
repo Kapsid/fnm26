@@ -23,6 +23,7 @@
 - **Obličeje hráčů.**
 - **Tři kampaně:** Sto let (Uruguay), Hvězdy knížectví (Monako) a Jen z domova (Brazílie).
 - **Balíček Tisk:** jedenáct míst pro tiskovku, podle výběru nebo ročního období.
+- **Tým U-17** vedle U-21 a U-19: vlastní nominace, taktika a kalendář, kontinentální mistrovství každý rok a světové každé dva. Vede ho trenér, dokud si ho nevezmete. V rozehrané kariéře od příštího cyklu.
 - **Severoamerický Pohár národů každé dva roky**; rozehraný cyklus zůstává, jak je.
 
 ## Úpravy

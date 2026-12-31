@@ -20354,7 +20354,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get teamSeniorLabel => 'Senioren';
 
   @override
-  String get hubEventYouthSetupSub => 'Kies wie Jong en Onder 19 leidt';
+  String get hubEventYouthSetupSub =>
+      'Kies wie Jong, Onder 19 en Onder 17 leidt';
 
   @override
   String get tourYouthBody =>
@@ -26020,4 +26021,23 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Deze code werkt niet. Controleer hem en probeer het opnieuw.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Continentaal kampioenschap onder 17';
+
+  @override
+  String get compWorldU17 => 'Wereldkampioenschap onder 17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continentaal O17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'WK O17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'De kampioenschappen van dit team beginnen met je volgende cyclus.';
 }

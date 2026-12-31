@@ -68,10 +68,7 @@ class YouthTeamPage extends ConsumerWidget {
     }
 
     final priority = pools.priority[team.teamId] ?? const <int>{};
-    final eligible = [
-      if (level == TeamLevel.u21) ...pools.split.u21,
-      ...pools.split.u19,
-    ];
+    final eligible = youthEligible(pools, level);
     final byId = {for (final p in eligible) p.id: p};
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.onSurfaceVariant,

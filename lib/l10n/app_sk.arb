@@ -5066,7 +5066,7 @@
   "youthTeamRunByCoach": "Tento tím vedie tréner zväzu",
   "youthCoachReadOnly": "Tento tím vedie tréner zväzu. Ak chcete meniť jeho taktiku a nomináciu, veďte ho sami.",
   "teamSeniorLabel": "A-tím",
-  "hubEventYouthSetupSub": "Zvoľte, kto povedie tímy U21 a U19",
+  "hubEventYouthSetupSub": "Zvoľte, kto povedie tímy U21, U19 a U17",
   "tourYouthBody": "Každý mládežnícky tím môže viesť tréner zväzu, alebo ho veďte sami. Zmeniť to môžete kedykoľvek.",
   "youthUseOwnTactic": "Vlastná taktika",
   "youthSetupFollow": "Sledovať výsledky mládeže",
@@ -6572,5 +6572,11 @@
   "onlineBackupHave": "Už profil mám",
   "onlineBackupRestore": "Obnoviť profil",
   "onlineBackupRestoreWhy": "Zadajte záložný kód zo starého telefónu. Profil potom bude fungovať iba v tomto telefóne.",
-  "onlineBackupWrong": "Tento kód neplatí. Skontrolujte ho a skúste to znova."
+  "onlineBackupWrong": "Tento kód neplatí. Skontrolujte ho a skúste to znova.",
+  "teamU17Label": "U-17",
+  "compYouthU17": "Kontinentálne majstrovstvá do 17 rokov",
+  "compWorldU17": "Majstrovstvá sveta do 17 rokov",
+  "scheduleYouthCompU17": "Kontinentálne U-17",
+  "scheduleYouthCompWorldU17": "MS U-17",
+  "youthStartsNextCycle": "Súťaže tohto tímu sa začnú vaším ďalším cyklom."
 }

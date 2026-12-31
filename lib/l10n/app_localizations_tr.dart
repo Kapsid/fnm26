@@ -20164,7 +20164,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'U21 ve U19 takımlarını kimin yöneteceğini seçin';
+      'U21, U19 ve U17 takımlarını kimin yöneteceğini seçin';
 
   @override
   String get tourYouthBody =>
@@ -25811,4 +25811,23 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Bu kod çalışmıyor. Kontrol edip yeniden deneyin.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kıta U-17 Şampiyonası';
+
+  @override
+  String get compWorldU17 => 'Dünya U-17 Şampiyonası';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kıta U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Dünya U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Bu takımın şampiyonaları bir sonraki döngünüzle başlar.';
 }

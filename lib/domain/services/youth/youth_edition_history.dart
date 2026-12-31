@@ -94,11 +94,11 @@ abstract final class YouthEditionHistory {
         myFinish: finishOf(
           mine,
           fs,
-          feeders: edition.kind == YouthCompKind.worldU20
+          feeders: edition.kind.feeder != null
               ? [
                   for (final list in byEdition.values)
                     if (list.isNotEmpty &&
-                        list.first.edition.kind == YouthCompKind.u19 &&
+                        list.first.edition.kind == edition.kind.feeder &&
                         list.first.edition.year == edition.year)
                       ...list,
                 ]
