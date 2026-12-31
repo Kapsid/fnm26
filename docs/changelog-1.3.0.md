@@ -28,6 +28,7 @@
 ## Úpravy
 
 - Nabídky práce po velmi dobrém cyklu jsou o něco skromnější.
+- **Slabé a střední země mohou dlouhodobě růst.** Lepší tým vychová lepší mladé v každé zemi mimo 50 nejlepších, pokud má akademii aspoň na 2. úrovni. Ročníky mladých se v každé kariéře liší. Rozehrané kariéry od dalšího ročníku.
 - Popis Neomezeného FNM uvádí multiplayer, kampaně i Klasické poháry.
 
 Hra pro jednoho hráče běží dál celá offline a bez účtu.
