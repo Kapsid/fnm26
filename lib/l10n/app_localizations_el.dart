@@ -9539,11 +9539,11 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις ή μικροσυναλλαγές. Αν σου αρέσει το παιχνίδι, σκέψου να αγοράσεις την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
+      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις. Αν σου αρέσει το παιχνίδι, σκέψου να αγοράσεις την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις ή μικροσυναλλαγές. Ευχαριστούμε που αγόρασες την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
+      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις. Ευχαριστούμε που αγόρασες την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25966,4 +25966,44 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Μόνο εγχώριο πρωτάθλημα: παίκτης συλλόγου του εξωτερικού δεν μπορεί να κληθεί. Αν γυρίσει, μπορεί να κληθεί ξανά.';
+
+  @override
+  String get onlineBackupTitle => 'Εφεδρικός κωδικός';
+
+  @override
+  String get onlineBackupNote => 'Μεταφέρει το προφίλ σας σε νέο τηλέφωνο';
+
+  @override
+  String get onlineBackupWhy =>
+      'Σημειώστε αυτόν τον κωδικό. Αν χάσετε το τηλέφωνο, θα πάρετε πίσω το ψευδώνυμο, τα δωμάτια και τα αποτελέσματά σας.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Μην τον δείξετε σε κανέναν. Όποιος έχει τον κωδικό μπορεί να πάρει το προφίλ σας.';
+
+  @override
+  String get onlineBackupCopy => 'Αντιγραφή κωδικού';
+
+  @override
+  String get onlineBackupCopied => 'Ο κωδικός αντιγράφηκε';
+
+  @override
+  String get onlineBackupNew => 'Δημιουργία νέου κωδικού';
+
+  @override
+  String get onlineBackupNewBody => 'Ο παλιός κωδικός θα πάψει να ισχύει.';
+
+  @override
+  String get onlineBackupHave => 'Έχω ήδη προφίλ';
+
+  @override
+  String get onlineBackupRestore => 'Επαναφορά προφίλ';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Πληκτρολογήστε τον εφεδρικό κωδικό από το παλιό σας τηλέφωνο. Μετά το προφίλ θα λειτουργεί μόνο σε αυτό το τηλέφωνο.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Αυτός ο κωδικός δεν ισχύει. Ελέγξτε τον και δοκιμάστε ξανά.';
 }

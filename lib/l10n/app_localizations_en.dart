@@ -9512,11 +9512,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.';
+      'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. Thank you for buying the full version. It is what keeps the updates coming.';
+      'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. Thank you for buying the full version. It is what keeps the updates coming.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25865,4 +25865,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.';
+
+  @override
+  String get onlineBackupTitle => 'Backup code';
+
+  @override
+  String get onlineBackupNote => 'Moves your profile to a new phone';
+
+  @override
+  String get onlineBackupWhy =>
+      'Write this code down. If you lose your phone, it brings back your nickname, rooms and records.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Do not show it to anyone. Whoever has the code can take your profile.';
+
+  @override
+  String get onlineBackupCopy => 'Copy code';
+
+  @override
+  String get onlineBackupCopied => 'Code copied';
+
+  @override
+  String get onlineBackupNew => 'Make a new code';
+
+  @override
+  String get onlineBackupNewBody => 'The old code will stop working.';
+
+  @override
+  String get onlineBackupHave => 'I already have a profile';
+
+  @override
+  String get onlineBackupRestore => 'Restore profile';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Enter the backup code from your old phone. The profile will then work only on this phone.';
+
+  @override
+  String get onlineBackupWrong =>
+      'This code does not work. Check it and try again.';
 }

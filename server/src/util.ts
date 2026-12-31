@@ -4,6 +4,12 @@ export interface Env {
   MIN_API: string;
   MAINTENANCE: string;
   TRUST_PURCHASES: string;
+  /** Tests only: other keys than the stores' own (see purchases.ts). */
+  APPLE_ROOT?: string;
+  PLAY_KEY?: string;
+  FCM_URL?: string;
+  /** A secret: the JSON key of Firebase's service account (see push.ts). */
+  FIREBASE_ACCOUNT?: string;
 }
 
 /** An answer that is not a success: [code] is what the game reads. */
@@ -88,6 +94,12 @@ export function randomInt(n: number): number {
   } while (buf[0]! >= limit);
   return buf[0]! % n;
 }
+
+// No letters or digits that are mistaken for each other.
+const ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export const randomCode = (length: number) =>
+  Array.from({ length }, () => ALPHABET[randomInt(ALPHABET.length)]).join("");
 
 export function shuffled<T>(items: readonly T[]): T[] {
   const out = [...items];

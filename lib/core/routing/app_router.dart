@@ -454,6 +454,8 @@ abstract final class Routes {
   static const onlineRecords = '/online-records';
   static const onlinePlayer = '/online-player';
   static const onlineBlocked = '/online-blocked';
+  static const onlineBackup = '/online-backup';
+  static const onlineRestore = '/online-restore';
   static const monthlyBoard = '/monthly-board';
   static const roomNew = '/room-new';
   static const room = '/room';
@@ -471,6 +473,8 @@ abstract final class Routes {
     onlineRecords,
     onlinePlayer,
     onlineBlocked,
+    onlineBackup,
+    onlineRestore,
     monthlyBoard,
     roomNew,
     room,

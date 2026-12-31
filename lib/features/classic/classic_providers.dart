@@ -17,6 +17,7 @@ import 'package:fnm/domain/services/classic/classic_history.dart';
 import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -441,6 +442,13 @@ class ClassicPlayService {
       squads: world.squads(run.year),
     );
   }
+
+  /// The match [f] of [t] as it is walked out for: the cup its two sides are
+  /// read from, and where the match is kept while it is on (here nowhere).
+  Future<({ClassicTournament view, MatchMemory? memory})> walkOut(
+    ClassicTournament t,
+    ClassicFixture f,
+  ) async => (view: t, memory: null);
 
   /// Files the manager's own match [f] as [played], then plays the world on
   /// to his next one (or, his run over, to the end) and saves.

@@ -9543,11 +9543,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager lo hace una sola persona y tendrá soporte a largo plazo. Nunca habrá anuncios ni microtransacciones. Si disfrutas del juego, considera comprar la versión completa. Es lo que hace posibles las actualizaciones.';
+      'Football Nations Manager lo hace una sola persona y tendrá soporte a largo plazo. Nunca habrá anuncios. Si disfrutas del juego, considera comprar la versión completa. Es lo que hace posibles las actualizaciones.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager lo hace una sola persona y tendrá soporte a largo plazo. Nunca habrá anuncios ni microtransacciones. Gracias por comprar la versión completa. Es lo que hace posibles las actualizaciones.';
+      'Football Nations Manager lo hace una sola persona y tendrá soporte a largo plazo. Nunca habrá anuncios. Gracias por comprar la versión completa. Es lo que hace posibles las actualizaciones.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25966,4 +25966,44 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Solo liga nacional: un jugador de un club extranjero no puede ser convocado. Si vuelve a casa, podrá serlo de nuevo.';
+
+  @override
+  String get onlineBackupTitle => 'Código de respaldo';
+
+  @override
+  String get onlineBackupNote => 'Lleva tu perfil a un teléfono nuevo';
+
+  @override
+  String get onlineBackupWhy =>
+      'Anota este código. Si pierdes el teléfono, recuperarás tu apodo, tus salas y tus balances.';
+
+  @override
+  String get onlineBackupSecret =>
+      'No se lo enseñes a nadie. Quien tenga el código puede quedarse con tu perfil.';
+
+  @override
+  String get onlineBackupCopy => 'Copiar código';
+
+  @override
+  String get onlineBackupCopied => 'Código copiado';
+
+  @override
+  String get onlineBackupNew => 'Crear un código nuevo';
+
+  @override
+  String get onlineBackupNewBody => 'El código anterior dejará de funcionar.';
+
+  @override
+  String get onlineBackupHave => 'Ya tengo un perfil';
+
+  @override
+  String get onlineBackupRestore => 'Recuperar perfil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Introduce el código de respaldo de tu teléfono anterior. Después, el perfil solo funcionará en este teléfono.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Este código no funciona. Revísalo e inténtalo de nuevo.';
 }

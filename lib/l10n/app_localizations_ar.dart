@@ -9717,11 +9717,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أو مشتريات صغيرة أبدًا. إن كنت تستمتع باللعبة، ففكّر في شراء النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
+      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أبدًا. إن كنت تستمتع باللعبة، ففكّر في شراء النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أو مشتريات صغيرة أبدًا. شكرًا لشرائك النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
+      'Football Nations Manager من صنع شخص واحد وسيستمر دعمها على المدى الطويل. لن تكون هناك إعلانات أبدًا. شكرًا لشرائك النسخة الكاملة. هذا ما يجعل التحديثات مستمرة.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -26159,4 +26159,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'الدوري المحلي فقط: لا يمكن استدعاء لاعب في نادٍ خارجي. إذا عاد إلى الوطن أصبح متاحًا من جديد.';
+
+  @override
+  String get onlineBackupTitle => 'رمز الاسترداد';
+
+  @override
+  String get onlineBackupNote => 'ينقل ملفك الشخصي إلى هاتف جديد';
+
+  @override
+  String get onlineBackupWhy =>
+      'اكتب هذا الرمز في مكان آمن. إذا فقدت هاتفك، فسيعيد إليك لقبك وغرفك وسجلاتك.';
+
+  @override
+  String get onlineBackupSecret =>
+      'لا تُظهره لأحد. من يملك الرمز يمكنه أخذ ملفك الشخصي.';
+
+  @override
+  String get onlineBackupCopy => 'نسخ الرمز';
+
+  @override
+  String get onlineBackupCopied => 'تم نسخ الرمز';
+
+  @override
+  String get onlineBackupNew => 'إنشاء رمز جديد';
+
+  @override
+  String get onlineBackupNewBody => 'سيتوقف الرمز القديم عن العمل.';
+
+  @override
+  String get onlineBackupHave => 'لديّ ملف شخصي بالفعل';
+
+  @override
+  String get onlineBackupRestore => 'استعادة الملف الشخصي';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'أدخل رمز الاسترداد من هاتفك القديم. بعد ذلك سيعمل الملف الشخصي على هذا الهاتف فقط.';
+
+  @override
+  String get onlineBackupWrong => 'هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى.';
 }

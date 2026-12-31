@@ -18,6 +18,10 @@ and `SupporterProducts` in
 | Manager | `com.fnm.fnm.supporter.pack.manager` | Non-consumable | €0.99 | GAFFER |
 | Press (from 1.3) | `com.fnm.fnm.supporter.pack.press` | Non-consumable | €0.99 | SPOKESPERSON |
 
+**Before releasing 1.3:** the Press Pack is unlocked for everyone until its
+product exists. Create the product in both stores, then set
+`kPressPackUnlocked` to `false` in `lib/core/config/testing_flags.dart`.
+
 Nothing else is sold. Do **not** create the supporter, themes or kits
 products.
 

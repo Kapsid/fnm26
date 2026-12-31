@@ -9480,11 +9480,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager görs av en enda person och kommer att få support långsiktigt. Det kommer aldrig att finnas reklam eller mikrotransaktioner. Om du gillar spelet, överväg att köpa hela versionen. Det är den som håller uppdateringarna igång.';
+      'Football Nations Manager görs av en enda person och kommer att få support långsiktigt. Det kommer aldrig att finnas reklam. Om du gillar spelet, överväg att köpa hela versionen. Det är den som håller uppdateringarna igång.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager görs av en enda person och kommer att få support långsiktigt. Det kommer aldrig att finnas reklam eller mikrotransaktioner. Tack för att du köpte hela versionen. Det är den som håller uppdateringarna igång.';
+      'Football Nations Manager görs av en enda person och kommer att få support långsiktigt. Det kommer aldrig att finnas reklam. Tack för att du köpte hela versionen. Det är den som håller uppdateringarna igång.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25813,4 +25813,44 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Bara inhemsk liga: en spelare i en utländsk klubb kan inte tas ut. Vänder han hem kan han tas ut igen.';
+
+  @override
+  String get onlineBackupTitle => 'Reservkod';
+
+  @override
+  String get onlineBackupNote => 'Flyttar din profil till en ny telefon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Skriv ner koden. Om du blir av med telefonen ger den tillbaka ditt smeknamn, dina rum och dina resultat.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Visa den inte för någon. Den som har koden kan ta över din profil.';
+
+  @override
+  String get onlineBackupCopy => 'Kopiera kod';
+
+  @override
+  String get onlineBackupCopied => 'Koden har kopierats';
+
+  @override
+  String get onlineBackupNew => 'Skapa en ny kod';
+
+  @override
+  String get onlineBackupNewBody => 'Den gamla koden slutar fungera.';
+
+  @override
+  String get onlineBackupHave => 'Jag har redan en profil';
+
+  @override
+  String get onlineBackupRestore => 'Återställ profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Ange reservkoden från din gamla telefon. Sedan fungerar profilen bara på den här telefonen.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Koden fungerar inte. Kontrollera den och försök igen.';
 }

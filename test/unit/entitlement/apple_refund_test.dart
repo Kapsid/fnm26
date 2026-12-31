@@ -244,6 +244,8 @@ void main() {
       final c = ProviderContainer(
         overrides: [
           supporterPackTestTogglesProvider.overrideWithValue(false),
+          // As sold: the temporary gift (kPressPackUnlocked) off.
+          pressPackUnlockedProvider.overrideWithValue(false),
           supporterServiceProvider.overrideWith(
             (ref) => SupporterService(
               ref,
