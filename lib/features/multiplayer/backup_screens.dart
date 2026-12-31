@@ -184,7 +184,7 @@ class _RestoreProfileScreenState extends ConsumerState<RestoreProfileScreen> {
           inputFormatters: [LengthLimitingTextInputFormatter(24)],
           style: AppTypography.titleMedium,
           decoration: InputDecoration(
-            hintText: 'XXXX XXXX XXXX XXXX',
+            hintText: List.filled(4, 'XXXX').join(' '),
             errorText: _error == null ? null : onlineErrorText(l, _error!),
             errorMaxLines: 3,
             border: const OutlineInputBorder(borderRadius: AppRadii.lgAll),
