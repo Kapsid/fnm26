@@ -360,6 +360,11 @@ class StoryDriver {
     /// default: the stories were found before it (its rollovers stamp it).
     bool balance3 = false,
 
+    /// The 1.3 climb rules (`GrowthEra.climbKind`) from the first intake.
+    /// Off by default: the stories were found before them (their next step
+    /// stamps the intakes still to come).
+    bool growth3 = false,
+
     /// North America's and Africa's championships twice a cycle
     /// (`ContinentalBiennial.kind`) from cycle 0. Off by default, as
     /// [euro28]: the stories were found on one edition a cycle, and every
@@ -420,6 +425,7 @@ class StoryDriver {
                   saCupLate: saCupLate,
                   difficulty2: difficulty2,
                   balance3: balance3,
+                  growth3: growth3,
                 ))
             .valueOrNull!;
     return StoryDriver(c, career.id);

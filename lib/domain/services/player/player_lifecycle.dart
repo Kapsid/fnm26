@@ -1159,8 +1159,13 @@ abstract final class PlayerLifecycle {
     Map<int, double> inputs = const {},
   }) {
     if (seeded.isEmpty) return const [];
+    // On the 1.3 rules each save brings up boys of its own.
+    final salt = GrowthEra.intakeSalt(intakeYear);
     final rng = SeededRng(
-      (nationId * 0x9E3779B1) ^ (intakeYear * 0x85EBCA77) ^ 0x2545F491,
+      (nationId * 0x9E3779B1) ^
+          (intakeYear * 0x85EBCA77) ^
+          0x2545F491 ^
+          (salt == 0 ? 0 : _mix(salt)),
     );
     final firsts = [for (final p in seeded) _firstName(p.name)];
     final lasts = [for (final p in seeded) _lastName(p.name)];
@@ -1366,12 +1371,24 @@ abstract final class PlayerLifecycle {
     if (top.isEmpty) return 1;
     final dayOne = top.fold<int>(0, (s, p) => s + p.overall) / top.length;
     final cycle = cycleOfIntake(intakeYear);
-    final from = GrowthEra.current!.from;
+    final era = GrowthEra.current!;
+    final climbing = GrowthEra.climbsAt(intakeYear);
+    final climbs =
+        climbing && !era.strongNations.contains(ranked.first.nationId);
+    // A nation the 1.2.1 rules never carried starts to climb with the 1.3
+    // ones, so its cycles count from there.
+    final from = climbs && dayOne >= GrowthEra.floorOverall
+        ? era.climbFrom!
+        : era.from;
+    final current = inputs[GrowthEra.currentKey(cycle)];
     return GrowthEra.anchorScale(
       dayOne,
       youthLevel: (inputs[GrowthEra.levelKey(cycle)] ?? 0).round(),
-      current: inputs[GrowthEra.currentKey(cycle)],
+      // A cycle opened before the upgrade has only the old snapshot.
+      current: climbing ? inputs[GrowthEra.coreKey(cycle)] ?? current : current,
       cyclesIn: cycle - cycleOfIntake(from) + 1,
+      climbs: climbs,
+      ceiling: climbing ? GrowthEra.climbCeiling : double.infinity,
     );
   }
 

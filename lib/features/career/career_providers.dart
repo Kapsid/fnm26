@@ -446,6 +446,12 @@ class CareerService {
     /// mark as every save's do.
     bool balance3 = true,
 
+    /// Whether its intakes follow the 1.3 climb rules from the start (see
+    /// `GrowthEra.climbKind`). Defaults to true. A test passes false to open
+    /// as a save from before them does; its next step or opening stamps the
+    /// mark for the intakes still to come, as every older save's.
+    bool growth3 = true,
+
     /// Whether its world includes the nations every career created from
     /// 1.0.9 on has (`DormantNations.forNewCareers`: Belarus). Defaults to
     /// [countsTowardSlots]: an ordinary career, whichever way it was started,
@@ -783,6 +789,11 @@ class CareerService {
     // first intake on (see GrowthEra). Not a career on a custom world: its
     // database's players are generated and grown exactly as before 1.2.1.
     if (pack == null) {
+      // And the 1.3 climb rules (see GrowthEra.climbKind), marked first: the
+      // era is read once, and must be read whole.
+      if (growth3) {
+        await comp.markDrawWatched(career.id, 0, GrowthEra.climbKind);
+      }
       await comp.markDrawWatched(career.id, 0, GrowthEra.kind);
     }
     // And its federation's buildings start where its football stands (new

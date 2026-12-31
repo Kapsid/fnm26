@@ -877,16 +877,7 @@ class DriftPlayerRepository implements PlayerRepository {
       return GrowthEra.active = known;
     }
     if (await _worldFor(careerId) != null) return GrowthEra.active = null;
-    final t = _db.drawsWatched;
-    final first = t.cycle.min();
-    final from =
-        await (_db.selectOnly(t)
-              ..addColumns([first])
-              ..where(
-                t.careerId.equals(careerId) & t.kind.equals(GrowthEra.kind),
-              ))
-            .map((r) => r.read(first))
-            .getSingle();
+    final from = await _firstMarked(careerId, GrowthEra.kind);
     if (from == null) return GrowthEra.active = null;
     final career = await (_db.select(
       _db.careers,
@@ -896,6 +887,7 @@ class DriftPlayerRepository implements PlayerRepository {
     final era = GrowthEraData(
       from: from,
       seed: career.rngSeed,
+      climbFrom: await _firstMarked(careerId, GrowthEra.climbKind),
       strongNations: {
         for (final n in rows)
           if (n.ranking > 0 && n.ranking <= GrowthEra.strongRank) n.id,
@@ -903,6 +895,17 @@ class DriftPlayerRepository implements PlayerRepository {
     );
     _growthEras[careerId] = era;
     return GrowthEra.active = era;
+  }
+
+  /// The lowest cycle [kind] is marked at in [careerId], or null.
+  Future<int?> _firstMarked(int careerId, String kind) {
+    final t = _db.drawsWatched;
+    final first = t.cycle.min();
+    return (_db.selectOnly(t)
+          ..addColumns([first])
+          ..where(t.careerId.equals(careerId) & t.kind.equals(kind)))
+        .map((r) => r.read(first))
+        .getSingle();
   }
 
   final Map<int, GrowthEraData> _growthEras = {};
@@ -916,21 +919,23 @@ class DriftPlayerRepository implements PlayerRepository {
 
   @override
   Future<void> settleClubsFrom(int careerId, int fromAging) async {
-    // The 1.2.1 growth rules from the first intake not yet drawn (see
-    // [GrowthEra]); a mark already there (a new career's, from 0) stays.
-    // Never on a custom world: its database stays as its editor made it.
+    // The 1.2.1 growth rules and the 1.3 climb rules from the first intake
+    // not yet drawn (see [GrowthEra]); a mark already there (a new career's,
+    // from 0) stays. Never on a custom world: its database stays as its
+    // editor made it.
     if (await _worldFor(careerId) == null &&
-        await _growthEraFor(careerId) == null) {
-      await _db
-          .into(_db.drawsWatched)
-          .insert(
-            DrawWatchedRow(
-              careerId: careerId,
-              cycle: fromAging,
-              kind: GrowthEra.kind,
-            ),
-            mode: InsertMode.insertOrIgnore,
-          );
+        (await _growthEraFor(careerId))?.climbFrom == null) {
+      for (final kind in const [GrowthEra.kind, GrowthEra.climbKind]) {
+        if (await _firstMarked(careerId, kind) != null) continue;
+        await _db
+            .into(_db.drawsWatched)
+            .insert(
+              DrawWatchedRow(careerId: careerId, cycle: fromAging, kind: kind),
+              mode: InsertMode.insertOrIgnore,
+            );
+      }
+      // The era kept without the climb rules is out of date now.
+      _growthEras.remove(careerId);
     }
     for (final (kind, known) in [
       (clubSettledKind, await _clubsSettledFrom(careerId)),
