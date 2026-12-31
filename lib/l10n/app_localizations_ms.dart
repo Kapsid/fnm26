@@ -9428,11 +9428,11 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager dibuat oleh seorang individu dan akan disokong untuk jangka panjang. Tidak akan ada iklan atau transaksi mikro. Jika anda menikmati permainan ini, sila pertimbangkan untuk membeli versi penuh. Itulah yang memastikan kemas kini terus datang.';
+      'Football Nations Manager dibuat oleh seorang individu dan akan disokong untuk jangka panjang. Tidak akan ada iklan. Jika anda menikmati permainan ini, sila pertimbangkan untuk membeli versi penuh. Itulah yang memastikan kemas kini terus datang.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager dibuat oleh seorang individu dan akan disokong untuk jangka panjang. Tidak akan ada iklan atau transaksi mikro. Terima kasih kerana membeli versi penuh. Itulah yang memastikan kemas kini terus datang.';
+      'Football Nations Manager dibuat oleh seorang individu dan akan disokong untuk jangka panjang. Tidak akan ada iklan. Terima kasih kerana membeli versi penuh. Itulah yang memastikan kemas kini terus datang.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25802,4 +25802,44 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Liga tempatan sahaja: pemain kelab luar negara tidak boleh dipanggil. Jika dia pulang, dia boleh dipanggil semula.';
+
+  @override
+  String get onlineBackupTitle => 'Kod sandaran';
+
+  @override
+  String get onlineBackupNote => 'Memindahkan profil anda ke telefon baharu';
+
+  @override
+  String get onlineBackupWhy =>
+      'Catat kod ini. Jika telefon anda hilang, kod ini mengembalikan nama panggilan, bilik dan rekod anda.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Jangan tunjukkan kepada sesiapa. Sesiapa yang ada kod ini boleh mengambil profil anda.';
+
+  @override
+  String get onlineBackupCopy => 'Salin kod';
+
+  @override
+  String get onlineBackupCopied => 'Kod disalin';
+
+  @override
+  String get onlineBackupNew => 'Buat kod baharu';
+
+  @override
+  String get onlineBackupNewBody => 'Kod lama tidak akan berfungsi lagi.';
+
+  @override
+  String get onlineBackupHave => 'Saya sudah ada profil';
+
+  @override
+  String get onlineBackupRestore => 'Pulihkan profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Masukkan kod sandaran daripada telefon lama anda. Selepas itu profil hanya berfungsi pada telefon ini.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Kod ini tidak berfungsi. Semak dan cuba lagi.';
 }

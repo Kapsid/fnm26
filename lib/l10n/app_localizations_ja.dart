@@ -9174,11 +9174,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告や課金アイテムを入れることは決してありません。ゲームを楽しんでいただけたら、ぜひフル版のご購入をご検討ください。それがアップデートを続ける力になります。';
+      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告を入れることは決してありません。ゲームを楽しんでいただけたら、ぜひフル版のご購入をご検討ください。それがアップデートを続ける力になります。';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告や課金アイテムを入れることは決してありません。フル版をご購入いただき、ありがとうございます。それがアップデートを続ける力になります。';
+      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告を入れることは決してありません。フル版をご購入いただき、ありがとうございます。それがアップデートを続ける力になります。';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -24942,4 +24942,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get callUpsHomeLeague => '国内リーグ限定：国外クラブの選手は招集できない。帰国すれば再び招集できる。';
+
+  @override
+  String get onlineBackupTitle => 'バックアップコード';
+
+  @override
+  String get onlineBackupNote => 'プロフィールを新しいスマホに移せます';
+
+  @override
+  String get onlineBackupWhy =>
+      'このコードを書き留めてください。スマホをなくしても、ニックネーム、ルーム、対戦成績を取り戻せます。';
+
+  @override
+  String get onlineBackupSecret => 'だれにも見せないでください。コードを知っている人はプロフィールを使えてしまいます。';
+
+  @override
+  String get onlineBackupCopy => 'コードをコピー';
+
+  @override
+  String get onlineBackupCopied => 'コードをコピーしました';
+
+  @override
+  String get onlineBackupNew => '新しいコードを作成';
+
+  @override
+  String get onlineBackupNewBody => '古いコードは使えなくなります。';
+
+  @override
+  String get onlineBackupHave => 'すでにプロフィールがあります';
+
+  @override
+  String get onlineBackupRestore => 'プロフィールを復元';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      '前のスマホのバックアップコードを入力してください。以後、プロフィールはこのスマホでのみ使えます。';
+
+  @override
+  String get onlineBackupWrong => 'このコードは使えません。確認してもう一度お試しください。';
 }

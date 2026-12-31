@@ -14668,16 +14668,16 @@ abstract class AppLocalizations {
   /// **'From the developer'**
   String get settingsFromDeveloperTitle;
 
-  /// Settings: the developer's note. No ads or microtransactions ever, please consider buying the full version.
+  /// Settings: the developer's note. No ads ever, please consider buying the full version.
   ///
   /// In en, this message translates to:
-  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.'**
+  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.'**
   String get settingsFromDeveloperBlurb;
 
-  /// Settings: the developer's note for a player who has bought the full version. No ads or microtransactions ever, thank you for buying.
+  /// Settings: the developer's note for a player who has bought the full version. No ads ever, thank you for buying.
   ///
   /// In en, this message translates to:
-  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. Thank you for buying the full version. It is what keeps the updates coming.'**
+  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. Thank you for buying the full version. It is what keeps the updates coming.'**
   String get settingsFromDeveloperThanksBlurb;
 
   /// Friendlies: why these opponents are suggested first, when the group is a qualifying campaign rather than a finals draw.
@@ -39632,6 +39632,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.'**
   String get callUpsHomeLeague;
+
+  /// Online profile: heading and menu line, the code that moves the profile to another phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup code'**
+  String get onlineBackupTitle;
+
+  /// Under backupTitle in the profile's menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves your profile to a new phone'**
+  String get onlineBackupNote;
+
+  /// On the backup code page.
+  ///
+  /// In en, this message translates to:
+  /// **'Write this code down. If you lose your phone, it brings back your nickname, rooms and records.'**
+  String get onlineBackupWhy;
+
+  /// On the backup code page, under the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not show it to anyone. Whoever has the code can take your profile.'**
+  String get onlineBackupSecret;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get onlineBackupCopy;
+
+  /// Short message after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get onlineBackupCopied;
+
+  /// Button, and heading of its confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get onlineBackupNew;
+
+  /// Confirmation before making a new backup code.
+  ///
+  /// In en, this message translates to:
+  /// **'The old code will stop working.'**
+  String get onlineBackupNewBody;
+
+  /// Line on the page where an online profile is made; leads to restoring one.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have a profile'**
+  String get onlineBackupHave;
+
+  /// Heading and button: bring an online profile back with its backup code.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore profile'**
+  String get onlineBackupRestore;
+
+  /// On the page for restoring a profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the backup code from your old phone. The profile will then work only on this phone.'**
+  String get onlineBackupRestoreWhy;
+
+  /// Error under the field for the backup code.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not work. Check it and try again.'**
+  String get onlineBackupWrong;
 }
 
 class _AppLocalizationsDelegate

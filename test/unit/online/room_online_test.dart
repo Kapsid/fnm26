@@ -228,6 +228,67 @@ void main() {
     expect((await game(d, id)).room.version, sent.room.version);
   }, skip: skip);
 
+  test('a match left half-way counts as it stood, and a profile comes back '
+      'by its code', () async {
+    final devices = [await device('Gone', 'CZE'), await device('Stay', 'SVK')];
+    final rooms = [for (final d in devices) d.read(roomServiceProvider)];
+    final made = await rooms[0].create(
+      name: 'Draft',
+      settings: const RoomSettings(
+        year: 2006,
+        size: 2,
+        limit: Duration.zero,
+        randomTeams: false,
+        expiry: TurnExpiry.assistant,
+      ),
+    );
+    final id = made.id;
+    await rooms[1].join(made.code);
+    final teams = world.edition(2006).teams;
+    for (final (i, r) in rooms.indexed) {
+      await r.pickTeam(id, teams[i].nationId);
+    }
+    for (final r in rooms) {
+      await r.setReady(id, ready: true);
+    }
+    await rooms[0].start(await look(devices[0], id));
+    final games = [for (final d in devices) await game(d, id)];
+    final i = games[0].myTurn ? 0 : 1;
+    final (g, r) = (games[i], rooms[i]);
+    final f = g.view.nextMatch!;
+    final played = g.view.play(f, salt: 77);
+    final out = await r.walkOut(g);
+    expect(out.memory.last, isNull);
+    out.memory.keep(
+      {'salt': 77, 'step': 3},
+      played: (result: played.result, knockout: null),
+    );
+    await Future<void>.delayed(const Duration(seconds: 1));
+    final back = await game(devices[i], id);
+    expect(back.begun, isTrue);
+    expect((await r.walkOut(back)).memory.last!['step'], 3);
+    await r.leave(id);
+    final seen = await game(devices[1 - i], id);
+    expect(seen.room.version, greaterThan(g.room.version));
+    final log = seen.room.log.first;
+    expect(log.match!['fixture'], f.id);
+    final home = f.home == g.nation;
+    expect(
+      log.match!['goalsFor'],
+      home ? played.result.homeScore : played.result.awayScore,
+    );
+
+    final d = devices[1 - i];
+    final code = await d.read(backupCodeProvider.future);
+    final was = (await d.read(onlineApiProvider.future)).identity!;
+    await d.read(onlineIdentityProvider.notifier).set(null);
+    await d.read(onlineProfileServiceProvider).restore(code);
+    final now = (await d.read(onlineApiProvider.future)).identity!;
+    expect(now.id, was.id);
+    expect(now.secret, isNot(was.secret));
+    expect((await d.read(onlineProfileProvider.future))!.unlimited, isTrue);
+  }, skip: skip);
+
   test('two managers play a match live, over real lines', () async {
     final devices = [await device('Home', 'CZE'), await device('Away', 'SVK')];
     final rooms = [for (final d in devices) d.read(roomServiceProvider)];

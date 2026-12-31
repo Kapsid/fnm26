@@ -9552,11 +9552,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia tai mikromaksuja ei tule koskaan. Jos pidät pelistä, harkitse täyden version ostamista. Se pitää päivitykset tulossa.';
+      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia ei tule koskaan. Jos pidät pelistä, harkitse täyden version ostamista. Se pitää päivitykset tulossa.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia tai mikromaksuja ei tule koskaan. Kiitos täyden version ostamisesta. Se pitää päivitykset tulossa.';
+      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia ei tule koskaan. Kiitos täyden version ostamisesta. Se pitää päivitykset tulossa.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25904,4 +25904,44 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Vain kotimaan liiga: ulkomaisen seuran pelaajaa ei voi kutsua. Jos hän palaa kotiin, hän on taas valittavissa.';
+
+  @override
+  String get onlineBackupTitle => 'Varakoodi';
+
+  @override
+  String get onlineBackupNote => 'Siirtää profiilisi uuteen puhelimeen';
+
+  @override
+  String get onlineBackupWhy =>
+      'Kirjoita koodi muistiin. Jos kadotat puhelimesi, sillä saat takaisin nimimerkkisi, huoneesi ja tilastosi.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Älä näytä sitä kenellekään. Koodin haltija voi ottaa profiilisi.';
+
+  @override
+  String get onlineBackupCopy => 'Kopioi koodi';
+
+  @override
+  String get onlineBackupCopied => 'Koodi kopioitu';
+
+  @override
+  String get onlineBackupNew => 'Luo uusi koodi';
+
+  @override
+  String get onlineBackupNewBody => 'Vanha koodi lakkaa toimimasta.';
+
+  @override
+  String get onlineBackupHave => 'Minulla on jo profiili';
+
+  @override
+  String get onlineBackupRestore => 'Palauta profiili';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Anna vanhan puhelimesi varakoodi. Sen jälkeen profiili toimii vain tässä puhelimessa.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Koodi ei toimi. Tarkista se ja yritä uudelleen.';
 }

@@ -11,6 +11,9 @@ import 'package:fnm/data/online/online_api.dart';
 import 'package:fnm/data/online/online_models.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/entitlement/store_proof.dart';
+import 'package:fnm/features/settings/settings_providers.dart'
+    show appLocalizationsProvider;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,10 +26,10 @@ final Provider<http.Client> onlineClientProvider = Provider((ref) {
   return client;
 });
 
-/// The store's proof that Unlimited was bought, for the server to check with
-/// the store. A token of its own for now: the server takes it only where it
-/// is told to trust purchases, which is never the real one.
-final Provider<String> purchaseTokenProvider = Provider((ref) => 'local');
+/// Reads the store's signed proof that Unlimited was bought, for the server
+/// to check.
+final Provider<Future<Map<String, String>?> Function()> purchaseProofProvider =
+    Provider((ref) => readPurchaseProof);
 
 /// Keeps the profile's key on this device.
 class OnlineIdentityNotifier extends AsyncNotifier<OnlineIdentity?> {
@@ -45,6 +48,7 @@ class OnlineIdentityNotifier extends AsyncNotifier<OnlineIdentity?> {
     final prefs = await SharedPreferences.getInstance();
     if (me == null) {
       await prefs.remove(prefsKey);
+      await prefs.remove(BackupCodeNotifier.prefsKey);
     } else {
       await prefs.setString(prefsKey, '${me.id}.${me.secret}');
     }
@@ -63,6 +67,39 @@ final FutureProvider<OnlineApi> onlineApiProvider = FutureProvider(
     identity: await ref.watch(onlineIdentityProvider.future),
   ),
 );
+
+/// This phone's address for notifications, once its owner allows them; null
+/// where there is none. That is everywhere for now: the address comes from
+/// Firebase, which the game is not connected to yet (docs/online.md).
+final Provider<Future<String?> Function()> pushTokenProvider = Provider(
+  (ref) =>
+      () async => null,
+);
+
+/// Has the server tell this phone of invitations and turns, in the words of
+/// the game's language. Once per start of the game, and again with a change
+/// of the language or the profile. News is no reason to fail anything.
+final FutureProvider<void> pushRegistrationProvider = FutureProvider((
+  ref,
+) async {
+  final l = ref.watch(appLocalizationsProvider);
+  final api = await ref.watch(onlineApiProvider.future);
+  if (api.identity == null) return;
+  final token = await ref.watch(pushTokenProvider)();
+  if (token == null) return;
+  try {
+    await api.post('device', {
+      'token': token,
+      // The server puts the name in.
+      'texts': {
+        'invite': l.onlineInvitedBy('{player}'),
+        'turn': l.onlineYourTurn,
+      },
+    });
+  } on OnlineException {
+    // The next start of the game tries again.
+  }
+});
 
 /// My profile, or null where none has been made on this device.
 ///
@@ -90,17 +127,48 @@ final AutoDisposeFutureProvider<OnlineProfile?> onlineProfileProvider =
         try {
           profile = {
             ...profile,
-            ...await api.post('unlimited', {
-              'store': 'apple',
-              'token': ref.read(purchaseTokenProvider),
-            }),
+            // Without a proof the server is asked all the same: the trial one
+            // takes builds that never saw a store.
+            ...await api.post(
+              'unlimited',
+              await ref.read(purchaseProofProvider)() ??
+                  const {'store': 'apple', 'token': 'none'},
+            ),
           };
         } on OnlineException catch (e) {
           if (e.isOutage) rethrow;
         }
       }
+      // Only who can be in a room has anything to be told.
+      if (profile['unlimited'] == true) ref.read(pushRegistrationProvider);
       return OnlineProfile.fromJson(profile);
     });
+
+/// My profile's backup code. Kept on the device once made, so that it stays
+/// the same each time it is looked at; the server knows only its hash.
+class BackupCodeNotifier extends AutoDisposeAsyncNotifier<String> {
+  static const String prefsKey = 'online_backup_code_v1';
+
+  @override
+  Future<String> build() async {
+    final api = await ref.watch(onlineApiProvider.future);
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(prefsKey) ?? await _make(api);
+  }
+
+  static Future<String> _make(OnlineApi api) async {
+    final code = (await api.post('code'))['code']! as String;
+    await (await SharedPreferences.getInstance()).setString(prefsKey, code);
+    return code;
+  }
+
+  /// Makes a new code; the old one stops working.
+  Future<void> renew() async =>
+      state = AsyncData(await _make(await ref.read(onlineApiProvider.future)));
+}
+
+final AutoDisposeAsyncNotifierProvider<BackupCodeNotifier, String>
+backupCodeProvider = AsyncNotifierProvider.autoDispose(BackupCodeNotifier.new);
 
 final AutoDisposeFutureProviderFamily<RivalProfile, String>
 rivalProfileProvider = FutureProvider.autoDispose.family(
@@ -179,6 +247,24 @@ class OnlineProfileService {
             ),
           );
     }
+    _ref.invalidate(onlineProfileProvider);
+  }
+
+  /// Brings the profile of a backup [code] to this device, off any other.
+  Future<void> restore(String code) async {
+    final j = await (await _api).post('restore', {'code': code});
+    await (await SharedPreferences.getInstance()).setString(
+      BackupCodeNotifier.prefsKey,
+      j['code']! as String,
+    );
+    await _ref
+        .read(onlineIdentityProvider.notifier)
+        .set(
+          OnlineIdentity(
+            id: j['id']! as String,
+            secret: j['secret']! as String,
+          ),
+        );
     _ref.invalidate(onlineProfileProvider);
   }
 

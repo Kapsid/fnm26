@@ -9229,11 +9229,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告或内购。如果你喜欢这款游戏，请考虑购买完整版。这是游戏持续更新的动力。';
+      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告。如果你喜欢这款游戏，请考虑购买完整版。这是游戏持续更新的动力。';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告或内购。感谢你购买完整版。这是游戏持续更新的动力。';
+      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告。感谢你购买完整版。这是游戏持续更新的动力。';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -24914,4 +24914,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get callUpsHomeLeague => '仅限国内联赛：不能征召国外俱乐部的球员。他若回国，即可再次征召。';
+
+  @override
+  String get onlineBackupTitle => '备份码';
+
+  @override
+  String get onlineBackupNote => '将你的资料转移到新手机';
+
+  @override
+  String get onlineBackupWhy => '请记下此代码。如果手机丢失，可用它找回你的昵称、房间和战绩。';
+
+  @override
+  String get onlineBackupSecret => '不要给任何人看。拿到代码的人可以取走你的资料。';
+
+  @override
+  String get onlineBackupCopy => '复制代码';
+
+  @override
+  String get onlineBackupCopied => '代码已复制';
+
+  @override
+  String get onlineBackupNew => '生成新代码';
+
+  @override
+  String get onlineBackupNewBody => '旧代码将失效。';
+
+  @override
+  String get onlineBackupHave => '我已有资料';
+
+  @override
+  String get onlineBackupRestore => '恢复资料';
+
+  @override
+  String get onlineBackupRestoreWhy => '请输入旧手机上的备份码。之后该资料只能在这部手机上使用。';
+
+  @override
+  String get onlineBackupWrong => '此代码无效。请检查后重试。';
 }

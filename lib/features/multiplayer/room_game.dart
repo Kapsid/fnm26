@@ -19,6 +19,7 @@ import 'package:fnm/domain/services/classic/classic_medals.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/online/room_cup.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
+import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/multiplayer/live_match.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/online_ui.dart';
@@ -93,6 +94,10 @@ class RoomGame {
   /// the next one is played on the cup as it comes back.
   bool spent = false;
 
+  /// Whether my match on this cup has kicked off, played on my own: it is
+  /// then played to its end, whatever happens to the app in between.
+  bool begun = false;
+
   int get nation => room.member(me)!.nation!;
   ClassicTournament get view => cup.viewOf(nation);
 
@@ -106,7 +111,9 @@ class RoomGame {
   /// and both of us are still here: it can be played live.
   RoomMember? get rival {
     final f = cup.next?.fixture;
-    if (f == null || unsent || spent || !f.involves(nation)) return null;
+    if (f == null || unsent || spent || begun || !f.involves(nation)) {
+      return null;
+    }
     final other = playerOf(f.home == nation ? f.away : f.home);
     return other == null || other.left ? null : other;
   }
@@ -133,6 +140,9 @@ class RoomService {
   Future<OnlineApi> get _api => _ref.read(onlineApiProvider.future);
 
   static String _pendingKey(String id) => 'room_turn_v1:$id';
+
+  /// The match I am in the middle of (see [_RoomMemory]).
+  static String _matchKey(String id) => 'room_match_v1:$id';
 
   Future<OnlineRoom> create({
     required String name,
@@ -178,7 +188,9 @@ class RoomService {
 
   Future<void> leave(String room) async {
     await (await _api).delete('rooms/$room');
-    await (await SharedPreferences.getInstance()).remove(_pendingKey(room));
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_pendingKey(room));
+    await prefs.remove(_matchKey(room));
     _ref.invalidate(roomsProvider);
   }
 
@@ -267,6 +279,7 @@ class RoomService {
       final game = _game(room, me, world, g['state']! as String, false);
       final next = game.cup.next;
       if (!room.expired || room.turn == me || next == null || guard >= 100) {
+        game.begun = _kept(prefs, game) != null;
         return game;
       }
       final cup = game.cup;
@@ -287,6 +300,96 @@ class RoomService {
       room = sent ?? OnlineRoom.fromJson(await api.get('rooms/$id'));
     }
   }
+
+  /// The match kept on this device, if it is [game]'s next one.
+  static JsonMap? _kept(SharedPreferences prefs, RoomGame game) {
+    final raw = prefs.getString(_matchKey(game.room.id));
+    if (raw == null || !game.myTurn) return null;
+    final j = (jsonDecode(raw) as Map).cast<String, Object?>();
+    return j['version'] == game.room.version &&
+            j['engine'] == kOnlineEngine &&
+            j['fixture'] == game.cup.next?.fixture.id
+        ? j
+        : null;
+  }
+
+  /// [game]'s cup with the set-ups it was walked out for with, and where
+  /// the match is kept. A match begun before is found again, with the
+  /// set-ups of its kick-off, whatever they have become since.
+  Future<({ClassicTournament view, MatchMemory memory})> walkOut(
+    RoomGame game,
+  ) async {
+    final kept = _kept(await SharedPreferences.getInstance(), game);
+    final view = game.view;
+    final start =
+        kept ??
+        {
+          'version': game.room.version,
+          'engine': kOnlineEngine,
+          'fixture': game.cup.next!.fixture.id,
+          'led': [game.nation, ...view.rivals.keys],
+          'lineups': {
+            for (final n in game.cup.nations)
+              '$n': game.cup.viewOf(n).run.lineup.toJson(),
+          },
+        };
+    return (
+      view: kept == null
+          ? view
+          : _copyOf(
+              game,
+              led: {...(kept['led']! as List).cast<int>()},
+              lineups: {
+                for (final MapEntry(:key, :value)
+                    in (kept['lineups']! as Map).entries)
+                  int.parse(key as String): ClassicLineup.fromJson(
+                    (value as Map).cast(),
+                  ),
+              },
+            ).viewOf(game.nation),
+      memory: _RoomMemory(this, game, start),
+    );
+  }
+
+  static RoomCup _copyOf(
+    RoomGame game, {
+    required Set<int> led,
+    Map<int, ClassicLineup> lineups = const {},
+  }) {
+    final year = game.room.settings.year;
+    return RoomCup.decode(
+      game.cup.encode(),
+      edition: game.world.edition(year),
+      squads: game.world.squads(year),
+      led: led,
+      lineups: lineups,
+    );
+  }
+
+  /// Leaves with the server how my match ends with nothing more decided in
+  /// it: what counts if my time runs out before I am back to finish it.
+  Future<void> _sendDraft(RoomGame game, ClassicPlayed played) async {
+    final cup = _copyOf(game, led: {game.nation, ...game.view.rivals.keys});
+    final f = cup.next!.fixture;
+    cup.finish(f, played);
+    _draft = (game.room.id, _turn(game.room, cup, f, game.nation));
+    if (_sendingDraft) return;
+    _sendingDraft = true;
+    try {
+      while (_draft != null) {
+        final (id, body) = _draft!;
+        _draft = null;
+        await (await _api).post('rooms/$id/draft', body);
+      }
+    } on OnlineException {
+      // Kept on the device all the same.
+    } finally {
+      _sendingDraft = false;
+    }
+  }
+
+  (String, JsonMap)? _draft;
+  bool _sendingDraft = false;
 
   static RoomGame _game(
     OnlineRoom room,
@@ -384,6 +487,7 @@ class RoomService {
         ),
       ),
     );
+    await prefs.remove(_matchKey(id));
     _ref
       ..invalidate(roomGameProvider(id))
       ..invalidate(roomProvider(id))
@@ -449,6 +553,51 @@ class RoomService {
 
 final Provider<RoomService> roomServiceProvider = Provider(RoomService.new);
 
+/// Keeps my match in a room on this device as I play it: a room's match is
+/// played once, and closing the game does not undo it.
+class _RoomMemory implements MatchMemory {
+  _RoomMemory(this._rooms, this._game, this._start);
+
+  final RoomService _rooms;
+  final RoomGame _game;
+
+  /// The match and the set-ups it kicked off with.
+  final JsonMap _start;
+  JsonMap? _next;
+  bool _writing = false;
+
+  @override
+  late final JsonMap? last = (_start['memo'] as Map?)?.cast();
+
+  @override
+  void keep(JsonMap memo, {MatchOutlook? played}) {
+    if (_game.spent) return;
+    _game.begun = true;
+    _next = {..._start, 'memo': memo};
+    if (!_writing) unawaited(_write());
+    if (played == null) return;
+    final knockout = played.knockout;
+    unawaited(
+      _rooms._sendDraft(_game, (
+        result: played.result,
+        shootout: knockout != null && knockout.wentToShootout ? knockout : null,
+      )),
+    );
+  }
+
+  /// Writes the last one of several kept in a row.
+  Future<void> _write() async {
+    _writing = true;
+    final prefs = await SharedPreferences.getInstance();
+    while (_next != null && !_game.spent) {
+      final text = jsonEncode(_next);
+      _next = null;
+      await prefs.setString(RoomService._matchKey(_game.room.id), text);
+    }
+    _writing = false;
+  }
+}
+
 /// The run the Classic Cup screens read, when it is a room's.
 class _RoomStore extends ClassicStore {
   const _RoomStore(super.ref, this._game);
@@ -482,6 +631,12 @@ class RoomPlay extends ClassicPlayService {
 
   @override
   Future<ClassicTournament> tournament(ClassicRun run) async => _game.view;
+
+  @override
+  Future<({ClassicTournament view, MatchMemory? memory})> walkOut(
+    ClassicTournament t,
+    ClassicFixture f,
+  ) => _rooms.walkOut(_game);
 
   @override
   Future<ClassicRecord?> finishMatch(

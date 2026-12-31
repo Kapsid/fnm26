@@ -9428,11 +9428,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés vagy mikrotranzakció. Ha élvezed a játékot, kérlek, fontold meg a teljes verzió megvásárlását. Ez tartja életben a frissítéseket.';
+      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés. Ha élvezed a játékot, kérlek, fontold meg a teljes verzió megvásárlását. Ez tartja életben a frissítéseket.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés vagy mikrotranzakció. Köszönöm, hogy megvetted a teljes verziót. Ez tartja életben a frissítéseket.';
+      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés. Köszönöm, hogy megvetted a teljes verziót. Ez tartja életben a frissítéseket.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -25768,4 +25768,44 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Csak hazai bajnokság: külföldi klub játékosa nem hívható meg. Ha hazatér, újra meghívható.';
+
+  @override
+  String get onlineBackupTitle => 'Biztonsági kód';
+
+  @override
+  String get onlineBackupNote => 'Új telefonra viszi át a profilodat';
+
+  @override
+  String get onlineBackupWhy =>
+      'Írd fel ezt a kódot. Ha elveszíted a telefonod, visszaadja a beceneved, a szobáidat és a mérlegeidet.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Ne mutasd meg senkinek. Akinek megvan a kód, elveheti a profilodat.';
+
+  @override
+  String get onlineBackupCopy => 'Kód másolása';
+
+  @override
+  String get onlineBackupCopied => 'Kód kimásolva';
+
+  @override
+  String get onlineBackupNew => 'Új kód készítése';
+
+  @override
+  String get onlineBackupNewBody => 'A régi kód többé nem fog működni.';
+
+  @override
+  String get onlineBackupHave => 'Már van profilom';
+
+  @override
+  String get onlineBackupRestore => 'Profil visszaállítása';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Írd be a régi telefonod biztonsági kódját. A profil ezután csak ezen a telefonon fog működni.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Ez a kód nem működik. Ellenőrizd, és próbáld újra.';
 }

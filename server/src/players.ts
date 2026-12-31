@@ -1,5 +1,5 @@
 import { checkFlag, checkNickname, nickKey } from "./names";
-import { ApiError, type Env, type Json, bad, oneOf, randomHex, sha256, str } from "./util";
+import { ApiError, type Env, type Json, bad, oneOf, randomCode, randomHex, sha256, str } from "./util";
 
 export interface Player {
   id: string;
@@ -63,6 +63,32 @@ export async function updateProfile(env: Env, me: Player, body: Json) {
     throw taken(e);
   }
   return { nickname, flag };
+}
+
+/**
+ * Gives [me] a new backup code, which ends the one before it. 16 letters and
+ * digits of 32 are 80 random bits: like the secret, kept as a plain hash.
+ */
+export async function backupCode(env: Env, me: Player) {
+  const code = randomCode(16);
+  await env.DB.prepare("UPDATE players SET code_hash = ? WHERE id = ?")
+    .bind(await sha256(code), me.id)
+    .run();
+  return { code };
+}
+
+/** Brings the profile of a backup code to this phone, off any other one. */
+export async function restore(env: Env, body: Json) {
+  const code = str(body, "code", 40).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const secret = randomHex(32);
+  const row = await env.DB.prepare(
+    "UPDATE players SET secret_hash = ? WHERE code_hash = ? RETURNING id",
+  )
+    .bind(await sha256(secret), await sha256(code))
+    .first<{ id: string }>();
+  if (!row) throw new ApiError(404, "wrong_code");
+  await env.DB.prepare("DELETE FROM devices WHERE player = ?").bind(row.id).run();
+  return { id: row.id, secret, code };
 }
 
 /** Whether a nickname can be had, by [me] too, who may keep their own. */
@@ -218,17 +244,4 @@ export async function report(env: Env, me: Player, body: Json) {
     "INSERT OR REPLACE INTO reports (reporter, target, nickname, reason, at) VALUES (?, ?, ?, ?, ?)",
   ).bind(me.id, target, player.nickname, reason, Date.now()).run();
   return {};
-}
-
-/**
- * Notes that [me] owns Unlimited. The store's own proof has to be checked
- * with Apple or Google, which needs the owner's store accounts: until that
- * is written nothing is taken on trust outside tests.
- */
-export async function claimUnlimited(env: Env, me: Player, body: Json) {
-  oneOf(body, "store", ["apple", "google"]);
-  str(body, "token", 20_000);
-  if (env.TRUST_PURCHASES !== "1") throw new ApiError(501, "purchases_unchecked");
-  await env.DB.prepare("UPDATE players SET unlimited = 1 WHERE id = ?").bind(me.id).run();
-  return { unlimited: true };
 }

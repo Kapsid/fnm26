@@ -9689,11 +9689,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama ni mikrotransakcija. Ako uživaš u igri, razmisli o kupnji pune verzije. Time se održavaju ažuriranja.';
+      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama. Ako uživaš u igri, razmisli o kupnji pune verzije. Time se održavaju ažuriranja.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama ni mikrotransakcija. Hvala ti na kupnji pune verzije. Time se održavaju ažuriranja.';
+      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama. Hvala ti na kupnji pune verzije. Time se održavaju ažuriranja.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -26174,4 +26174,44 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get callUpsHomeLeague =>
       'Samo domaća liga: igrač stranog kluba ne može biti pozvan. Vrati li se kući, opet može biti pozvan.';
+
+  @override
+  String get onlineBackupTitle => 'Sigurnosni kod';
+
+  @override
+  String get onlineBackupNote => 'Prenosi profil na novi telefon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Zapišite ovaj kod. Ako izgubite telefon, vratit će vam nadimak, sobe i omjere.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nikome ga ne pokazujte. Tko ima kod, može preuzeti vaš profil.';
+
+  @override
+  String get onlineBackupCopy => 'Kopiraj kod';
+
+  @override
+  String get onlineBackupCopied => 'Kod je kopiran';
+
+  @override
+  String get onlineBackupNew => 'Izradi novi kod';
+
+  @override
+  String get onlineBackupNewBody => 'Stari kod prestat će vrijediti.';
+
+  @override
+  String get onlineBackupHave => 'Već imam profil';
+
+  @override
+  String get onlineBackupRestore => 'Vrati profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Unesite sigurnosni kod sa starog telefona. Profil će nakon toga raditi samo na ovom telefonu.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Ovaj kod ne vrijedi. Provjerite ga i pokušajte ponovno.';
 }

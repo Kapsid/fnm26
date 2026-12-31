@@ -318,6 +318,22 @@ extension _MatchDuel on _MatchScreenState {
     throwIn: (style: u.throwInStyle, taker: u.throwInTaker),
   );
 
+  /// [r] as [_duelTactics] reads it back.
+  Map<String, Object?> _setUpJson(InMatchTacticsResult r) => ClassicLineup(
+    formation: r.formation,
+    xi: [for (final id in r.lineup) id ?? -1],
+    instructions: r.instructions,
+    fullBacks: r.fullBacks,
+    switches: r.switches,
+    roles: r.roles,
+    arrows: r.arrows,
+    penaltyTaker: r.takers.penalty,
+    cornerTaker: r.takers.corner,
+    freeKickTaker: r.takers.freeKick,
+    throwInStyle: r.throwIn.style,
+    throwInTaker: r.throwIn.taker,
+  ).toJson();
+
   /// What is said now counts from the next minute.
   int get _duelNextMinute => _minute + 1;
 
@@ -328,20 +344,7 @@ extension _MatchDuel on _MatchScreenState {
       _showTactics(r);
       _duelDraft['set'] = {
         'm': _duelNextMinute,
-        'set': ClassicLineup(
-          formation: r.formation,
-          xi: [for (final id in r.lineup) id ?? -1],
-          instructions: r.instructions,
-          fullBacks: r.fullBacks,
-          switches: r.switches,
-          roles: r.roles,
-          arrows: r.arrows,
-          penaltyTaker: r.takers.penalty,
-          cornerTaker: r.takers.corner,
-          freeKickTaker: r.takers.freeKick,
-          throwInStyle: r.throwIn.style,
-          throwInTaker: r.throwIn.taker,
-        ).toJson(),
+        'set': _setUpJson(r),
       };
     });
   }

@@ -35,6 +35,7 @@ import 'package:fnm/features/match/broadcast_look.dart'
     show BroadcastBugStyle, RetroFilterLevel;
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
+import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_screen.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
@@ -363,7 +364,9 @@ List<Override> classicMatchOverrides({
   required int sessionSpeed,
   String? occasion,
   int? editionYear,
+  MatchMemory? memory,
 }) => [
+  matchMemoryProvider.overrideWithValue(memory),
   // A European edition's banner (see [classicOccasionLabel]); the world's
   // fixtures name themselves.
   matchOccasionLabelProvider.overrideWithValue(occasion),
@@ -509,19 +512,25 @@ class _ClassicMatchHostState extends ConsumerState<ClassicMatchHost> {
       setState(() => _missing = true);
       return;
     }
+    final (:view, :memory) = await play.walkOut(t, f);
+    if (!mounted) return;
     final preview = classicMatchPreview(
-      t: t,
-      f: f,
-      nations: classicMatchNations(world, t, l),
+      t: view,
+      f: view.run.fixtures.firstWhere((x) => x.id == f.id),
+      nations: classicMatchNations(world, view, l),
     );
     setState(() {
       _overrides = classicMatchOverrides(
         preview: preview,
-        season: ClassicSeasonService(play: play, tournament: t, fixture: f),
+        season: ClassicSeasonService(play: play, tournament: view, fixture: f),
+        memory: memory,
         fullTimeRoute: ref
             .read(classicHostProvider)
             .to(Routes.classicRun, widget.year),
-        salt: ref.read(classicMatchSaltProvider),
+        salt: switch (memory?.last?['salt']) {
+          final int salt => () => salt,
+          _ => ref.read(classicMatchSaltProvider),
+        },
         sessionSpeed: ref.read(matchSpeedProvider),
         occasion: classicOccasionLabel(l, t.edition, f),
         editionYear: t.edition.year,
