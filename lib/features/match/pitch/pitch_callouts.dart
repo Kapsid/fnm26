@@ -92,7 +92,7 @@ abstract final class PitchCallouts {
     ];
     final secondYellows = {
       for (final e in script.result.events)
-        if (e.type == MatchEventType.redCard && e.secondYellow) e.playerId,
+        if (e.secondYellow) e.playerId,
     };
     for (final w in script.windows) {
       final handball = w.moments.any((m) => m is FoulMoment && m.handball);

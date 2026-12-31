@@ -92,6 +92,7 @@ Map<String, double?> measureCell(
           inj++;
         case MatchEventType.substitution:
         case MatchEventType.disallowedGoal:
+        case MatchEventType.cancelledCard:
           break;
       }
     }

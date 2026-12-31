@@ -16751,6 +16751,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchVarRedToYellow => '레드카드 취소: 옐로카드';
 
   @override
+  String get pitchVarRedCancelled => '두 번째 옐로카드 취소';
+
+  @override
   String get pitchVarYellowToRed => '레드카드로 변경';
 
   @override
@@ -16795,6 +16798,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '주심이 모니터를 보고 레드카드로 바꿉니다!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      '주심이 모니터를 보고 두 번째 옐로카드를 취소합니다. 퇴장은 없습니다!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player 선수가 살았습니다! 두 번째 옐로카드가 취소되어 계속 뜁니다.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25024,11 +25036,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onlineBackupTitle => '백업 코드';
 
   @override
-  String get onlineBackupNote => '프로필을 새 휴대폰으로 옮깁니다';
+  String get onlineBackupNote => '프로필을 새 기기로 옮깁니다';
 
   @override
   String get onlineBackupWhy =>
-      '이 코드를 적어 두세요. 휴대폰을 잃어버려도 닉네임, 방, 전적을 되찾을 수 있습니다.';
+      '이 코드를 적어 두세요. 기기를 잃어버려도 닉네임, 방, 전적을 되찾을 수 있습니다.';
 
   @override
   String get onlineBackupSecret =>
@@ -25054,7 +25066,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      '이전 휴대폰의 백업 코드를 입력하세요. 이후 프로필은 이 휴대폰에서만 작동합니다.';
+      '이전 기기의 백업 코드를 입력하세요. 이후 프로필은 이 기기에서만 작동합니다.';
 
   @override
   String get onlineBackupWrong => '사용할 수 없는 코드입니다. 확인하고 다시 시도하세요.';

@@ -17434,6 +17434,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchVarRedToYellow => 'Ακυρώθηκε η κόκκινη: κίτρινη';
 
   @override
+  String get pitchVarRedCancelled => 'Ακυρώθηκε η δεύτερη κίτρινη';
+
+  @override
   String get pitchVarYellowToRed => 'Η κίτρινη έγινε κόκκινη';
 
   @override
@@ -17484,6 +17487,15 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Ο διαιτητής πηγαίνει στην οθόνη και κάνει την κίτρινη κόκκινη!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Ο διαιτητής πηγαίνει στην οθόνη και ακυρώνει τη δεύτερη κίτρινη. Δεν υπάρχει κόκκινη!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Ανακούφιση για τον $player! Η δεύτερη κίτρινη ακυρώνεται και συνεχίζει.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25974,11 +25986,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get onlineBackupTitle => 'Εφεδρικός κωδικός';
 
   @override
-  String get onlineBackupNote => 'Μεταφέρει το προφίλ σας σε νέο τηλέφωνο';
+  String get onlineBackupNote => 'Μεταφέρει το προφίλ σας σε νέα συσκευή';
 
   @override
   String get onlineBackupWhy =>
-      'Σημειώστε αυτόν τον κωδικό. Αν χάσετε το τηλέφωνο, θα πάρετε πίσω το ψευδώνυμο, τα δωμάτια και τα αποτελέσματά σας.';
+      'Σημειώστε αυτόν τον κωδικό. Αν χάσετε τη συσκευή, θα πάρετε πίσω το ψευδώνυμο, τα δωμάτια και τα αποτελέσματά σας.';
 
   @override
   String get onlineBackupSecret =>
@@ -26004,7 +26016,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Πληκτρολογήστε τον εφεδρικό κωδικό από το παλιό σας τηλέφωνο. Μετά το προφίλ θα λειτουργεί μόνο σε αυτό το τηλέφωνο.';
+      'Πληκτρολογήστε τον εφεδρικό κωδικό από την παλιά σας συσκευή. Μετά το προφίλ θα λειτουργεί μόνο σε αυτή τη συσκευή.';
 
   @override
   String get onlineBackupWrong =>

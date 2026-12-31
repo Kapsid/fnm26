@@ -17639,6 +17639,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchVarRedToYellow => 'إلغاء الحمراء: صفراء';
 
   @override
+  String get pitchVarRedCancelled => 'إلغاء الصفراء الثانية';
+
+  @override
   String get pitchVarYellowToRed => 'تحويل إلى بطاقة حمراء';
 
   @override
@@ -17688,6 +17691,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'الحكم يتوجه إلى الشاشة ويحوّل الصفراء إلى حمراء!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'الحكم يتوجه إلى الشاشة ويلغي الصفراء الثانية. لا بطاقة حمراء!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'نجاة لـ⁨$player⁩! أُلغيت الصفراء الثانية ويواصل اللعب.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26167,11 +26179,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onlineBackupTitle => 'رمز الاسترداد';
 
   @override
-  String get onlineBackupNote => 'ينقل ملفك الشخصي إلى هاتف جديد';
+  String get onlineBackupNote => 'ينقل ملفك الشخصي إلى جهاز جديد';
 
   @override
   String get onlineBackupWhy =>
-      'اكتب هذا الرمز في مكان آمن. إذا فقدت هاتفك، فسيعيد إليك لقبك وغرفك وسجلاتك.';
+      'اكتب هذا الرمز في مكان آمن. إذا فقدت هذا الجهاز، فسيعيد إليك لقبك وغرفك وسجلاتك.';
 
   @override
   String get onlineBackupSecret =>
@@ -26197,7 +26209,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'أدخل رمز الاسترداد من هاتفك القديم. بعد ذلك سيعمل الملف الشخصي على هذا الهاتف فقط.';
+      'أدخل رمز الاسترداد من جهازك القديم. بعد ذلك سيعمل الملف الشخصي على هذا الجهاز فقط.';
 
   @override
   String get onlineBackupWrong => 'هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى.';

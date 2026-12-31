@@ -8,6 +8,7 @@ import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/domain/services/match/pitch/referee_card.dart';
+import 'package:fnm/features/match/pitch/card_marks.dart';
 import 'package:fnm/features/match/pitch/pitch_playback.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
 
@@ -77,11 +78,19 @@ final List<(int, PitchScript)> _onside = () {
 
 /// Lab matches with a card the video referee checks, staged.
 final List<(int, PitchScript)> _cardChecked = () {
+  // Three of each call.
   final out = <(int, PitchScript)>[];
-  for (var seed = 0; seed < 4000 && out.length < 6; seed++) {
+  final count = <VarReview, int>{};
+  for (var seed = 0; seed < 4000 && out.length < 12; seed++) {
     final m = labMatch(seed);
-    final ev = m.result.events;
-    if (!ev.any((e) => !(e.varReview?.onGoal ?? true))) continue;
+    final calls = [
+      for (final e in m.result.events)
+        if (e.varReview case final v? when !v.onGoal) v,
+    ];
+    if (!calls.any((v) => (count[v] ?? 0) < 3)) continue;
+    for (final v in calls) {
+      count.update(v, (n) => n + 1, ifAbsent: () => 1);
+    }
     out.add((seed, labScript(m, PitchSpeed.values[seed % 4], seed: seed)));
   }
   return out;
@@ -377,16 +386,24 @@ void main() {
         expect(e.varReview, v.review, reason: why);
         expect(
           e.type,
-          v.review.redFinal
+          v.review == VarReview.redCancelled
+              ? MatchEventType.cancelledCard
+              : v.review.redFinal
               ? MatchEventType.redCard
               : MatchEventType.yellowCard,
           reason: why,
         );
-        expect(e.secondYellow, isFalse, reason: why);
+        if (v.review == VarReview.redToYellow ||
+            v.review == VarReview.yellowToRed) {
+          expect(e.secondYellow, isFalse, reason: why);
+        }
         final show = o.cards.firstWhere((c) => c.cardAt == v.goalAt);
         expect(show.reviewAt, v.decisionAt, reason: why);
         final first = v.review.redFirst ? RefereeCard.red : RefereeCard.yellow;
-        final last = v.review.redFinal ? RefereeCard.red : RefereeCard.yellow;
+        final last = switch (v.review) {
+          VarReview.redCancelled => null,
+          final r => r.redFinal ? RefereeCard.red : RefereeCard.yellow,
+        };
         // The first card up...
         final a = o.frameAt(v.goalAt + RefereeCardShow.lift);
         if (show.until > v.goalAt + RefereeCardShow.lift) {
@@ -401,7 +418,19 @@ void main() {
         }
         // ...and the card it ends on.
         final z = v.decisionAt + RefereeCardShow.lift;
-        if (show.until > z) expect(o.frameAt(z).card, last, reason: why);
+        if (show.until > z) {
+          expect(o.frameAt(z).card, last, reason: why);
+          if (last == null) {
+            expect(o.frameAt(z).signal, RefereeSignal.armUp, reason: why);
+          }
+        }
+        // His mark never tells the call while the check runs.
+        final marks = PitchBookings.of(s);
+        expect(
+          marks.markAt(e.playerId, mid),
+          marks.markAt(e.playerId, v.goalAt - 0.1),
+          reason: why,
+        );
         // Shown in the Timeline (and on the bar's red marks) once the call
         // is made, whichever way it goes: a red upheld counted through the
         // check while one taken back was not gave the call away.
@@ -417,6 +446,10 @@ void main() {
           VarReview.redToYellow => (
             [_l.pitchComVarRedCheck1, _l.pitchComVarRedCheck2(p)],
             [_l.pitchComVarRedToYellow1, _l.pitchComVarRedToYellow2(p)],
+          ),
+          VarReview.redCancelled => (
+            [_l.pitchComVarRedCheck1, _l.pitchComVarRedCheck2(p)],
+            [_l.pitchComVarRedCancelled1, _l.pitchComVarRedCancelled2(p)],
           ),
           _ => (
             [_l.pitchComVarYellowCheck1, _l.pitchComVarYellowCheck2(p)],
@@ -439,6 +472,7 @@ void main() {
         }
       }
     }
+    expect(seen, containsAll(VarReview.values.where((r) => !r.onGoal)));
     // ignore: avoid_print
     print('card checks staged: ${_cardChecked.length} matches, $seen');
   });

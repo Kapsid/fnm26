@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/bidi.dart';
@@ -506,7 +507,11 @@ class _Stage extends ConsumerWidget {
             builder: (context, box) => SizedBox(
               height: math.min(
                 box.maxWidth * PressScene.grid.height / PressScene.grid.width,
-                tablet ? 300 : 230,
+                AppLook.desktop
+                    ? 320
+                    : tablet
+                    ? 300
+                    : 230,
               ),
               child: PressScene(
                 backdrop: backdrop,

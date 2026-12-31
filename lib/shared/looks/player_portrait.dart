@@ -9,6 +9,7 @@ library;
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
@@ -48,6 +49,10 @@ class PlayerPosTile extends StatelessWidget {
   /// The width that fits a row of a tablet's table (`DataGrid.rowHeight`).
   static const double gridWidth = 27;
 
+  /// The table column of a [gridWidth] tile. On a computer the position
+  /// stands beside the face, for its rows are lower.
+  static double get columnWidth => AppLook.desktop ? 58 : 48;
+
   /// The width in the match's line-ups, where eleven rows share a screen.
   static const double lineupWidth = 32;
 
@@ -60,6 +65,8 @@ class PlayerPosTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A computer's table has lower rows: the position beside the face.
+    if (AppLook.desktop && width == gridWidth) return _beside();
     final face = width * 0.86;
     final strip = width < 34 ? 10.0 : 13.0;
     final radius = AppRadii.circular(width * 0.2);
@@ -105,6 +112,42 @@ class PlayerPosTile extends StatelessWidget {
       ),
     );
   }
+
+  Widget _beside() => Container(
+    foregroundDecoration: emphasized
+        ? BoxDecoration(border: Border.all(color: AppColors.primary, width: 2))
+        : null,
+    child: Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 20,
+          height: 24,
+          alignment: Alignment.center,
+          color: AppColors.primaryFixed,
+          child: Text(
+            player.position.label,
+            maxLines: 1,
+            softWrap: false,
+            textScaler: TextScaler.noScaling,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onPrimaryFixed,
+              fontSize: 10,
+              height: 1,
+              letterSpacing: 0,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+        ClipRect(
+          child: CustomPaint(
+            size: const Size.square(24),
+            painter: _PortraitPainter.of(player),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 class _PortraitPainter extends CustomPainter {

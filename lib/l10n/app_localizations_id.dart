@@ -17242,6 +17242,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchVarRedToYellow => 'Kartu merah dibatalkan: kuning';
 
   @override
+  String get pitchVarRedCancelled => 'Kartu kuning kedua dibatalkan';
+
+  @override
   String get pitchVarYellowToRed => 'Kuning diganti merah';
 
   @override
@@ -17291,6 +17294,15 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Wasit melihat layar dan mengubahnya menjadi kartu merah!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Wasit melihat layar dan membatalkan kartu kuning kedua. Tidak ada kartu merah!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Lega untuk $player! Kartu kuning kedua dibatalkan dan ia terus bermain.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25728,11 +25740,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get onlineBackupTitle => 'Kode cadangan';
 
   @override
-  String get onlineBackupNote => 'Memindahkan profil Anda ke ponsel baru';
+  String get onlineBackupNote => 'Memindahkan profil Anda ke perangkat baru';
 
   @override
   String get onlineBackupWhy =>
-      'Catat kode ini. Jika ponsel Anda hilang, kode ini mengembalikan nama panggilan, ruang, dan rekor Anda.';
+      'Catat kode ini. Jika perangkat Anda hilang, kode ini mengembalikan nama panggilan, ruang, dan rekor Anda.';
 
   @override
   String get onlineBackupSecret =>
@@ -25758,7 +25770,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Masukkan kode cadangan dari ponsel lama Anda. Setelah itu profil hanya berfungsi di ponsel ini.';
+      'Masukkan kode cadangan dari perangkat lama Anda. Setelah itu profil hanya berfungsi di perangkat ini.';
 
   @override
   String get onlineBackupWrong =>

@@ -17423,6 +17423,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rood ingetrokken: geel';
 
   @override
+  String get pitchVarRedCancelled => 'Tweede geel ingetrokken';
+
+  @override
   String get pitchVarYellowToRed => 'Geel wordt rood';
 
   @override
@@ -17473,6 +17476,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'De scheidsrechter gaat naar het scherm en maakt er alsnog rood van!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'De scheidsrechter gaat naar het scherm en trekt de tweede gele kaart in. Geen rood!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Geluk voor $player! De tweede gele kaart vervalt en hij speelt door.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25953,11 +25965,11 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onlineBackupTitle => 'Back-upcode';
 
   @override
-  String get onlineBackupNote => 'Zet je profiel op een nieuwe telefoon';
+  String get onlineBackupNote => 'Zet je profiel op een nieuw apparaat';
 
   @override
   String get onlineBackupWhy =>
-      'Schrijf deze code op. Als je je telefoon kwijtraakt, krijg je er je bijnaam, kamers en resultaten mee terug.';
+      'Schrijf deze code op. Als je je apparaat kwijtraakt, krijg je er je bijnaam, kamers en resultaten mee terug.';
 
   @override
   String get onlineBackupSecret =>
@@ -25983,7 +25995,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Voer de back-upcode van je oude telefoon in. Het profiel werkt daarna alleen nog op deze telefoon.';
+      'Voer de back-upcode van je oude apparaat in. Het profiel werkt daarna alleen nog op dit apparaat.';
 
   @override
   String get onlineBackupWrong =>

@@ -17287,6 +17287,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pitchVarRedToYellow => 'Piros visszavonva: sárga';
 
   @override
+  String get pitchVarRedCancelled => 'Második sárga visszavonva';
+
+  @override
   String get pitchVarYellowToRed => 'Sárga helyett piros lap';
 
   @override
@@ -17336,6 +17339,15 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'A játékvezető megnézi a képernyőt, és pirosra módosítja a sárgát!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'A játékvezető megnézi a képernyőt, és visszavonja a második sárgát. Nincs piros!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Megúszta, $player! A második sárgát visszavonták, játszhat tovább.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25773,11 +25785,11 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onlineBackupTitle => 'Biztonsági kód';
 
   @override
-  String get onlineBackupNote => 'Új telefonra viszi át a profilodat';
+  String get onlineBackupNote => 'Új eszközre viszi át a profilodat';
 
   @override
   String get onlineBackupWhy =>
-      'Írd fel ezt a kódot. Ha elveszíted a telefonod, visszaadja a beceneved, a szobáidat és a mérlegeidet.';
+      'Írd fel ezt a kódot. Ha elveszíted az eszközöd, visszaadja a beceneved, a szobáidat és a mérlegeidet.';
 
   @override
   String get onlineBackupSecret =>
@@ -25803,7 +25815,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Írd be a régi telefonod biztonsági kódját. A profil ezután csak ezen a telefonon fog működni.';
+      'Írd be a régi eszközöd biztonsági kódját. A profil ezután csak ezen az eszközön fog működni.';
 
   @override
   String get onlineBackupWrong =>

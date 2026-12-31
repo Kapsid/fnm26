@@ -26748,6 +26748,10 @@
   "@pitchVarRedToYellow": {
     "description": "Pitch view broadcast caption: after the video referee's check the red card is taken back and the player gets a yellow card instead."
   },
+  "pitchVarRedCancelled": "Second yellow cancelled",
+  "@pitchVarRedCancelled": {
+    "description": "Pitch view broadcast caption, also beside a man's name in the match Timeline: after the video referee's check a second yellow card, and the red it brought, is taken back; no card is shown. Keep it short."
+  },
   "pitchVarYellowToRed": "Upgraded to red card",
   "@pitchVarYellowToRed": {
     "description": "Pitch view broadcast caption: after the video referee's check the yellow card is upgraded to a straight red card."
@@ -26820,6 +26824,19 @@
   "pitchComVarYellowToRed1": "The referee goes to the screen and upgrades it to a red card!",
   "@pitchComVarYellowToRed1": {
     "description": "Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. Variant 1 of 2."
+  },
+  "pitchComVarRedCancelled1": "The referee goes to the screen and takes the second yellow back. No red card!",
+  "@pitchComVarRedCancelled1": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. Variant 1 of 2."
+  },
+  "pitchComVarRedCancelled2": "Reprieve for {player}! The second yellow is cancelled and he plays on.",
+  "@pitchComVarRedCancelled2": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. {player} is the man who stays on. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
   },
   "pitchComVarYellowToRed2": "VAR steps in and {player} is sent off: the yellow becomes red.",
   "@pitchComVarYellowToRed2": {
@@ -39817,11 +39834,11 @@
   "@onlineBackupTitle": {
     "description": "Online profile: heading and menu line, the code that moves the profile to another phone."
   },
-  "onlineBackupNote": "Moves your profile to a new phone",
+  "onlineBackupNote": "Moves your profile to a new device",
   "@onlineBackupNote": {
     "description": "Under backupTitle in the profile's menu."
   },
-  "onlineBackupWhy": "Write this code down. If you lose your phone, it brings back your nickname, rooms and records.",
+  "onlineBackupWhy": "Write this code down. If you lose your device, it brings back your nickname, rooms and records.",
   "@onlineBackupWhy": {
     "description": "On the backup code page."
   },
@@ -39853,7 +39870,7 @@
   "@onlineBackupRestore": {
     "description": "Heading and button: bring an online profile back with its backup code."
   },
-  "onlineBackupRestoreWhy": "Enter the backup code from your old phone. The profile will then work only on this phone.",
+  "onlineBackupRestoreWhy": "Enter the backup code from your old device. The profile will then work only on this device.",
   "@onlineBackupRestoreWhy": {
     "description": "On the page for restoring a profile."
   },

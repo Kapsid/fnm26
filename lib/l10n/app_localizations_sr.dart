@@ -17689,6 +17689,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get pitchVarRedToYellow => 'Црвени поништен: жути';
 
   @override
+  String get pitchVarRedCancelled => 'Други жути поништен';
+
+  @override
   String get pitchVarYellowToRed => 'Жути претворен у црвени';
 
   @override
@@ -17737,6 +17740,15 @@ class AppLocalizationsSr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Судија одлази до монитора и жути претвара у црвени!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Судија одлази до монитора и поништава други жути. Нема црвеног!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Олакшање за $player! Други жути је поништен и игра даље.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26198,11 +26210,11 @@ class AppLocalizationsSr extends AppLocalizations {
   String get onlineBackupTitle => 'Резервни код';
 
   @override
-  String get onlineBackupNote => 'Преноси профил на нови телефон';
+  String get onlineBackupNote => 'Преноси профил на нови уређај';
 
   @override
   String get onlineBackupWhy =>
-      'Запишите овај код. Ако изгубите телефон, вратиће вам надимак, собе и билансе.';
+      'Запишите овај код. Ако изгубите уређај, вратиће вам надимак, собе и билансе.';
 
   @override
   String get onlineBackupSecret =>
@@ -26228,7 +26240,7 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Унесите резервни код са старог телефона. Профил ће после тога радити само на овом телефону.';
+      'Унесите резервни код са старог уређаја. Профил ће после тога радити само на овом уређају.';
 
   @override
   String get onlineBackupWrong =>

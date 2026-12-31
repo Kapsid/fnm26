@@ -17477,6 +17477,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rot zurückgenommen: Gelb';
 
   @override
+  String get pitchVarRedCancelled => 'Zweite Gelbe zurückgenommen';
+
+  @override
   String get pitchVarYellowToRed => 'Rot statt Gelb';
 
   @override
@@ -17526,6 +17529,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Der Schiedsrichter geht an den Bildschirm und zeigt nun Rot!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Der Schiedsrichter geht an den Bildschirm und nimmt die zweite Gelbe zurück. Kein Platzverweis!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Glück für $player! Die zweite Gelbe zählt nicht, er spielt weiter.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26013,11 +26025,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onlineBackupTitle => 'Sicherungscode';
 
   @override
-  String get onlineBackupNote => 'Bringt Ihr Profil auf ein neues Handy';
+  String get onlineBackupNote => 'Bringt Ihr Profil auf ein neues Gerät';
 
   @override
   String get onlineBackupWhy =>
-      'Notieren Sie diesen Code. Wenn Sie Ihr Handy verlieren, bringt er Spitznamen, Räume und Bilanzen zurück.';
+      'Notieren Sie diesen Code. Wenn Sie Ihr Gerät verlieren, bringt er Spitznamen, Räume und Bilanzen zurück.';
 
   @override
   String get onlineBackupSecret =>
@@ -26043,7 +26055,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Geben Sie den Sicherungscode von Ihrem alten Handy ein. Das Profil funktioniert danach nur noch auf diesem Handy.';
+      'Geben Sie den Sicherungscode von Ihrem alten Gerät ein. Das Profil funktioniert danach nur noch auf diesem Gerät.';
 
   @override
   String get onlineBackupWrong =>

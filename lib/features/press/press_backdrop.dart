@@ -6,6 +6,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/features/press/press_ticker.dart' show PressMicrophone;
 import 'package:fnm/features/studio/manager_look_widgets.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
@@ -56,9 +57,9 @@ class PressScene extends StatelessWidget {
   const PressScene({
     required this.backdrop,
     this.look,
-    this.primary = AppColors.ySilver,
-    this.secondary = AppColors.surfaceContainerHighest,
-    this.accent = AppColors.primary,
+    this.primary = NightColors.ySilver,
+    this.secondary = NightColors.surfaceContainerHighest,
+    this.accent = NightColors.primary,
     super.key,
   });
 
@@ -216,7 +217,7 @@ class _DeskPainter extends CustomPainter {
     }
     if (mics) {
       for (final (x, c) in [
-        (140.0, AppColors.primary),
+        (140.0, NightColors.primary),
         (262.0, AppColors.changeKitLight),
       ]) {
         canvas.drawPath(
@@ -231,11 +232,11 @@ class _DeskPainter extends CustomPainter {
         );
         canvas
           ..drawRRect(head, _fill(c))
-          ..drawRRect(head, _line(AppColors.surfaceContainerLowest, 1))
+          ..drawRRect(head, _line(NightColors.surfaceContainerLowest, 1))
           ..drawLine(
             Offset(x - 9, 145),
             Offset(x, 145),
-            _line(AppColors.surfaceContainerLowest, 0.8),
+            _line(NightColors.surfaceContainerLowest, 0.8),
           );
       }
     }
@@ -371,7 +372,10 @@ class PressBackdropPainter extends CustomPainter {
       )
       ..restore()
       // Its edge keeps a dark shirt's colours readable on the dark wall.
-      ..drawPath(whole, _line(AppColors.outline.withValues(alpha: alpha), 0.8))
+      ..drawPath(
+        whole,
+        _line(NightColors.outline.withValues(alpha: alpha), 0.8),
+      )
       ..restore();
   }
 
@@ -434,7 +438,7 @@ class PressBackdropPainter extends CustomPainter {
 
   void _wall(Canvas c) {
     _base(c, const Color(0xFF25292D));
-    final bar = _fill(AppColors.outline.withValues(alpha: 0.55));
+    final bar = _fill(NightColors.outline.withValues(alpha: 0.55));
     for (var r = -3; r < 6; r++) {
       for (var i = -7; i < 14; i++) {
         final at = Offset(i * 56 + (r.isOdd ? 28 : 0), r * 38 + 20);
@@ -488,14 +492,14 @@ class PressBackdropPainter extends CustomPainter {
     }
     c.drawRect(
       const Rect.fromLTRB(-400, 124, 790, 131),
-      _fill(AppColors.primary),
+      _fill(NightColors.primary),
     );
     _grass(c, 131, const Color(0xFF285F35), const Color(0xFF2F6B3C));
     for (final x in [40.0, 350.0]) {
       c
         ..drawRect(
           Rect.fromLTRB(x - 1.5, 18, x + 1.5, 50),
-          _fill(AppColors.outline),
+          _fill(NightColors.outline),
         )
         ..drawCircle(
           Offset(x, 14),
@@ -568,8 +572,8 @@ class PressBackdropPainter extends CustomPainter {
       );
       c
         ..drawRRect(r, _fill(const Color(0xFF0C1014)))
-        ..drawRRect(r, _line(AppColors.ySilverMuted, 2));
-      final pitch = _line(AppColors.outline.withValues(alpha: 0.7), 1.5);
+        ..drawRRect(r, _line(NightColors.ySilverMuted, 2));
+      final pitch = _line(NightColors.outline.withValues(alpha: 0.7), 1.5);
       c
         ..drawRect(Rect.fromLTWH(x + 12, 38, w - 24, 92), pitch)
         ..drawLine(Offset(x + 12, 84), Offset(x + w - 12, 84), pitch)
@@ -585,14 +589,14 @@ class PressBackdropPainter extends CustomPainter {
         c.drawCircle(
           Offset(x + w * dx, 26 + 116 * dy),
           3.4,
-          _fill(dy < 0.5 ? primary : AppColors.ySilver),
+          _fill(dy < 0.5 ? primary : NightColors.ySilver),
         );
       }
     }
     for (final x in [150.0, 240.0]) {
       c.drawRect(
         Rect.fromLTRB(x - 1.5, -300, x + 1.5, 184),
-        _fill(AppColors.ySilver.withValues(alpha: 0.35)),
+        _fill(NightColors.ySilver.withValues(alpha: 0.35)),
       );
     }
   }
@@ -814,7 +818,7 @@ class PressBackdropPainter extends CustomPainter {
       ..clipRect(r);
     sky(c);
     c.restore();
-    final frame = _line(AppColors.primary, 4)..strokeCap = StrokeCap.square;
+    final frame = _line(NightColors.primary, 4)..strokeCap = StrokeCap.square;
     c
       ..drawRect(r, frame)
       ..drawLine(r.topCenter, r.bottomCenter, frame)
@@ -837,11 +841,11 @@ class PressBackdropPainter extends CustomPainter {
     for (final (x, y, colour) in const [
       (-10.0, -112.0, red),
       (10.0, -100.0, gold),
-      (-20.0, -70.0, AppColors.primary),
+      (-20.0, -70.0, NightColors.primary),
       (8.0, -62.0, red),
       (24.0, -36.0, gold),
       (-28.0, -34.0, red),
-      (-4.0, -26.0, AppColors.primary),
+      (-4.0, -26.0, NightColors.primary),
       (30.0, -10.0, red),
     ]) {
       c.drawCircle(foot + Offset(x, y), 4.6, _fill(colour));
@@ -906,10 +910,10 @@ class PressBackdropPainter extends CustomPainter {
       }
     }
 
-    firework(const Offset(76, 58), 36, AppColors.medalGold);
-    firework(const Offset(318, 46), 40, AppColors.ySilver);
+    firework(const Offset(76, 58), 36, NightColors.medalGold);
+    firework(const Offset(318, 46), 40, NightColors.ySilver);
     firework(const Offset(128, 26), 18, primary);
-    firework(const Offset(262, 92), 20, AppColors.medalGold);
+    firework(const Offset(262, 92), 20, NightColors.medalGold);
   }
 
   @override

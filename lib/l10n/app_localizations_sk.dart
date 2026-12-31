@@ -17776,6 +17776,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pitchVarRedToYellow => 'Červená zrušená: žltá';
 
   @override
+  String get pitchVarRedCancelled => 'Druhá žltá zrušená';
+
+  @override
   String get pitchVarYellowToRed => 'Zmenené na červenú kartu';
 
   @override
@@ -17824,6 +17827,15 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Rozhodca ide k monitoru a mení žltú na červenú kartu!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Rozhodca ide k monitoru a druhú žltú ruší. Červená neplatí!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player si vydýchne! Druhá žltá neplatí a hrá ďalej.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26304,11 +26316,11 @@ class AppLocalizationsSk extends AppLocalizations {
   String get onlineBackupTitle => 'Záložný kód';
 
   @override
-  String get onlineBackupNote => 'Prenesie profil do nového telefónu';
+  String get onlineBackupNote => 'Prenesie profil do nového zariadenia';
 
   @override
   String get onlineBackupWhy =>
-      'Kód si zapíšte. Ak o telefón prídete, vráti vám prezývku, miestnosti aj bilancie.';
+      'Kód si zapíšte. Ak o zariadenie prídete, vráti vám prezývku, miestnosti aj bilancie.';
 
   @override
   String get onlineBackupSecret =>
@@ -26334,7 +26346,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Zadajte záložný kód zo starého telefónu. Profil potom bude fungovať iba v tomto telefóne.';
+      'Zadajte záložný kód zo starého zariadenia. Profil potom bude fungovať iba v tomto zariadení.';
 
   @override
   String get onlineBackupWrong =>

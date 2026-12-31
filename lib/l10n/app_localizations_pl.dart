@@ -17521,6 +17521,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get pitchVarRedToYellow => 'Czerwona anulowana: żółta';
 
   @override
+  String get pitchVarRedCancelled => 'Druga żółta anulowana';
+
+  @override
   String get pitchVarYellowToRed => 'Zmiana na czerwoną kartkę';
 
   @override
@@ -17570,6 +17573,15 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Sędzia podchodzi do monitora i zamienia żółtą na czerwoną!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Sędzia podchodzi do monitora i anuluje drugą żółtą. Czerwonej nie ma!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player ma szczęście! Druga żółta anulowana, gra dalej.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26057,11 +26069,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onlineBackupTitle => 'Kod zapasowy';
 
   @override
-  String get onlineBackupNote => 'Przenosi profil na nowy telefon';
+  String get onlineBackupNote => 'Przenosi profil na nowe urządzenie';
 
   @override
   String get onlineBackupWhy =>
-      'Zapisz ten kod. Jeśli stracisz telefon, odzyskasz dzięki niemu pseudonim, pokoje i bilanse.';
+      'Zapisz ten kod. Jeśli stracisz urządzenie, odzyskasz dzięki niemu pseudonim, pokoje i bilanse.';
 
   @override
   String get onlineBackupSecret =>
@@ -26087,7 +26099,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Wpisz kod zapasowy ze starego telefonu. Potem profil będzie działać tylko na tym telefonie.';
+      'Wpisz kod zapasowy ze starego urządzenia. Potem profil będzie działać tylko na tym urządzeniu.';
 
   @override
   String get onlineBackupWrong =>

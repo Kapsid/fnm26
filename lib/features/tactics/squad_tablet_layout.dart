@@ -306,7 +306,7 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
   GridColumn<NationSquadRow> pos() => GridColumn(
     id: 'pos',
     label: h(l.squadDevPosition),
-    width: 52,
+    width: PlayerPosTile.columnWidth + 4,
     sortKey: (r) => r.player.position.index,
     cell: (r) => PlayerPosTile(r.player, width: PlayerPosTile.gridWidth),
   );

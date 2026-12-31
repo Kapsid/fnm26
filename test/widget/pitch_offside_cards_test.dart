@@ -10,6 +10,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/actors_painter.dart';
@@ -125,6 +126,15 @@ void main() {
         if (c.kind == kind && c.playerId == playerId) c.t,
   ].first;
 
+  // When the red counts: as it is shown, or on the video referee's call when
+  // he checks it.
+  double redT() =>
+      VarCheckShow.of(m.script)
+          .where((v) => identical(m.script.result.events[v.eventIndex], red))
+          .map((v) => v.decisionAt)
+          .firstOrNull ??
+      cueT(PitchCueKind.redCard, red.playerId);
+
   test('the fixture has an offside and a second-yellow sending-off', () {
     expect(flags, isNotEmpty);
     expect(red.secondYellow, isTrue);
@@ -134,7 +144,7 @@ void main() {
   test('bookings: a yellow from the card on, the red for a while', () {
     final b = PitchBookings.of(m.script);
     final y = cueT(PitchCueKind.yellowCard, booking.playerId);
-    final r = cueT(PitchCueKind.redCard, red.playerId);
+    final r = redT();
     expect(b.markAt(booking.playerId, y - 0.5), isNull);
     expect(b.markAt(booking.playerId, y + 0.1), MatchCard.yellow);
     expect(b.markAt(booking.playerId, r - 0.1), MatchCard.yellow);
@@ -209,7 +219,7 @@ void main() {
       await _seek(tester, clock, y + 3);
       expect(painter.lastCards[booking.playerId], MatchCard.yellow);
       await _shot(tester, 'booked_${players.name}');
-      final r = cueT(PitchCueKind.redCard, red.playerId);
+      final r = redT();
       await _seek(tester, clock, r + 1);
       expect(painter.lastCards[red.playerId], MatchCard.secondYellow);
       await _shot(tester, 'sent_off_${players.name}');

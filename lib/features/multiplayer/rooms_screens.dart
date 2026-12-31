@@ -484,8 +484,8 @@ class _Choice<T extends Object> extends StatelessWidget {
   Widget build(BuildContext context) => SegmentedButton<T>(
     showSelectedIcon: false,
     style: SegmentedButton.styleFrom(
-      selectedBackgroundColor: AppColors.silverHigh,
-      selectedForegroundColor: SilverPlate.ink,
+      selectedBackgroundColor: AppColors.primaryFixed,
+      selectedForegroundColor: AppColors.onPrimaryFixed,
     ),
     expandedInsets: EdgeInsets.zero,
     segments: [
@@ -772,7 +772,7 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
               tooltip: l.shareButton,
               style: IconButton.styleFrom(
                 backgroundColor: SilverPlate.label,
-                foregroundColor: AppColors.silverHigh,
+                foregroundColor: SilverPlate.labelInk,
                 shape: const RoundedRectangleBorder(
                   borderRadius: AppRadii.mdAll,
                 ),
@@ -825,7 +825,7 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
           ? Icon(
               Icons.check_circle_rounded,
               semanticLabel: l.editorStatusReady,
-              color: mine ? SilverPlate.ink : AppColors.silverHigh,
+              color: mine ? SilverPlate.ink : AppColors.primaryFixed,
             )
           : mine && !dealt
           ? const RowChevron.rounded(

@@ -16712,6 +16712,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pitchVarRedToYellow => '红牌改判：黄牌';
 
   @override
+  String get pitchVarRedCancelled => '第二张黄牌取消';
+
+  @override
   String get pitchVarYellowToRed => '改判为红牌';
 
   @override
@@ -16756,6 +16759,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '裁判观看回放后改判红牌！';
+
+  @override
+  String get pitchComVarRedCancelled1 => '裁判观看回放后取消第二张黄牌。没有红牌！';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player逃过一劫！第二张黄牌取消，继续比赛。';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -24919,10 +24930,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onlineBackupTitle => '备份码';
 
   @override
-  String get onlineBackupNote => '将你的资料转移到新手机';
+  String get onlineBackupNote => '将你的资料转移到新设备';
 
   @override
-  String get onlineBackupWhy => '请记下此代码。如果手机丢失，可用它找回你的昵称、房间和战绩。';
+  String get onlineBackupWhy => '请记下此代码。如果设备丢失，可用它找回你的昵称、房间和战绩。';
 
   @override
   String get onlineBackupSecret => '不要给任何人看。拿到代码的人可以取走你的资料。';
@@ -24946,7 +24957,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onlineBackupRestore => '恢复资料';
 
   @override
-  String get onlineBackupRestoreWhy => '请输入旧手机上的备份码。之后该资料只能在这部手机上使用。';
+  String get onlineBackupRestoreWhy => '请输入旧设备上的备份码。之后该资料只能在这台设备上使用。';
 
   @override
   String get onlineBackupWrong => '此代码无效。请检查后重试。';

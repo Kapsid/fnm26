@@ -16706,6 +16706,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pitchVarRedToYellow => 'レッド取り消し：イエロー';
 
   @override
+  String get pitchVarRedCancelled => '2枚目のイエロー取り消し';
+
+  @override
   String get pitchVarYellowToRed => 'レッドカードに変更';
 
   @override
@@ -16750,6 +16753,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '主審がモニターで確認し、レッドカードに変更！';
+
+  @override
+  String get pitchComVarRedCancelled1 => '主審がモニターで確認し、2枚目のイエローを取り消し。退場はなし！';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$playerは救われた！2枚目のイエローは取り消され、プレー続行。';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -24947,11 +24958,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onlineBackupTitle => 'バックアップコード';
 
   @override
-  String get onlineBackupNote => 'プロフィールを新しいスマホに移せます';
+  String get onlineBackupNote => 'プロフィールを新しい端末に移せます';
 
   @override
   String get onlineBackupWhy =>
-      'このコードを書き留めてください。スマホをなくしても、ニックネーム、ルーム、対戦成績を取り戻せます。';
+      'このコードを書き留めてください。端末をなくしても、ニックネーム、ルーム、対戦成績を取り戻せます。';
 
   @override
   String get onlineBackupSecret => 'だれにも見せないでください。コードを知っている人はプロフィールを使えてしまいます。';
@@ -24976,7 +24987,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      '前のスマホのバックアップコードを入力してください。以後、プロフィールはこのスマホでのみ使えます。';
+      '前の端末のバックアップコードを入力してください。以後、プロフィールはこの端末でのみ使えます。';
 
   @override
   String get onlineBackupWrong => 'このコードは使えません。確認してもう一度お試しください。';

@@ -17757,6 +17757,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pitchVarRedToYellow => 'Roșu anulat: galben';
 
   @override
+  String get pitchVarRedCancelled => 'Al doilea galben anulat';
+
+  @override
   String get pitchVarYellowToRed => 'Galbenul devine roșu';
 
   @override
@@ -17806,6 +17809,15 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Arbitrul merge la monitor și transformă galbenul în roșu!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Arbitrul merge la monitor și anulează al doilea galben. Fără roșu!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Noroc pentru $player! Al doilea galben este anulat și rămâne pe teren.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26290,11 +26302,11 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onlineBackupTitle => 'Cod de rezervă';
 
   @override
-  String get onlineBackupNote => 'Mută profilul pe un telefon nou';
+  String get onlineBackupNote => 'Mută profilul pe un dispozitiv nou';
 
   @override
   String get onlineBackupWhy =>
-      'Notați acest cod. Dacă pierdeți telefonul, vă aduce înapoi porecla, camerele și bilanțurile.';
+      'Notați acest cod. Dacă pierdeți dispozitivul, vă aduce înapoi porecla, camerele și bilanțurile.';
 
   @override
   String get onlineBackupSecret =>
@@ -26320,7 +26332,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Introduceți codul de rezervă de pe telefonul vechi. Apoi profilul va funcționa doar pe acest telefon.';
+      'Introduceți codul de rezervă de pe dispozitivul vechi. Apoi profilul va funcționa doar pe acest dispozitiv.';
 
   @override
   String get onlineBackupWrong =>

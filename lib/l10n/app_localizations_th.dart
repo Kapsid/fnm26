@@ -17019,6 +17019,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchVarRedToYellow => 'ยกเลิกใบแดง: ใบเหลือง';
 
   @override
+  String get pitchVarRedCancelled => 'ยกเลิกใบเหลืองที่สอง';
+
+  @override
   String get pitchVarYellowToRed => 'เปลี่ยนเป็นใบแดง';
 
   @override
@@ -17065,6 +17068,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => 'ผู้ตัดสินไปดูจอและเปลี่ยนเป็นใบแดง!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'ผู้ตัดสินไปดูจอและยกเลิกใบเหลืองที่สอง ไม่มีใบแดง!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player รอดไป! ใบเหลืองที่สองถูกยกเลิกและได้เล่นต่อ';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25429,11 +25441,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get onlineBackupTitle => 'รหัสสำรอง';
 
   @override
-  String get onlineBackupNote => 'ย้ายโปรไฟล์ของคุณไปยังโทรศัพท์เครื่องใหม่';
+  String get onlineBackupNote => 'ย้ายโปรไฟล์ของคุณไปยังอุปกรณ์เครื่องใหม่';
 
   @override
   String get onlineBackupWhy =>
-      'จดรหัสนี้ไว้ หากโทรศัพท์หาย รหัสนี้จะนำชื่อเล่น ห้อง และสถิติของคุณกลับมา';
+      'จดรหัสนี้ไว้ หากอุปกรณ์หาย รหัสนี้จะนำชื่อเล่น ห้อง และสถิติของคุณกลับมา';
 
   @override
   String get onlineBackupSecret =>
@@ -25459,7 +25471,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'ใส่รหัสสำรองจากโทรศัพท์เครื่องเก่า จากนั้นโปรไฟล์จะใช้ได้เฉพาะในโทรศัพท์เครื่องนี้';
+      'ใส่รหัสสำรองจากอุปกรณ์เครื่องเก่า จากนั้นโปรไฟล์จะใช้ได้เฉพาะในอุปกรณ์เครื่องนี้';
 
   @override
   String get onlineBackupWrong => 'รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง';

@@ -17446,6 +17446,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get pitchVarRedToYellow => 'Vermelho anulado: amarelo';
 
   @override
+  String get pitchVarRedCancelled => 'Segundo amarelo anulado';
+
+  @override
   String get pitchVarYellowToRed => 'Amarelo passa a vermelho';
 
   @override
@@ -17496,6 +17499,15 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'O árbitro vai ao monitor e troca o amarelo pelo vermelho!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'O árbitro vai ao monitor e anula o segundo amarelo. Não há vermelho!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Alívio para $player! O segundo amarelo é anulado e continua em campo.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25966,11 +25978,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onlineBackupTitle => 'Código de recuperação';
 
   @override
-  String get onlineBackupNote => 'Leva seu perfil para um celular novo';
+  String get onlineBackupNote => 'Leva seu perfil para um aparelho novo';
 
   @override
   String get onlineBackupWhy =>
-      'Anote este código. Se você perder o celular, ele traz de volta seu apelido, suas salas e seus retrospectos.';
+      'Anote este código. Se você perder o aparelho, ele traz de volta seu apelido, suas salas e seus retrospectos.';
 
   @override
   String get onlineBackupSecret =>
@@ -25996,7 +26008,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Digite o código de recuperação do celular antigo. Depois, o perfil só vai funcionar neste celular.';
+      'Digite o código de recuperação do aparelho antigo. Depois, o perfil só vai funcionar neste aparelho.';
 
   @override
   String get onlineBackupWrong =>

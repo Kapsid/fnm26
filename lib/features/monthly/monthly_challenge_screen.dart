@@ -10,6 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -121,7 +123,7 @@ class _MonthlyChallengeScreenState
     return Scaffold(
       body: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: MonthlyPage.maxWidth),
+          constraints: BoxConstraints(maxWidth: MonthlyPage.maxWidth),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -193,7 +195,9 @@ class _MonthlyChallengeScreenState
   Widget _header(AppLocalizations l, DateTime now) {
     Widget chip(Widget child) => Material(
       color: const Color(0xCC121416),
-      shape: const StadiumBorder(),
+      shape: AppLook.desktop
+          ? const RoundedRectangleBorder()
+          : const StadiumBorder(),
       clipBehavior: Clip.antiAlias,
       child: child,
     );
@@ -211,7 +215,7 @@ class _MonthlyChallengeScreenState
                 colors: [
                   Color(0x00121416),
                   Color(0xCC121416),
-                  AppColors.surface,
+                  NightColors.surface,
                 ],
                 stops: [0.25, 0.72, 1],
               ),
@@ -227,7 +231,12 @@ class _MonthlyChallengeScreenState
               children: [
                 Row(
                   children: [
-                    chip(BackButton(onPressed: () => context.go(Routes.home))),
+                    chip(
+                      BackButton(
+                        color: NightColors.onSurface,
+                        onPressed: () => context.go(Routes.home),
+                      ),
+                    ),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Align(
@@ -241,7 +250,7 @@ class _MonthlyChallengeScreenState
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.plainMedium.copyWith(
-                                color: AppColors.onSurface,
+                                color: NightColors.onSurface,
                               ),
                             ),
                           ),
@@ -263,13 +272,14 @@ class _MonthlyChallengeScreenState
                         '${AppDate.dayMonth(context, last)} · '
                         '${monthlyTimeLeft(l, _c, now)}',
                         style: AppTypography.plainSmall.copyWith(
-                          color: AppColors.onSurface,
+                          color: NightColors.onSurface,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
                       Text(
                         monthlyName(l, ref, _c),
                         style: AppTypography.headlineLarge.copyWith(
+                          color: NightColors.onSurface,
                           fontWeight: FontWeight.w800,
                         ),
                       ),
@@ -297,7 +307,7 @@ class _MonthlyChallengeScreenState
               ? Icons.check_circle_rounded
               : Icons.radio_button_unchecked_rounded,
           size: 26,
-          color: won != null ? AppColors.silverHigh : AppColors.outline,
+          color: won != null ? AppColors.primaryFixed : AppColors.outline,
         ),
         const SizedBox(width: 12),
         Expanded(
@@ -426,7 +436,7 @@ class _MonthlyChallengeScreenState
                         height: 24,
                         decoration: BoxDecoration(
                           color: i < s.cycle || (s.settled && i == s.cycle)
-                              ? AppColors.silverHigh
+                              ? AppColors.primaryFixed
                               : i == s.cycle
                               ? AppColors.outline
                               : AppColors.surfaceContainerHighest,

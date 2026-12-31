@@ -270,7 +270,9 @@ String pitchVarLine(
       ok[(seed ^ m.seq ^ m.minute ^ m.stoppage) % ok.length];
   if (stage == VarStage.checking) {
     return pick(switch (v.review) {
-      VarReview.redUpheld || VarReview.redToYellow => [
+      VarReview.redUpheld ||
+      VarReview.redToYellow ||
+      VarReview.redCancelled => [
         l.pitchComVarRedCheck1,
         l.pitchComVarRedCheck2(p),
       ],
@@ -303,6 +305,10 @@ String pitchVarLine(
     VarReview.yellowToRed => [
       l.pitchComVarYellowToRed1,
       l.pitchComVarYellowToRed2(p),
+    ],
+    VarReview.redCancelled => [
+      l.pitchComVarRedCancelled1,
+      l.pitchComVarRedCancelled2(p),
     ],
   });
   if (score == null) return line;
@@ -420,7 +426,10 @@ _Card? _card(FoulMoment f, List<MatchEvent> events) {
   // A card the video referee then checks: the one the referee showed
   // first, as the picture has it (the check's own lines give the call).
   final v = e.varReview;
-  if (v != null && !v.onGoal) return v.redFirst ? _Card.red : _Card.yellow;
+  if (v != null && !v.onGoal) {
+    if (!v.redFirst) return _Card.yellow;
+    return e.secondYellow ? _Card.secondYellow : _Card.red;
+  }
   if (e.type != MatchEventType.redCard) return _Card.yellow;
   return e.secondYellow ? _Card.secondYellow : _Card.red;
 }

@@ -682,8 +682,8 @@ class _DuelPauses extends StatelessWidget {
             height: 6,
             margin: const EdgeInsetsDirectional.only(start: 4),
             decoration: BoxDecoration(
-              color: AppColors.silverHigh,
-              borderRadius: BorderRadius.circular(2),
+              color: AppColors.primaryFixed,
+              borderRadius: AppRadii.circular(2),
             ),
           ),
       ],

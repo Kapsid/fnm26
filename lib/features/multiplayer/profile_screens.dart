@@ -321,7 +321,7 @@ class _FlagPickerScreenState extends ConsumerState<FlagPickerScreen> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: MonthlyPage.maxWidth),
+            constraints: BoxConstraints(maxWidth: MonthlyPage.maxWidth),
             child: Column(
               children: [
                 Padding(

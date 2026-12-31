@@ -17584,6 +17584,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pitchVarRedToYellow => 'Красная отменена: жёлтая';
 
   @override
+  String get pitchVarRedCancelled => 'Вторая жёлтая отменена';
+
+  @override
   String get pitchVarYellowToRed => 'Жёлтая заменена на красную';
 
   @override
@@ -17634,6 +17637,15 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Судья идёт к монитору и меняет жёлтую на красную!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Судья идёт к монитору и отменяет вторую жёлтую. Красной нет!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Облегчение для игрока $player! Вторая жёлтая отменена, он играет дальше.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -26131,11 +26143,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onlineBackupTitle => 'Резервный код';
 
   @override
-  String get onlineBackupNote => 'Переносит профиль на новый телефон';
+  String get onlineBackupNote => 'Переносит профиль на новое устройство';
 
   @override
   String get onlineBackupWhy =>
-      'Запишите этот код. Если вы потеряете телефон, он вернёт ваш ник, комнаты и статистику встреч.';
+      'Запишите этот код. Если вы потеряете устройство, он вернёт ваш ник, комнаты и статистику встреч.';
 
   @override
   String get onlineBackupSecret =>
@@ -26161,7 +26173,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Введите резервный код со старого телефона. После этого профиль будет работать только на этом телефоне.';
+      'Введите резервный код со старого устройства. После этого профиль будет работать только на этом устройстве.';
 
   @override
   String get onlineBackupWrong =>

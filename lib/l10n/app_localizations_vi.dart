@@ -17179,6 +17179,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchVarRedToYellow => 'Hủy thẻ đỏ: thẻ vàng';
 
   @override
+  String get pitchVarRedCancelled => 'Hủy thẻ vàng thứ hai';
+
+  @override
   String get pitchVarYellowToRed => 'Nâng thành thẻ đỏ';
 
   @override
@@ -17229,6 +17232,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Trọng tài ra xem màn hình và nâng thành thẻ đỏ!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Trọng tài ra xem màn hình và hủy thẻ vàng thứ hai. Không có thẻ đỏ!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Thật may cho $player! Thẻ vàng thứ hai bị hủy và anh được chơi tiếp.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25668,11 +25680,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onlineBackupTitle => 'Mã dự phòng';
 
   @override
-  String get onlineBackupNote => 'Chuyển hồ sơ của bạn sang điện thoại mới';
+  String get onlineBackupNote => 'Chuyển hồ sơ của bạn sang thiết bị mới';
 
   @override
   String get onlineBackupWhy =>
-      'Hãy ghi lại mã này. Nếu mất điện thoại, mã sẽ trả lại biệt danh, các phòng và thành tích của bạn.';
+      'Hãy ghi lại mã này. Nếu mất thiết bị, mã sẽ trả lại biệt danh, các phòng và thành tích của bạn.';
 
   @override
   String get onlineBackupSecret =>
@@ -25698,7 +25710,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Nhập mã dự phòng từ điện thoại cũ. Sau đó hồ sơ chỉ hoạt động trên điện thoại này.';
+      'Nhập mã dự phòng từ thiết bị cũ. Sau đó hồ sơ chỉ hoạt động trên thiết bị này.';
 
   @override
   String get onlineBackupWrong =>

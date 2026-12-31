@@ -17320,6 +17320,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pitchVarRedToYellow => 'کارت قرمز لغو شد: زرد';
 
   @override
+  String get pitchVarRedCancelled => 'کارت زرد دوم لغو شد';
+
+  @override
   String get pitchVarYellowToRed => 'تبدیل به کارت قرمز';
 
   @override
@@ -17369,6 +17372,15 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'داور به سمت مانیتور می‌رود و کارت را به قرمز تبدیل می‌کند!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'داور به سمت مانیتور می‌رود و کارت زرد دوم را لغو می‌کند. کارت قرمزی در کار نیست!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player نجات پیدا کرد! کارت زرد دوم لغو شد و به بازی ادامه می‌دهد.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25794,11 +25806,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onlineBackupTitle => 'کد پشتیبان';
 
   @override
-  String get onlineBackupNote => 'نمایه شما را به گوشی جدید می‌برد';
+  String get onlineBackupNote => 'نمایه شما را به دستگاه جدید می‌برد';
 
   @override
   String get onlineBackupWhy =>
-      'این کد را یادداشت کنید. اگر گوشی را گم کنید، نام مستعار، اتاق‌ها و کارنامه‌تان را برمی‌گرداند.';
+      'این کد را یادداشت کنید. اگر دستگاه را گم کنید، نام مستعار، اتاق‌ها و کارنامه‌تان را برمی‌گرداند.';
 
   @override
   String get onlineBackupSecret =>
@@ -25824,7 +25836,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'کد پشتیبان گوشی قبلی را وارد کنید. پس از آن نمایه فقط در این گوشی کار می‌کند.';
+      'کد پشتیبان دستگاه قبلی را وارد کنید. پس از آن نمایه فقط در این دستگاه کار می‌کند.';
 
   @override
   String get onlineBackupWrong =>

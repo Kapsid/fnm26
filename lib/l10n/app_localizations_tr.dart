@@ -17248,6 +17248,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get pitchVarRedToYellow => 'Kırmızı iptal: sarı kart';
 
   @override
+  String get pitchVarRedCancelled => 'İkinci sarı iptal';
+
+  @override
   String get pitchVarYellowToRed => 'Sarı kart kırmızıya çevrildi';
 
   @override
@@ -17296,6 +17299,15 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Hakem monitöre gidiyor ve sarıyı kırmızıya çeviriyor!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Hakem monitöre gidiyor ve ikinci sarıyı iptal ediyor. Kırmızı yok!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player için büyük şans! İkinci sarı iptal edildi, oyuna devam ediyor.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25744,11 +25756,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onlineBackupTitle => 'Yedek kod';
 
   @override
-  String get onlineBackupNote => 'Profilinizi yeni bir telefona taşır';
+  String get onlineBackupNote => 'Profilinizi yeni bir cihaza taşır';
 
   @override
   String get onlineBackupWhy =>
-      'Bu kodu bir yere yazın. Telefonunuzu kaybederseniz takma adınızı, odalarınızı ve sonuçlarınızı geri getirir.';
+      'Bu kodu bir yere yazın. Cihazınızı kaybederseniz takma adınızı, odalarınızı ve sonuçlarınızı geri getirir.';
 
   @override
   String get onlineBackupSecret =>
@@ -25774,7 +25786,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Eski telefonunuzdaki yedek kodu girin. Profil bundan sonra yalnızca bu telefonda çalışır.';
+      'Eski cihazınızdaki yedek kodu girin. Profil bundan sonra yalnızca bu cihazda çalışır.';
 
   @override
   String get onlineBackupWrong =>

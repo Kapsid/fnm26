@@ -173,7 +173,7 @@ class _CallUpTabletLayout extends StatelessWidget {
           GridColumn<Player>(
             id: 'pos',
             label: l.squadDevPosition.capsIn(l.localeName),
-            width: 48,
+            width: PlayerPosTile.columnWidth,
             sortKey: (p) => p.position.index,
             cell: (p) => PlayerPosTile(p, width: PlayerPosTile.gridWidth),
           ),

@@ -315,8 +315,10 @@ class _TimelineRow extends StatelessWidget {
       MatchEventType.redCard => CardMark(
         event.secondYellow ? MatchCard.secondYellow : MatchCard.red,
       ),
-      // A goal the video referee chalked off: his screen, not a ball.
-      MatchEventType.disallowedGoal => const Icon(
+      // A goal the video referee chalked off, or a second booking he had
+      // taken back: his screen, not a ball or a card.
+      MatchEventType.disallowedGoal ||
+      MatchEventType.cancelledCard => const Icon(
         Icons.tv,
         size: 16,
         color: AppColors.onSurfaceVariant,
@@ -334,6 +336,9 @@ class _TimelineRow extends StatelessWidget {
       MatchEventType.disallowedGoal =>
         '${_abbrevName(event.playerName)} '
             '(${varCallLabel(AppLocalizations.of(context), event)})',
+      MatchEventType.cancelledCard =>
+        '${_abbrevName(event.playerName)} '
+            '(${AppLocalizations.of(context).pitchVarRedCancelled})',
       // A dismissal carries the name alone. The CARD says which one it was —
       // two overlapping cards for a second booking, one red for a straight
       // one — so naming it again in text said nothing the icon had not

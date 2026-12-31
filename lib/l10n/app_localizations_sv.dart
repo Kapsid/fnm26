@@ -17330,6 +17330,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rött ändrat till gult';
 
   @override
+  String get pitchVarRedCancelled => 'Andra gula kortet struket';
+
+  @override
   String get pitchVarYellowToRed => 'Uppgraderat till rött kort';
 
   @override
@@ -17380,6 +17383,15 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Domaren går till skärmen och ändrar gult till rött kort!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Domaren går till skärmen och stryker det andra gula kortet. Inget rött!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Tur för $player! Det andra gula kortet stryks och han spelar vidare.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25821,11 +25833,11 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onlineBackupTitle => 'Reservkod';
 
   @override
-  String get onlineBackupNote => 'Flyttar din profil till en ny telefon';
+  String get onlineBackupNote => 'Flyttar din profil till en ny enhet';
 
   @override
   String get onlineBackupWhy =>
-      'Skriv ner koden. Om du blir av med telefonen ger den tillbaka ditt smeknamn, dina rum och dina resultat.';
+      'Skriv ner koden. Om du blir av med enheten ger den tillbaka ditt smeknamn, dina rum och dina resultat.';
 
   @override
   String get onlineBackupSecret =>
@@ -25851,7 +25863,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Ange reservkoden från din gamla telefon. Sedan fungerar profilen bara på den här telefonen.';
+      'Ange reservkoden från din gamla enhet. Sedan fungerar profilen bara på den här enheten.';
 
   @override
   String get onlineBackupWrong =>

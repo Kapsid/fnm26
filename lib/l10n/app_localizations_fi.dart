@@ -17409,6 +17409,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchVarRedToYellow => 'Punainen perutaan: keltainen';
 
   @override
+  String get pitchVarRedCancelled => 'Toinen keltainen perutaan';
+
+  @override
   String get pitchVarYellowToRed => 'Keltainen muutettu punaiseksi';
 
   @override
@@ -17458,6 +17461,15 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Tuomari käy ruudulla ja muuttaa keltaisen punaiseksi!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Tuomari käy ruudulla ja peruu toisen keltaisen. Ei punaista!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Helpotus, $player! Toinen keltainen perutaan ja peli jatkuu.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25909,11 +25921,11 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onlineBackupTitle => 'Varakoodi';
 
   @override
-  String get onlineBackupNote => 'Siirtää profiilisi uuteen puhelimeen';
+  String get onlineBackupNote => 'Siirtää profiilisi uuteen laitteeseen';
 
   @override
   String get onlineBackupWhy =>
-      'Kirjoita koodi muistiin. Jos kadotat puhelimesi, sillä saat takaisin nimimerkkisi, huoneesi ja tilastosi.';
+      'Kirjoita koodi muistiin. Jos kadotat laitteesi, sillä saat takaisin nimimerkkisi, huoneesi ja tilastosi.';
 
   @override
   String get onlineBackupSecret =>
@@ -25939,7 +25951,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Anna vanhan puhelimesi varakoodi. Sen jälkeen profiili toimii vain tässä puhelimessa.';
+      'Anna vanhan laitteesi varakoodi. Sen jälkeen profiili toimii vain tällä laitteella.';
 
   @override
   String get onlineBackupWrong =>

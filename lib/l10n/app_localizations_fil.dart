@@ -17352,6 +17352,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchVarRedToYellow => 'Binawi ang pula: dilaw';
 
   @override
+  String get pitchVarRedCancelled => 'Binawi ang ikalawang dilaw';
+
+  @override
   String get pitchVarYellowToRed => 'Ginawang pulang kard';
 
   @override
@@ -17402,6 +17405,15 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Tumingin ang referee sa screen at ginawang pula ang dilaw!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Tumingin ang referee sa screen at binawi ang ikalawang dilaw. Walang pula!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Nakaligtas si $player! Binawi ang ikalawang dilaw at tuloy ang laro niya.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -25884,11 +25896,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get onlineBackupTitle => 'Backup code';
 
   @override
-  String get onlineBackupNote => 'Inililipat ang profile mo sa bagong telepono';
+  String get onlineBackupNote => 'Inililipat ang profile mo sa bagong device';
 
   @override
   String get onlineBackupWhy =>
-      'Isulat ang code na ito. Kung mawala ang telepono mo, ibabalik nito ang palayaw, mga kuwarto at mga rekord mo.';
+      'Isulat ang code na ito. Kung mawala ang device mo, ibabalik nito ang palayaw, mga kuwarto at mga rekord mo.';
 
   @override
   String get onlineBackupSecret =>
@@ -25914,7 +25926,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get onlineBackupRestoreWhy =>
-      'Ilagay ang backup code mula sa luma mong telepono. Pagkatapos nito, sa teleponong ito na lang gagana ang profile.';
+      'Ilagay ang backup code mula sa luma mong device. Pagkatapos nito, sa device na ito na lang gagana ang profile.';
 
   @override
   String get onlineBackupWrong =>

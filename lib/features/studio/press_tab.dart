@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/press/press_backdrop.dart';
@@ -192,7 +193,7 @@ class StudioPressTab extends ConsumerWidget {
           (l.studioPressOccasions, PressBackdrop.occasions),
         ]) ...[
           const SizedBox(height: AppSpacing.md + 4),
-          Text(title.toUpperCase(), style: label),
+          Text(title.caps, style: label),
           const SizedBox(height: 10),
           grid(rooms),
         ],

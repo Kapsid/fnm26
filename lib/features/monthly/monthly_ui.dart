@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -158,7 +159,7 @@ class MonthlyPoster extends ConsumerWidget {
 
 /// A page of the challenges and of multiplayer: a centred title and a back
 /// arrow, the content scrolling, [footer] pinned under it. Held to a phone's
-/// width in the middle of a wide window.
+/// width in the middle of a wide window, and to a wider one on a computer.
 class MonthlyPage extends StatelessWidget {
   const MonthlyPage({
     required this.title,
@@ -177,26 +178,30 @@ class MonthlyPage extends StatelessWidget {
   /// Whether the content stands in the middle of the page when it is short.
   final bool centred;
 
-  static const double maxWidth = 560;
+  static double get maxWidth => AppLook.desktop ? 760 : 560;
 
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(
-      centerTitle: true,
+      centerTitle: !AppLook.desktop,
       leading: BackButton(onPressed: onBack),
       title: Text(title, style: AppTypography.titleMedium),
     ),
     body: SafeArea(
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: maxWidth),
+          constraints: BoxConstraints(maxWidth: maxWidth),
           child: Column(
             children: [
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, box) => SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.marginMobile,
+                    padding: EdgeInsets.fromLTRB(
+                      AppSpacing.marginMobile,
+                      // The bar has an edge on a computer: clear of it.
+                      AppLook.desktop ? AppSpacing.md : 0,
+                      AppSpacing.marginMobile,
+                      0,
                     ),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(minHeight: box.maxHeight),

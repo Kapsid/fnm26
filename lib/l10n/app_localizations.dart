@@ -26164,6 +26164,12 @@ abstract class AppLocalizations {
   /// **'Red card overturned: yellow'**
   String get pitchVarRedToYellow;
 
+  /// Pitch view broadcast caption, also beside a man's name in the match Timeline: after the video referee's check a second yellow card, and the red it brought, is taken back; no card is shown. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Second yellow cancelled'**
+  String get pitchVarRedCancelled;
+
   /// Pitch view broadcast caption: after the video referee's check the yellow card is upgraded to a straight red card.
   ///
   /// In en, this message translates to:
@@ -26235,6 +26241,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The referee goes to the screen and upgrades it to a red card!'**
   String get pitchComVarYellowToRed1;
+
+  /// Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The referee goes to the screen and takes the second yellow back. No red card!'**
+  String get pitchComVarRedCancelled1;
+
+  /// Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. {player} is the man who stays on. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reprieve for {player}! The second yellow is cancelled and he plays on.'**
+  String pitchComVarRedCancelled2(String player);
 
   /// Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. {player} is the man sent off. Variant 2 of 2.
   ///
@@ -39642,13 +39660,13 @@ abstract class AppLocalizations {
   /// Under backupTitle in the profile's menu.
   ///
   /// In en, this message translates to:
-  /// **'Moves your profile to a new phone'**
+  /// **'Moves your profile to a new device'**
   String get onlineBackupNote;
 
   /// On the backup code page.
   ///
   /// In en, this message translates to:
-  /// **'Write this code down. If you lose your phone, it brings back your nickname, rooms and records.'**
+  /// **'Write this code down. If you lose your device, it brings back your nickname, rooms and records.'**
   String get onlineBackupWhy;
 
   /// On the backup code page, under the code.
@@ -39696,7 +39714,7 @@ abstract class AppLocalizations {
   /// On the page for restoring a profile.
   ///
   /// In en, this message translates to:
-  /// **'Enter the backup code from your old phone. The profile will then work only on this phone.'**
+  /// **'Enter the backup code from your old device. The profile will then work only on this device.'**
   String get onlineBackupRestoreWhy;
 
   /// Error under the field for the backup code.
