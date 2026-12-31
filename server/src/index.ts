@@ -1,5 +1,7 @@
 import * as challenges from "./challenges";
 import * as players from "./players";
+import * as purchases from "./purchases";
+import * as push from "./push";
 import * as rooms from "./rooms";
 import { ApiError, type Env, readJson } from "./util";
 
@@ -26,10 +28,14 @@ async function route(request: Request, env: Env): Promise<unknown> {
   const path = url.pathname.split("/").filter((p) => p !== "");
   if (path.shift() !== "v1") throw new ApiError(404, "not_found");
   if (env.MAINTENANCE === "1") throw new ApiError(503, "maintenance");
+  // Apple knows nothing of the game's protocol.
+  if (request.method === "POST" && path.join("/") === "apple") {
+    return purchases.appleNotification(env, await readJson(request));
+  }
   if (Number(request.headers.get("x-fnm-api") ?? 0) < Number(env.MIN_API)) {
     throw new ApiError(426, "update_needed");
   }
-  const body = ["POST", "PUT", "PATCH"].includes(request.method) ? await readJson(request) : {};
+  const body = ["POST", "PUT", "PATCH", "DELETE"].includes(request.method) ? await readJson(request) : {};
   const [area = "", id = "", part = ""] = path;
   const call = `${request.method} ${area}${id === "" ? "" : "/*"}${part === "" ? "" : `/${part}`}`;
 
@@ -55,7 +61,11 @@ async function route(request: Request, env: Env): Promise<unknown> {
     case "DELETE profile":
       return rooms.deleteProfile(env, me);
     case "POST unlimited":
-      return players.claimUnlimited(env, me, body);
+      return purchases.claimUnlimited(env, me, body);
+    case "POST device":
+      return push.register(env, me, body);
+    case "DELETE device":
+      return push.unregister(env, me, body);
     case "GET players":
       return players.findPlayer(env, url.searchParams.get("nickname") ?? "");
     case "GET players/*":

@@ -3,13 +3,14 @@
   "name": "fnm-server",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   "vars": {
     // The oldest client protocol still served; older games are told to update.
     "MIN_API": "1",
     // "1" answers everything with "maintenance".
     "MAINTENANCE": "0",
-    // Only for tests and local play: "1" takes any purchase token as genuine.
+    // Only for tests and local play: "1" takes any purchase as genuine.
     "TRUST_PURCHASES": "0"
   },
   "d1_databases": [

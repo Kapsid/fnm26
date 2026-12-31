@@ -11,6 +11,9 @@ import 'package:fnm/data/online/online_api.dart';
 import 'package:fnm/data/online/online_models.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/entitlement/store_proof.dart';
+import 'package:fnm/features/settings/settings_providers.dart'
+    show appLocalizationsProvider;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -23,10 +26,10 @@ final Provider<http.Client> onlineClientProvider = Provider((ref) {
   return client;
 });
 
-/// The store's proof that Unlimited was bought, for the server to check with
-/// the store. A token of its own for now: the server takes it only where it
-/// is told to trust purchases, which is never the real one.
-final Provider<String> purchaseTokenProvider = Provider((ref) => 'local');
+/// Reads the store's signed proof that Unlimited was bought, for the server
+/// to check.
+final Provider<Future<Map<String, String>?> Function()> purchaseProofProvider =
+    Provider((ref) => readPurchaseProof);
 
 /// Keeps the profile's key on this device.
 class OnlineIdentityNotifier extends AsyncNotifier<OnlineIdentity?> {
@@ -65,6 +68,39 @@ final FutureProvider<OnlineApi> onlineApiProvider = FutureProvider(
   ),
 );
 
+/// This phone's address for notifications, once its owner allows them; null
+/// where there is none. That is everywhere for now: the address comes from
+/// Firebase, which the game is not connected to yet (docs/online.md).
+final Provider<Future<String?> Function()> pushTokenProvider = Provider(
+  (ref) =>
+      () async => null,
+);
+
+/// Has the server tell this phone of invitations and turns, in the words of
+/// the game's language. Once per start of the game, and again with a change
+/// of the language or the profile. News is no reason to fail anything.
+final FutureProvider<void> pushRegistrationProvider = FutureProvider((
+  ref,
+) async {
+  final l = ref.watch(appLocalizationsProvider);
+  final api = await ref.watch(onlineApiProvider.future);
+  if (api.identity == null) return;
+  final token = await ref.watch(pushTokenProvider)();
+  if (token == null) return;
+  try {
+    await api.post('device', {
+      'token': token,
+      // The server puts the name in.
+      'texts': {
+        'invite': l.onlineInvitedBy('{player}'),
+        'turn': l.onlineYourTurn,
+      },
+    });
+  } on OnlineException {
+    // The next start of the game tries again.
+  }
+});
+
 /// My profile, or null where none has been made on this device.
 ///
 /// Tells the server of Unlimited when it does not know of it yet. A server
@@ -91,15 +127,20 @@ final AutoDisposeFutureProvider<OnlineProfile?> onlineProfileProvider =
         try {
           profile = {
             ...profile,
-            ...await api.post('unlimited', {
-              'store': 'apple',
-              'token': ref.read(purchaseTokenProvider),
-            }),
+            // Without a proof the server is asked all the same: the trial one
+            // takes builds that never saw a store.
+            ...await api.post(
+              'unlimited',
+              await ref.read(purchaseProofProvider)() ??
+                  const {'store': 'apple', 'token': 'none'},
+            ),
           };
         } on OnlineException catch (e) {
           if (e.isOutage) rethrow;
         }
       }
+      // Only who can be in a room has anything to be told.
+      if (profile['unlimited'] == true) ref.read(pushRegistrationProvider);
       return OnlineProfile.fromJson(profile);
     });
 

@@ -4,6 +4,12 @@ export interface Env {
   MIN_API: string;
   MAINTENANCE: string;
   TRUST_PURCHASES: string;
+  /** Tests only: other keys than the stores' own (see purchases.ts). */
+  APPLE_ROOT?: string;
+  PLAY_KEY?: string;
+  FCM_URL?: string;
+  /** A secret: the JSON key of Firebase's service account (see push.ts). */
+  FIREBASE_ACCOUNT?: string;
 }
 
 /** An answer that is not a success: [code] is what the game reads. */

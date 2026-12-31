@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { arrive, hear, type LiveState, newLive } from "./live";
+import { notify } from "./push";
 import { type Env, type Json, shuffled } from "./util";
 
 export const MODES = ["classic", "career"] as const;
@@ -171,6 +172,7 @@ export class Room extends DurableObject<Env> {
     const member = this.member(player);
     if (!m) return no(404, "no_room");
     if (!member) return no(403, "not_member");
+    const before = m.turn;
     let result: Reply | null;
     switch (action) {
       case "team":
@@ -206,6 +208,10 @@ export class Room extends DurableObject<Env> {
     }
     if (result) return result;
     await this.save();
+    const { turn } = m;
+    if (turn && turn !== before && turn.player !== player && this.member(turn.player)) {
+      this.ctx.waitUntil(notify(this.env, turn.player, "turn", m));
+    }
     return { ok: this.shown() };
   }
 

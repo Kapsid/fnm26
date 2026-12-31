@@ -87,6 +87,7 @@ export async function restore(env: Env, body: Json) {
     .bind(await sha256(secret), await sha256(code))
     .first<{ id: string }>();
   if (!row) throw new ApiError(404, "wrong_code");
+  await env.DB.prepare("DELETE FROM devices WHERE player = ?").bind(row.id).run();
   return { id: row.id, secret, code };
 }
 
@@ -243,17 +244,4 @@ export async function report(env: Env, me: Player, body: Json) {
     "INSERT OR REPLACE INTO reports (reporter, target, nickname, reason, at) VALUES (?, ?, ?, ?, ?)",
   ).bind(me.id, target, player.nickname, reason, Date.now()).run();
   return {};
-}
-
-/**
- * Notes that [me] owns Unlimited. The store's own proof has to be checked
- * with Apple or Google, which needs the owner's store accounts: until that
- * is written nothing is taken on trust outside tests.
- */
-export async function claimUnlimited(env: Env, me: Player, body: Json) {
-  oneOf(body, "store", ["apple", "google"]);
-  str(body, "token", 20_000);
-  if (env.TRUST_PURCHASES !== "1") throw new ApiError(501, "purchases_unchecked");
-  await env.DB.prepare("UPDATE players SET unlimited = 1 WHERE id = ?").bind(me.id).run();
-  return { unlimited: true };
 }

@@ -1,5 +1,7 @@
+import { waitUntil } from "cloudflare:workers";
 import { checkNickname, isClean, nickKey } from "./names";
 import type { Player } from "./players";
+import { notify } from "./push";
 import { LIMITS, MODES, type Reply, type Settings } from "./room";
 import { ApiError, type Env, type Json, bad, int, oneOf, randomCode, randomHex, str } from "./util";
 
@@ -193,10 +195,14 @@ export async function invite(env: Env, me: Player, id: string, body: Json) {
     .bind(target.id, me.id).first();
   // Not told: a block is nobody's business but the one's who set it.
   if (blocked) return {};
+  const again = await env.DB.prepare("SELECT 1 FROM invites WHERE room = ? AND target = ? AND expires_at > ?")
+    .bind(id, target.id, Date.now()).first();
   await env.DB.prepare(
     `INSERT INTO invites (id, room, sender, target, expires_at) VALUES (?, ?, ?, ?, ?)
      ON CONFLICT (room, target) DO UPDATE SET sender = excluded.sender, expires_at = excluded.expires_at`,
   ).bind(randomHex(16), id, me.id, target.id, Date.now() + INVITE_LASTS).run();
+  // Asked twice, told once.
+  if (!again) waitUntil(notify(env, target.id, "invite", { id, name: room["name"] as string }, me.nickname));
   return {};
 }
 
@@ -255,6 +261,8 @@ export async function deleteProfile(env: Env, me: Player) {
     env.DB.prepare("DELETE FROM invites WHERE sender = ?1 OR target = ?1").bind(me.id),
     env.DB.prepare("DELETE FROM blocks WHERE player = ?1 OR blocked = ?1").bind(me.id),
     env.DB.prepare("DELETE FROM reports WHERE reporter = ?1 OR target = ?1").bind(me.id),
+    env.DB.prepare("DELETE FROM devices WHERE player = ?").bind(me.id),
+    env.DB.prepare("DELETE FROM claims WHERE player = ?").bind(me.id),
     env.DB.prepare("DELETE FROM matches WHERE a = ?1 OR b = ?1").bind(me.id),
     env.DB.prepare("DELETE FROM players WHERE id = ?").bind(me.id),
   ]);
