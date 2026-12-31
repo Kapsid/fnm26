@@ -64,6 +64,9 @@ Future<void> _sweepFullScreen(WidgetTester tester, Size size) async {
     Routes.campaigns: '',
     Routes.campaignBrief: '?id=transplant',
     Routes.campaignVerdict: '?careerId=$id',
+    Routes.monthly: '',
+    Routes.monthlyChallenge: '?id=mc-2027-01',
+    Routes.multiplayer: '',
     Routes.classic: '',
     Routes.classicEdition: '?year=2018',
     Routes.classicRun: '?year=2018',
@@ -92,7 +95,7 @@ Future<void> _sweepFullScreen(WidgetTester tester, Size size) async {
   };
 
   /// Full-screen routes swept elsewhere (reason beside each).
-  const elsewhere = {
+  final elsewhere = {
     // Needs its pre-simulated preview warmed first: match_tablet_test.
     Routes.match,
     // Plays a youth fixture waiting for the manager on the real match
@@ -102,6 +105,9 @@ Future<void> _sweepFullScreen(WidgetTester tester, Size size) async {
     // be reached at all (anything else redirects past it): save_lock_test
     // lays it out at every tablet size.
     Routes.saveLocked,
+    // Need a profile and a server to have anything on them:
+    // multiplayer_rooms_test lays them out on a tablet too.
+    ...{...Routes.onlineRoutes}..remove(Routes.multiplayer),
   };
 
   // Every full-screen route is either swept here or named above.

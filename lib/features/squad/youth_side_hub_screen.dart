@@ -10,7 +10,6 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
@@ -28,6 +27,7 @@ import 'package:fnm/features/squad/youth_side_providers.dart';
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -922,10 +922,7 @@ class _SquadStatusCard extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    SizedBox(
-                      width: 38,
-                      child: TacticalChip(i.player.position.label),
-                    ),
+                    PlayerPosTile(i.player),
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(

@@ -13,6 +13,7 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/associate_seed.dart';
 import 'package:fnm/data/seed/bali_seed.dart';
 import 'package:fnm/data/seed/dormant_seed.dart';
+import 'package:fnm/data/seed/monaco_seed.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -265,6 +266,7 @@ ProviderContainer _storyContainer(
             ...associateSquads,
             ...kiribatiSquad,
             ...baliSquad,
+            ...monacoSquad,
           ],
         ),
       ),
@@ -358,6 +360,11 @@ class StoryDriver {
     /// default: the stories were found before it (its rollovers stamp it).
     bool balance3 = false,
 
+    /// The 1.3 climb rules (`GrowthEra.climbKind`) from the first intake.
+    /// Off by default: the stories were found before them (their next step
+    /// stamps the intakes still to come).
+    bool growth3 = false,
+
     /// North America's and Africa's championships twice a cycle
     /// (`ContinentalBiennial.kind`) from cycle 0. Off by default, as
     /// [euro28]: the stories were found on one edition a cycle, and every
@@ -368,6 +375,11 @@ class StoryDriver {
     /// (`NaCupQualifying`), with [continentalBiennial]; on by default, as
     /// every new career.
     bool naCupQualifying = true,
+
+    /// North America's Nations Cup every two years
+    /// (`Calendar2.northAmericaTwiceKind`) from cycle 0, with
+    /// [naCupQualifying]. Off by default, as [afcQualifying].
+    bool naCupTwice = false,
 
     /// Asia's five-round qualifying (`AfcQualifying.kind`) from cycle 0.
     /// Off by default, as [continentalBiennial].
@@ -407,11 +419,13 @@ class StoryDriver {
                   euro28: euro28,
                   continentalBiennial: continentalBiennial,
                   naCupQualifying: naCupQualifying,
+                  naCupTwice: naCupTwice,
                   afcQualifying: afcQualifying,
                   southAmericaEarly: southAmericaEarly,
                   saCupLate: saCupLate,
                   difficulty2: difficulty2,
                   balance3: balance3,
+                  growth3: growth3,
                 ))
             .valueOrNull!;
     return StoryDriver(c, career.id);

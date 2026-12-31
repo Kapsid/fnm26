@@ -41,7 +41,13 @@ void main() {
       );
       final c = save.container;
       expect(c.read(premiumUnlockedProvider), isFalse);
-      expect(c.read(supporterOwnedPacksProvider), isEmpty);
+      // Nothing but the Press Pack while it is given to everyone.
+      expect(
+        c.read(supporterOwnedPacksProvider).toSet().difference({
+          SupporterPack.press,
+        }),
+        isEmpty,
+      );
       tester.view
         ..physicalSize = size
         ..devicePixelRatio = 1;

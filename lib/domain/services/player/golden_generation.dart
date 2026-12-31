@@ -79,6 +79,11 @@ abstract final class GoldenGeneration {
   static bool keepsSeeded(int nationId) =>
       _specs[nationId]?.keepSeeded ?? false;
 
+  /// Whether cohort member [id] never leaves his nation's own league: Home
+  /// Only's league men.
+  static bool isHomeBound(int id) =>
+      isGoldenId(id) && (_specs[nationOf(id)]?.homeBound ?? false);
+
   /// [nationId]'s pool [agingYears] into the save: its newgen intakes as
   /// [PlayerLifecycle.poolAt] builds them, plus the cohort aged to the year.
   /// The same floor ([minAge]) and the same development inputs as the
@@ -175,7 +180,50 @@ abstract final class GoldenGeneration {
       template: _nextWave,
       keepSeeded: true,
     ),
+    // Brazil, for Home Only: the men of its own league the world never hears
+    // of. The rule leaves a handful of the real squad (most play abroad),
+    // so these twenty-four stand beside whoever is left: seasoned league
+    // professionals who never leave ([homeBound]), a competitive side, not
+    // the Brazil the world fears.
+    58: _CohortSpec(
+      level: _brazilLevel,
+      template: _homeLeague,
+      keepSeeded: true,
+      homeBound: true,
+    ),
   };
+
+  /// The home league men's level (see [_specs]).
+  static const int _brazilLevel = 78;
+
+  /// Home Only's league men: two full elevens and two more, most of them in
+  /// their prime, a few boys for the second cycle.
+  static const List<_Member> _homeLeague = [
+    _Member(PlayerPosition.gk, 27, 0, band: _Band.plain),
+    _Member(PlayerPosition.rb, 26, 0, band: _Band.plain),
+    _Member(PlayerPosition.cb, 28, 0, band: _Band.plain),
+    _Member(PlayerPosition.cb, 25, 0, band: _Band.plain),
+    _Member(PlayerPosition.lb, 24, 0, band: _Band.plain),
+    _Member(PlayerPosition.dm, 27, 0, band: _Band.plain),
+    _Member(PlayerPosition.cm, 24, 0, band: _Band.plain),
+    _Member(PlayerPosition.am, 25, 0, band: _Band.plain),
+    _Member(PlayerPosition.rw, 23, 0, band: _Band.plain),
+    _Member(PlayerPosition.st, 26, 0, band: _Band.plain),
+    _Member(PlayerPosition.lw, 24, 0, band: _Band.plain),
+    _Member(PlayerPosition.gk, 23, 1, band: _Band.plain),
+    _Member(PlayerPosition.rb, 20, 1),
+    _Member(PlayerPosition.cb, 21, 1),
+    _Member(PlayerPosition.cb, 29, 1, band: _Band.plain),
+    _Member(PlayerPosition.lb, 28, 1, band: _Band.plain),
+    _Member(PlayerPosition.dm, 20, 1),
+    _Member(PlayerPosition.cm, 29, 1, band: _Band.plain),
+    _Member(PlayerPosition.am, 19, 1),
+    _Member(PlayerPosition.rw, 28, 1, band: _Band.plain),
+    _Member(PlayerPosition.st, 19, 1),
+    _Member(PlayerPosition.lw, 20, 1),
+    _Member(PlayerPosition.gk, 19, 2),
+    _Member(PlayerPosition.st, 30, 2, band: _Band.plain),
+  ];
 
   /// The Fallen Giant's next wave's level (see [_specs]).
   static const int _spainLevel = 87;
@@ -280,14 +328,15 @@ abstract final class GoldenGeneration {
     return out.cast<int>();
   }
 
-  /// The band a drawn potential falls in, or null for one the cohort never
-  /// takes. The high band stops below the wonderkid one, and a late bloom
+  /// The band a drawn potential falls in, or null for one no cohort ever
+  /// takes (only a grown man's place asks for a plain one). The high band stops below the wonderkid one, and a late bloom
   /// (base under 1.30, +0.30) cannot reach the superstar bar, so the cohort's
   /// superstars are exactly the [_Band.star] members.
   static _Band? _bandOf(double potential) {
     if (potential >= PlayerLifecycle.superstarPotential) return _Band.star;
     if (potential >= 1.55) return _Band.wonder;
     if (potential >= 1.20) return _Band.high;
+    if (potential >= 1) return _Band.plain;
     return null;
   }
 
@@ -304,7 +353,7 @@ abstract final class GoldenGeneration {
     final level =
         spec.level -
         _tierDrop[m.tier] +
-        (m.band == _Band.high ? 0 : 2) +
+        (m.band == _Band.high || m.band == _Band.plain ? 0 : 2) +
         rng.nextInt(5) -
         2;
     int draw() => level + rng.nextInt(7) - 3;
@@ -333,7 +382,11 @@ abstract final class GoldenGeneration {
   /// read off [PlayerAging] itself so a retune of the curve carries through.
   /// The probe's id draws the lowest potential: no superstar lift, no
   /// wonderkid relief, and at twenty-three no teenage markdown either.
+  /// Nothing for a man already there: he is drawn as he is.
   static PlayerAttributes _growthTo23(int age) {
+    if (age >= 23) {
+      return const PlayerAttributes(physical: 0, technical: 0, stamina: 0);
+    }
     const probe = Player(
       id: 0,
       nationId: 0,
@@ -357,6 +410,7 @@ class _CohortSpec {
     required this.level,
     required this.template,
     this.keepSeeded = false,
+    this.homeBound = false,
   });
 
   final int level;
@@ -369,10 +423,13 @@ class _CohortSpec {
   /// in its world; the Fallen Giant's next wave plays beside the young men
   /// Spain already has).
   final bool keepSeeded;
+
+  /// Whether the cohort's members never leave their own league.
+  final bool homeBound;
 }
 
 /// The potential draw a cohort member is made from.
-enum _Band { star, wonder, high }
+enum _Band { star, wonder, high, plain }
 
 /// One place in the cohort: position, age on the first day, which eleven.
 class _Member {

@@ -1060,7 +1060,30 @@ class FigureDirector {
     final ft = _cueAt(w, PitchCueKind.foul);
     const ref = FigureOfficial.referee;
     final fouled = _at(m.fouledId, ft);
-    if (!m.handball) {
+    if (m.handball) {
+      // His arm out from his body as the ball comes up into it, then the
+      // man who played it with both his up: "handball!"
+      _add(
+        m.foulerId,
+        _Act(ft - 0.12, ft + 0.55, FigureMotion.handball, prio: 4),
+      );
+      final xp = _at(m.foulerId, ft);
+      if (!m.advantage) {
+        _add(
+          m.fouledId,
+          _Act(
+            ft + 0.3,
+            ft + 1.9,
+            FigureMotion.appeal,
+            rate: 1.2,
+            face: fouled == null || xp == null
+                ? null
+                : math.atan2(xp.y - fouled.y, xp.x - fouled.x),
+            prio: 4,
+          ),
+        );
+      }
+    } else {
       final slide = hash(m.foulerId, _ms(ft), 13) < 0.42;
       if (slide) {
         _add(
@@ -1114,7 +1137,7 @@ class FigureDirector {
     if (!m.advantage) {
       // The fouler: "I got the ball!"; a team-mate of the man fouled
       // pointing at what was done.
-      final protestFrom = ft + (m.handball ? 0.3 : 1.25);
+      final protestFrom = ft + (m.handball ? 0.6 : 1.25);
       _add(
         m.foulerId,
         _Act(
@@ -1147,7 +1170,7 @@ class FigureDirector {
             _Act(
               ft + 0.45,
               ft + 1.7,
-              hash(best, 0, 17) < 0.5
+              !m.handball && hash(best, 0, 17) < 0.5
                   ? FigureMotion.point
                   : FigureMotion.appeal,
               face: face,

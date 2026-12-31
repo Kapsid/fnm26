@@ -42,6 +42,7 @@ final Set<int> _newDormant = {
   DormantNations.siberiaId,
   DormantNations.kiribatiId,
   DormantNations.baliId,
+  DormantNations.monacoId,
   // North America's associates (1.2.4): rows every database gains, in a
   // save's world only once it is opened (AssociateNations.addToSave).
   ...DormantNations.associates,

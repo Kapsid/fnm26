@@ -57,7 +57,6 @@ void main() {
       expect(n.ranking, greaterThan(116));
       expect(n.ranking, lessThan(133));
       expect(DormantNations.all, contains(n));
-      expect(DormantNations.all.last, n);
       expect(DormantNations.ids, contains(id));
       expect(DormantNations.additions, contains(id));
       expect(DormantNations.replaces.containsKey(id), isFalse);
@@ -266,7 +265,7 @@ void main() {
 
   group('the campaign', () {
     test('Island of the Gods: Bali added to Asia, ten cycles, Pro, medium, '
-        'last in the list', () {
+        'in the list', () {
       const def = Campaigns.bali;
       expect(def.id, 'bali');
       expect(def.nationId, id);
@@ -280,7 +279,7 @@ void main() {
       expect(def.regionalCup, RegionalCups.southeastAsia.name);
       expect(def.difficulty, CampaignDifficulty.medium);
       expect(def.rngSeed, 227);
-      expect(Campaigns.all.last, def);
+      expect(Campaigns.all, contains(def));
       expect(Campaigns.byId('bali'), def);
       // Every other campaign starts its federation as a new career does.
       for (final c in Campaigns.all) {

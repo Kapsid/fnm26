@@ -31,7 +31,8 @@ import 'package:go_router/go_router.dart';
 /// the store has not answered yet is no evidence against anybody.
 
 /// Whether [save] is Pro-locked, given its campaign [tag] (null for an
-/// ordinary save) and the entitlement as it stands.
+/// ordinary save) and the entitlement as it stands. A run that is free
+/// throughout (a monthly challenge) never is while it is still a run.
 bool saveIsProLocked(
   Career save,
   CampaignTag? tag, {
@@ -39,6 +40,7 @@ bool saveIsProLocked(
   required bool settled,
 }) =>
     settled &&
+    !((tag?.def.freeThroughout ?? false) && !tag!.moved) &&
     saveNeedsPremium(
       cyclePointer: save.cyclePointer,
       premiumUnlocked: premiumUnlocked,

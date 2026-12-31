@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/data/seed/associate_seed.dart';
 import 'package:fnm/data/seed/bali_seed.dart';
+import 'package:fnm/data/seed/monaco_seed.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
@@ -5131,4 +5132,5 @@ List<Player> dormantPool() => [
   ...associatePool(),
   ...kiribatiPool(),
   ...baliPool(),
+  ...monacoPool(),
 ];

@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -194,7 +195,7 @@ class _Row extends StatelessWidget {
     return ListTile(
       key: YouthSquadList.rowKey(player.id),
       dense: true,
-      leading: SizedBox(width: 38, child: TacticalChip(player.position.label)),
+      leading: PlayerPosTile(player),
       title: stars == null
           ? name
           : Row(

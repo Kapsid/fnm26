@@ -27,7 +27,7 @@ class _HomePhoneLayout extends StatelessWidget {
   /// Each of the two tall rows (New Game beside Saves and Campaigns) at full
   /// size, and the least it shrinks to once the logo has given way.
   static const double tileMax = 82;
-  static const double tileMin = 70;
+  static const double tileMin = 71;
 
   /// The row of small tiles (Editor, Settings).
   static const double smallMax = 52;
@@ -39,6 +39,15 @@ class _HomePhoneLayout extends StatelessWidget {
 
   /// The slim continue row.
   static const double slimHeight = 64;
+
+  /// The Multiplayer row, and the month's challenge under it at full size and
+  /// at its least.
+  static const double onlineHeight = 52;
+  static const double posterMax = 112;
+  static const double posterMin = 72;
+
+  /// The two side by side, on a phone too short for one under the other.
+  static const double onlinePairHeight = 60;
 
   static const double gap = 10;
   static const double _side = 20;
@@ -71,31 +80,51 @@ class _HomePhoneLayout extends StatelessWidget {
             ),
             child: LayoutBuilder(
               builder: (context, box) {
-                // The logo gives way first, down to [_logoMin]; only then do
-                // the tiles shrink, the tall rows before the small one, and
-                // last the big card.
-                final grid =
+                // The logo gives way first, down to [_logoMin]; then the
+                // month's poster; only then do the tiles shrink, the tall
+                // rows before the small one, and last the big card. When all
+                // of it is not enough, Multiplayer and the poster share a
+                // row (and on the very smallest phones the logo goes on
+                // giving way).
+                final tiles =
                     (hero == null ? 0 : heroMax + gap) +
                     (second == null ? 0 : slimHeight + gap) +
                     2 * tileMax +
                     gap +
                     gap +
                     smallMax;
-                var short =
-                    grid +
-                    AppSpacing.md +
-                    _brandText +
-                    _logoMin -
-                    box.maxHeight;
+                final room =
+                    box.maxHeight -
+                    tiles -
+                    AppSpacing.md -
+                    _brandText -
+                    _logoMin;
+                const stacked = onlineHeight + gap + posterMax + gap;
+                const canGive =
+                    (posterMax - posterMin) +
+                    2 * (tileMax - tileMin) +
+                    (smallMax - smallMin) +
+                    (heroMax - heroMin);
+                final paired = stacked - room > canGive;
+                var short = (paired ? onlinePairHeight + gap : stacked) - room;
+                final posterCut = paired
+                    ? 0.0
+                    : short.clamp(0.0, posterMax - posterMin);
+                short -= posterCut;
                 final tallCut = short.clamp(0.0, 2 * (tileMax - tileMin));
                 short -= tallCut;
                 final smallCut = short.clamp(0.0, smallMax - smallMin);
                 short -= smallCut;
                 final heroCut = short.clamp(0.0, heroMax - heroMin);
+                short -= heroCut;
+                // The logo has given all it can: the tagline goes too.
+                final bare = short > _logoMin / 2;
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(child: _HomeBrand(roomy: hero == null)),
+                    Expanded(
+                      child: _HomeBrand(roomy: hero == null, tagline: !bare),
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     if (hero != null) ...[
                       _HeroCard(
@@ -116,6 +145,8 @@ class _HomePhoneLayout extends StatelessWidget {
                       hasSave: hasSave,
                       tall: tileMax - tallCut / 2,
                       small: smallMax - smallCut,
+                      online: paired ? onlinePairHeight : onlineHeight,
+                      poster: paired ? null : posterMax - posterCut,
                     ),
                   ],
                 );

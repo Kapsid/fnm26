@@ -3599,7 +3599,7 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Žiadne reklamy, žiadne mikrotransakcie, žiadne predplatné. Jedna platba, aktualizácie v cene.';
+      'Žiadne reklamy, žiadne predplatné. Jedna platba, aktualizácie v cene.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9793,25 +9793,25 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Celý cyklus (kvalifikácia, kontinentálny šampionát aj majstrovstvá sveta) na dvoch uložených hrách, všetky krajiny sveta, nič nie je zamknuté. Nekonečné cykly a neobmedzený počet uložených hier sú jednorazová platba, raz, a aktualizácie sú v cene.';
+      'Celý cyklus (kvalifikácia, kontinentálny šampionát aj majstrovstvá sveta) na dvoch uložených hrách, všetky krajiny sveta, nič nie je zamknuté. Nekonečné cykly a neobmedzený počet uložených hier sú jednorazová platba, raz, a aktualizácie sú v cene. Tá istá platba odomkne aj všetky kampane, všetky klasické turnaje a multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Odomknuté';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Nekonečné cykly, neobmedzené uloženia, aktualizácie v cene. Ďakujeme.';
+      'Nekonečné cykly, neobmedzené uloženia, všetky kampane, všetky klasické turnaje, multiplayer, aktualizácie v cene. Ďakujeme.';
 
   @override
   String get settingsFromDeveloperTitle => 'Od vývojára';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy ani mikrotransakcie. Ak vás hra baví, zvážte, prosím, kúpu plnej verzie. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
+      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy. Ak vás hra baví, zvážte, prosím, kúpu plnej verzie. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy ani mikrotransakcie. Ďakujem, že ste si kúpili plnú verziu. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
+      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy. Ďakujem, že ste si kúpili plnú verziu. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17752,6 +17752,9 @@ class AppLocalizationsSk extends AppLocalizations {
   String get pitchCalloutRedCard => 'ČERVENÁ KARTA';
 
   @override
+  String get pitchCalloutHandball => 'RUKA';
+
+  @override
   String get pitchVarCheckingGoal => 'Kontrola gólu';
 
   @override
@@ -20444,6 +20447,10 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Každý ďalší cyklus kariéry po tom bezplatnom, kým vás bude trénovanie baviť.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: až 4 tréneri v miestnosti, hrá sa na ťahy a až v 5 miestnostiach naraz. Neobmedzené FNM potrebuje každý v miestnosti.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25537,4 +25544,799 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Najväčší pád';
+
+  @override
+  String get monthlyTitle => 'Výzva mesiaca';
+
+  @override
+  String get monthlyListTitle => 'Výzvy mesiaca';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'zostáva $days dní',
+      few: 'zostávajú $days dni',
+      one: 'posledný deň',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'mesiac sa skončil';
+
+  @override
+  String get monthlyDoubleCrown => 'Dvojitá koruna';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Vyhrajte čo najskôr kontinentálny šampionát aj majstrovstvá sveta.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Vydržte na lavičke všetkých $cycles cyklov. Body sú za výhry a postupy.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'vyhrané $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'nabudúce $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Body za rýchlosť';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Cyklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Výhra je za $points bodov. Ďalšie body pridá účasť na šampionáte a každý postup na ňom.';
+  }
+
+  @override
+  String get monthlyOffline => 'Dá sa hrať aj offline';
+
+  @override
+  String get monthlyStart => 'Začať výzvu';
+
+  @override
+  String get monthlyContinue => 'Pokračovať vo výzve';
+
+  @override
+  String get monthlyPlayed => 'Vaše výzvy';
+
+  @override
+  String get monthlyPlayedEmpty => 'Odohrané výzvy tu zostanú navždy.';
+
+  @override
+  String get monthlyFinal => 'Výzva sa skončila a váš výsledok je konečný.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points bodov',
+      few: '$points body',
+      one: '$points bod',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Neobmedzené FNM potrebuje každý hráč v miestnosti.';
+
+  @override
+  String get multiplayerPlayers => 'Až 4 hráči v miestnosti';
+
+  @override
+  String get multiplayerPlayersNote => 'Hráte na ťahy a vzájomné zápasy naživo';
+
+  @override
+  String get multiplayerRooms => 'Až 5 miestností naraz';
+
+  @override
+  String get multiplayerRoomsNote => 'Každá s vlastným limitom na ťah';
+
+  @override
+  String get multiplayerRecords => 'Vzájomné bilancie';
+
+  @override
+  String get multiplayerRecordsNote => 'Výhry, remízy a prehry s každým hráčom';
+
+  @override
+  String get multiplayerNotNow => 'Teraz nie';
+
+  @override
+  String get multiplayerUnavailable => 'Multiplayer teraz nie je dostupný';
+
+  @override
+  String get multiplayerUnavailableNote => 'Miestnosti ešte nie sú otvorené.';
+
+  @override
+  String get multiplayerRestWorks => 'Všetko ostatné v hre funguje ďalej.';
+
+  @override
+  String get multiplayerPlaySolo => 'Hrať sám';
+
+  @override
+  String get onlineOffline => 'Ste offline';
+
+  @override
+  String get onlineOfflineNote =>
+      'Skontrolujte pripojenie k internetu a skúste to znova.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Na serveri prebieha údržba. Skúste to neskôr.';
+
+  @override
+  String get onlineUpdate => 'Aktualizujte hru';
+
+  @override
+  String get onlineUpdateNote => 'Hranie online potrebuje najnovšiu verziu.';
+
+  @override
+  String get onlineErrorNote => 'Niečo sa nepodarilo. Skúste to znova.';
+
+  @override
+  String get onlineNickname => 'Prezývka';
+
+  @override
+  String get onlineNicknameHint => '3 až 16 znakov';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Použite písmená, číslice, medzery, bodky, pomlčky a podčiarkovníky.';
+
+  @override
+  String get onlineNicknameRefused => 'Toto meno sa nedá použiť.';
+
+  @override
+  String get onlineNicknameTaken => 'Táto prezývka je obsadená.';
+
+  @override
+  String get onlineNicknameFree => 'Táto prezývka je voľná.';
+
+  @override
+  String get onlineFlag => 'Vlajka';
+
+  @override
+  String get onlineFlagPick => 'Vybrať vlajku';
+
+  @override
+  String get onlineFlagNote => 'Vlajka neurčuje, ktoré tímy môžete viesť.';
+
+  @override
+  String get onlineProfileCreate => 'Vytvoriť profil';
+
+  @override
+  String get onlineProfileEdit => 'Upraviť profil';
+
+  @override
+  String get onlineProfileSave => 'Uložiť profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Bez e-mailu a hesla. Profil zostáva v tomto zariadení.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Ostatní hráči vás spoznajú podľa prezývky a vlajky. Bez nich sa online hrať nedá.';
+
+  @override
+  String get onlineProfilePreview => 'Takto vás uvidia ostatní';
+
+  @override
+  String get onlineProfileMine => 'Môj profil';
+
+  @override
+  String get onlineProfileOther => 'Profil hráča';
+
+  @override
+  String get onlineProfileDelete => 'Zmazať profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Odstráni všetko zo servera';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Vaša prezývka, výsledky a bilancie sa nenávratne zmažú a opustíte všetky miestnosti. Kariéry v tomto zariadení zostanú.';
+
+  @override
+  String get onlineDeletedPlayer => 'Zmazaný hráč';
+
+  @override
+  String onlineSince(String date) {
+    return 'Hrá od: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Súperi: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Najlepšie umiestnenie: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Prehry';
+
+  @override
+  String get onlineAgainstYou => 'Proti vám';
+
+  @override
+  String get onlineRecordsEmpty => 'Zatiaľ ste nehrali so žiadnym hráčom.';
+
+  @override
+  String get onlineBlock => 'Zablokovať';
+
+  @override
+  String get onlineUnblock => 'Odblokovať';
+
+  @override
+  String get onlineBlocked => 'Zablokovaní hráči';
+
+  @override
+  String get onlineBlockedNote => 'Nemôžu vás pozvať';
+
+  @override
+  String get onlineBlockedEmpty => 'Nikoho ste nezablokovali.';
+
+  @override
+  String get onlineReport => 'Nahlásiť';
+
+  @override
+  String get onlineReported => 'Ďakujeme, pozrieme sa na to.';
+
+  @override
+  String get onlineReportNickname => 'Urážlivá prezývka';
+
+  @override
+  String get onlineReportDatabase => 'Urážlivá databáza';
+
+  @override
+  String get onlineReportBehaviour => 'Nečestná hra';
+
+  @override
+  String get onlineBoard => 'Rebríček';
+
+  @override
+  String get onlineBoardMates => 'Moji súperi';
+
+  @override
+  String get onlineBoardEmpty => 'Zatiaľ nikto nemá výsledok.';
+
+  @override
+  String get onlineBoardTies =>
+      'Pri rovnosti bodov rozhoduje menej odohratých zápasov, potom skorší výsledok.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Hráči: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasický turnaj';
+
+  @override
+  String get onlineRooms => 'Miestnosti';
+
+  @override
+  String get onlineRoomsEmpty => 'Nie ste v žiadnej ďalšej miestnosti.';
+
+  @override
+  String get onlineRoomsFull => 'Už ste v 5 miestnostiach.';
+
+  @override
+  String get onlineRoomNew => 'Nová miestnosť';
+
+  @override
+  String get onlineRoomCreate => 'Vytvoriť miestnosť';
+
+  @override
+  String get onlineRoomCode => 'Kód miestnosti';
+
+  @override
+  String get onlineRoomOver => 'Dohrané';
+
+  @override
+  String get onlineEnterCode => 'Zadať kód';
+
+  @override
+  String get onlineJoin => 'Pripojiť sa';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Pridaj sa do mojej miestnosti vo FNM. Kód: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Miestnosť s týmto kódom neexistuje.';
+
+  @override
+  String get onlineRoomFull => 'Miestnosť je plná.';
+
+  @override
+  String get onlineAlreadyStarted => 'Táto miestnosť už začala.';
+
+  @override
+  String get onlineRoomOlder => 'Táto miestnosť beží na inej verzii hry.';
+
+  @override
+  String get onlineTeamTaken => 'Tento tím už má iný hráč.';
+
+  @override
+  String get onlineNoPlayer => 'Hráč s touto prezývkou neexistuje.';
+
+  @override
+  String get onlineAlreadyIn => 'Tento hráč už v miestnosti je.';
+
+  @override
+  String get onlineNoInvite => 'Táto pozvánka už neplatí.';
+
+  @override
+  String get onlineYourTurn => 'Ste na ťahu';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Na ťahu je $player';
+  }
+
+  @override
+  String get onlineSending => 'Odosiela sa výsledok';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count z $size hráčov';
+  }
+
+  @override
+  String get onlineTeams => 'Tímy';
+
+  @override
+  String get onlineTeamsOwn => 'Vlastný výber';
+
+  @override
+  String get onlineTeamsRandom => 'Náhodné';
+
+  @override
+  String get onlineTurnLimit => 'Limit na ťah';
+
+  @override
+  String get onlineNoLimit => 'Bez limitu';
+
+  @override
+  String get onlineExpiry => 'Keď vyprší čas';
+
+  @override
+  String get onlineExpiryAssistant => 'Hrá asistent';
+
+  @override
+  String get onlineExpiryForfeit => 'Prehra 0:3';
+
+  @override
+  String get onlineDatabase => 'Databáza';
+
+  @override
+  String get onlineHost => 'Hostiteľ';
+
+  @override
+  String get onlinePickTeam => 'Vyberte tím';
+
+  @override
+  String get onlineChoosing => 'Vyberá tím';
+
+  @override
+  String get onlineInvite => 'Pozvať';
+
+  @override
+  String get onlineInvitePlayer => 'Pozvať hráča';
+
+  @override
+  String get onlineInvited => 'Pozvánka odoslaná.';
+
+  @override
+  String get onlineDrawTeams => 'Náhodné tímy všetkým';
+
+  @override
+  String get onlineRedraw => 'Losovať znova';
+
+  @override
+  String get onlineTeamsBack => 'Nech si každý vyberie';
+
+  @override
+  String get onlineReady => 'Pripravené';
+
+  @override
+  String get onlineNotReady => 'Ešte nie';
+
+  @override
+  String get onlineStart => 'Začať turnaj';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Turnaj môže začať, keď budú všetci pripravení.';
+
+  @override
+  String get onlineEveryoneReady => 'Všetci sú pripravení.';
+
+  @override
+  String get onlineHostStarts => 'Všetci sú pripravení. Čaká sa na hostiteľa.';
+
+  @override
+  String get onlineLeave => 'Opustiť miestnosť';
+
+  @override
+  String get onlineLeaveBody =>
+      'Váš tím prevezme asistent. Vrátiť sa nemôžete.';
+
+  @override
+  String get onlineManagers => 'Tréneri';
+
+  @override
+  String get onlineOut => 'Vyradený';
+
+  @override
+  String get onlineLastMatches => 'Posledné zápasy';
+
+  @override
+  String get onlineByAssistant => 'odohral asistent';
+
+  @override
+  String get onlineByForfeit => 'vypršal čas';
+
+  @override
+  String get onlineInvites => 'Pozvánky';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Pozvánky: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Žiadne pozvánky.';
+
+  @override
+  String get onlineInvitesWaiting => 'Čakajú na vás';
+
+  @override
+  String get onlineInvitesSent => 'Odoslané';
+
+  @override
+  String get onlineInvitation => 'Pozvánka';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player vás pozýva';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Platí ešte $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return 'Čaká sa na odpoveď: $player';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Vstúpiť do miestnosti';
+
+  @override
+  String get onlineWhoPlays => 'Kto hrá';
+
+  @override
+  String get livePlay => 'Hrať naživo';
+
+  @override
+  String liveOffer(String player) {
+    return 'Ďalší zápas hráte proti hráčovi $player. Môžete ho odohrať naživo spolu.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player na vás čaká pri živom zápase';
+  }
+
+  @override
+  String get liveUnderWay => 'Živý zápas sa práve hrá';
+
+  @override
+  String get liveBack => 'Vrátiť sa';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Čaká sa: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Zápas sa začne, keď tu budete obaja.';
+
+  @override
+  String get liveGone => 'O tomto zápase je už rozhodnuté.';
+
+  @override
+  String get liveReconnecting => 'Pripájanie k zápasu';
+
+  @override
+  String get liveLeave => 'Opustiť zápas';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player stráca spojenie. Zápas bude po chvíli pokračovať aj tak.';
+  }
+
+  @override
+  String get livePauseMine => 'Vaša pauza';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player má pauzu';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Aj vy teraz môžete meniť zostavu a taktiku. Vaša pauza sa tým neuberie.';
+
+  @override
+  String get livePauses => 'Vaše zostávajúce pauzy';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Zostávajúce pauzy: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauzy v živom zápase';
+
+  @override
+  String get liveKnock => 'Zranenie alebo červená karta';
+
+  @override
+  String get liveGoesOn => 'Potom zápas sám pokračuje';
+
+  @override
+  String get liveNameTakers => 'Vybrať strelcov penált';
+
+  @override
+  String get liveDone => 'Hotovo, hrať ďalej';
+
+  @override
+  String get studioTabPress => 'Novinári';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Hovorca';
+
+  @override
+  String get studioTicketSeatPress => 'Prvý rad';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 miest na tlačovku · Miesto podľa ročného obdobia · Vianoce aj Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Tu hovoríte s novinármi. Vyberte si miesto, alebo ho nechajte na ročnom období. S balíčkom Tréner sedíte pri stole priamo vy.';
+
+  @override
+  String get studioPressClassic => 'Klasické pódium';
+
+  @override
+  String get studioPressBySeason => 'Podľa obdobia';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Miesto sa riadi dnešným dátumom: jar, leto, jeseň, zima, Halloween, Vianoce a Nový rok.';
+
+  @override
+  String get studioPressRooms => 'Miesta';
+
+  @override
+  String get studioPressSeasons => 'Ročné obdobia';
+
+  @override
+  String get studioPressOccasions => 'Sviatky';
+
+  @override
+  String get studioPressWall => 'Tlačová stena';
+
+  @override
+  String get studioPressPitchside => 'Pri ihrisku';
+
+  @override
+  String get studioPressHall => 'Sála zväzu';
+
+  @override
+  String get studioPressTvStudio => 'Televízne štúdio';
+
+  @override
+  String get studioPressSpring => 'Jar';
+
+  @override
+  String get studioPressSummer => 'Leto';
+
+  @override
+  String get studioPressAutumn => 'Jeseň';
+
+  @override
+  String get studioPressWinter => 'Zima';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Vianoce';
+
+  @override
+  String get studioPressNewYear => 'Nový rok';
+
+  @override
+  String get campaignCentenaryTitle => 'Sto rokov';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguaj sto rokov po prvých majstrovstvách sveta, na jeden cyklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'V roku 1930 Uruguaj usporiadal prvé majstrovstvá sveta a vyhral ich. O sto rokov neskôr hostia turnaj Španielsko, Portugalsko a Maroko a miesto Uruguaju nikto nedaruje: musíte si ho vybojovať v kvalifikácii. Ak sa to podarí, prvý zápas záverečného turnaja odohráte doma, v Montevideu. Tri milióny ľudí, slávna minulosť a jedno leto na to, pripísať k nej ďalšiu kapitolu.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Dostať sa do štvrťfinále jubilejných majstrovstiev sveta';
+
+  @override
+  String get campaignStars1Centenary => 'Dostať sa do štvrťfinále';
+
+  @override
+  String get campaignStars2Centenary => 'Postúpiť do finále';
+
+  @override
+  String get campaignStars3Centenary => 'Vyhrať majstrovstvá sveta';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'V Montevideu budú toto leto rozprávať hneď vedľa roku 1930. Na novú kapitolu sa čakalo sto rokov.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Výročie ubehlo bez oslavy. V Montevideu sa ďalej rozpráva o roku 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Hviezdy kniežatstva';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako zaujíma miesto Andorry v Európe so šiestimi hviezdami miestneho klubu, na päť cyklov';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dva štvorcové kilometre medzi Alpami a morom, slávny prístav a veľký klub, ale nikdy miesto v európskom futbale. Teraz Monako zaujalo miesto Andorry a začína na 100. mieste rebríčka. Klub urobil, čo mohol: šesť jeho hviezd prijalo monacký pas a oblieka si červeno-biely dres. Zvyšok kádra tvoria miestni hráči približne na úrovni Luxemburska. Spolu je to priemerný tím s pár hviezdami, a hviezdy nebudú mladé večne. Päť cyklov na postup na majstrovstvá Európy, potom na majstrovstvá sveta a na víťazstvo na jedných z nich.';
+
+  @override
+  String get campaignMonacoGoal => 'Postúpiť na majstrovstvá Európy';
+
+  @override
+  String get campaignStars1Monaco => 'Postúpiť na majstrovstvá Európy';
+
+  @override
+  String get campaignStars2Monaco => 'Postúpiť na majstrovstvá sveta';
+
+  @override
+  String get campaignStars3Monaco => 'Vyhrať majstrovstvá Európy alebo sveta';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Jachty v prístave trúbili celú noc. Najmenší hosť pri stole zostal až do večere.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Hviezdy sa vrátili do klubu a prístav stíchol. Skala však stojí ďalej a čaká na ďalšieho.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Len z domova';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazília len s hráčmi z brazílskej ligy, na dva cykly';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Zväz má dosť reprezentácie, ktorá sa schádza na letisku. Odo dneška smie žltý dres obliecť len ten, kto hrá v Brazílii. Slávne mená z Európy končia, ak sa nevrátia domov, a namiesto nich nastupujú chlapi, o ktorých svet nikdy nepočul. Strážte aj prestupy: kto podpíše v zahraničí, z kádra vypadne. Dva cykly na to, ukázať, že domáca liga stačí.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Dostať sa do semifinále majstrovstiev sveta';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Dostať sa do semifinále majstrovstiev sveta';
+
+  @override
+  String get campaignStars2HomeOnly => 'Vyhrať majstrovstvá sveta';
+
+  @override
+  String get campaignStars3HomeOnly => 'A vyhrať Pohár Južnej Ameriky';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Na hráčov z Európy sa už nikto nepýta. Domáca liga stačila.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Zväz pravidlo potichu zrušil a v Európe opäť zvonia telefóny.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Pravidlo: nominovať možno len hráčov z klubov vo vlastnej krajine, či už vyberáte vy, alebo niekto za vás. Kto podpíše v zahraničí, vypadne, a kto sa vráti domov, môže byť znovu nominovaný.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Len domáca liga: hráča zo zahraničného klubu nemožno nominovať. Keď sa vráti domov, môže hrať znovu.';
+
+  @override
+  String get onlineBackupTitle => 'Záložný kód';
+
+  @override
+  String get onlineBackupNote => 'Prenesie profil do nového telefónu';
+
+  @override
+  String get onlineBackupWhy =>
+      'Kód si zapíšte. Ak o telefón prídete, vráti vám prezývku, miestnosti aj bilancie.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nikomu ho neukazujte. Kto má kód, môže si váš profil vziať.';
+
+  @override
+  String get onlineBackupCopy => 'Kopírovať kód';
+
+  @override
+  String get onlineBackupCopied => 'Kód skopírovaný';
+
+  @override
+  String get onlineBackupNew => 'Vytvoriť nový kód';
+
+  @override
+  String get onlineBackupNewBody => 'Starý kód prestane platiť.';
+
+  @override
+  String get onlineBackupHave => 'Už profil mám';
+
+  @override
+  String get onlineBackupRestore => 'Obnoviť profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Zadajte záložný kód zo starého telefónu. Profil potom bude fungovať iba v tomto telefóne.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Tento kód neplatí. Skontrolujte ho a skúste to znova.';
 }

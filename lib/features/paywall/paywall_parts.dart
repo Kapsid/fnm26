@@ -74,6 +74,9 @@ enum PaywallBenefit {
   /// The Classic Cups editions that need Unlimited, by year.
   classicCups,
 
+  /// Online rooms with other managers.
+  multiplayer,
+
   /// No ceiling on saves.
   saves,
 
@@ -86,9 +89,9 @@ enum PaywallBenefit {
 /// [PaywallBenefit.carryOn]) appear only where a save is actually in hand.
 ///
 /// Every door lists everything Unlimited really gates (careers past the free
-/// cycle, the Unlimited campaigns, the locked Classic Cups editions, save
-/// slots): a buyer must never find out afterwards that it also unlocked
-/// something, or that it did not.
+/// cycle, the Unlimited campaigns, the locked Classic Cups editions,
+/// multiplayer, save slots): a buyer must never find out afterwards that it
+/// also unlocked something, or that it did not.
 List<PaywallBenefit> paywallBenefitsFor(PaywallContext context) =>
     switch (context) {
       PaywallContext.cycle || PaywallContext.save => const [
@@ -96,6 +99,7 @@ List<PaywallBenefit> paywallBenefitsFor(PaywallContext context) =>
         PaywallBenefit.carryOn,
         PaywallBenefit.campaigns,
         PaywallBenefit.classicCups,
+        PaywallBenefit.multiplayer,
         PaywallBenefit.saves,
         PaywallBenefit.noAds,
       ],
@@ -103,6 +107,7 @@ List<PaywallBenefit> paywallBenefitsFor(PaywallContext context) =>
         PaywallBenefit.classicCups,
         PaywallBenefit.career,
         PaywallBenefit.campaigns,
+        PaywallBenefit.multiplayer,
         PaywallBenefit.saves,
         PaywallBenefit.noAds,
       ],
@@ -110,6 +115,7 @@ List<PaywallBenefit> paywallBenefitsFor(PaywallContext context) =>
         PaywallBenefit.campaigns,
         PaywallBenefit.career,
         PaywallBenefit.classicCups,
+        PaywallBenefit.multiplayer,
         PaywallBenefit.saves,
         PaywallBenefit.noAds,
       ],
@@ -118,12 +124,14 @@ List<PaywallBenefit> paywallBenefitsFor(PaywallContext context) =>
         PaywallBenefit.career,
         PaywallBenefit.campaigns,
         PaywallBenefit.classicCups,
+        PaywallBenefit.multiplayer,
         PaywallBenefit.noAds,
       ],
       PaywallContext.general => const [
         PaywallBenefit.career,
         PaywallBenefit.campaigns,
         PaywallBenefit.classicCups,
+        PaywallBenefit.multiplayer,
         PaywallBenefit.saves,
         PaywallBenefit.noAds,
       ],
@@ -158,6 +166,7 @@ class PaywallBenefits extends StatelessWidget {
         PaywallBenefit.career => l.paywallBenefitCareer,
         PaywallBenefit.campaigns => l.paywallBenefitCampaigns,
         PaywallBenefit.classicCups => l.paywallBenefitClassicCups,
+        PaywallBenefit.multiplayer => l.paywallBenefitMultiplayer,
         PaywallBenefit.saves => l.paywallBenefitSaves,
         PaywallBenefit.noAds => l.paywallBenefitNoAds,
       };
@@ -167,6 +176,7 @@ class PaywallBenefits extends StatelessWidget {
     PaywallBenefit.carryOn => Icons.bookmark_rounded,
     PaywallBenefit.campaigns => Icons.flag_rounded,
     PaywallBenefit.classicCups => Icons.history_rounded,
+    PaywallBenefit.multiplayer => Icons.groups_rounded,
     PaywallBenefit.saves => Icons.save_rounded,
     PaywallBenefit.noAds => Icons.block_rounded,
   };

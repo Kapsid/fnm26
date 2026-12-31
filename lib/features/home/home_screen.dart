@@ -12,11 +12,15 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/campaign/campaign_ui.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/career/saves_screen.dart';
 import 'package:fnm/features/home/home_next_line_providers.dart';
+import 'package:fnm/features/monthly/monthly_list_screen.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
+import 'package:fnm/features/monthly/monthly_ui.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -36,6 +40,10 @@ class HomeScreen extends ConsumerWidget {
   static const Key campaignContinueKey = Key('home.campaignContinue');
   static const Key classicKey = Key('home.classic');
   static const Key editorKey = Key('home.editor');
+
+  /// The Multiplayer row, and the challenge of the month under it.
+  static const Key multiplayerKey = Key('home.multiplayer');
+  static const Key monthlyKey = Key('home.monthly');
 
   /// The way back into the last normal save: the big card or the slim one.
   static const Key continueCareerKey = Key('home.continueCareer');

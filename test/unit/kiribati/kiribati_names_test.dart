@@ -236,8 +236,11 @@ void main() {
       expect(def.goal, CampaignGoal.firstWinThenContinentalThenKnockout);
       expect(def.difficulty, CampaignDifficulty.hard);
       expect(def.rngSeed, 226);
-      // Last but one: Island of the Gods (Bali) came after it.
-      expect(Campaigns.all[Campaigns.all.length - 2], def);
+      // Island of the Gods (Bali) came right after it.
+      expect(
+        Campaigns.all.indexOf(def),
+        Campaigns.all.indexOf(Campaigns.bali) - 1,
+      );
       expect(Campaigns.byId('kiribati'), def);
     });
 

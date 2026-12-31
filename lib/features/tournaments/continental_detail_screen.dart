@@ -258,7 +258,7 @@ List<Widget> _continentalTabViews(
         children: [
           if (data.playerIsHost) QualifyingNoteCard(text: l.tourContQualSeeded),
           QualifyingNoteCard(
-            text: na.edition == 0
+            text: na.fromPrevious
                 ? l.tourContQualNaCupPrev(cup)
                 : l.tourContQualNaCupNow(cup),
           ),

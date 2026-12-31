@@ -154,11 +154,12 @@ class CareerTransferService {
           k.startsWith('campaign:') &&
           (Campaigns.byId(k.substring('campaign:'.length))?.needsPro ?? false),
     );
-    if (importNeedsPremium(
-      cyclePointer: CareerBundle.cyclePointerOf(read.bundle!),
-      premiumUnlocked: premium,
-      proCampaign: proCampaign,
-    )) {
+    if (!(campaign?.freeThroughout ?? false) &&
+        importNeedsPremium(
+          cyclePointer: CareerBundle.cyclePointerOf(read.bundle!),
+          premiumUnlocked: premium,
+          proCampaign: proCampaign,
+        )) {
       return BundleRejection.needsPremium;
     }
     // The career's own copy of its world comes from outside the device, so

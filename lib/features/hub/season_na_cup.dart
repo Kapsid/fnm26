@@ -7,9 +7,11 @@ part of 'hub_providers.dart';
 /// North America Cup qualifying on the real region's shape (see
 /// [NaCupQualifying]): the Nations Cup's quarter-finals, its Finals Four
 /// from their winners, and each championship's preliminary round and
-/// field. The first edition's preliminary round is drawn with the calendar
-/// (`CareerService.buildBiennialQualifying`); the second's here, once the
-/// quarter-finals are played out.
+/// field. An edition filled from this cycle's own Nations Cup has its
+/// preliminary round drawn here, once that cup's ties are played out: the
+/// second always, the first where the cycle opens with a cup (see
+/// [Calendar2.northAmericaTwiceKind]). Otherwise the first's is drawn with
+/// the calendar (`CareerService.buildBiennialQualifying`).
 ///
 /// Split out of [SeasonService] for navigability only: same library, same
 /// state.
@@ -38,7 +40,7 @@ extension SeasonNaCup on SeasonService {
     const kind = CompetitionKind.nationsLeague;
     final edition = Calendar2.gradedEdition(
       na,
-      calendar2: await isCalendar2(_comp, careerId, cycle),
+      twice: await Calendar2.twiceIn(_comp, careerId, cycle),
     );
     for (final r in const ['NSF', 'NFINAL', NaCupQualifying.qfLeg1]) {
       if ((await _comp.fixturesByRound(
@@ -107,7 +109,11 @@ extension SeasonNaCup on SeasonService {
           SeasonService.finalsYear(career.cyclePointer),
           na,
           edition,
-          calendar2: await isCalendar2(_comp, careerId, career.cyclePointer),
+          twice: await Calendar2.twiceIn(
+            _comp,
+            careerId,
+            career.cyclePointer,
+          ),
         ),
       );
       final leg1 = SeasonCycle._notBeforeToday(days.leg1, career.inGameDate);
@@ -145,9 +151,9 @@ extension SeasonNaCup on SeasonService {
 
   /// North America's [edition] field on the real region's shape (see
   /// [NaCupQualifying]): the [hosts], the quarter-final winners, the
-  /// preliminary round's winners. Null while it is not yet known: the
-  /// second edition's quarter-finals still to play, its preliminary round
-  /// drawn now, or either edition's preliminary round still to play.
+  /// preliminary round's winners. Null while it is not yet known: its
+  /// Nations Cup's quarter-finals still to play, its preliminary round
+  /// drawn now, or still to play.
   Future<List<int>?> _naCupField(
     Career career,
     int edition,
@@ -168,7 +174,10 @@ extension SeasonNaCup on SeasonService {
       wcYear: wcYear,
       edition: edition,
     );
-    if (edition == 0) {
+    // Both editions off a Nations Cup of their own cycle where it plays two
+    // (the first cup fills the first edition), the second alone otherwise.
+    final twice = await Calendar2.twiceIn(_comp, careerId, cycle);
+    if (edition == 0 && !twice.contains(na)) {
       final leagueA =
           await CareerService.naPreviousLeagueA(_comp, careerId, cycle) ??
           const <List<int>>[];
@@ -181,10 +190,9 @@ extension SeasonNaCup on SeasonService {
       );
     } else {
       const kind = CompetitionKind.nationsLeague;
-      final ncEdition = Calendar2.gradedEdition(
-        na,
-        calendar2: await isCalendar2(_comp, careerId, cycle),
-      );
+      final ncEdition = twice.contains(na)
+          ? edition
+          : Calendar2.gradedEdition(na, twice: twice);
       final tables = await _comp.tournamentGroupTables(
         careerId,
         kind,
@@ -264,7 +272,7 @@ extension SeasonNaCup on SeasonService {
             careerId: careerId,
             cycle: cycle,
             wcYear: wcYear,
-            edition: 1,
+            edition: edition,
             nations: nations.values.toList(),
             hosts: hosts.toSet(),
             direct: direct,
@@ -291,7 +299,7 @@ extension SeasonNaCup on SeasonService {
             _comp,
             careerId,
             wcYear: wcYear,
-            edition: 1,
+            edition: edition,
           );
           if (prelims.isNotEmpty) return null;
         }
@@ -317,7 +325,7 @@ extension SeasonNaCup on SeasonService {
             careerId: careerId,
             cycle: cycle,
             wcYear: wcYear,
-            edition: 1,
+            edition: edition,
             nations: nations.values.toList(),
             hosts: hosts.toSet(),
             direct: direct,
@@ -336,7 +344,7 @@ extension SeasonNaCup on SeasonService {
             _comp,
             careerId,
             wcYear: wcYear,
-            edition: 1,
+            edition: edition,
           );
           // Drawn now: its winners are known only once it is played.
           if (prelims.isNotEmpty) return null;

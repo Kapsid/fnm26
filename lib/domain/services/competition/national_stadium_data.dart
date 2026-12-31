@@ -1412,6 +1412,9 @@ const Map<int, List<(String, int)>> nationalStadiumData = {
   // Vatican City (dormant): a borrowed ground in Rome, then its own pitch
   // inside the walls.
   217: [('Rome', 3000), ('Vatican City', 1500)],
+  // Monaco (dormant): the ground by the sea in Fontvieille, then a small one
+  // by the harbour.
+  228: [('Fontvieille', 16000), ('La Condamine', 4000)],
   // Antarctica (dormant): a pitch rolled flat on the snow at Port
   // Meridian, its biggest station, and another at Aurora Station.
   218: [('Port Meridian', 1200), ('Aurora Station', 500)],

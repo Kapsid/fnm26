@@ -46,6 +46,7 @@ import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -694,11 +695,8 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
             );
             final banner = ref.watch(tacticsHostProvider).readOnlyBanner;
             // A capped selection (the Fallen Giant's under-22s) says so.
-            final capped =
-                ref
-                    .watch(selectionAgeCapProvider(widget.careerId))
-                    .valueOrNull !=
-                null;
+            // So does one held to its own league (Home Only's).
+            final capped = ref.watch(selectionRuleProvider(widget.careerId));
             if (switcher == null && banner == null && !capped) return layout;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -1383,7 +1381,7 @@ class _PlayerToggle extends StatelessWidget {
     return ListTile(
       dense: true,
       onTap: change == null ? null : () => change(!selected),
-      leading: SizedBox(width: 40, child: TacticalChip(player.position.label)),
+      leading: PlayerPosTile(player),
       title: Row(
         children: [
           Flexible(

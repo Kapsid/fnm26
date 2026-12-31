@@ -3496,7 +3496,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Walang ads, walang microtransaction, walang subscription. Isang bayad lang, kasama na ang mga update.';
+      'Walang ads, walang subscription. Isang bayad lang, kasama na ang mga update.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9448,25 +9448,25 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Isang kumpletong cycle (kwalipikasyon, ang kampeonato ng kontinente mo at ang Kampeonato ng Mundo) sa dalawang save, bawat bansa sa mundo, walang tinipid. Ang walang katapusang cycle at walang limitasyong save ay isang bayad lang, minsanan, kasama na ang mga update.';
+      'Isang kumpletong cycle (kwalipikasyon, ang kampeonato ng kontinente mo at ang Kampeonato ng Mundo) sa dalawang save, bawat bansa sa mundo, walang tinipid. Ang walang katapusang cycle at walang limitasyong save ay isang bayad lang, minsanan, kasama na ang mga update. Binubuksan din ng parehong bayad ang bawat kampanya, bawat klasikong torneo at ang multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Naka-unlock';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Walang katapusang cycle, walang limitasyong save, kasama ang mga update. Salamat.';
+      'Walang katapusang cycle, walang limitasyong save, bawat kampanya, bawat klasikong torneo, multiplayer, kasama ang mga update. Salamat.';
 
   @override
   String get settingsFromDeveloperTitle => 'Mula sa developer';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads o microtransaction kailanman. Kung nasisiyahan ka sa laro, pag-isipan mong bilhin ang buong bersyon. Ito ang nagpapatuloy ng mga update.';
+      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads kailanman. Kung nasisiyahan ka sa laro, pag-isipan mong bilhin ang buong bersyon. Ito ang nagpapatuloy ng mga update.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads o microtransaction kailanman. Salamat sa pagbili ng buong bersyon. Ito ang nagpapatuloy ng mga update.';
+      'Ang Football Nations Manager ay gawa ng isang tao at susuportahan sa mahabang panahon. Hindi magkakaroon ng ads kailanman. Salamat sa pagbili ng buong bersyon. Ito ang nagpapatuloy ng mga update.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17328,6 +17328,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchCalloutRedCard => 'PULANG KARD';
 
   @override
+  String get pitchCalloutHandball => 'HANDBALL';
+
+  @override
   String get pitchVarCheckingGoal => 'Sinusuri ang goal';
 
   @override
@@ -20024,6 +20027,10 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Bawat career cycle pagkatapos ng libre, hangga\'t gusto mong magpatuloy sa pagma-manage.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: hanggang 4 na manager sa isang kuwarto, salitan sa paglalaro, sa hanggang 5 kuwarto nang sabay. Kailangan ng lahat sa kuwarto ang Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25110,4 +25117,806 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Pinakamalaking pagbaba';
+
+  @override
+  String get monthlyTitle => 'Hamon ng buwan';
+
+  @override
+  String get monthlyListTitle => 'Mga buwanang hamon';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days araw na lang',
+      one: 'Huling araw',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Tapos na ang buwan';
+
+  @override
+  String get monthlyDoubleCrown => 'Dobleng Korona';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Ipanalo ang kampeonato ng kontinente at ang Kampeonato ng Mundo nang pinakamaaga.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Manatiling manager sa lahat ng $cycles siklo. May puntos ang mga panalo at layo ng narating sa kampeonato.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'napanalunan noong $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'susunod sa $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Puntos sa bilis';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Siklo $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'May $points puntos ang bawat panalo. May dagdag ang pagpasok at paglayo sa isang kampeonato.';
+  }
+
+  @override
+  String get monthlyOffline => 'Puwedeng laruin offline';
+
+  @override
+  String get monthlyStart => 'Simulan ang hamon';
+
+  @override
+  String get monthlyContinue => 'Ituloy ang hamon';
+
+  @override
+  String get monthlyPlayed => 'Mga hamon mo';
+
+  @override
+  String get monthlyPlayedEmpty => 'Mananatili rito ang mga hamong nilaro mo.';
+
+  @override
+  String get monthlyFinal =>
+      'Tapos na ang hamong ito at pinal na ang resulta mo.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points puntos',
+      one: '$points puntos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Kailangan ng bawat manlalaro sa kuwarto ang Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Hanggang 4 na manlalaro sa isang kuwarto';
+
+  @override
+  String get multiplayerPlayersNote => 'Maghalinhinan at magharap nang live';
+
+  @override
+  String get multiplayerRooms => 'Hanggang 5 kuwarto nang sabay';
+
+  @override
+  String get multiplayerRoomsNote =>
+      'May sariling limitasyon sa turno ang bawat isa';
+
+  @override
+  String get multiplayerRecords => 'Rekord sa isa\'t isa';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Panalo, tabla at talo laban sa bawat manlalaro';
+
+  @override
+  String get multiplayerNotNow => 'Hindi ngayon';
+
+  @override
+  String get multiplayerUnavailable => 'Hindi available ang multiplayer ngayon';
+
+  @override
+  String get multiplayerUnavailableNote => 'Hindi pa bukas ang mga kuwarto.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Gumagana gaya ng dati ang lahat ng iba pa sa laro.';
+
+  @override
+  String get multiplayerPlaySolo => 'Maglaro nang mag-isa';
+
+  @override
+  String get onlineOffline => 'Offline ka';
+
+  @override
+  String get onlineOfflineNote =>
+      'Suriin ang koneksyon mo sa internet at subukan ulit.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Inaayos ang server. Subukan ulit mamaya.';
+
+  @override
+  String get onlineUpdate => 'I-update ang laro';
+
+  @override
+  String get onlineUpdateNote =>
+      'Kailangan ng pinakabagong bersyon para maglaro online.';
+
+  @override
+  String get onlineErrorNote => 'May naging problema. Subukan ulit.';
+
+  @override
+  String get onlineNickname => 'Palayaw';
+
+  @override
+  String get onlineNicknameHint => '3 hanggang 16 na karakter';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Gumamit ng mga letra, numero, puwang, tuldok, gitling at underscore.';
+
+  @override
+  String get onlineNicknameRefused => 'Hindi magagamit ang pangalang ito.';
+
+  @override
+  String get onlineNicknameTaken => 'May gumagamit na ng palayaw na ito.';
+
+  @override
+  String get onlineNicknameFree => 'Puwede ang palayaw na ito.';
+
+  @override
+  String get onlineFlag => 'Watawat';
+
+  @override
+  String get onlineFlagPick => 'Pumili ng watawat';
+
+  @override
+  String get onlineFlagNote =>
+      'Hindi watawat ang nagpapasya kung aling koponan ang puwede mong hawakan.';
+
+  @override
+  String get onlineProfileCreate => 'Gumawa ng profile';
+
+  @override
+  String get onlineProfileEdit => 'I-edit ang profile';
+
+  @override
+  String get onlineProfileSave => 'I-save ang profile';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Walang email at walang password. Nananatili ang profile sa device na ito.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Makikilala ka ng ibang manlalaro sa palayaw at watawat mo. Kailangan ang mga ito para maglaro online.';
+
+  @override
+  String get onlineProfilePreview => 'Ganito ka nakikita ng iba';
+
+  @override
+  String get onlineProfileMine => 'Profile ko';
+
+  @override
+  String get onlineProfileOther => 'Profile ng manlalaro';
+
+  @override
+  String get onlineProfileDelete => 'Burahin ang profile';
+
+  @override
+  String get onlineProfileDeleteNote => 'Inaalis ang lahat sa server';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Permanenteng mabubura ang palayaw, mga resulta at record mo at aalis ka sa lahat ng kuwarto. Mananatili ang mga career sa device na ito.';
+
+  @override
+  String get onlineDeletedPlayer => 'Binurang manlalaro';
+
+  @override
+  String onlineSince(String date) {
+    return 'Naglalaro mula: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Mga kalaban: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Pinakamataas na puwesto: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Mga talo';
+
+  @override
+  String get onlineAgainstYou => 'Laban sa iyo';
+
+  @override
+  String get onlineRecordsEmpty => 'Wala ka pang nakakalabang ibang manlalaro.';
+
+  @override
+  String get onlineBlock => 'I-block';
+
+  @override
+  String get onlineUnblock => 'I-unblock';
+
+  @override
+  String get onlineBlocked => 'Mga naka-block';
+
+  @override
+  String get onlineBlockedNote => 'Hindi ka nila maiimbitahan';
+
+  @override
+  String get onlineBlockedEmpty => 'Wala kang bina-block.';
+
+  @override
+  String get onlineReport => 'I-report';
+
+  @override
+  String get onlineReported => 'Salamat, titingnan namin ito.';
+
+  @override
+  String get onlineReportNickname => 'Nakakasakit na palayaw';
+
+  @override
+  String get onlineReportDatabase => 'Nakakasakit na database';
+
+  @override
+  String get onlineReportBehaviour => 'Madayang paglalaro';
+
+  @override
+  String get onlineBoard => 'Leaderboard';
+
+  @override
+  String get onlineBoardMates => 'Mga kalaban ko';
+
+  @override
+  String get onlineBoardEmpty => 'Wala pang may resulta.';
+
+  @override
+  String get onlineBoardTies =>
+      'Kapag tabla sa puntos, mas kaunting laban ang nauuna, saka ang mas maagang resulta.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Mga manlalaro: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours oras';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasikong Torneo';
+
+  @override
+  String get onlineRooms => 'Mga kuwarto';
+
+  @override
+  String get onlineRoomsEmpty => 'Wala ka sa ibang kuwarto.';
+
+  @override
+  String get onlineRoomsFull => 'Nasa 5 kuwarto ka na.';
+
+  @override
+  String get onlineRoomNew => 'Bagong kuwarto';
+
+  @override
+  String get onlineRoomCreate => 'Gumawa ng kuwarto';
+
+  @override
+  String get onlineRoomCode => 'Code ng kuwarto';
+
+  @override
+  String get onlineRoomOver => 'Tapos na';
+
+  @override
+  String get onlineEnterCode => 'Ilagay ang code';
+
+  @override
+  String get onlineJoin => 'Sumali';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Sumali sa kuwarto ko sa FNM. Code: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Walang kuwartong may ganitong code.';
+
+  @override
+  String get onlineRoomFull => 'Puno na ang kuwarto.';
+
+  @override
+  String get onlineAlreadyStarted => 'Nagsimula na ang kuwartong ito.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Ibang bersyon ng laro ang gamit ng kuwartong ito.';
+
+  @override
+  String get onlineTeamTaken => 'Hawak na ng ibang manlalaro ang koponang ito.';
+
+  @override
+  String get onlineNoPlayer => 'Walang manlalarong may ganitong palayaw.';
+
+  @override
+  String get onlineAlreadyIn => 'Nasa kuwarto na ang manlalarong ito.';
+
+  @override
+  String get onlineNoInvite => 'Hindi na wasto ang imbitasyong ito.';
+
+  @override
+  String get onlineYourTurn => 'Ikaw na';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Si $player na';
+  }
+
+  @override
+  String get onlineSending => 'Ipinapadala ang resulta';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count sa $size manlalaro';
+  }
+
+  @override
+  String get onlineTeams => 'Mga koponan';
+
+  @override
+  String get onlineTeamsOwn => 'Sariling pili';
+
+  @override
+  String get onlineTeamsRandom => 'Random';
+
+  @override
+  String get onlineTurnLimit => 'Limitasyon ng turno';
+
+  @override
+  String get onlineNoLimit => 'Walang limitasyon';
+
+  @override
+  String get onlineExpiry => 'Kapag naubos ang oras';
+
+  @override
+  String get onlineExpiryAssistant => 'Katulong ang maglalaro';
+
+  @override
+  String get onlineExpiryForfeit => 'Talo 0-3';
+
+  @override
+  String get onlineDatabase => 'Database';
+
+  @override
+  String get onlineHost => 'Host';
+
+  @override
+  String get onlinePickTeam => 'Pumili ng koponan';
+
+  @override
+  String get onlineChoosing => 'Pumipili ng koponan';
+
+  @override
+  String get onlineInvite => 'Imbitahan';
+
+  @override
+  String get onlineInvitePlayer => 'Mag-imbita ng manlalaro';
+
+  @override
+  String get onlineInvited => 'Naipadala ang imbitasyon.';
+
+  @override
+  String get onlineDrawTeams => 'Random na koponan para sa lahat';
+
+  @override
+  String get onlineRedraw => 'Bumunot ulit';
+
+  @override
+  String get onlineTeamsBack => 'Hayaang pumili ang lahat';
+
+  @override
+  String get onlineReady => 'Handa na ako';
+
+  @override
+  String get onlineNotReady => 'Hindi pa';
+
+  @override
+  String get onlineStart => 'Simulan ang torneo';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Puwedeng magsimula ang torneo kapag handa na ang lahat.';
+
+  @override
+  String get onlineEveryoneReady => 'Handa na ang lahat.';
+
+  @override
+  String get onlineHostStarts => 'Handa na ang lahat. Hinihintay ang host.';
+
+  @override
+  String get onlineLeave => 'Umalis sa kuwarto';
+
+  @override
+  String get onlineLeaveBody =>
+      'Ang katulong ang hahawak sa koponan mo. Hindi ka na makakabalik.';
+
+  @override
+  String get onlineManagers => 'Mga manager';
+
+  @override
+  String get onlineOut => 'Laglag na';
+
+  @override
+  String get onlineLastMatches => 'Mga huling laban';
+
+  @override
+  String get onlineByAssistant => 'nilaro ng katulong';
+
+  @override
+  String get onlineByForfeit => 'naubos ang oras';
+
+  @override
+  String get onlineInvites => 'Mga imbitasyon';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Mga imbitasyon: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Walang imbitasyon.';
+
+  @override
+  String get onlineInvitesWaiting => 'Naghihintay sa iyo';
+
+  @override
+  String get onlineInvitesSent => 'Naipadala';
+
+  @override
+  String get onlineInvitation => 'Imbitasyon';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return 'Iniimbitahan ka ni $player';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'May bisa pa nang $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return 'Hindi pa sumasagot si $player';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Pumasok sa kuwarto';
+
+  @override
+  String get onlineWhoPlays => 'Sino ang naglalaro';
+
+  @override
+  String get livePlay => 'Maglaro nang live';
+
+  @override
+  String liveOffer(String player) {
+    return 'Ang susunod mong laban ay kontra kay $player. Puwede ninyo itong laruin nang live.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return 'Hinihintay ka ni $player para sa live na laban';
+  }
+
+  @override
+  String get liveUnderWay => 'Nagaganap ang live na laban';
+
+  @override
+  String get liveBack => 'Bumalik';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Hinihintay si $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'Magsisimula ang laban kapag narito na kayong dalawa.';
+
+  @override
+  String get liveGone => 'Napagpasyahan na ang labang ito.';
+
+  @override
+  String get liveReconnecting => 'Kumokonekta sa laban';
+
+  @override
+  String get liveLeave => 'Umalis sa laban';
+
+  @override
+  String liveRivalAway(String player) {
+    return 'Nawalan ng koneksiyon si $player. Magpapatuloy pa rin ang laban maya-maya.';
+  }
+
+  @override
+  String get livePauseMine => 'Pahinga mo';
+
+  @override
+  String livePauseRival(String player) {
+    return 'Nagpapahinga si $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Puwede mo ring baguhin ngayon ang lineup at taktika. Hindi nito nababawasan ang pahinga mo.';
+
+  @override
+  String get livePauses => 'Natitira mong pahinga';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Natitirang pahinga: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pahinga sa live na laban';
+
+  @override
+  String get liveKnock => 'Injury o pulang kard';
+
+  @override
+  String get liveGoesOn => 'Pagkatapos ay kusang magpapatuloy ang laban';
+
+  @override
+  String get liveNameTakers => 'Pumili ng sisipa ng penalty';
+
+  @override
+  String get liveDone => 'Tapos na, ituloy ang laro';
+
+  @override
+  String get studioTabPress => 'Press';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Tagapagsalita';
+
+  @override
+  String get studioTicketSeatPress => 'Unang hilera';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 silid para sa press conference · Silid ayon sa panahon · Pasko at Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Dito mo hinaharap ang press. Pumili ng silid, o hayaang ang panahon ang pumili. Sa Manager pack, ikaw mismo ang nakaupo sa mesa.';
+
+  @override
+  String get studioPressClassic => 'Klasikong entablado';
+
+  @override
+  String get studioPressBySeason => 'Ayon sa panahon';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Sinusundan ng silid ang petsa ngayon: tagsibol, tag-init, taglagas, taglamig, Halloween, Pasko at Bagong Taon.';
+
+  @override
+  String get studioPressRooms => 'Mga silid';
+
+  @override
+  String get studioPressSeasons => 'Mga panahon';
+
+  @override
+  String get studioPressOccasions => 'Mga okasyon';
+
+  @override
+  String get studioPressWall => 'Press wall';
+
+  @override
+  String get studioPressPitchside => 'Tabi ng field';
+
+  @override
+  String get studioPressHall => 'Bulwagan ng pederasyon';
+
+  @override
+  String get studioPressTvStudio => 'TV studio';
+
+  @override
+  String get studioPressSpring => 'Tagsibol';
+
+  @override
+  String get studioPressSummer => 'Tag-init';
+
+  @override
+  String get studioPressAutumn => 'Taglagas';
+
+  @override
+  String get studioPressWinter => 'Taglamig';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Pasko';
+
+  @override
+  String get studioPressNewYear => 'Bagong Taon';
+
+  @override
+  String get campaignCentenaryTitle => 'Ang Sentenaryo';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, isandaang taon matapos ang unang Kampeonato ng Mundo, sa loob ng isang cycle';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Noong 1930, ang Uruguay ang nag-host ng unang Kampeonato ng Mundo at nanalo rito. Makalipas ang isandaang taon, Spain, Portugal at Morocco ang host at walang magbibigay ng puwesto sa Uruguay: kailangan mong mag-qualify. Kapag nagawa mo, sa sariling bayan lalaruin ang unang laban mo sa finals, sa Montevideo. Tatlong milyong tao, isang ipinagmamalaking lumang kuwento at isang tag-init para isulat ang susunod na kabanata.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Umabot sa quarterfinal ng Kampeonato ng Mundo ng sentenaryo';
+
+  @override
+  String get campaignStars1Centenary => 'Umabot sa quarterfinal';
+
+  @override
+  String get campaignStars2Centenary => 'Umabot sa final';
+
+  @override
+  String get campaignStars3Centenary => 'Ipanalo ang Kampeonato ng Mundo';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Sa Montevideo, ikukuwento nila ito katabi ng 1930. Matagal na paghihintay ang isandaang taon para sa bagong kabanata.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Lumipas ang sentenaryo nang walang pagdiriwang. Sa Montevideo, 1930 pa rin ang ikinukuwento.';
+
+  @override
+  String get campaignMonacoTitle => 'Mga Bituin ng Prinsipado';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Pumalit ang Monaco sa puwesto ng Andorra sa Europa kasama ang anim na bituin ng lokal na club, sa loob ng limang cycle';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dalawang kilometro kuwadrado sa pagitan ng Alps at dagat, isang tanyag na daungan at isang malaking club, pero kailanman ay walang puwesto sa football ng Europa. Ngayon, kinuha ng Monaco ang puwesto ng Andorra at magsisimula sa ika-100. Ginawa ng club ang bahagi nito: anim sa mga bituin nito ang tumanggap ng pasaporte ng Monaco at magsusuot ng pula at puti. Ang iba pa sa squad ay mga tagaroon na halos kapantay ng Luxembourg. Karaniwang koponan ito na may ilang bituin, at hindi habambuhay na bata ang mga bituin. Limang cycle para makarating sa Kampeonato ng Europa, tapos sa Kampeonato ng Mundo, at ipanalo ang isa sa mga ito.';
+
+  @override
+  String get campaignMonacoGoal => 'Makapasok sa isang Kampeonato ng Europa';
+
+  @override
+  String get campaignStars1Monaco => 'Makapasok sa isang Kampeonato ng Europa';
+
+  @override
+  String get campaignStars2Monaco => 'Makapasok sa isang Kampeonato ng Mundo';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Ipanalo ang Kampeonato ng Europa o ang Kampeonato ng Mundo';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Buong gabing bumusina ang mga yate sa daungan. Nanatili hanggang hapunan ang pinakamaliit na bisita sa mesa.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Bumalik na sa club ang mga bituin at tahimik ang daungan. Naroon pa rin ang Bato para sa susunod.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Taga-rito Lang';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazil, mga manlalaro lang ng liga ng Brazil, sa loob ng dalawang cycle';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Sawa na ang pederasyon sa pambansang koponang sa airport nagkikita. Mula ngayon, ang naglalaro lang sa Brazil ang puwedeng magsuot ng dilaw na jersey. Labas ang mga sikat na pangalan sa Europa, maliban kung uuwi sila, at kapalit nila ang mga lalaking hindi pa naririnig ng mundo. Bantayan din ang mga transfer: mawawala sa squad mo ang manlalarong pipirma sa ibang bansa. Dalawang cycle para ipakitang sapat na ang sariling liga.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Umabot sa semi-final ng isang Kampeonato ng Mundo';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Umabot sa semi-final ng isang Kampeonato ng Mundo';
+
+  @override
+  String get campaignStars2HomeOnly => 'Ipanalo ang Kampeonato ng Mundo';
+
+  @override
+  String get campaignStars3HomeOnly => 'At ipanalo ang Copa ng Timog Amerika';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Wala nang naghahanap sa mga nasa Europa. Sapat na ang sariling liga.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Tahimik na inalis ng pederasyon ang patakaran, at tumutunog na naman ang mga telepono sa Europa.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Patakaran: mga manlalaro lang ng club sa sariling bansa ang puwedeng piliin, ikaw man o sinumang pumipili para sa iyo. Aalis sa listahan ang pipirma sa ibang bansa, at puwede na ulit ang uuwi.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Sariling liga lang: hindi puwedeng i-call up ang manlalaro ng club sa ibang bansa. Kapag umuwi siya, puwede na siya ulit.';
+
+  @override
+  String get onlineBackupTitle => 'Backup code';
+
+  @override
+  String get onlineBackupNote => 'Inililipat ang profile mo sa bagong telepono';
+
+  @override
+  String get onlineBackupWhy =>
+      'Isulat ang code na ito. Kung mawala ang telepono mo, ibabalik nito ang palayaw, mga kuwarto at mga rekord mo.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Huwag itong ipakita kahit kanino. Maaaring kunin ng may hawak ng code ang profile mo.';
+
+  @override
+  String get onlineBackupCopy => 'Kopyahin ang code';
+
+  @override
+  String get onlineBackupCopied => 'Nakopya ang code';
+
+  @override
+  String get onlineBackupNew => 'Gumawa ng bagong code';
+
+  @override
+  String get onlineBackupNewBody => 'Hindi na gagana ang lumang code.';
+
+  @override
+  String get onlineBackupHave => 'May profile na ako';
+
+  @override
+  String get onlineBackupRestore => 'Ibalik ang profile';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Ilagay ang backup code mula sa luma mong telepono. Pagkatapos nito, sa teleponong ito na lang gagana ang profile.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Hindi gumagana ang code na ito. Suriin ito at subukan ulit.';
 }

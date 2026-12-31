@@ -3489,7 +3489,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Nincs reklám, nincs mikrotranzakció, nincs előfizetés. Egyetlen fizetés, a frissítésekkel együtt.';
+      'Nincs reklám, nincs előfizetés. Egyetlen fizetés, a frissítésekkel együtt.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9414,25 +9414,25 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Egy teljes ciklus (selejtezők, a kontinentális bajnokságod és a világbajnokság) két mentésen, a világ minden országával, semmit nem visszatartva. A végtelen ciklusok és a korlátlan mentés egyetlen, egyszeri fizetés, a frissítésekkel együtt.';
+      'Egy teljes ciklus (selejtezők, a kontinentális bajnokságod és a világbajnokság) két mentésen, a világ minden országával, semmit nem visszatartva. A végtelen ciklusok és a korlátlan mentés egyetlen, egyszeri fizetés, a frissítésekkel együtt. Ugyanez a fizetés megnyitja az összes kampányt, az összes klasszikus tornát és a többjátékos módot is.';
 
   @override
   String get settingsUnlockedTitle => 'Feloldva';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Végtelen ciklusok, korlátlan mentés, a frissítésekkel együtt. Köszönöm.';
+      'Végtelen ciklusok, korlátlan mentés, minden kampány, minden klasszikus torna, többjátékos mód, a frissítésekkel együtt. Köszönöm.';
 
   @override
   String get settingsFromDeveloperTitle => 'A fejlesztőtől';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés vagy mikrotranzakció. Ha élvezed a játékot, kérlek, fontold meg a teljes verzió megvásárlását. Ez tartja életben a frissítéseket.';
+      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés. Ha élvezed a játékot, kérlek, fontold meg a teljes verzió megvásárlását. Ez tartja életben a frissítéseket.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés vagy mikrotranzakció. Köszönöm, hogy megvetted a teljes verziót. Ez tartja életben a frissítéseket.';
+      'A Football Nations Managert egyetlen ember készíti, és hosszú távon is frissíteni fogja. Soha nem lesz benne hirdetés. Köszönöm, hogy megvetted a teljes verziót. Ez tartja életben a frissítéseket.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17263,6 +17263,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pitchCalloutRedCard => 'PIROS LAP';
 
   @override
+  String get pitchCalloutHandball => 'KEZEZÉS';
+
+  @override
   String get pitchVarCheckingGoal => 'Gól ellenőrzése';
 
   @override
@@ -19942,6 +19945,10 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Minden további karrierciklus az ingyenes után, ameddig csak kedved van irányítani.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Többjátékos mód: legfeljebb 4 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25002,4 +25009,803 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Legnagyobb esés';
+
+  @override
+  String get monthlyTitle => 'A hónap kihívása';
+
+  @override
+  String get monthlyListTitle => 'Havi kihívások';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Még $days nap',
+      one: 'Utolsó nap',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'A hónap véget ért';
+
+  @override
+  String get monthlyDoubleCrown => 'Dupla korona';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Nyerd meg minél előbb a kontinensbajnokságot és a világbajnokságot.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Maradj a kispadon mind a $cycles cikluson át. A győzelmek és a tornák eredményei pontot érnek.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'megnyerve: $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'legközelebb: $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Pontok a gyorsaságért';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Ciklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Egy győzelem $points pontot ér. A tornákra kijutás és a továbbjutás továbbiakat ad.';
+  }
+
+  @override
+  String get monthlyOffline => 'Offline is játszható';
+
+  @override
+  String get monthlyStart => 'Kihívás indítása';
+
+  @override
+  String get monthlyContinue => 'Kihívás folytatása';
+
+  @override
+  String get monthlyPlayed => 'Kihívásaid';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'A lejátszott kihívások örökre itt maradnak.';
+
+  @override
+  String get monthlyFinal => 'A kihívás véget ért, az eredményed végleges.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points pont',
+      one: '$points pont',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Többjátékos mód';
+
+  @override
+  String get multiplayerEveryone =>
+      'A szoba minden játékosának Unlimited kell.';
+
+  @override
+  String get multiplayerPlayers => 'Legfeljebb 4 játékos egy szobában';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Játsszatok felváltva, egymás ellen élőben';
+
+  @override
+  String get multiplayerRooms => 'Legfeljebb 5 szoba egyszerre';
+
+  @override
+  String get multiplayerRoomsNote => 'Mindegyik saját időkorláttal';
+
+  @override
+  String get multiplayerRecords => 'Egymás elleni mérleg';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Győzelmek, döntetlenek és vereségek minden játékos ellen';
+
+  @override
+  String get multiplayerNotNow => 'Most nem';
+
+  @override
+  String get multiplayerUnavailable => 'A többjátékos mód most nem érhető el';
+
+  @override
+  String get multiplayerUnavailableNote => 'A szobák még nem nyíltak meg.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'A játékban minden más a megszokott módon működik.';
+
+  @override
+  String get multiplayerPlaySolo => 'Egyedül játszom';
+
+  @override
+  String get onlineOffline => 'Nincs kapcsolat';
+
+  @override
+  String get onlineOfflineNote =>
+      'Ellenőrizd az internetkapcsolatot, és próbáld újra.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'A szerver karbantartás alatt áll. Próbáld újra később.';
+
+  @override
+  String get onlineUpdate => 'Frissítsd a játékot';
+
+  @override
+  String get onlineUpdateNote => 'Az online játékhoz a legújabb verzió kell.';
+
+  @override
+  String get onlineErrorNote => 'Valami hiba történt. Próbáld újra.';
+
+  @override
+  String get onlineNickname => 'Becenév';
+
+  @override
+  String get onlineNicknameHint => '3–16 karakter';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Betűket, számokat, szóközt, pontot, kötőjelet és aláhúzást használhatsz.';
+
+  @override
+  String get onlineNicknameRefused => 'Ez a név nem használható.';
+
+  @override
+  String get onlineNicknameTaken => 'Ez a becenév foglalt.';
+
+  @override
+  String get onlineNicknameFree => 'Ez a becenév szabad.';
+
+  @override
+  String get onlineFlag => 'Zászló';
+
+  @override
+  String get onlineFlagPick => 'Zászló kiválasztása';
+
+  @override
+  String get onlineFlagNote =>
+      'A zászló nem határozza meg, mely csapatokat irányíthatod.';
+
+  @override
+  String get onlineProfileCreate => 'Profil létrehozása';
+
+  @override
+  String get onlineProfileEdit => 'Profil szerkesztése';
+
+  @override
+  String get onlineProfileSave => 'Profil mentése';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Nincs e-mail és jelszó. A profil ezen az eszközön marad.';
+
+  @override
+  String get onlineProfileWhy =>
+      'A többi játékos a beceneved és a zászlód alapján ismer meg. Ezek kellenek az online játékhoz.';
+
+  @override
+  String get onlineProfilePreview => 'Így látnak mások';
+
+  @override
+  String get onlineProfileMine => 'Saját profil';
+
+  @override
+  String get onlineProfileOther => 'Játékos profilja';
+
+  @override
+  String get onlineProfileDelete => 'Profil törlése';
+
+  @override
+  String get onlineProfileDeleteNote => 'Mindent eltávolít a szerverről';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'A beceneved, az eredményeid és a mérlegeid végleg törlődnek, és minden szobából kilépsz. Az eszközön lévő karriereid megmaradnak.';
+
+  @override
+  String get onlineDeletedPlayer => 'Törölt játékos';
+
+  @override
+  String onlineSince(String date) {
+    return 'Játszik azóta: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Ellenfelek: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Legjobb helyezés: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Vereségek';
+
+  @override
+  String get onlineAgainstYou => 'Ellened';
+
+  @override
+  String get onlineRecordsEmpty => 'Még nem játszottál más játékossal.';
+
+  @override
+  String get onlineBlock => 'Tiltás';
+
+  @override
+  String get onlineUnblock => 'Tiltás feloldása';
+
+  @override
+  String get onlineBlocked => 'Letiltott játékosok';
+
+  @override
+  String get onlineBlockedNote => 'Nem hívhatnak meg';
+
+  @override
+  String get onlineBlockedEmpty => 'Senkit sem tiltottál le.';
+
+  @override
+  String get onlineReport => 'Jelentés';
+
+  @override
+  String get onlineReported => 'Köszönjük, megnézzük.';
+
+  @override
+  String get onlineReportNickname => 'Sértő becenév';
+
+  @override
+  String get onlineReportDatabase => 'Sértő adatbázis';
+
+  @override
+  String get onlineReportBehaviour => 'Sportszerűtlen játék';
+
+  @override
+  String get onlineBoard => 'Ranglista';
+
+  @override
+  String get onlineBoardMates => 'Ellenfeleim';
+
+  @override
+  String get onlineBoardEmpty => 'Még senkinek nincs eredménye.';
+
+  @override
+  String get onlineBoardTies =>
+      'Pontegyenlőségnél a kevesebb lejátszott meccs, majd a korábbi eredmény dönt.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Játékosok: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours óra';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes perc';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasszikus torna';
+
+  @override
+  String get onlineRooms => 'Szobák';
+
+  @override
+  String get onlineRoomsEmpty => 'Nem vagy más szobában.';
+
+  @override
+  String get onlineRoomsFull => 'Már 5 szobában vagy.';
+
+  @override
+  String get onlineRoomNew => 'Új szoba';
+
+  @override
+  String get onlineRoomCreate => 'Szoba létrehozása';
+
+  @override
+  String get onlineRoomCode => 'Szobakód';
+
+  @override
+  String get onlineRoomOver => 'Befejezve';
+
+  @override
+  String get onlineEnterCode => 'Kód megadása';
+
+  @override
+  String get onlineJoin => 'Csatlakozás';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Gyere a szobámba az FNM-ben. Kód: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Nincs szoba ezzel a kóddal.';
+
+  @override
+  String get onlineRoomFull => 'A szoba megtelt.';
+
+  @override
+  String get onlineAlreadyStarted => 'Ez a szoba már elindult.';
+
+  @override
+  String get onlineRoomOlder => 'Ez a szoba a játék másik verzióját használja.';
+
+  @override
+  String get onlineTeamTaken => 'Ez a csapat már másé.';
+
+  @override
+  String get onlineNoPlayer => 'Nincs játékos ezzel a becenévvel.';
+
+  @override
+  String get onlineAlreadyIn => 'Ez a játékos már a szobában van.';
+
+  @override
+  String get onlineNoInvite => 'Ez a meghívó már nem érvényes.';
+
+  @override
+  String get onlineYourTurn => 'Te jössz';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Most jön: $player';
+  }
+
+  @override
+  String get onlineSending => 'Eredmény küldése';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count / $size játékos';
+  }
+
+  @override
+  String get onlineTeams => 'Csapatok';
+
+  @override
+  String get onlineTeamsOwn => 'Saját választás';
+
+  @override
+  String get onlineTeamsRandom => 'Véletlen';
+
+  @override
+  String get onlineTurnLimit => 'Időkorlát körönként';
+
+  @override
+  String get onlineNoLimit => 'Nincs';
+
+  @override
+  String get onlineExpiry => 'Ha lejár az idő';
+
+  @override
+  String get onlineExpiryAssistant => 'A segéd játszik';
+
+  @override
+  String get onlineExpiryForfeit => '0:3-as vereség';
+
+  @override
+  String get onlineDatabase => 'Adatbázis';
+
+  @override
+  String get onlineHost => 'Házigazda';
+
+  @override
+  String get onlinePickTeam => 'Válassz csapatot';
+
+  @override
+  String get onlineChoosing => 'Csapatot választ';
+
+  @override
+  String get onlineInvite => 'Meghívás';
+
+  @override
+  String get onlineInvitePlayer => 'Játékos meghívása';
+
+  @override
+  String get onlineInvited => 'Meghívó elküldve.';
+
+  @override
+  String get onlineDrawTeams => 'Véletlen csapat mindenkinek';
+
+  @override
+  String get onlineRedraw => 'Új sorsolás';
+
+  @override
+  String get onlineTeamsBack => 'Mindenki maga választ';
+
+  @override
+  String get onlineReady => 'Kész vagyok';
+
+  @override
+  String get onlineNotReady => 'Még nem';
+
+  @override
+  String get onlineStart => 'Torna indítása';
+
+  @override
+  String get onlineStartWhenReady =>
+      'A torna akkor indulhat, ha mindenki kész.';
+
+  @override
+  String get onlineEveryoneReady => 'Mindenki kész.';
+
+  @override
+  String get onlineHostStarts => 'Mindenki kész. Várunk a házigazdára.';
+
+  @override
+  String get onlineLeave => 'Kilépés a szobából';
+
+  @override
+  String get onlineLeaveBody =>
+      'A csapatodat a segéd veszi át. Nem térhetsz vissza.';
+
+  @override
+  String get onlineManagers => 'Szövetségi kapitányok';
+
+  @override
+  String get onlineOut => 'Kiesett';
+
+  @override
+  String get onlineLastMatches => 'Legutóbbi meccsek';
+
+  @override
+  String get onlineByAssistant => 'a segéd játszotta';
+
+  @override
+  String get onlineByForfeit => 'lejárt az idő';
+
+  @override
+  String get onlineInvites => 'Meghívók';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Meghívók: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Nincs meghívó.';
+
+  @override
+  String get onlineInvitesWaiting => 'Rád várnak';
+
+  @override
+  String get onlineInvitesSent => 'Elküldött';
+
+  @override
+  String get onlineInvitation => 'Meghívó';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player meghív';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Még érvényes: $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player még nem válaszolt';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Belépés a szobába';
+
+  @override
+  String get onlineWhoPlays => 'Kik játszanak';
+
+  @override
+  String get livePlay => 'Élő játék';
+
+  @override
+  String liveOffer(String player) {
+    return 'A következő meccsed ellenfele $player. Élőben is lejátszhatjátok együtt.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player élő meccsre vár rád';
+  }
+
+  @override
+  String get liveUnderWay => 'Az élő meccs zajlik';
+
+  @override
+  String get liveBack => 'Vissza';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Várakozás: $player';
+  }
+
+  @override
+  String get liveWaitNote =>
+      'A meccs akkor kezdődik, ha mindketten itt vagytok.';
+
+  @override
+  String get liveGone => 'Ez a meccs már eldőlt.';
+
+  @override
+  String get liveReconnecting => 'Csatlakozás a meccshez';
+
+  @override
+  String get liveLeave => 'Kilépés a meccsből';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player kapcsolata megszakadt. A meccs kis idő múlva így is folytatódik.';
+  }
+
+  @override
+  String get livePauseMine => 'A te szüneted';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player szünetet tart';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Most te is módosíthatod a felállást és a taktikát. Nem kerül szünetedbe.';
+
+  @override
+  String get livePauses => 'Megmaradt szüneteid';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Megmaradt szünetek: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Szünetek élő meccsen';
+
+  @override
+  String get liveKnock => 'Sérülés vagy piros lap';
+
+  @override
+  String get liveGoesOn => 'Utána a meccs magától folytatódik';
+
+  @override
+  String get liveNameTakers => 'Tizenegyesrúgók kiválasztása';
+
+  @override
+  String get liveDone => 'Kész, mehet tovább';
+
+  @override
+  String get studioTabPress => 'Sajtó';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Szóvivő';
+
+  @override
+  String get studioTicketSeatPress => 'Első sor';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 sajtóterem · Terem évszak szerint · Karácsony és Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Itt találkozol a sajtóval. Válassz termet, vagy bízd az évszakra. A Kapitány csomaggal te magad ülsz az asztalnál.';
+
+  @override
+  String get studioPressClassic => 'Klasszikus pódium';
+
+  @override
+  String get studioPressBySeason => 'Évszak szerint';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'A terem a mai dátumot követi: tavasz, nyár, ősz, tél, Halloween, karácsony és újév.';
+
+  @override
+  String get studioPressRooms => 'Termek';
+
+  @override
+  String get studioPressSeasons => 'Évszakok';
+
+  @override
+  String get studioPressOccasions => 'Ünnepek';
+
+  @override
+  String get studioPressWall => 'Sajtófal';
+
+  @override
+  String get studioPressPitchside => 'A pálya mellett';
+
+  @override
+  String get studioPressHall => 'Szövetségi terem';
+
+  @override
+  String get studioPressTvStudio => 'Tévéstúdió';
+
+  @override
+  String get studioPressSpring => 'Tavasz';
+
+  @override
+  String get studioPressSummer => 'Nyár';
+
+  @override
+  String get studioPressAutumn => 'Ősz';
+
+  @override
+  String get studioPressWinter => 'Tél';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Karácsony';
+
+  @override
+  String get studioPressNewYear => 'Újév';
+
+  @override
+  String get campaignCentenaryTitle => 'A századik év';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, száz évvel az első világbajnokság után, egy ciklusra';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930-ban Uruguay rendezte az első világbajnokságot, és meg is nyerte. Száz évvel később Spanyolország, Portugália és Marokkó a házigazda, és senki sem ajándékoz helyet Uruguaynak: ki kell harcolnod. Ha sikerül, a torna első meccsét otthon játszod, Montevideóban. Hárommillió ember, egy büszke régi történet és egyetlen nyár, hogy megírd a következő fejezetét.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Bejutni a jubileumi világbajnokság negyeddöntőjébe';
+
+  @override
+  String get campaignStars1Centenary => 'Bejutni a negyeddöntőbe';
+
+  @override
+  String get campaignStars2Centenary => 'Bejutni a döntőbe';
+
+  @override
+  String get campaignStars3Centenary => 'Megnyerni a világbajnokságot';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Montevideóban ezt 1930 mellett fogják mesélni. Száz év hosszú várakozás volt egy új fejezetre.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'A jubileum ünnep nélkül telt el. Montevideóban továbbra is 1930-ról mesélnek.';
+
+  @override
+  String get campaignMonacoTitle => 'A Hercegség csillagai';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco öt ciklusra átveszi Andorra helyét Európában, a helyi klub hat csillagával';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Két négyzetkilométer az Alpok és a tenger között, híres kikötő és nagy klub, de sosem jutott hely az európai futballban. Most Monaco átveszi Andorra helyét, és a 100. helyről indul. A klub megtette a magáét: hat csillaga monacói útlevelet kapott, és magára ölti a piros-fehéret. A keret többi része helyi játékos, nagyjából luxemburgi szinten. Ebből egy átlagos csapat lesz néhány csillaggal, és a csillagok nem maradnak örökké fiatalok. Öt ciklus, hogy kijuss egy Európa-bajnokságra, majd egy világbajnokságra, és az egyiket meg is nyerd.';
+
+  @override
+  String get campaignMonacoGoal => 'Kijutni egy Európa-bajnokságra';
+
+  @override
+  String get campaignStars1Monaco => 'Kijutni egy Európa-bajnokságra';
+
+  @override
+  String get campaignStars2Monaco => 'Kijutni egy világbajnokságra';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Megnyerni az Európa-bajnokságot vagy a világbajnokságot';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'A kikötő jachtjai egész éjjel dudáltak. Az asztal legkisebb vendége ott maradt vacsorára.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'A csillagok visszatértek a klubjukhoz, a kikötő elcsendesedett. A Szikla még ott áll, és várja a következőt.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Csak hazai';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazília, csak a brazil bajnokság játékosaival, két ciklusra';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'A szövetség megelégelte a válogatottat, amely a repülőtéren találkozik. Mától csak az húzhatja fel a sárga mezt, aki Brazíliában játszik. Az Európában játszó híres nevek kimaradnak, hacsak haza nem térnek, a helyükön pedig olyanok állnak, akikről a világ sosem hallott. Figyeld az átigazolásokat is: aki külföldre szerződik, kikerül a keretedből. Két ciklus, hogy megmutasd: a hazai bajnokság is elég.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Bejutni egy világbajnokság elődöntőjébe';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Bejutni egy világbajnokság elődöntőjébe';
+
+  @override
+  String get campaignStars2HomeOnly => 'Megnyerni a világbajnokságot';
+
+  @override
+  String get campaignStars3HomeOnly => 'És megnyerni a Dél-amerikai Kupát';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Az Európában játszókat már senki sem emlegeti. Elég volt a hazai bajnokság.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'A szövetség csendben eltörölte a szabályt, és Európában újra csörögnek a telefonok.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Szabály: csak a saját ország klubjaiban játszók válogathatók, akár te választasz, akár más helyetted. Aki külföldre szerződik, kiesik, aki hazatér, újra válogatható.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Csak hazai bajnokság: külföldi klub játékosa nem hívható meg. Ha hazatér, újra meghívható.';
+
+  @override
+  String get onlineBackupTitle => 'Biztonsági kód';
+
+  @override
+  String get onlineBackupNote => 'Új telefonra viszi át a profilodat';
+
+  @override
+  String get onlineBackupWhy =>
+      'Írd fel ezt a kódot. Ha elveszíted a telefonod, visszaadja a beceneved, a szobáidat és a mérlegeidet.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Ne mutasd meg senkinek. Akinek megvan a kód, elveheti a profilodat.';
+
+  @override
+  String get onlineBackupCopy => 'Kód másolása';
+
+  @override
+  String get onlineBackupCopied => 'Kód kimásolva';
+
+  @override
+  String get onlineBackupNew => 'Új kód készítése';
+
+  @override
+  String get onlineBackupNewBody => 'A régi kód többé nem fog működni.';
+
+  @override
+  String get onlineBackupHave => 'Már van profilom';
+
+  @override
+  String get onlineBackupRestore => 'Profil visszaállítása';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Írd be a régi telefonod biztonsági kódját. A profil ezután csak ezen a telefonon fog működni.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Ez a kód nem működik. Ellenőrizd, és próbáld újra.';
 }

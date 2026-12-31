@@ -31,6 +31,8 @@ abstract final class NationGeography {
     'TCH': 'centralEurope',
     // Vatican City, a dormant nation: inside Rome.
     'VAT': 'italyMalta',
+    // Monaco, a dormant nation: on the coast between Nice and Italy.
+    'MON': 'westEurope',
     'FIN': 'scandinavia',
     'FRA': 'westEurope',
     'GEO': 'caucasus',

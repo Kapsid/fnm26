@@ -9,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// app reads no package info at run time; this is where it learns what it
 /// is. Bumped with the pubspec: `app_version_test.dart` holds the two
 /// together.
-const String appVersion = '1.2.3';
+const String appVersion = '1.3.0';
 
 /// [appVersion], as a provider so a test can stand in another release.
 final Provider<String> appVersionProvider = Provider((ref) => appVersion);

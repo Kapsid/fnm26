@@ -291,8 +291,11 @@ class MessageService {
     // seeded from the pre-start ranking (see `ContinentalBiennial`). Its
     // best went straight through without a match and the manager was never
     // told why; he hears it now, with where his side stands. A host hears
-    // of his place at the host ceremony.
+    // of his place at the host ceremony. Nothing to tell where the cycle
+    // opens with a Nations Cup of its own: the place is won in it.
+    final naTwice = await Calendar2.twiceIn(comp, careerId, cycle);
     if (conf == Confederation.northAmerica &&
+        !naTwice.contains(conf) &&
         ContinentalBiennial.naSeededAtStart(cycle) &&
         await ContinentalBiennial.isOn(comp, careerId, cycle)) {
       final key = 'naentry:$cycle:${career.nationId}';
@@ -376,7 +379,7 @@ class MessageService {
                   wcYear,
                   Confederation.northAmerica,
                   Calendar2.firstEdition,
-                  calendar2: true,
+                  twice: naTwice,
                 ),
                 berths,
               ]),
@@ -405,17 +408,24 @@ class MessageService {
       // The cup on the real 2026-27 shape (see NaNationsCup): its
       // quarter-finals and its Play-In, both in November.
       final na27 = await NaNationsCup.isOn(comp, careerId, cycle, 0);
-      if (na27) {
+      for (final e in Calendar2.editionsOf(conf!, twice: naTwice)) {
+        if (!await NaNationsCup.isOn(comp, careerId, cycle, e)) continue;
+        // The championship it fills: the cycle's second for its only cup,
+        // else the one of the summer after.
+        final fills = naTwice.contains(conf) ? e : 1;
+        // The cup in the old slot keeps the key it always had.
+        final suffix = fills == 1 ? '' : ':e$fills';
         final qf = mineOf(
           await comp.fixturesByRound(
             careerId,
             NaNationsCup.qfLeg1,
             kind: CompetitionKind.nationsLeague,
             confederation: Confederation.northAmerica,
+            edition: e,
           ),
           NaNationsCup.qfLeg1,
         );
-        final key = 'naqf:$cycle';
+        final key = 'naqf:$cycle$suffix';
         if (qf != null && !existing.contains(key)) {
           drafts.add(
             _Draft(
@@ -427,7 +437,7 @@ class MessageService {
               ]),
               MsgText(MsgKey.newsNaQfNovemberBody, [
                 nameOf(opponentOf(qf)),
-                await contEdition(edition: 1),
+                await contEdition(edition: fills),
               ]),
               qf.date.year,
               1,
@@ -440,10 +450,11 @@ class MessageService {
             NaNationsCup.playInLeg1,
             kind: CompetitionKind.nationsLeague,
             confederation: Confederation.northAmerica,
+            edition: e,
           ),
           NaNationsCup.playInLeg1,
         );
-        final playInKey = 'napi:$cycle';
+        final playInKey = 'napi:$cycle$suffix';
         if (playIn != null && !existing.contains(playInKey)) {
           drafts.add(
             _Draft(
@@ -455,7 +466,7 @@ class MessageService {
               ]),
               MsgText(MsgKey.newsNaPlayInBody, [
                 nameOf(opponentOf(playIn)),
-                await contEdition(edition: 1),
+                await contEdition(edition: fills),
               ]),
               playIn.date.year,
               1,

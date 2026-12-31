@@ -3588,7 +3588,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Без рекламы, без микротранзакций, без подписки. Один платёж, обновления включены.';
+      'Без рекламы, без подписки. Один платёж, обновления включены.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9641,25 +9641,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Полный цикл (отбор, континентальный чемпионат и чемпионат мира) в двух сохранениях, все сборные мира, без ограничений. Бесконечные циклы и безлимитные сохранения – это один платёж, один раз, с обновлениями.';
+      'Полный цикл (отбор, континентальный чемпионат и чемпионат мира) в двух сохранениях, все сборные мира, без ограничений. Бесконечные циклы и безлимитные сохранения – это один платёж, один раз, с обновлениями. Тот же платёж открывает все кампании, все классические кубки и мультиплеер.';
 
   @override
   String get settingsUnlockedTitle => 'Открыто';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Бесконечные циклы, безлимитные сохранения, обновления включены. Спасибо.';
+      'Бесконечные циклы, безлимитные сохранения, все кампании, все классические кубки, мультиплеер, обновления включены. Спасибо.';
 
   @override
   String get settingsFromDeveloperTitle => 'От разработчика';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager делает один человек, и игра будет поддерживаться долго. В ней никогда не будет рекламы и микротранзакций. Если игра тебе нравится, подумай о покупке полной версии. Именно она обеспечивает новые обновления.';
+      'Football Nations Manager делает один человек, и игра будет поддерживаться долго. В ней никогда не будет рекламы. Если игра тебе нравится, подумай о покупке полной версии. Именно она обеспечивает новые обновления.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager делает один человек, и игра будет поддерживаться долго. В ней никогда не будет рекламы и микротранзакций. Спасибо за покупку полной версии. Именно она обеспечивает новые обновления.';
+      'Football Nations Manager делает один человек, и игра будет поддерживаться долго. В ней никогда не будет рекламы. Спасибо за покупку полной версии. Именно она обеспечивает новые обновления.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17560,6 +17560,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get pitchCalloutRedCard => 'КРАСНАЯ КАРТОЧКА';
 
   @override
+  String get pitchCalloutHandball => 'ИГРА РУКОЙ';
+
+  @override
   String get pitchVarCheckingGoal => 'Проверка гола';
 
   @override
@@ -20273,6 +20276,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Каждый цикл карьеры после бесплатного, сколько бы ты ни хотел оставаться у руля.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Мультиплеер: до 4 тренеров в комнате, игра по очереди, до 5 комнат одновременно. Unlimited нужен каждому в комнате.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25358,4 +25365,805 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Худшее падение';
+
+  @override
+  String get monthlyTitle => 'Испытание месяца';
+
+  @override
+  String get monthlyListTitle => 'Испытания месяца';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'осталось $days дня',
+      many: 'осталось $days дней',
+      few: 'осталось $days дня',
+      one: 'остался $days день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'месяц закончился';
+
+  @override
+  String get monthlyDoubleCrown => 'Двойная корона';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Выиграй как можно раньше континентальный чемпионат и чемпионат мира.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Продержись у руля все циклы: $cycles. Очки дают победы и успехи на чемпионатах.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'выигран в $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'следующий в $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Очки за скорость';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Цикл $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Победа приносит $points очков. Выход на чемпионат и продвижение в нём добавляют ещё.';
+  }
+
+  @override
+  String get monthlyOffline => 'Можно играть офлайн';
+
+  @override
+  String get monthlyStart => 'Начать испытание';
+
+  @override
+  String get monthlyContinue => 'Продолжить испытание';
+
+  @override
+  String get monthlyPlayed => 'Твои испытания';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Сыгранные испытания остаются здесь навсегда.';
+
+  @override
+  String get monthlyFinal =>
+      'Испытание закончилось, твой результат окончательный.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points очка',
+      many: '$points очков',
+      few: '$points очка',
+      one: '$points очко',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Мультиплеер';
+
+  @override
+  String get multiplayerEveryone => 'Каждому игроку в комнате нужен Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'До 4 игроков в комнате';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Играйте по очереди, а матчи между собой вживую';
+
+  @override
+  String get multiplayerRooms => 'До 5 комнат одновременно';
+
+  @override
+  String get multiplayerRoomsNote => 'В каждой свой лимит на ход';
+
+  @override
+  String get multiplayerRecords => 'Личные встречи';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Победы, ничьи и поражения с каждым игроком';
+
+  @override
+  String get multiplayerNotNow => 'Не сейчас';
+
+  @override
+  String get multiplayerUnavailable => 'Мультиплеер сейчас недоступен';
+
+  @override
+  String get multiplayerUnavailableNote => 'Комнаты ещё не открыты.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Всё остальное в игре работает как обычно.';
+
+  @override
+  String get multiplayerPlaySolo => 'Играть одному';
+
+  @override
+  String get onlineOffline => 'Нет подключения';
+
+  @override
+  String get onlineOfflineNote =>
+      'Проверь подключение к интернету и попробуй снова.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'На сервере технические работы. Попробуй позже.';
+
+  @override
+  String get onlineUpdate => 'Обнови игру';
+
+  @override
+  String get onlineUpdateNote => 'Для игры онлайн нужна последняя версия.';
+
+  @override
+  String get onlineErrorNote => 'Что-то пошло не так. Попробуй снова.';
+
+  @override
+  String get onlineNickname => 'Никнейм';
+
+  @override
+  String get onlineNicknameHint => 'От 3 до 16 символов';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Используй буквы, цифры, пробелы, точки, дефисы и подчёркивания.';
+
+  @override
+  String get onlineNicknameRefused => 'Это имя нельзя использовать.';
+
+  @override
+  String get onlineNicknameTaken => 'Этот никнейм занят.';
+
+  @override
+  String get onlineNicknameFree => 'Этот никнейм свободен.';
+
+  @override
+  String get onlineFlag => 'Флаг';
+
+  @override
+  String get onlineFlagPick => 'Выбрать флаг';
+
+  @override
+  String get onlineFlagNote =>
+      'Флаг не определяет, какие команды ты можешь тренировать.';
+
+  @override
+  String get onlineProfileCreate => 'Создать профиль';
+
+  @override
+  String get onlineProfileEdit => 'Изменить профиль';
+
+  @override
+  String get onlineProfileSave => 'Сохранить профиль';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Без почты и пароля. Профиль остаётся на этом устройстве.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Другие игроки узнают тебя по никнейму и флагу. Без них играть онлайн нельзя.';
+
+  @override
+  String get onlineProfilePreview => 'Таким тебя видят другие';
+
+  @override
+  String get onlineProfileMine => 'Мой профиль';
+
+  @override
+  String get onlineProfileOther => 'Профиль игрока';
+
+  @override
+  String get onlineProfileDelete => 'Удалить профиль';
+
+  @override
+  String get onlineProfileDeleteNote => 'Удаляет всё с сервера';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Твой никнейм, результаты и статистика встреч будут удалены навсегда, и ты выйдешь из всех комнат. Карьеры на этом устройстве останутся.';
+
+  @override
+  String get onlineDeletedPlayer => 'Удалённый игрок';
+
+  @override
+  String onlineSince(String date) {
+    return 'В игре с: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Соперники: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Лучшее место: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Поражения';
+
+  @override
+  String get onlineAgainstYou => 'Против тебя';
+
+  @override
+  String get onlineRecordsEmpty => 'Матчей с другими игроками пока не было.';
+
+  @override
+  String get onlineBlock => 'Заблокировать';
+
+  @override
+  String get onlineUnblock => 'Разблокировать';
+
+  @override
+  String get onlineBlocked => 'Заблокированные игроки';
+
+  @override
+  String get onlineBlockedNote => 'Они не могут тебя пригласить';
+
+  @override
+  String get onlineBlockedEmpty => 'Никто не заблокирован.';
+
+  @override
+  String get onlineReport => 'Пожаловаться';
+
+  @override
+  String get onlineReported => 'Спасибо, мы проверим.';
+
+  @override
+  String get onlineReportNickname => 'Оскорбительный никнейм';
+
+  @override
+  String get onlineReportDatabase => 'Оскорбительная база данных';
+
+  @override
+  String get onlineReportBehaviour => 'Нечестная игра';
+
+  @override
+  String get onlineBoard => 'Таблица лидеров';
+
+  @override
+  String get onlineBoardMates => 'Мои соперники';
+
+  @override
+  String get onlineBoardEmpty => 'Результатов пока ни у кого нет.';
+
+  @override
+  String get onlineBoardTies =>
+      'При равенстве очков важнее меньше сыгранных матчей, затем более ранний результат.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Игроки: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours ч';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes мин';
+  }
+
+  @override
+  String get onlineClassicCup => 'Классический кубок';
+
+  @override
+  String get onlineRooms => 'Комнаты';
+
+  @override
+  String get onlineRoomsEmpty => 'Других комнат у тебя нет.';
+
+  @override
+  String get onlineRoomsFull => 'Ты уже в 5 комнатах.';
+
+  @override
+  String get onlineRoomNew => 'Новая комната';
+
+  @override
+  String get onlineRoomCreate => 'Создать комнату';
+
+  @override
+  String get onlineRoomCode => 'Код комнаты';
+
+  @override
+  String get onlineRoomOver => 'Завершено';
+
+  @override
+  String get onlineEnterCode => 'Ввести код';
+
+  @override
+  String get onlineJoin => 'Войти';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Заходи в мою комнату в FNM. Код: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Комнаты с таким кодом нет.';
+
+  @override
+  String get onlineRoomFull => 'Комната заполнена.';
+
+  @override
+  String get onlineAlreadyStarted => 'Игра в этой комнате уже началась.';
+
+  @override
+  String get onlineRoomOlder => 'Эта комната работает на другой версии игры.';
+
+  @override
+  String get onlineTeamTaken => 'Эту команду уже взял другой игрок.';
+
+  @override
+  String get onlineNoPlayer => 'Игрока с таким никнеймом нет.';
+
+  @override
+  String get onlineAlreadyIn => 'Этот игрок уже в комнате.';
+
+  @override
+  String get onlineNoInvite => 'Это приглашение больше не действует.';
+
+  @override
+  String get onlineYourTurn => 'Твой ход';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Ходит $player';
+  }
+
+  @override
+  String get onlineSending => 'Результат отправляется';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count из $size игроков';
+  }
+
+  @override
+  String get onlineTeams => 'Команды';
+
+  @override
+  String get onlineTeamsOwn => 'Свой выбор';
+
+  @override
+  String get onlineTeamsRandom => 'Случайные';
+
+  @override
+  String get onlineTurnLimit => 'Лимит на ход';
+
+  @override
+  String get onlineNoLimit => 'Без лимита';
+
+  @override
+  String get onlineExpiry => 'Когда время вышло';
+
+  @override
+  String get onlineExpiryAssistant => 'Играет ассистент';
+
+  @override
+  String get onlineExpiryForfeit => 'Поражение 0:3';
+
+  @override
+  String get onlineDatabase => 'База данных';
+
+  @override
+  String get onlineHost => 'Хозяин';
+
+  @override
+  String get onlinePickTeam => 'Выбери команду';
+
+  @override
+  String get onlineChoosing => 'Выбирает команду';
+
+  @override
+  String get onlineInvite => 'Пригласить';
+
+  @override
+  String get onlineInvitePlayer => 'Пригласить игрока';
+
+  @override
+  String get onlineInvited => 'Приглашение отправлено.';
+
+  @override
+  String get onlineDrawTeams => 'Случайные команды для всех';
+
+  @override
+  String get onlineRedraw => 'Перетянуть жребий';
+
+  @override
+  String get onlineTeamsBack => 'Пусть каждый выберет сам';
+
+  @override
+  String get onlineReady => 'Всё готово';
+
+  @override
+  String get onlineNotReady => 'Ещё нет';
+
+  @override
+  String get onlineStart => 'Начать кубок';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Кубок можно начать, когда все будут готовы.';
+
+  @override
+  String get onlineEveryoneReady => 'Все готовы.';
+
+  @override
+  String get onlineHostStarts => 'Все готовы. Ждём хозяина.';
+
+  @override
+  String get onlineLeave => 'Покинуть комнату';
+
+  @override
+  String get onlineLeaveBody =>
+      'Твою команду примет ассистент. Вернуться нельзя.';
+
+  @override
+  String get onlineManagers => 'Тренеры';
+
+  @override
+  String get onlineOut => 'Вылет';
+
+  @override
+  String get onlineLastMatches => 'Последние матчи';
+
+  @override
+  String get onlineByAssistant => 'сыграл ассистент';
+
+  @override
+  String get onlineByForfeit => 'время вышло';
+
+  @override
+  String get onlineInvites => 'Приглашения';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Приглашения: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Приглашений нет.';
+
+  @override
+  String get onlineInvitesWaiting => 'Ждут тебя';
+
+  @override
+  String get onlineInvitesSent => 'Отправленные';
+
+  @override
+  String get onlineInvitation => 'Приглашение';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player приглашает тебя';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Действует ещё $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return 'Ждём ответа: $player';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Войти в комнату';
+
+  @override
+  String get onlineWhoPlays => 'Кто играет';
+
+  @override
+  String get livePlay => 'Играть вживую';
+
+  @override
+  String liveOffer(String player) {
+    return 'Твой следующий матч против $player. Его можно сыграть вживую вместе.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player ждёт тебя на живой матч';
+  }
+
+  @override
+  String get liveUnderWay => 'Живой матч идёт';
+
+  @override
+  String get liveBack => 'Вернуться';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Ждём: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Матч начнётся, когда вы оба будете здесь.';
+
+  @override
+  String get liveGone => 'Этот матч уже решён.';
+
+  @override
+  String get liveReconnecting => 'Подключение к матчу';
+
+  @override
+  String get liveLeave => 'Покинуть матч';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player без связи. Через некоторое время матч всё равно продолжится.';
+  }
+
+  @override
+  String get livePauseMine => 'Твоя пауза';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player берёт паузу';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Ты тоже можешь сейчас менять состав и тактику. Твоя пауза не тратится.';
+
+  @override
+  String get livePauses => 'Твои оставшиеся паузы';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Осталось пауз: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Паузы в живом матче';
+
+  @override
+  String get liveKnock => 'Травма или красная карточка';
+
+  @override
+  String get liveGoesOn => 'Затем матч продолжится сам';
+
+  @override
+  String get liveNameTakers => 'Выбрать пенальтистов';
+
+  @override
+  String get liveDone => 'Готово, играем дальше';
+
+  @override
+  String get studioTabPress => 'Пресса';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Пресс-секретарь';
+
+  @override
+  String get studioTicketSeatPress => 'Первый ряд';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 залов для пресс-конференций · Зал по времени года · Рождество и Хеллоуин';
+
+  @override
+  String get studioPressBlurb =>
+      'Здесь ты общаешься с прессой. Выбери зал или доверь выбор времени года. С набором «Тренер» за столом сидишь ты сам.';
+
+  @override
+  String get studioPressClassic => 'Классическая сцена';
+
+  @override
+  String get studioPressBySeason => 'По времени года';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Зал зависит от сегодняшней даты: весна, лето, осень, зима, Хеллоуин, Рождество и Новый год.';
+
+  @override
+  String get studioPressRooms => 'Залы';
+
+  @override
+  String get studioPressSeasons => 'Времена года';
+
+  @override
+  String get studioPressOccasions => 'Праздники';
+
+  @override
+  String get studioPressWall => 'Пресс-волл';
+
+  @override
+  String get studioPressPitchside => 'У кромки поля';
+
+  @override
+  String get studioPressHall => 'Зал федерации';
+
+  @override
+  String get studioPressTvStudio => 'Телестудия';
+
+  @override
+  String get studioPressSpring => 'Весна';
+
+  @override
+  String get studioPressSummer => 'Лето';
+
+  @override
+  String get studioPressAutumn => 'Осень';
+
+  @override
+  String get studioPressWinter => 'Зима';
+
+  @override
+  String get studioPressHalloween => 'Хеллоуин';
+
+  @override
+  String get studioPressChristmas => 'Рождество';
+
+  @override
+  String get studioPressNewYear => 'Новый год';
+
+  @override
+  String get campaignCentenaryTitle => 'Столетие';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Уругвай через сто лет после первого чемпионата мира, на один цикл';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'В 1930 году Уругвай принял первый чемпионат мира и выиграл его. Сто лет спустя турнир принимают Испания, Португалия и Марокко, и место Уругваю никто не подарит: нужно пройти отбор. Получится, и первый матч финального турнира ты сыграешь дома, в Монтевидео. Три миллиона человек, гордая старая история и одно лето, чтобы написать её следующую главу.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Выйти в четвертьфинал юбилейного чемпионата мира';
+
+  @override
+  String get campaignStars1Centenary => 'Выйти в четвертьфинал';
+
+  @override
+  String get campaignStars2Centenary => 'Выйти в финал';
+
+  @override
+  String get campaignStars3Centenary => 'Выиграть чемпионат мира';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'В Монтевидео об этом будут рассказывать рядом с 1930 годом. Новой главы ждали сто лет.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Юбилей прошёл без праздника. В Монтевидео по-прежнему рассказывают о 1930 годе.';
+
+  @override
+  String get campaignMonacoTitle => 'Звёзды княжества';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Монако занимает место Андорры в Европе с шестью звёздами местного клуба, на пять циклов';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Два квадратных километра между Альпами и морем, знаменитая гавань и большой клуб, но места в европейском футболе не было никогда. Теперь Монако занимает место Андорры и начинает со 100-й строчки. Клуб сделал своё дело: шесть его звёзд приняли монакский паспорт и надевают красно-белую форму. Остальные в составе местные ребята примерно уровня Люксембурга. Получается средняя команда с несколькими звёздами, а звёзды не вечно молоды. Пять циклов, чтобы пробиться на чемпионат Европы, потом на чемпионат мира, и выиграть один из них.';
+
+  @override
+  String get campaignMonacoGoal => 'Пробиться на чемпионат Европы';
+
+  @override
+  String get campaignStars1Monaco => 'Пробиться на чемпионат Европы';
+
+  @override
+  String get campaignStars2Monaco => 'Пробиться на чемпионат мира';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Выиграть чемпионат Европы или чемпионат мира';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Яхты в гавани гудели всю ночь. Самый маленький гость за столом остался на ужин.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Звёзды вернулись в свой клуб, и гавань затихла. Скала всё так же стоит и ждёт следующего.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Только из дома';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Бразилия только с игроками бразильской лиги, на два цикла';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Федерации надоела сборная, которая встречается в аэропорту. С сегодняшнего дня жёлтую футболку может надеть только тот, кто играет в Бразилии. Знаменитые имена из Европы остаются за бортом, если не вернутся домой, а на их месте люди, о которых мир никогда не слышал. Следи и за трансферами: кто подпишет контракт за границей, выпадает из твоего состава. Два цикла, чтобы доказать, что домашней лиги достаточно.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Дойти до полуфинала чемпионата мира';
+
+  @override
+  String get campaignStars1HomeOnly => 'Дойти до полуфинала чемпионата мира';
+
+  @override
+  String get campaignStars2HomeOnly => 'Выиграть чемпионат мира';
+
+  @override
+  String get campaignStars3HomeOnly => 'И выиграть Кубок Южной Америки';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Об игроках из Европы больше никто не спрашивает. Домашней лиги хватило.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Федерация тихо отменила правило, и телефоны в Европе снова звонят.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Правило: вызывать можно только игроков клубов своей страны, выбираешь ли ты сам или кто-то за тебя. Кто подпишет контракт за границей, выпадает, а кто вернётся домой, снова доступен.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Только домашняя лига: игрока зарубежного клуба вызвать нельзя. Если он вернётся домой, его снова можно вызвать.';
+
+  @override
+  String get onlineBackupTitle => 'Резервный код';
+
+  @override
+  String get onlineBackupNote => 'Переносит профиль на новый телефон';
+
+  @override
+  String get onlineBackupWhy =>
+      'Запишите этот код. Если вы потеряете телефон, он вернёт ваш ник, комнаты и статистику встреч.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Никому его не показывайте. Тот, у кого есть код, может забрать ваш профиль.';
+
+  @override
+  String get onlineBackupCopy => 'Скопировать код';
+
+  @override
+  String get onlineBackupCopied => 'Код скопирован';
+
+  @override
+  String get onlineBackupNew => 'Создать новый код';
+
+  @override
+  String get onlineBackupNewBody => 'Старый код перестанет действовать.';
+
+  @override
+  String get onlineBackupHave => 'У меня уже есть профиль';
+
+  @override
+  String get onlineBackupRestore => 'Восстановить профиль';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Введите резервный код со старого телефона. После этого профиль будет работать только на этом телефоне.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Код не подходит. Проверьте его и попробуйте ещё раз.';
 }

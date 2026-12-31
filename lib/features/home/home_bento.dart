@@ -88,6 +88,7 @@ class _HomeBrand extends StatelessWidget {
     required this.roomy,
     this.scale = 1,
     this.shrinkWrap = false,
+    this.tagline = true,
   });
 
   final bool roomy;
@@ -95,6 +96,10 @@ class _HomeBrand extends StatelessWidget {
 
   /// Whether it takes only the height it needs rather than all it is given.
   final bool shrinkWrap;
+
+  /// Whether the line under the title is drawn; the smallest phones have no
+  /// room for it once the grid is full.
+  final bool tagline;
 
   @override
   Widget build(BuildContext context) {
@@ -143,17 +148,19 @@ class _HomeBrand extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: 6 * scale),
-        Text(
-          l.homeLeadTheNation,
-          textAlign: TextAlign.center,
-          maxLines: 1,
-          style: AppTypography.labelSmall.copyWith(
-            fontSize: 11 * scale,
-            letterSpacing: 1.5 * scale,
-            color: AppColors.onSurfaceVariant,
+        if (tagline) ...[
+          SizedBox(height: 6 * scale),
+          Text(
+            l.homeLeadTheNation,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            style: AppTypography.labelSmall.copyWith(
+              fontSize: 11 * scale,
+              letterSpacing: 1.5 * scale,
+              color: AppColors.onSurfaceVariant,
+            ),
           ),
-        ),
+        ],
       ],
     );
   }
@@ -371,12 +378,14 @@ class _SlimContinueCard extends StatelessWidget {
 }
 
 /// New Game (tall, silver) beside Saves, Campaigns and Classic Cups, then
-/// Editor and Settings.
+/// Multiplayer and the challenge of the month, then Editor and Settings.
 class _HomeTiles extends StatelessWidget {
   const _HomeTiles({
     required this.hasSave,
     required this.tall,
     required this.small,
+    required this.online,
+    required this.poster,
     this.gap = _HomePhoneLayout.gap,
   });
 
@@ -390,6 +399,21 @@ class _HomeTiles extends StatelessWidget {
 
   /// The height of the small row.
   final double small;
+
+  /// The height of the Multiplayer row.
+  final double online;
+
+  /// The height of the month's challenge under it; null to put the two side
+  /// by side, [online] high.
+  final double? poster;
+
+  /// No lock on it, even without Unlimited: its page says so.
+  Widget _multiplayer(BuildContext context, AppLocalizations l) => _MenuTile(
+    key: HomeScreen.multiplayerKey,
+    icon: Icons.groups_outlined,
+    label: l.multiplayerTitle,
+    onTap: () => context.go(Routes.multiplayer),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -446,6 +470,23 @@ class _HomeTiles extends StatelessWidget {
           ),
         ),
         SizedBox(height: gap),
+        if (poster case final poster?) ...[
+          SizedBox(height: online, child: _multiplayer(context, l)),
+          SizedBox(height: gap),
+          SizedBox(height: poster, child: const _MonthlyTile()),
+        ] else
+          SizedBox(
+            height: online,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(child: _multiplayer(context, l)),
+                SizedBox(width: gap),
+                const Expanded(child: _MonthlyTile(narrow: true)),
+              ],
+            ),
+          ),
+        SizedBox(height: gap),
         SizedBox(
           height: small,
           child: Row(
@@ -476,6 +517,29 @@ class _HomeTiles extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// The challenge of the month: its flag, the days left and the task. On the
+/// day between two challenges it is the one just ended.
+class _MonthlyTile extends ConsumerWidget {
+  const _MonthlyTile({this.narrow = false});
+
+  /// Half the width: the days left only, without what the card is.
+  final bool narrow;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final now = ref.watch(monthlyClockProvider)();
+    final challenge = MonthlyChallenges.at(now);
+    final left = monthlyTimeLeft(l, challenge, now);
+    return MonthlyPoster(
+      key: HomeScreen.monthlyKey,
+      challenge: challenge,
+      caption: narrow ? left : '${l.monthlyTitle} · $left',
+      onTap: () => context.go(monthlyLocation(challenge)),
     );
   }
 }

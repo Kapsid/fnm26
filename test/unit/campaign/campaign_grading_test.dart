@@ -75,14 +75,15 @@ void main() {
     expect(def.difficulty, CampaignDifficulty.medium);
     expect(Campaigns.all, contains(def));
     expect(Campaigns.byId('youngFinns'), def);
-    // Only this campaign and the Fallen Giant (whose next wave joins the
-    // under-22s it keeps) rebuild a pool.
+    // Only this campaign, the Fallen Giant (whose next wave joins the
+    // under-22s it keeps) and Home Only (whose league men join the few at
+    // home) rebuild a pool.
     expect(
       [
         for (final c in Campaigns.all)
           if (c.goldenGeneration) c.id,
       ],
-      ['fallenGiant', 'youngFinns'],
+      ['fallenGiant', 'youngFinns', 'homeOnly'],
     );
   });
 
@@ -138,6 +139,7 @@ void main() {
         'siberia',
         'kiribati',
         'bali',
+        'monaco',
       ],
     );
   });
@@ -295,7 +297,7 @@ void main() {
     expect(def.goal, CampaignGoal.pointThenWinThenFinalRound);
     expect(def.difficulty, CampaignDifficulty.hard);
     expect(def.rngSeed, 218);
-    expect(Campaigns.all[Campaigns.all.length - 4], def);
+    expect(Campaigns.all[Campaigns.all.length - 7], def);
     expect(Campaigns.byId('antarctica'), def);
   });
 

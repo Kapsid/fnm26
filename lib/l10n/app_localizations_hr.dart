@@ -3569,7 +3569,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Bez reklama, bez mikrotransakcija, bez pretplate. Jedna uplata, ažuriranja uključena.';
+      'Bez reklama, bez pretplate. Jedna uplata, ažuriranja uključena.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9675,25 +9675,25 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Cijeli ciklus (kvalifikacije, tvoje kontinentalno prvenstvo i Svjetsko prvenstvo) na dvije spremljene igre, sve zemlje svijeta, bez ograničenja. Neograničeni ciklusi i spremljene igre dolaze uz jednu uplatu, samo jednom, s uključenim ažuriranjima.';
+      'Cijeli ciklus (kvalifikacije, tvoje kontinentalno prvenstvo i Svjetsko prvenstvo) na dvije spremljene igre, sve zemlje svijeta, bez ograničenja. Neograničeni ciklusi i spremljene igre dolaze uz jednu uplatu, samo jednom, s uključenim ažuriranjima. Ista uplata otključava i sve kampanje, sve klasične turnire i igru za više igrača.';
 
   @override
   String get settingsUnlockedTitle => 'Otključano';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Neograničeni ciklusi, neograničene spremljene igre, ažuriranja uključena. Hvala ti.';
+      'Neograničeni ciklusi, neograničene spremljene igre, sve kampanje, svi klasični turniri, igra za više igrača, ažuriranja uključena. Hvala ti.';
 
   @override
   String get settingsFromDeveloperTitle => 'Od autora igre';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama ni mikrotransakcija. Ako uživaš u igri, razmisli o kupnji pune verzije. Time se održavaju ažuriranja.';
+      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama. Ako uživaš u igri, razmisli o kupnji pune verzije. Time se održavaju ažuriranja.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama ni mikrotransakcija. Hvala ti na kupnji pune verzije. Time se održavaju ažuriranja.';
+      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama. Hvala ti na kupnji pune verzije. Time se održavaju ažuriranja.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17647,6 +17647,9 @@ class AppLocalizationsHr extends AppLocalizations {
   String get pitchCalloutRedCard => 'CRVENI KARTON';
 
   @override
+  String get pitchCalloutHandball => 'IGRANJE RUKOM';
+
+  @override
   String get pitchVarCheckingGoal => 'Provjera gola';
 
   @override
@@ -20335,6 +20338,10 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Svaki ciklus karijere nakon besplatnog, dokle god želiš voditi momčad.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Igra za više igrača: do 4 izbornika u sobi, igra se naizmjence, u najviše 5 soba odjednom. Svatko u sobi treba Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25412,4 +25419,799 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Najveći pad';
+
+  @override
+  String get monthlyTitle => 'Izazov mjeseca';
+
+  @override
+  String get monthlyListTitle => 'Mjesečni izazovi';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'još $days dana',
+      few: 'još $days dana',
+      one: 'još $days dan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'mjesec je završio';
+
+  @override
+  String get monthlyDoubleCrown => 'Dvostruka kruna';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Osvoji što prije kontinentalno i Svjetsko prvenstvo.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Ostani na klupi svih $cycles ciklusa. Pobjede i uspjesi na prvenstvima donose bodove.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'osvojeno $year.';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'sljedeće $year.';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Bodovi za brzinu';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Ciklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Pobjeda vrijedi $points bodova. Plasman na prvenstvo i daljnji prolazak donose još.';
+  }
+
+  @override
+  String get monthlyOffline => 'Može se igrati izvan mreže';
+
+  @override
+  String get monthlyStart => 'Započni izazov';
+
+  @override
+  String get monthlyContinue => 'Nastavi izazov';
+
+  @override
+  String get monthlyPlayed => 'Tvoji izazovi';
+
+  @override
+  String get monthlyPlayedEmpty => 'Odigrani izazovi ostaju ovdje zauvijek.';
+
+  @override
+  String get monthlyFinal => 'Izazov je završen i tvoj je rezultat konačan.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points bodova',
+      few: '$points boda',
+      one: '$points bod',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Igra za više igrača';
+
+  @override
+  String get multiplayerEveryone => 'Svaki igrač u sobi treba Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Do 4 igrača u sobi';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Igrajte naizmjence, a međusobne utakmice uživo';
+
+  @override
+  String get multiplayerRooms => 'Do 5 soba odjednom';
+
+  @override
+  String get multiplayerRoomsNote => 'Svaka s vlastitim ograničenjem po potezu';
+
+  @override
+  String get multiplayerRecords => 'Međusobni omjeri';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Pobjede, remiji i porazi protiv svakog igrača';
+
+  @override
+  String get multiplayerNotNow => 'Ne sada';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Igra za više igrača trenutačno nije dostupna';
+
+  @override
+  String get multiplayerUnavailableNote => 'Sobe još nisu otvorene.';
+
+  @override
+  String get multiplayerRestWorks => 'Sve ostalo u igri radi kao i inače.';
+
+  @override
+  String get multiplayerPlaySolo => 'Igraj sam';
+
+  @override
+  String get onlineOffline => 'Nema veze s internetom';
+
+  @override
+  String get onlineOfflineNote =>
+      'Provjeri internetsku vezu i pokušaj ponovno.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Poslužitelj se održava. Pokušaj kasnije.';
+
+  @override
+  String get onlineUpdate => 'Ažuriraj igru';
+
+  @override
+  String get onlineUpdateNote =>
+      'Za igranje online potrebna je najnovija verzija.';
+
+  @override
+  String get onlineErrorNote => 'Nešto je pošlo po zlu. Pokušaj ponovno.';
+
+  @override
+  String get onlineNickname => 'Nadimak';
+
+  @override
+  String get onlineNicknameHint => 'Od 3 do 16 znakova';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Koristi slova, brojeve, razmake, točke, crtice i podvlake.';
+
+  @override
+  String get onlineNicknameRefused => 'Ovo se ime ne može koristiti.';
+
+  @override
+  String get onlineNicknameTaken => 'Ovaj je nadimak zauzet.';
+
+  @override
+  String get onlineNicknameFree => 'Ovaj je nadimak slobodan.';
+
+  @override
+  String get onlineFlag => 'Zastava';
+
+  @override
+  String get onlineFlagPick => 'Odaberi zastavu';
+
+  @override
+  String get onlineFlagNote => 'Zastava ne određuje koje momčadi možeš voditi.';
+
+  @override
+  String get onlineProfileCreate => 'Izradi profil';
+
+  @override
+  String get onlineProfileEdit => 'Uredi profil';
+
+  @override
+  String get onlineProfileSave => 'Spremi profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Bez e-pošte i lozinke. Profil ostaje na ovom uređaju.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Drugi će te igrači prepoznati po nadimku i zastavi. Potrebni su za igranje online.';
+
+  @override
+  String get onlineProfilePreview => 'Ovako te vide drugi';
+
+  @override
+  String get onlineProfileMine => 'Moj profil';
+
+  @override
+  String get onlineProfileOther => 'Profil igrača';
+
+  @override
+  String get onlineProfileDelete => 'Izbriši profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Uklanja sve s poslužitelja';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Tvoj nadimak, rezultati i omjeri trajno će se izbrisati i napustit ćeš sve sobe. Karijere na ovom uređaju ostaju.';
+
+  @override
+  String get onlineDeletedPlayer => 'Izbrisani igrač';
+
+  @override
+  String onlineSince(String date) {
+    return 'Igra od: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Protivnici: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Najbolje mjesto: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Porazi';
+
+  @override
+  String get onlineAgainstYou => 'Protiv tebe';
+
+  @override
+  String get onlineRecordsEmpty => 'Još nema utakmica protiv drugih igrača.';
+
+  @override
+  String get onlineBlock => 'Blokiraj';
+
+  @override
+  String get onlineUnblock => 'Odblokiraj';
+
+  @override
+  String get onlineBlocked => 'Blokirani igrači';
+
+  @override
+  String get onlineBlockedNote => 'Ne mogu te pozvati';
+
+  @override
+  String get onlineBlockedEmpty => 'Nitko nije blokiran.';
+
+  @override
+  String get onlineReport => 'Prijavi';
+
+  @override
+  String get onlineReported => 'Hvala, provjerit ćemo.';
+
+  @override
+  String get onlineReportNickname => 'Uvredljiv nadimak';
+
+  @override
+  String get onlineReportDatabase => 'Uvredljiva baza podataka';
+
+  @override
+  String get onlineReportBehaviour => 'Nepoštena igra';
+
+  @override
+  String get onlineBoard => 'Ljestvica';
+
+  @override
+  String get onlineBoardMates => 'Moji protivnici';
+
+  @override
+  String get onlineBoardEmpty => 'Još nitko nema rezultat.';
+
+  @override
+  String get onlineBoardTies =>
+      'Kod istog broja bodova odlučuje manje odigranih utakmica, zatim raniji rezultat.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Igrači: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours h';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klasični turnir';
+
+  @override
+  String get onlineRooms => 'Sobe';
+
+  @override
+  String get onlineRoomsEmpty => 'Nisi ni u jednoj drugoj sobi.';
+
+  @override
+  String get onlineRoomsFull => 'Već si u 5 soba.';
+
+  @override
+  String get onlineRoomNew => 'Nova soba';
+
+  @override
+  String get onlineRoomCreate => 'Izradi sobu';
+
+  @override
+  String get onlineRoomCode => 'Kod sobe';
+
+  @override
+  String get onlineRoomOver => 'Završeno';
+
+  @override
+  String get onlineEnterCode => 'Unesi kod';
+
+  @override
+  String get onlineJoin => 'Pridruži se';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Pridruži se mojoj sobi u FNM-u. Kod: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Nema sobe s ovim kodom.';
+
+  @override
+  String get onlineRoomFull => 'Soba je puna.';
+
+  @override
+  String get onlineAlreadyStarted => 'Ova je soba već počela.';
+
+  @override
+  String get onlineRoomOlder => 'Ova soba koristi drugu verziju igre.';
+
+  @override
+  String get onlineTeamTaken => 'Ovu momčad već ima drugi igrač.';
+
+  @override
+  String get onlineNoPlayer => 'Nema igrača s ovim nadimkom.';
+
+  @override
+  String get onlineAlreadyIn => 'Ovaj je igrač već u sobi.';
+
+  @override
+  String get onlineNoInvite => 'Ova pozivnica više ne vrijedi.';
+
+  @override
+  String get onlineYourTurn => 'Ti si na potezu';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Na potezu: $player';
+  }
+
+  @override
+  String get onlineSending => 'Šalje se rezultat';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count od $size igrača';
+  }
+
+  @override
+  String get onlineTeams => 'Momčadi';
+
+  @override
+  String get onlineTeamsOwn => 'Vlastiti izbor';
+
+  @override
+  String get onlineTeamsRandom => 'Nasumično';
+
+  @override
+  String get onlineTurnLimit => 'Ograničenje poteza';
+
+  @override
+  String get onlineNoLimit => 'Bez ograničenja';
+
+  @override
+  String get onlineExpiry => 'Kad istekne vrijeme';
+
+  @override
+  String get onlineExpiryAssistant => 'Igra pomoćnik';
+
+  @override
+  String get onlineExpiryForfeit => 'Poraz 0:3';
+
+  @override
+  String get onlineDatabase => 'Baza podataka';
+
+  @override
+  String get onlineHost => 'Domaćin';
+
+  @override
+  String get onlinePickTeam => 'Odaberi momčad';
+
+  @override
+  String get onlineChoosing => 'Bira momčad';
+
+  @override
+  String get onlineInvite => 'Pozovi';
+
+  @override
+  String get onlineInvitePlayer => 'Pozovi igrača';
+
+  @override
+  String get onlineInvited => 'Pozivnica je poslana.';
+
+  @override
+  String get onlineDrawTeams => 'Nasumične momčadi za sve';
+
+  @override
+  String get onlineRedraw => 'Ponovi ždrijeb';
+
+  @override
+  String get onlineTeamsBack => 'Neka svatko odabere';
+
+  @override
+  String get onlineReady => 'Sve je spremno';
+
+  @override
+  String get onlineNotReady => 'Još ne';
+
+  @override
+  String get onlineStart => 'Započni turnir';
+
+  @override
+  String get onlineStartWhenReady => 'Turnir može početi kad svi budu spremni.';
+
+  @override
+  String get onlineEveryoneReady => 'Svi su spremni.';
+
+  @override
+  String get onlineHostStarts => 'Svi su spremni. Čeka se domaćin.';
+
+  @override
+  String get onlineLeave => 'Napusti sobu';
+
+  @override
+  String get onlineLeaveBody =>
+      'Tvoju momčad preuzima pomoćnik. Povratak nije moguć.';
+
+  @override
+  String get onlineManagers => 'Izbornici';
+
+  @override
+  String get onlineOut => 'Ispadanje';
+
+  @override
+  String get onlineLastMatches => 'Zadnje utakmice';
+
+  @override
+  String get onlineByAssistant => 'odigrao pomoćnik';
+
+  @override
+  String get onlineByForfeit => 'isteklo je vrijeme';
+
+  @override
+  String get onlineInvites => 'Pozivnice';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Pozivnice: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Nema pozivnica.';
+
+  @override
+  String get onlineInvitesWaiting => 'Čekaju te';
+
+  @override
+  String get onlineInvitesSent => 'Poslane';
+
+  @override
+  String get onlineInvitation => 'Pozivnica';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player te poziva';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Vrijedi još $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return 'Čeka se odgovor: $player';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Uđi u sobu';
+
+  @override
+  String get onlineWhoPlays => 'Tko igra';
+
+  @override
+  String get livePlay => 'Igraj uživo';
+
+  @override
+  String liveOffer(String player) {
+    return 'Tvoja sljedeća utakmica je protiv igrača $player. Možete je odigrati uživo zajedno.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player te čeka za utakmicu uživo';
+  }
+
+  @override
+  String get liveUnderWay => 'Utakmica uživo je u tijeku';
+
+  @override
+  String get liveBack => 'Vrati se';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Čeka se $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Utakmica počinje čim ste oboje ovdje.';
+
+  @override
+  String get liveGone => 'Ova je utakmica već odlučena.';
+
+  @override
+  String get liveReconnecting => 'Povezivanje s utakmicom';
+
+  @override
+  String get liveLeave => 'Napusti utakmicu';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player nema vezu. Utakmica će se uskoro ipak nastaviti.';
+  }
+
+  @override
+  String get livePauseMine => 'Tvoja pauza';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player ima pauzu';
+  }
+
+  @override
+  String get livePauseNote =>
+      'I ti sada možeš mijenjati sastav i taktiku. Ne troši ti pauzu.';
+
+  @override
+  String get livePauses => 'Tvoje preostale pauze';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Preostale pauze: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauze u utakmici uživo';
+
+  @override
+  String get liveKnock => 'Ozljeda ili crveni karton';
+
+  @override
+  String get liveGoesOn => 'Zatim se utakmica sama nastavlja';
+
+  @override
+  String get liveNameTakers => 'Odaberi izvođače penala';
+
+  @override
+  String get liveDone => 'Gotovo, igraj dalje';
+
+  @override
+  String get studioTabPress => 'Novinari';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Glasnogovornik';
+
+  @override
+  String get studioTicketSeatPress => 'Prvi red';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 dvorana za konferenciju · Dvorana prema godišnjem dobu · Božić i Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Ovdje razgovaraš s novinarima. Odaberi dvoranu ili prepusti izbor godišnjem dobu. Uz paket Izbornik za stolom sjediš ti.';
+
+  @override
+  String get studioPressClassic => 'Klasični podij';
+
+  @override
+  String get studioPressBySeason => 'Prema godišnjem dobu';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Dvorana prati današnji datum: proljeće, ljeto, jesen, zima, Halloween, Božić i Nova godina.';
+
+  @override
+  String get studioPressRooms => 'Dvorane';
+
+  @override
+  String get studioPressSeasons => 'Godišnja doba';
+
+  @override
+  String get studioPressOccasions => 'Blagdani';
+
+  @override
+  String get studioPressWall => 'Novinarski zid';
+
+  @override
+  String get studioPressPitchside => 'Uz teren';
+
+  @override
+  String get studioPressHall => 'Dvorana saveza';
+
+  @override
+  String get studioPressTvStudio => 'TV studio';
+
+  @override
+  String get studioPressSpring => 'Proljeće';
+
+  @override
+  String get studioPressSummer => 'Ljeto';
+
+  @override
+  String get studioPressAutumn => 'Jesen';
+
+  @override
+  String get studioPressWinter => 'Zima';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Božić';
+
+  @override
+  String get studioPressNewYear => 'Nova godina';
+
+  @override
+  String get campaignCentenaryTitle => 'Stogodišnjica';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Urugvaj, sto godina nakon prvog Svjetskog prvenstva, kroz jedan ciklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Urugvaj je 1930. bio domaćin prvog Svjetskog prvenstva i osvojio ga. Sto godina kasnije domaćini su Španjolska, Portugal i Maroko, a mjesto Urugvaju nitko ne poklanja: moraš se kvalificirati. Uspiješ li, prvu utakmicu završnice igraš kod kuće, u Montevideu. Tri milijuna ljudi, ponosna stara priča i jedno ljeto da joj se dopiše novo poglavlje.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Stigni do četvrtfinala jubilarnog Svjetskog prvenstva';
+
+  @override
+  String get campaignStars1Centenary => 'Stigni do četvrtfinala';
+
+  @override
+  String get campaignStars2Centenary => 'Stigni do finala';
+
+  @override
+  String get campaignStars3Centenary => 'Osvoji Svjetsko prvenstvo';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'U Montevideu će se ovo pričati uz 1930. Sto godina dugo se čekalo na novo poglavlje.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Stogodišnjica je prošla bez slavlja. U Montevideu se i dalje priča o 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Zvijezde Kneževine';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako zauzima mjesto Andore u Europi sa šest zvijezda mjesnog kluba, kroz pet ciklusa';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dva četvorna kilometra između Alpa i mora, slavna luka i velik klub, ali nikad mjesto u europskom nogometu. Sada Monako preuzima mjesto Andore i kreće sa 100. mjesta. Klub je učinio svoje: šest njegovih zvijezda uzelo je monegašku putovnicu i oblači crveno-bijelo. Ostatak momčadi čine domaći igrači otprilike na razini Luksemburga. To je prosječna momčad s nekoliko zvijezda, a zvijezde neće vječno biti mlade. Pet ciklusa za plasman na Europsko prvenstvo, zatim na Svjetsko, i za osvajanje jednog od njih.';
+
+  @override
+  String get campaignMonacoGoal => 'Kvalificiraj se na Europsko prvenstvo';
+
+  @override
+  String get campaignStars1Monaco => 'Kvalificiraj se na Europsko prvenstvo';
+
+  @override
+  String get campaignStars2Monaco => 'Kvalificiraj se na Svjetsko prvenstvo';
+
+  @override
+  String get campaignStars3Monaco => 'Osvoji Europsko ili Svjetsko prvenstvo';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Jahte u luci trubile su cijelu noć. Najmanji gost za stolom ostao je na večeri.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Zvijezde su se vratile u klub i luka je utihnula. Stijena i dalje stoji i čeka sljedećeg.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Samo iz domovine';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brazil, samo s igračima iz brazilske lige, kroz dva ciklusa';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Savezu je dosta reprezentacije koja se nalazi u zračnoj luci. Od danas žuti dres smije nositi samo onaj tko igra u Brazilu. Slavna imena iz Europe ispadaju, osim ako se ne vrate kući, a umjesto njih stoje ljudi za koje svijet nikad nije čuo. Pazi i na transfere: tko potpiše u inozemstvu, ispada iz tvog sastava. Dva ciklusa da pokažeš da je domaća liga dovoljna.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Dođi do polufinala Svjetskog prvenstva';
+
+  @override
+  String get campaignStars1HomeOnly => 'Dođi do polufinala Svjetskog prvenstva';
+
+  @override
+  String get campaignStars2HomeOnly => 'Osvoji Svjetsko prvenstvo';
+
+  @override
+  String get campaignStars3HomeOnly => 'I osvoji Kup Južne Amerike';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Za igrače u Europi više nitko ne pita. Domaća liga bila je dovoljna.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Savez je potiho ukinuo pravilo, a u Europi opet zvone telefoni.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Pravilo: birati se mogu samo igrači klubova iz vlastite zemlje, birao ti ili netko umjesto tebe. Tko potpiše u inozemstvu, ispada, a tko se vrati kući, opet može biti izabran.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Samo domaća liga: igrač stranog kluba ne može biti pozvan. Vrati li se kući, opet može biti pozvan.';
+
+  @override
+  String get onlineBackupTitle => 'Sigurnosni kod';
+
+  @override
+  String get onlineBackupNote => 'Prenosi profil na novi telefon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Zapišite ovaj kod. Ako izgubite telefon, vratit će vam nadimak, sobe i omjere.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Nikome ga ne pokazujte. Tko ima kod, može preuzeti vaš profil.';
+
+  @override
+  String get onlineBackupCopy => 'Kopiraj kod';
+
+  @override
+  String get onlineBackupCopied => 'Kod je kopiran';
+
+  @override
+  String get onlineBackupNew => 'Izradi novi kod';
+
+  @override
+  String get onlineBackupNewBody => 'Stari kod prestat će vrijediti.';
+
+  @override
+  String get onlineBackupHave => 'Već imam profil';
+
+  @override
+  String get onlineBackupRestore => 'Vrati profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Unesite sigurnosni kod sa starog telefona. Profil će nakon toga raditi samo na ovom telefonu.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Ovaj kod ne vrijedi. Provjerite ga i pokušajte ponovno.';
 }
