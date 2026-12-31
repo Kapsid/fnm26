@@ -111,6 +111,7 @@ void main() {
           case MatchEventType.substitution:
           case MatchEventType.injury:
           case MatchEventType.disallowedGoal:
+          case MatchEventType.cancelledCard:
             break;
         }
       }

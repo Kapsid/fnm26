@@ -63,6 +63,7 @@ PlayerMatchTally playerMatchTally(Iterable<MatchEvent> events, int playerId) {
       case MatchEventType.injury:
         if (e.playerId == playerId) injured = true;
       case MatchEventType.disallowedGoal:
+      case MatchEventType.cancelledCard:
         break;
     }
   }

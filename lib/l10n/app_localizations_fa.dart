@@ -17320,6 +17320,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get pitchVarRedToYellow => 'کارت قرمز لغو شد: زرد';
 
   @override
+  String get pitchVarRedCancelled => 'کارت زرد دوم لغو شد';
+
+  @override
   String get pitchVarYellowToRed => 'تبدیل به کارت قرمز';
 
   @override
@@ -17369,6 +17372,15 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'داور به سمت مانیتور می‌رود و کارت را به قرمز تبدیل می‌کند!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'داور به سمت مانیتور می‌رود و کارت زرد دوم را لغو می‌کند. کارت قرمزی در کار نیست!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player نجات پیدا کرد! کارت زرد دوم لغو شد و به بازی ادامه می‌دهد.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

@@ -2026,7 +2026,8 @@ class _Builder {
           );
         case MatchEventType.goal ||
             MatchEventType.yellowCard ||
-            MatchEventType.disallowedGoal:
+            MatchEventType.disallowedGoal ||
+            MatchEventType.cancelledCard:
           break;
       }
     }

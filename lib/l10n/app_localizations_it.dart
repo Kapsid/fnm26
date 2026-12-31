@@ -17423,6 +17423,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rosso revocato: giallo';
 
   @override
+  String get pitchVarRedCancelled => 'Secondo giallo annullato';
+
+  @override
   String get pitchVarYellowToRed => 'Giallo trasformato in rosso';
 
   @override
@@ -17473,6 +17476,15 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'L\'arbitro va al monitor e trasforma il giallo in rosso!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'L\'arbitro va al monitor e annulla il secondo giallo. Niente rosso!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Sospiro di sollievo per $player! Secondo giallo annullato, resta in campo.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

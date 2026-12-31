@@ -17287,6 +17287,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get pitchVarRedToYellow => 'Piros visszavonva: sárga';
 
   @override
+  String get pitchVarRedCancelled => 'Második sárga visszavonva';
+
+  @override
   String get pitchVarYellowToRed => 'Sárga helyett piros lap';
 
   @override
@@ -17336,6 +17339,15 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'A játékvezető megnézi a képernyőt, és pirosra módosítja a sárgát!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'A játékvezető megnézi a képernyőt, és visszavonja a második sárgát. Nincs piros!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Megúszta, $player! A második sárgát visszavonták, játszhat tovább.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

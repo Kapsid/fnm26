@@ -17434,6 +17434,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchVarRedToYellow => 'Ακυρώθηκε η κόκκινη: κίτρινη';
 
   @override
+  String get pitchVarRedCancelled => 'Ακυρώθηκε η δεύτερη κίτρινη';
+
+  @override
   String get pitchVarYellowToRed => 'Η κίτρινη έγινε κόκκινη';
 
   @override
@@ -17484,6 +17487,15 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Ο διαιτητής πηγαίνει στην οθόνη και κάνει την κίτρινη κόκκινη!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Ο διαιτητής πηγαίνει στην οθόνη και ακυρώνει τη δεύτερη κίτρινη. Δεν υπάρχει κόκκινη!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Ανακούφιση για τον $player! Η δεύτερη κίτρινη ακυρώνεται και συνεχίζει.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

@@ -16712,6 +16712,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pitchVarRedToYellow => '红牌改判：黄牌';
 
   @override
+  String get pitchVarRedCancelled => '第二张黄牌取消';
+
+  @override
   String get pitchVarYellowToRed => '改判为红牌';
 
   @override
@@ -16756,6 +16759,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '裁判观看回放后改判红牌！';
+
+  @override
+  String get pitchComVarRedCancelled1 => '裁判观看回放后取消第二张黄牌。没有红牌！';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player逃过一劫！第二张黄牌取消，继续比赛。';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

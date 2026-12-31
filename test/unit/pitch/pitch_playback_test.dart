@@ -135,7 +135,14 @@ void main() {
             );
             if (cue.isEmpty) continue;
             cards++;
-            expect(pb.revealAt(m.cardEventIndex!), cue.first.t);
+            // A card he checks shows on his call too.
+            final v = pb.varChecks
+                .where((v) => identical(v.moment, m))
+                .firstOrNull;
+            expect(
+              pb.revealAt(m.cardEventIndex!),
+              v?.decisionAt ?? cue.first.t,
+            );
           }
         }
       }

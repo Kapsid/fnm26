@@ -17242,6 +17242,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchVarRedToYellow => 'Kartu merah dibatalkan: kuning';
 
   @override
+  String get pitchVarRedCancelled => 'Kartu kuning kedua dibatalkan';
+
+  @override
   String get pitchVarYellowToRed => 'Kuning diganti merah';
 
   @override
@@ -17291,6 +17294,15 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Wasit melihat layar dan mengubahnya menjadi kartu merah!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Wasit melihat layar dan membatalkan kartu kuning kedua. Tidak ada kartu merah!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Lega untuk $player! Kartu kuning kedua dibatalkan dan ia terus bermain.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

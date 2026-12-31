@@ -36,6 +36,8 @@ void main() {
     // reshuffle of the draws alone moved a cell out of them. Over 24000
     // games of twelve cells, before and after: reds 0.172 and 0.167, draws
     // 20.8% and 21.0%, the favourite 65.8% and 66.4%, goals 2.774 and 2.770.
+    // The reds again for the video referee's more frequent card checks
+    // (1.3): over 60000 games 0.153 with him and 0.155 without.
     const bands = <String, (double, bool)>{
       'goals': (0.04, true),
       'homeWin': (0.03, false),

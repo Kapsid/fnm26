@@ -173,7 +173,11 @@ void main() {
         final card = r.events[c];
         expect(card.playerId, f.foulerId);
         if (card.type == MatchEventType.redCard) {
-          expect(card.secondYellow, isTrue);
+          // Unless the video referee has the booking upgraded to one.
+          expect(
+            card.secondYellow || card.varReview == VarReview.yellowToRed,
+            isTrue,
+          );
         }
       }
     }

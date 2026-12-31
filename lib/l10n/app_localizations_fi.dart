@@ -17409,6 +17409,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchVarRedToYellow => 'Punainen perutaan: keltainen';
 
   @override
+  String get pitchVarRedCancelled => 'Toinen keltainen perutaan';
+
+  @override
   String get pitchVarYellowToRed => 'Keltainen muutettu punaiseksi';
 
   @override
@@ -17458,6 +17461,15 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Tuomari käy ruudulla ja muuttaa keltaisen punaiseksi!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Tuomari käy ruudulla ja peruu toisen keltaisen. Ei punaista!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Helpotus, $player! Toinen keltainen perutaan ja peli jatkuu.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {

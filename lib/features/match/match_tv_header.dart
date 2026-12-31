@@ -627,6 +627,12 @@ class _TvEventStrip extends StatelessWidget {
             const Icon(Icons.tv, size: 16, color: AppColors.onSurfaceVariant),
           );
           body = who(initialledName(e.playerName), how: varCallLabel(l, e));
+        case MatchEventType.cancelledCard:
+          // His screen again, and the man who plays on.
+          lead = mark(
+            const Icon(Icons.tv, size: 16, color: AppColors.onSurfaceVariant),
+          );
+          body = who(initialledName(e.playerName), how: l.pitchVarRedCancelled);
       }
     }
     if (dress != null) {
