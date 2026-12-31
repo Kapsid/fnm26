@@ -316,17 +316,28 @@ final Provider<bool> supporterPackTestTogglesProvider = Provider<bool>(
 final StateProvider<List<SupporterPack>> supporterTestPacksProvider =
     StateProvider<List<SupporterPack>>((ref) => const <SupporterPack>[]);
 
+/// Whether the Press Pack is given to everyone for now; see
+/// [kPressPackUnlocked]. A provider only so tests can try both.
+final Provider<bool> pressPackUnlockedProvider = Provider<bool>(
+  (ref) => kPressPackUnlocked,
+);
+
 /// The packs owned, in the order they were obtained (the last is the
 /// newest). While the test switches are on they alone decide; otherwise the
-/// store does.
+/// store does, and [pressPackUnlockedProvider] adds the Press Pack as the
+/// oldest, so a bought pack's badge still comes first.
 final Provider<List<SupporterPack>> supporterOwnedPacksProvider =
     Provider<List<SupporterPack>>((ref) {
       if (ref.watch(supporterPackTestTogglesProvider)) {
         return List.unmodifiable(ref.watch(supporterTestPacksProvider));
       }
-      return List.unmodifiable(
-        packsFromOwned(ref.watch(supporterOwnedProductsProvider)),
-      );
+      final bought = packsFromOwned(ref.watch(supporterOwnedProductsProvider));
+      return List.unmodifiable([
+        if (ref.watch(pressPackUnlockedProvider) &&
+            !bought.contains(SupporterPack.press))
+          SupporterPack.press,
+        ...bought,
+      ]);
     });
 
 /// What the owned packs unlock. The one gate every Studio tab reads.
@@ -342,11 +353,22 @@ final StateProvider<SupporterPack?> supporterBadgeChoiceProvider =
 
 /// The one badge shown beside the manager's name and on shared cards: the
 /// picked one while it is owned, else the pack obtained most recently; null
-/// when nothing is owned.
+/// when nothing is bought.
 final Provider<SupporterPack?> supporterBadgeProvider =
     Provider<SupporterPack?>((ref) {
       final owned = ref.watch(supporterOwnedPacksProvider);
       if (owned.isEmpty) return null;
       final chosen = ref.watch(supporterBadgeChoiceProvider);
-      return chosen != null && owned.contains(chosen) ? chosen : owned.last;
+      if (chosen != null && owned.contains(chosen)) return chosen;
+      // The Press Pack given for free ([kPressPackUnlocked]) stands first:
+      // its badge shows only when picked, never by itself.
+      final given =
+          !ref.watch(supporterPackTestTogglesProvider) &&
+          ref.watch(pressPackUnlockedProvider) &&
+          !ref
+              .watch(supporterOwnedProductsProvider)
+              .contains(SupporterPack.press.productId);
+      return given && owned.length == 1 && owned.single == SupporterPack.press
+          ? null
+          : owned.last;
     });
