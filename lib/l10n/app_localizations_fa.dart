@@ -9491,11 +9491,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager را یک نفر می‌سازد و برای مدتی طولانی پشتیبانی خواهد شد. هرگز تبلیغ یا خرید درون‌برنامه‌ای نخواهد داشت. اگر از بازی لذت می‌برید، لطفاً خرید نسخه کامل را در نظر بگیرید. همین است که به‌روزرسانی‌ها را ادامه می‌دهد.';
+      'Football Nations Manager را یک نفر می‌سازد و برای مدتی طولانی پشتیبانی خواهد شد. هرگز تبلیغ نخواهد داشت. اگر از بازی لذت می‌برید، لطفاً خرید نسخه کامل را در نظر بگیرید. همین است که به‌روزرسانی‌ها را ادامه می‌دهد.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager را یک نفر می‌سازد و برای مدتی طولانی پشتیبانی خواهد شد. هرگز تبلیغ یا خرید درون‌برنامه‌ای نخواهد داشت. ممنون که نسخه کامل را خریدید. همین است که به‌روزرسانی‌ها را ادامه می‌دهد.';
+      'Football Nations Manager را یک نفر می‌سازد و برای مدتی طولانی پشتیبانی خواهد شد. هرگز تبلیغ نخواهد داشت. ممنون که نسخه کامل را خریدید. همین است که به‌روزرسانی‌ها را ادامه می‌دهد.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

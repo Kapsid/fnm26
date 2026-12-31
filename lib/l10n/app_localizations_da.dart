@@ -9482,11 +9482,11 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer eller mikrotransaktioner. Hvis du nyder spillet, så overvej at købe den fulde version. Det er det, der holder opdateringerne i gang.';
+      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer. Hvis du nyder spillet, så overvej at købe den fulde version. Det er det, der holder opdateringerne i gang.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer eller mikrotransaktioner. Tak, fordi du købte den fulde version. Det er det, der holder opdateringerne i gang.';
+      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer. Tak, fordi du købte den fulde version. Det er det, der holder opdateringerne i gang.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

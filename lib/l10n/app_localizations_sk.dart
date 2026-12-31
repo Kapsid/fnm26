@@ -9807,11 +9807,11 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy ani mikrotransakcie. Ak vás hra baví, zvážte, prosím, kúpu plnej verzie. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
+      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy. Ak vás hra baví, zvážte, prosím, kúpu plnej verzie. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy ani mikrotransakcie. Ďakujem, že ste si kúpili plnú verziu. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
+      'Football Nations Manager vytvára jeden človek a hra bude dlhodobo podporovaná. Nikdy v nej nebudú reklamy. Ďakujem, že ste si kúpili plnú verziu. Vďaka nej môžu prichádzať ďalšie aktualizácie.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

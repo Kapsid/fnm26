@@ -9174,11 +9174,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告や課金アイテムを入れることは決してありません。ゲームを楽しんでいただけたら、ぜひフル版のご購入をご検討ください。それがアップデートを続ける力になります。';
+      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告を入れることは決してありません。ゲームを楽しんでいただけたら、ぜひフル版のご購入をご検討ください。それがアップデートを続ける力になります。';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告や課金アイテムを入れることは決してありません。フル版をご購入いただき、ありがとうございます。それがアップデートを続ける力になります。';
+      'Football Nations Managerは一人で開発しており、長期にわたってサポートしていきます。広告を入れることは決してありません。フル版をご購入いただき、ありがとうございます。それがアップデートを続ける力になります。';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
