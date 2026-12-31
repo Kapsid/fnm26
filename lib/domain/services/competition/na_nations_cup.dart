@@ -5,8 +5,10 @@
 import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/group_standing.dart';
+import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/entities/enums.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/na_cup_qualifying.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
@@ -63,8 +65,8 @@ abstract final class NaNationsCup {
     int edition,
   ) => comp.hasWatchedDraw(careerId, cycle, kindFor(edition));
 
-  /// Where League A's green places of [conf]'s Nations Cup [edition] in
-  /// career [careerId]'s [cycle] lead (see [NcTopRoute]): the words the
+  /// Where League A's green places of [conf]'s Nations Cup [edition] (null:
+  /// the latest drawn) in career [careerId]'s [cycle] lead (see [NcTopRoute]): the words the
   /// tables put under them, and whether the board waits on the
   /// quarter-finals.
   static Future<NcTopRoute> topRoute(
@@ -72,10 +74,11 @@ abstract final class NaNationsCup {
     int careerId,
     int cycle,
     Confederation conf, {
-    int edition = 0,
+    int? edition,
   }) async {
     if (conf != Confederation.northAmerica) return NcTopRoute.finalsFour;
-    if (await isOn(comp, careerId, cycle, edition)) return NcTopRoute.na27;
+    final e = edition ?? await Calendar2.latestEdition(comp, careerId, conf);
+    if (await isOn(comp, careerId, cycle, e)) return NcTopRoute.na27;
     // The cycle's Nations Cup plays the quarter-finals when the second North
     // America Cup is filled from them (see `SeasonCycle`'s Finals Four).
     if (await NaCupQualifying.isOn(comp, careerId, cycle, 1)) {
@@ -102,6 +105,19 @@ abstract final class NaNationsCup {
   }
 
   static const int groupOfThree = 3;
+
+  /// Whether the region of [world] can play this shape: it holds the
+  /// associates (the real region's; an older world without them keeps the
+  /// old ladder) and League A fills its sixteen.
+  static bool fits(Iterable<Nation> world) {
+    final members = [
+      for (final n in world)
+        if (n.confederation == Confederation.northAmerica) n,
+    ];
+    if (!members.any((n) => n.isAssociate)) return false;
+    final sizes = leagueSizes(members.length);
+    return sizes.isNotEmpty && sizes.first == NationsCup.leagueSize;
+  }
 
   /// League A's sides straight into the quarter-finals.
   static const int seededCount = 4;

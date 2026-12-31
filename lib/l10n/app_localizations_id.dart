@@ -3475,7 +3475,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Tanpa iklan, tanpa mikrotransaksi, tanpa langganan. Satu kali bayar, pembaruan sudah termasuk.';
+      'Tanpa iklan, tanpa langganan. Satu kali bayar, pembaruan sudah termasuk.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9376,25 +9376,25 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Satu siklus lengkap (kualifikasi, kejuaraan benua Anda, dan Kejuaraan Dunia) dengan dua simpanan, setiap negara di dunia, tanpa ada yang ditahan. Siklus tanpa akhir dan simpanan tanpa batas cukup dengan sekali bayar, sudah termasuk pembaruan.';
+      'Satu siklus lengkap (kualifikasi, kejuaraan benua Anda, dan Kejuaraan Dunia) dengan dua simpanan, setiap negara di dunia, tanpa ada yang ditahan. Siklus tanpa akhir dan simpanan tanpa batas cukup dengan sekali bayar, sudah termasuk pembaruan. Pembayaran yang sama juga membuka semua kampanye, semua turnamen klasik, dan mode multipemain.';
 
   @override
   String get settingsUnlockedTitle => 'Terbuka';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Siklus tanpa akhir, simpanan tanpa batas, pembaruan sudah termasuk. Terima kasih.';
+      'Siklus tanpa akhir, simpanan tanpa batas, semua kampanye, semua turnamen klasik, multipemain, pembaruan sudah termasuk. Terima kasih.';
 
   @override
   String get settingsFromDeveloperTitle => 'Dari pengembang';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager dibuat oleh satu orang dan akan didukung dalam jangka panjang. Tidak akan pernah ada iklan atau transaksi mikro. Jika Anda menikmati game ini, pertimbangkan untuk membeli versi penuh. Itulah yang menjaga pembaruan terus datang.';
+      'Football Nations Manager dibuat oleh satu orang dan akan didukung dalam jangka panjang. Tidak akan pernah ada iklan. Jika Anda menikmati game ini, pertimbangkan untuk membeli versi penuh. Itulah yang menjaga pembaruan terus datang.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager dibuat oleh satu orang dan akan didukung dalam jangka panjang. Tidak akan pernah ada iklan atau transaksi mikro. Terima kasih telah membeli versi penuh. Itulah yang menjaga pembaruan terus datang.';
+      'Football Nations Manager dibuat oleh satu orang dan akan didukung dalam jangka panjang. Tidak akan pernah ada iklan. Terima kasih telah membeli versi penuh. Itulah yang menjaga pembaruan terus datang.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17218,6 +17218,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchCalloutRedCard => 'KARTU MERAH';
 
   @override
+  String get pitchCalloutHandball => 'HANDBALL';
+
+  @override
   String get pitchVarCheckingGoal => 'Memeriksa gol';
 
   @override
@@ -19903,6 +19906,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Setiap siklus karier setelah siklus gratis, selama Anda masih ingin terus melatih.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multipemain: hingga 4 pelatih dalam satu ruang, bermain bergiliran, di hingga 5 ruang sekaligus. Semua orang di ruang itu memerlukan Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -24959,6 +24966,803 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Penurunan terbesar';
+
+  @override
+  String get monthlyTitle => 'Tantangan bulan ini';
+
+  @override
+  String get monthlyListTitle => 'Tantangan bulanan';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Sisa $days hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Bulan berakhir';
+
+  @override
+  String get monthlyDoubleCrown => 'Mahkota Ganda';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Juarai kejuaraan benua dan Kejuaraan Dunia secepat mungkin.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Tetap memimpin selama $cycles siklus penuh. Kemenangan dan langkah di kejuaraan memberi poin.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'juara pada $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'berikutnya $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Poin kecepatan';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Siklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Satu kemenangan bernilai $points poin. Lolos ke kejuaraan dan melaju jauh menambah lebih banyak.';
+  }
+
+  @override
+  String get monthlyOffline => 'Bisa dimainkan offline';
+
+  @override
+  String get monthlyStart => 'Mulai tantangan';
+
+  @override
+  String get monthlyContinue => 'Lanjutkan tantangan';
+
+  @override
+  String get monthlyPlayed => 'Tantangan Anda';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Tantangan yang Anda mainkan tersimpan di sini selamanya.';
+
+  @override
+  String get monthlyFinal =>
+      'Tantangan ini sudah berakhir dan hasil Anda final.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points poin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multipemain';
+
+  @override
+  String get multiplayerEveryone =>
+      'Setiap pemain di sebuah ruang memerlukan Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Hingga 4 pemain dalam satu ruang';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Bermain bergiliran dan saling bertanding langsung';
+
+  @override
+  String get multiplayerRooms => 'Hingga 5 ruang sekaligus';
+
+  @override
+  String get multiplayerRoomsNote =>
+      'Masing-masing dengan batas waktu giliran sendiri';
+
+  @override
+  String get multiplayerRecords => 'Rekor pertemuan';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Menang, seri, dan kalah melawan setiap pemain';
+
+  @override
+  String get multiplayerNotNow => 'Nanti saja';
+
+  @override
+  String get multiplayerUnavailable => 'Multipemain sedang tidak tersedia';
+
+  @override
+  String get multiplayerUnavailableNote => 'Ruang belum dibuka.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Hal lain di dalam game berjalan seperti biasa.';
+
+  @override
+  String get multiplayerPlaySolo => 'Main sendiri';
+
+  @override
+  String get onlineOffline => 'Anda sedang offline';
+
+  @override
+  String get onlineOfflineNote =>
+      'Periksa koneksi internet Anda lalu coba lagi.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Server sedang dalam pemeliharaan. Coba lagi nanti.';
+
+  @override
+  String get onlineUpdate => 'Perbarui game';
+
+  @override
+  String get onlineUpdateNote => 'Bermain online memerlukan versi terbaru.';
+
+  @override
+  String get onlineErrorNote => 'Terjadi kesalahan. Coba lagi.';
+
+  @override
+  String get onlineNickname => 'Nama panggilan';
+
+  @override
+  String get onlineNicknameHint => '3 sampai 16 karakter';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Gunakan huruf, angka, spasi, titik, tanda hubung, dan garis bawah.';
+
+  @override
+  String get onlineNicknameRefused => 'Nama ini tidak dapat digunakan.';
+
+  @override
+  String get onlineNicknameTaken => 'Nama panggilan ini sudah dipakai.';
+
+  @override
+  String get onlineNicknameFree => 'Nama panggilan ini tersedia.';
+
+  @override
+  String get onlineFlag => 'Bendera';
+
+  @override
+  String get onlineFlagPick => 'Pilih bendera';
+
+  @override
+  String get onlineFlagNote =>
+      'Bendera tidak menentukan tim yang bisa Anda latih.';
+
+  @override
+  String get onlineProfileCreate => 'Buat profil';
+
+  @override
+  String get onlineProfileEdit => 'Ubah profil';
+
+  @override
+  String get onlineProfileSave => 'Simpan profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Tanpa email dan kata sandi. Profil tetap di perangkat ini.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Pemain lain mengenali Anda dari nama panggilan dan bendera. Keduanya diperlukan untuk bermain online.';
+
+  @override
+  String get onlineProfilePreview => 'Beginilah pemain lain melihat Anda';
+
+  @override
+  String get onlineProfileMine => 'Profil saya';
+
+  @override
+  String get onlineProfileOther => 'Profil pemain';
+
+  @override
+  String get onlineProfileDelete => 'Hapus profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Menghapus semuanya dari server';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Nama panggilan, hasil, dan rekor Anda akan dihapus selamanya dan Anda keluar dari semua ruang. Karier di perangkat ini tetap ada.';
+
+  @override
+  String get onlineDeletedPlayer => 'Pemain terhapus';
+
+  @override
+  String onlineSince(String date) {
+    return 'Bermain sejak: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Lawan: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Peringkat terbaik: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Kalah';
+
+  @override
+  String get onlineAgainstYou => 'Melawan Anda';
+
+  @override
+  String get onlineRecordsEmpty => 'Anda belum bermain melawan pemain lain.';
+
+  @override
+  String get onlineBlock => 'Blokir';
+
+  @override
+  String get onlineUnblock => 'Buka blokir';
+
+  @override
+  String get onlineBlocked => 'Pemain diblokir';
+
+  @override
+  String get onlineBlockedNote => 'Mereka tidak bisa mengundang Anda';
+
+  @override
+  String get onlineBlockedEmpty => 'Anda belum memblokir siapa pun.';
+
+  @override
+  String get onlineReport => 'Laporkan';
+
+  @override
+  String get onlineReported => 'Terima kasih, akan kami periksa.';
+
+  @override
+  String get onlineReportNickname => 'Nama panggilan kasar';
+
+  @override
+  String get onlineReportDatabase => 'Database kasar';
+
+  @override
+  String get onlineReportBehaviour => 'Bermain curang';
+
+  @override
+  String get onlineBoard => 'Papan peringkat';
+
+  @override
+  String get onlineBoardMates => 'Lawan saya';
+
+  @override
+  String get onlineBoardEmpty => 'Belum ada yang memiliki hasil.';
+
+  @override
+  String get onlineBoardTies =>
+      'Jika poin sama, yang lebih sedikit bertanding unggul, lalu hasil yang lebih awal.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Pemain: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours jam';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes mnt';
+  }
+
+  @override
+  String get onlineClassicCup => 'Turnamen Klasik';
+
+  @override
+  String get onlineRooms => 'Ruang';
+
+  @override
+  String get onlineRoomsEmpty => 'Anda tidak berada di ruang lain.';
+
+  @override
+  String get onlineRoomsFull => 'Anda sudah berada di 5 ruang.';
+
+  @override
+  String get onlineRoomNew => 'Ruang baru';
+
+  @override
+  String get onlineRoomCreate => 'Buat ruang';
+
+  @override
+  String get onlineRoomCode => 'Kode ruang';
+
+  @override
+  String get onlineRoomOver => 'Selesai';
+
+  @override
+  String get onlineEnterCode => 'Masukkan kode';
+
+  @override
+  String get onlineJoin => 'Gabung';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Gabung ke ruang saya di FNM. Kode: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Tidak ada ruang dengan kode ini.';
+
+  @override
+  String get onlineRoomFull => 'Ruang sudah penuh.';
+
+  @override
+  String get onlineAlreadyStarted => 'Ruang ini sudah dimulai.';
+
+  @override
+  String get onlineRoomOlder => 'Ruang ini memakai versi game yang lain.';
+
+  @override
+  String get onlineTeamTaken => 'Tim ini sudah dipegang pemain lain.';
+
+  @override
+  String get onlineNoPlayer => 'Tidak ada pemain dengan nama panggilan ini.';
+
+  @override
+  String get onlineAlreadyIn => 'Pemain ini sudah ada di ruang.';
+
+  @override
+  String get onlineNoInvite => 'Undangan ini sudah tidak berlaku.';
+
+  @override
+  String get onlineYourTurn => 'Giliran Anda';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Giliran $player';
+  }
+
+  @override
+  String get onlineSending => 'Mengirim hasil';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count dari $size pemain';
+  }
+
+  @override
+  String get onlineTeams => 'Tim';
+
+  @override
+  String get onlineTeamsOwn => 'Pilihan sendiri';
+
+  @override
+  String get onlineTeamsRandom => 'Acak';
+
+  @override
+  String get onlineTurnLimit => 'Batas waktu giliran';
+
+  @override
+  String get onlineNoLimit => 'Tanpa batas';
+
+  @override
+  String get onlineExpiry => 'Saat waktu habis';
+
+  @override
+  String get onlineExpiryAssistant => 'Asisten bermain';
+
+  @override
+  String get onlineExpiryForfeit => 'Kalah 0-3';
+
+  @override
+  String get onlineDatabase => 'Database';
+
+  @override
+  String get onlineHost => 'Tuan rumah';
+
+  @override
+  String get onlinePickTeam => 'Pilih tim';
+
+  @override
+  String get onlineChoosing => 'Sedang memilih tim';
+
+  @override
+  String get onlineInvite => 'Undang';
+
+  @override
+  String get onlineInvitePlayer => 'Undang pemain';
+
+  @override
+  String get onlineInvited => 'Undangan terkirim.';
+
+  @override
+  String get onlineDrawTeams => 'Tim acak untuk semua';
+
+  @override
+  String get onlineRedraw => 'Undi lagi';
+
+  @override
+  String get onlineTeamsBack => 'Biarkan semua memilih';
+
+  @override
+  String get onlineReady => 'Saya siap';
+
+  @override
+  String get onlineNotReady => 'Belum siap';
+
+  @override
+  String get onlineStart => 'Mulai turnamen';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Turnamen bisa dimulai setelah semua siap.';
+
+  @override
+  String get onlineEveryoneReady => 'Semua sudah siap.';
+
+  @override
+  String get onlineHostStarts => 'Semua sudah siap. Menunggu tuan rumah.';
+
+  @override
+  String get onlineLeave => 'Keluar dari ruang';
+
+  @override
+  String get onlineLeaveBody =>
+      'Tim Anda akan diambil alih asisten. Anda tidak bisa kembali.';
+
+  @override
+  String get onlineManagers => 'Pelatih';
+
+  @override
+  String get onlineOut => 'Tersingkir';
+
+  @override
+  String get onlineLastMatches => 'Pertandingan terakhir';
+
+  @override
+  String get onlineByAssistant => 'dimainkan asisten';
+
+  @override
+  String get onlineByForfeit => 'waktu habis';
+
+  @override
+  String get onlineInvites => 'Undangan';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Undangan: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Tidak ada undangan.';
+
+  @override
+  String get onlineInvitesWaiting => 'Menunggu Anda';
+
+  @override
+  String get onlineInvitesSent => 'Terkirim';
+
+  @override
+  String get onlineInvitation => 'Undangan';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player mengundang Anda';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Berlaku $time lagi';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player belum menjawab';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Masuk ke ruang';
+
+  @override
+  String get onlineWhoPlays => 'Siapa yang bermain';
+
+  @override
+  String get livePlay => 'Main langsung';
+
+  @override
+  String liveOffer(String player) {
+    return 'Laga Anda berikutnya melawan $player. Anda berdua bisa memainkannya secara langsung.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player menunggu Anda untuk laga langsung';
+  }
+
+  @override
+  String get liveUnderWay => 'Laga langsung sedang berjalan';
+
+  @override
+  String get liveBack => 'Kembali';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Menunggu $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Laga dimulai setelah Anda berdua hadir.';
+
+  @override
+  String get liveGone => 'Laga ini sudah diputuskan.';
+
+  @override
+  String get liveReconnecting => 'Menghubungkan ke laga';
+
+  @override
+  String get liveLeave => 'Tinggalkan laga';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player kehilangan koneksi. Laga tetap akan berlanjut sebentar lagi.';
+  }
+
+  @override
+  String get livePauseMine => 'Jeda Anda';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player mengambil jeda';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Anda juga bisa mengubah susunan dan taktik sekarang. Jeda Anda tidak berkurang.';
+
+  @override
+  String get livePauses => 'Sisa jeda Anda';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Sisa jeda: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Jeda dalam laga langsung';
+
+  @override
+  String get liveKnock => 'Cedera atau kartu merah';
+
+  @override
+  String get liveGoesOn => 'Setelah itu laga berlanjut sendiri';
+
+  @override
+  String get liveNameTakers => 'Pilih penendang penalti';
+
+  @override
+  String get liveDone => 'Selesai, lanjutkan';
+
+  @override
+  String get studioTabPress => 'Pers';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Juru bicara';
+
+  @override
+  String get studioTicketSeatPress => 'Baris depan';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 ruang konferensi pers · Ruang sesuai musim · Natal dan Halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Di sini kamu menemui pers. Pilih ruang, atau biarkan musim yang memilih. Dengan paket Pelatih, kamu sendiri yang duduk di meja.';
+
+  @override
+  String get studioPressClassic => 'Panggung klasik';
+
+  @override
+  String get studioPressBySeason => 'Sesuai musim';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Ruang mengikuti tanggal hari ini: musim semi, panas, gugur, dingin, Halloween, Natal, dan Tahun Baru.';
+
+  @override
+  String get studioPressRooms => 'Ruang';
+
+  @override
+  String get studioPressSeasons => 'Musim';
+
+  @override
+  String get studioPressOccasions => 'Hari raya';
+
+  @override
+  String get studioPressWall => 'Dinding pers';
+
+  @override
+  String get studioPressPitchside => 'Tepi lapangan';
+
+  @override
+  String get studioPressHall => 'Aula federasi';
+
+  @override
+  String get studioPressTvStudio => 'Studio TV';
+
+  @override
+  String get studioPressSpring => 'Musim semi';
+
+  @override
+  String get studioPressSummer => 'Musim panas';
+
+  @override
+  String get studioPressAutumn => 'Musim gugur';
+
+  @override
+  String get studioPressWinter => 'Musim dingin';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Natal';
+
+  @override
+  String get studioPressNewYear => 'Tahun Baru';
+
+  @override
+  String get campaignCentenaryTitle => 'Seratus Tahun';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, seratus tahun setelah Kejuaraan Dunia pertama, selama satu siklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Pada 1930 Uruguay menjadi tuan rumah Kejuaraan Dunia pertama dan menjuarainya. Seratus tahun kemudian Spanyol, Portugal, dan Maroko menjadi tuan rumah, dan tak ada yang memberi Uruguay tempat: kamu harus lolos kualifikasi. Jika berhasil, laga pertamamu di putaran final dimainkan di kandang, di Montevideo. Tiga juta orang, kisah lama yang membanggakan, dan satu musim panas untuk menulis bab berikutnya.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Capai perempat final Kejuaraan Dunia seabad';
+
+  @override
+  String get campaignStars1Centenary => 'Capai perempat final';
+
+  @override
+  String get campaignStars2Centenary => 'Capai final';
+
+  @override
+  String get campaignStars3Centenary => 'Juara Kejuaraan Dunia';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Di Montevideo, ini akan diceritakan berdampingan dengan 1930. Seratus tahun adalah penantian panjang untuk bab baru.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Peringatan seabad berlalu tanpa pesta. Di Montevideo, yang diceritakan tetap 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Bintang Kepangeranan';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monako menggantikan Andorra di Eropa dengan enam bintang dari klub setempat, selama lima siklus';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Dua kilometer persegi di antara Alpen dan laut, pelabuhan ternama dan klub besar, tetapi tak pernah punya tempat di sepak bola Eropa. Kini Monako mengambil tempat Andorra dan mulai di peringkat 100. Klub sudah berbuat bagiannya: enam bintangnya menerima paspor Monako dan mengenakan merah putih. Sisa skuad adalah pemain setempat, kira-kira setingkat Luksemburg. Jadilah tim rata-rata dengan beberapa bintang, dan para bintang tak akan muda selamanya. Lima siklus untuk mencapai Kejuaraan Eropa, lalu Kejuaraan Dunia, dan menjuarai salah satunya.';
+
+  @override
+  String get campaignMonacoGoal => 'Lolos ke sebuah Kejuaraan Eropa';
+
+  @override
+  String get campaignStars1Monaco => 'Lolos ke sebuah Kejuaraan Eropa';
+
+  @override
+  String get campaignStars2Monaco => 'Lolos ke sebuah Kejuaraan Dunia';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Juara Kejuaraan Eropa atau Kejuaraan Dunia';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Kapal pesiar di pelabuhan membunyikan klakson semalaman. Tamu terkecil di meja itu tinggal sampai makan malam.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Para bintang kembali ke klub mereka dan pelabuhan pun sunyi. Batu Karang masih berdiri untuk yang berikutnya.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Hanya dari Rumah';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brasil, hanya dengan pemain dari liga Brasil, selama dua siklus';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Federasi sudah muak dengan tim nasional yang bertemu di bandara. Mulai hari ini hanya yang bermain di Brasil boleh mengenakan kaus kuning. Nama-nama besar di Eropa tersingkir, kecuali mereka pulang, dan tempat mereka diisi orang-orang yang belum pernah didengar dunia. Awasi juga transfer: pemain yang menandatangani kontrak di luar negeri hilang dari skuadmu. Dua siklus untuk membuktikan bahwa liga sendiri sudah cukup.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Mencapai semifinal Kejuaraan Dunia';
+
+  @override
+  String get campaignStars1HomeOnly => 'Mencapai semifinal Kejuaraan Dunia';
+
+  @override
+  String get campaignStars2HomeOnly => 'Juara Kejuaraan Dunia';
+
+  @override
+  String get campaignStars3HomeOnly => 'Dan juarai Piala Amerika Selatan';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Tak ada lagi yang menanyakan pemain di Eropa. Liga sendiri sudah cukup.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Federasi diam-diam mencabut aturan itu, dan telepon di Eropa berdering lagi.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Aturan: hanya pemain klub di negara sendiri yang boleh dipilih, baik olehmu maupun oleh siapa pun yang memilih untukmu. Yang menandatangani kontrak di luar negeri keluar, dan yang pulang bisa dipilih lagi.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Hanya liga dalam negeri: pemain klub luar negeri tidak bisa dipanggil. Jika ia pulang, ia bisa dipanggil lagi.';
+
+  @override
+  String get onlineBackupTitle => 'Kode cadangan';
+
+  @override
+  String get onlineBackupNote => 'Memindahkan profil Anda ke ponsel baru';
+
+  @override
+  String get onlineBackupWhy =>
+      'Catat kode ini. Jika ponsel Anda hilang, kode ini mengembalikan nama panggilan, ruang, dan rekor Anda.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Jangan tunjukkan kepada siapa pun. Siapa pun yang punya kode ini bisa mengambil profil Anda.';
+
+  @override
+  String get onlineBackupCopy => 'Salin kode';
+
+  @override
+  String get onlineBackupCopied => 'Kode disalin';
+
+  @override
+  String get onlineBackupNew => 'Buat kode baru';
+
+  @override
+  String get onlineBackupNewBody => 'Kode lama tidak akan berlaku lagi.';
+
+  @override
+  String get onlineBackupHave => 'Saya sudah punya profil';
+
+  @override
+  String get onlineBackupRestore => 'Pulihkan profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Masukkan kode cadangan dari ponsel lama Anda. Setelah itu profil hanya berfungsi di ponsel ini.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Kode ini tidak berlaku. Periksa lalu coba lagi.';
 
   @override
   String get settingsFullscreenTitle => 'Layar penuh';

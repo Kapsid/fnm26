@@ -164,7 +164,7 @@ void main() {
           // Europe's two calendar2 editions, and the other two cups.
           for (final edition in Calendar2.editionsOf(
             Confederation.europe,
-            calendar2: true,
+            twice: Calendar2.europeTwice,
           ))
             (
               competition: NationsCups.europe,
@@ -173,7 +173,7 @@ void main() {
                 wcYear,
                 Confederation.europe,
                 edition,
-                calendar2: true,
+                twice: Calendar2.europeTwice,
               ),
               achievement: 'title_nations_league',
               challenge: 'ch_nc_1',
@@ -185,7 +185,7 @@ void main() {
               wcYear,
               Confederation.northAmerica,
               0,
-              calendar2: true,
+              twice: Calendar2.europeTwice,
             ),
             achievement: 'title_nations_league',
             challenge: 'ch_nc_1',
@@ -197,7 +197,7 @@ void main() {
               wcYear,
               Confederation.africa,
               0,
-              calendar2: true,
+              twice: Calendar2.europeTwice,
             ),
             achievement: 'title_nations_league',
             challenge: 'ch_nc_1',
@@ -375,7 +375,7 @@ void main() {
           2030,
           europe,
           Calendar2.firstEdition,
-          calendar2: true,
+          twice: Calendar2.europeTwice,
         );
         expect(year, 2027);
         final honour =

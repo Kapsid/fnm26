@@ -28,7 +28,7 @@ void main() {
   test('the wordmarks are the pack names in capitals', () {
     expect(
       SupporterPack.sold.map(PackEmblem.wordmark),
-      ['BROADCAST', 'CARDS', 'MANAGER'],
+      ['BROADCAST', 'CARDS', 'MANAGER', 'PRESS'],
     );
   });
 }

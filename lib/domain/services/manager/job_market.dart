@@ -38,3 +38,37 @@ const double _stepUpAt = 0.85;
 
 /// And how much weaker before it is a rebuild.
 const double _rebuildAt = 1.2;
+
+/// The world position (1 = strongest) the end-of-cycle job offers gather
+/// round, for a manager at the [currentPos]-ranked nation of [total].
+///
+/// [performance] is the board's 0-100 verdict on the cycle, [reputation] his
+/// 0-100 career standing and [beatenBy] how many rounds beyond the board's
+/// briefs he went. The climb is held back on purpose: one great cycle should
+/// open the next rung of the ladder, not the top of it.
+int offerCentre({
+  required int currentPos,
+  required int performance,
+  required int reputation,
+  required int beatenBy,
+  required int total,
+}) {
+  // Strong cycles unlock stronger nations, weak ones only weaker (down to
+  // about 3.2 times the current place).
+  final form = performance >= 55
+      ? 1 - (performance - 55) / 45 * _formPull
+      : 1 + (55 - performance) / 55 * 2.2;
+  // Reputation cushions the band: an iconic manager still draws strong offers
+  // after a lean cycle; an unproven one is marked tougher (20% either way).
+  final standing = 1 - (reputation - 50) / 50 * 0.20;
+  // Beating the brief pulls the whole band upward, on top of what the board's
+  // verdict already did, for the first three rounds beyond it.
+  final beyond = 1 - beatenBy.clamp(0, 3) * _beyondPull;
+  return (currentPos * form * standing * beyond).round().clamp(1, total);
+}
+
+/// How much stronger the offers get after a perfect cycle.
+const double _formPull = 0.35;
+
+/// And how much stronger again per round beyond the board's brief.
+const double _beyondPull = 0.08;

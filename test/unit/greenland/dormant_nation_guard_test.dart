@@ -54,6 +54,10 @@ void main() {
       // The nation list New Game picks from, before the career exists.
       'newGameNationsProvider',
     },
+    // An online profile's flag: the player's own, no career in scope.
+    'lib/features/multiplayer/online_providers.dart': {
+      'nationRepositoryProvider.all',
+    },
     // The Supporter Studio's nation themes, picked from Settings: every
     // nation of the base world, no career in scope.
     'lib/features/studio/studio_theme.dart': {'nationsProvider'},

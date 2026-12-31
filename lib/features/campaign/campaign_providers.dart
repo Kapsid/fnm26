@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/player_ids.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/campaign/campaign_grading.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
@@ -23,6 +24,7 @@ import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/nation/dormant_nations.dart';
 import 'package:fnm/domain/services/player/golden_generation.dart';
 import 'package:fnm/domain/services/player/selection_age_cap.dart';
+import 'package:fnm/domain/services/player/selection_home_league.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/campaign/campaign_record_store.dart';
@@ -33,6 +35,7 @@ import 'package:fnm/features/friendlies/friendlies_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 
@@ -370,7 +373,11 @@ campaignProgressProvider = FutureProvider.autoDispose
           def.goal == CampaignGoal.hostOutOfGroupThenQuarterThenSemi ||
           def.goal == CampaignGoal.qualifyWorldThenSemiThenTitle ||
           def.goal == CampaignGoal.outOfGroupThenWorldThenKnockout ||
-          def.goal == CampaignGoal.regionalThenWorldThenContinental;
+          def.goal == CampaignGoal.regionalThenWorldThenContinental ||
+          def.goal == CampaignGoal.worldQuarterThenFinalThenTitle ||
+          def.goal == CampaignGoal.worldSemiThenTitleThenDouble ||
+          def.goal == CampaignGoal.doubleCrown ||
+          def.goal == CampaignGoal.longHaul;
       final cycleRuns = <({int ordinal, bool over})>[];
       final worldRuns = <({int ordinal, bool over})>[];
       // Read once: a century-long campaign has up to 24 past cycles.
@@ -419,7 +426,7 @@ campaignProgressProvider = FutureProvider.autoDispose
               confederation: conf,
               year: CareerService.continentalFinalsYear(cyclePointer),
               fixtures: fixtures,
-              calendar2: await isCalendar2(comp, careerId, cyclePointer),
+              twice: await Calendar2.twiceIn(comp, careerId, cyclePointer),
             )
           : null;
       final bestOrdinal = cycleRuns
@@ -554,6 +561,23 @@ campaignProgressProvider = FutureProvider.autoDispose
             qualifiedWorld: worldRuns.any((r) => r.ordinal >= 2),
             wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
           ),
+        CampaignGoal.worldQuarterThenFinalThenTitle =>
+          quarterThenFinalThenTitleStars(worldRuns.last.ordinal),
+        CampaignGoal.worldSemiThenTitleThenDouble =>
+          semiThenTitleThenDoubleStars(
+            bestWorld: worldRuns
+                .map((r) => r.ordinal)
+                .reduce((a, b) => a > b ? a : b),
+            wonContinental: cycleRuns.any((r) => r.ordinal >= 7),
+          ),
+        // The monthly challenges are graded by points; the stars only say
+        // whether there is something to show for the run.
+        CampaignGoal.doubleCrown =>
+          cycleRuns.any((r) => r.ordinal >= 7) &&
+                  worldRuns.any((r) => r.ordinal >= 7)
+              ? 3
+              : 0,
+        CampaignGoal.longHaul => 3,
       };
       var settled = switch (def.goal) {
         CampaignGoal.qualifyContinental => run.over,
@@ -604,6 +628,16 @@ campaignProgressProvider = FutureProvider.autoDispose
         CampaignGoal.firstWinThenContinentalThenKnockout => reached == 3,
         // The Asian title ends Island of the Gods' run.
         CampaignGoal.regionalThenWorldThenContinental => reached == 3,
+        // Judged the moment the centenary's World Championship is over for
+        // Uruguay; not reaching it is judged at the end of the cycle.
+        CampaignGoal.worldQuarterThenFinalThenTitle =>
+          worldRuns.last.over && worldRuns.last.ordinal >= 2,
+        // Both titles end Home Only; anything less runs to the last cycle.
+        CampaignGoal.worldSemiThenTitleThenDouble => reached == 3,
+        // Both titles in: nothing left to be quicker at.
+        CampaignGoal.doubleCrown => reached == 3,
+        // Every cycle counts, so only the last one's end settles it.
+        CampaignGoal.longHaul => false,
       };
       // A cycle is over. At the end of the campaign's LAST cycle whatever is
       // still open is judged as it stands; at the end of any cycle a manager
@@ -663,18 +697,18 @@ Future<({int ordinal, bool over})> campaignNationsCupRun({
   required int year,
   required List<Fixture> fixtures,
 
-  /// A calendar2 cycle plays Europe's cup twice: the second edition (the one
-  /// filed under [year], the old slot) is the cycle's cup here, as it is for
-  /// the board.
-  bool calendar2 = false,
+  /// The confederations whose cup the cycle plays twice (see
+  /// [Calendar2.twiceIn]): the second edition (the one filed under [year],
+  /// the old slot) is the cycle's cup here, as it is for the board.
+  Set<Confederation> twice = const {},
 }) async {
   final cup = NationsCups.forConfederation(confederation);
   if (cup == null) return (ordinal: 0, over: true);
   final edition = Calendar2.gradedEdition(
     confederation,
-    calendar2: calendar2,
+    twice: twice,
   );
-  if (calendar2 && Calendar2.twoEditions(confederation)) {
+  if (twice.contains(confederation)) {
     final compId = await comp.competitionIdOf(
       careerId,
       CompetitionKind.nationsLeague,
@@ -714,7 +748,7 @@ Future<({int ordinal, bool over})> campaignNationsCupRun({
     careerId,
     CompetitionKind.nationsLeague,
     confederation: confederation,
-    edition: calendar2 ? edition : null,
+    edition: twice.isEmpty ? null : edition,
   );
   final table = tables
       .where((t) => t.standings.any((s) => s.nationId == nationId))
@@ -918,6 +952,12 @@ class CampaignService {
             // from the capped pool.
             if (def.selectionUnderAge case final age?)
               SelectionAgeCap.markerFor(def.nationId, age),
+            // Or a selection held to its own league (Home Only's).
+            if (def.selectionHomeLeague)
+              SelectionHomeLeague.markerFor(def.nationId),
+            // And a first World Championship match at home (the Centenary's).
+            if (def.openingMatchAtHome)
+              HostBidding.openingHomeKind(0, def.nationId),
           ],
           startingRanks: startingRanks,
           // A run starts on the current starting ranking, the same one a
@@ -1018,6 +1058,30 @@ class CampaignService {
         // The default XI was picked when the career was created, before the
         // transplant: re-pick it, or the new arrivals start on the bench
         // until the manager thinks to redo the lineup by hand.
+        await _repickLineup(career, def.nationId);
+      }
+      if (def.transplantPlayerIds.isNotEmpty) {
+        // A club's gift to its state (Monaco's six): each man by id, from
+        // whatever nation he plays for.
+        final players = _ref.read(playerRepositoryProvider);
+        final repo = _ref.read(careerRepositoryProvider);
+        for (final id in def.transplantPlayerIds) {
+          final p = await players.byId(
+            id,
+            saveSeed: career.rngSeed,
+            agingYears: CareerService.agingYears(career),
+            careerId: career.id,
+          );
+          // A custom database may have dropped him.
+          if (p == null) continue;
+          await repo.addNaturalizationOffer(
+            careerId: career.id,
+            playerId: p.id,
+            sourceNationId: p.nationId,
+            cycle: 0,
+          );
+          await repo.setNaturalizationStatus(career.id, p.id, 'accepted');
+        }
         await _repickLineup(career, def.nationId);
       }
       if (def.donorNationIds.isNotEmpty) {
@@ -1162,6 +1226,11 @@ class CampaignService {
       campaignProgressProvider(careerId).future,
     );
     if (progress == null) return;
+    // A monthly challenge keeps points, whatever stage it was stopped at.
+    if (MonthlyChallenges.byId(progress.def.id) != null) {
+      await _ref.read(monthlyServiceProvider).record(careerId);
+      return;
+    }
     if (!progress.settled) {
       if (progress.def.unlimited && progress.reached > 0) {
         await _ref
@@ -1186,9 +1255,7 @@ class CampaignService {
     if (progress == null || !progress.settled) return;
     // The record first: a failure before the marker leaves the verdict on
     // offer, and recording again is harmless (the store keeps the best).
-    await _ref
-        .read(campaignRecordStoreProvider)
-        .record(progress.def.id, progress.stars);
+    await _recordIfSettled(careerId);
     await _ref
         .read(competitionRepositoryProvider)
         .markDrawWatched(careerId, 0, campaignVerdictKind);

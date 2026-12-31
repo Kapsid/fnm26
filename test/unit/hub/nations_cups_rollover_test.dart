@@ -102,7 +102,7 @@ void main() {
         conf,
         Calendar2.gradedEdition(
           conf,
-          calendar2: await isCalendar2(
+          twice: await Calendar2.twiceIn(
             c.read(competitionRepositoryProvider),
             careerId,
             0,

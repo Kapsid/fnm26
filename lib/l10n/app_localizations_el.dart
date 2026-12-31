@@ -3543,7 +3543,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Χωρίς διαφημίσεις, χωρίς μικροσυναλλαγές, χωρίς συνδρομή. Μία πληρωμή, οι ενημερώσεις περιλαμβάνονται.';
+      'Χωρίς διαφημίσεις, χωρίς συνδρομή. Μία πληρωμή, οι ενημερώσεις περιλαμβάνονται.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9525,25 +9525,25 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Ένας πλήρης κύκλος (προκριματικά, το ηπειρωτικό σου πρωτάθλημα και το Παγκόσμιο Πρωτάθλημα) σε δύο αποθηκεύσεις, με κάθε χώρα του κόσμου, χωρίς περιορισμούς. Οι ατελείωτοι κύκλοι και οι απεριόριστες αποθηκεύσεις είναι μία μόνο πληρωμή, μία φορά, με τις ενημερώσεις να περιλαμβάνονται.';
+      'Ένας πλήρης κύκλος (προκριματικά, το ηπειρωτικό σου πρωτάθλημα και το Παγκόσμιο Πρωτάθλημα) σε δύο αποθηκεύσεις, με κάθε χώρα του κόσμου, χωρίς περιορισμούς. Οι ατελείωτοι κύκλοι και οι απεριόριστες αποθηκεύσεις είναι μία μόνο πληρωμή, μία φορά, με τις ενημερώσεις να περιλαμβάνονται. Η ίδια πληρωμή ανοίγει και όλες τις εκστρατείες, όλες τις κλασικές διοργανώσεις και το παιχνίδι για πολλούς παίκτες.';
 
   @override
   String get settingsUnlockedTitle => 'Ξεκλειδώθηκε';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Ατελείωτοι κύκλοι, απεριόριστες αποθηκεύσεις, οι ενημερώσεις περιλαμβάνονται. Ευχαριστούμε.';
+      'Ατελείωτοι κύκλοι, απεριόριστες αποθηκεύσεις, όλες οι εκστρατείες, όλες οι κλασικές διοργανώσεις, παιχνίδι για πολλούς παίκτες, οι ενημερώσεις περιλαμβάνονται. Ευχαριστούμε.';
 
   @override
   String get settingsFromDeveloperTitle => 'Από τον δημιουργό';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις ή μικροσυναλλαγές. Αν σου αρέσει το παιχνίδι, σκέψου να αγοράσεις την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
+      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις. Αν σου αρέσει το παιχνίδι, σκέψου να αγοράσεις την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις ή μικροσυναλλαγές. Ευχαριστούμε που αγόρασες την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
+      'Το Football Nations Manager φτιάχνεται από έναν άνθρωπο και θα υποστηρίζεται μακροπρόθεσμα. Δεν θα υπάρξουν ποτέ διαφημίσεις. Ευχαριστούμε που αγόρασες την πλήρη έκδοση. Είναι αυτό που κρατά τις ενημερώσεις να έρχονται.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17410,6 +17410,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchCalloutRedCard => 'ΚΟΚΚΙΝΗ ΚΑΡΤΑ';
 
   @override
+  String get pitchCalloutHandball => 'ΧΕΡΙ';
+
+  @override
   String get pitchVarCheckingGoal => 'Έλεγχος γκολ';
 
   @override
@@ -20106,6 +20109,10 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Κάθε κύκλος καριέρας μετά τον δωρεάν, για όσο θέλεις να συνεχίσεις να προπονείς.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Για πολλούς παίκτες: έως 4 προπονητές σε ένα δωμάτιο, που παίζουν με τη σειρά, σε έως 5 δωμάτια ταυτόχρονα. Όλοι στο δωμάτιο χρειάζονται το Απεριόριστο.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25195,6 +25202,813 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Μεγαλύτερη πτώση';
+
+  @override
+  String get monthlyTitle => 'Πρόκληση του μήνα';
+
+  @override
+  String get monthlyListTitle => 'Μηνιαίες προκλήσεις';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Απομένουν $days μέρες',
+      one: 'Τελευταία μέρα',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Ο μήνας τελείωσε';
+
+  @override
+  String get monthlyDoubleCrown => 'Διπλό στέμμα';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Κέρδισε όσο πιο γρήγορα μπορείς το ηπειρωτικό και το Παγκόσμιο Πρωτάθλημα.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Μείνε στον πάγκο και στους $cycles κύκλους. Οι νίκες και οι πορείες στα πρωταθλήματα δίνουν πόντους.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'κατακτήθηκε το $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'επόμενο το $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Πόντοι για ταχύτητα';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Κύκλος $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Κάθε νίκη αξίζει $points πόντους. Η πρόκριση σε πρωτάθλημα και η πορεία σε αυτό δίνουν κι άλλους.';
+  }
+
+  @override
+  String get monthlyOffline => 'Παίζεται και εκτός σύνδεσης';
+
+  @override
+  String get monthlyStart => 'Ξεκίνα την πρόκληση';
+
+  @override
+  String get monthlyContinue => 'Συνέχισε την πρόκληση';
+
+  @override
+  String get monthlyPlayed => 'Οι προκλήσεις σου';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Οι προκλήσεις που παίζεις μένουν εδώ για πάντα.';
+
+  @override
+  String get monthlyFinal =>
+      'Η πρόκληση τελείωσε και το αποτέλεσμά σου είναι οριστικό.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points πόντοι',
+      one: '$points πόντος',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Για πολλούς παίκτες';
+
+  @override
+  String get multiplayerEveryone =>
+      'Κάθε παίκτης σε ένα δωμάτιο χρειάζεται το Απεριόριστο.';
+
+  @override
+  String get multiplayerPlayers => 'Έως 4 παίκτες σε ένα δωμάτιο';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Παίξτε με τη σειρά και τα μεταξύ σας ματς ζωντανά';
+
+  @override
+  String get multiplayerRooms => 'Έως 5 δωμάτια ταυτόχρονα';
+
+  @override
+  String get multiplayerRoomsNote => 'Καθένα με δικό του όριο χρόνου';
+
+  @override
+  String get multiplayerRecords => 'Μεταξύ σας αποτελέσματα';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Νίκες, ισοπαλίες και ήττες με κάθε παίκτη';
+
+  @override
+  String get multiplayerNotNow => 'Όχι τώρα';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Το παιχνίδι για πολλούς δεν είναι διαθέσιμο τώρα';
+
+  @override
+  String get multiplayerUnavailableNote =>
+      'Τα δωμάτια δεν έχουν ανοίξει ακόμη.';
+
+  @override
+  String get multiplayerRestWorks =>
+      'Όλα τα άλλα στο παιχνίδι λειτουργούν κανονικά.';
+
+  @override
+  String get multiplayerPlaySolo => 'Παίξε μόνος';
+
+  @override
+  String get onlineOffline => 'Δεν υπάρχει σύνδεση';
+
+  @override
+  String get onlineOfflineNote =>
+      'Έλεγξε τη σύνδεσή σου στο διαδίκτυο και δοκίμασε ξανά.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Ο διακομιστής βρίσκεται σε συντήρηση. Δοκίμασε αργότερα.';
+
+  @override
+  String get onlineUpdate => 'Ενημέρωσε το παιχνίδι';
+
+  @override
+  String get onlineUpdateNote =>
+      'Για διαδικτυακό παιχνίδι χρειάζεται η τελευταία έκδοση.';
+
+  @override
+  String get onlineErrorNote => 'Κάτι πήγε στραβά. Δοκίμασε ξανά.';
+
+  @override
+  String get onlineNickname => 'Ψευδώνυμο';
+
+  @override
+  String get onlineNicknameHint => '3 έως 16 χαρακτήρες';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Χρησιμοποίησε γράμματα, αριθμούς, κενά, τελείες, παύλες και κάτω παύλες.';
+
+  @override
+  String get onlineNicknameRefused => 'Αυτό το όνομα δεν επιτρέπεται.';
+
+  @override
+  String get onlineNicknameTaken => 'Αυτό το ψευδώνυμο χρησιμοποιείται ήδη.';
+
+  @override
+  String get onlineNicknameFree => 'Αυτό το ψευδώνυμο είναι ελεύθερο.';
+
+  @override
+  String get onlineFlag => 'Σημαία';
+
+  @override
+  String get onlineFlagPick => 'Επιλογή σημαίας';
+
+  @override
+  String get onlineFlagNote =>
+      'Η σημαία δεν καθορίζει ποιες ομάδες μπορείς να αναλάβεις.';
+
+  @override
+  String get onlineProfileCreate => 'Δημιουργία προφίλ';
+
+  @override
+  String get onlineProfileEdit => 'Επεξεργασία προφίλ';
+
+  @override
+  String get onlineProfileSave => 'Αποθήκευση προφίλ';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Χωρίς email και κωδικό. Το προφίλ μένει σε αυτή τη συσκευή.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Οι άλλοι παίκτες θα σε γνωρίζουν από το ψευδώνυμο και τη σημαία σου. Χρειάζονται για να παίξεις διαδικτυακά.';
+
+  @override
+  String get onlineProfilePreview => 'Έτσι σε βλέπουν οι άλλοι';
+
+  @override
+  String get onlineProfileMine => 'Το προφίλ μου';
+
+  @override
+  String get onlineProfileOther => 'Προφίλ παίκτη';
+
+  @override
+  String get onlineProfileDelete => 'Διαγραφή προφίλ';
+
+  @override
+  String get onlineProfileDeleteNote => 'Αφαιρεί τα πάντα από τον διακομιστή';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Το ψευδώνυμο, τα αποτελέσματα και τα ρεκόρ σου θα διαγραφούν οριστικά και θα φύγεις από όλα τα δωμάτια. Οι καριέρες σε αυτή τη συσκευή μένουν.';
+
+  @override
+  String get onlineDeletedPlayer => 'Διαγραμμένος παίκτης';
+
+  @override
+  String onlineSince(String date) {
+    return 'Παίζει από: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Αντίπαλοι: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Καλύτερη θέση: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Ήττες';
+
+  @override
+  String get onlineAgainstYou => 'Εναντίον σου';
+
+  @override
+  String get onlineRecordsEmpty => 'Δεν έχεις παίξει ακόμη με άλλον παίκτη.';
+
+  @override
+  String get onlineBlock => 'Αποκλεισμός';
+
+  @override
+  String get onlineUnblock => 'Κατάργηση αποκλεισμού';
+
+  @override
+  String get onlineBlocked => 'Αποκλεισμένοι παίκτες';
+
+  @override
+  String get onlineBlockedNote => 'Δεν μπορούν να σε προσκαλέσουν';
+
+  @override
+  String get onlineBlockedEmpty => 'Δεν έχεις αποκλείσει κανέναν.';
+
+  @override
+  String get onlineReport => 'Αναφορά';
+
+  @override
+  String get onlineReported => 'Ευχαριστούμε, θα το εξετάσουμε.';
+
+  @override
+  String get onlineReportNickname => 'Προσβλητικό ψευδώνυμο';
+
+  @override
+  String get onlineReportDatabase => 'Προσβλητική βάση δεδομένων';
+
+  @override
+  String get onlineReportBehaviour => 'Αθέμιτο παιχνίδι';
+
+  @override
+  String get onlineBoard => 'Κατάταξη';
+
+  @override
+  String get onlineBoardMates => 'Οι αντίπαλοί μου';
+
+  @override
+  String get onlineBoardEmpty => 'Κανείς δεν έχει ακόμη αποτέλεσμα.';
+
+  @override
+  String get onlineBoardTies =>
+      'Σε ισοβαθμία μετρούν οι λιγότεροι αγώνες και μετά το παλαιότερο αποτέλεσμα.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Παίκτες: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours ώ.';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes λ.';
+  }
+
+  @override
+  String get onlineClassicCup => 'Κλασική διοργάνωση';
+
+  @override
+  String get onlineRooms => 'Δωμάτια';
+
+  @override
+  String get onlineRoomsEmpty => 'Δεν είσαι σε άλλο δωμάτιο.';
+
+  @override
+  String get onlineRoomsFull => 'Είσαι ήδη σε 5 δωμάτια.';
+
+  @override
+  String get onlineRoomNew => 'Νέο δωμάτιο';
+
+  @override
+  String get onlineRoomCreate => 'Δημιουργία δωματίου';
+
+  @override
+  String get onlineRoomCode => 'Κωδικός δωματίου';
+
+  @override
+  String get onlineRoomOver => 'Ολοκληρώθηκε';
+
+  @override
+  String get onlineEnterCode => 'Εισαγωγή κωδικού';
+
+  @override
+  String get onlineJoin => 'Συμμετοχή';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Έλα στο δωμάτιό μου στο FNM. Κωδικός: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Δεν υπάρχει δωμάτιο με αυτόν τον κωδικό.';
+
+  @override
+  String get onlineRoomFull => 'Το δωμάτιο είναι γεμάτο.';
+
+  @override
+  String get onlineAlreadyStarted => 'Αυτό το δωμάτιο έχει ήδη ξεκινήσει.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Αυτό το δωμάτιο χρησιμοποιεί άλλη έκδοση του παιχνιδιού.';
+
+  @override
+  String get onlineTeamTaken => 'Άλλος παίκτης έχει αυτή την ομάδα.';
+
+  @override
+  String get onlineNoPlayer => 'Δεν υπάρχει παίκτης με αυτό το ψευδώνυμο.';
+
+  @override
+  String get onlineAlreadyIn => 'Αυτός ο παίκτης είναι ήδη στο δωμάτιο.';
+
+  @override
+  String get onlineNoInvite => 'Αυτή η πρόσκληση δεν ισχύει πια.';
+
+  @override
+  String get onlineYourTurn => 'Είναι η σειρά σου';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Παίζει: $player';
+  }
+
+  @override
+  String get onlineSending => 'Αποστολή αποτελέσματος';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count από $size παίκτες';
+  }
+
+  @override
+  String get onlineTeams => 'Ομάδες';
+
+  @override
+  String get onlineTeamsOwn => 'Δική σου επιλογή';
+
+  @override
+  String get onlineTeamsRandom => 'Τυχαίες';
+
+  @override
+  String get onlineTurnLimit => 'Όριο ανά γύρο';
+
+  @override
+  String get onlineNoLimit => 'Χωρίς όριο';
+
+  @override
+  String get onlineExpiry => 'Όταν λήξει ο χρόνος';
+
+  @override
+  String get onlineExpiryAssistant => 'Παίζει ο βοηθός';
+
+  @override
+  String get onlineExpiryForfeit => 'Ήττα 0-3';
+
+  @override
+  String get onlineDatabase => 'Βάση δεδομένων';
+
+  @override
+  String get onlineHost => 'Οικοδεσπότης';
+
+  @override
+  String get onlinePickTeam => 'Διάλεξε ομάδα';
+
+  @override
+  String get onlineChoosing => 'Διαλέγει ομάδα';
+
+  @override
+  String get onlineInvite => 'Πρόσκληση';
+
+  @override
+  String get onlineInvitePlayer => 'Πρόσκληση παίκτη';
+
+  @override
+  String get onlineInvited => 'Η πρόσκληση στάλθηκε.';
+
+  @override
+  String get onlineDrawTeams => 'Τυχαίες ομάδες για όλους';
+
+  @override
+  String get onlineRedraw => 'Νέα κλήρωση';
+
+  @override
+  String get onlineTeamsBack => 'Ας διαλέξει ο καθένας';
+
+  @override
+  String get onlineReady => 'Όλα έτοιμα';
+
+  @override
+  String get onlineNotReady => 'Όχι ακόμη';
+
+  @override
+  String get onlineStart => 'Έναρξη διοργάνωσης';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Η διοργάνωση ξεκινά μόλις είναι όλοι έτοιμοι.';
+
+  @override
+  String get onlineEveryoneReady => 'Είναι όλοι έτοιμοι.';
+
+  @override
+  String get onlineHostStarts =>
+      'Είναι όλοι έτοιμοι. Αναμονή για τον οικοδεσπότη.';
+
+  @override
+  String get onlineLeave => 'Αποχώρηση από το δωμάτιο';
+
+  @override
+  String get onlineLeaveBody =>
+      'Την ομάδα σου θα αναλάβει ο βοηθός. Δεν μπορείς να επιστρέψεις.';
+
+  @override
+  String get onlineManagers => 'Προπονητές';
+
+  @override
+  String get onlineOut => 'Εκτός';
+
+  @override
+  String get onlineLastMatches => 'Τελευταίοι αγώνες';
+
+  @override
+  String get onlineByAssistant => 'έπαιξε ο βοηθός';
+
+  @override
+  String get onlineByForfeit => 'έληξε ο χρόνος';
+
+  @override
+  String get onlineInvites => 'Προσκλήσεις';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Προσκλήσεις: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Καμία πρόσκληση.';
+
+  @override
+  String get onlineInvitesWaiting => 'Σε περιμένουν';
+
+  @override
+  String get onlineInvitesSent => 'Απεσταλμένες';
+
+  @override
+  String get onlineInvitation => 'Πρόσκληση';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return 'Σε προσκαλεί: $player';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Ισχύει για $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return 'Αναμονή απάντησης: $player';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Είσοδος στο δωμάτιο';
+
+  @override
+  String get onlineWhoPlays => 'Ποιοι παίζουν';
+
+  @override
+  String get livePlay => 'Ζωντανό παιχνίδι';
+
+  @override
+  String liveOffer(String player) {
+    return 'Ο επόμενος αγώνας σου είναι με $player. Μπορείτε να τον παίξετε ζωντανά μαζί.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player: σε περιμένει για ζωντανό αγώνα';
+  }
+
+  @override
+  String get liveUnderWay => 'Ο ζωντανός αγώνας είναι σε εξέλιξη';
+
+  @override
+  String get liveBack => 'Επιστροφή';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Αναμονή: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Ο αγώνας ξεκινά μόλις είστε και οι δύο εδώ.';
+
+  @override
+  String get liveGone => 'Αυτός ο αγώνας έχει ήδη κριθεί.';
+
+  @override
+  String get liveReconnecting => 'Σύνδεση με τον αγώνα';
+
+  @override
+  String get liveLeave => 'Έξοδος από τον αγώνα';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player: χάθηκε η σύνδεση. Ο αγώνας θα συνεχιστεί σε λίγο ούτως ή άλλως.';
+  }
+
+  @override
+  String get livePauseMine => 'Η παύση σου';
+
+  @override
+  String livePauseRival(String player) {
+    return 'Παύση: $player';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Μπορείς κι εσύ να αλλάξεις ενδεκάδα και τακτική. Δεν σου κοστίζει παύση.';
+
+  @override
+  String get livePauses => 'Οι παύσεις που σου μένουν';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Παύσεις που μένουν: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Παύσεις σε ζωντανό αγώνα';
+
+  @override
+  String get liveKnock => 'Τραυματισμός ή κόκκινη κάρτα';
+
+  @override
+  String get liveGoesOn => 'Μετά ο αγώνας συνεχίζεται μόνος του';
+
+  @override
+  String get liveNameTakers => 'Επιλογή εκτελεστών πέναλτι';
+
+  @override
+  String get liveDone => 'Έτοιμο, συνέχεια';
+
+  @override
+  String get studioTabPress => 'Τύπος';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Εκπρόσωπος Τύπου';
+
+  @override
+  String get studioTicketSeatPress => 'Πρώτη σειρά';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 αίθουσες συνέντευξης Τύπου · Αίθουσα ανά εποχή · Χριστούγεννα και Χάλογουιν';
+
+  @override
+  String get studioPressBlurb =>
+      'Εδώ συναντάς τον Τύπο. Διάλεξε αίθουσα ή άσε την εποχή να διαλέξει. Με το πακέτο Προπονητής κάθεσαι εσύ στο τραπέζι.';
+
+  @override
+  String get studioPressClassic => 'Κλασικό βήμα';
+
+  @override
+  String get studioPressBySeason => 'Ανά εποχή';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Η αίθουσα ακολουθεί τη σημερινή ημερομηνία: άνοιξη, καλοκαίρι, φθινόπωρο, χειμώνας, Χάλογουιν, Χριστούγεννα και Πρωτοχρονιά.';
+
+  @override
+  String get studioPressRooms => 'Αίθουσες';
+
+  @override
+  String get studioPressSeasons => 'Εποχές';
+
+  @override
+  String get studioPressOccasions => 'Γιορτές';
+
+  @override
+  String get studioPressWall => 'Τοίχος Τύπου';
+
+  @override
+  String get studioPressPitchside => 'Δίπλα στο γήπεδο';
+
+  @override
+  String get studioPressHall => 'Αίθουσα ομοσπονδίας';
+
+  @override
+  String get studioPressTvStudio => 'Τηλεοπτικό στούντιο';
+
+  @override
+  String get studioPressSpring => 'Άνοιξη';
+
+  @override
+  String get studioPressSummer => 'Καλοκαίρι';
+
+  @override
+  String get studioPressAutumn => 'Φθινόπωρο';
+
+  @override
+  String get studioPressWinter => 'Χειμώνας';
+
+  @override
+  String get studioPressHalloween => 'Χάλογουιν';
+
+  @override
+  String get studioPressChristmas => 'Χριστούγεννα';
+
+  @override
+  String get studioPressNewYear => 'Πρωτοχρονιά';
+
+  @override
+  String get campaignCentenaryTitle => 'Εκατό χρόνια';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Η Ουρουγουάη, εκατό χρόνια μετά το πρώτο Παγκόσμιο Πρωτάθλημα, για έναν κύκλο';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Το 1930 η Ουρουγουάη διοργάνωσε το πρώτο Παγκόσμιο Πρωτάθλημα και το κατέκτησε. Εκατό χρόνια μετά, οικοδεσπότες είναι η Ισπανία, η Πορτογαλία και το Μαρόκο και κανείς δεν χαρίζει θέση στην Ουρουγουάη: πρέπει να προκριθείς. Αν τα καταφέρεις, ο πρώτος σου αγώνας στην τελική φάση γίνεται στην πατρίδα, στο Μοντεβιδέο. Τρία εκατομμύρια άνθρωποι, μια περήφανη παλιά ιστορία και ένα καλοκαίρι για το επόμενο κεφάλαιό της.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Πρόκριση στους προημιτελικούς του επετειακού Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars1Centenary => 'Πρόκριση στους προημιτελικούς';
+
+  @override
+  String get campaignStars2Centenary => 'Πρόκριση στον τελικό';
+
+  @override
+  String get campaignStars3Centenary =>
+      'Κατάκτηση του Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Στο Μοντεβιδέο θα το διηγούνται δίπλα στο 1930. Εκατό χρόνια ήταν μεγάλη αναμονή για νέο κεφάλαιο.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Η επέτειος πέρασε χωρίς γιορτή. Στο Μοντεβιδέο διηγούνται ακόμα το 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Τα αστέρια του Πριγκιπάτου';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Το Μονακό παίρνει τη θέση της Ανδόρας στην Ευρώπη με έξι αστέρια του τοπικού συλλόγου, για πέντε κύκλους';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Δύο τετραγωνικά χιλιόμετρα ανάμεσα στις Άλπεις και τη θάλασσα, ένα ξακουστό λιμάνι και ένας μεγάλος σύλλογος, αλλά ποτέ μια θέση στο ευρωπαϊκό ποδόσφαιρο. Τώρα το Μονακό παίρνει τη θέση της Ανδόρας και ξεκινά από το Νο 100. Ο σύλλογος έκανε το χρέος του: έξι αστέρια του πήραν διαβατήριο του Μονακό και φορούν τα ερυθρόλευκα. Οι υπόλοιποι είναι ντόπιοι, περίπου στο επίπεδο του Λουξεμβούργου. Βγαίνει μια μέτρια ομάδα με λίγα αστέρια, και τα αστέρια δεν μένουν νέα για πάντα. Πέντε κύκλοι για να φτάσεις σε Ευρωπαϊκό Πρωτάθλημα, μετά σε Παγκόσμιο, και να κατακτήσεις ένα από τα δύο.';
+
+  @override
+  String get campaignMonacoGoal => 'Πρόκριση σε Ευρωπαϊκό Πρωτάθλημα';
+
+  @override
+  String get campaignStars1Monaco => 'Πρόκριση σε Ευρωπαϊκό Πρωτάθλημα';
+
+  @override
+  String get campaignStars2Monaco => 'Πρόκριση σε Παγκόσμιο Πρωτάθλημα';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Κατάκτηση του Ευρωπαϊκού ή του Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Τα γιοτ στο λιμάνι κόρναραν όλη νύχτα. Ο μικρότερος καλεσμένος του τραπεζιού έμεινε για δείπνο.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Τα αστέρια γύρισαν στον σύλλογό τους και το λιμάνι ησύχασε. Ο Βράχος στέκει ακόμα εκεί για τον επόμενο.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Μόνο από το σπίτι';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Η Βραζιλία, μόνο με παίκτες του βραζιλιάνικου πρωταθλήματος, για δύο κύκλους';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Η ομοσπονδία βαρέθηκε μια εθνική που συναντιέται στο αεροδρόμιο. Από σήμερα την κίτρινη φανέλα φορά μόνο όποιος παίζει στη Βραζιλία. Τα διάσημα ονόματα της Ευρώπης μένουν έξω, εκτός αν γυρίσουν, και στη θέση τους στέκονται άνδρες που ο κόσμος δεν έχει ακούσει ποτέ. Πρόσεχε και τις μεταγραφές: όποιος υπογράφει στο εξωτερικό φεύγει από την αποστολή σου. Δύο κύκλοι για να δείξεις ότι το εγχώριο πρωτάθλημα αρκεί.';
+
+  @override
+  String get campaignHomeOnlyGoal =>
+      'Πρόκριση στα ημιτελικά Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars1HomeOnly =>
+      'Πρόκριση στα ημιτελικά Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars2HomeOnly => 'Κατάκτηση του Παγκόσμιου Πρωταθλήματος';
+
+  @override
+  String get campaignStars3HomeOnly =>
+      'Και κατάκτηση του Πρωταθλήματος Νότιας Αμερικής';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Κανείς δεν ρωτά πια για τους παίκτες της Ευρώπης. Το εγχώριο πρωτάθλημα αρκούσε.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Η ομοσπονδία απέσυρε αθόρυβα τον κανόνα και τα τηλέφωνα στην Ευρώπη χτυπούν ξανά.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Κανόνας: επιλέγονται μόνο παίκτες συλλόγων της ίδιας της χώρας, είτε επιλέγεις εσύ είτε κάποιος για σένα. Όποιος υπογράφει στο εξωτερικό μένει έξω και όποιος γυρίζει μπορεί να επιλεγεί ξανά.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Μόνο εγχώριο πρωτάθλημα: παίκτης συλλόγου του εξωτερικού δεν μπορεί να κληθεί. Αν γυρίσει, μπορεί να κληθεί ξανά.';
+
+  @override
+  String get onlineBackupTitle => 'Εφεδρικός κωδικός';
+
+  @override
+  String get onlineBackupNote => 'Μεταφέρει το προφίλ σας σε νέο τηλέφωνο';
+
+  @override
+  String get onlineBackupWhy =>
+      'Σημειώστε αυτόν τον κωδικό. Αν χάσετε το τηλέφωνο, θα πάρετε πίσω το ψευδώνυμο, τα δωμάτια και τα αποτελέσματά σας.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Μην τον δείξετε σε κανέναν. Όποιος έχει τον κωδικό μπορεί να πάρει το προφίλ σας.';
+
+  @override
+  String get onlineBackupCopy => 'Αντιγραφή κωδικού';
+
+  @override
+  String get onlineBackupCopied => 'Ο κωδικός αντιγράφηκε';
+
+  @override
+  String get onlineBackupNew => 'Δημιουργία νέου κωδικού';
+
+  @override
+  String get onlineBackupNewBody => 'Ο παλιός κωδικός θα πάψει να ισχύει.';
+
+  @override
+  String get onlineBackupHave => 'Έχω ήδη προφίλ';
+
+  @override
+  String get onlineBackupRestore => 'Επαναφορά προφίλ';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Πληκτρολογήστε τον εφεδρικό κωδικό από το παλιό σας τηλέφωνο. Μετά το προφίλ θα λειτουργεί μόνο σε αυτό το τηλέφωνο.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Αυτός ο κωδικός δεν ισχύει. Ελέγξτε τον και δοκιμάστε ξανά.';
 
   @override
   String get settingsFullscreenTitle => 'Πλήρης οθόνη';

@@ -3531,7 +3531,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Ei mainoksia, ei mikromaksuja, ei tilausta. Yksi maksu, päivitykset sisältyvät hintaan.';
+      'Ei mainoksia, ei tilausta. Yksi maksu, päivitykset sisältyvät hintaan.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9538,25 +9538,25 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'Yksi täysi kausi (karsinnat, mannermestaruuskilpailusi ja MM-kisat) kahdella tallennuksella, kaikki maailman maat, mitään pimittämättä. Loputtomat kaudet ja rajattomat tallennukset ovat kertamaksu, ja päivitykset sisältyvät hintaan.';
+      'Yksi täysi kausi (karsinnat, mannermestaruuskilpailusi ja MM-kisat) kahdella tallennuksella, kaikki maailman maat, mitään pimittämättä. Loputtomat kaudet ja rajattomat tallennukset ovat kertamaksu, ja päivitykset sisältyvät hintaan. Sama maksu avaa myös kaikki kampanjat, kaikki klassikkoturnaukset ja moninpelin.';
 
   @override
   String get settingsUnlockedTitle => 'Avattu';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Loputtomat kaudet, rajattomat tallennukset, päivitykset mukana. Kiitos.';
+      'Loputtomat kaudet, rajattomat tallennukset, kaikki kampanjat, kaikki klassikkoturnaukset, moninpeli, päivitykset mukana. Kiitos.';
 
   @override
   String get settingsFromDeveloperTitle => 'Kehittäjältä';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia tai mikromaksuja ei tule koskaan. Jos pidät pelistä, harkitse täyden version ostamista. Se pitää päivitykset tulossa.';
+      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia ei tule koskaan. Jos pidät pelistä, harkitse täyden version ostamista. Se pitää päivitykset tulossa.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia tai mikromaksuja ei tule koskaan. Kiitos täyden version ostamisesta. Se pitää päivitykset tulossa.';
+      'Football Nations Manager on yhden ihmisen tekemä, ja sitä tuetaan pitkäjänteisesti. Mainoksia ei tule koskaan. Kiitos täyden version ostamisesta. Se pitää päivitykset tulossa.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17385,6 +17385,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchCalloutRedCard => 'PUNAINEN KORTTI';
 
   @override
+  String get pitchCalloutHandball => 'KÄSIVIRHE';
+
+  @override
   String get pitchVarCheckingGoal => 'Maalia tarkistetaan';
 
   @override
@@ -20072,6 +20075,10 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Jokainen urakausi ilmaisen jälkeen, niin kauan kuin haluat jatkaa valmentamista.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Moninpeli: enintään 4 valmentajaa huoneessa, vuorotellen pelaten, jopa 5 huoneessa yhtä aikaa. Jokainen huoneessa tarvitsee Unlimitedin.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25142,6 +25149,801 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Suurin pudotus';
+
+  @override
+  String get monthlyTitle => 'Kuukauden haaste';
+
+  @override
+  String get monthlyListTitle => 'Kuukauden haasteet';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days päivää jäljellä',
+      one: 'Viimeinen päivä',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Kuukausi päättyi';
+
+  @override
+  String get monthlyDoubleCrown => 'Tuplakruunu';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Voita maanosasi mestaruus ja MM-kisat niin aikaisin kuin pystyt.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Pysy peräsimessä kaikki $cycles kautta. Voitoista ja kisamenestyksestä saa pisteitä.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'voitettu $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'seuraavaksi $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Pisteitä nopeudesta';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Kierros $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'Voitosta saa $points pistettä. Kisoihin pääsy ja pitkälle eteneminen tuovat lisää.';
+  }
+
+  @override
+  String get monthlyOffline => 'Voi pelata ilman verkkoa';
+
+  @override
+  String get monthlyStart => 'Aloita haaste';
+
+  @override
+  String get monthlyContinue => 'Jatka haastetta';
+
+  @override
+  String get monthlyPlayed => 'Sinun haasteesi';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'Pelaamasi haasteet säilyvät täällä pysyvästi.';
+
+  @override
+  String get monthlyFinal => 'Haaste on päättynyt ja tuloksesi on lopullinen.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points pistettä',
+      one: '$points piste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Moninpeli';
+
+  @override
+  String get multiplayerEveryone =>
+      'Jokainen huoneen pelaaja tarvitsee Unlimitedin.';
+
+  @override
+  String get multiplayerPlayers => 'Enintään 4 pelaajaa huoneessa';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Pelatkaa vuorotellen ja keskinäiset ottelut livenä';
+
+  @override
+  String get multiplayerRooms => 'Enintään 5 huonetta yhtä aikaa';
+
+  @override
+  String get multiplayerRoomsNote => 'Jokaisessa oma vuoron aikaraja';
+
+  @override
+  String get multiplayerRecords => 'Keskinäiset tilastot';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Voitot, tasapelit ja tappiot jokaista pelaajaa vastaan';
+
+  @override
+  String get multiplayerNotNow => 'Ei nyt';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Moninpeli ei ole juuri nyt käytettävissä';
+
+  @override
+  String get multiplayerUnavailableNote => 'Huoneet eivät ole vielä auki.';
+
+  @override
+  String get multiplayerRestWorks => 'Kaikki muu pelissä toimii normaalisti.';
+
+  @override
+  String get multiplayerPlaySolo => 'Pelaa yksin';
+
+  @override
+  String get onlineOffline => 'Olet offline-tilassa';
+
+  @override
+  String get onlineOfflineNote => 'Tarkista internetyhteys ja yritä uudelleen.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Palvelinta huolletaan. Yritä myöhemmin uudelleen.';
+
+  @override
+  String get onlineUpdate => 'Päivitä peli';
+
+  @override
+  String get onlineUpdateNote => 'Verkkopeli vaatii uusimman version.';
+
+  @override
+  String get onlineErrorNote => 'Jokin meni vikaan. Yritä uudelleen.';
+
+  @override
+  String get onlineNickname => 'Nimimerkki';
+
+  @override
+  String get onlineNicknameHint => '3–16 merkkiä';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Käytä kirjaimia, numeroita, välilyöntejä, pisteitä, yhdysmerkkejä ja alaviivoja.';
+
+  @override
+  String get onlineNicknameRefused => 'Tätä nimeä ei voi käyttää.';
+
+  @override
+  String get onlineNicknameTaken => 'Nimimerkki on varattu.';
+
+  @override
+  String get onlineNicknameFree => 'Nimimerkki on vapaa.';
+
+  @override
+  String get onlineFlag => 'Lippu';
+
+  @override
+  String get onlineFlagPick => 'Valitse lippu';
+
+  @override
+  String get onlineFlagNote =>
+      'Lippu ei määrää, mitä joukkueita voit valmentaa.';
+
+  @override
+  String get onlineProfileCreate => 'Luo profiili';
+
+  @override
+  String get onlineProfileEdit => 'Muokkaa profiilia';
+
+  @override
+  String get onlineProfileSave => 'Tallenna profiili';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Ei sähköpostia eikä salasanaa. Profiili pysyy tällä laitteella.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Muut pelaajat tuntevat sinut nimimerkistä ja lipusta. Tarvitset ne verkkopeliin.';
+
+  @override
+  String get onlineProfilePreview => 'Näin muut näkevät sinut';
+
+  @override
+  String get onlineProfileMine => 'Oma profiili';
+
+  @override
+  String get onlineProfileOther => 'Pelaajan profiili';
+
+  @override
+  String get onlineProfileDelete => 'Poista profiili';
+
+  @override
+  String get onlineProfileDeleteNote => 'Poistaa kaiken palvelimelta';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Nimimerkkisi, tuloksesi ja tilastosi poistetaan pysyvästi ja poistut kaikista huoneista. Tämän laitteen urat säilyvät.';
+
+  @override
+  String get onlineDeletedPlayer => 'Poistettu pelaaja';
+
+  @override
+  String onlineSince(String date) {
+    return 'Pelannut alkaen: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Vastustajia: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Paras sijoitus: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Tappiot';
+
+  @override
+  String get onlineAgainstYou => 'Sinua vastaan';
+
+  @override
+  String get onlineRecordsEmpty =>
+      'Et ole vielä pelannut toista pelaajaa vastaan.';
+
+  @override
+  String get onlineBlock => 'Estä';
+
+  @override
+  String get onlineUnblock => 'Poista esto';
+
+  @override
+  String get onlineBlocked => 'Estetyt pelaajat';
+
+  @override
+  String get onlineBlockedNote => 'He eivät voi kutsua sinua';
+
+  @override
+  String get onlineBlockedEmpty => 'Et ole estänyt ketään.';
+
+  @override
+  String get onlineReport => 'Ilmianna';
+
+  @override
+  String get onlineReported => 'Kiitos, tutkimme asian.';
+
+  @override
+  String get onlineReportNickname => 'Loukkaava nimimerkki';
+
+  @override
+  String get onlineReportDatabase => 'Loukkaava tietokanta';
+
+  @override
+  String get onlineReportBehaviour => 'Epäreilu peli';
+
+  @override
+  String get onlineBoard => 'Tulostaulukko';
+
+  @override
+  String get onlineBoardMates => 'Omat vastustajat';
+
+  @override
+  String get onlineBoardEmpty => 'Kenelläkään ei ole vielä tulosta.';
+
+  @override
+  String get onlineBoardTies =>
+      'Tasapisteissä ratkaisee pienempi ottelumäärä ja sitten aiempi tulos.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Pelaajia: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours t';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klassikkoturnaus';
+
+  @override
+  String get onlineRooms => 'Huoneet';
+
+  @override
+  String get onlineRoomsEmpty => 'Et ole muissa huoneissa.';
+
+  @override
+  String get onlineRoomsFull => 'Olet jo viidessä huoneessa.';
+
+  @override
+  String get onlineRoomNew => 'Uusi huone';
+
+  @override
+  String get onlineRoomCreate => 'Luo huone';
+
+  @override
+  String get onlineRoomCode => 'Huoneen koodi';
+
+  @override
+  String get onlineRoomOver => 'Päättynyt';
+
+  @override
+  String get onlineEnterCode => 'Syötä koodi';
+
+  @override
+  String get onlineJoin => 'Liity';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Liity huoneeseeni FNM:ssä. Koodi: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Tällä koodilla ei ole huonetta.';
+
+  @override
+  String get onlineRoomFull => 'Huone on täynnä.';
+
+  @override
+  String get onlineAlreadyStarted => 'Huoneen peli on jo alkanut.';
+
+  @override
+  String get onlineRoomOlder => 'Huone käyttää pelin toista versiota.';
+
+  @override
+  String get onlineTeamTaken => 'Toisella pelaajalla on tämä joukkue.';
+
+  @override
+  String get onlineNoPlayer => 'Tällä nimimerkillä ei ole pelaajaa.';
+
+  @override
+  String get onlineAlreadyIn => 'Pelaaja on jo huoneessa.';
+
+  @override
+  String get onlineNoInvite => 'Kutsu ei ole enää voimassa.';
+
+  @override
+  String get onlineYourTurn => 'Sinun vuorosi';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Vuorossa $player';
+  }
+
+  @override
+  String get onlineSending => 'Lähetetään tulosta';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count/$size pelaajaa';
+  }
+
+  @override
+  String get onlineTeams => 'Joukkueet';
+
+  @override
+  String get onlineTeamsOwn => 'Oma valinta';
+
+  @override
+  String get onlineTeamsRandom => 'Satunnaiset';
+
+  @override
+  String get onlineTurnLimit => 'Vuoron aikaraja';
+
+  @override
+  String get onlineNoLimit => 'Ei rajaa';
+
+  @override
+  String get onlineExpiry => 'Kun aika loppuu';
+
+  @override
+  String get onlineExpiryAssistant => 'Apuri pelaa';
+
+  @override
+  String get onlineExpiryForfeit => 'Tappio 0–3';
+
+  @override
+  String get onlineDatabase => 'Tietokanta';
+
+  @override
+  String get onlineHost => 'Isäntä';
+
+  @override
+  String get onlinePickTeam => 'Valitse joukkue';
+
+  @override
+  String get onlineChoosing => 'Valitsee joukkuetta';
+
+  @override
+  String get onlineInvite => 'Kutsu';
+
+  @override
+  String get onlineInvitePlayer => 'Kutsu pelaaja';
+
+  @override
+  String get onlineInvited => 'Kutsu lähetetty.';
+
+  @override
+  String get onlineDrawTeams => 'Satunnaiset joukkueet kaikille';
+
+  @override
+  String get onlineRedraw => 'Arvo uudelleen';
+
+  @override
+  String get onlineTeamsBack => 'Anna kaikkien valita';
+
+  @override
+  String get onlineReady => 'Olen valmis';
+
+  @override
+  String get onlineNotReady => 'En vielä';
+
+  @override
+  String get onlineStart => 'Aloita turnaus';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Turnaus voi alkaa, kun kaikki ovat valmiina.';
+
+  @override
+  String get onlineEveryoneReady => 'Kaikki ovat valmiina.';
+
+  @override
+  String get onlineHostStarts => 'Kaikki ovat valmiina. Odotetaan isäntää.';
+
+  @override
+  String get onlineLeave => 'Poistu huoneesta';
+
+  @override
+  String get onlineLeaveBody => 'Apuri ottaa joukkueesi. Et voi palata.';
+
+  @override
+  String get onlineManagers => 'Päävalmentajat';
+
+  @override
+  String get onlineOut => 'Pudonnut';
+
+  @override
+  String get onlineLastMatches => 'Viimeisimmät ottelut';
+
+  @override
+  String get onlineByAssistant => 'apuri pelasi';
+
+  @override
+  String get onlineByForfeit => 'aika loppui';
+
+  @override
+  String get onlineInvites => 'Kutsut';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Kutsuja: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Ei kutsuja.';
+
+  @override
+  String get onlineInvitesWaiting => 'Odottavat sinua';
+
+  @override
+  String get onlineInvitesSent => 'Lähetetyt';
+
+  @override
+  String get onlineInvitation => 'Kutsu';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player kutsuu sinut';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Voimassa vielä $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player ei ole vielä vastannut';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Mene huoneeseen';
+
+  @override
+  String get onlineWhoPlays => 'Ketkä pelaavat';
+
+  @override
+  String get livePlay => 'Pelaa livenä';
+
+  @override
+  String liveOffer(String player) {
+    return 'Seuraava ottelusi on pelaajaa $player vastaan. Voitte pelata sen livenä yhdessä.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player odottaa sinua live-otteluun';
+  }
+
+  @override
+  String get liveUnderWay => 'Live-ottelu käynnissä';
+
+  @override
+  String get liveBack => 'Palaa';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Odotetaan: $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Ottelu alkaa, kun olette molemmat paikalla.';
+
+  @override
+  String get liveGone => 'Tämä ottelu on jo ratkennut.';
+
+  @override
+  String get liveReconnecting => 'Yhdistetään otteluun';
+
+  @override
+  String get liveLeave => 'Poistu ottelusta';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player menetti yhteyden. Ottelu jatkuu silti hetken kuluttua.';
+  }
+
+  @override
+  String get livePauseMine => 'Sinun taukosi';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player pitää tauon';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Sinäkin voit nyt vaihtaa kokoonpanoa ja taktiikkaa. Se ei vie sinulta taukoa.';
+
+  @override
+  String get livePauses => 'Taukojasi jäljellä';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Taukoja jäljellä: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Tauot live-ottelussa';
+
+  @override
+  String get liveKnock => 'Loukkaantuminen tai punainen kortti';
+
+  @override
+  String get liveGoesOn => 'Sitten ottelu jatkuu itsestään';
+
+  @override
+  String get liveNameTakers => 'Valitse rangaistuspotkujen vetäjät';
+
+  @override
+  String get liveDone => 'Valmis, jatketaan';
+
+  @override
+  String get studioTabPress => 'Media';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Tiedottaja';
+
+  @override
+  String get studioTicketSeatPress => 'Eturivi';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 huonetta lehdistötilaisuudelle · Huone vuodenajan mukaan · Joulu ja halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Täällä kohtaat lehdistön. Valitse huone tai anna vuodenajan valita se. Valmentaja-paketin kanssa istut itse pöydän ääressä.';
+
+  @override
+  String get studioPressClassic => 'Klassinen koroke';
+
+  @override
+  String get studioPressBySeason => 'Vuodenajan mukaan';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Huone seuraa tämän päivän päivämäärää: kevät, kesä, syksy, talvi, halloween, joulu ja uusivuosi.';
+
+  @override
+  String get studioPressRooms => 'Huoneet';
+
+  @override
+  String get studioPressSeasons => 'Vuodenajat';
+
+  @override
+  String get studioPressOccasions => 'Juhlat';
+
+  @override
+  String get studioPressWall => 'Lehdistöseinä';
+
+  @override
+  String get studioPressPitchside => 'Kentän laidalla';
+
+  @override
+  String get studioPressHall => 'Liiton sali';
+
+  @override
+  String get studioPressTvStudio => 'TV-studio';
+
+  @override
+  String get studioPressSpring => 'Kevät';
+
+  @override
+  String get studioPressSummer => 'Kesä';
+
+  @override
+  String get studioPressAutumn => 'Syksy';
+
+  @override
+  String get studioPressWinter => 'Talvi';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Joulu';
+
+  @override
+  String get studioPressNewYear => 'Uusivuosi';
+
+  @override
+  String get campaignCentenaryTitle => 'Sata vuotta';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay sata vuotta ensimmäisten MM-kisojen jälkeen, yhden kauden ajan';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'Vuonna 1930 Uruguay isännöi ensimmäiset MM-kisat ja voitti ne. Sata vuotta myöhemmin isäntinä ovat Espanja, Portugali ja Marokko, eikä kukaan lahjoita Uruguaylle paikkaa: se on lunastettava karsinnoissa. Jos onnistut, pelaat lopputurnauksen ensimmäisen ottelusi kotona Montevideossa. Kolme miljoonaa ihmistä, ylpeä vanha tarina ja yksi kesä seuraavan luvun kirjoittamiseen.';
+
+  @override
+  String get campaignCentenaryGoal =>
+      'Pääse juhlavuoden MM-kisojen puolivälieriin';
+
+  @override
+  String get campaignStars1Centenary => 'Pääse puolivälieriin';
+
+  @override
+  String get campaignStars2Centenary => 'Pääse finaaliin';
+
+  @override
+  String get campaignStars3Centenary => 'Voita MM-kisat';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'Montevideossa tästä kerrotaan vuoden 1930 rinnalla. Sata vuotta oli pitkä aika odottaa uutta lukua.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Juhlavuosi meni ilman juhlia. Montevideossa kerrotaan yhä vuodesta 1930.';
+
+  @override
+  String get campaignMonacoTitle => 'Ruhtinaskunnan tähdet';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco ottaa Andorran paikan Euroopassa kuuden paikallisen seuran tähden kanssa, viiden kauden ajaksi';
+
+  @override
+  String get campaignMonacoIntro =>
+      'Kaksi neliökilometriä Alppien ja meren välissä, kuuluisa satama ja suuri seura, mutta ei koskaan paikkaa Euroopan jalkapallossa. Nyt Monaco ottaa Andorran paikan ja aloittaa sijalta 100. Seura on tehnyt osansa: kuusi sen tähteä on ottanut Monacon passin ja pukee puna-valkoisen paidan. Muu joukkue on paikallisia pelaajia, suunnilleen Luxemburgin tasoa. Tuloksena on keskitason joukkue ja muutama tähti, eivätkä tähdet ole nuoria ikuisesti. Viisi kautta aikaa päästä EM-kisoihin, sitten MM-kisoihin, ja voittaa toiset niistä.';
+
+  @override
+  String get campaignMonacoGoal => 'Selviä EM-kisoihin';
+
+  @override
+  String get campaignStars1Monaco => 'Selviä EM-kisoihin';
+
+  @override
+  String get campaignStars2Monaco => 'Selviä MM-kisoihin';
+
+  @override
+  String get campaignStars3Monaco => 'Voita EM-kisat tai MM-kisat';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Sataman jahdit töräyttelivät torviaan koko yön. Pöydän pienin vieras jäi illalliselle.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Tähdet palasivat seuraansa ja satama hiljeni. Kallio seisoo yhä paikallaan seuraavaa varten.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Vain kotimaasta';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brasilia, vain Brasilian liigan pelaajilla, kahden kauden ajan';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Liitto on saanut tarpeekseen maajoukkueesta, joka tapaa lentokentällä. Tästä päivästä lähtien keltaisen paidan saa pukea vain se, joka pelaa Brasiliassa. Euroopan kuuluisat nimet ovat sivussa, elleivät he palaa kotiin, ja heidän tilallaan on miehiä, joista maailma ei ole kuullutkaan. Seuraa myös siirtoja: ulkomaille siirtyvä pelaaja putoaa joukkueestasi. Kaksi kautta aikaa näyttää, että kotimaan liiga riittää.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Pääse MM-kisojen välieriin';
+
+  @override
+  String get campaignStars1HomeOnly => 'Pääse MM-kisojen välieriin';
+
+  @override
+  String get campaignStars2HomeOnly => 'Voita MM-kisat';
+
+  @override
+  String get campaignStars3HomeOnly => 'Ja voita Etelä-Amerikan Cup';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Kukaan ei enää kysy Euroopan pelaajien perään. Kotimaan liiga riitti.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Liitto luopui säännöstä kaikessa hiljaisuudessa, ja puhelimet Euroopassa soivat taas.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Sääntö: vain maajoukkueen oman maan seuroissa pelaavat voidaan valita, valitsitpa itse tai joku puolestasi. Ulkomaille siirtyvä putoaa pois, ja kotiin palaava on taas valittavissa.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Vain kotimaan liiga: ulkomaisen seuran pelaajaa ei voi kutsua. Jos hän palaa kotiin, hän on taas valittavissa.';
+
+  @override
+  String get onlineBackupTitle => 'Varakoodi';
+
+  @override
+  String get onlineBackupNote => 'Siirtää profiilisi uuteen puhelimeen';
+
+  @override
+  String get onlineBackupWhy =>
+      'Kirjoita koodi muistiin. Jos kadotat puhelimesi, sillä saat takaisin nimimerkkisi, huoneesi ja tilastosi.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Älä näytä sitä kenellekään. Koodin haltija voi ottaa profiilisi.';
+
+  @override
+  String get onlineBackupCopy => 'Kopioi koodi';
+
+  @override
+  String get onlineBackupCopied => 'Koodi kopioitu';
+
+  @override
+  String get onlineBackupNew => 'Luo uusi koodi';
+
+  @override
+  String get onlineBackupNewBody => 'Vanha koodi lakkaa toimimasta.';
+
+  @override
+  String get onlineBackupHave => 'Minulla on jo profiili';
+
+  @override
+  String get onlineBackupRestore => 'Palauta profiili';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Anna vanhan puhelimesi varakoodi. Sen jälkeen profiili toimii vain tässä puhelimessa.';
+
+  @override
+  String get onlineBackupWrong =>
+      'Koodi ei toimi. Tarkista se ja yritä uudelleen.';
 
   @override
   String get settingsFullscreenTitle => 'Koko näyttö';

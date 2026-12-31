@@ -15,7 +15,7 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
   group('packs and products', () {
-    test('six packs, each its own non-consumable id; three still sold', () {
+    test('seven packs, each its own non-consumable id; four still sold', () {
       expect(SupporterPack.values.map((p) => p.name), [
         'supporter',
         'themes',
@@ -23,6 +23,7 @@ void main() {
         'kits',
         'cards',
         'manager',
+        'press',
       ]);
       // Supporter, themes and kits are retired: no longer priced or sold,
       // but their ids still read as the packs, so whoever bought one keeps
@@ -31,6 +32,7 @@ void main() {
         'com.fnm.fnm.supporter.pack.broadcast',
         'com.fnm.fnm.supporter.pack.cards',
         'com.fnm.fnm.supporter.pack.manager',
+        'com.fnm.fnm.supporter.pack.press',
       ]);
       expect(SupporterPack.kits.onSale, isFalse);
       expect(SupporterPack.supporter.onSale, isFalse);
@@ -66,11 +68,12 @@ void main() {
       expect(SupporterProducts.packOf('com.fnm.fnm.supporter.pack.x'), isNull);
     });
 
-    test('sold: exactly broadcast, cards, manager, in Studio order', () {
+    test('sold: exactly broadcast, cards, manager, press, in Studio order', () {
       expect(SupporterPack.sold, [
         SupporterPack.broadcast,
         SupporterPack.cards,
         SupporterPack.manager,
+        SupporterPack.press,
       ]);
       expect(
         () => SupporterPack.sold.add(SupporterPack.themes),
@@ -90,6 +93,7 @@ void main() {
           SupporterPack.kits: '€0.99',
           SupporterPack.cards: '€0.99',
           SupporterPack.manager: '€0.99',
+          SupporterPack.press: '€0.99',
         },
       );
     });
@@ -241,11 +245,59 @@ void main() {
     expect(c.read(supporterPackTestTogglesProvider), kSupporterPackTestToggles);
   });
 
+  test('the Press Pack given to everyone: its rooms open, the others stay '
+      'for sale, a bought badge comes first', () {
+    ProviderContainer make({required bool unlocked}) {
+      final c = ProviderContainer(
+        overrides: [
+          supporterPackTestTogglesProvider.overrideWithValue(false),
+          pressPackUnlockedProvider.overrideWithValue(unlocked),
+        ],
+      );
+      addTearDown(c.dispose);
+      return c;
+    }
+
+    final open = make(unlocked: true);
+    expect(open.read(supporterOwnedPacksProvider), [SupporterPack.press]);
+    expect(open.read(supporterPerksProvider).pressRooms, isTrue);
+    expect(open.read(supporterPerksProvider).managerOutfits, isFalse);
+    // Its badge is his to pick, but never put on by itself.
+    expect(open.read(supporterBadgeProvider), isNull);
+    open.read(supporterBadgeChoiceProvider.notifier).state =
+        SupporterPack.press;
+    expect(open.read(supporterBadgeProvider), SupporterPack.press);
+    open.read(supporterBadgeChoiceProvider.notifier).state = null;
+    open.read(supporterOwnedProductsProvider.notifier).state = {
+      SupporterPack.manager.productId,
+    };
+    expect(open.read(supporterOwnedPacksProvider), [
+      SupporterPack.press,
+      SupporterPack.manager,
+    ]);
+    expect(open.read(supporterBadgeProvider), SupporterPack.manager);
+    // Bought for real as well: once, where it was obtained.
+    open.read(supporterOwnedProductsProvider.notifier).state = {
+      SupporterPack.manager.productId,
+      SupporterPack.press.productId,
+    };
+    expect(open.read(supporterOwnedPacksProvider), [
+      SupporterPack.manager,
+      SupporterPack.press,
+    ]);
+
+    final locked = make(unlocked: false);
+    expect(locked.read(supporterOwnedPacksProvider), isEmpty);
+    expect(locked.read(supporterPerksProvider).pressRooms, isFalse);
+  });
+
   group('owned packs and the badge', () {
     ProviderContainer make({required bool toggles}) {
       final c = ProviderContainer(
         overrides: [
           supporterPackTestTogglesProvider.overrideWithValue(toggles),
+          // As sold: the temporary gift (kPressPackUnlocked) off.
+          pressPackUnlockedProvider.overrideWithValue(false),
         ],
       );
       addTearDown(c.dispose);
@@ -426,6 +478,8 @@ void main() {
       final c = ProviderContainer(
         overrides: [
           supporterPackTestTogglesProvider.overrideWithValue(false),
+          // As sold: the temporary gift (kPressPackUnlocked) off.
+          pressPackUnlockedProvider.overrideWithValue(false),
           supporterServiceProvider.overrideWith((ref) {
             final s = SupporterService(
               ref,
@@ -525,6 +579,7 @@ void main() {
           SupporterPack.broadcast.productId,
           cards,
           SupporterPack.manager.productId,
+          SupporterPack.press.productId,
         ]),
       );
       expect(found, isNot(contains(kits)));

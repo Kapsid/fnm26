@@ -3408,7 +3408,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallBenefitCarryOn => '这个存档会从停下的地方继续，所有出场、纪录和宿敌关系完整保留。';
 
   @override
-  String get paywallBenefitNoAds => '无广告、无内购、无订阅。一次付费，包含后续更新。';
+  String get paywallBenefitNoAds => '无广告、无订阅。一次付费，包含后续更新。';
 
   @override
   String get paywallBenefitSaves => '存档数量不限。同时执教一支豪强和一支弱旅，体验同一款游戏的不同味道。';
@@ -9216,24 +9216,24 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      '一个完整周期（预选赛、你所在大洲的锦标赛和世界锦标赛），两个存档，全世界所有国家，毫无保留。无限周期和无限存档只需一次付费，包含后续更新。';
+      '一个完整周期（预选赛、你所在大洲的锦标赛和世界锦标赛），两个存档，全世界所有国家，毫无保留。无限周期和无限存档只需一次付费，包含后续更新。同一次付费还会解锁所有征程、全部经典赛事和多人游戏。';
 
   @override
   String get settingsUnlockedTitle => '已解锁';
 
   @override
-  String get settingsUnlockedBlurb => '无限周期、无限存档，包含后续更新。谢谢你。';
+  String get settingsUnlockedBlurb => '无限周期、无限存档、所有征程、全部经典赛事、多人游戏，包含后续更新。谢谢你。';
 
   @override
   String get settingsFromDeveloperTitle => '来自开发者';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告或内购。如果你喜欢这款游戏，请考虑购买完整版。这是游戏持续更新的动力。';
+      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告。如果你喜欢这款游戏，请考虑购买完整版。这是游戏持续更新的动力。';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告或内购。感谢你购买完整版。这是游戏持续更新的动力。';
+      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告。感谢你购买完整版。这是游戏持续更新的动力。';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -16688,6 +16688,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pitchCalloutRedCard => '红牌';
 
   @override
+  String get pitchCalloutHandball => '手球';
+
+  @override
   String get pitchVarCheckingGoal => '检查进球';
 
   @override
@@ -19292,6 +19295,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallBenefitCareer => '免费周期之后的所有生涯周期，想执教多久就多久。';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      '多人游戏：每个房间最多4名主教练轮流进行，最多可同时加入5个房间。房间内每个人都需要无限版。';
 
   @override
   String get paywallBenefitCampaigns => '所有征程，包括无限版专属的，从第一份简报到最终评判。';
@@ -24182,6 +24189,767 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => '最大跌幅';
+
+  @override
+  String get monthlyTitle => '本月挑战';
+
+  @override
+  String get monthlyListTitle => '每月挑战';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '剩余$days天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => '本月已结束';
+
+  @override
+  String get monthlyDoubleCrown => '双冠王';
+
+  @override
+  String get monthlyDoubleCrownBrief => '尽早赢得洲际锦标赛和世界锦标赛。';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '执教满全部$cycles个周期。胜场和锦标赛成绩都能得分。';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year年夺冠';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return '下一届在$year年';
+  }
+
+  @override
+  String get monthlySpeedPoints => '速度积分';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return '第$cycle周期';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return '每场胜利得$points分。晋级锦标赛并走得更远可获得更多积分。';
+  }
+
+  @override
+  String get monthlyOffline => '可离线游玩';
+
+  @override
+  String get monthlyStart => '开始挑战';
+
+  @override
+  String get monthlyContinue => '继续挑战';
+
+  @override
+  String get monthlyPlayed => '你的挑战';
+
+  @override
+  String get monthlyPlayedEmpty => '你玩过的挑战会永久保留在这里。';
+
+  @override
+  String get monthlyFinal => '本次挑战已结束，你的成绩已确定。';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points分',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => '多人游戏';
+
+  @override
+  String get multiplayerEveryone => '房间内每位玩家都需要无限版。';
+
+  @override
+  String get multiplayerPlayers => '每个房间最多4名玩家';
+
+  @override
+  String get multiplayerPlayersNote => '轮流进行，彼此的比赛实时对战';
+
+  @override
+  String get multiplayerRooms => '最多同时5个房间';
+
+  @override
+  String get multiplayerRoomsNote => '每个房间有各自的回合时限';
+
+  @override
+  String get multiplayerRecords => '交手战绩';
+
+  @override
+  String get multiplayerRecordsNote => '对每位玩家的胜、平、负';
+
+  @override
+  String get multiplayerNotNow => '以后再说';
+
+  @override
+  String get multiplayerUnavailable => '多人游戏目前不可用';
+
+  @override
+  String get multiplayerUnavailableNote => '房间尚未开放。';
+
+  @override
+  String get multiplayerRestWorks => '游戏的其他内容一切照常。';
+
+  @override
+  String get multiplayerPlaySolo => '单人游玩';
+
+  @override
+  String get onlineOffline => '你已离线';
+
+  @override
+  String get onlineOfflineNote => '请检查网络连接后重试。';
+
+  @override
+  String get onlineMaintenanceNote => '服务器正在维护，请稍后再试。';
+
+  @override
+  String get onlineUpdate => '请更新游戏';
+
+  @override
+  String get onlineUpdateNote => '在线游戏需要最新版本。';
+
+  @override
+  String get onlineErrorNote => '出了点问题，请重试。';
+
+  @override
+  String get onlineNickname => '昵称';
+
+  @override
+  String get onlineNicknameHint => '3到16个字符';
+
+  @override
+  String get onlineNicknameCharacters => '可使用字母、数字、空格、句点、连字符和下划线。';
+
+  @override
+  String get onlineNicknameRefused => '不能使用这个名字。';
+
+  @override
+  String get onlineNicknameTaken => '这个昵称已被占用。';
+
+  @override
+  String get onlineNicknameFree => '这个昵称可以使用。';
+
+  @override
+  String get onlineFlag => '旗帜';
+
+  @override
+  String get onlineFlagPick => '选择旗帜';
+
+  @override
+  String get onlineFlagNote => '旗帜不影响你可以执教哪些球队。';
+
+  @override
+  String get onlineProfileCreate => '创建资料';
+
+  @override
+  String get onlineProfileEdit => '编辑资料';
+
+  @override
+  String get onlineProfileSave => '保存资料';
+
+  @override
+  String get onlineProfileNoPassword => '无需邮箱和密码。资料保存在本设备上。';
+
+  @override
+  String get onlineProfileWhy => '其他玩家通过昵称和旗帜认识你。在线游戏需要这两项。';
+
+  @override
+  String get onlineProfilePreview => '别人看到的你';
+
+  @override
+  String get onlineProfileMine => '我的资料';
+
+  @override
+  String get onlineProfileOther => '玩家资料';
+
+  @override
+  String get onlineProfileDelete => '删除资料';
+
+  @override
+  String get onlineProfileDeleteNote => '从服务器删除全部内容';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      '你的昵称、成绩和交锋记录将被永久删除，你也会离开所有房间。本设备上的生涯会保留。';
+
+  @override
+  String get onlineDeletedPlayer => '已删除的玩家';
+
+  @override
+  String onlineSince(String date) {
+    return '开始时间：$date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return '对手：$count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return '最佳名次：$rank';
+  }
+
+  @override
+  String get onlineDefeats => '负';
+
+  @override
+  String get onlineAgainstYou => '与你交锋';
+
+  @override
+  String get onlineRecordsEmpty => '你还没有和其他玩家交过手。';
+
+  @override
+  String get onlineBlock => '屏蔽';
+
+  @override
+  String get onlineUnblock => '取消屏蔽';
+
+  @override
+  String get onlineBlocked => '已屏蔽的玩家';
+
+  @override
+  String get onlineBlockedNote => '他们无法邀请你';
+
+  @override
+  String get onlineBlockedEmpty => '你没有屏蔽任何人。';
+
+  @override
+  String get onlineReport => '举报';
+
+  @override
+  String get onlineReported => '谢谢，我们会查看。';
+
+  @override
+  String get onlineReportNickname => '冒犯性昵称';
+
+  @override
+  String get onlineReportDatabase => '冒犯性数据库';
+
+  @override
+  String get onlineReportBehaviour => '不公平游戏';
+
+  @override
+  String get onlineBoard => '排行榜';
+
+  @override
+  String get onlineBoardMates => '我的对手';
+
+  @override
+  String get onlineBoardEmpty => '还没有人有成绩。';
+
+  @override
+  String get onlineBoardTies => '积分相同时，比赛场次少者在前，其次是更早取得的成绩。';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return '玩家：$count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours小时';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes分钟';
+  }
+
+  @override
+  String get onlineClassicCup => '经典杯赛';
+
+  @override
+  String get onlineRooms => '房间';
+
+  @override
+  String get onlineRoomsEmpty => '你不在其他房间中。';
+
+  @override
+  String get onlineRoomsFull => '你已在5个房间中。';
+
+  @override
+  String get onlineRoomNew => '新房间';
+
+  @override
+  String get onlineRoomCreate => '创建房间';
+
+  @override
+  String get onlineRoomCode => '房间代码';
+
+  @override
+  String get onlineRoomOver => '已结束';
+
+  @override
+  String get onlineEnterCode => '输入代码';
+
+  @override
+  String get onlineJoin => '加入';
+
+  @override
+  String onlineShareCode(String code) {
+    return '来FNM加入我的房间。代码：$code';
+  }
+
+  @override
+  String get onlineNoRoom => '没有使用此代码的房间。';
+
+  @override
+  String get onlineRoomFull => '房间已满。';
+
+  @override
+  String get onlineAlreadyStarted => '这个房间已经开始。';
+
+  @override
+  String get onlineRoomOlder => '这个房间使用其他版本的游戏。';
+
+  @override
+  String get onlineTeamTaken => '其他玩家已选择这支球队。';
+
+  @override
+  String get onlineNoPlayer => '没有使用此昵称的玩家。';
+
+  @override
+  String get onlineAlreadyIn => '该玩家已在房间中。';
+
+  @override
+  String get onlineNoInvite => '此邀请已失效。';
+
+  @override
+  String get onlineYourTurn => '轮到你了';
+
+  @override
+  String onlinePlaying(String player) {
+    return '轮到$player';
+  }
+
+  @override
+  String get onlineSending => '正在发送结果';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count/$size名玩家';
+  }
+
+  @override
+  String get onlineTeams => '球队';
+
+  @override
+  String get onlineTeamsOwn => '自选';
+
+  @override
+  String get onlineTeamsRandom => '随机';
+
+  @override
+  String get onlineTurnLimit => '每回合时限';
+
+  @override
+  String get onlineNoLimit => '无限制';
+
+  @override
+  String get onlineExpiry => '时间用完时';
+
+  @override
+  String get onlineExpiryAssistant => '助教代打';
+
+  @override
+  String get onlineExpiryForfeit => '0比3告负';
+
+  @override
+  String get onlineDatabase => '数据库';
+
+  @override
+  String get onlineHost => '房主';
+
+  @override
+  String get onlinePickTeam => '选择球队';
+
+  @override
+  String get onlineChoosing => '正在选择球队';
+
+  @override
+  String get onlineInvite => '邀请';
+
+  @override
+  String get onlineInvitePlayer => '邀请玩家';
+
+  @override
+  String get onlineInvited => '邀请已发送。';
+
+  @override
+  String get onlineDrawTeams => '为所有人随机分配球队';
+
+  @override
+  String get onlineRedraw => '重新抽签';
+
+  @override
+  String get onlineTeamsBack => '让每个人自选';
+
+  @override
+  String get onlineReady => '我准备好了';
+
+  @override
+  String get onlineNotReady => '还没准备好';
+
+  @override
+  String get onlineStart => '开始杯赛';
+
+  @override
+  String get onlineStartWhenReady => '所有人准备好后即可开始。';
+
+  @override
+  String get onlineEveryoneReady => '所有人都准备好了。';
+
+  @override
+  String get onlineHostStarts => '所有人都准备好了，正在等待房主。';
+
+  @override
+  String get onlineLeave => '离开房间';
+
+  @override
+  String get onlineLeaveBody => '你的球队将由助教接管。你无法再回来。';
+
+  @override
+  String get onlineManagers => '主帅';
+
+  @override
+  String get onlineOut => '出局';
+
+  @override
+  String get onlineLastMatches => '最近比赛';
+
+  @override
+  String get onlineByAssistant => '由助教代打';
+
+  @override
+  String get onlineByForfeit => '时间用完';
+
+  @override
+  String get onlineInvites => '邀请';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return '邀请：$count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => '没有邀请。';
+
+  @override
+  String get onlineInvitesWaiting => '等你回应';
+
+  @override
+  String get onlineInvitesSent => '已发送';
+
+  @override
+  String get onlineInvitation => '邀请';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player邀请你';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return '有效期还剩$time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player还没有回应';
+  }
+
+  @override
+  String get onlineAcceptInvite => '进入房间';
+
+  @override
+  String get onlineWhoPlays => '参赛玩家';
+
+  @override
+  String get livePlay => '实时对战';
+
+  @override
+  String liveOffer(String player) {
+    return '你的下一场对手是$player。你们可以一起实时比赛。';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player正在等你实时对战';
+  }
+
+  @override
+  String get liveUnderWay => '实时比赛进行中';
+
+  @override
+  String get liveBack => '返回';
+
+  @override
+  String liveWaiting(String player) {
+    return '等待$player';
+  }
+
+  @override
+  String get liveWaitNote => '你们俩都到场后比赛开始。';
+
+  @override
+  String get liveGone => '这场比赛已有结果。';
+
+  @override
+  String get liveReconnecting => '正在连接比赛';
+
+  @override
+  String get liveLeave => '离开比赛';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player断线了。稍后比赛仍会继续。';
+  }
+
+  @override
+  String get livePauseMine => '你的暂停';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player正在暂停';
+  }
+
+  @override
+  String get livePauseNote => '你现在也可以调整阵容和战术，不会消耗你的暂停。';
+
+  @override
+  String get livePauses => '你剩余的暂停';
+
+  @override
+  String livePausesLeft(int count) {
+    return '剩余暂停：$count';
+  }
+
+  @override
+  String get livePausesRule => '实时比赛的暂停';
+
+  @override
+  String get liveKnock => '受伤或红牌';
+
+  @override
+  String get liveGoesOn => '之后比赛自动继续';
+
+  @override
+  String get liveNameTakers => '选择点球主罚者';
+
+  @override
+  String get liveDone => '完成，继续比赛';
+
+  @override
+  String get studioTabPress => '媒体';
+
+  @override
+  String get supporterBadgeSpokesperson => '新闻发言人';
+
+  @override
+  String get studioTicketSeatPress => '前排';
+
+  @override
+  String get studioTicketPerksPress => '11个新闻发布厅 · 随季节换场景 · 圣诞节与万圣节';
+
+  @override
+  String get studioPressBlurb => '在这里面对媒体。选一个场景，或交给季节来定。拥有主帅包时，坐在台前的就是你自己。';
+
+  @override
+  String get studioPressClassic => '经典讲台';
+
+  @override
+  String get studioPressBySeason => '随季节';
+
+  @override
+  String get studioPressBySeasonNote => '场景跟随今天的日期：春、夏、秋、冬、万圣节、圣诞节和新年。';
+
+  @override
+  String get studioPressRooms => '场景';
+
+  @override
+  String get studioPressSeasons => '季节';
+
+  @override
+  String get studioPressOccasions => '节日';
+
+  @override
+  String get studioPressWall => '新闻背景墙';
+
+  @override
+  String get studioPressPitchside => '球场边';
+
+  @override
+  String get studioPressHall => '足协大厅';
+
+  @override
+  String get studioPressTvStudio => '电视演播室';
+
+  @override
+  String get studioPressSpring => '春';
+
+  @override
+  String get studioPressSummer => '夏';
+
+  @override
+  String get studioPressAutumn => '秋';
+
+  @override
+  String get studioPressWinter => '冬';
+
+  @override
+  String get studioPressHalloween => '万圣节';
+
+  @override
+  String get studioPressChristmas => '圣诞节';
+
+  @override
+  String get studioPressNewYear => '新年';
+
+  @override
+  String get campaignCentenaryTitle => '百年';
+
+  @override
+  String get campaignCentenaryTwist => '首届世界锦标赛百年之后的乌拉圭，为期一个周期';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930年，乌拉圭主办首届世界锦标赛并夺冠。一百年后，东道主是西班牙、葡萄牙和摩洛哥，没有人会送给乌拉圭一个名额：你必须打进决赛圈。做到了，你的决赛圈首战就在主场蒙得维的亚进行。三百万人，一段引以为傲的往事，还有一个夏天去书写下一章。';
+
+  @override
+  String get campaignCentenaryGoal => '打进百年世界锦标赛的八强';
+
+  @override
+  String get campaignStars1Centenary => '打进八强';
+
+  @override
+  String get campaignStars2Centenary => '打进决赛';
+
+  @override
+  String get campaignStars3Centenary => '赢得世界锦标赛';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      '在蒙得维的亚，人们会把这个夏天与1930年并列讲述。为了新的一章，他们等了一百年。';
+
+  @override
+  String get campaignVerdictCentenaryLost => '百年就这样过去，没有庆典。蒙得维的亚讲述的，仍是1930年。';
+
+  @override
+  String get campaignMonacoTitle => '公国之星';
+
+  @override
+  String get campaignMonacoTwist => '摩纳哥带着当地俱乐部的六名球星取代安道尔加入欧洲，为期五个周期';
+
+  @override
+  String get campaignMonacoIntro =>
+      '阿尔卑斯山与大海之间的两平方公里，有著名的港口和一家大俱乐部，却从未在欧洲足坛占有一席之地。如今摩纳哥取代安道尔，从第100位起步。俱乐部已尽了力：六名球星接受了摩纳哥护照，穿上红白球衣。其余都是本地球员，水平与卢森堡相当。这是一支有几名球星的普通球队，而球星不会永远年轻。五个周期，先进欧洲锦标赛，再进世界锦标赛，并赢得其中一项。';
+
+  @override
+  String get campaignMonacoGoal => '晋级欧洲锦标赛';
+
+  @override
+  String get campaignStars1Monaco => '晋级欧洲锦标赛';
+
+  @override
+  String get campaignStars2Monaco => '晋级世界锦标赛';
+
+  @override
+  String get campaignStars3Monaco => '赢得欧洲锦标赛或世界锦标赛';
+
+  @override
+  String get campaignVerdictMonacoWon => '港口的游艇鸣笛了一整夜。餐桌上最小的客人留下来吃了晚饭。';
+
+  @override
+  String get campaignVerdictMonacoLost => '球星们回到俱乐部，港口安静下来。那块岩山仍在原地，等待下一位。';
+
+  @override
+  String get campaignHomeOnlyTitle => '只用国内球员';
+
+  @override
+  String get campaignHomeOnlyTwist => '巴西，只用巴西联赛的球员，为期两个周期';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      '足协受够了在机场集合的国家队。从今天起，只有在巴西踢球的人才能穿上黄色球衣。欧洲的大牌全部出局，除非回国；取而代之的，是世界从未听说过的人。也要留意转会：签约国外的球员会离开你的阵容。两个周期，证明国内联赛就够了。';
+
+  @override
+  String get campaignHomeOnlyGoal => '打进世界锦标赛半决赛';
+
+  @override
+  String get campaignStars1HomeOnly => '打进世界锦标赛半决赛';
+
+  @override
+  String get campaignStars2HomeOnly => '赢得世界锦标赛';
+
+  @override
+  String get campaignStars3HomeOnly => '并赢得南美杯';
+
+  @override
+  String get campaignVerdictHomeOnlyWon => '再也没有人提起欧洲的那些球员。国内联赛就够了。';
+
+  @override
+  String get campaignVerdictHomeOnlyLost => '足协悄悄取消了规定，欧洲的电话又响了起来。';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      '规则：只能选用本国俱乐部的球员，无论由你挑选还是由别人代选。签约国外的球员会落选，回国后可再次入选。';
+
+  @override
+  String get callUpsHomeLeague => '仅限国内联赛：不能征召国外俱乐部的球员。他若回国，即可再次征召。';
+
+  @override
+  String get onlineBackupTitle => '备份码';
+
+  @override
+  String get onlineBackupNote => '将你的资料转移到新手机';
+
+  @override
+  String get onlineBackupWhy => '请记下此代码。如果手机丢失，可用它找回你的昵称、房间和战绩。';
+
+  @override
+  String get onlineBackupSecret => '不要给任何人看。拿到代码的人可以取走你的资料。';
+
+  @override
+  String get onlineBackupCopy => '复制代码';
+
+  @override
+  String get onlineBackupCopied => '代码已复制';
+
+  @override
+  String get onlineBackupNew => '生成新代码';
+
+  @override
+  String get onlineBackupNewBody => '旧代码将失效。';
+
+  @override
+  String get onlineBackupHave => '我已有资料';
+
+  @override
+  String get onlineBackupRestore => '恢复资料';
+
+  @override
+  String get onlineBackupRestoreWhy => '请输入旧手机上的备份码。之后该资料只能在这部手机上使用。';
+
+  @override
+  String get onlineBackupWrong => '此代码无效。请检查后重试。';
 
   @override
   String get settingsFullscreenTitle => '全屏';

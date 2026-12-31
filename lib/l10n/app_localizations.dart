@@ -5973,10 +5973,10 @@ abstract class AppLocalizations {
   /// **'This save carries on exactly where it stopped, with every cap, record and rivalry intact.'**
   String get paywallBenefitCarryOn;
 
-  /// Paywall benefit line: no ads or microtransactions, one payment covers every update.
+  /// Paywall benefit line: no ads, no subscription, one payment covers every update.
   ///
   /// In en, this message translates to:
-  /// **'No ads, no microtransactions, no subscription. One payment, updates included.'**
+  /// **'No ads, no subscription. One payment, updates included.'**
   String get paywallBenefitNoAds;
 
   /// Paywall benefit line: the save-slot limit goes away.
@@ -14647,7 +14647,7 @@ abstract class AppLocalizations {
   /// Settings: what the free game covers.
   ///
   /// In en, this message translates to:
-  /// **'A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included.'**
+  /// **'A complete cycle (qualifying, your continental championship and the World Championship) on two saves, every nation in the world, nothing held back. Endless cycles and unlimited saves are a single payment, once, with updates included. The same payment opens every campaign, every Classic Cup and multiplayer.'**
   String get settingsFreeScopeBlurb;
 
   /// Settings: what the free game covers.
@@ -14659,7 +14659,7 @@ abstract class AppLocalizations {
   /// Settings: what the free game covers.
   ///
   /// In en, this message translates to:
-  /// **'Endless cycles, unlimited saves, updates included. Thank you.'**
+  /// **'Endless cycles, unlimited saves, every campaign, every Classic Cup, multiplayer, updates included. Thank you.'**
   String get settingsUnlockedBlurb;
 
   /// Settings: heading of the developer's note on long-term support, shown to every player.
@@ -14668,16 +14668,16 @@ abstract class AppLocalizations {
   /// **'From the developer'**
   String get settingsFromDeveloperTitle;
 
-  /// Settings: the developer's note. No ads or microtransactions ever, please consider buying the full version.
+  /// Settings: the developer's note. No ads ever, please consider buying the full version.
   ///
   /// In en, this message translates to:
-  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.'**
+  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. If you enjoy the game, please consider buying the full version. It is what keeps the updates coming.'**
   String get settingsFromDeveloperBlurb;
 
-  /// Settings: the developer's note for a player who has bought the full version. No ads or microtransactions ever, thank you for buying.
+  /// Settings: the developer's note for a player who has bought the full version. No ads ever, thank you for buying.
   ///
   /// In en, this message translates to:
-  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads or microtransactions. Thank you for buying the full version. It is what keeps the updates coming.'**
+  /// **'Football Nations Manager is made by one person and will be supported for the long term. There will never be ads. Thank you for buying the full version. It is what keeps the updates coming.'**
   String get settingsFromDeveloperThanksBlurb;
 
   /// Friendlies: why these opponents are suggested first, when the group is a qualifying campaign rather than a finals draw.
@@ -26116,6 +26116,12 @@ abstract class AppLocalizations {
   /// **'RED CARD'**
   String get pitchCalloutRedCard;
 
+  /// Pitch view: short on-pitch callout when a handball is given. Shown in capitals (write it in capitals where the script has them); one or two words.
+  ///
+  /// In en, this message translates to:
+  /// **'HANDBALL'**
+  String get pitchCalloutHandball;
+
   /// Pitch view broadcast caption: the video referee is checking a goal that has just gone in.
   ///
   /// In en, this message translates to:
@@ -30333,6 +30339,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every career cycle after the free one, for as long as you care to keep managing.'**
   String get paywallBenefitCareer;
+
+  /// Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.'**
+  String get paywallBenefitMultiplayer;
 
   /// Paywall benefit line: every campaign is playable, including those that need Unlimited, from the opening brief to the verdict at the end. A sentence, not a label.
   ///
@@ -38306,6 +38318,1392 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Biggest fall'**
   String get rankingBiggestFall;
+
+  /// Home screen and hub: what the card of this month's challenge is called.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge of the month'**
+  String get monthlyTitle;
+
+  /// Title of the page listing the monthly challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly challenges'**
+  String get monthlyListTitle;
+
+  /// Monthly challenge: days left in it, today included. Follows a middle dot.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, one{Last day} other{{days} days left}}'**
+  String monthlyDaysLeft(int days);
+
+  /// Monthly challenge: shown in place of the days left once its month has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'Month over'**
+  String get monthlyOver;
+
+  /// Name of a monthly challenge: win both championships. The nation's name follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Double Crown'**
+  String get monthlyDoubleCrown;
+
+  /// Monthly challenge: what the Double Crown asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Win your continental championship and the World Championship as early as you can.'**
+  String get monthlyDoubleCrownBrief;
+
+  /// Monthly challenge: what the long run of cycles asks.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in charge for all {cycles} cycles. Wins and championship runs earn points.'**
+  String monthlyLongHaulBrief(int cycles);
+
+  /// Monthly challenge checklist, beside a championship: the year it was won.
+  ///
+  /// In en, this message translates to:
+  /// **'won in {year}'**
+  String monthlyWonIn(String year);
+
+  /// Monthly challenge checklist, beside a championship not won yet: the year of the next one.
+  ///
+  /// In en, this message translates to:
+  /// **'next in {year}'**
+  String monthlyNextIn(String year);
+
+  /// Monthly challenge: heading over what each cycle is worth.
+  ///
+  /// In en, this message translates to:
+  /// **'Points for speed'**
+  String get monthlySpeedPoints;
+
+  /// Monthly challenge: label under a cycle's points. The cycle is '1', '2', '3' or '4+'.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle {cycle}'**
+  String monthlyCycle(String cycle);
+
+  /// Monthly challenge: how the long run of cycles earns points.
+  ///
+  /// In en, this message translates to:
+  /// **'A win is worth {points} points. Reaching a championship and going far in it adds more.'**
+  String monthlyHaulPoints(int points);
+
+  /// Monthly challenge: note over the button.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be played offline'**
+  String get monthlyOffline;
+
+  /// Monthly challenge: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the challenge'**
+  String get monthlyStart;
+
+  /// Monthly challenge: button back into the run in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue the challenge'**
+  String get monthlyContinue;
+
+  /// Heading over the monthly challenges the manager has played.
+  ///
+  /// In en, this message translates to:
+  /// **'Your challenges'**
+  String get monthlyPlayed;
+
+  /// Under the list of played monthly challenges.
+  ///
+  /// In en, this message translates to:
+  /// **'The challenges you play stay here for good.'**
+  String get monthlyPlayedEmpty;
+
+  /// Monthly challenge whose month has ended.
+  ///
+  /// In en, this message translates to:
+  /// **'This challenge is over and your result is final.'**
+  String get monthlyFinal;
+
+  /// A monthly challenge's result.
+  ///
+  /// In en, this message translates to:
+  /// **'{points, plural, one{{points} point} other{{points} points}}'**
+  String monthlyPoints(int points);
+
+  /// Home tile and page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplayer'**
+  String get multiplayerTitle;
+
+  /// Multiplayer lock: who needs the purchase. Unlimited is the product's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Every player in a room needs Unlimited.'**
+  String get multiplayerEveryone;
+
+  /// Multiplayer lock: first thing it offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 4 players in a room'**
+  String get multiplayerPlayers;
+
+  /// Multiplayer lock: under 'Up to 4 players in a room'.
+  ///
+  /// In en, this message translates to:
+  /// **'Take turns and play each other live'**
+  String get multiplayerPlayersNote;
+
+  /// Multiplayer lock: second thing it offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 rooms at once'**
+  String get multiplayerRooms;
+
+  /// Multiplayer lock: under 'Up to 5 rooms at once'.
+  ///
+  /// In en, this message translates to:
+  /// **'Each with its own turn limit'**
+  String get multiplayerRoomsNote;
+
+  /// Multiplayer lock: third thing it offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Head-to-head records'**
+  String get multiplayerRecords;
+
+  /// Multiplayer lock: under 'Head-to-head records'.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins, draws and defeats against every player'**
+  String get multiplayerRecordsNote;
+
+  /// Multiplayer lock: button back to the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get multiplayerNotNow;
+
+  /// Multiplayer: title when it cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplayer is not available right now'**
+  String get multiplayerUnavailable;
+
+  /// Multiplayer: why it cannot be opened, while its rooms have not launched.
+  ///
+  /// In en, this message translates to:
+  /// **'The rooms are not open yet.'**
+  String get multiplayerUnavailableNote;
+
+  /// Multiplayer not available: the single-player game is unaffected.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything else in the game works as usual.'**
+  String get multiplayerRestWorks;
+
+  /// Multiplayer not available: button back to the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Play solo'**
+  String get multiplayerPlaySolo;
+
+  /// Online page: title when there is no connection.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline'**
+  String get onlineOffline;
+
+  /// Online: why it cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get onlineOfflineNote;
+
+  /// Online: why it cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is under maintenance. Try again later.'**
+  String get onlineMaintenanceNote;
+
+  /// Online page: title when the app is too old for the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Update the game'**
+  String get onlineUpdate;
+
+  /// Online: why it cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing online needs the latest version.'**
+  String get onlineUpdateNote;
+
+  /// Online: any other error.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get onlineErrorNote;
+
+  /// Online profile: field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Nickname'**
+  String get onlineNickname;
+
+  /// Online profile: allowed length of the nickname.
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 16 characters'**
+  String get onlineNicknameHint;
+
+  /// Online profile: error, the nickname has a character that is not allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use letters, numbers, spaces, dots, dashes and underscores.'**
+  String get onlineNicknameCharacters;
+
+  /// Online: error, the nickname or room name is offensive or reserved.
+  ///
+  /// In en, this message translates to:
+  /// **'This name cannot be used.'**
+  String get onlineNicknameRefused;
+
+  /// Online profile: error.
+  ///
+  /// In en, this message translates to:
+  /// **'This nickname is taken.'**
+  String get onlineNicknameTaken;
+
+  /// Online profile: under the field.
+  ///
+  /// In en, this message translates to:
+  /// **'This nickname is free.'**
+  String get onlineNicknameFree;
+
+  /// Online profile: heading above the chosen flag.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag'**
+  String get onlineFlag;
+
+  /// Online profile: page title and row.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a flag'**
+  String get onlineFlagPick;
+
+  /// Online profile: note in the list of flags.
+  ///
+  /// In en, this message translates to:
+  /// **'The flag does not decide which teams you can manage.'**
+  String get onlineFlagNote;
+
+  /// Online profile: page title and button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create profile'**
+  String get onlineProfileCreate;
+
+  /// Online profile: page title and row.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get onlineProfileEdit;
+
+  /// Online profile: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save profile'**
+  String get onlineProfileSave;
+
+  /// Online profile: note under the create button.
+  ///
+  /// In en, this message translates to:
+  /// **'No email and no password. The profile stays on this device.'**
+  String get onlineProfileNoPassword;
+
+  /// Online profile: introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Other players will know you by your nickname and flag. You need them to play online.'**
+  String get onlineProfileWhy;
+
+  /// Online profile: under the preview card.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how others see you'**
+  String get onlineProfilePreview;
+
+  /// Online profile: page title and row.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get onlineProfileMine;
+
+  /// Online: page title for another player.
+  ///
+  /// In en, this message translates to:
+  /// **'Player profile'**
+  String get onlineProfileOther;
+
+  /// Online profile: row and dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get onlineProfileDelete;
+
+  /// Online profile: under 'Delete profile'.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes everything from the server'**
+  String get onlineProfileDeleteNote;
+
+  /// Online profile: dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nickname, results and records will be deleted for good and you will leave all rooms. Your careers on this device stay.'**
+  String get onlineProfileDeleteBody;
+
+  /// Online: shown instead of the nickname of a player who has deleted their profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted player'**
+  String get onlineDeletedPlayer;
+
+  /// Online profile: when it was made. {date} is a month and a year.
+  ///
+  /// In en, this message translates to:
+  /// **'Playing since {date}'**
+  String onlineSince(String date);
+
+  /// Online profile: how many players I have met.
+  ///
+  /// In en, this message translates to:
+  /// **'Opponents: {count}'**
+  String onlineOpponents(int count);
+
+  /// Online profile: my best place in a monthly challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Best place: {rank}'**
+  String onlineBestRank(int rank);
+
+  /// Online record: label of the number of matches lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Defeats'**
+  String get onlineDefeats;
+
+  /// Player profile: heading above our matches; the numbers are mine.
+  ///
+  /// In en, this message translates to:
+  /// **'Against you'**
+  String get onlineAgainstYou;
+
+  /// Head-to-head records: empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not played another player yet.'**
+  String get onlineRecordsEmpty;
+
+  /// Online: button that blocks a player.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get onlineBlock;
+
+  /// Online: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get onlineUnblock;
+
+  /// Online: page title and row.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked players'**
+  String get onlineBlocked;
+
+  /// Online: under 'Blocked players'.
+  ///
+  /// In en, this message translates to:
+  /// **'They cannot invite you'**
+  String get onlineBlockedNote;
+
+  /// Blocked players: empty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not blocked anyone.'**
+  String get onlineBlockedEmpty;
+
+  /// Online: button that reports a player.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get onlineReport;
+
+  /// Online: after a report was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, we will look into it.'**
+  String get onlineReported;
+
+  /// Online: reason of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive nickname'**
+  String get onlineReportNickname;
+
+  /// Online: reason of a report; the custom database used in a room.
+  ///
+  /// In en, this message translates to:
+  /// **'Offensive database'**
+  String get onlineReportDatabase;
+
+  /// Online: reason of a report.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfair play'**
+  String get onlineReportBehaviour;
+
+  /// Monthly challenge: page title and row.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaderboard'**
+  String get onlineBoard;
+
+  /// Leaderboard: filter, only the players I have been in a room with.
+  ///
+  /// In en, this message translates to:
+  /// **'My opponents'**
+  String get onlineBoardMates;
+
+  /// Leaderboard: empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has a result yet.'**
+  String get onlineBoardEmpty;
+
+  /// Leaderboard: how ties are decided.
+  ///
+  /// In en, this message translates to:
+  /// **'Equal points: fewer matches played wins, then the earlier result.'**
+  String get onlineBoardTies;
+
+  /// Leaderboard: how many players have a result.
+  ///
+  /// In en, this message translates to:
+  /// **'Players: {count}'**
+  String onlineBoardPlayers(int count);
+
+  /// Time left or a time limit in hours, short.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String onlineHoursShort(int hours);
+
+  /// Time left or a time limit in minutes, short.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String onlineMinutesShort(int minutes);
+
+  /// Online room: the kind of game played.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Cup'**
+  String get onlineClassicCup;
+
+  /// Multiplayer: heading above my rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get onlineRooms;
+
+  /// Multiplayer: no other rooms than those listed above.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not in any other room.'**
+  String get onlineRoomsEmpty;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already in 5 rooms.'**
+  String get onlineRoomsFull;
+
+  /// Multiplayer: button and page title.
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get onlineRoomNew;
+
+  /// New room: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Create room'**
+  String get onlineRoomCreate;
+
+  /// Lobby: label above the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Room code'**
+  String get onlineRoomCode;
+
+  /// Multiplayer: a room whose cup is over.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get onlineRoomOver;
+
+  /// Multiplayer: button and dialog title; the code of a room.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter code'**
+  String get onlineEnterCode;
+
+  /// Multiplayer: button that enters a room.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get onlineJoin;
+
+  /// Text shared with friends. FNM is the game's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my room in FNM. Code: {code}'**
+  String onlineShareCode(String code);
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no room with this code.'**
+  String get onlineNoRoom;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'The room is full.'**
+  String get onlineRoomFull;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'This room has already started.'**
+  String get onlineAlreadyStarted;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'This room runs on another version of the game.'**
+  String get onlineRoomOlder;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'Another player has this team.'**
+  String get onlineTeamTaken;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no player with this nickname.'**
+  String get onlineNoPlayer;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'This player is already in the room.'**
+  String get onlineAlreadyIn;
+
+  /// Online: error.
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation is no longer valid.'**
+  String get onlineNoInvite;
+
+  /// Online: heading and the bar over the game.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on turn'**
+  String get onlineYourTurn;
+
+  /// Online: who we are waiting for.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is on turn'**
+  String onlinePlaying(String player);
+
+  /// Online: my match has not reached the server yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending the result'**
+  String get onlineSending;
+
+  /// Online room: how many have joined.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {size} players'**
+  String onlinePlayersOf(int count, int size);
+
+  /// New room: heading, how teams are handed out.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get onlineTeams;
+
+  /// New room: everybody picks a team.
+  ///
+  /// In en, this message translates to:
+  /// **'Own choice'**
+  String get onlineTeamsOwn;
+
+  /// New room: everybody gets a random team.
+  ///
+  /// In en, this message translates to:
+  /// **'Random'**
+  String get onlineTeamsRandom;
+
+  /// Online room: how long a turn may take.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn limit'**
+  String get onlineTurnLimit;
+
+  /// Online room: no turn limit.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get onlineNoLimit;
+
+  /// Online room: heading.
+  ///
+  /// In en, this message translates to:
+  /// **'When time runs out'**
+  String get onlineExpiry;
+
+  /// Online room: what happens when time runs out.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant plays'**
+  String get onlineExpiryAssistant;
+
+  /// Online room: what happens when time runs out.
+  ///
+  /// In en, this message translates to:
+  /// **'0:3 defeat'**
+  String get onlineExpiryForfeit;
+
+  /// Online room: the player database used.
+  ///
+  /// In en, this message translates to:
+  /// **'Database'**
+  String get onlineDatabase;
+
+  /// Lobby: the player who made the room.
+  ///
+  /// In en, this message translates to:
+  /// **'Host'**
+  String get onlineHost;
+
+  /// Lobby: on my row until I have a team.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a team'**
+  String get onlinePickTeam;
+
+  /// Lobby: another player has no team yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a team'**
+  String get onlineChoosing;
+
+  /// Lobby: dialog button.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get onlineInvite;
+
+  /// Lobby: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a player'**
+  String get onlineInvitePlayer;
+
+  /// Lobby: after inviting a player.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation sent.'**
+  String get onlineInvited;
+
+  /// Lobby: the host's button.
+  ///
+  /// In en, this message translates to:
+  /// **'Random teams for everyone'**
+  String get onlineDrawTeams;
+
+  /// Lobby: the host's button once teams were drawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw again'**
+  String get onlineRedraw;
+
+  /// Lobby: the host's button that undoes the draw of teams.
+  ///
+  /// In en, this message translates to:
+  /// **'Let everyone choose'**
+  String get onlineTeamsBack;
+
+  /// Lobby: button.
+  ///
+  /// In en, this message translates to:
+  /// **'I am ready'**
+  String get onlineReady;
+
+  /// Lobby: button that takes 'I am ready' back.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready yet'**
+  String get onlineNotReady;
+
+  /// Lobby: the host's button.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the cup'**
+  String get onlineStart;
+
+  /// Lobby: above the button.
+  ///
+  /// In en, this message translates to:
+  /// **'The cup can start once everyone is ready.'**
+  String get onlineStartWhenReady;
+
+  /// Lobby: above the host's start button.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is ready.'**
+  String get onlineEveryoneReady;
+
+  /// Lobby: shown to players other than the host.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is ready. Waiting for the host.'**
+  String get onlineHostStarts;
+
+  /// Online room: button and dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the room'**
+  String get onlineLeave;
+
+  /// Online room: dialog text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team will be taken over by the assistant. You cannot come back.'**
+  String get onlineLeaveBody;
+
+  /// Online room: heading above the standings of its players.
+  ///
+  /// In en, this message translates to:
+  /// **'Managers'**
+  String get onlineManagers;
+
+  /// Online room: this player's team is eliminated.
+  ///
+  /// In en, this message translates to:
+  /// **'Out'**
+  String get onlineOut;
+
+  /// Online room: heading above the log.
+  ///
+  /// In en, this message translates to:
+  /// **'Last matches'**
+  String get onlineLastMatches;
+
+  /// Online room log: after the player's name.
+  ///
+  /// In en, this message translates to:
+  /// **'played by the assistant'**
+  String get onlineByAssistant;
+
+  /// Online room log: after the player's name.
+  ///
+  /// In en, this message translates to:
+  /// **'time ran out'**
+  String get onlineByForfeit;
+
+  /// Page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations'**
+  String get onlineInvites;
+
+  /// Multiplayer: button; how many wait for an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitations: {count}'**
+  String onlineInvitesCount(int count);
+
+  /// Invitations: empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No invitations.'**
+  String get onlineInvitesEmpty;
+
+  /// Invitations: heading above those received.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get onlineInvitesWaiting;
+
+  /// Invitations: heading above those sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get onlineInvitesSent;
+
+  /// Page title.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation'**
+  String get onlineInvitation;
+
+  /// Invitation: who sent it.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} invites you'**
+  String onlineInvitedBy(String player);
+
+  /// Invitation: how long it can be accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for {time}'**
+  String onlineValidFor(String time);
+
+  /// Invitations: under one I have sent.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has not answered yet'**
+  String onlineNoAnswer(String player);
+
+  /// Invitation: button.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the room'**
+  String get onlineAcceptInvite;
+
+  /// Invitation: heading above the players.
+  ///
+  /// In en, this message translates to:
+  /// **'Who plays'**
+  String get onlineWhoPlays;
+
+  /// Online room: button and page title; two players play their match against each other at the same time.
+  ///
+  /// In en, this message translates to:
+  /// **'Play live'**
+  String get livePlay;
+
+  /// Online room: above the button Play live.
+  ///
+  /// In en, this message translates to:
+  /// **'Your next match is against {player}. You can play it live together.'**
+  String liveOffer(String player);
+
+  /// Online room: the other player has opened the live match.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is waiting for you to play live'**
+  String liveRivalWaits(String player);
+
+  /// Online room: the match has kicked off.
+  ///
+  /// In en, this message translates to:
+  /// **'Live match under way'**
+  String get liveUnderWay;
+
+  /// Online room: button back into the live match.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get liveBack;
+
+  /// Live match: the other player is not here or not ready yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {player}'**
+  String liveWaiting(String player);
+
+  /// Live match: under the line about waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'The match kicks off once you are both here.'**
+  String get liveWaitNote;
+
+  /// Live match: it was finished or played without me.
+  ///
+  /// In en, this message translates to:
+  /// **'This match has already been decided.'**
+  String get liveGone;
+
+  /// Live match: connection being made or lost.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the match'**
+  String get liveReconnecting;
+
+  /// Live match: button while the connection is down.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the match'**
+  String get liveLeave;
+
+  /// Live match: over the stopped match.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has lost connection. The match goes on without them after a while.'**
+  String liveRivalAway(String player);
+
+  /// Live match: heading while I use one of my pauses.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pause'**
+  String get livePauseMine;
+
+  /// Live match: heading while the other player uses a pause.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has a pause'**
+  String livePauseRival(String player);
+
+  /// Live match: during the other player's pause.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your line-up and tactics now, too. It does not cost you a pause.'**
+  String get livePauseNote;
+
+  /// Live match: label before a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pauses left'**
+  String get livePauses;
+
+  /// Live match: tooltip of the pause key.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses left: {count}'**
+  String livePausesLeft(int count);
+
+  /// New room and room rules: how many pauses each player has.
+  ///
+  /// In en, this message translates to:
+  /// **'Pauses in a live match'**
+  String get livePausesRule;
+
+  /// Live match: heading, play has stopped because a player of either side is hurt or sent off.
+  ///
+  /// In en, this message translates to:
+  /// **'Injury or red card'**
+  String get liveKnock;
+
+  /// Live match: under the countdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Then the match goes on by itself'**
+  String get liveGoesOn;
+
+  /// Live match: button before the shootout.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose penalty takers'**
+  String get liveNameTakers;
+
+  /// Live match: button that ends my part of the stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Done, play on'**
+  String get liveDone;
+
+  /// The Studio's tab for the press conference room.
+  ///
+  /// In en, this message translates to:
+  /// **'Press'**
+  String get studioTabPress;
+
+  /// The supporter badge of the press pack.
+  ///
+  /// In en, this message translates to:
+  /// **'Spokesperson'**
+  String get supporterBadgeSpokesperson;
+
+  /// The seat printed on the press pack's ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'Front row'**
+  String get studioTicketSeatPress;
+
+  /// What the press pack holds, on its ticket.
+  ///
+  /// In en, this message translates to:
+  /// **'11 press conference rooms · Rooms by season · Christmas and Halloween'**
+  String get studioTicketPerksPress;
+
+  /// Under the preview on the Studio's Press tab.
+  ///
+  /// In en, this message translates to:
+  /// **'This is where you meet the press. Pick a room, or let the season choose it. With the Manager pack, you sit at the table yourself.'**
+  String get studioPressBlurb;
+
+  /// The game's own free press conference stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic stage'**
+  String get studioPressClassic;
+
+  /// The choice that changes the press room with the time of year.
+  ///
+  /// In en, this message translates to:
+  /// **'By season'**
+  String get studioPressBySeason;
+
+  /// Under the By season choice.
+  ///
+  /// In en, this message translates to:
+  /// **'The room follows today\'s date: spring, summer, autumn, winter, Halloween, Christmas and New Year.'**
+  String get studioPressBySeasonNote;
+
+  /// Heading over the year-round press rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get studioPressRooms;
+
+  /// Heading over the press rooms of the four seasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasons'**
+  String get studioPressSeasons;
+
+  /// Heading over the Halloween, Christmas and New Year press rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Occasions'**
+  String get studioPressOccasions;
+
+  /// A press room: the wall printed with the nation's colours.
+  ///
+  /// In en, this message translates to:
+  /// **'Press wall'**
+  String get studioPressWall;
+
+  /// A press room: beside the pitch under the floodlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitchside'**
+  String get studioPressPitchside;
+
+  /// A press room: the federation's formal hall.
+  ///
+  /// In en, this message translates to:
+  /// **'Federation hall'**
+  String get studioPressHall;
+
+  /// A press room: a television studio.
+  ///
+  /// In en, this message translates to:
+  /// **'TV studio'**
+  String get studioPressTvStudio;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring'**
+  String get studioPressSpring;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer'**
+  String get studioPressSummer;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Autumn'**
+  String get studioPressAutumn;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Winter'**
+  String get studioPressWinter;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Halloween'**
+  String get studioPressHalloween;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'Christmas'**
+  String get studioPressChristmas;
+
+  /// A press room.
+  ///
+  /// In en, this message translates to:
+  /// **'New Year'**
+  String get studioPressNewYear;
+
+  /// Campaign title: Uruguay at the 2030 World Championship, a hundred years after they hosted and won the first one in 1930. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'The Centenary'**
+  String get campaignCentenaryTitle;
+
+  /// One-line twist of The Centenary campaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Uruguay, a hundred years after the first World Championship, for one cycle'**
+  String get campaignCentenaryTwist;
+
+  /// Brief screen introduction of The Centenary: Uruguay hosted and won the first World Championship in 1930; a hundred years on, Spain, Portugal and Morocco host and Uruguay must qualify; if they do, their first finals match is played at home in Montevideo; one summer for a new chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'In 1930 Uruguay hosted the first World Championship and won it. A hundred years on, Spain, Portugal and Morocco host the tournament and nobody hands Uruguay a place: you have to qualify. Do it, and the first match of your finals is played at home, in Montevideo. Three million people, a proud old story and one summer to write its next chapter.'**
+  String get campaignCentenaryIntro;
+
+  /// One-line goal of The Centenary (its first star).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the quarter-final of the centenary World Championship'**
+  String get campaignCentenaryGoal;
+
+  /// First star of The Centenary, at the World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the quarter-final'**
+  String get campaignStars1Centenary;
+
+  /// Second star of The Centenary, at the World Championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the final'**
+  String get campaignStars2Centenary;
+
+  /// Third star of The Centenary.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship'**
+  String get campaignStars3Centenary;
+
+  /// Campaign verdict, under the stamp, for a run of The Centenary with a star.
+  ///
+  /// In en, this message translates to:
+  /// **'In Montevideo they will tell this one beside 1930. A hundred years was a long wait for a new chapter.'**
+  String get campaignVerdictCentenaryWon;
+
+  /// Campaign verdict, under the stamp, for a run of The Centenary with no star.
+  ///
+  /// In en, this message translates to:
+  /// **'The centenary passed without its party. 1930 remains the story they tell in Montevideo.'**
+  String get campaignVerdictCentenaryLost;
+
+  /// Campaign title: Monaco, a principality, with six stars from the big club that plays there. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars of the Principality'**
+  String get campaignMonacoTitle;
+
+  /// One-line twist of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Monaco take Andorra\'s place in Europe with six stars from the club next door, for five cycles'**
+  String get campaignMonacoTwist;
+
+  /// Brief screen introduction of Stars of the Principality: Monaco take Andorra's place in Europe and start 100th; six stars of the club based there have been naturalised; the rest are local players about as good as Luxembourg's; an average side with a few ageing stars; five cycles to reach a European Championship, a World Championship and win one.
+  ///
+  /// In en, this message translates to:
+  /// **'Two square kilometres between the Alps and the sea, a famous harbour and a big club, but never a place in European football. Now Monaco take Andorra\'s seat and start 100th. The club has done its part: six of its stars have taken a Monegasque passport and pull on the red and white. The rest of the squad are local men of about Luxembourg\'s level. It makes an average side with a few stars, and the stars will not be young forever. Five cycles to reach a European Championship, then a World Championship, and win one of them.'**
+  String get campaignMonacoIntro;
+
+  /// One-line goal of Stars of the Principality (its first star).
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a European Championship'**
+  String get campaignMonacoGoal;
+
+  /// First star of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a European Championship'**
+  String get campaignStars1Monaco;
+
+  /// Second star of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify for a World Championship'**
+  String get campaignStars2Monaco;
+
+  /// Third star of Stars of the Principality.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the European or the World Championship'**
+  String get campaignStars3Monaco;
+
+  /// Campaign verdict, under the stamp, for a Stars of the Principality run with a star: horns in the harbour, the small country has earned its place.
+  ///
+  /// In en, this message translates to:
+  /// **'The yachts in the harbour sounded their horns all night. The smallest guest at the table has stayed for dinner.'**
+  String get campaignVerdictMonacoWon;
+
+  /// Campaign verdict, under the stamp, for a Stars of the Principality run with no star. The Rock is the hill Monaco's old town stands on.
+  ///
+  /// In en, this message translates to:
+  /// **'The stars have gone back to their club and the harbour is quiet. The Rock is still there for the next one.'**
+  String get campaignVerdictMonacoLost;
+
+  /// Campaign title: Brazil may only select players from clubs in Brazil. Short.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Only'**
+  String get campaignHomeOnlyTitle;
+
+  /// One-line twist of Home Only.
+  ///
+  /// In en, this message translates to:
+  /// **'Brazil, with players from the Brazilian league only, for two cycles'**
+  String get campaignHomeOnlyTwist;
+
+  /// Brief screen introduction of Home Only: the federation decides only players at clubs in Brazil may be picked; the stars in Europe are out unless they return; unknown league players take their place; a player who signs abroad drops out; two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation has had enough of a national side that meets at an airport. From today only men who play in Brazil may wear the yellow shirt. The famous names in Europe are out, unless they come home, and in their place stand men the world has never heard of. Watch the transfers too: a player who signs abroad is gone from your squad. Two cycles to show that the league at home is enough.'**
+  String get campaignHomeOnlyIntro;
+
+  /// One-line goal of Home Only (its first star).
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship semi-final'**
+  String get campaignHomeOnlyGoal;
+
+  /// First star of Home Only.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a World Championship semi-final'**
+  String get campaignStars1HomeOnly;
+
+  /// Second star of Home Only.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the World Championship'**
+  String get campaignStars2HomeOnly;
+
+  /// Third star of Home Only: the South American championship as well as the World Championship, in either of the two cycles.
+  ///
+  /// In en, this message translates to:
+  /// **'And win the South America Cup'**
+  String get campaignStars3HomeOnly;
+
+  /// Campaign verdict, under the stamp, for a Home Only run with a star.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody asks for the men in Europe any more. The league at home was enough.'**
+  String get campaignVerdictHomeOnlyWon;
+
+  /// Campaign verdict, under the stamp, for a Home Only run with no star.
+  ///
+  /// In en, this message translates to:
+  /// **'The federation has quietly dropped the rule, and the phones in Europe are ringing again.'**
+  String get campaignVerdictHomeOnlyLost;
+
+  /// The rule of the Home Only campaign, on its brief.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule: only players at clubs in the national side\'s own country may be selected, by you or by anyone picking for you. A player who signs abroad drops out, and one who comes home is eligible again.'**
+  String get campaignRuleHomeLeague;
+
+  /// Note above the call-ups in the Home Only campaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Home league only: a player at a club abroad cannot be called up. If he comes home, he is eligible again.'**
+  String get callUpsHomeLeague;
+
+  /// Online profile: heading and menu line, the code that moves the profile to another phone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup code'**
+  String get onlineBackupTitle;
+
+  /// Under backupTitle in the profile's menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves your profile to a new phone'**
+  String get onlineBackupNote;
+
+  /// On the backup code page.
+  ///
+  /// In en, this message translates to:
+  /// **'Write this code down. If you lose your phone, it brings back your nickname, rooms and records.'**
+  String get onlineBackupWhy;
+
+  /// On the backup code page, under the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not show it to anyone. Whoever has the code can take your profile.'**
+  String get onlineBackupSecret;
+
+  /// Button.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get onlineBackupCopy;
+
+  /// Short message after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get onlineBackupCopied;
+
+  /// Button, and heading of its confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get onlineBackupNew;
+
+  /// Confirmation before making a new backup code.
+  ///
+  /// In en, this message translates to:
+  /// **'The old code will stop working.'**
+  String get onlineBackupNewBody;
+
+  /// Line on the page where an online profile is made; leads to restoring one.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have a profile'**
+  String get onlineBackupHave;
+
+  /// Heading and button: bring an online profile back with its backup code.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore profile'**
+  String get onlineBackupRestore;
+
+  /// On the page for restoring a profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the backup code from your old phone. The profile will then work only on this phone.'**
+  String get onlineBackupRestoreWhy;
+
+  /// Error under the field for the backup code.
+  ///
+  /// In en, this message translates to:
+  /// **'This code does not work. Check it and try again.'**
+  String get onlineBackupWrong;
 
   /// Desktop only: the Settings switch that puts the game window into fullscreen.
   ///

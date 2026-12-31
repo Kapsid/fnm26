@@ -24,6 +24,30 @@ final AutoDisposeFutureProviderFamily<int?, int> selectionAgeCapProvider =
           .selectionAgeCap(careerId, career.nationId);
     });
 
+/// The league [careerId]'s nation's selection is held to (see
+/// `SelectionHomeLeague`), or null: every ordinary career.
+final AutoDisposeFutureProviderFamily<String?, int>
+selectionHomeLeagueProvider = FutureProvider.autoDispose.family<String?, int>((
+  ref,
+  careerId,
+) async {
+  final career = await ref.watch(careerByIdProvider(careerId).future);
+  if (career == null) return null;
+  return ref
+      .read(playerRepositoryProvider)
+      .selectionHomeLeague(careerId, career.nationId);
+});
+
+/// Whether [careerId]'s senior selection plays under a rule at all, so the
+/// call-ups say it.
+final AutoDisposeProviderFamily<bool, int> selectionRuleProvider = Provider
+    .autoDispose
+    .family<bool, int>(
+      (ref, careerId) =>
+          ref.watch(selectionAgeCapProvider(careerId)).valueOrNull != null ||
+          ref.watch(selectionHomeLeagueProvider(careerId)).valueOrNull != null,
+    );
+
 /// The call-ups' note on a capped selection: who may not be named, and why.
 /// Shown only on the career's senior side; nothing at all without a cap, so
 /// every ordinary career's screen is untouched.
@@ -41,7 +65,10 @@ class SelectionAgeCapBanner extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final cap = ref.watch(selectionAgeCapProvider(careerId)).valueOrNull;
-    if (cap == null) return const SizedBox.shrink();
+    final homeLeague = ref
+        .watch(selectionHomeLeagueProvider(careerId))
+        .valueOrNull;
+    if (cap == null && homeLeague == null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     return Padding(
       key: bannerKey,
@@ -63,7 +90,7 @@ class SelectionAgeCapBanner extends ConsumerWidget {
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
-                l.callUpsAgeCap(cap),
+                cap != null ? l.callUpsAgeCap(cap) : l.callUpsHomeLeague,
                 style: AppTypography.bodySmall,
               ),
             ),

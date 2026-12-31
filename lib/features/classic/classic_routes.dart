@@ -15,6 +15,7 @@ import 'package:fnm/features/classic/classic_prematch_host.dart';
 import 'package:fnm/features/classic/classic_run_screen.dart';
 import 'package:fnm/features/classic/classic_tactics_host.dart';
 import 'package:fnm/features/classic/scenes/classic_edition_theme.dart';
+import 'package:fnm/features/multiplayer/room_game.dart';
 import 'package:go_router/go_router.dart';
 
 /// The Classic Cups routes, kept here so the router gains one line.
@@ -24,6 +25,17 @@ List<GoRoute> classicGoRoutes() {
   // Everything inside one edition wears its own colours.
   Widget themed(GoRouterState s, Widget child) =>
       ClassicEditionThemed(year: year(s), child: child);
+  // The same screens play a room's cup when the link names one.
+  Widget hosted(GoRouterState s, Widget child, {bool follow = false}) =>
+      switch (s.uri.queryParameters['room']) {
+        final id? => RoomScope(
+          key: ValueKey('${s.uri.path} $id'),
+          id: id,
+          follow: follow,
+          child: child,
+        ),
+        null => child,
+      };
   return [
     GoRoute(
       path: Routes.classic,
@@ -36,25 +48,33 @@ List<GoRoute> classicGoRoutes() {
     ),
     GoRoute(
       path: Routes.classicRun,
-      builder: (context, state) =>
-          themed(state, ClassicRunScreen(year: year(state))),
+      builder: (context, state) => themed(
+        state,
+        hosted(state, ClassicRunScreen(year: year(state)), follow: true),
+      ),
     ),
     GoRoute(
       path: Routes.classicPreMatch,
-      builder: (context, state) =>
-          themed(state, ClassicPreMatchHost(year: year(state))),
+      builder: (context, state) => themed(
+        state,
+        hosted(state, ClassicPreMatchHost(year: year(state))),
+      ),
     ),
     GoRoute(
       path: Routes.classicMatch,
-      builder: (context, state) => ClassicMatchHost(year: year(state)),
+      builder: (context, state) =>
+          hosted(state, ClassicMatchHost(year: year(state))),
     ),
     GoRoute(
       path: Routes.classicTactics,
       builder: (context, state) => themed(
         state,
-        ClassicTacticsHost(
-          year: year(state),
-          fromPreMatch: state.uri.queryParameters['from'] == 'prematch',
+        hosted(
+          state,
+          ClassicTacticsHost(
+            year: year(state),
+            fromPreMatch: state.uri.queryParameters['from'] == 'prematch',
+          ),
         ),
       ),
     ),

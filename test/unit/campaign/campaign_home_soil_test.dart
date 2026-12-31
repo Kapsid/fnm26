@@ -206,7 +206,7 @@ void main() {
         for (final c in Campaigns.all)
           if (c.worldHostNationIds.isNotEmpty) c.id,
       ],
-      ['homeSoil'],
+      ['homeSoil', 'centenary'],
     );
   });
 

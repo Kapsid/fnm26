@@ -11,6 +11,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
+import 'package:fnm/domain/services/competition/calendar2.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
@@ -28,6 +29,9 @@ import 'package:fnm/l10n/app_localizations.dart';
 /// * [edition] 0: the next cycle's first (W+1): the top two of each League A
 ///   group (the quarter-finalists) straight in ([field]), the rest of the
 ///   region in qualifying groups by ranking.
+///
+/// In a cycle with two Nations Cups (see [Calendar2.northAmericaTwiceKind])
+/// each fills the championship of the summer after it, this cycle's.
 ///
 /// Either way, on the three-league ladder (1.2.2) every League B group
 /// winner goes straight in too: [leagueB] holds them as things stand (also
@@ -47,7 +51,7 @@ typedef NaChampionshipRoute = ({
 
 /// The route of the North American Nations Cup whose league [groups] are
 /// shown in career [careerId]'s [cycle] (World Championship year
-/// [wcYear]).
+/// [wcYear]); [ncEdition] which of the cycle's cups they are.
 Future<NaChampionshipRoute> naChampionshipRoute(
   CompetitionRepository comp, {
   required int careerId,
@@ -56,9 +60,31 @@ Future<NaChampionshipRoute> naChampionshipRoute(
   required int rngSeed,
   required Map<int, Nation> nations,
   required List<FinalsGroupTable> groups,
+  required int ncEdition,
 }) async {
   const na = Confederation.northAmerica;
   final cont = ContinentalCups.byConfederation[na]!;
+  if ((await Calendar2.twiceIn(comp, careerId, cycle)).contains(na)) {
+    return (
+      edition: ncEdition,
+      year: ContinentalBiennial.finalsYear(
+        na,
+        wcYear,
+        ncEdition,
+        biennial: true,
+      ),
+      field: naLeagueATopTwo(groups),
+      hosts: WorldCupHosts.continentalHostsFor(
+        confederation: na,
+        cycle: cycle,
+        seed: rngSeed,
+        nations: nations.values.toList(),
+        edition: ncEdition,
+      ).toSet(),
+      leagueB: const <int>{},
+      realShape: true,
+    );
+  }
   final leagueB = naLeagueBLeaders(groups);
   final secondYear = ContinentalBiennial.finalsYear(
     na,

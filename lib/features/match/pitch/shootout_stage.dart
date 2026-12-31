@@ -544,7 +544,7 @@ class ShootoutPainter extends CustomPainter {
         motion: kMotion,
         facing: math.pi / 2,
         kit: kick.home ? _awayKeeperKit : _homeKeeperKit,
-        look: FigureLook.forId(keeperId),
+        look: FigureLook.forId(keeperId, nationId: cast.teams[keeperId]),
         number: cast.shirts[keeperId] ?? 1,
         ground: cam.ground(kd),
       ),
@@ -598,7 +598,7 @@ class ShootoutPainter extends CustomPainter {
         motion: tMotion,
         facing: _screenFacing(f.takerFacing),
         kit: kick.home ? _homeKit : _awayKit,
-        look: FigureLook.forId(takerId),
+        look: FigureLook.forId(takerId, nationId: cast.teams[takerId]),
         number: cast.shirts[takerId] ?? 0,
         ground: cam.ground(td),
       ),
@@ -636,7 +636,7 @@ class ShootoutPainter extends CustomPainter {
           return o.home ? _homeKit : _awayKit;
         }(),
         cast.shirts[o.id] ?? 0,
-        FigureLook.forId(o.id),
+        FigureLook.forId(o.id, nationId: cast.teams[o.id]),
       );
     }
     if (bystanders == null) {

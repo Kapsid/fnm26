@@ -3499,7 +3499,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get paywallBenefitNoAds =>
-      'Ingen reklamer, ingen mikrotransaktioner, intet abonnement. Én betaling, opdateringer inkluderet.';
+      'Ingen reklamer, intet abonnement. Én betaling, opdateringer inkluderet.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9468,25 +9468,25 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      'En komplet cyklus (kvalifikation, dit kontinentale mesterskab og Verdensmesterskabet) på to gemte spil, alle lande i verden, intet holdt tilbage. Endeløse cyklusser og ubegrænsede gemte spil er en enkelt betaling, én gang, med opdateringer inkluderet.';
+      'En komplet cyklus (kvalifikation, dit kontinentale mesterskab og Verdensmesterskabet) på to gemte spil, alle lande i verden, intet holdt tilbage. Endeløse cyklusser og ubegrænsede gemte spil er en enkelt betaling, én gang, med opdateringer inkluderet. Den samme betaling åbner også alle kampagner, alle klassiske turneringer og multiplayer.';
 
   @override
   String get settingsUnlockedTitle => 'Låst op';
 
   @override
   String get settingsUnlockedBlurb =>
-      'Endeløse cyklusser, ubegrænsede gemte spil, opdateringer inkluderet. Tak.';
+      'Endeløse cyklusser, ubegrænsede gemte spil, alle kampagner, alle klassiske turneringer, multiplayer, opdateringer inkluderet. Tak.';
 
   @override
   String get settingsFromDeveloperTitle => 'Fra udvikleren';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer eller mikrotransaktioner. Hvis du nyder spillet, så overvej at købe den fulde version. Det er det, der holder opdateringerne i gang.';
+      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer. Hvis du nyder spillet, så overvej at købe den fulde version. Det er det, der holder opdateringerne i gang.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer eller mikrotransaktioner. Tak, fordi du købte den fulde version. Det er det, der holder opdateringerne i gang.';
+      'Football Nations Manager er lavet af én person og vil blive støttet på lang sigt. Der kommer aldrig reklamer. Tak, fordi du købte den fulde version. Det er det, der holder opdateringerne i gang.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -17319,6 +17319,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get pitchCalloutRedCard => 'RØDT KORT';
 
   @override
+  String get pitchCalloutHandball => 'HÅND';
+
+  @override
   String get pitchVarCheckingGoal => 'Målet tjekkes';
 
   @override
@@ -19998,6 +20001,10 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       'Hver karrierecyklus efter den gratis, så længe du har lyst til at blive ved.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      'Multiplayer: op til 4 trænere i et rum, som skiftes til at spille, i op til 5 rum på én gang. Alle i rummet skal have Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -25064,6 +25071,802 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => 'Største fald';
+
+  @override
+  String get monthlyTitle => 'Månedens udfordring';
+
+  @override
+  String get monthlyListTitle => 'Månedens udfordringer';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days dage tilbage',
+      one: 'Sidste dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => 'Måneden er slut';
+
+  @override
+  String get monthlyDoubleCrown => 'Dobbeltkrone';
+
+  @override
+  String get monthlyDoubleCrownBrief =>
+      'Vind kontinentalmesterskabet og Verdensmesterskabet så tidligt som muligt.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return 'Hold ud på bænken i alle $cycles cyklusser. Sejre og slutrundeforløb giver point.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return 'vundet i $year';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return 'næste i $year';
+  }
+
+  @override
+  String get monthlySpeedPoints => 'Point for hurtighed';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return 'Cyklus $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return 'En sejr giver $points point. At nå en slutrunde og komme langt giver flere.';
+  }
+
+  @override
+  String get monthlyOffline => 'Kan spilles offline';
+
+  @override
+  String get monthlyStart => 'Start udfordringen';
+
+  @override
+  String get monthlyContinue => 'Fortsæt udfordringen';
+
+  @override
+  String get monthlyPlayed => 'Dine udfordringer';
+
+  @override
+  String get monthlyPlayedEmpty =>
+      'De udfordringer, du spiller, bliver her for altid.';
+
+  @override
+  String get monthlyFinal =>
+      'Udfordringen er slut, og dit resultat er endeligt.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points point',
+      one: '$points point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => 'Multiplayer';
+
+  @override
+  String get multiplayerEveryone =>
+      'Alle spillere i et rum skal have Unlimited.';
+
+  @override
+  String get multiplayerPlayers => 'Op til 4 spillere i et rum';
+
+  @override
+  String get multiplayerPlayersNote =>
+      'Skiftes til at spille, og mød hinanden live';
+
+  @override
+  String get multiplayerRooms => 'Op til 5 rum på én gang';
+
+  @override
+  String get multiplayerRoomsNote => 'Hvert med sin egen tidsgrænse pr. tur';
+
+  @override
+  String get multiplayerRecords => 'Indbyrdes opgør';
+
+  @override
+  String get multiplayerRecordsNote =>
+      'Sejre, uafgjorte og nederlag mod hver spiller';
+
+  @override
+  String get multiplayerNotNow => 'Ikke nu';
+
+  @override
+  String get multiplayerUnavailable =>
+      'Multiplayer er ikke tilgængeligt lige nu';
+
+  @override
+  String get multiplayerUnavailableNote => 'Rummene er ikke åbnet endnu.';
+
+  @override
+  String get multiplayerRestWorks => 'Alt andet i spillet virker som normalt.';
+
+  @override
+  String get multiplayerPlaySolo => 'Spil alene';
+
+  @override
+  String get onlineOffline => 'Du er offline';
+
+  @override
+  String get onlineOfflineNote => 'Tjek din internetforbindelse, og prøv igen.';
+
+  @override
+  String get onlineMaintenanceNote =>
+      'Serveren er under vedligeholdelse. Prøv igen senere.';
+
+  @override
+  String get onlineUpdate => 'Opdater spillet';
+
+  @override
+  String get onlineUpdateNote => 'Onlinespil kræver den nyeste version.';
+
+  @override
+  String get onlineErrorNote => 'Noget gik galt. Prøv igen.';
+
+  @override
+  String get onlineNickname => 'Kaldenavn';
+
+  @override
+  String get onlineNicknameHint => '3 til 16 tegn';
+
+  @override
+  String get onlineNicknameCharacters =>
+      'Brug bogstaver, tal, mellemrum, punktummer, bindestreger og understreger.';
+
+  @override
+  String get onlineNicknameRefused => 'Dette navn kan ikke bruges.';
+
+  @override
+  String get onlineNicknameTaken => 'Dette kaldenavn er optaget.';
+
+  @override
+  String get onlineNicknameFree => 'Dette kaldenavn er ledigt.';
+
+  @override
+  String get onlineFlag => 'Flag';
+
+  @override
+  String get onlineFlagPick => 'Vælg et flag';
+
+  @override
+  String get onlineFlagNote => 'Flaget afgør ikke, hvilke hold du kan træne.';
+
+  @override
+  String get onlineProfileCreate => 'Opret profil';
+
+  @override
+  String get onlineProfileEdit => 'Rediger profil';
+
+  @override
+  String get onlineProfileSave => 'Gem profil';
+
+  @override
+  String get onlineProfileNoPassword =>
+      'Ingen e-mail og ingen adgangskode. Profilen bliver på denne enhed.';
+
+  @override
+  String get onlineProfileWhy =>
+      'Andre spillere kender dig på dit kaldenavn og flag. Du skal bruge dem for at spille online.';
+
+  @override
+  String get onlineProfilePreview => 'Sådan ser andre dig';
+
+  @override
+  String get onlineProfileMine => 'Min profil';
+
+  @override
+  String get onlineProfileOther => 'Spillerprofil';
+
+  @override
+  String get onlineProfileDelete => 'Slet profil';
+
+  @override
+  String get onlineProfileDeleteNote => 'Fjerner alt fra serveren';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      'Dit kaldenavn, dine resultater og dine statistikker slettes for altid, og du forlader alle rum. Dine karrierer på denne enhed bliver.';
+
+  @override
+  String get onlineDeletedPlayer => 'Slettet spiller';
+
+  @override
+  String onlineSince(String date) {
+    return 'Spiller siden: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return 'Modstandere: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return 'Bedste placering: $rank';
+  }
+
+  @override
+  String get onlineDefeats => 'Nederlag';
+
+  @override
+  String get onlineAgainstYou => 'Mod dig';
+
+  @override
+  String get onlineRecordsEmpty => 'Du har ikke mødt en anden spiller endnu.';
+
+  @override
+  String get onlineBlock => 'Bloker';
+
+  @override
+  String get onlineUnblock => 'Fjern blokering';
+
+  @override
+  String get onlineBlocked => 'Blokerede spillere';
+
+  @override
+  String get onlineBlockedNote => 'De kan ikke invitere dig';
+
+  @override
+  String get onlineBlockedEmpty => 'Du har ikke blokeret nogen.';
+
+  @override
+  String get onlineReport => 'Anmeld';
+
+  @override
+  String get onlineReported => 'Tak, vi ser på det.';
+
+  @override
+  String get onlineReportNickname => 'Stødende kaldenavn';
+
+  @override
+  String get onlineReportDatabase => 'Stødende database';
+
+  @override
+  String get onlineReportBehaviour => 'Unfair spil';
+
+  @override
+  String get onlineBoard => 'Rangliste';
+
+  @override
+  String get onlineBoardMates => 'Mine modstandere';
+
+  @override
+  String get onlineBoardEmpty => 'Ingen har et resultat endnu.';
+
+  @override
+  String get onlineBoardTies =>
+      'Ved pointlighed tæller færre spillede kampe, derefter det tidligste resultat.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return 'Spillere: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours t';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get onlineClassicCup => 'Klassisk turnering';
+
+  @override
+  String get onlineRooms => 'Rum';
+
+  @override
+  String get onlineRoomsEmpty => 'Du er ikke i andre rum.';
+
+  @override
+  String get onlineRoomsFull => 'Du er allerede i 5 rum.';
+
+  @override
+  String get onlineRoomNew => 'Nyt rum';
+
+  @override
+  String get onlineRoomCreate => 'Opret rum';
+
+  @override
+  String get onlineRoomCode => 'Rumkode';
+
+  @override
+  String get onlineRoomOver => 'Afsluttet';
+
+  @override
+  String get onlineEnterCode => 'Indtast kode';
+
+  @override
+  String get onlineJoin => 'Deltag';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'Kom ind i mit rum i FNM. Kode: $code';
+  }
+
+  @override
+  String get onlineNoRoom => 'Der findes ikke et rum med denne kode.';
+
+  @override
+  String get onlineRoomFull => 'Rummet er fuldt.';
+
+  @override
+  String get onlineAlreadyStarted => 'Dette rum er allerede startet.';
+
+  @override
+  String get onlineRoomOlder =>
+      'Dette rum kører på en anden version af spillet.';
+
+  @override
+  String get onlineTeamTaken => 'En anden spiller har dette hold.';
+
+  @override
+  String get onlineNoPlayer =>
+      'Der findes ikke en spiller med dette kaldenavn.';
+
+  @override
+  String get onlineAlreadyIn => 'Spilleren er allerede i rummet.';
+
+  @override
+  String get onlineNoInvite => 'Invitationen gælder ikke længere.';
+
+  @override
+  String get onlineYourTurn => 'Det er din tur';
+
+  @override
+  String onlinePlaying(String player) {
+    return 'Det er ${player}s tur';
+  }
+
+  @override
+  String get onlineSending => 'Sender resultatet';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$count af $size spillere';
+  }
+
+  @override
+  String get onlineTeams => 'Hold';
+
+  @override
+  String get onlineTeamsOwn => 'Eget valg';
+
+  @override
+  String get onlineTeamsRandom => 'Tilfældige';
+
+  @override
+  String get onlineTurnLimit => 'Tid pr. tur';
+
+  @override
+  String get onlineNoLimit => 'Ingen grænse';
+
+  @override
+  String get onlineExpiry => 'Når tiden løber ud';
+
+  @override
+  String get onlineExpiryAssistant => 'Assistenten spiller';
+
+  @override
+  String get onlineExpiryForfeit => 'Nederlag 0-3';
+
+  @override
+  String get onlineDatabase => 'Database';
+
+  @override
+  String get onlineHost => 'Vært';
+
+  @override
+  String get onlinePickTeam => 'Vælg et hold';
+
+  @override
+  String get onlineChoosing => 'Vælger et hold';
+
+  @override
+  String get onlineInvite => 'Inviter';
+
+  @override
+  String get onlineInvitePlayer => 'Inviter en spiller';
+
+  @override
+  String get onlineInvited => 'Invitation sendt.';
+
+  @override
+  String get onlineDrawTeams => 'Tilfældige hold til alle';
+
+  @override
+  String get onlineRedraw => 'Træk lod igen';
+
+  @override
+  String get onlineTeamsBack => 'Lad alle vælge selv';
+
+  @override
+  String get onlineReady => 'Jeg er klar';
+
+  @override
+  String get onlineNotReady => 'Ikke klar endnu';
+
+  @override
+  String get onlineStart => 'Start turneringen';
+
+  @override
+  String get onlineStartWhenReady =>
+      'Turneringen kan starte, når alle er klar.';
+
+  @override
+  String get onlineEveryoneReady => 'Alle er klar.';
+
+  @override
+  String get onlineHostStarts => 'Alle er klar. Venter på værten.';
+
+  @override
+  String get onlineLeave => 'Forlad rummet';
+
+  @override
+  String get onlineLeaveBody =>
+      'Assistenten overtager dit hold. Du kan ikke vende tilbage.';
+
+  @override
+  String get onlineManagers => 'Landstrænere';
+
+  @override
+  String get onlineOut => 'Ude';
+
+  @override
+  String get onlineLastMatches => 'Seneste kampe';
+
+  @override
+  String get onlineByAssistant => 'spillet af assistenten';
+
+  @override
+  String get onlineByForfeit => 'tiden løb ud';
+
+  @override
+  String get onlineInvites => 'Invitationer';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return 'Invitationer: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => 'Ingen invitationer.';
+
+  @override
+  String get onlineInvitesWaiting => 'Venter på dig';
+
+  @override
+  String get onlineInvitesSent => 'Sendt';
+
+  @override
+  String get onlineInvitation => 'Invitation';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player inviterer dig';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return 'Gælder i $time';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player har ikke svaret endnu';
+  }
+
+  @override
+  String get onlineAcceptInvite => 'Gå ind i rummet';
+
+  @override
+  String get onlineWhoPlays => 'Hvem spiller';
+
+  @override
+  String get livePlay => 'Spil live';
+
+  @override
+  String liveOffer(String player) {
+    return 'Din næste kamp er mod $player. I kan spille den live sammen.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player venter på dig til en livekamp';
+  }
+
+  @override
+  String get liveUnderWay => 'Livekampen er i gang';
+
+  @override
+  String get liveBack => 'Vend tilbage';
+
+  @override
+  String liveWaiting(String player) {
+    return 'Venter på $player';
+  }
+
+  @override
+  String get liveWaitNote => 'Kampen går i gang, når I begge er her.';
+
+  @override
+  String get liveGone => 'Denne kamp er allerede afgjort.';
+
+  @override
+  String get liveReconnecting => 'Forbinder til kampen';
+
+  @override
+  String get liveLeave => 'Forlad kampen';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player har mistet forbindelsen. Kampen fortsætter alligevel om lidt.';
+  }
+
+  @override
+  String get livePauseMine => 'Din pause';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player holder pause';
+  }
+
+  @override
+  String get livePauseNote =>
+      'Du kan også ændre hold og taktik nu. Det koster dig ikke en pause.';
+
+  @override
+  String get livePauses => 'Dine resterende pauser';
+
+  @override
+  String livePausesLeft(int count) {
+    return 'Pauser tilbage: $count';
+  }
+
+  @override
+  String get livePausesRule => 'Pauser i en livekamp';
+
+  @override
+  String get liveKnock => 'Skade eller rødt kort';
+
+  @override
+  String get liveGoesOn => 'Derefter fortsætter kampen af sig selv';
+
+  @override
+  String get liveNameTakers => 'Vælg straffesparksskytter';
+
+  @override
+  String get liveDone => 'Færdig, spil videre';
+
+  @override
+  String get studioTabPress => 'Presse';
+
+  @override
+  String get supporterBadgeSpokesperson => 'Talsmand';
+
+  @override
+  String get studioTicketSeatPress => 'Forreste række';
+
+  @override
+  String get studioTicketPerksPress =>
+      '11 lokaler til pressemødet · Lokale efter årstid · Jul og halloween';
+
+  @override
+  String get studioPressBlurb =>
+      'Her møder du pressen. Vælg et lokale, eller lad årstiden vælge det. Med Træner-pakken sidder du selv ved bordet.';
+
+  @override
+  String get studioPressClassic => 'Klassisk podium';
+
+  @override
+  String get studioPressBySeason => 'Efter årstid';
+
+  @override
+  String get studioPressBySeasonNote =>
+      'Lokalet følger dagens dato: forår, sommer, efterår, vinter, halloween, jul og nytår.';
+
+  @override
+  String get studioPressRooms => 'Lokaler';
+
+  @override
+  String get studioPressSeasons => 'Årstider';
+
+  @override
+  String get studioPressOccasions => 'Højtider';
+
+  @override
+  String get studioPressWall => 'Pressevæg';
+
+  @override
+  String get studioPressPitchside => 'Ved banen';
+
+  @override
+  String get studioPressHall => 'Forbundets sal';
+
+  @override
+  String get studioPressTvStudio => 'Tv-studie';
+
+  @override
+  String get studioPressSpring => 'Forår';
+
+  @override
+  String get studioPressSummer => 'Sommer';
+
+  @override
+  String get studioPressAutumn => 'Efterår';
+
+  @override
+  String get studioPressWinter => 'Vinter';
+
+  @override
+  String get studioPressHalloween => 'Halloween';
+
+  @override
+  String get studioPressChristmas => 'Jul';
+
+  @override
+  String get studioPressNewYear => 'Nytår';
+
+  @override
+  String get campaignCentenaryTitle => 'Hundrede år';
+
+  @override
+  String get campaignCentenaryTwist =>
+      'Uruguay, hundrede år efter det første Verdensmesterskab, i én cyklus';
+
+  @override
+  String get campaignCentenaryIntro =>
+      'I 1930 var Uruguay vært for det første Verdensmesterskab og vandt det. Hundrede år senere er Spanien, Portugal og Marokko værter, og ingen forærer Uruguay en plads: du skal kvalificere dig. Lykkes det, spiller du din første slutrundekamp hjemme i Montevideo. Tre millioner mennesker, en stolt gammel historie og én sommer til at skrive det næste kapitel.';
+
+  @override
+  String get campaignCentenaryGoal => 'Nå kvartfinalen ved jubilæums-VM';
+
+  @override
+  String get campaignStars1Centenary => 'Nå kvartfinalen';
+
+  @override
+  String get campaignStars2Centenary => 'Nå finalen';
+
+  @override
+  String get campaignStars3Centenary => 'Vind Verdensmesterskabet';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      'I Montevideo vil de fortælle om det her side om side med 1930. Hundrede år var længe at vente på et nyt kapitel.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      'Jubilæet gik uden fest. I Montevideo er det stadig 1930, de fortæller om.';
+
+  @override
+  String get campaignMonacoTitle => 'Fyrstendømmets stjerner';
+
+  @override
+  String get campaignMonacoTwist =>
+      'Monaco tager Andorras plads i Europa med seks stjerner fra den lokale klub, i fem cyklusser';
+
+  @override
+  String get campaignMonacoIntro =>
+      'To kvadratkilometer mellem Alperne og havet, en berømt havn og en stor klub, men aldrig en plads i europæisk fodbold. Nu overtager Monaco Andorras plads og starter som nummer 100. Klubben har gjort sit: seks af dens stjerner har fået monegaskisk pas og trækker i rødt og hvidt. Resten af truppen er lokale på omtrent Luxembourgs niveau. Det giver et gennemsnitligt hold med et par stjerner, og stjernerne er ikke unge for evigt. Fem cyklusser til at nå et Europamesterskab, så et Verdensmesterskab, og vinde et af dem.';
+
+  @override
+  String get campaignMonacoGoal => 'Kvalificér dig til et Europamesterskab';
+
+  @override
+  String get campaignStars1Monaco => 'Kvalificér dig til et Europamesterskab';
+
+  @override
+  String get campaignStars2Monaco => 'Kvalificér dig til et VM';
+
+  @override
+  String get campaignStars3Monaco =>
+      'Vind Europamesterskabet eller Verdensmesterskabet';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      'Yachterne i havnen dyttede hele natten. Den mindste gæst ved bordet blev til middag.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      'Stjernerne er tilbage i deres klub, og havnen er stille. Klippen står der stadig til den næste.';
+
+  @override
+  String get campaignHomeOnlyTitle => 'Kun hjemmefra';
+
+  @override
+  String get campaignHomeOnlyTwist =>
+      'Brasilien, kun med spillere fra den brasilianske liga, i to cyklusser';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      'Forbundet har fået nok af et landshold, der mødes i en lufthavn. Fra i dag må kun den, der spiller i Brasilien, bære den gule trøje. De berømte navne i Europa er ude, medmindre de vender hjem, og i deres sted står mænd, verden aldrig har hørt om. Hold også øje med transfers: den, der skriver under i udlandet, ryger ud af din trup. To cyklusser til at vise, at ligaen derhjemme er nok.';
+
+  @override
+  String get campaignHomeOnlyGoal => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars1HomeOnly => 'Nå en VM-semifinale';
+
+  @override
+  String get campaignStars2HomeOnly => 'Vind Verdensmesterskabet';
+
+  @override
+  String get campaignStars3HomeOnly => 'Og vind Sydamerika Cup';
+
+  @override
+  String get campaignVerdictHomeOnlyWon =>
+      'Ingen spørger længere til mændene i Europa. Ligaen derhjemme var nok.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      'Forbundet har stille droppet reglen, og telefonerne i Europa ringer igen.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      'Regel: kun spillere i klubber i landets egen liga kan udtages, af dig eller af andre, der vælger for dig. Den, der skriver under i udlandet, ryger ud, og den, der vender hjem, kan udtages igen.';
+
+  @override
+  String get callUpsHomeLeague =>
+      'Kun hjemlig liga: en spiller i en udenlandsk klub kan ikke udtages. Vender han hjem, kan han udtages igen.';
+
+  @override
+  String get onlineBackupTitle => 'Sikkerhedskode';
+
+  @override
+  String get onlineBackupNote => 'Flytter din profil til en ny telefon';
+
+  @override
+  String get onlineBackupWhy =>
+      'Skriv koden ned. Hvis du mister din telefon, giver den dig dit kaldenavn, dine rum og dine resultater tilbage.';
+
+  @override
+  String get onlineBackupSecret =>
+      'Vis den ikke til nogen. Den, der har koden, kan overtage din profil.';
+
+  @override
+  String get onlineBackupCopy => 'Kopiér kode';
+
+  @override
+  String get onlineBackupCopied => 'Koden er kopieret';
+
+  @override
+  String get onlineBackupNew => 'Lav en ny kode';
+
+  @override
+  String get onlineBackupNewBody => 'Den gamle kode holder op med at virke.';
+
+  @override
+  String get onlineBackupHave => 'Jeg har allerede en profil';
+
+  @override
+  String get onlineBackupRestore => 'Gendan profil';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      'Indtast sikkerhedskoden fra din gamle telefon. Derefter virker profilen kun på denne telefon.';
+
+  @override
+  String get onlineBackupWrong => 'Koden virker ikke. Tjek den, og prøv igen.';
 
   @override
   String get settingsFullscreenTitle => 'Fuld skærm';

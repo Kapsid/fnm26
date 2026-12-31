@@ -96,21 +96,24 @@ class CampaignBriefSheet extends ConsumerWidget {
               const SizedBox(height: AppSpacing.md),
               CampaignRuleNote(text: rule),
             ],
-            const SizedBox(height: AppSpacing.md),
-            Text(l.campaignGoalLabel.capsIn(l.localeName), style: label),
-            Text(words.goal, style: AppTypography.titleMedium),
-            const SizedBox(height: AppSpacing.md),
-            Text(l.campaignStarsLabel.capsIn(l.localeName), style: label),
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              l.campaignStarsSoFar(earned, words.stars.length),
-              key: soFarKey,
-              style: AppTypography.bodyMedium.copyWith(
-                color: earned > 0 ? AppColors.warning : AppColors.onSurface,
+            // A monthly challenge says it all in its brief: no stars.
+            if (words.stars.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text(l.campaignGoalLabel.capsIn(l.localeName), style: label),
+              Text(words.goal, style: AppTypography.titleMedium),
+              const SizedBox(height: AppSpacing.md),
+              Text(l.campaignStarsLabel.capsIn(l.localeName), style: label),
+              const SizedBox(height: AppSpacing.xs),
+              Text(
+                l.campaignStarsSoFar(earned, words.stars.length),
+                key: soFarKey,
+                style: AppTypography.bodyMedium.copyWith(
+                  color: earned > 0 ? AppColors.warning : AppColors.onSurface,
+                ),
               ),
-            ),
-            const SizedBox(height: AppSpacing.xs),
-            CampaignStarRules(stars: words.stars, earned: earned),
+              const SizedBox(height: AppSpacing.xs),
+              CampaignStarRules(stars: words.stars, earned: earned),
+            ],
           ],
         ),
       ),

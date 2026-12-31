@@ -28,6 +28,7 @@ class _HomeTabletLayout extends StatelessWidget {
 
   static const double _tall = 104;
   static const double _small = 60;
+  static const double _poster = 128;
   static const double _hero = 132;
   static const double _slim = 72;
   static const double _gap = 12;
@@ -130,7 +131,14 @@ class _HomeTabletLayout extends StatelessWidget {
           ),
           const SizedBox(height: _gap),
         ],
-        _HomeTiles(hasSave: hasSave, tall: _tall, small: _small, gap: _gap),
+        _HomeTiles(
+          hasSave: hasSave,
+          tall: _tall,
+          small: _small,
+          online: _small,
+          poster: _poster,
+          gap: _gap,
+        ),
       ],
     );
   }

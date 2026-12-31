@@ -10,6 +10,7 @@ import 'package:fnm/core/theme/night_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_script.dart';
 import 'package:fnm/features/match/pitch/card_marks.dart';
@@ -18,10 +19,10 @@ import 'package:fnm/features/match/pitch/pitch_camera.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
 
 /// What a callout on the Pitch view says.
-enum PitchCalloutKind { post, crossbar, yellowCard, redCard }
+enum PitchCalloutKind { post, crossbar, yellowCard, redCard, handball }
 
 /// A short caption on the pitch for a moment worth naming as it happens:
-/// the ball off a post or the crossbar, a card held up.
+/// the ball off a post or the crossbar, a card held up, a handball given.
 @immutable
 class PitchCallout {
   const PitchCallout({
@@ -39,7 +40,7 @@ class PitchCallout {
   final double t;
   final PitchCalloutKind kind;
 
-  /// The man shown a card, and the card (a second booking is drawn as
+  /// The man shown a card (or whose arm it was), and the card (a second booking is drawn as
   /// both cards).
   final int? playerId;
   final MatchCard? card;
@@ -70,7 +71,8 @@ class PitchCallout {
 
 /// The callouts of a match's picture, read off its script: the woodwork
 /// from the ball's flights (see [NetRipples.frameHitsOf], which tells a
-/// post from the bar), the cards from the referee's card cues. Each shows
+/// post from the bar), the cards from the referee's card cues, a handball
+/// from its foul's whistle (its card, if any, takes over). Each shows
 /// for [hold] screen seconds and fades out.
 abstract final class PitchCallouts {
   /// How long a callout is up, in screen seconds, and its fades.
@@ -93,7 +95,18 @@ abstract final class PitchCallouts {
         if (e.type == MatchEventType.redCard && e.secondYellow) e.playerId,
     };
     for (final w in script.windows) {
+      final handball = w.moments.any((m) => m is FoulMoment && m.handball);
       for (final c in w.cues) {
+        if (handball && c.kind == PitchCueKind.foul) {
+          out.add(
+            PitchCallout(
+              t: c.t,
+              kind: PitchCalloutKind.handball,
+              playerId: c.playerId,
+            ),
+          );
+          continue;
+        }
         final red = c.kind == PitchCueKind.redCard;
         if (!red && c.kind != PitchCueKind.yellowCard) continue;
         out.add(
@@ -141,6 +154,7 @@ typedef PitchCalloutLabels = ({
   String crossbar,
   String yellowCard,
   String redCard,
+  String handball,
 });
 
 /// Draws the callout up at the clock, over the picture and outside the
@@ -148,7 +162,7 @@ typedef PitchCalloutLabels = ({
 /// happened: above the goal for the frame, above the man for a card,
 /// always inside the view. Flat: a dark plate, a 1px edge, a 1px leader
 /// down to the spot, a mono label, and a small mark (the goal's frame with
-/// the part struck lit, or the card).
+/// the part struck lit, the card, or an open hand).
 class PitchCalloutPainter extends CustomPainter {
   PitchCalloutPainter({
     required this.script,
@@ -195,6 +209,7 @@ class PitchCalloutPainter extends CustomPainter {
     PitchCalloutKind.crossbar => labels.crossbar,
     PitchCalloutKind.yellowCard => labels.yellowCard,
     PitchCalloutKind.redCard => labels.redCard,
+    PitchCalloutKind.handball => labels.handball,
   };
 
   TextPainter _textOf(String s) => _text.putIfAbsent(
@@ -248,8 +263,14 @@ class PitchCalloutPainter extends CustomPainter {
     Offset toView(Offset p) => camera.viewport.isEmpty ? p : camera.toView(p);
     final spot = toView(at.$1);
     final anchor = toView(at.$2);
-    // A card's plate clears the man's name tag above his head.
-    final lift = c.woodwork ? _lift : _lift + 12;
+    // A card's plate clears the man's name tag above his head; a
+    // handball's also the man who played the ball, a stride from him with
+    // his arms up.
+    final lift = switch (c.kind) {
+      PitchCalloutKind.post || PitchCalloutKind.crossbar => _lift,
+      PitchCalloutKind.handball => _lift + 48,
+      _ => _lift + 12,
+    };
     final label = _labelOf(c.kind);
     final text = _textOf(label);
     final w = _padX * 2 + _icon + _gap + text.width;
@@ -312,7 +333,7 @@ class PitchCalloutPainter extends CustomPainter {
   }
 
   /// The callout's mark in [r]: the card, or the goal's frame with the
-  /// part struck (a post, the bar) lit.
+  /// part struck (a post, the bar) lit, or an open hand.
   void _mark(Canvas canvas, Rect r, PitchCallout c) {
     final card = c.card;
     if (card != null) {
@@ -324,6 +345,10 @@ class PitchCalloutPainter extends CustomPainter {
         h,
         card,
       );
+      return;
+    }
+    if (c.kind == PitchCalloutKind.handball) {
+      _hand(canvas, r);
       return;
     }
     final dim = Paint()
@@ -351,6 +376,32 @@ class PitchCalloutPainter extends CustomPainter {
       final x = right ? rt : l;
       canvas.drawLine(Offset(x, foot), Offset(x, top), lit);
     }
+  }
+
+  /// An open hand, palm out: four fingers, the thumb to the side.
+  void _hand(Canvas canvas, Rect r) {
+    final u = r.height / 11;
+    Offset at(double x, double y) => Offset(r.left + x * u, r.top + y * u);
+    final finger = Paint()
+      ..color = frameLit
+      ..strokeWidth = 1.4 * u
+      ..strokeCap = StrokeCap.round;
+    canvas
+      ..drawLine(at(3.4, 6.5), at(3.1, 2.3), finger)
+      ..drawLine(at(5.2, 6.5), at(5.1, 1), finger)
+      ..drawLine(at(7, 6.5), at(7.1, 1.4), finger)
+      ..drawLine(at(8.7, 6.5), at(9.1, 3), finger)
+      ..drawLine(at(3.6, 8.2), at(1, 6), finger)
+      ..drawRRect(
+        RRect.fromLTRBR(
+          r.left + 2.7 * u,
+          r.top + 5.6 * u,
+          r.left + 9.4 * u,
+          r.top + 10.6 * u,
+          Radius.circular(2 * u),
+        ),
+        Paint()..color = frameLit,
+      );
   }
 
   @override

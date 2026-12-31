@@ -109,7 +109,8 @@ abstract final class ClubService {
   /// last deal was on, instead of asking home or abroad afresh. [packDeal]
   /// is the deal a world pack placed him on day one and whether that club is
   /// abroad, so a man the pack starts abroad carries on from there. Null,
-  /// every deal is drawn exactly as before.
+  /// every deal is drawn exactly as before. [homeBound] is a man who never
+  /// leaves his own league (`GoldenGeneration.isHomeBound`).
   static ClubSide clubForSeed(
     Player p,
     int saveSeed, {
@@ -125,6 +126,7 @@ abstract final class ClubService {
     int? grownFrom,
     int? abroadFromAge,
     ({int deal, bool abroad})? packDeal,
+    bool homeBound = false,
   }) {
     final clubs =
         world ?? (added.isEmpty ? ClubWorld.none : ClubWorld(added: added));
@@ -143,6 +145,7 @@ abstract final class ClubService {
       strength: strength,
       homeRegion: homeRegion,
       exports: exports,
+      homeBound: homeBound,
     );
     final first = draw(p.age, 0);
     if (!avoidReturns) return first;
@@ -279,6 +282,7 @@ abstract final class ClubService {
     required bool strength,
     required List<String> homeRegion,
     required bool exports,
+    bool homeBound = false,
   }) {
     // Which contract he is on. Every draw below is salted with it, so the club
     // is settled once and then STANDS until the deal runs out — see
@@ -334,7 +338,8 @@ abstract final class ClubService {
     // Which club, at home or abroad, stays the one he joined.
     final dealAge = age < _firstContractAge ? age : contract.since;
     if (homeCode.isNotEmpty &&
-        _staysHome(levelAt(dealAge), dealAge, homeCode, stayRoll)) {
+        (homeBound ||
+            _staysHome(levelAt(dealAge), dealAge, homeCode, stayRoll))) {
       final home = strength
           ? _strongHome(homeCode, homeCities, pick, band, level, clubs)
           : _homeClub(homeCode, homeCities, pick, band, clubs);

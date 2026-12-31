@@ -464,6 +464,7 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
                   ticker: room.ticker,
                   opener: room.opener,
                   next: room.next,
+                  nation: hub.nations[hub.career.nationId],
                 );
               },
             ),

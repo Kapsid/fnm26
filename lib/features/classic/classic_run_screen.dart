@@ -82,6 +82,7 @@ class ClassicRunScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tablet = useTabletLayout(context, ref);
+    final host = ref.watch(classicHostProvider);
     final l = AppLocalizations.of(context);
     // The world the run was started on (its database's edits as they were).
     final world = ref.watch(classicRunWorldProvider(year)).valueOrNull;
@@ -144,15 +145,18 @@ class ClassicRunScreen extends ConsumerWidget {
       return ClassicTabletPage(
         scaffoldKey: tabletLayoutKey,
         title: title,
-        onBack: () => context.go('${Routes.classicEdition}?year=$year'),
-        trailing: IconButton(
-          tooltip: l.classicMedalsTitle,
-          icon: Icon(
-            Icons.military_tech_rounded,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
-        ),
+        onBack: () => context.go(host.exitOf(year)),
+        trailing: host.online
+            ? null
+            : IconButton(
+                tooltip: l.classicMedalsTitle,
+                icon: Icon(
+                  Icons.military_tech_rounded,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                onPressed: () =>
+                    context.go('${Routes.classicMedals}?year=$year'),
+              ),
         child: body,
       );
     }
@@ -160,16 +164,17 @@ class ClassicRunScreen extends ConsumerWidget {
       appBar: classicAppBar(
         context,
         title,
-        onBack: () => context.go('${Routes.classicEdition}?year=$year'),
+        onBack: () => context.go(host.exitOf(year)),
         actions: [
-          IconButton(
-            tooltip: l.classicMedalsTitle,
-            icon: Icon(
-              Icons.military_tech_rounded,
-              color: Theme.of(context).colorScheme.primary,
+          if (!host.online)
+            IconButton(
+              tooltip: l.classicMedalsTitle,
+              icon: Icon(
+                Icons.military_tech_rounded,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
             ),
-            onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
-          ),
         ],
       ),
       body: SafeArea(top: false, child: body),
@@ -267,8 +272,14 @@ class _RunBody extends StatelessWidget {
 }
 
 /// Opens the run's tactics over the run screen.
-void openClassicTactics(BuildContext context, int year) =>
-    unawaited(context.push('${Routes.classicTactics}?year=$year'));
+void openClassicTactics(BuildContext context, int year) => unawaited(
+  context.push(
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(classicHostProvider).to(Routes.classicTactics, year),
+  ),
+);
 
 String _dateLabel(AppLocalizations l, DateTime d) {
   AppDate.westernDigits();
@@ -287,6 +298,7 @@ class _NextCard extends ConsumerWidget {
     final f = t.nextMatch;
     if (f == null) return const SizedBox.shrink();
     final edition = t.edition;
+    final host = ref.watch(classicHostProvider);
     final venue = ClassicFormat.venueOf(edition, f);
     final ground = classicGroundName(venue);
     final stage = f.isGroup
@@ -348,10 +360,15 @@ class _NextCard extends ConsumerWidget {
           const SizedBox(height: AppSpacing.sm),
           PrimaryButton(
             key: ClassicRunScreen.playKey,
-            label: l.classicPlayMatch,
-            icon: Icons.sports_soccer_rounded,
-            onPressed: () =>
-                context.go('${Routes.classicPreMatch}?year=${edition.year}'),
+            label: host.waitingFor ?? l.classicPlayMatch,
+            icon: host.waitingFor == null
+                ? Icons.sports_soccer_rounded
+                : Icons.hourglass_empty_rounded,
+            onPressed: host.waitingFor != null
+                ? null
+                : () => context.go(
+                    host.to(Routes.classicPreMatch, edition.year),
+                  ),
           ),
         ],
       ),
@@ -406,6 +423,7 @@ class _ResultCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final host = ref.watch(classicHostProvider);
     final won = t.run.status == ClassicRunStatus.champion;
     final name = classicNationName(l, world, t.me, edition: t.edition);
     final mine = [
@@ -467,31 +485,33 @@ class _ResultCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.classicMedalsEarned,
-            style: AppTypography.labelSmall.copyWith(
-              color: Theme.of(context).colorScheme.primary,
+          // A room's cup earns no medals: they are for playing alone.
+          if (!host.online) ...[
+            Text(
+              l.classicMedalsEarned,
+              style: AppTypography.labelSmall.copyWith(
+                color: Theme.of(context).colorScheme.primary,
+              ),
             ),
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              for (final m in EditionMedal.values)
-                Tooltip(
-                  message: editionMedalWords(l, m).name,
-                  child: ClassicMedalIcon(
-                    icon: editionMedalWords(l, m).icon,
-                    earned: medals[m]!.earned,
-                    size: 16,
+            const SizedBox(height: AppSpacing.xs),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                for (final m in EditionMedal.values)
+                  Tooltip(
+                    message: editionMedalWords(l, m).name,
+                    child: ClassicMedalIcon(
+                      icon: editionMedalWords(l, m).icon,
+                      earned: medals[m]!.earned,
+                      size: 16,
+                    ),
                   ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppSpacing.sm),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           OutlinedButton(
-            onPressed: () =>
-                context.go('${Routes.classicEdition}?year=${t.edition.year}'),
+            onPressed: () => context.go(host.exitOf(t.edition.year)),
             child: Text(l.matchContinue),
           ),
         ],

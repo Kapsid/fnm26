@@ -17,6 +17,7 @@ class GrowthEraData {
     required this.from,
     required this.seed,
     this.strongNations = const {},
+    this.climbFrom,
   });
 
   /// The first intake (aging) year drawn on the new rules. Every earlier
@@ -31,12 +32,19 @@ class GrowthEraData {
   /// plays as it always did. Not part of equality (it follows the save).
   final Set<int> strongNations;
 
-  @override
-  bool operator ==(Object other) =>
-      other is GrowthEraData && other.from == from && other.seed == seed;
+  /// The first intake year on the 1.3 climb rules ([GrowthEra.climbKind]);
+  /// null for a save not yet stamped with them.
+  final int? climbFrom;
 
   @override
-  int get hashCode => Object.hash(from, seed);
+  bool operator ==(Object other) =>
+      other is GrowthEraData &&
+      other.from == from &&
+      other.seed == seed &&
+      other.climbFrom == climbFrom;
+
+  @override
+  int get hashCode => Object.hash(from, seed, climbFrom);
 }
 
 /// The 1.2.1 minnow growth tuning (docs/superpowers/minnow-balance/report.md,
@@ -59,6 +67,54 @@ class GrowthEraData {
 abstract final class GrowthEra {
   /// The `draws_watched` kind; its cycle column holds [GrowthEraData.from].
   static const String kind = 'growth2';
+
+  /// The `draws_watched` kind of the 1.3 climb rules; its cycle column holds
+  /// [GrowthEraData.climbFrom]. Stamped like [kind]: 0 for a new career, the
+  /// first intake not yet drawn for an older save.
+  ///
+  /// What they are for (owner, 2026-12-31: a small nation run well should
+  /// climb a little every cycle and stand among the best after some 30 to 40
+  /// of them, never the same way twice). Before them only the nations below
+  /// [floorOverall] on day one compounded, so one that started a little
+  /// better stood still for ever. For intakes from [climbFrom] on:
+  /// * every nation outside the day-one top [strongRank] compounds, not only
+  ///   the weakest;
+  /// * the senior side's strength is read with more weight on its best 23
+  ///   ([coreStrength]);
+  /// * compounding stops at [climbCeiling];
+  /// * the intakes are the save's own ([intakeSalt]).
+  static const String climbKind = 'growth3';
+
+  /// The most the senior side's strength may carry an intake's anchor to:
+  /// a side fed by such intakes stands level with the world's best, not
+  /// above them.
+  static const double climbCeiling = 80;
+
+  /// Whether the intake of [intakeYear] is drawn on the 1.3 climb rules.
+  static bool climbsAt(int intakeYear) {
+    final from = current?.climbFrom;
+    return from != null && intakeYear >= from;
+  }
+
+  /// What the draw of the intake of [intakeYear] is salted with, so two saves
+  /// of one nation bring up different boys: the save's seed on the 1.3 rules,
+  /// else 0. Never the intakes from before the save opened (year 0 and
+  /// earlier), which the nation pick has already shown.
+  static int intakeSalt(int intakeYear) =>
+      intakeYear > 0 && climbsAt(intakeYear) ? current!.seed ^ 0x51ED270B : 0;
+
+  /// The senior side's strength on the 1.3 rules, from its players' overalls:
+  /// halfway between its best 23 and its best 30.
+  static double coreStrength(Iterable<int> overalls) {
+    final s = overalls.toList()..sort((a, b) => b.compareTo(a));
+    if (s.isEmpty) return 0;
+    double mean(int n) {
+      final t = s.take(n);
+      return t.reduce((a, b) => a + b) / t.length;
+    }
+
+    return (mean(23) + mean(30)) / 2;
+  }
 
   static const Symbol _key = #fnmGrowthEra;
 
@@ -132,11 +188,17 @@ abstract final class GrowthEra {
   /// top-30 overall when the intake's cycle opened), capped at
   /// [risePerCycle] per cycle since the upgrade ([cyclesIn], 1 for the
   /// upgrade's own cycle). Never below 1: nobody is made weaker.
+  ///
+  /// On the 1.3 rules ([climbKind]) [climbs] says the nation started outside
+  /// the top [strongRank], so it compounds whatever its [dayOne], and
+  /// [ceiling] is [climbCeiling].
   static double anchorScale(
     double dayOne, {
     int youthLevel = 0,
     double? current,
     int cyclesIn = 1,
+    bool climbs = false,
+    double ceiling = double.infinity,
   }) {
     if (dayOne <= 0) return 1;
     var anchor = dayOne;
@@ -144,14 +206,15 @@ abstract final class GrowthEra {
       anchor += liftShare * (floorOverall - dayOne);
       anchor *= 1 + perYouthLevel * youthLevel;
     }
-    // Compounding is for a nation that started weak only: a mid-table or
-    // strong side is never carried above today's intake (owner: "must not
-    // make strong nations stronger").
-    if (dayOne < floorOverall &&
+    // Compounding is for a nation that started weak (on the 1.3 rules,
+    // anywhere outside the top [strongRank]) only: a strong side is never
+    // carried above today's intake (owner: "must not make strong nations
+    // stronger").
+    if ((dayOne < floorOverall || climbs) &&
         current != null &&
         youthLevel >= compoundingLevel) {
       final cap = anchor + risePerCycle * math.max(1, cyclesIn);
-      anchor = math.max(anchor, math.min(current, cap));
+      anchor = math.max(anchor, math.min(math.min(current, ceiling), cap));
     }
     return anchor / dayOne;
   }
@@ -165,6 +228,7 @@ abstract final class GrowthEra {
   static const int _levelBase = 3000000;
   static const int _currentBase = 4000000;
   static const int _academyBase = 5000000;
+  static const int _coreBase = 6000000;
 
   /// The academy's own part (money and building) of [bonusKey], for the
   /// expected-intake line (see `PlayerLifecycle.expectedIntakePeak`).
@@ -178,6 +242,9 @@ abstract final class GrowthEra {
 
   /// The senior side's top-30 overall when the cycle opened.
   static int currentKey(int cycle) => _currentBase + cycle;
+
+  /// The senior side's [coreStrength] when the cycle opened.
+  static int coreKey(int cycle) => _coreBase + cycle;
 
   /// The talent bonus for an intake of [cycle] in [intakeYear]: the new
   /// rules' value from the era's first intake on, else the old one.
@@ -196,12 +263,26 @@ abstract final class GrowthEra {
   static String currentKind(int cycle, double top30) =>
       '$currentPrefix$cycle:${(top30 * 10).round()}';
 
-  /// The snapshots among [kinds], by cycle.
-  static Map<int, double> currentByCycle(Iterable<String> kinds) {
+  /// The `draws_watched` kind prefix of a cycle's [coreStrength] snapshot:
+  /// `growth3.core:<cycle>:<tenths>`.
+  static const String corePrefix = 'growth3.core:';
+
+  static String coreKind(int cycle, double core) =>
+      '$corePrefix$cycle:${(core * 10).round()}';
+
+  /// The top-30 snapshots among [kinds], by cycle.
+  static Map<int, double> currentByCycle(Iterable<String> kinds) =>
+      _snapshots(kinds, currentPrefix);
+
+  /// The [coreStrength] snapshots among [kinds], by cycle.
+  static Map<int, double> coreByCycle(Iterable<String> kinds) =>
+      _snapshots(kinds, corePrefix);
+
+  static Map<int, double> _snapshots(Iterable<String> kinds, String prefix) {
     final out = <int, double>{};
     for (final k in kinds) {
-      if (!k.startsWith(currentPrefix)) continue;
-      final parts = k.substring(currentPrefix.length).split(':');
+      if (!k.startsWith(prefix)) continue;
+      final parts = k.substring(prefix.length).split(':');
       if (parts.length != 2) continue;
       final c = int.tryParse(parts[0]);
       final t = int.tryParse(parts[1]);

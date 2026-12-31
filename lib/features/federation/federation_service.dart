@@ -86,14 +86,16 @@ class FederationService {
         : ContinentalCups.byConfederation[conf]?.name;
 
     // A calendar2 cycle pays for every Nations Cup promotion (a group won
-    // below the top league): Europe's two editions, every other ladder's
-    // one. Read off the cycle's own tables, so only while it is current.
+    // below the top league), in each edition the cycle has. Read off the cycle's own tables, so only while it is current.
     var ncPromotions = 0;
     if (conf != null &&
         cycle == career.cyclePointer &&
         NationsCups.forConfederation(conf)?.format == NationsCupFormat.ladder &&
         await isCalendar2(comp, careerId, cycle)) {
-      for (final edition in Calendar2.editionsOf(conf, calendar2: true)) {
+      for (final edition in Calendar2.editionsOf(
+        conf,
+        twice: await Calendar2.twiceIn(comp, careerId, cycle),
+      )) {
         final tables = await comp.tournamentGroupTables(
           careerId,
           CompetitionKind.nationsLeague,

@@ -243,6 +243,10 @@ enum FigureMotion {
   getUp,
   stretcher,
   protest,
+
+  /// A handball: turning from the ball, an arm caught well out from his
+  /// body.
+  handball,
   point,
   appeal,
   handsOnHead,
@@ -1730,6 +1734,33 @@ abstract final class FigurePoses {
           armR: limb(0.55, 1.3 + shake, 0.75, 0.2),
           du: 0.015 * math.sin(th * 2).abs(),
         );
+      case FigureMotion.handball:
+        return _seq([
+          (0, ready),
+          (
+            0.4,
+            FigureSkeleton(
+              hip: 0.44,
+              lean: -0.1,
+              roll: 0.1,
+              legL: limb(0.1, 0.22, 0.3),
+              legR: limb(-0.1, 0.22, 0.25),
+              armL: limb(0.45, 1.5, 0.1),
+              armR: limb(-0.2, 0.6, 0.5),
+            ),
+          ),
+          (
+            0.75,
+            FigureSkeleton(
+              hip: 0.45,
+              legL: limb(0.05, 0.18, 0.25),
+              legR: limb(-0.05, 0.18, 0.25),
+              armL: limb(0.3, 1.35, 0.2),
+              armR: limb(0, 0.5, 0.4),
+            ),
+          ),
+          (1, stand),
+        ], p);
       case FigureMotion.point:
         return FigureSkeleton(
           lean: 0,

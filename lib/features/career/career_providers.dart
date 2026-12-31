@@ -406,6 +406,13 @@ class CareerService {
     /// passes false. Its rollovers stamp it as every save's do.
     bool naCupQualifying = true,
 
+    /// Whether North America plays its Nations Cup every two years from its
+    /// first cycle (`Calendar2.northAmericaTwiceKind`; only with
+    /// [naCupQualifying] and all it needs). Defaults to true; a test whose
+    /// world was found on one cup a cycle passes false. Its rollovers stamp
+    /// it as every save's do.
+    bool naCupTwice = true,
+
     /// Whether Asia qualifies on the real five-round shape from its first
     /// cycle (`AfcQualifying.kind`; only with [calendar2]). Defaults to
     /// true; a test whose world was pinned on the shape before passes false.
@@ -438,6 +445,12 @@ class CareerService {
     /// first cycle as a save from before it does; its rollovers stamp the
     /// mark as every save's do.
     bool balance3 = true,
+
+    /// Whether its intakes follow the 1.3 climb rules from the start (see
+    /// `GrowthEra.climbKind`). Defaults to true. A test passes false to open
+    /// as a save from before them does; its next step or opening stamps the
+    /// mark for the intakes still to come, as every older save's.
+    bool growth3 = true,
 
     /// Whether its world includes the nations every career created from
     /// 1.0.9 on has (`DormantNations.forNewCareers`: Belarus). Defaults to
@@ -776,6 +789,11 @@ class CareerService {
     // first intake on (see GrowthEra). Not a career on a custom world: its
     // database's players are generated and grown exactly as before 1.2.1.
     if (pack == null) {
+      // And the 1.3 climb rules (see GrowthEra.climbKind), marked first: the
+      // era is read once, and must be read whole.
+      if (growth3) {
+        await comp.markDrawWatched(career.id, 0, GrowthEra.climbKind);
+      }
       await comp.markDrawWatched(career.id, 0, GrowthEra.kind);
     }
     // And its federation's buildings start where its football stands (new
@@ -825,6 +843,19 @@ class CareerService {
     // only moves by promotion/relegation.
     final tiers = NationsCup.seedTiers(nations, (n) => n.ranking);
     await repo.setNationsCupTiers(career.id, tiers);
+    // And North America's Nations Cup every two years, from the autumn the
+    // career opens (2026-27), read by the calendar built below.
+    if (calendar2 &&
+        continentalBiennial &&
+        naCupQualifying &&
+        naCupTwice &&
+        NaNationsCup.fits(nations)) {
+      await comp.markDrawWatched(
+        career.id,
+        0,
+        Calendar2.northAmericaTwiceKind,
+      );
+    }
     await buildCalendar(
       comp: _ref.read(competitionRepositoryProvider),
       world: nations,
@@ -1054,9 +1085,11 @@ class CareerService {
     //     World Cup — the real Nations League slot. Three confederations have
     //     one (see [NationsCups]), all scheduled together so the whole world's
     //     cups are played whichever nation the manager takes. A calendar2
-    //     cycle plays Europe's twice: edition 1 opens the cycle, and edition 2
+    //     cycle plays Europe's twice (and North America's, see
+    //     [Calendar2.twiceIn]): edition 1 opens the cycle, and edition 2
     //     (the old slot) is drawn once edition 1 is crowned (see
     //     [buildNationsCup]).
+    final twice = await Calendar2.twiceIn(comp, careerId, cycle);
     for (final confederation in NationsCups.confederations) {
       await buildNationsCup(
         comp: comp,
@@ -1069,7 +1102,7 @@ class CareerService {
           wcYear,
           confederation,
           Calendar2.firstEdition,
-          calendar2: cal2,
+          twice: twice,
         ),
         rankById: rankById,
         nationsCupTiers: nationsCupTiers,
@@ -1315,9 +1348,8 @@ class CareerService {
     required int Function(Nation) rankOf,
     required List<GeneratedGroup> out,
   }) async {
-    if (!members.any((n) => n.isAssociate)) return false;
+    if (!NaNationsCup.fits(members)) return false;
     final sizes = NaNationsCup.leagueSizes(members.length);
-    if (sizes.isEmpty || sizes.first != NationsCup.leagueSize) return false;
     // The region's ranking on the day of the draw.
     final asOf = await _drawDay(comp, careerId, leagueYear);
     final rows = await NaRanking.load(
@@ -1722,6 +1754,16 @@ class CareerService {
       return;
     }
     if (confederation != Confederation.northAmerica || edition != 0) return;
+    // A cycle that opens with a Nations Cup of its own fills this edition
+    // from it: its preliminary round is drawn once that cup's November ties
+    // are played (see `SeasonNaCup`).
+    if ((await Calendar2.twiceIn(
+      comp,
+      careerId,
+      cycle,
+    )).contains(Confederation.northAmerica)) {
+      return;
+    }
     // The previous Nations Cup played on the real 2026-27 shape (see
     // NaNationsCup): the places it decided, kept at the rollover, or (a new
     // save's first cycle, its world holding the region's associates) the

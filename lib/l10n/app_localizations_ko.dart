@@ -3378,8 +3378,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '이 저장 파일은 멈춘 그 자리에서 이어집니다. 모든 출전 기록, 기록, 라이벌 관계가 그대로 남습니다.';
 
   @override
-  String get paywallBenefitNoAds =>
-      '광고, 소액 결제, 구독 모두 없습니다. 한 번 결제로 업데이트도 포함됩니다.';
+  String get paywallBenefitNoAds => '광고와 구독 모두 없습니다. 한 번 결제로 업데이트도 포함됩니다.';
 
   @override
   String get paywallBenefitSaves =>
@@ -9178,24 +9177,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsFreeScopeBlurb =>
-      '완전한 대회 주기 한 번(예선, 대륙 선수권, 세계 선수권)을 저장 파일 두 개로, 전 세계 모든 국가와 함께 제한 없이 즐길 수 있습니다. 끝없는 대회 주기와 무제한 저장은 단 한 번의 결제로, 업데이트도 포함됩니다.';
+      '완전한 대회 주기 한 번(예선, 대륙 선수권, 세계 선수권)을 저장 파일 두 개로, 전 세계 모든 국가와 함께 제한 없이 즐길 수 있습니다. 끝없는 대회 주기와 무제한 저장은 단 한 번의 결제로, 업데이트도 포함됩니다. 같은 결제로 모든 캠페인, 모든 클래식 컵, 멀티플레이도 열립니다.';
 
   @override
   String get settingsUnlockedTitle => '잠금 해제됨';
 
   @override
-  String get settingsUnlockedBlurb => '끝없는 대회 주기, 무제한 저장, 업데이트 포함. 감사합니다.';
+  String get settingsUnlockedBlurb =>
+      '끝없는 대회 주기, 무제한 저장, 모든 캠페인, 모든 클래식 컵, 멀티플레이, 업데이트 포함. 감사합니다.';
 
   @override
   String get settingsFromDeveloperTitle => '개발자의 말';
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고나 소액 결제는 절대 없을 것입니다. 게임이 즐거우셨다면 정식 버전 구매를 고려해 주세요. 그것이 업데이트를 이어가는 힘입니다.';
+      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고는 절대 없을 것입니다. 게임이 즐거우셨다면 정식 버전 구매를 고려해 주세요. 그것이 업데이트를 이어가는 힘입니다.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고나 소액 결제는 절대 없을 것입니다. 정식 버전을 구매해 주셔서 감사합니다. 그것이 업데이트를 이어가는 힘입니다.';
+      'Football Nations Manager는 한 사람이 만들며 오랫동안 지원될 예정입니다. 광고는 절대 없을 것입니다. 정식 버전을 구매해 주셔서 감사합니다. 그것이 업데이트를 이어가는 힘입니다.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
@@ -16727,6 +16727,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchCalloutRedCard => '레드카드';
 
   @override
+  String get pitchCalloutHandball => '핸드볼';
+
+  @override
   String get pitchVarCheckingGoal => '골 판독 중';
 
   @override
@@ -19334,6 +19337,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get paywallBenefitCareer =>
       '무료 주기 이후의 모든 커리어 주기를, 감독을 계속하고 싶은 만큼 즐길 수 있습니다.';
+
+  @override
+  String get paywallBenefitMultiplayer =>
+      '멀티플레이: 한 방에 최대 4명의 감독이 차례대로 진행하며, 동시에 5개 방까지 참여할 수 있습니다. 방에 있는 모두에게 무제한이 필요합니다.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -24278,6 +24285,779 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rankingBiggestFall => '최대 하락';
+
+  @override
+  String get monthlyTitle => '이달의 도전';
+
+  @override
+  String get monthlyListTitle => '월간 도전';
+
+  @override
+  String monthlyDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days일 남음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get monthlyOver => '이달 종료';
+
+  @override
+  String get monthlyDoubleCrown => '더블 크라운';
+
+  @override
+  String get monthlyDoubleCrownBrief => '대륙 선수권과 세계 선수권을 최대한 빨리 우승하세요.';
+
+  @override
+  String monthlyLongHaulBrief(int cycles) {
+    return '$cycles개 대회 주기 내내 지휘봉을 지키세요. 승리와 선수권 성적이 점수가 됩니다.';
+  }
+
+  @override
+  String monthlyWonIn(String year) {
+    return '$year년 우승';
+  }
+
+  @override
+  String monthlyNextIn(String year) {
+    return '다음은 $year년';
+  }
+
+  @override
+  String get monthlySpeedPoints => '속도 점수';
+
+  @override
+  String monthlyCycle(String cycle) {
+    return '대회 주기 $cycle';
+  }
+
+  @override
+  String monthlyHaulPoints(int points) {
+    return '1승은 $points점입니다. 선수권에 진출해 높이 올라갈수록 점수가 더해집니다.';
+  }
+
+  @override
+  String get monthlyOffline => '오프라인에서도 플레이 가능';
+
+  @override
+  String get monthlyStart => '도전 시작';
+
+  @override
+  String get monthlyContinue => '도전 계속하기';
+
+  @override
+  String get monthlyPlayed => '나의 도전';
+
+  @override
+  String get monthlyPlayedEmpty => '플레이한 도전은 이곳에 계속 남습니다.';
+
+  @override
+  String get monthlyFinal => '이 도전은 끝났고 결과가 확정되었습니다.';
+
+  @override
+  String monthlyPoints(int points) {
+    String _temp0 = intl.Intl.pluralLogic(
+      points,
+      locale: localeName,
+      other: '$points점',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get multiplayerTitle => '멀티플레이';
+
+  @override
+  String get multiplayerEveryone => '방에 있는 모든 플레이어에게 무제한이 필요합니다.';
+
+  @override
+  String get multiplayerPlayers => '한 방에 최대 4명';
+
+  @override
+  String get multiplayerPlayersNote => '차례대로 진행하고 맞대결은 실시간으로';
+
+  @override
+  String get multiplayerRooms => '동시에 최대 5개 방';
+
+  @override
+  String get multiplayerRoomsNote => '방마다 별도의 차례 제한 시간';
+
+  @override
+  String get multiplayerRecords => '상대 전적';
+
+  @override
+  String get multiplayerRecordsNote => '각 플레이어와의 승, 무, 패';
+
+  @override
+  String get multiplayerNotNow => '나중에';
+
+  @override
+  String get multiplayerUnavailable => '지금은 멀티플레이를 이용할 수 없습니다';
+
+  @override
+  String get multiplayerUnavailableNote => '방이 아직 열리지 않았습니다.';
+
+  @override
+  String get multiplayerRestWorks => '게임의 다른 기능은 평소처럼 작동합니다.';
+
+  @override
+  String get multiplayerPlaySolo => '혼자 플레이';
+
+  @override
+  String get onlineOffline => '오프라인 상태입니다';
+
+  @override
+  String get onlineOfflineNote => '인터넷 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get onlineMaintenanceNote => '서버 점검 중입니다. 나중에 다시 시도하세요.';
+
+  @override
+  String get onlineUpdate => '게임을 업데이트하세요';
+
+  @override
+  String get onlineUpdateNote => '온라인 플레이에는 최신 버전이 필요합니다.';
+
+  @override
+  String get onlineErrorNote => '문제가 발생했습니다. 다시 시도하세요.';
+
+  @override
+  String get onlineNickname => '닉네임';
+
+  @override
+  String get onlineNicknameHint => '3~16자';
+
+  @override
+  String get onlineNicknameCharacters =>
+      '문자, 숫자, 공백, 마침표, 하이픈, 밑줄을 사용할 수 있습니다.';
+
+  @override
+  String get onlineNicknameRefused => '사용할 수 없는 이름입니다.';
+
+  @override
+  String get onlineNicknameTaken => '이미 사용 중인 닉네임입니다.';
+
+  @override
+  String get onlineNicknameFree => '사용할 수 있는 닉네임입니다.';
+
+  @override
+  String get onlineFlag => '국기';
+
+  @override
+  String get onlineFlagPick => '국기 선택';
+
+  @override
+  String get onlineFlagNote => '국기는 맡을 수 있는 팀에 영향을 주지 않습니다.';
+
+  @override
+  String get onlineProfileCreate => '프로필 만들기';
+
+  @override
+  String get onlineProfileEdit => '프로필 편집';
+
+  @override
+  String get onlineProfileSave => '프로필 저장';
+
+  @override
+  String get onlineProfileNoPassword => '이메일과 비밀번호가 없습니다. 프로필은 이 기기에 저장됩니다.';
+
+  @override
+  String get onlineProfileWhy => '다른 플레이어는 닉네임과 국기로 나를 알아봅니다. 온라인 플레이에 필요합니다.';
+
+  @override
+  String get onlineProfilePreview => '다른 사람에게 이렇게 보입니다';
+
+  @override
+  String get onlineProfileMine => '내 프로필';
+
+  @override
+  String get onlineProfileOther => '플레이어 프로필';
+
+  @override
+  String get onlineProfileDelete => '프로필 삭제';
+
+  @override
+  String get onlineProfileDeleteNote => '서버에서 모두 삭제합니다';
+
+  @override
+  String get onlineProfileDeleteBody =>
+      '닉네임, 결과, 전적이 영구 삭제되고 모든 방에서 나가게 됩니다. 이 기기의 커리어는 그대로 남습니다.';
+
+  @override
+  String get onlineDeletedPlayer => '삭제된 플레이어';
+
+  @override
+  String onlineSince(String date) {
+    return '시작: $date';
+  }
+
+  @override
+  String onlineOpponents(int count) {
+    return '상대: $count';
+  }
+
+  @override
+  String onlineBestRank(int rank) {
+    return '최고 순위: $rank';
+  }
+
+  @override
+  String get onlineDefeats => '패배';
+
+  @override
+  String get onlineAgainstYou => '나와의 전적';
+
+  @override
+  String get onlineRecordsEmpty => '아직 다른 플레이어와 경기하지 않았습니다.';
+
+  @override
+  String get onlineBlock => '차단';
+
+  @override
+  String get onlineUnblock => '차단 해제';
+
+  @override
+  String get onlineBlocked => '차단한 플레이어';
+
+  @override
+  String get onlineBlockedNote => '나를 초대할 수 없습니다';
+
+  @override
+  String get onlineBlockedEmpty => '차단한 사람이 없습니다.';
+
+  @override
+  String get onlineReport => '신고';
+
+  @override
+  String get onlineReported => '감사합니다. 확인하겠습니다.';
+
+  @override
+  String get onlineReportNickname => '불쾌한 닉네임';
+
+  @override
+  String get onlineReportDatabase => '불쾌한 데이터베이스';
+
+  @override
+  String get onlineReportBehaviour => '부정 플레이';
+
+  @override
+  String get onlineBoard => '순위표';
+
+  @override
+  String get onlineBoardMates => '내 상대';
+
+  @override
+  String get onlineBoardEmpty => '아직 결과가 없습니다.';
+
+  @override
+  String get onlineBoardTies => '점수가 같으면 경기 수가 적은 쪽, 그다음 먼저 나온 결과가 앞섭니다.';
+
+  @override
+  String onlineBoardPlayers(int count) {
+    return '플레이어: $count';
+  }
+
+  @override
+  String onlineHoursShort(int hours) {
+    return '$hours시간';
+  }
+
+  @override
+  String onlineMinutesShort(int minutes) {
+    return '$minutes분';
+  }
+
+  @override
+  String get onlineClassicCup => '클래식 컵';
+
+  @override
+  String get onlineRooms => '방';
+
+  @override
+  String get onlineRoomsEmpty => '참가 중인 다른 방이 없습니다.';
+
+  @override
+  String get onlineRoomsFull => '이미 방 5개에 참가 중입니다.';
+
+  @override
+  String get onlineRoomNew => '새 방';
+
+  @override
+  String get onlineRoomCreate => '방 만들기';
+
+  @override
+  String get onlineRoomCode => '방 코드';
+
+  @override
+  String get onlineRoomOver => '종료';
+
+  @override
+  String get onlineEnterCode => '코드 입력';
+
+  @override
+  String get onlineJoin => '참가';
+
+  @override
+  String onlineShareCode(String code) {
+    return 'FNM에서 내 방에 들어오세요. 코드: $code';
+  }
+
+  @override
+  String get onlineNoRoom => '이 코드의 방이 없습니다.';
+
+  @override
+  String get onlineRoomFull => '방이 가득 찼습니다.';
+
+  @override
+  String get onlineAlreadyStarted => '이미 시작된 방입니다.';
+
+  @override
+  String get onlineRoomOlder => '이 방은 다른 버전의 게임을 사용합니다.';
+
+  @override
+  String get onlineTeamTaken => '다른 플레이어가 선택한 팀입니다.';
+
+  @override
+  String get onlineNoPlayer => '이 닉네임의 플레이어가 없습니다.';
+
+  @override
+  String get onlineAlreadyIn => '이미 방에 있는 플레이어입니다.';
+
+  @override
+  String get onlineNoInvite => '더 이상 유효하지 않은 초대입니다.';
+
+  @override
+  String get onlineYourTurn => '내 차례';
+
+  @override
+  String onlinePlaying(String player) {
+    return '$player 차례';
+  }
+
+  @override
+  String get onlineSending => '결과 전송 중';
+
+  @override
+  String onlinePlayersOf(int count, int size) {
+    return '$size명 중 $count명';
+  }
+
+  @override
+  String get onlineTeams => '팀';
+
+  @override
+  String get onlineTeamsOwn => '직접 선택';
+
+  @override
+  String get onlineTeamsRandom => '무작위';
+
+  @override
+  String get onlineTurnLimit => '차례 제한 시간';
+
+  @override
+  String get onlineNoLimit => '없음';
+
+  @override
+  String get onlineExpiry => '시간이 끝나면';
+
+  @override
+  String get onlineExpiryAssistant => '코치가 플레이';
+
+  @override
+  String get onlineExpiryForfeit => '0-3 패배';
+
+  @override
+  String get onlineDatabase => '데이터베이스';
+
+  @override
+  String get onlineHost => '방장';
+
+  @override
+  String get onlinePickTeam => '팀 선택';
+
+  @override
+  String get onlineChoosing => '팀 선택 중';
+
+  @override
+  String get onlineInvite => '초대';
+
+  @override
+  String get onlineInvitePlayer => '플레이어 초대';
+
+  @override
+  String get onlineInvited => '초대를 보냈습니다.';
+
+  @override
+  String get onlineDrawTeams => '모두에게 무작위 팀';
+
+  @override
+  String get onlineRedraw => '다시 추첨';
+
+  @override
+  String get onlineTeamsBack => '각자 선택하기';
+
+  @override
+  String get onlineReady => '준비 완료';
+
+  @override
+  String get onlineNotReady => '아직 준비 중';
+
+  @override
+  String get onlineStart => '컵 시작';
+
+  @override
+  String get onlineStartWhenReady => '모두 준비되면 시작할 수 있습니다.';
+
+  @override
+  String get onlineEveryoneReady => '모두 준비되었습니다.';
+
+  @override
+  String get onlineHostStarts => '모두 준비되었습니다. 방장을 기다리는 중입니다.';
+
+  @override
+  String get onlineLeave => '방 나가기';
+
+  @override
+  String get onlineLeaveBody => '팀은 코치가 맡습니다. 다시 돌아올 수 없습니다.';
+
+  @override
+  String get onlineManagers => '감독';
+
+  @override
+  String get onlineOut => '탈락';
+
+  @override
+  String get onlineLastMatches => '최근 경기';
+
+  @override
+  String get onlineByAssistant => '코치가 플레이';
+
+  @override
+  String get onlineByForfeit => '시간 초과';
+
+  @override
+  String get onlineInvites => '초대';
+
+  @override
+  String onlineInvitesCount(int count) {
+    return '초대: $count';
+  }
+
+  @override
+  String get onlineInvitesEmpty => '초대가 없습니다.';
+
+  @override
+  String get onlineInvitesWaiting => '답변 대기';
+
+  @override
+  String get onlineInvitesSent => '보낸 초대';
+
+  @override
+  String get onlineInvitation => '초대';
+
+  @override
+  String onlineInvitedBy(String player) {
+    return '$player님의 초대';
+  }
+
+  @override
+  String onlineValidFor(String time) {
+    return '$time 동안 유효';
+  }
+
+  @override
+  String onlineNoAnswer(String player) {
+    return '$player님이 아직 답하지 않았습니다';
+  }
+
+  @override
+  String get onlineAcceptInvite => '방에 들어가기';
+
+  @override
+  String get onlineWhoPlays => '참가자';
+
+  @override
+  String get livePlay => '실시간 대결';
+
+  @override
+  String liveOffer(String player) {
+    return '다음 경기 상대는 $player입니다. 함께 실시간으로 할 수 있습니다.';
+  }
+
+  @override
+  String liveRivalWaits(String player) {
+    return '$player 님이 실시간 경기를 기다립니다';
+  }
+
+  @override
+  String get liveUnderWay => '실시간 경기 진행 중';
+
+  @override
+  String get liveBack => '돌아가기';
+
+  @override
+  String liveWaiting(String player) {
+    return '$player 기다리는 중';
+  }
+
+  @override
+  String get liveWaitNote => '두 사람이 모두 들어오면 경기가 시작됩니다.';
+
+  @override
+  String get liveGone => '이 경기는 이미 결정되었습니다.';
+
+  @override
+  String get liveReconnecting => '경기에 연결 중';
+
+  @override
+  String get liveLeave => '경기 나가기';
+
+  @override
+  String liveRivalAway(String player) {
+    return '$player 님의 연결이 끊겼습니다. 잠시 후 경기는 계속됩니다.';
+  }
+
+  @override
+  String get livePauseMine => '내 일시정지';
+
+  @override
+  String livePauseRival(String player) {
+    return '$player 일시정지 중';
+  }
+
+  @override
+  String get livePauseNote => '지금 나도 선발과 전술을 바꿀 수 있습니다. 일시정지는 줄지 않습니다.';
+
+  @override
+  String get livePauses => '남은 내 일시정지';
+
+  @override
+  String livePausesLeft(int count) {
+    return '남은 일시정지: $count';
+  }
+
+  @override
+  String get livePausesRule => '실시간 경기 일시정지';
+
+  @override
+  String get liveKnock => '부상 또는 레드카드';
+
+  @override
+  String get liveGoesOn => '이후 경기는 자동으로 계속됩니다';
+
+  @override
+  String get liveNameTakers => '승부차기 키커 선택';
+
+  @override
+  String get liveDone => '완료, 계속하기';
+
+  @override
+  String get studioTabPress => '언론';
+
+  @override
+  String get supporterBadgeSpokesperson => '대변인';
+
+  @override
+  String get studioTicketSeatPress => '맨 앞줄';
+
+  @override
+  String get studioTicketPerksPress => '기자회견장 11곳 · 계절에 맞는 회견장 · 크리스마스와 핼러윈';
+
+  @override
+  String get studioPressBlurb =>
+      '이곳에서 언론을 만납니다. 회견장을 고르거나 계절에 맡기세요. 감독 팩이 있으면 직접 테이블에 앉습니다.';
+
+  @override
+  String get studioPressClassic => '클래식 단상';
+
+  @override
+  String get studioPressBySeason => '계절에 맞게';
+
+  @override
+  String get studioPressBySeasonNote =>
+      '회견장은 오늘 날짜를 따릅니다: 봄, 여름, 가을, 겨울, 핼러윈, 크리스마스, 새해.';
+
+  @override
+  String get studioPressRooms => '회견장';
+
+  @override
+  String get studioPressSeasons => '계절';
+
+  @override
+  String get studioPressOccasions => '기념일';
+
+  @override
+  String get studioPressWall => '프레스 월';
+
+  @override
+  String get studioPressPitchside => '경기장 옆';
+
+  @override
+  String get studioPressHall => '협회 홀';
+
+  @override
+  String get studioPressTvStudio => 'TV 스튜디오';
+
+  @override
+  String get studioPressSpring => '봄';
+
+  @override
+  String get studioPressSummer => '여름';
+
+  @override
+  String get studioPressAutumn => '가을';
+
+  @override
+  String get studioPressWinter => '겨울';
+
+  @override
+  String get studioPressHalloween => '핼러윈';
+
+  @override
+  String get studioPressChristmas => '크리스마스';
+
+  @override
+  String get studioPressNewYear => '새해';
+
+  @override
+  String get campaignCentenaryTitle => '백 년';
+
+  @override
+  String get campaignCentenaryTwist => '첫 세계 선수권으로부터 백 년 뒤의 우루과이, 한 번의 대회 주기';
+
+  @override
+  String get campaignCentenaryIntro =>
+      '1930년 우루과이는 첫 세계 선수권을 개최하고 우승했다. 백 년 뒤 개최국은 스페인, 포르투갈, 모로코이며, 아무도 우루과이에 자리를 그냥 내주지 않는다. 예선을 통과해야 한다. 해낸다면 본선 첫 경기는 안방 몬테비데오에서 열린다. 300만 명의 사람들, 자랑스러운 옛이야기, 그리고 다음 장을 쓸 단 한 번의 여름.';
+
+  @override
+  String get campaignCentenaryGoal => '백 주년 세계 선수권 8강 진출';
+
+  @override
+  String get campaignStars1Centenary => '8강 진출';
+
+  @override
+  String get campaignStars2Centenary => '결승 진출';
+
+  @override
+  String get campaignStars3Centenary => '세계 선수권 우승';
+
+  @override
+  String get campaignVerdictCentenaryWon =>
+      '몬테비데오에서는 이 이야기를 1930년과 나란히 들려줄 것이다. 새로운 장을 기다린 백 년은 길었다.';
+
+  @override
+  String get campaignVerdictCentenaryLost =>
+      '백 주년은 잔치 없이 지나갔다. 몬테비데오에서는 여전히 1930년을 이야기한다.';
+
+  @override
+  String get campaignMonacoTitle => '공국의 별들';
+
+  @override
+  String get campaignMonacoTwist =>
+      '모나코가 지역 클럽의 스타 여섯 명과 함께 유럽에서 안도라의 자리를 대신한다, 5번의 대회 주기 동안';
+
+  @override
+  String get campaignMonacoIntro =>
+      '알프스와 바다 사이 2제곱킬로미터, 이름난 항구와 큰 클럽이 있지만 유럽 축구에 자리는 없었다. 이제 모나코가 안도라의 자리를 이어받아 100위에서 시작한다. 클럽은 제 몫을 했다. 스타 여섯 명이 모나코 여권을 받고 붉은색과 흰색 유니폼을 입는다. 나머지는 룩셈부르크 수준의 지역 선수들이다. 스타 몇 명이 있는 평범한 팀이며, 스타도 영원히 젊지는 않다. 다섯 주기 안에 유럽 선수권에, 이어 세계 선수권에 나가고 그중 하나를 우승하라.';
+
+  @override
+  String get campaignMonacoGoal => '유럽 선수권 본선 진출';
+
+  @override
+  String get campaignStars1Monaco => '유럽 선수권 본선 진출';
+
+  @override
+  String get campaignStars2Monaco => '세계 선수권 본선 진출';
+
+  @override
+  String get campaignStars3Monaco => '유럽 선수권 또는 세계 선수권 우승';
+
+  @override
+  String get campaignVerdictMonacoWon =>
+      '항구의 요트들이 밤새 경적을 울렸다. 식탁의 가장 작은 손님이 저녁까지 남았다.';
+
+  @override
+  String get campaignVerdictMonacoLost =>
+      '스타들은 클럽으로 돌아갔고 항구는 조용하다. 바위산은 여전히 그 자리에서 다음 사람을 기다린다.';
+
+  @override
+  String get campaignHomeOnlyTitle => '국내파만';
+
+  @override
+  String get campaignHomeOnlyTwist => '브라질, 브라질 리그 선수들만으로, 2번의 대회 주기 동안';
+
+  @override
+  String get campaignHomeOnlyIntro =>
+      '협회는 공항에서 모이는 대표팀에 질렸다. 오늘부터 브라질에서 뛰는 선수만 노란 유니폼을 입을 수 있다. 유럽의 유명 선수들은 돌아오지 않는 한 제외되고, 그 자리에는 세계가 들어 본 적 없는 이들이 선다. 이적도 지켜봐야 한다. 해외 클럽과 계약한 선수는 명단에서 빠진다. 국내 리그만으로 충분하다는 것을 보여 줄 두 번의 주기.';
+
+  @override
+  String get campaignHomeOnlyGoal => '세계 선수권 4강 진출';
+
+  @override
+  String get campaignStars1HomeOnly => '세계 선수권 4강 진출';
+
+  @override
+  String get campaignStars2HomeOnly => '세계 선수권 우승';
+
+  @override
+  String get campaignStars3HomeOnly => '그리고 남미컵 우승';
+
+  @override
+  String get campaignVerdictHomeOnlyWon => '이제 아무도 유럽파를 찾지 않는다. 국내 리그로 충분했다.';
+
+  @override
+  String get campaignVerdictHomeOnlyLost =>
+      '협회는 조용히 규칙을 없앴고, 유럽에서는 다시 전화벨이 울린다.';
+
+  @override
+  String get campaignRuleHomeLeague =>
+      '규칙: 직접 뽑든 누가 대신 뽑든 자국 클럽 소속 선수만 선발할 수 있다. 해외 클럽과 계약하면 제외되고, 돌아오면 다시 뽑힐 수 있다.';
+
+  @override
+  String get callUpsHomeLeague =>
+      '국내 리그만: 해외 클럽 선수는 소집할 수 없다. 돌아오면 다시 소집할 수 있다.';
+
+  @override
+  String get onlineBackupTitle => '백업 코드';
+
+  @override
+  String get onlineBackupNote => '프로필을 새 휴대폰으로 옮깁니다';
+
+  @override
+  String get onlineBackupWhy =>
+      '이 코드를 적어 두세요. 휴대폰을 잃어버려도 닉네임, 방, 전적을 되찾을 수 있습니다.';
+
+  @override
+  String get onlineBackupSecret =>
+      '아무에게도 보여 주지 마세요. 코드를 가진 사람은 프로필을 가져갈 수 있습니다.';
+
+  @override
+  String get onlineBackupCopy => '코드 복사';
+
+  @override
+  String get onlineBackupCopied => '코드를 복사했습니다';
+
+  @override
+  String get onlineBackupNew => '새 코드 만들기';
+
+  @override
+  String get onlineBackupNewBody => '이전 코드는 더 이상 작동하지 않습니다.';
+
+  @override
+  String get onlineBackupHave => '이미 프로필이 있어요';
+
+  @override
+  String get onlineBackupRestore => '프로필 복원';
+
+  @override
+  String get onlineBackupRestoreWhy =>
+      '이전 휴대폰의 백업 코드를 입력하세요. 이후 프로필은 이 휴대폰에서만 작동합니다.';
+
+  @override
+  String get onlineBackupWrong => '사용할 수 없는 코드입니다. 확인하고 다시 시도하세요.';
 
   @override
   String get settingsFullscreenTitle => '전체 화면';

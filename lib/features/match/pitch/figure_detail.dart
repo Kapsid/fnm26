@@ -452,7 +452,7 @@ class _DetailedFigure {
 
   /// A beard on one man in four or so, always the same ones.
   bool get _beard =>
-      look.style != HairStyle.long &&
+      look.style != FigureHair.long &&
       (look.skin.toARGB32() ~/ 7 +
                   look.hair.toARGB32() ~/ 3 +
                   look.boots.toARGB32() ~/ 5 +
@@ -468,7 +468,7 @@ class _DetailedFigure {
     final ca = math.cos(a), sa = math.sin(a);
     final r = h * 0.074;
     final skin = look.skin, hair = look.hair;
-    final cropped = look.style == HairStyle.buzz;
+    final cropped = look.style == FigureHair.buzz;
     final hairC = cropped ? Color.lerp(skin, hair, 0.74)! : hair;
     // A point on the head, [t] round from his nose and [u] up.
     Offset on(double t, double u, [double k = 1]) => Offset(
@@ -484,7 +484,7 @@ class _DetailedFigure {
       height: r * 2.36,
     );
 
-    if (look.style == HairStyle.long) {
+    if (look.style == FigureHair.long) {
       // Down to the collar behind him.
       final c = at.translate(-ca * r * 0.4, r * 0.45);
       final fall = RRect.fromRectAndRadius(
@@ -571,7 +571,7 @@ class _DetailedFigure {
       );
     }
     // The hair over the crown, low on his neck from behind.
-    if (look.style != HairStyle.shaved) {
+    if (look.style != FigureHair.shaved) {
       final behind = math.max(0, -sa);
       final c = at.translate(
         -ca * r * 0.44,
@@ -616,7 +616,7 @@ class _DetailedFigure {
       );
     }
     switch (look.style) {
-      case HairStyle.curly:
+      case FigureHair.curly:
         _fill.color = hair;
         for (var i = -3; i < 4; i++) {
           canvas.drawCircle(
@@ -628,7 +628,7 @@ class _DetailedFigure {
             _fill,
           );
         }
-      case HairStyle.crop:
+      case FigureHair.crop:
         // Pushed up at the front.
         _limb(
           at.translate(-ca * r * 0.5 - r * 0.25, -r * 1.06),
@@ -637,14 +637,14 @@ class _DetailedFigure {
           r * 0.34,
           hair,
         );
-      case HairStyle.bun:
+      case FigureHair.bun:
         final c = at.translate(-ca * r * 0.7, -r * 1.12);
         canvas
           ..drawCircle(c, r * 0.44, _fill..color = _ink)
           ..drawCircle(c, r * 0.36, _fill..color = hair);
-      case HairStyle.long:
-      case HairStyle.shaved:
-      case HairStyle.buzz:
+      case FigureHair.long:
+      case FigureHair.shaved:
+      case FigureHair.buzz:
         break;
     }
     // The light along the crown.

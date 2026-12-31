@@ -8,6 +8,8 @@ part of '../moment_staging.dart';
 /// ball, the fouler closing in and bringing him down, play stopped, the card
 /// if there is one. The ball is left on the spot when its free kick (or the
 /// penalty) is staged next; otherwise the fouled side takes it quickly.
+/// A handball is staged the same up to the whistle: then the ball is knocked
+/// up into the arm of the man closing in, and drops off it.
 class _FoulPlan extends _Plan {
   _FoulPlan(StagingContext c, this.m) : super(c, m.teamNationId) {
     final idx = m.cardEventIndex;
@@ -59,6 +61,7 @@ class _FoulPlan extends _Plan {
           e.t > start + 0.6 * len;
       if (loose || back) {
         fouled = true;
+        dropped = true;
         foulAt = e.t;
         cue(e.t, PitchCueKind.foul, m.foulerId);
         _card(e.t);
@@ -75,6 +78,9 @@ class _FoulPlan extends _Plan {
   late final double foulLatest;
   bool fouled = false;
   bool lateCut = false;
+
+  /// A handball's ball has come down off his arm.
+  bool dropped = false;
   double foulAt = 0;
   double? gotAt;
   bool restarted = false;
@@ -111,6 +117,9 @@ class _FoulPlan extends _Plan {
           foulAt = t;
           cue(t, PitchCueKind.foul, m.foulerId);
           _card(t);
+          if (m.handball) {
+            return _ontoArm(t, now, xq, by: car == null ? m.fouledId : null);
+          }
           final ahead = now.ball + (goal - now.ball).unit * 1.4;
           return KickAction(
             to: ahead,
@@ -146,6 +155,7 @@ class _FoulPlan extends _Plan {
         foulAt = t;
         cue(t, PitchCueKind.foul, m.foulerId);
         _card(t);
+        if (m.handball) return _ontoArm(t, now, xp);
         // The ball runs loose a yard or two.
         final ahead = now.ball + (now.ball - fp).unit * 1.4;
         final rest = leaveBall
@@ -159,9 +169,26 @@ class _FoulPlan extends _Plan {
       return null;
     }
     if (now.flight != null) return null;
+    if (m.handball && !dropped) {
+      // Down off his arm, a yard to the side.
+      dropped = true;
+      final xp = now.players[m.foulerId] ?? now.ball;
+      final out = (now.ball - xp).unit;
+      final turn = m.foulerId.isEven ? 1.0 : -1.0;
+      final to = now.ball + Offset2(-out.y * turn, out.x * turn) * 0.9;
+      return KickAction(
+        to: Offset2(
+          to.x.clamp(1.0, PitchDims.length - 1),
+          to.y.clamp(1.0, PitchDims.width - 1),
+        ),
+        arriveAt: t + 0.25,
+        fromHeight: _armHeight,
+      );
+    }
     if (leaveBall) {
-      // Set down where the free kick is taken from.
-      if (car == null && t >= foulAt + 0.4) {
+      // Set down where the free kick is taken from. A handball's is seen
+      // to drop and lie first.
+      if (car == null && t >= foulAt + (m.handball ? 0.6 : 0.4)) {
         final target = _setSpot(now);
         if (now.ball.distanceTo(target) > 1e-6) {
           return place(t, now, target, speed: 6);
@@ -185,7 +212,21 @@ class _FoulPlan extends _Plan {
   bool settled(double t, ScriptState now) =>
       fouled &&
       now.flight == null &&
+      (!m.handball || dropped) &&
       (leaveBall || now.carrierId != null || restarted);
+
+  /// How high a handball strikes the arm, metres.
+  static const double _armHeight = 1.1;
+
+  /// The ball knocked up from the attacker's feet into the arm of the man
+  /// at [xp].
+  KickAction _ontoArm(double t, ScriptState now, Offset2 xp, {int? by}) =>
+      KickAction(
+        to: xp + (now.ball - xp).unit * 0.35,
+        byPlayerId: by,
+        arriveAt: t + 0.18,
+        toHeight: _armHeight,
+      );
 
   /// Whether the two men and the ball cannot meet in the time it has.
   bool _needCut(ScriptState now) {
