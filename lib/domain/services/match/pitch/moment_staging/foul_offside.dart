@@ -186,8 +186,9 @@ class _FoulPlan extends _Plan {
       );
     }
     if (leaveBall) {
-      // Set down where the free kick is taken from.
-      if (car == null && t >= foulAt + 0.4) {
+      // Set down where the free kick is taken from. A handball's is seen
+      // to drop and lie first.
+      if (car == null && t >= foulAt + (m.handball ? 0.6 : 0.4)) {
         final target = _setSpot(now);
         if (now.ball.distanceTo(target) > 1e-6) {
           return place(t, now, target, speed: 6);
