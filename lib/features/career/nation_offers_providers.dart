@@ -232,23 +232,13 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
   );
   final sacked = perf < sackBar && !nationalHero && !shielded;
 
-  // How the offer band shifts from the current job: strong cycles unlock
-  // stronger nations, weak ones only weaker.
-  final double factor;
-  if (perf >= 55) {
-    factor = 1 - (perf - 55) / 45 * 0.45; // up to 45% stronger
-  } else {
-    factor = 1 + (55 - perf) / 55 * 2.2; // up to ~3.2x weaker
-  }
-  // Reputation cushions the band: an iconic manager still draws strong offers
-  // after a lean cycle; an unproven one is marked tougher (±20% at the ends).
-  final repFactor = 1 - (rep - 50) / 50 * 0.20;
-  // Beating the brief pulls the whole band upward, on top of what satisfaction
-  // already did — 12% stronger per round beyond it, up to a little over a third.
-  final overFactor = 1 - (beatenBy.clamp(0, 3) * 0.12);
-  final center = (currentPos * factor * repFactor * overFactor).round().clamp(
-    1,
-    total,
+  // The place in the world the offers gather round (see [offerCentre]).
+  final center = offerCentre(
+    currentPos: currentPos,
+    performance: perf,
+    reputation: rep,
+    beatenBy: beatenBy,
+    total: total,
   );
 
   final rng = SeededRng(career.rngSeed ^ (career.cyclePointer * 0x77) ^ 0xB0A5);
