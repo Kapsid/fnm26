@@ -9598,11 +9598,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager tworzy jedna osoba, a gra będzie wspierana długoterminowo. Nigdy nie będzie w niej reklam ani mikrotransakcji. Jeśli gra ci się podoba, rozważ zakup pełnej wersji. To dzięki temu pojawiają się kolejne aktualizacje.';
+      'Football Nations Manager tworzy jedna osoba, a gra będzie wspierana długoterminowo. Nigdy nie będzie w niej reklam. Jeśli gra ci się podoba, rozważ zakup pełnej wersji. To dzięki temu pojawiają się kolejne aktualizacje.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager tworzy jedna osoba, a gra będzie wspierana długoterminowo. Nigdy nie będzie w niej reklam ani mikrotransakcji. Dziękuję za zakup pełnej wersji. To dzięki temu pojawiają się kolejne aktualizacje.';
+      'Football Nations Manager tworzy jedna osoba, a gra będzie wspierana długoterminowo. Nigdy nie będzie w niej reklam. Dziękuję za zakup pełnej wersji. To dzięki temu pojawiają się kolejne aktualizacje.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

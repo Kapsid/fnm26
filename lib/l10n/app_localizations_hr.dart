@@ -9689,11 +9689,11 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama ni mikrotransakcija. Ako uživaš u igri, razmisli o kupnji pune verzije. Time se održavaju ažuriranja.';
+      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama. Ako uživaš u igri, razmisli o kupnji pune verzije. Time se održavaju ažuriranja.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama ni mikrotransakcija. Hvala ti na kupnji pune verzije. Time se održavaju ažuriranja.';
+      'Football Nations Manager radi jedna osoba i dugoročno će se podržavati. Nikada neće biti reklama. Hvala ti na kupnji pune verzije. Time se održavaju ažuriranja.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

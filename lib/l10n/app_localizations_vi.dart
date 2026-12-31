@@ -9352,11 +9352,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo hay giao dịch vi mô. Nếu bạn thích game, hãy cân nhắc mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
+      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo. Nếu bạn thích game, hãy cân nhắc mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo hay giao dịch vi mô. Cảm ơn bạn đã mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
+      'Football Nations Manager do một người làm ra và sẽ được hỗ trợ lâu dài. Sẽ không bao giờ có quảng cáo. Cảm ơn bạn đã mua bản đầy đủ. Đó là điều giúp các bản cập nhật tiếp tục ra mắt.';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {

@@ -9229,11 +9229,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsFromDeveloperBlurb =>
-      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告或内购。如果你喜欢这款游戏，请考虑购买完整版。这是游戏持续更新的动力。';
+      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告。如果你喜欢这款游戏，请考虑购买完整版。这是游戏持续更新的动力。';
 
   @override
   String get settingsFromDeveloperThanksBlurb =>
-      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告或内购。感谢你购买完整版。这是游戏持续更新的动力。';
+      'Football Nations Manager 由一个人开发，并将长期维护。永远不会有广告。感谢你购买完整版。这是游戏持续更新的动力。';
 
   @override
   String friendliesLikeYourCampaign(String rivals) {
