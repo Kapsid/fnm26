@@ -6578,5 +6578,6 @@
   "compWorldU17": "U17-maailmanmestaruus",
   "scheduleYouthCompU17": "Mantereen U17",
   "scheduleYouthCompWorldU17": "U17-MM",
-  "youthStartsNextCycle": "Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi."
+  "youthStartsNextCycle": "Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi.",
+  "matchIntroSkip": "Ohita napauttamalla"
 }

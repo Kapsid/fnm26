@@ -26217,4 +26217,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Чемпионаты этой команды начнутся со следующего цикла.';
+
+  @override
+  String get matchIntroSkip => 'Нажмите, чтобы пропустить';
 }

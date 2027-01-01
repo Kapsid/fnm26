@@ -6578,5 +6578,6 @@
   "compWorldU17": "Campeonato Mundial Sub-17",
   "scheduleYouthCompU17": "Continental Sub-17",
   "scheduleYouthCompWorldU17": "Campeonato Mundial Sub-17",
-  "youthStartsNextCycle": "Los campeonatos de este equipo empiezan en tu próximo ciclo."
+  "youthStartsNextCycle": "Los campeonatos de este equipo empiezan en tu próximo ciclo.",
+  "matchIntroSkip": "Toca para saltar"
 }

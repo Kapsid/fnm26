@@ -25108,4 +25108,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get youthStartsNextCycle => '이 팀의 선수권은 다음 주기부터 시작됩니다.';
+
+  @override
+  String get matchIntroSkip => '탭하여 건너뛰기';
 }

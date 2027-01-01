@@ -25880,4 +25880,7 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'مسابقات قهرمانی این تیم از دورهٔ بعدی شما آغاز می‌شود.';
+
+  @override
+  String get matchIntroSkip => 'برای رد کردن ضربه بزنید';
 }

@@ -25029,4 +25029,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get youthStartsNextCycle => 'このチームの選手権は次のサイクルから始まります。';
+
+  @override
+  String get matchIntroSkip => 'タップでスキップ';
 }

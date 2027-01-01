@@ -24999,4 +24999,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get youthStartsNextCycle => '该队的锦标赛将从你的下一个周期开始。';
+
+  @override
+  String get matchIntroSkip => '点按跳过';
 }

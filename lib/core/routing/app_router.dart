@@ -862,7 +862,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return MatchScreen(careerId: id);
+        return MatchScreen(careerId: id, intro: true);
       },
     ),
     GoRoute(

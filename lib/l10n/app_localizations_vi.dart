@@ -25754,4 +25754,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Các giải vô địch của đội này bắt đầu từ chu kỳ tiếp theo của bạn.';
+
+  @override
+  String get matchIntroSkip => 'Chạm để bỏ qua';
 }

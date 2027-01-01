@@ -25918,4 +25918,7 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Dette holds mesterskaber begynder med din næste cyklus.';
+
+  @override
+  String get matchIntroSkip => 'Tryk for at springe over';
 }

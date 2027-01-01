@@ -6578,5 +6578,6 @@
   "compWorldU17": "Παγκόσμιο Πρωτάθλημα U-17",
   "scheduleYouthCompU17": "Ηπειρωτικό U-17",
   "scheduleYouthCompWorldU17": "Παγκόσμιο U-17",
-  "youthStartsNextCycle": "Τα πρωταθλήματα αυτής της ομάδας αρχίζουν με τον επόμενο κύκλο σας."
+  "youthStartsNextCycle": "Τα πρωταθλήματα αυτής της ομάδας αρχίζουν με τον επόμενο κύκλο σας.",
+  "matchIntroSkip": "Πατήστε για παράλειψη"
 }

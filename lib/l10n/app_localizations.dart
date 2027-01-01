@@ -39782,6 +39782,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This side\'s championships start with your next cycle.'**
   String get youthStartsNextCycle;
+
+  /// On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to skip'**
+  String get matchIntroSkip;
 }
 
 class _AppLocalizationsDelegate

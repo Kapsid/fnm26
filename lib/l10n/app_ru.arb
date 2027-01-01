@@ -6578,5 +6578,6 @@
   "compWorldU17": "Чемпионат мира U-17",
   "scheduleYouthCompU17": "Континентальный U-17",
   "scheduleYouthCompWorldU17": "ЧМ U-17",
-  "youthStartsNextCycle": "Чемпионаты этой команды начнутся со следующего цикла."
+  "youthStartsNextCycle": "Чемпионаты этой команды начнутся со следующего цикла.",
+  "matchIntroSkip": "Нажмите, чтобы пропустить"
 }

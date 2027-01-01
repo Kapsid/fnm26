@@ -6578,5 +6578,6 @@
   "compWorldU17": "ชิงแชมป์โลก U-17",
   "scheduleYouthCompU17": "ทวีป U-17",
   "scheduleYouthCompWorldU17": "โลก U-17",
-  "youthStartsNextCycle": "การแข่งขันชิงแชมป์ของทีมนี้เริ่มในรอบถัดไปของคุณ"
+  "youthStartsNextCycle": "การแข่งขันชิงแชมป์ของทีมนี้เริ่มในรอบถัดไปของคุณ",
+  "matchIntroSkip": "แตะเพื่อข้าม"
 }

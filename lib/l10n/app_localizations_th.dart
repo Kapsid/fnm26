@@ -25514,4 +25514,7 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'การแข่งขันชิงแชมป์ของทีมนี้เริ่มในรอบถัดไปของคุณ';
+
+  @override
+  String get matchIntroSkip => 'แตะเพื่อข้าม';
 }

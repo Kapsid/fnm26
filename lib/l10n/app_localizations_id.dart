@@ -25814,4 +25814,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Kejuaraan tim ini dimulai pada siklus Anda berikutnya.';
+
+  @override
+  String get matchIntroSkip => 'Ketuk untuk melewati';
 }

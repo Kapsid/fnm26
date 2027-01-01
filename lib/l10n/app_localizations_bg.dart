@@ -25996,4 +25996,7 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Първенствата на този отбор започват със следващия ви цикъл.';
+
+  @override
+  String get matchIntroSkip => 'Докоснете, за да пропуснете';
 }

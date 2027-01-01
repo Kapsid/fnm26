@@ -26390,4 +26390,7 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Súťaže tohto tímu sa začnú vaším ďalším cyklom.';
+
+  @override
+  String get matchIntroSkip => 'Klepnutím preskočíte';
 }

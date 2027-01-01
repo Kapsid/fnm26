@@ -26144,4 +26144,7 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Mistrzostwa tej drużyny zaczną się wraz z następnym cyklem.';
+
+  @override
+  String get matchIntroSkip => 'Dotknij, aby pominąć';
 }

@@ -26060,4 +26060,7 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Τα πρωταθλήματα αυτής της ομάδας αρχίζουν με τον επόμενο κύκλο σας.';
+
+  @override
+  String get matchIntroSkip => 'Πατήστε για παράλειψη';
 }

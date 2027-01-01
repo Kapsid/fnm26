@@ -26272,4 +26272,7 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Чемпіонати цієї команди почнуться з наступного циклу.';
+
+  @override
+  String get matchIntroSkip => 'Торкніться, щоб пропустити';
 }
