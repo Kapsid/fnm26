@@ -4,9 +4,17 @@ import { notify } from "./push";
 import { type Env, type Json, shuffled } from "./util";
 
 export const MODES = ["classic", "career"] as const;
-export const LIMITS = [0, 300, 3600, 86_400] as const;
-/** A shared career is played over weeks: nobody is given minutes. */
-export const CAREER_LIMITS = [0, 3600, 86_400, 259_200] as const;
+/**
+ * Seconds a turn may take. None (0) and three days are what games from before
+ * the shorter ones may still ask for.
+ */
+export const LIMITS = [60, 180, 300, 900, 1800, 3600, 14_400, 86_400, 0, 259_200] as const;
+/** The most managers in a room. */
+export const MAX_SIZE = 5;
+/** A match kicked off in time is not lost to a short limit: it gets this long. */
+const MATCH_TIME = 15 * 60_000;
+/** And so long has a rival to come and play one live. */
+const LIVE_WAIT = 3 * 60_000;
 
 export interface Settings {
   mode: (typeof MODES)[number];
@@ -35,6 +43,8 @@ interface Turn {
   player: string;
   since: number;
   deadline: number | null;
+  /** Whether a match of this turn has been given its time already. */
+  match?: boolean;
 }
 
 interface LogEntry {
@@ -275,6 +285,9 @@ export class Room extends DurableObject<Env> {
       case "draft":
         result = await this.keepDraft(player, body);
         break;
+      case "match":
+        result = this.beginMatch(player, body);
+        break;
       case "live":
         result = await this.openLive(player, body);
         break;
@@ -404,6 +417,23 @@ export class Room extends DurableObject<Env> {
     return null;
   }
 
+  /** A match of a shared career is being played by the one on turn. */
+  private beginMatch(player: string, body: Json): Reply | null {
+    const m = this.meta!;
+    if (m.phase !== "playing" || !m.turn || m.settings.mode !== "career") return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    if (m.turn.player !== player) return no(409, "not_your_turn");
+    this.giveMatchTime(m.turn);
+    return null;
+  }
+
+  /** Once a turn, so that nobody holds the others up for good. */
+  private giveMatchTime(turn: Turn) {
+    if (turn.match) return;
+    turn.match = true;
+    atLeast(turn, MATCH_TIME);
+  }
+
   private async playTurn(player: string, body: Json): Promise<Reply | null> {
     const m = this.meta!;
     if (m.settings.mode === "career") return no(409, "not_playing");
@@ -433,6 +463,7 @@ export class Room extends DurableObject<Env> {
     if (m.turn.player !== player || this.expired(m.turn)) return no(409, "not_your_turn");
     if (this.live && this.live.phase !== "waiting") return no(409, "live_on");
     if (typeof body["state"] !== "string") return no(400, "bad_request");
+    this.giveMatchTime(m.turn);
     const { version, state, next, match } = body;
     this.draft = { version, state, next, match };
     await this.ctx.storage.put("draft", this.draft);
@@ -509,6 +540,7 @@ export class Room extends DurableObject<Env> {
     }
     this.live = newLive(fixture as number, m.version, players as [string, string], m.settings.pauses, Date.now());
     await this.ctx.storage.put("live", this.live);
+    atLeast(m.turn, LIVE_WAIT);
     return null;
   }
 
@@ -653,6 +685,11 @@ export class Room extends DurableObject<Env> {
 }
 
 const seat = (id: string): Member => ({ id, nation: null, ready: false, left: false, lineup: null });
+
+/** Lets [turn] run for [ms] more at the least. */
+function atLeast(turn: Turn, ms: number) {
+  if (turn.deadline !== null) turn.deadline = Math.max(turn.deadline, Date.now() + ms);
+}
 
 const isNation = (n: unknown): n is number =>
   typeof n === "number" && Number.isInteger(n) && n > 0 && n < 1_000_000;

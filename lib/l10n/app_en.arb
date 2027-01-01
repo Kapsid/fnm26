@@ -30838,7 +30838,7 @@
   "@paywallBenefitCareer": {
     "description": "Paywall benefit line, shown where no save is in hand (settings, Classic Cups, campaigns): careers go on past the one free four-year cycle. A sentence, not a label."
   },
-  "paywallBenefitMultiplayer": "Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.",
+  "paywallBenefitMultiplayer": "Multiplayer: up to 5 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.",
   "@paywallBenefitMultiplayer": {
     "description": "Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label."
   },

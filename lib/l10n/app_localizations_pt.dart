@@ -20147,7 +20147,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multijogador: até 4 treinadores por sala, por turnos, em até 5 salas ao mesmo tempo. Todos na sala precisam do modo sem limites.';
+      'Multijogador: até 5 treinadores por sala, por turnos, em até 5 salas ao mesmo tempo. Todos na sala precisam do modo sem limites.';
 
   @override
   String get paywallBenefitCampaigns =>

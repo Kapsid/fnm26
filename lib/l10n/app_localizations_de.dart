@@ -20188,7 +20188,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Mehrspieler: bis zu 4 Trainer in einem Raum, die abwechselnd ziehen, in bis zu 5 Räumen gleichzeitig. Jeder im Raum braucht Unlimited.';
+      'Mehrspieler: bis zu 5 Trainer in einem Raum, die abwechselnd ziehen, in bis zu 5 Räumen gleichzeitig. Jeder im Raum braucht Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

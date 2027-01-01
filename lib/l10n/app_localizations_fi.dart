@@ -20106,7 +20106,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Moninpeli: enintään 4 valmentajaa huoneessa, vuorotellen pelaten, jopa 5 huoneessa yhtä aikaa. Jokainen huoneessa tarvitsee Unlimitedin.';
+      'Moninpeli: enintään 5 valmentajaa huoneessa, vuorotellen pelaten, jopa 5 huoneessa yhtä aikaa. Jokainen huoneessa tarvitsee Unlimitedin.';
 
   @override
   String get paywallBenefitCampaigns =>

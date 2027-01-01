@@ -19316,7 +19316,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'マルチプレイ: 1ルーム最大4人の監督が交代で進め、同時に5ルームまで参加できます。ルームの全員に無制限版が必要です。';
+      'マルチプレイ: 1ルーム最大5人の監督が交代で進め、同時に5ルームまで参加できます。ルームの全員に無制限版が必要です。';
 
   @override
   String get paywallBenefitCampaigns =>

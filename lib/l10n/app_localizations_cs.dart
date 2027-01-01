@@ -20438,7 +20438,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multiplayer: až 4 trenéři v místnosti, hraje se na tahy a až v 5 místnostech najednou. Neomezené FNM potřebuje každý v místnosti.';
+      'Multiplayer: až 5 trenérů v místnosti, hraje se na tahy a až v 5 místnostech najednou. Neomezené FNM potřebuje každý v místnosti.';
 
   @override
   String get paywallBenefitCampaigns =>

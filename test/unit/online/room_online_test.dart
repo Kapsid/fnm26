@@ -111,8 +111,8 @@ void main() {
       name: 'Friday cup',
       settings: const RoomSettings(
         year: 2006,
-        size: 3,
-        limit: Duration.zero,
+        size: RoomSettings.maxSize,
+        limit: Duration(minutes: 1),
         expiry: TurnExpiry.assistant,
         randomTeams: true,
       ),

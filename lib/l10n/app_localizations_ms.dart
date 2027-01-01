@@ -19998,7 +19998,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Berbilang pemain: sehingga 4 pengurus dalam satu bilik, bermain mengikut giliran, dalam sehingga 5 bilik serentak. Semua orang dalam bilik memerlukan Tanpa Had.';
+      'Berbilang pemain: sehingga 5 pengurus dalam satu bilik, bermain mengikut giliran, dalam sehingga 5 bilik serentak. Semua orang dalam bilik memerlukan Tanpa Had.';
 
   @override
   String get paywallBenefitCampaigns =>

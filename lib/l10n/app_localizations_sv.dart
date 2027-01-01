@@ -20022,7 +20022,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Flerspelarläge: upp till 4 tränare i ett rum, som turas om, i upp till 5 rum samtidigt. Alla i rummet behöver Unlimited.';
+      'Flerspelarläge: upp till 5 tränare i ett rum, som turas om, i upp till 5 rum samtidigt. Alla i rummet behöver Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

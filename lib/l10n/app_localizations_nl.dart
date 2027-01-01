@@ -20134,7 +20134,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multiplayer: tot 4 bondscoaches in een kamer, om de beurt, in maximaal 5 kamers tegelijk. Iedereen in de kamer heeft Unlimited nodig.';
+      'Multiplayer: tot 5 bondscoaches in een kamer, om de beurt, in maximaal 5 kamers tegelijk. Iedereen in de kamer heeft Unlimited nodig.';
 
   @override
   String get paywallBenefitCampaigns =>

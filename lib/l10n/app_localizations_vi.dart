@@ -19874,7 +19874,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Nhiều người chơi: tối đa 4 huấn luyện viên trong một phòng, chơi theo lượt, tối đa 5 phòng cùng lúc. Mọi người trong phòng đều cần Unlimited.';
+      'Nhiều người chơi: tối đa 5 huấn luyện viên trong một phòng, chơi theo lượt, tối đa 5 phòng cùng lúc. Mọi người trong phòng đều cần Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

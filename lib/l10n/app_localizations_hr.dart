@@ -20369,7 +20369,7 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Igra za više igrača: do 4 izbornika u sobi, igra se naizmjence, u najviše 5 soba odjednom. Svatko u sobi treba Unlimited.';
+      'Igra za više igrača: do 5 izbornika u sobi, igra se naizmjence, u najviše 5 soba odjednom. Svatko u sobi treba Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -405,11 +405,14 @@ class CareerRoomScreen extends ConsumerWidget {
         if (m.id == room.turn && !mine) l.onlineOnTurn,
       ].join(' · '),
       trailing: m.id == room.turn && room.timeLeft != null && !room.expired
-          ? Text(
-              onlineTimeLeft(l, room.timeLeft!),
-              style: AppTypography.titleMedium.copyWith(
-                fontSize: 16,
-                color: mine ? SilverPlate.ink : null,
+          ? OnlineCountdown(
+              left: room.timeLeft!,
+              builder: (text) => Text(
+                text,
+                style: AppTypography.titleMedium.copyWith(
+                  fontSize: 16,
+                  color: mine ? SilverPlate.ink : null,
+                ),
               ),
             )
           : const SizedBox(),

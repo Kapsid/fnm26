@@ -19325,7 +19325,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      '多人游戏：每个房间最多4名主教练轮流进行，最多可同时加入5个房间。房间内每个人都需要无限版。';
+      '多人游戏：每个房间最多5名主教练轮流进行，最多可同时加入5个房间。房间内每个人都需要无限版。';
 
   @override
   String get paywallBenefitCampaigns => '所有征程，包括无限版专属的，从第一份简报到最终评判。';

@@ -20463,7 +20463,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multiplayer: până la 4 selecționeri într-o cameră, pe rând, în cel mult 5 camere simultan. Toți cei din cameră au nevoie de Unlimited.';
+      'Multiplayer: până la 5 selecționeri într-o cameră, pe rând, în cel mult 5 camere simultan. Toți cei din cameră au nevoie de Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

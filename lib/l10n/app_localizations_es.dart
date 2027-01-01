@@ -20143,7 +20143,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multijugador: hasta 4 seleccionadores por sala, por turnos, en hasta 5 salas a la vez. Todos en la sala necesitan Ilimitado.';
+      'Multijugador: hasta 5 seleccionadores por sala, por turnos, en hasta 5 salas a la vez. Todos en la sala necesitan Ilimitado.';
 
   @override
   String get paywallBenefitCampaigns =>

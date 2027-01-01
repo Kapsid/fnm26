@@ -20140,7 +20140,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Για πολλούς παίκτες: έως 4 προπονητές σε ένα δωμάτιο, που παίζουν με τη σειρά, σε έως 5 δωμάτια ταυτόχρονα. Όλοι στο δωμάτιο χρειάζονται το Απεριόριστο.';
+      'Για πολλούς παίκτες: έως 5 προπονητές σε ένα δωμάτιο, που παίζουν με τη σειρά, σε έως 5 δωμάτια ταυτόχρονα. Όλοι στο δωμάτιο χρειάζονται το Απεριόριστο.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -173,21 +173,23 @@ class RoomSettings {
       pauses = j['pauses'] as int? ?? 3,
       world = j['world'] as String?;
 
-  /// The turn limits on offer; none ([Duration.zero]) is no limit.
+  /// The turn limits on offer. Rooms from before these may have none
+  /// ([Duration.zero]) or three days.
   static const List<Duration> limits = [
+    Duration(minutes: 1),
+    Duration(minutes: 3),
     Duration(minutes: 5),
+    Duration(minutes: 15),
+    Duration(minutes: 30),
     Duration(hours: 1),
-    Duration(hours: 24),
-    Duration.zero,
+    Duration(hours: 4),
+    defaultLimit,
   ];
 
-  /// The same for a shared career, which is played over weeks.
-  static const List<Duration> careerLimits = [
-    Duration(hours: 1),
-    Duration(hours: 24),
-    Duration(days: 3),
-    Duration.zero,
-  ];
+  static const Duration defaultLimit = Duration(hours: 24);
+
+  /// The most managers in a room. It starts with two or more.
+  static const int maxSize = 5;
 
   /// Whether the room plays a career together; a Classic Cup otherwise.
   final bool career;
@@ -201,6 +203,13 @@ class RoomSettings {
 
   /// How often each manager may stop a live match.
   final int pauses;
+
+  /// How often a room is looked at while I wait for others: a turn of a few
+  /// minutes leaves no time to spare.
+  Duration get poll =>
+      limit == Duration.zero || limit > const Duration(minutes: 15)
+      ? const Duration(seconds: 20)
+      : const Duration(seconds: 5);
 
   /// The database's name, or null for the game's own world.
   final String? world;

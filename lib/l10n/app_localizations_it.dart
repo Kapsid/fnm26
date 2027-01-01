@@ -20128,7 +20128,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multigiocatore: fino a 4 allenatori per stanza, a turni, in un massimo di 5 stanze insieme. Tutti nella stanza hanno bisogno di Illimitato.';
+      'Multigiocatore: fino a 5 allenatori per stanza, a turni, in un massimo di 5 stanze insieme. Tutti nella stanza hanno bisogno di Illimitato.';
 
   @override
   String get paywallBenefitCampaigns =>
