@@ -95,9 +95,9 @@ competitionSideProvider = FutureProvider.autoDispose
       ];
       final tallies = ids.isEmpty
           ? const <ScorerTally>[]
-          : ([...await comp.scorersOfCompetitions(career.id, ids)]
-                  ..sort((a, b) => b.goals.compareTo(a.goals)))
-                .take(_mostScorers);
+          : ([
+              ...await comp.scorersOfCompetitions(career.id, ids),
+            ]..sort((a, b) => b.goals.compareTo(a.goals))).take(_mostScorers);
       final players = ref.watch(playerRepositoryProvider);
       final scorers = <({ScorerTally tally, String name})>[];
       for (final t in tallies) {

@@ -7,15 +7,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'board_objectives_desktop_layout.dart';
 part 'board_objectives_tablet_layout.dart';
 
 /// The board's expectations for the cycle, in full.
@@ -35,6 +39,9 @@ class BoardObjectivesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (TabletShellScope.isActive(context)) {
+      if (AppLook.desktop) {
+        return _BoardObjectivesDesktopLayout(careerId: careerId);
+      }
       return _BoardObjectivesTabletLayout(careerId: careerId);
     }
     final l = AppLocalizations.of(context);

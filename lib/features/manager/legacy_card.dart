@@ -56,6 +56,19 @@ class _LegacyCardState extends ConsumerState<_LegacyCard> {
     final into = CoachLegacy.intoLevel(points);
     final next = CoachLegacy.nextStep(level);
     final canAdd = next != null && view.pointsAvailable > 0;
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _LegacyDesktop(
+        careerId: widget.careerId,
+        ground: ground,
+        level: level,
+        into: into,
+        total: CoachLegacy.totalLevel(view.legacy),
+        onAdd: canAdd ? () => unawaited(_add(ground.ref)) : null,
+        onChange: grounds.length > 1
+            ? () => unawaited(_pick(grounds, ground.ref))
+            : null,
+      );
+    }
     final muted = AppTypography.plainSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );

@@ -57,14 +57,7 @@ class _ManagerTabletLayout extends ConsumerWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // A desktop window has the width for the legacy to stand beside the
-        // skills that feed it; on a tablet it goes under them.
-        if (AppLook.desktop) ...[
-          _column(6, [skills]),
-          const SizedBox(width: AppSpacing.md),
-          _column(5, [legacy]),
-        ] else
-          _column(7, [skills, const SizedBox(height: AppSpacing.md), legacy]),
+        _column(7, [skills, const SizedBox(height: AppSpacing.md), legacy]),
         const SizedBox(width: AppSpacing.md),
         _column(5, person),
       ],

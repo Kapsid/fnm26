@@ -256,9 +256,9 @@ class _DesktopDraw extends StatelessWidget {
             ),
             const SizedBox(width: 20),
             if (frame.done)
-              FilledButton(
+              KeyButton(
                 onPressed: _widget.onContinue,
-                child: Text(l.tourSharedContinue),
+                label: l.tourSharedContinue,
               )
             else ...[
               SizedBox(
@@ -274,14 +274,14 @@ class _DesktopDraw extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              FilledButton(
+              KeyButton(
                 onPressed: state._toggleAuto,
-                child: Text(state._auto ? l.tourSharedPause : l.tourSharedPlay),
+                label: state._auto ? l.tourSharedPause : l.tourSharedPlay,
               ),
               const SizedBox(width: 12),
-              FilledButton(
+              KeyButton(
                 onPressed: state._skip,
-                child: Text(l.tourSharedSkip),
+                label: l.tourSharedSkip,
               ),
             ],
           ],

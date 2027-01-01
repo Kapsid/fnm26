@@ -319,13 +319,13 @@ class _RankNation extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 10),
-                    FilledButton(
+                    KeyButton(
                       onPressed: () => openNation(
                         context,
                         careerId: careerId,
                         nationId: nation.id,
                       ),
-                      child: Text(l.paneFullProfile),
+                      label: l.paneFullProfile,
                     ),
                   ],
                 ),

@@ -9,6 +9,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/features/federation/stadium_map/nation_geo.dart';
 
@@ -46,7 +47,8 @@ Color stadiumLevelColor(int level) => switch (level) {
 /// A marker's radius in logical pixels: by capacity, 6 for a village ground
 /// up to 14 for a 90,000 bowl.
 double stadiumPinRadius(int capacity) =>
-    6 + 8 * math.sqrt((capacity / 90000).clamp(0.0, 1.0));
+    (AppLook.desktop ? 1.5 : 1) *
+    (6 + 8 * math.sqrt((capacity / 90000).clamp(0.0, 1.0)));
 
 /// A nation's outline with its stadiums pinned on it: pinch to zoom, drag to
 /// pan, and it opens fitted to the country. Tap a marker for [onPin].
@@ -63,6 +65,7 @@ class StadiumMap extends StatefulWidget {
     this.picking = false,
     this.onCandidate,
     this.fitTooltip,
+    this.onHover,
     super.key,
   });
 
@@ -84,6 +87,9 @@ class StadiumMap extends StatefulWidget {
 
   /// The tooltip of the button that fits the whole country back in.
   final String? fitTooltip;
+
+  /// The marker under the mouse, null once it has left it.
+  final ValueChanged<StadiumPin?>? onHover;
 
   @override
   State<StadiumMap> createState() => _StadiumMapState();
@@ -287,6 +293,9 @@ class _StadiumMapState extends State<StadiumMap> {
                           stadiumPinRadius(p.capacity) * 2 + 8,
                         ),
                         label: p.city,
+                        onHover: widget.onHover == null
+                            ? null
+                            : (on) => widget.onHover!(on ? p : null),
                         // While placing, a city that may take a new ground
                         // picks it; any other marker still opens its card,
                         // never a tap that does nothing.
@@ -372,6 +381,7 @@ class _StadiumMapState extends State<StadiumMap> {
     required double extent,
     required String label,
     required VoidCallback onTap,
+    ValueChanged<bool>? onHover,
   }) {
     // Off screen: no target (and nothing for a finder to hit by mistake).
     if (at.dx < -extent ||
@@ -388,10 +398,16 @@ class _StadiumMapState extends State<StadiumMap> {
       child: Semantics(
         button: true,
         label: label,
-        child: GestureDetector(
-          key: key,
-          behavior: HitTestBehavior.translucent,
-          onTap: onTap,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          opaque: false,
+          onEnter: onHover == null ? null : (_) => onHover(true),
+          onExit: onHover == null ? null : (_) => onHover(false),
+          child: GestureDetector(
+            key: key,
+            behavior: HitTestBehavior.translucent,
+            onTap: onTap,
+          ),
         ),
       ),
     );

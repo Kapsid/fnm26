@@ -202,9 +202,7 @@ class DesktopGroupTable extends StatelessWidget {
       plate: mine,
       selected: !mine && selected == s.nationId,
       padding: EdgeInsets.zero,
-      onHover: onHover == null
-          ? null
-          : (v) => onHover!(v ? s.nationId : null),
+      onHover: onHover == null ? null : (v) => onHover!(v ? s.nationId : null),
       onTap: () => onSelect != null
           ? onSelect!(s.nationId)
           : openNation(context, careerId: careerId, nationId: s.nationId),

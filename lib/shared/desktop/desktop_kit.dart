@@ -666,3 +666,59 @@ class _RenderBottomGap extends RenderShiftedBox {
     );
   }
 }
+
+/// A button of dark metal, for a sheet of silver, where a silver one would
+/// not stand out.
+class KeyButton extends StatelessWidget {
+  const KeyButton({
+    required this.label,
+    required this.onPressed,
+    this.height = 38,
+    super.key,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    enabled: onPressed != null,
+    child: Opacity(
+      opacity: onPressed == null ? 0.45 : 1,
+      child: Material(
+        type: MaterialType.transparency,
+        child: Ink(
+          height: height,
+          decoration: BoxDecoration(
+            gradient: Steel.key,
+            border: Border.all(color: const Color(0xFF05080A)),
+          ),
+          child: InkWell(
+            onTap: onPressed,
+            hoverColor: const Color(0x2EFFFFFF),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: Center(
+                widthFactor: 1,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontFamily: AppFonts.sans,
+                    fontSize: 16,
+                    height: 1.2,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFFFFFFFF),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
