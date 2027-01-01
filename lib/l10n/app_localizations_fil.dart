@@ -12763,6 +12763,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Idinagdag sa iyong database. Nagho-host sila ng ilang home game; ang finals, mga bid sa pagho-host at kita ng istadyum ay mula sa pambansang set sa itaas.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Tumataas nang $step% bawat cycle ang gastos sa pagpapatayo at maintenance, hanggang $cap% na mas mataas sa mga presyo ng unang cycle.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Medyo mahal: bagong stadium sa lungsod na pipiliin mo, bukas mula sa simula ng susunod na cycle.';
 

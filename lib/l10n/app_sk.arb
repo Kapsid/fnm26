@@ -3218,6 +3218,7 @@
   "stadiumsBuildTitle": "Postaviť nový štadión",
   "stadiumsOtherGrounds": "Ďalšie štadióny",
   "stadiumsOtherGroundsBody": "Pridané vo vašej databáze. Hostia niektoré domáce zápasy; záverečné turnaje, kandidatúry na usporiadateľstvo a príjmy zo štadiónov sa počítajú z národnej sady vyššie.",
+  "stadiumsCostRise": "Stavba aj údržba zdražujú každý cyklus o {step} %, najviac však o {cap} % oproti prvému cyklu.",
   "stadiumsBuildBody": "Dosť drahé: nový štadión v meste podľa vášho výberu, otvorený od začiatku budúceho cyklu.",
   "stadiumsBuildCity": "Mesto",
   "stadiumsBuildButton": "Postaviť: {cost}",

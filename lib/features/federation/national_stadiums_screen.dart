@@ -14,6 +14,7 @@ import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart' show Confederation;
 import 'package:fnm/domain/services/competition/host_stadium_rules.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
+import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart'
@@ -535,6 +536,19 @@ class _NationalStadiumsScreenState
             textAlign: TextAlign.center,
           ),
         ),
+        if (view.inflationCycle != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            l.stadiumsCostRise(
+              StadiumEconomy.costRisePercent,
+              StadiumEconomy.maxCostRisePercent,
+            ),
+            textAlign: TextAlign.center,
+            style: AppTypography.labelSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          ),
+        ],
         if (block == StadiumBlock.underConstruction ||
             block == StadiumBlock.noCity) ...[
           const SizedBox(height: AppSpacing.xs),
@@ -748,6 +762,18 @@ class _NationalStadiumsScreenState
                   color: AppColors.onSurfaceVariant,
                 ),
               ),
+              if (view.inflationCycle != null) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l.stadiumsCostRise(
+                    StadiumEconomy.costRisePercent,
+                    StadiumEconomy.maxCostRisePercent,
+                  ),
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+              ],
               const SizedBox(height: AppSpacing.xs),
               Text(
                 l.stadiumsCapacityRange(

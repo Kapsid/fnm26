@@ -3196,6 +3196,7 @@
   "stadiumsBuildTitle": "Bygg en ny arena",
   "stadiumsOtherGrounds": "Andra arenor",
   "stadiumsOtherGroundsBody": "Tillagda i din databas. De tar emot vissa hemmamatcher; slutspel, värdansökningar och arenaintäkter kommer från den nationella uppsättningen ovan.",
+  "stadiumsCostRise": "Bygge och underhåll blir {step}% dyrare varje cykel, dock högst {cap}% över priserna i första cykeln.",
   "stadiumsBuildBody": "Ganska dyrt: en ny arena i staden du väljer, öppen från början av nästa cykel.",
   "stadiumsBuildCity": "Stad",
   "stadiumsBuildButton": "Bygg: {cost}",
