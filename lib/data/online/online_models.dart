@@ -161,10 +161,12 @@ class RoomSettings {
     this.pauses = 3,
     this.world,
     this.career = false,
+    this.paused = false,
   });
 
   RoomSettings.fromJson(JsonMap j)
     : career = j['mode'] == 'career',
+      paused = j['paused'] == true,
       year = j['year']! as int,
       size = j['size']! as int,
       limit = Duration(seconds: j['limit']! as int),
@@ -213,6 +215,9 @@ class RoomSettings {
 
   /// The database's name, or null for the game's own world.
   final String? world;
+
+  /// Whether the host has saved the career and closed it for everybody.
+  final bool paused;
 
   JsonMap toJson() => {
     'mode': career ? 'career' : 'classic',
@@ -305,6 +310,10 @@ class RoomLive {
   final List<bool> here;
 }
 
+/// What a manager of a shared career has sent ahead of their turn: the match
+/// they have played in it, or null for a squad alone.
+typedef RoomAhead = ({String id, JsonMap? match});
+
 /// A room as those who sit in it see it.
 class OnlineRoom {
   OnlineRoom.fromJson(JsonMap j)
@@ -321,6 +330,13 @@ class OnlineRoom {
       expired = (j['turn'] as Map?)?['expired'] == true,
       timeLeft = _timeLeft(j),
       live = j['live'] == null ? null : RoomLive.fromJson(_map(j['live'])),
+      ahead = {
+        for (final e in ((j['ahead'] as Map?) ?? const {}).entries)
+          e.key as String: (
+            id: (e.value as Map)['id'] as String,
+            match: ((e.value as Map)['match'] as Map?)?.cast(),
+          ),
+      },
       log = [for (final t in _maps(j['log'])) RoomTurnPlayed.fromJson(t)];
 
   static Duration? _timeLeft(JsonMap j) {
@@ -353,6 +369,12 @@ class OnlineRoom {
   final Duration? timeLeft;
   final List<RoomTurnPlayed> log;
   final RoomLive? live;
+
+  /// What the managers have done ahead of their turns, by player.
+  final Map<String, RoomAhead> ahead;
+
+  /// Whether the one on turn has played it ahead: anybody may file it.
+  bool get playedAhead => ahead[turn]?.match != null;
 
   RoomMember? member(String? id) =>
       members.where((m) => m.id == id).firstOrNull;

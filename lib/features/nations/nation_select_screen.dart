@@ -26,6 +26,44 @@ import 'package:go_router/go_router.dart';
 
 part 'nation_select_tablet_layout.dart';
 
+/// A team picked for a room of the multiplayer and not for a career of one's
+/// own: the same wall, without what only a new career asks.
+class RoomPick {
+  const RoomPick({
+    required this.teams,
+    required this.taken,
+    required this.onPick,
+    required this.onBack,
+  });
+
+  /// The nations on offer, by id, as the room's database calls and rates
+  /// them (0: not rated).
+  final Map<int, ({String name, int overall})> teams;
+
+  /// Those somebody has, and who.
+  final Map<int, String> taken;
+  final ValueChanged<int> onPick;
+  final VoidCallback onBack;
+
+  List<Nation> _of(List<Nation> nations) => [
+    for (final n in nations)
+      if (teams[n.id] case final t?) n.copyWith(name: t.name),
+  ];
+
+  Map<int, NationStrength> _rated(Map<int, NationStrength> own) {
+    final overall = {
+      for (final e in teams.entries)
+        if (e.value.overall > 0) e.key: e.value.overall,
+    };
+    final tiers = strengthTiers(overall);
+    return {
+      for (final e in own.entries)
+        if (overall[e.key] case final o?)
+          e.key: (overall: o, tier: tiers[e.key]!, best: e.value.best),
+    };
+  }
+}
+
 /// Country selection — pick the national team to manage.
 ///
 /// Every nation is selectable. What the free tier holds back is the second
@@ -39,7 +77,10 @@ part 'nation_select_tablet_layout.dart';
 /// careerId, and there is no career yet. A bar that cannot go anywhere is
 /// worse than no bar, so until the save exists there is none.
 class NationSelectScreen extends ConsumerStatefulWidget {
-  const NationSelectScreen({super.key});
+  const NationSelectScreen({this.room, super.key});
+
+  /// The room the team is for; null for a new career.
+  final RoomPick? room;
 
   static const Key tabletLayoutKey = Key('nationSelect.tabletLayout');
   static const Key topBarKey = Key('nationSelect.topBar');
@@ -67,21 +108,48 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
   void _preview(int nationId) => setState(() => _previewId = nationId);
 
   @override
+  void initState() {
+    super.initState();
+    // A room is not where the last search was made.
+    if (widget.room == null) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(nationSearchProvider.notifier).state = '';
+    });
+  }
+
+  /// A free team by lot, for the player to take or not.
+  void _random(List<Nation> nations) {
+    final free = [
+      for (final n in nations)
+        if (!widget.room!.taken.containsKey(n.id)) n,
+    ];
+    if (free.isEmpty) return;
+    final pick = free[Random().nextInt(free.length)];
+    ref.read(selectedConfederationProvider.notifier).state = pick.confederation;
+    _preview(pick.id);
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (useTabletLayout(context, ref)) {
       return _NationSelectTabletLayout(
+        room: widget.room,
         previewId: _previewId,
         onPreview: _preview,
+        onRandom: widget.room == null ? null : _random,
       );
     }
     // The world chosen on the chip: its names, ranks and squads.
-    final world = ref.watch(newGameWorldProvider);
-    final nationsAsync = ref.watch(newGameNationsProvider(world));
+    final room = widget.room;
+    final world = room == null ? ref.watch(newGameWorldProvider) : null;
+    final all = ref.watch(newGameNationsProvider(world));
+    final nationsAsync = room == null ? all : all.whenData(room._of);
     final stars =
         ref.watch(newGameStarPlayersProvider(world)).valueOrNull ?? const {};
-    final strengths =
+    final rated =
         ref.watch(newGameStrengthsProvider(world)).valueOrNull ??
         const <int, NationStrength>{};
+    final strengths = room?._rated(rated) ?? rated;
     final selectedConf = ref.watch(selectedConfederationProvider);
     final query = ref.watch(nationSearchProvider).trim().toLowerCase();
     final l = AppLocalizations.of(context);
@@ -91,8 +159,9 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
         centerTitle: true,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back, color: AppColors.primary),
-          onPressed: () =>
-              context.canPop() ? context.pop() : context.go(Routes.home),
+          onPressed:
+              room?.onBack ??
+              () => context.canPop() ? context.pop() : context.go(Routes.home),
         ),
         title: Text(
           l.nationsSelectTitle,
@@ -103,14 +172,19 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
         children: [
           _Header(
             query: query,
+            world: room == null,
             onSearch: (v) => ref.read(nationSearchProvider.notifier).state = v,
           ),
           // Two ways into a save that are not "scroll to the country you were
           // always going to pick": let the draw choose, or take whatever job an
           // out-of-work manager can get.
           _StartModes(
-            onRandom: () => _startRandom(context, nationsAsync.valueOrNull),
-            onBottom: () => context.go(Routes.startFromBottom),
+            onRandom: () => room == null
+                ? _startRandom(context, nationsAsync.valueOrNull)
+                : _random(nationsAsync.valueOrNull ?? const []),
+            onBottom: room == null
+                ? () => context.go(Routes.startFromBottom)
+                : null,
           ),
           _ConfederationTabs(
             selected: selectedConf,
@@ -137,6 +211,7 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
                 // the tablet shows. A tap picks; the bar below manages.
                 final picked = filtered
                     .where((n) => n.id == _previewId)
+                    .where((n) => !(room?.taken.containsKey(n.id) ?? false))
                     .firstOrNull;
                 return Column(
                   children: [
@@ -164,6 +239,7 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
                             key: NationSelectScreen.tileKey(n.id),
                             nation: n,
                             strength: strengths[n.id],
+                            takenBy: room?.taken[n.id],
                             selected: n.id == picked?.id,
                             onTap: () => _preview(n.id),
                           );
@@ -175,6 +251,7 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
                         nation: picked,
                         strength: strengths[picked.id],
                         star: stars[picked.id],
+                        onManage: () => _manage(context, picked.id, room: room),
                       ),
                   ],
                 );
@@ -202,6 +279,12 @@ List<Nation> _filterNations(
     )
     .toList();
 
+/// Takes the job with [nationId]: on to naming the manager, or back to [room].
+void _manage(BuildContext context, int nationId, {RoomPick? room}) =>
+    room == null
+    ? context.go('${Routes.newGame}?nationId=$nationId')
+    : room.onPick(nationId);
+
 /// Picks a nation at random from everything this player may manage and goes
 /// straight to naming the manager.
 void _startRandom(BuildContext context, List<Nation>? nations) {
@@ -212,9 +295,16 @@ void _startRandom(BuildContext context, List<Nation>? nations) {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.query, required this.onSearch});
+  const _Header({
+    required this.query,
+    required this.onSearch,
+    this.world = true,
+  });
 
   final String query;
+
+  /// Whether the career's world is picked here, too.
+  final bool world;
   final ValueChanged<String> onSearch;
 
   @override
@@ -236,8 +326,10 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           // The world the career will start in (Default or a database).
-          const WorldChip(),
-          const SizedBox(height: AppSpacing.sm),
+          if (world) ...[
+            const WorldChip(),
+            const SizedBox(height: AppSpacing.sm),
+          ],
           TextField(
             onChanged: onSearch,
             style: AppTypography.bodyMedium.copyWith(
@@ -311,7 +403,7 @@ class _StartModes extends StatelessWidget {
   const _StartModes({required this.onRandom, required this.onBottom});
 
   final VoidCallback onRandom;
-  final VoidCallback onBottom;
+  final VoidCallback? onBottom;
 
   @override
   Widget build(BuildContext context) {
@@ -332,14 +424,16 @@ class _StartModes extends StatelessWidget {
               onTap: onRandom,
             ),
           ),
-          const SizedBox(width: AppSpacing.sm),
-          Expanded(
-            child: _ModeButton(
-              icon: Icons.trending_down_rounded,
-              label: l.nationsFromTheBottom,
-              onTap: onBottom,
+          if (onBottom case final bottom?) ...[
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(
+              child: _ModeButton(
+                icon: Icons.trending_down_rounded,
+                label: l.nationsFromTheBottom,
+                onTap: bottom,
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -391,7 +485,14 @@ SliverGridDelegate _phoneTileGrid(BuildContext context) =>
 /// The bar under the wall once a nation is picked: its flag, name, rank,
 /// overall and star, and the one button that starts the career.
 class _PickBar extends StatelessWidget {
-  const _PickBar({required this.nation, this.strength, this.star});
+  const _PickBar({
+    required this.nation,
+    required this.onManage,
+    this.strength,
+    this.star,
+  });
+
+  final VoidCallback onManage;
 
   final Nation nation;
   final NationStrength? strength;
@@ -493,8 +594,7 @@ class _PickBar extends StatelessWidget {
                 key: NationSelectScreen.manageKey,
                 label: l.nationsManage(nation.name),
                 icon: Icons.play_arrow_rounded,
-                onPressed: () =>
-                    context.go('${Routes.newGame}?nationId=${nation.id}'),
+                onPressed: onManage,
               ),
             ],
           ),

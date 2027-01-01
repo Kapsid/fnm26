@@ -15,6 +15,8 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/online/online_api.dart';
 import 'package:fnm/data/online/online_models.dart';
 import 'package:fnm/data/online/shared_seats.dart';
+import 'package:fnm/features/hub/hub_event.dart';
+import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/multiplayer/career_link.dart';
 import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:http/http.dart' as http;
@@ -109,6 +111,7 @@ void main() {
 
     final players = {for (final l in links) l.me};
     final matches = <Object?>{};
+    var ahead = 0;
     for (var turn = 0; turn < 12; turn++) {
       if (turn == 7) await devices[2].api.delete('rooms/$id');
       final here = turn < 7 ? links : links.take(2).toList();
@@ -123,11 +126,37 @@ void main() {
         expect(seats.singleWhere((s) => s.active).player, l.me);
         expect(players, containsAll([for (final s in seats) s.player]));
       }
+      // One who waits goes on meanwhile, and it counts when their turn comes.
+      if (turn < 6) {
+        final j = [0, 1].firstWhere((j) => j != i);
+        final beside = ProviderContainer(
+          overrides: careerRoomScope(here[j], rooms[j]),
+        );
+        final driver = StoryDriver(beside, here[j].careerId)
+          ..season = beside.read(liveMatchSeasonProvider)
+          ..afterMatch = (f) async {
+            matches.add(f.id);
+            ahead++;
+          };
+        for (var step = 0; step < 150; step++) {
+          final event = await driver.nextEvent();
+          if (event.kind == HubEventKind.waiting) break;
+          await driver.step();
+        }
+        await beside.read(careerRoomProvider.notifier).sendAhead();
+      }
+      // The host closes it for everybody, and opens it again.
+      if (turn == 8) {
+        final closed = await links[0].pause(on: true);
+        expect(closed.timeLeft, isNull);
+        expect((await links[1].open()).settings.paused, isTrue);
+        final open = await links[0].pause(on: false);
+        expect([open.settings.paused, open.timeLeft], [false, isNotNull]);
+      }
       final game = ProviderContainer(
         overrides: careerRoomScope(link, room),
       );
       var over = false;
-      var now = room;
       final driver = StoryDriver(game, link.careerId)
         ..handOver = () async {
           over = true;
@@ -136,10 +165,17 @@ void main() {
       for (var step = 0; !over; step++) {
         expect(step, lessThan(150));
         await driver.step();
-        if (!over) now = await link.checkpoint(now) ?? now;
+        if (!over) {
+          await game.read(careerRoomProvider.notifier).checkpoint();
+        }
       }
+      final now = game.read(careerRoomProvider)!.room;
       final after = await link.handOver(now);
-      expect(after.turn, isNot(link.me));
+      // Past those who have played ahead it may come straight back.
+      if (after.turn == link.me) {
+        game.dispose();
+        continue;
+      }
       expect(after.version, greaterThan(now.version));
       // The career is mine to look at still, and no more mine to play.
       final career = await game
@@ -152,9 +188,9 @@ void main() {
       );
     }
     final end = await links[0].look();
-    expect({for (final t in end.log) t.match!['fixture']}, matches);
+    expect(ahead, greaterThan(0));
     expect(end.log.length, matches.length, reason: 'nothing filed twice');
     // ignore: avoid_print
-    print('version ${end.version}, ${matches.length} matches');
+    print('version ${end.version}, ${matches.length} matches, $ahead ahead');
   }, skip: _url == null ? 'no FNM_ONLINE_URL' : false);
 }

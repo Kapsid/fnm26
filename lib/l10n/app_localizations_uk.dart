@@ -26406,7 +26406,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onlineCareerLoad => 'Завантажити нове';
 
   @override
-  String get onlineOnTurn => 'зараз ходить';
+  String get onlineOnTurn => 'Зараз ходить';
 
   @override
   String get achComebacks => 'Королі камбеків';
@@ -26615,4 +26615,58 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Медаль';
+
+  @override
+  String get onlinePickTeamFirst => 'Спершу обери команду';
+
+  @override
+  String get onlineMayPlay => 'Може грати зараз';
+
+  @override
+  String get onlinePlayedWaits => 'Матч зіграно, чекає на інших';
+
+  @override
+  String get onlineWaitsTurn => 'Чекає свого ходу';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Ходить $player, ти теж можеш грати';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Зіграно. Чекаємо: $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Твій матч зіграно. Він потрапить до кар\'єри, коли настане твій хід.';
+
+  @override
+  String get onlineCareerRecord => 'Баланс у кар\'єрі';
+
+  @override
+  String get onlineTeamPage => 'Сторінка команди';
+
+  @override
+  String get onlineSaveClose => 'Зберегти й закрити для всіх';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Кар\'єру буде збережено, і ніхто не зможе грати, доки ти не відкриєш її знову. Час ходу тим часом стоїть.';
+
+  @override
+  String get onlineClosed => 'Збережено й закрито';
+
+  @override
+  String onlineClosedBy(String player) {
+    return 'Кар\'єру зберіг і закрив гравець $player. Вона продовжиться, коли її знову відкриють.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Кар\'єру збережено й закрито. Інші чекають, доки ти відкриєш її знову.';
+
+  @override
+  String get onlineOpenAgain => 'Відкрити для всіх';
 }

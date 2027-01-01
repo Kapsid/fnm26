@@ -127,6 +127,34 @@ test("an invitation and a turn are told to whom they are for", async () => {
   assert.equal(passes, 1);
 });
 
+test("in a shared career those who may play beside the one on turn are told once", async () => {
+  const [a, b, c] = [await player("Eta", "phone-1"), await player("Theta", "phone-2"), await player("Iota", "phone-3")];
+  const room = await call(a, "POST", "rooms", { ...settings, mode: "career", size: 5, limit: 180, career: 1 });
+  const at = `rooms/${room.id}`;
+  for (const p of [b, c]) await call(p, "POST", "join", { code: room.code, engine: 1, career: 1 });
+  for (const [i, p] of [a, b, c].entries()) {
+    await call(p, "POST", `${at}/team`, { nation: 10 + i });
+    await call(p, "POST", `${at}/ready`, { ready: true });
+  }
+  const seats = { [a.id]: 10, [b.id]: 11, [c.id]: 12 };
+  await call(a, "POST", `${at}/start`, { state: "s1", parts: [], next: a.id, seats });
+  const told = (phone) => [phone, "Jste na tahu", "Parta", "turn"];
+  // B is on turn and C may play, too: both hear of it.
+  await call(a, "POST", `${at}/career`, { version: 1, state: "s2", parts: [], next: b.id, matches: [], able: [c.id] });
+  assert.deepEqual(await news(2), [told("phone-2"), told("phone-3")]);
+  // C has played ahead. The turn passes to A, and C is not told again.
+  const match = { fixture: 8, opponent: 99, goalsFor: 2, goalsAgainst: 1 };
+  await call(c, "POST", `${at}/ahead`, { id: "c1", data: "x", match });
+  await call(b, "POST", `${at}/career`, { version: 2, state: "s3", parts: [], next: a.id, matches: [], able: [c.id] });
+  assert.deepEqual(await news(1), [told("phone-1")]);
+  // Closed, nobody hears a thing; opened again, the one on turn does.
+  await call(a, "POST", `${at}/career`, { version: 3, state: "s4", parts: [], next: b.id, matches: [], able: [] });
+  assert.deepEqual(await news(1), [told("phone-2")]);
+  await call(a, "POST", `${at}/pause`, { on: true });
+  await call(a, "POST", `${at}/pause`, { on: false });
+  assert.deepEqual(await news(1), [told("phone-2")]);
+});
+
 test("a phone is told of one profile only", async () => {
   await player("Gama", "shared");
   const d = await player("Delta", "shared");

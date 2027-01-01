@@ -25438,4 +25438,56 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get achStepMedal => '메달';
+
+  @override
+  String get onlinePickTeamFirst => '먼저 팀을 선택하세요';
+
+  @override
+  String get onlineMayPlay => '지금 플레이 가능';
+
+  @override
+  String get onlinePlayedWaits => '경기 완료, 다른 사람 대기 중';
+
+  @override
+  String get onlineWaitsTurn => '차례를 기다리는 중';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$player 차례이며, 나도 플레이할 수 있습니다';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return '경기 완료. $player 기다리는 중';
+  }
+
+  @override
+  String get onlineCareerPlayedNote => '내 경기를 마쳤습니다. 내 차례가 되면 커리어에 반영됩니다.';
+
+  @override
+  String get onlineCareerRecord => '커리어 전적';
+
+  @override
+  String get onlineTeamPage => '팀 페이지';
+
+  @override
+  String get onlineSaveClose => '모두 저장하고 닫기';
+
+  @override
+  String get onlineSaveCloseBody =>
+      '커리어가 저장되며 다시 열 때까지 아무도 플레이할 수 없습니다. 그동안 차례 시간은 멈춥니다.';
+
+  @override
+  String get onlineClosed => '저장 후 닫힘';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player 님이 커리어를 저장하고 닫았습니다. 다시 열리면 계속됩니다.';
+  }
+
+  @override
+  String get onlineClosedMine => '커리어를 저장하고 닫았습니다. 다른 사람들은 다시 열리기를 기다리고 있습니다.';
+
+  @override
+  String get onlineOpenAgain => '모두에게 열기';
 }

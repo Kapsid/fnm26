@@ -462,6 +462,9 @@ abstract final class Routes {
   static const room = '/room';
   static const roomTable = '/room-table';
   static const careerRoom = '/career-room';
+
+  /// One of its managers. Expects `?careerId=` and `?player=`.
+  static const careerManager = '/career-manager';
   static const roomInvites = '/room-invites';
   static const roomInvite = '/room-invite';
 

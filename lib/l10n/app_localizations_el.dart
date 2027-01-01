@@ -26194,7 +26194,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get onlineCareerLoad => 'Φόρτωση των νέων';
 
   @override
-  String get onlineOnTurn => 'έχει σειρά';
+  String get onlineOnTurn => 'Έχει σειρά';
 
   @override
   String get achComebacks => 'Βασιλιάδες της ανατροπής';
@@ -26406,4 +26406,58 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Μετάλλιο';
+
+  @override
+  String get onlinePickTeamFirst => 'Διάλεξε πρώτα ομάδα';
+
+  @override
+  String get onlineMayPlay => 'Μπορεί να παίξει τώρα';
+
+  @override
+  String get onlinePlayedWaits => 'Έπαιξε, περιμένει τους άλλους';
+
+  @override
+  String get onlineWaitsTurn => 'Περιμένει τη σειρά του';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Παίζει: $player, μπορείς να παίξεις κι εσύ';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Έπαιξες. Αναμονή: $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Ο αγώνας σου παίχτηκε. Θα μετρήσει στην καριέρα όταν έρθει η σειρά σου.';
+
+  @override
+  String get onlineCareerRecord => 'Απολογισμός στην καριέρα';
+
+  @override
+  String get onlineTeamPage => 'Σελίδα ομάδας';
+
+  @override
+  String get onlineSaveClose => 'Αποθήκευση και κλείσιμο για όλους';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Η καριέρα θα αποθηκευτεί και κανείς δεν θα μπορεί να παίξει μέχρι να την ανοίξεις ξανά. Ο χρόνος της σειράς σταματά στο μεταξύ.';
+
+  @override
+  String get onlineClosed => 'Αποθηκεύτηκε και έκλεισε';
+
+  @override
+  String onlineClosedBy(String player) {
+    return 'Η καριέρα αποθηκεύτηκε και έκλεισε από: $player. Θα συνεχιστεί όταν ανοίξει ξανά.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Αποθήκευσες και έκλεισες την καριέρα. Οι άλλοι περιμένουν να την ανοίξεις ξανά.';
+
+  @override
+  String get onlineOpenAgain => 'Άνοιγμα για όλους';
 }

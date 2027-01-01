@@ -6672,5 +6672,20 @@
   "achStepChampionship": "चैंपियनशिप",
   "achStepTitle": "ख़िताब",
   "achStepWorlds": "विश्व मंच",
-  "achStepMedal": "पदक"
+  "achStepMedal": "पदक",
+  "onlinePickTeamFirst": "पहले टीम चुनें",
+  "onlineMayPlay": "अभी खेल सकते हैं",
+  "onlinePlayedWaits": "खेल चुके, बाकी का इंतज़ार",
+  "onlineWaitsTurn": "अपनी बारी का इंतज़ार",
+  "onlineBothPlay": "{player} की बारी है, आप भी खेल सकते हैं",
+  "onlinePlayedWaitsFor": "खेला जा चुका। {player} का इंतज़ार",
+  "onlineCareerPlayedNote": "आपका मैच खेला जा चुका है। आपकी बारी आने पर यह करियर में गिना जाएगा।",
+  "onlineCareerRecord": "करियर में रिकॉर्ड",
+  "onlineTeamPage": "टीम का पेज",
+  "onlineSaveClose": "सबके लिए सहेजें और बंद करें",
+  "onlineSaveCloseBody": "करियर सहेजा जाएगा और जब तक आप इसे फिर से नहीं खोलते, कोई नहीं खेल सकेगा। तब तक बारी का समय रुका रहेगा।",
+  "onlineClosed": "सहेजा और बंद किया गया",
+  "onlineClosedBy": "{player} ने करियर सहेजकर बंद कर दिया है। फिर से खुलने पर यह जारी रहेगा।",
+  "onlineClosedMine": "आपने करियर सहेजकर बंद कर दिया है। बाकी लोग इसके फिर से खुलने का इंतज़ार कर रहे हैं।",
+  "onlineOpenAgain": "सबके लिए खोलें"
 }

@@ -26174,7 +26174,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get onlineCareerLoad => 'Carica le novità';
 
   @override
-  String get onlineOnTurn => 'di turno';
+  String get onlineOnTurn => 'Di turno';
 
   @override
   String get achComebacks => 'Re delle rimonte';
@@ -26385,4 +26385,58 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medaglia';
+
+  @override
+  String get onlinePickTeamFirst => 'Prima scegli una squadra';
+
+  @override
+  String get onlineMayPlay => 'Può giocare ora';
+
+  @override
+  String get onlinePlayedWaits => 'Ha giocato, aspetta gli altri';
+
+  @override
+  String get onlineWaitsTurn => 'Aspetta il suo turno';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Tocca a $player, puoi giocare anche tu';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Giocata. In attesa di $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'La tua partita è giocata. Conterà nella carriera quando toccherà a te.';
+
+  @override
+  String get onlineCareerRecord => 'Bilancio nella carriera';
+
+  @override
+  String get onlineTeamPage => 'Pagina della squadra';
+
+  @override
+  String get onlineSaveClose => 'Salva e chiudi per tutti';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'La carriera verrà salvata e nessuno potrà giocare finché non la riapri. Nel frattempo il tempo del turno si ferma.';
+
+  @override
+  String get onlineClosed => 'Salvata e chiusa';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player ha salvato e chiuso la carriera. Riprenderà quando verrà riaperta.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Hai salvato e chiuso la carriera. Gli altri aspettano che tu la riapra.';
+
+  @override
+  String get onlineOpenAgain => 'Apri per tutti';
 }

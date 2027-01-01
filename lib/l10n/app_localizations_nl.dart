@@ -26174,7 +26174,7 @@ class AppLocalizationsNl extends AppLocalizations {
   String get onlineCareerLoad => 'Nieuws laden';
 
   @override
-  String get onlineOnTurn => 'aan de beurt';
+  String get onlineOnTurn => 'Aan de beurt';
 
   @override
   String get achComebacks => 'Koningen van de comeback';
@@ -26388,4 +26388,58 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medaille';
+
+  @override
+  String get onlinePickTeamFirst => 'Kies eerst een team';
+
+  @override
+  String get onlineMayPlay => 'Kan nu spelen';
+
+  @override
+  String get onlinePlayedWaits => 'Gespeeld, wacht op de anderen';
+
+  @override
+  String get onlineWaitsTurn => 'Wacht op de beurt';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$player is aan de beurt, jij kunt ook spelen';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Gespeeld. Wachten op $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Je wedstrijd is gespeeld. Hij telt mee in de carrière zodra jij aan de beurt bent.';
+
+  @override
+  String get onlineCareerRecord => 'Balans in de carrière';
+
+  @override
+  String get onlineTeamPage => 'Teampagina';
+
+  @override
+  String get onlineSaveClose => 'Opslaan en sluiten voor iedereen';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'De carrière wordt opgeslagen en niemand kan spelen tot je haar weer opent. De tijd voor de beurt staat intussen stil.';
+
+  @override
+  String get onlineClosed => 'Opgeslagen en gesloten';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player heeft de carrière opgeslagen en gesloten. Ze gaat verder zodra ze weer wordt geopend.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Je hebt de carrière opgeslagen en gesloten. De anderen wachten tot je haar weer opent.';
+
+  @override
+  String get onlineOpenAgain => 'Openen voor iedereen';
 }

@@ -173,6 +173,9 @@ CREATE TABLE IF NOT EXISTS $seatsTable (
     [key, value],
   );
 
+  Future<void> dropNote(String key) =>
+      db.customStatement('DELETE FROM room_local WHERE key = ?', [key]);
+
   /// Takes the save to pieces. [base] is what it was before the turn: pieces
   /// of a time long past that hold as many rows as they did are taken from it
   /// unread. [fresh] gets every piece that is not in [base], by its name.

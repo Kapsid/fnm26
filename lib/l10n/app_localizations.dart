@@ -39990,7 +39990,7 @@ abstract class AppLocalizations {
   /// Beside a manager's team in the room's list, lower case: it is their turn.
   ///
   /// In en, this message translates to:
-  /// **'on turn'**
+  /// **'On turn'**
   String get onlineOnTurn;
 
   /// Achievements screen.
@@ -40352,6 +40352,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Medal'**
   String get achStepMedal;
+
+  /// No description provided for @onlinePickTeamFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a team first'**
+  String get onlinePickTeamFirst;
+
+  /// No description provided for @onlineMayPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Can play now'**
+  String get onlineMayPlay;
+
+  /// No description provided for @onlinePlayedWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Played, waiting for the others'**
+  String get onlinePlayedWaits;
+
+  /// No description provided for @onlineWaitsTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for their turn'**
+  String get onlineWaitsTurn;
+
+  /// No description provided for @onlineBothPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is on turn, you can play too'**
+  String onlineBothPlay(String player);
+
+  /// No description provided for @onlinePlayedWaitsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Played. Waiting for {player}'**
+  String onlinePlayedWaitsFor(String player);
+
+  /// No description provided for @onlineCareerPlayedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your match is played. It counts in the career once your turn comes.'**
+  String get onlineCareerPlayedNote;
+
+  /// No description provided for @onlineCareerRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Record in the career'**
+  String get onlineCareerRecord;
+
+  /// No description provided for @onlineTeamPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Team page'**
+  String get onlineTeamPage;
+
+  /// No description provided for @onlineSaveClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and close for everyone'**
+  String get onlineSaveClose;
+
+  /// No description provided for @onlineSaveCloseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The career will be saved and nobody can play until you open it again. Turn time stops in the meantime.'**
+  String get onlineSaveCloseBody;
+
+  /// No description provided for @onlineClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved and closed'**
+  String get onlineClosed;
+
+  /// No description provided for @onlineClosedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} has saved and closed the career. It goes on once it is opened again.'**
+  String onlineClosedBy(String player);
+
+  /// No description provided for @onlineClosedMine.
+  ///
+  /// In en, this message translates to:
+  /// **'You have saved and closed the career. The others wait until you open it again.'**
+  String get onlineClosedMine;
+
+  /// No description provided for @onlineOpenAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Open for everyone'**
+  String get onlineOpenAgain;
 }
 
 class _AppLocalizationsDelegate

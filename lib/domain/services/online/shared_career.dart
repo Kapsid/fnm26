@@ -64,6 +64,10 @@ abstract final class SharedCareer {
     'natzscoutstar',
   ];
 
+  /// What a manager did ahead of his turn has counted (see `AheadMove`): the
+  /// mark's name goes on with its number.
+  static const String aheadMark = 'ahead:';
+
   /// The same, by how they begin.
   static const List<String> ownMarkPrefixes = [
     'callup:', 'friendly:', 'injuryCover:', 'scandal', 'sponsor:', //
@@ -71,7 +75,7 @@ abstract final class SharedCareer {
     'potyBallot:', 'regionalKickoff:', 'warmUpOffer:', 'stadiumIncome:',
     'difficulty2.youthHand:', 'growth2.top30:', 'growth3.core:',
     'historic:', 'hostBidDeclined:', 'regionalBidDeclined:', 'youthFocus:',
-    'bidNewsDue:', 'bidNewsShown:', 'legacyPoint:',
+    'bidNewsDue:', 'bidNewsShown:', 'legacyPoint:', aheadMark,
   ];
 
   static bool isOwnMark(String kind) =>

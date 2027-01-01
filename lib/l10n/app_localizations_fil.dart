@@ -26105,7 +26105,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get onlineCareerLoad => 'I-load ang bago';
 
   @override
-  String get onlineOnTurn => 'siya na';
+  String get onlineOnTurn => 'Siya na';
 
   @override
   String get achComebacks => 'Hari ng Pagbangon';
@@ -26317,4 +26317,58 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medalya';
+
+  @override
+  String get onlinePickTeamFirst => 'Pumili muna ng koponan';
+
+  @override
+  String get onlineMayPlay => 'Puwede nang maglaro';
+
+  @override
+  String get onlinePlayedWaits => 'Nakalaro na, hinihintay ang iba';
+
+  @override
+  String get onlineWaitsTurn => 'Naghihintay ng kanyang turno';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Si $player na, puwede ka ring maglaro';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Nakalaro na. Hinihintay si $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Nalaro na ang laban mo. Bibilangin ito sa karera pagdating ng turno mo.';
+
+  @override
+  String get onlineCareerRecord => 'Rekord sa karera';
+
+  @override
+  String get onlineTeamPage => 'Pahina ng koponan';
+
+  @override
+  String get onlineSaveClose => 'I-save at isara para sa lahat';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Ise-save ang karera at walang makakapaglaro hangga\'t hindi mo ito binubuksan muli. Nakahinto muna ang oras ng turno.';
+
+  @override
+  String get onlineClosed => 'Naka-save at nakasara';
+
+  @override
+  String onlineClosedBy(String player) {
+    return 'Sinave at isinara ni $player ang karera. Magpapatuloy ito kapag binuksan muli.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Sinave at isinara mo ang karera. Hinihintay ng iba na buksan mo ito muli.';
+
+  @override
+  String get onlineOpenAgain => 'Buksan para sa lahat';
 }

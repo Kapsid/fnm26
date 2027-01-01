@@ -6672,5 +6672,20 @@
   "achStepChampionship": "مسابقات",
   "achStepTitle": "قهرمانی",
   "achStepWorlds": "مسابقات جهانی",
-  "achStepMedal": "مدال"
+  "achStepMedal": "مدال",
+  "onlinePickTeamFirst": "اول یک تیم انتخاب کنید",
+  "onlineMayPlay": "اکنون می‌تواند بازی کند",
+  "onlinePlayedWaits": "بازی کرده، در انتظار دیگران",
+  "onlineWaitsTurn": "در انتظار نوبت خود",
+  "onlineBothPlay": "نوبت {player} است، شما هم می‌توانید بازی کنید",
+  "onlinePlayedWaitsFor": "بازی شد. در انتظار {player}",
+  "onlineCareerPlayedNote": "بازی شما انجام شده است. وقتی نوبت شما برسد در دوران حرفه‌ای حساب می‌شود.",
+  "onlineCareerRecord": "کارنامه در این دوران",
+  "onlineTeamPage": "صفحه تیم",
+  "onlineSaveClose": "ذخیره و بستن برای همه",
+  "onlineSaveCloseBody": "دوران حرفه‌ای ذخیره می‌شود و تا وقتی دوباره آن را باز نکنید کسی نمی‌تواند بازی کند. زمان نوبت در این مدت متوقف می‌ماند.",
+  "onlineClosed": "ذخیره و بسته شده",
+  "onlineClosedBy": "{player} دوران حرفه‌ای را ذخیره کرده و بسته است. با باز شدن دوباره ادامه پیدا می‌کند.",
+  "onlineClosedMine": "شما دوران حرفه‌ای را ذخیره کرده و بسته‌اید. دیگران منتظرند تا دوباره آن را باز کنید.",
+  "onlineOpenAgain": "باز کردن برای همه"
 }

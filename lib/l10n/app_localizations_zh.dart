@@ -25326,4 +25326,55 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get achStepMedal => '奖牌';
+
+  @override
+  String get onlinePickTeamFirst => '请先选择球队';
+
+  @override
+  String get onlineMayPlay => '现在可以比赛';
+
+  @override
+  String get onlinePlayedWaits => '已赛完，等待其他人';
+
+  @override
+  String get onlineWaitsTurn => '等待轮到自己';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '轮到$player，你也可以比赛';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return '已赛完。等待$player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote => '你的比赛已结束。轮到你时会计入生涯。';
+
+  @override
+  String get onlineCareerRecord => '生涯战绩';
+
+  @override
+  String get onlineTeamPage => '球队页面';
+
+  @override
+  String get onlineSaveClose => '保存并为所有人关闭';
+
+  @override
+  String get onlineSaveCloseBody => '生涯将被保存，在你重新打开之前谁都无法继续。在此期间回合时间暂停。';
+
+  @override
+  String get onlineClosed => '已保存并关闭';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player已保存并关闭生涯。重新打开后将继续。';
+  }
+
+  @override
+  String get onlineClosedMine => '你已保存并关闭生涯。其他人正等你重新打开。';
+
+  @override
+  String get onlineOpenAgain => '为所有人打开';
 }

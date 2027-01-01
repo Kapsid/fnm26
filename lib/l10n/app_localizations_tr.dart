@@ -25963,7 +25963,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onlineCareerLoad => 'Yenilikleri yükle';
 
   @override
-  String get onlineOnTurn => 'sıra onda';
+  String get onlineOnTurn => 'Sıra onda';
 
   @override
   String get achComebacks => 'Geri Dönüş Kralları';
@@ -26171,4 +26171,58 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Madalya';
+
+  @override
+  String get onlinePickTeamFirst => 'Önce bir takım seç';
+
+  @override
+  String get onlineMayPlay => 'Şimdi oynayabilir';
+
+  @override
+  String get onlinePlayedWaits => 'Oynadı, diğerlerini bekliyor';
+
+  @override
+  String get onlineWaitsTurn => 'Sırasını bekliyor';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Sıra: $player, sen de oynayabilirsin';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Oynandı. Bekleniyor: $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Maçın oynandı. Sıran geldiğinde kariyere işlenecek.';
+
+  @override
+  String get onlineCareerRecord => 'Kariyerdeki karne';
+
+  @override
+  String get onlineTeamPage => 'Takım sayfası';
+
+  @override
+  String get onlineSaveClose => 'Herkes için kaydet ve kapat';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Kariyer kaydedilecek ve sen yeniden açana kadar kimse oynayamayacak. Bu sırada sıra süresi durur.';
+
+  @override
+  String get onlineClosed => 'Kaydedildi ve kapatıldı';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player kariyeri kaydedip kapattı. Yeniden açıldığında devam edecek.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Kariyeri kaydedip kapattın. Diğerleri yeniden açmanı bekliyor.';
+
+  @override
+  String get onlineOpenAgain => 'Herkes için aç';
 }

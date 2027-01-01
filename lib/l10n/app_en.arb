@@ -40144,7 +40144,7 @@
   "@onlineCareerLoad": {
     "description": "Button: loads what the others have played."
   },
-  "onlineOnTurn": "on turn",
+  "onlineOnTurn": "On turn",
   "@onlineOnTurn": {
     "description": "Beside a manager's team in the room's list, lower case: it is their turn."
   },
@@ -40432,5 +40432,41 @@
   "achStepMedal": "Medal",
   "@achStepMedal": {
     "description": "Short label of a step: a medal at the Summer Games."
-  }
+  },
+  "onlinePickTeamFirst": "Pick a team first",
+  "onlineMayPlay": "Can play now",
+  "onlinePlayedWaits": "Played, waiting for the others",
+  "onlineWaitsTurn": "Waiting for their turn",
+  "onlineBothPlay": "{player} is on turn, you can play too",
+  "@onlineBothPlay": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlinePlayedWaitsFor": "Played. Waiting for {player}",
+  "@onlinePlayedWaitsFor": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineCareerPlayedNote": "Your match is played. It counts in the career once your turn comes.",
+  "onlineCareerRecord": "Record in the career",
+  "onlineTeamPage": "Team page",
+  "onlineSaveClose": "Save and close for everyone",
+  "onlineSaveCloseBody": "The career will be saved and nobody can play until you open it again. Turn time stops in the meantime.",
+  "onlineClosed": "Saved and closed",
+  "onlineClosedBy": "{player} has saved and closed the career. It goes on once it is opened again.",
+  "@onlineClosedBy": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineClosedMine": "You have saved and closed the career. The others wait until you open it again.",
+  "onlineOpenAgain": "Open for everyone"
 }

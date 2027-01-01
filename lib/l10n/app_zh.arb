@@ -6672,5 +6672,20 @@
   "achStepChampionship": "锦标赛",
   "achStepTitle": "冠军",
   "achStepWorlds": "世界赛场",
-  "achStepMedal": "奖牌"
+  "achStepMedal": "奖牌",
+  "onlinePickTeamFirst": "请先选择球队",
+  "onlineMayPlay": "现在可以比赛",
+  "onlinePlayedWaits": "已赛完，等待其他人",
+  "onlineWaitsTurn": "等待轮到自己",
+  "onlineBothPlay": "轮到{player}，你也可以比赛",
+  "onlinePlayedWaitsFor": "已赛完。等待{player}",
+  "onlineCareerPlayedNote": "你的比赛已结束。轮到你时会计入生涯。",
+  "onlineCareerRecord": "生涯战绩",
+  "onlineTeamPage": "球队页面",
+  "onlineSaveClose": "保存并为所有人关闭",
+  "onlineSaveCloseBody": "生涯将被保存，在你重新打开之前谁都无法继续。在此期间回合时间暂停。",
+  "onlineClosed": "已保存并关闭",
+  "onlineClosedBy": "{player}已保存并关闭生涯。重新打开后将继续。",
+  "onlineClosedMine": "你已保存并关闭生涯。其他人正等你重新打开。",
+  "onlineOpenAgain": "为所有人打开"
 }

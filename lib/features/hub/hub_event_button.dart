@@ -135,6 +135,8 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         !failed &&
         event?.kind == HubEventKind.match &&
         event?.youthLevel == null &&
+        // Ahead of his turn he plays it himself: it has to be handed over.
+        ref.watch(sharedAheadProvider) == null &&
         hubNext?.round == Rounds.friendly;
     void delegate() => _delegate(context);
     if (widget.compact) {

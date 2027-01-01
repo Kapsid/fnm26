@@ -4,10 +4,12 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/data/online/shared_ahead.dart';
 import 'package:fnm/data/online/shared_save.dart';
 import 'package:fnm/data/online/shared_seats.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/manager/manager_age.dart';
+import 'package:fnm/domain/services/online/match_codec.dart';
 import 'package:fnm/domain/services/online/shared_career.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_event.dart';
@@ -133,6 +135,45 @@ class SharedTurns {
     }
   }
 
+  /// Has [move], which the manager on turn has done ahead, count, and files
+  /// the match he has played in it. False when that match is still to come:
+  /// somebody else is to play before it.
+  Future<bool> playAhead(AheadMove move) async {
+    final me = (await _seats.all()).where((s) => s.active).firstOrNull;
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    if (me == null || career == null) return true;
+    await _seats.take(move);
+    await _seats.count(move, career.cyclePointer);
+    if (me.opened < career.cyclePointer) {
+      await _seats.setOpened(me.seat, career.cyclePointer);
+    }
+    final match = move.match;
+    if (match == null) return true;
+    final found = await _seats.fixtureOf(
+      match.seconds,
+      match.home,
+      match.away,
+    );
+    // Gone, or played for him meanwhile.
+    if (found == null || found.played) return true;
+    final comp = _ref.read(competitionRepositoryProvider);
+    final next = await comp.nextFixtureForNation(careerId, me.nation);
+    if (next == null) return true;
+    final due = await SharedWorld(_ref, careerId).next();
+    if (due?.seat != me.seat) return false;
+    // Another of his has come before it.
+    if (next.id != found.id) return true;
+    await _ref
+        .read(seasonServiceProvider)
+        .playPlayerMatch(
+          careerId,
+          next,
+          MatchCodec.decode(match.result),
+          knockout: MatchCodec.decodeKnockout(match.knockout),
+        );
+    return true;
+  }
+
   Future<HubEvent> _nextEvent() async {
     _ref
       ..invalidate(hubDataProvider(careerId))
@@ -146,8 +187,9 @@ class SharedTurns {
   }
 
   /// Ends the turn of the manager who is on it: the career is then the next
-  /// one's. Returns who that is.
-  Future<CareerSeat?> pass() async {
+  /// one's. Returns who that is. With [again] it may be the same one: what
+  /// he has done was done ahead, and he has not had his turn.
+  Future<CareerSeat?> pass({bool again = false}) async {
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     final me = (await _seats.all()).where((s) => s.active).firstOrNull;
     if (career == null || me == null) return null;
@@ -155,7 +197,7 @@ class SharedTurns {
       await _seats.setOpened(me.seat, career.cyclePointer);
     }
     final next = await SharedWorld(_ref, careerId).next(
-      exceptActive: !me.gone,
+      exceptActive: !me.gone && !again,
     );
     if (next == null) return null;
     await _seats.activate(next.seat);

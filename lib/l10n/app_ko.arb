@@ -6672,5 +6672,20 @@
   "achStepChampionship": "선수권",
   "achStepTitle": "우승",
   "achStepWorlds": "세계 무대",
-  "achStepMedal": "메달"
+  "achStepMedal": "메달",
+  "onlinePickTeamFirst": "먼저 팀을 선택하세요",
+  "onlineMayPlay": "지금 플레이 가능",
+  "onlinePlayedWaits": "경기 완료, 다른 사람 대기 중",
+  "onlineWaitsTurn": "차례를 기다리는 중",
+  "onlineBothPlay": "{player} 차례이며, 나도 플레이할 수 있습니다",
+  "onlinePlayedWaitsFor": "경기 완료. {player} 기다리는 중",
+  "onlineCareerPlayedNote": "내 경기를 마쳤습니다. 내 차례가 되면 커리어에 반영됩니다.",
+  "onlineCareerRecord": "커리어 전적",
+  "onlineTeamPage": "팀 페이지",
+  "onlineSaveClose": "모두 저장하고 닫기",
+  "onlineSaveCloseBody": "커리어가 저장되며 다시 열 때까지 아무도 플레이할 수 없습니다. 그동안 차례 시간은 멈춥니다.",
+  "onlineClosed": "저장 후 닫힘",
+  "onlineClosedBy": "{player} 님이 커리어를 저장하고 닫았습니다. 다시 열리면 계속됩니다.",
+  "onlineClosedMine": "커리어를 저장하고 닫았습니다. 다른 사람들은 다시 열리기를 기다리고 있습니다.",
+  "onlineOpenAgain": "모두에게 열기"
 }

@@ -28,6 +28,8 @@ export interface Settings {
   limit: number;
   expiry: "assistant" | "forfeit";
   teams: "own" | "random";
+  /** Saved and closed by the host: no time runs until they open it again. */
+  paused?: boolean;
 }
 
 interface Member {
@@ -45,6 +47,19 @@ interface Turn {
   deadline: number | null;
   /** Whether a match of this turn has been given its time already. */
   match?: boolean;
+  /** What was left of it, in milliseconds, when the host closed the career. */
+  left?: number | null;
+}
+
+/**
+ * What a manager of a shared career has done ahead of their turn: their
+ * squad, and the match they have played with it. Whoever brings the career
+ * to them next has it count (see `docs/online.md`).
+ */
+interface Ahead {
+  id: string;
+  /** How the match ended, for the others to see; null for a squad alone. */
+  match: Json | null;
 }
 
 interface LogEntry {
@@ -69,6 +84,10 @@ interface Meta {
   version: number;
   turn: Turn | null;
   log: LogEntry[];
+  /** By player; the thing itself is kept apart. */
+  ahead?: Record<string, Ahead>;
+  /** Who has been told that they can play, and has not played since. */
+  told?: string[];
 }
 
 export type Reply = { ok: Json } | { error: string; status: number };
@@ -82,6 +101,7 @@ const CAREER_IDLE = 180 * 86_400_000;
 /** What a shared career's pieces may be called, and how big they may get. */
 const PART = /^[0-9a-f]{32}(-\d{1,2})?$/;
 const MAX_PART = 1_400_000;
+const MAX_AHEAD = 1_000_000;
 const MAX_CAREER = 80_000_000;
 /** How much of it one answer carries. */
 const PARTS_AT_ONCE = 3_000_000;
@@ -166,6 +186,19 @@ export class Room extends DurableObject<Env> {
     return { ok: { parts } };
   }
 
+  /** What the managers have played ahead of their turns, by player. */
+  async aheads(player: string): Promise<Reply> {
+    const m = this.meta;
+    if (!m) return no(404, "no_room");
+    if (!this.member(player)) return no(403, "not_member");
+    const all: Json = {};
+    for (const [id, a] of Object.entries(m.ahead ?? {})) {
+      const data = await this.ctx.storage.get<string>(`ahead:${id}`);
+      if (data !== undefined) all[id] = { id: a.id, data };
+    }
+    return { ok: { ahead: all } };
+  }
+
   /** Where a shared career's pieces are kept. */
   private pieces(): SqlStorage {
     const { sql } = this.ctx.storage;
@@ -234,7 +267,11 @@ export class Room extends DurableObject<Env> {
       member.lineup = null;
       if (this.live?.players.includes(player)) await this.endLive();
       // Their turn is the assistant's at once, not when the time runs out.
-      if (m.turn?.player === player) m.turn.deadline = Date.now();
+      if (m.turn?.player === player) {
+        if (m.settings.paused) m.turn.left = 0;
+        else m.turn.deadline = Date.now();
+      }
+      await this.forgetAhead(player);
     }
     const next = m.members.find((x) => !x.left);
     if (!next) {
@@ -253,6 +290,8 @@ export class Room extends DurableObject<Env> {
     if (!member) return no(403, "not_member");
     const before = m.turn;
     let result: Reply | null;
+    /** Who may play beside the one on turn. */
+    let able: string[] = [];
     switch (action) {
       case "team":
         result = this.pickTeam(member, body);
@@ -265,6 +304,7 @@ export class Room extends DurableObject<Env> {
         break;
       case "start":
         result = await this.start(player, body);
+        able = this.players(body["able"]);
         break;
       case "lineup":
         // At any time: it is what the team plays when they are not there.
@@ -281,6 +321,13 @@ export class Room extends DurableObject<Env> {
         break;
       case "career":
         result = await this.playCareer(player, body);
+        able = this.players(body["able"]);
+        break;
+      case "ahead":
+        result = await this.playAhead(player, body);
+        break;
+      case "pause":
+        result = this.pause(player, body);
         break;
       case "draft":
         result = await this.keepDraft(player, body);
@@ -296,11 +343,83 @@ export class Room extends DurableObject<Env> {
     }
     if (result) return result;
     await this.save();
-    const { turn } = m;
-    if (turn && turn !== before && turn.player !== player && this.member(turn.player)) {
-      this.ctx.waitUntil(notify(this.env, turn.player, "turn", m));
-    }
+    if (m.turn && m.turn !== before) await this.tellTurn(player, m.turn.player, able);
     return { ok: this.shown() };
+  }
+
+  /**
+   * Tells the one on turn, and those who may play beside them, that they can;
+   * once, until they have. [player] is here and knows.
+   */
+  private async tellTurn(player: string, turn: string, able: string[]) {
+    const m = this.meta!;
+    if (m.settings.paused) return;
+    const told = new Set(m.settings.mode === "career" ? (m.told ?? []) : []);
+    // What they have played ahead is still to count: it is not their turn.
+    const waits = (id: string) => id === player || told.has(id) || !this.member(id) || m.ahead?.[id]?.match;
+    const now = [...new Set([turn, ...able])].filter((id) => !waits(id));
+    if (now.length === 0) return;
+    m.told = [...told, ...now];
+    await this.save();
+    for (const id of now) this.ctx.waitUntil(notify(this.env, id, "turn", m));
+  }
+
+  /** Those of [ids], as a game sent them, who sit here. */
+  private players(ids: unknown): string[] {
+    return Array.isArray(ids) ? ids.filter((id): id is string => typeof id === "string" && !!this.member(id)) : [];
+  }
+
+  private played(player: string) {
+    const m = this.meta!;
+    m.told = (m.told ?? []).filter((id) => id !== player);
+  }
+
+  /** Keeps what [player] has done ahead of their turn in place of the last. */
+  private async playAhead(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    if (m.phase !== "playing" || m.settings.mode !== "career") return no(409, "not_playing");
+    const { id, data, match } = body;
+    if (typeof id !== "string" || !/^[\w-]{1,40}$/.test(id) || typeof data !== "string") return no(400, "bad_request");
+    if (data.length > MAX_AHEAD) return no(413, "too_large");
+    const seen = match !== null && typeof match === "object" ? (match as Json) : null;
+    if (JSON.stringify(seen).length > 2000) return no(413, "too_large");
+    await this.ctx.storage.put(`ahead:${player}`, data);
+    m.ahead = { ...m.ahead, [player]: { id, match: seen } };
+    this.played(player);
+    return null;
+  }
+
+  private async forgetAhead(player: string) {
+    const m = this.meta!;
+    if (!m.ahead?.[player]) return;
+    delete m.ahead[player];
+    await this.ctx.storage.delete(`ahead:${player}`);
+  }
+
+  /**
+   * The host saves the career and closes it for everybody, or opens it again.
+   * A match somebody is in the middle of may still be handed in.
+   */
+  private pause(player: string, body: Json): Reply | null {
+    const m = this.meta!;
+    if (m.host !== player) return no(403, "host_only");
+    if (m.phase !== "playing" || !m.turn || m.settings.mode !== "career") return no(409, "not_playing");
+    const on = body["on"] === true;
+    if (on === (m.settings.paused ?? false)) return null;
+    const now = Date.now();
+    const { turn } = m;
+    if (on) {
+      m.settings.paused = true;
+      turn.left = turn.deadline === null ? null : Math.max(0, turn.deadline - now);
+      turn.deadline = null;
+    } else {
+      delete m.settings.paused;
+      // At least a minute: nobody sits waiting for it to open.
+      const left = turn.left ?? null;
+      m.turn = { player: turn.player, since: now, deadline: left === null ? null : now + (left > 0 ? Math.max(left, 60_000) : 0) };
+      m.told = [];
+    }
+    return null;
   }
 
   private pickTeam(member: Member, body: Json): Reply | null {
@@ -380,10 +499,13 @@ export class Room extends DurableObject<Env> {
     return null;
   }
 
-  /** Whether the turn is [player]'s to play: theirs, or run out. */
+  /**
+   * Whether the turn is [player]'s to play: theirs, run out, or one whose
+   * manager has played it ahead, which anybody may file.
+   */
   private mayPlay(player: string): boolean {
-    const turn = this.meta!.turn;
-    return turn !== null && (turn.player === player || this.expired(turn));
+    const { turn, ahead } = this.meta!;
+    return turn !== null && (turn.player === player || this.expired(turn) || !!ahead?.[turn.player]?.match);
   }
 
   /**
@@ -406,14 +528,28 @@ export class Room extends DurableObject<Env> {
     }
     if (!m.members.some((x) => x.id === body["next"])) return no(400, "bad_request");
     if (!this.onlyParts(body["parts"])) return no(409, "parts_missing");
-    const by = turn.player === player ? "player" : "assistant";
+    const used = body["used"];
+    const filed = used !== null && typeof used === "object" ? Object.entries(used as Json) : [];
+    const mine = turn.player === player || filed.some(([id]) => id === turn.player);
+    const by = mine ? "player" : "assistant";
     const same = body["next"] === turn.player;
-    if (!same || matches.length > 0 || by === "assistant") this.setTurn(body["next"]);
+    if (!same || matches.length > 0 || turn.player !== player) this.setTurn(body["next"]);
     const at = Date.now();
-    for (const match of matches as Json[]) m.log.push({ at, player: turn.player, by, match });
+    // Those played ahead come along with the turn, each with whose it is.
+    const whose = (match: Json) => {
+      const id = match["player"];
+      return typeof id === "string" && id !== turn.player && m.members.some((x) => x.id === id) ? id : null;
+    };
+    for (const match of matches as Json[]) {
+      const other = whose(match);
+      m.log.push({ at, player: other ?? turn.player, by: other ? "player" : by, match });
+    }
     m.log = m.log.slice(-60);
     await this.keep(body["state"]);
-    for (const match of matches as Json[]) await this.fileMatch(turn.player, match);
+    for (const match of matches as Json[]) await this.fileMatch(whose(match) ?? turn.player, match);
+    if (!same || matches.length > 0) this.played(turn.player);
+    // One sent anew since it was fetched is still to be played.
+    for (const [id, which] of filed) if (m.ahead?.[id]?.id === which) await this.forgetAhead(id);
     return null;
   }
 
@@ -615,11 +751,10 @@ export class Room extends DurableObject<Env> {
     const next = m.members.find((x) => x.id === player);
     if (!next) return false;
     const now = Date.now();
-    m.turn = {
-      player: next.id,
-      since: now,
-      deadline: next.left ? now : m.settings.limit === 0 ? null : now + m.settings.limit * 1000,
-    };
+    const time = next.left ? 0 : m.settings.limit === 0 ? null : m.settings.limit * 1000;
+    m.turn = m.settings.paused
+      ? { player: next.id, since: now, deadline: null, left: time }
+      : { player: next.id, since: now, deadline: time === null ? null : now + time };
     return true;
   }
 
@@ -688,6 +823,7 @@ const seat = (id: string): Member => ({ id, nation: null, ready: false, left: fa
 
 /** Lets [turn] run for [ms] more at the least. */
 function atLeast(turn: Turn, ms: number) {
+  if (turn.left != null) turn.left = Math.max(turn.left, ms);
   if (turn.deadline !== null) turn.deadline = Math.max(turn.deadline, Date.now() + ms);
 }
 
