@@ -6793,6 +6793,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get objectiveReachSemis => 'Vào bán kết';
 
   @override
+  String get objectiveTopThree => 'Kết thúc trong top 3';
+
+  @override
+  String get objectiveTopTwo => 'Kết thúc trong top 2';
+
+  @override
   String get objectiveReachQuarters => 'Vào tứ kết';
 
   @override

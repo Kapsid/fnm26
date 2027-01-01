@@ -6816,6 +6816,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get objectiveReachSemis => 'Bejutni az elődöntőbe';
 
   @override
+  String get objectiveTopThree => 'Az első három között végezni';
+
+  @override
+  String get objectiveTopTwo => 'Az első kettő között végezni';
+
+  @override
   String get objectiveReachQuarters => 'Bejutni a negyeddöntőbe';
 
   @override

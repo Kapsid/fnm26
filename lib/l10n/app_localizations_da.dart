@@ -6844,6 +6844,12 @@ class AppLocalizationsDa extends AppLocalizations {
   String get objectiveReachSemis => 'Nå semifinalen';
 
   @override
+  String get objectiveTopThree => 'Slut i top 3';
+
+  @override
+  String get objectiveTopTwo => 'Slut i top 2';
+
+  @override
   String get objectiveReachQuarters => 'Nå kvartfinalen';
 
   @override

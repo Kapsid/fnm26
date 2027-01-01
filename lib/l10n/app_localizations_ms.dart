@@ -6818,6 +6818,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get objectiveReachSemis => 'Mara ke separuh akhir';
 
   @override
+  String get objectiveTopThree => 'Tamat dalam tiga teratas';
+
+  @override
+  String get objectiveTopTwo => 'Tamat dalam dua teratas';
+
+  @override
   String get objectiveReachQuarters => 'Mara ke suku akhir';
 
   @override

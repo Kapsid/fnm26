@@ -6686,6 +6686,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get objectiveReachSemis => '打进半决赛';
 
   @override
+  String get objectiveTopThree => '进入前三名';
+
+  @override
+  String get objectiveTopTwo => '进入前两名';
+
+  @override
   String get objectiveReachQuarters => '打进八强';
 
   @override

@@ -10663,6 +10663,18 @@ abstract class AppLocalizations {
   /// **'Reach the semi-finals'**
   String get objectiveReachSemis;
 
+  /// The board's demand at a regional cup decided by a table or a third-place match rather than semi-finals: finish third or better.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top three'**
+  String get objectiveTopThree;
+
+  /// The board's demand at a regional cup decided by a single table, with no final: finish second or better.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top two'**
+  String get objectiveTopTwo;
+
   /// Shared label: objectiveReachQuarters
   ///
   /// In en, this message translates to:

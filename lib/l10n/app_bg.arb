@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "Спечели Световното първенство",
   "objectiveReachFinal": "Стигни до финала",
   "objectiveReachSemis": "Стигни до полуфиналите",
+  "objectiveTopThree": "Завърши в първите три",
+  "objectiveTopTwo": "Завърши в първите две",
   "objectiveReachQuarters": "Стигни до четвъртфиналите",
   "objectiveReachKnockouts": "Стигни до елиминационната фаза",
   "objectiveQualify": "Класирай се за Световното първенство",

@@ -6983,6 +6983,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get objectiveReachSemis => 'بلوغ نصف النهائي';
 
   @override
+  String get objectiveTopThree => 'إنهاء البطولة ضمن الثلاثة الأوائل';
+
+  @override
+  String get objectiveTopTwo => 'إنهاء البطولة ضمن المركزين الأولين';
+
+  @override
   String get objectiveReachQuarters => 'بلوغ ربع النهائي';
 
   @override

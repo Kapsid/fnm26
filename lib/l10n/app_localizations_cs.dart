@@ -7101,6 +7101,12 @@ class AppLocalizationsCs extends AppLocalizations {
   String get objectiveReachSemis => 'Postoupit do semifinále';
 
   @override
+  String get objectiveTopThree => 'Skončit do třetího místa';
+
+  @override
+  String get objectiveTopTwo => 'Skončit do druhého místa';
+
+  @override
   String get objectiveReachQuarters => 'Postoupit do čtvrtfinále';
 
   @override

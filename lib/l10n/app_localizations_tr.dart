@@ -6794,6 +6794,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get objectiveReachSemis => 'Yarı finale çık';
 
   @override
+  String get objectiveTopThree => 'İlk üçe gir';
+
+  @override
+  String get objectiveTopTwo => 'İlk ikiye gir';
+
+  @override
   String get objectiveReachQuarters => 'Çeyrek finale çık';
 
   @override

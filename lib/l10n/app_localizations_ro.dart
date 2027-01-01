@@ -7025,6 +7025,12 @@ class AppLocalizationsRo extends AppLocalizations {
   String get objectiveReachSemis => 'Atingerea semifinalelor';
 
   @override
+  String get objectiveTopThree => 'Terminarea între primele trei';
+
+  @override
+  String get objectiveTopTwo => 'Terminarea între primele două';
+
+  @override
   String get objectiveReachQuarters => 'Atingerea sferturilor';
 
   @override

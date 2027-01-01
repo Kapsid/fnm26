@@ -6659,6 +6659,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get objectiveReachSemis => '4강 진출';
 
   @override
+  String get objectiveTopThree => '3위 이내로 마치기';
+
+  @override
+  String get objectiveTopTwo => '2위 이내로 마치기';
+
+  @override
   String get objectiveReachQuarters => '8강 진출';
 
   @override

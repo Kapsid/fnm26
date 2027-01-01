@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "Виграти чемпіонат світу",
   "objectiveReachFinal": "Дійти до фіналу",
   "objectiveReachSemis": "Дійти до півфіналу",
+  "objectiveTopThree": "Посісти місце не нижче третього",
+  "objectiveTopTwo": "Посісти місце не нижче другого",
   "objectiveReachQuarters": "Дійти до чвертьфіналу",
   "objectiveReachKnockouts": "Вийти в плей-оф",
   "objectiveQualify": "Кваліфікуватися на чемпіонат світу",

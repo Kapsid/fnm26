@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "Remporter le Championnat du monde",
   "objectiveReachFinal": "Atteindre la finale",
   "objectiveReachSemis": "Atteindre les demi-finales",
+  "objectiveTopThree": "Finir dans les trois premiers",
+  "objectiveTopTwo": "Finir dans les deux premiers",
   "objectiveReachQuarters": "Atteindre les quarts de finale",
   "objectiveReachKnockouts": "Atteindre la phase à élimination directe",
   "objectiveQualify": "Se qualifier pour le Championnat du monde",

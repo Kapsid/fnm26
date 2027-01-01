@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "世界選手権優勝",
   "objectiveReachFinal": "決勝進出",
   "objectiveReachSemis": "準決勝進出",
+  "objectiveTopThree": "3位以内に入る",
+  "objectiveTopTwo": "2位以内に入る",
   "objectiveReachQuarters": "準々決勝進出",
   "objectiveReachKnockouts": "決勝トーナメント進出",
   "objectiveQualify": "世界選手権出場",

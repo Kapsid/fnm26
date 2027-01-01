@@ -209,6 +209,8 @@ MsgKey objectiveDemandKey(
       _ => MsgKey.objectiveNcSurvive,
     };
   }
+  // The lightest qualifying brief (see [easedBriefTarget]): not last.
+  if (offTheBottom && target == 1) return MsgKey.objectiveNcOffTheBottom;
   if (graded && target == 1) return MsgKey.objectiveQualifyingChallenge;
   // A championship with no quarter-finals (Oceania's goes from its groups
   // into the semi-finals): the rung of a quarter-final is its semi-final,
@@ -218,6 +220,13 @@ MsgKey objectiveDemandKey(
           tier == TournamentTier.continentalSecond) &&
       _continentalLadderOf(competition) == KnockoutLadder.semiFinals) {
     return MsgKey.objectiveReachSemis;
+  }
+  // A regional cup that plays no semi-finals: the rung is third place, and
+  // where there is no final either, the rung above it second place.
+  final table = _tableCupOf(tier, competition);
+  if (table != null && target == 5) return MsgKey.objectiveTopThree;
+  if (table != null && target == 6 && table.groups == 1) {
+    return MsgKey.objectiveTopTwo;
   }
   return switch (target) {
     7 => MsgKey.objectiveWinTournament,
@@ -272,6 +281,10 @@ MsgKey objectiveFinishKey(
       2 => MsgKey.finishNcStayedUp,
       _ => MsgKey.finishNcBottom,
     };
+  }
+  if (offTheBottom && ordinal == 1) return MsgKey.finishNcClearOfBottom;
+  if (ordinal == 5 && _tableCupOf(tier, competition) != null) {
+    return MsgKey.finishThirdPlace;
   }
   return switch (ordinal) {
     7 => MsgKey.finishChampions,
@@ -343,6 +356,18 @@ MsgKey _ncChampions(String? competition) => switch (competition?.trim()) {
   NationsCups.africa => MsgKey.finishNcChampionsAfrica,
   _ => MsgKey.finishNcChampions,
 };
+
+/// The regional cup stored as [competition] when it plays no semi-finals (the
+/// East Asia Cup's single table, the Central Asia Cup's two groups whose
+/// winners meet in the final), or null. The board's semi-final rung there is
+/// third place (see [_regionalOutcome]).
+RegionalCup? _tableCupOf(TournamentTier tier, String? competition) {
+  if (!regionalTiers.contains(tier)) return null;
+  final cup = RegionalCups.all
+      .where((c) => c.name == competition?.trim())
+      .firstOrNull;
+  return cup != null && (cup.groups == 1 || cup.winnersFinal) ? cup : null;
+}
 
 /// The knockout shape of the continental championship stored as
 /// [competition], or null when it is none.
@@ -422,6 +447,17 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         career.cyclePointer,
         briefRulesV4Kind,
       );
+  // Which briefs are a rung lighter because the side missed them last cycle
+  // (see [easedBriefTarget]). Marked when the cycle opened, so a cycle under
+  // way when a save is updated keeps the briefs it opened with.
+  Future<bool> eased(TournamentTier tier) async =>
+      v4 &&
+      worldRank > easedBriefBelowRank &&
+      await comp.hasWatchedDraw(
+        careerId,
+        career.cyclePointer,
+        easedBriefKind(tier),
+      );
   // THIS cycle's fixtures only. Reading the nation's whole history meant a
   // manager who once reached a World Cup semi-final was still credited with it
   // four, eight and twelve years later: every objective read as met the moment
@@ -459,6 +495,25 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
             places: cup.size,
           )
         : (target: usual, graded: false);
+    Future<({int target, bool graded})> briefFor(TournamentTier tier) async {
+      if (!await eased(tier)) return brief;
+      final lighter = easedBriefTarget(
+        brief.target,
+        ladder: ObjectiveLadder.continental(conf),
+        lowest: cup.qualifying ? 1 : 3,
+      );
+      // Eased out of "qualify": the graded brief, worded as one.
+      return (
+        target: lighter,
+        graded: brief.graded || (lighter == 1 && brief.target > 1),
+      );
+    }
+
+    // Already on the lowest rung, and missed: clear of the bottom of the
+    // qualifying group will do this time.
+    Future<bool> notLastWillDo(TournamentTier tier) async =>
+        brief.target == 1 && cup.qualifying && await eased(tier);
+
     final target = brief.target;
     // A biennial championship (North America's, Africa's: see
     // [ContinentalBiennial]) sets a brief for each edition: the first at
@@ -470,6 +525,10 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
     if (biennial && target > 0) {
       final wcYear = CareerService.worldCupYear(career.cyclePointer);
       for (final e in const [0, 1]) {
+        final tier = e == 0
+            ? TournamentTier.continental
+            : TournamentTier.continentalSecond;
+        final notLast = await notLastWillDo(tier);
         final o = await _biennialEditionBrief(
           comp: comp,
           careerId: careerId,
@@ -479,18 +538,18 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           wcYear: wcYear,
           edition: e,
           fixtures: fixtures,
+          notLast: notLast,
         );
+        final b = await briefFor(tier);
         out.add((
-          tier: e == 0
-              ? TournamentTier.continental
-              : TournamentTier.continentalSecond,
+          tier: tier,
           competition: cup.name,
-          target: target,
+          target: b.target,
           decided: o.decided,
-          met: o.decided && o.actual >= target,
+          met: o.decided && o.actual >= b.target,
           actual: o.actual,
-          offTheBottom: false,
-          graded: brief.graded,
+          offTheBottom: notLast,
+          graded: b.graded,
           ladder: ObjectiveLadder.continental(conf),
           deeper: false,
         ));
@@ -507,6 +566,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
             cycle: career.cyclePointer,
           );
     final decided = run.over;
+    final notLast =
+        !biennial && await notLastWillDo(TournamentTier.continental);
     var actual = run.ordinal;
     if (actual == 0 && !biennial) {
       actual = await _qualifyingOrdinal(
@@ -515,19 +576,21 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
         nationId: career.nationId,
         kind: CompetitionKind.continentalQualifying,
         confederation: conf,
+        notLast: notLast,
       );
     }
     // No brief (0): nothing for the board to grade.
     if (target > 0 && !biennial) {
+      final b = await briefFor(TournamentTier.continental);
       out.add((
         tier: TournamentTier.continental,
         competition: cup.name,
-        target: target,
+        target: b.target,
         decided: decided,
-        met: decided && actual >= target,
+        met: decided && actual >= b.target,
         actual: actual,
-        offTheBottom: false,
-        graded: brief.graded,
+        offTheBottom: notLast,
+        graded: b.graded,
         ladder: ObjectiveLadder.continental(conf),
         deeper: false,
       ));
@@ -616,7 +679,16 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
             : (top: 0.6, below: 0.35),
       );
     }
-    final target = minnowNationsCupTarget(usual, minnow: minnow);
+    var target = minnowNationsCupTarget(usual, minnow: minnow);
+    if (await eased(TournamentTier.nationsCup)) {
+      target = easedBriefTarget(
+        target,
+        ladder: zones
+            ? KnockoutLadder.zonesNationsCup
+            : KnockoutLadder.roundOf16,
+        lowest: 2,
+      );
+    }
     // The league is built when the cycle opens, two years before a ball is
     // kicked: a table of nothing played lists its members in draw order, and
     // read as a place it printed "So far: top half" on day one. No place
@@ -793,7 +865,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           confederation: me.confederation,
           confederationSize: _sizeOf(nations, me.confederation),
         );
-  final wcBrief = v4 && me != null
+  final wcSet = v4 && me != null
       ? gradedQualifyingTarget(
           wcUsual,
           confederationRank: _rankWithin(
@@ -807,6 +879,19 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
           ).finalsBerths,
         )
       : (target: wcUsual, graded: false);
+  var wcBrief = wcSet;
+  final wcEased = await eased(TournamentTier.world);
+  if (wcEased) {
+    final lighter = easedBriefTarget(
+      wcSet.target,
+      ladder: KnockoutLadder.roundOf32,
+      lowest: 1,
+    );
+    wcBrief = (
+      target: lighter,
+      graded: wcSet.graded || (lighter == 1 && wcSet.target > 1),
+    );
+  }
   // A host handed the World Championship by its scenario (see
   // `WorldCupHosts.forcedWorldHosts`) is in it from the start: the board
   // asks it, as the scenario does, to get out of the group at the least.
@@ -816,6 +901,8 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
     nations,
   ).contains(career.nationId);
   final wcTarget = handedHost && wcBrief.target < 3 ? 3 : wcBrief.target;
+  // Already on the lowest rung, and missed: not last will do this time.
+  final wcNotLast = wcEased && wcSet.target == 1 && !handedHost;
   // A calendar2 World Championship is drawn (and stored) the day qualifying
   // ends, months before its finals exist: read the draw until then.
   final wcDrawn = await _storedWorldDrawRun(
@@ -861,6 +948,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       nationId: career.nationId,
       kind: CompetitionKind.worldCupQualifying,
       confederation: conf,
+      notLast: wcNotLast,
     );
   }
   final wcDecided =
@@ -896,7 +984,7 @@ cycleObjectiveOutcomesProvider = FutureProvider.autoDispose.family<List<Objectiv
       decided: wcDecided,
       met: wcDecided && wcActual >= wcTarget,
       actual: wcActual,
-      offTheBottom: false,
+      offTheBottom: wcNotLast,
       graded: wcBrief.graded && !handedHost,
       ladder: wcLadder,
       deeper: wcActual == 3 && wcFixturesReached('R16'),
@@ -1382,6 +1470,7 @@ Future<({int actual, bool decided})> _biennialEditionBrief({
   required int wcYear,
   required int edition,
   required List<Fixture> fixtures,
+  bool notLast = false,
 }) async {
   final year = ContinentalBiennial.finalsYear(
     conf,
@@ -1418,7 +1507,9 @@ Future<({int actual, bool decided})> _biennialEditionBrief({
     for (final t in tables) {
       final idx = t.standings.indexWhere((s) => s.nationId == nationId);
       if (idx < 0) continue;
-      actual = idx < (t.standings.length + 1) ~/ 2 ? 1 : 0;
+      actual = _metQualifyingBar(idx, t.standings.length, notLast: notLast)
+          ? 1
+          : 0;
     }
   }
   // Out of it: drawn without the side, or every one of its finals games
@@ -1732,6 +1823,53 @@ const briefRulesV3Kind = 'briefRules3';
 /// [briefRulesV3Kind]; a cycle already under way when a save is updated keeps
 /// the brief it opened with until it ends.
 const briefRulesV4Kind = 'briefRules4';
+
+/// Marks a cycle whose brief for [tier] is a rung lighter, because the side
+/// missed the last cycle's (1.3; see [easedBriefTarget]). Written when the
+/// cycle opens, for the same nation only: a new job starts on its usual
+/// briefs.
+String easedBriefKind(TournamentTier tier) => 'briefEased:${tier.name}';
+
+/// The tiers whose briefs follow what the side last achieved. A regional
+/// cup's are left alone: only its field's best are set one at all.
+const List<TournamentTier> easedBriefTiers = [
+  TournamentTier.world,
+  TournamentTier.continental,
+  TournamentTier.continentalSecond,
+  TournamentTier.nationsCup,
+];
+
+/// The world rank down to which no brief is ever eased: a leading nation is
+/// asked for what it always was.
+const int easedBriefBelowRank = 50;
+
+/// The brief of a side that missed its last one in the same competition: one
+/// rung below the [usual] one, as [ladder] plays them, never below [lowest].
+///
+/// A brief is set from the ranking alone, so a side whose squad is weaker
+/// than its rank was told the same thing cycle after cycle, missed it every
+/// time and sat on a confidence of 0 (a player's report, 1.2.3: two briefs
+/// of twenty in five cycles). It is a single rung however many were missed,
+/// and a brief met brings the usual one back with the next cycle. A side
+/// whose usual brief is the top half of its qualifying group (1) already is
+/// asked not to finish last instead (see [_metQualifyingBar]).
+int easedBriefTarget(
+  int usual, {
+  required KnockoutLadder ladder,
+  required int lowest,
+}) {
+  for (var t = usual - 1; t >= lowest; t--) {
+    // A rung the tournament does not play is no easier than the one above it.
+    final gap = ObjectiveLadder.gap(
+      target: t,
+      actual: usual,
+      ladder: ladder,
+      lumped: true,
+    );
+    if (gap > 0) return t;
+  }
+  return usual;
+}
 
 /// Whether a side at [confederationRank] is weak for a competition its
 /// confederation has [places] in: ranked in roughly the bottom third of those
@@ -2163,6 +2301,7 @@ Future<int> _qualifyingOrdinal({
   required int nationId,
   required CompetitionKind kind,
   Confederation? confederation,
+  bool notLast = false,
 }) async {
   final tables = await comp.tournamentGroupTables(
     careerId,
@@ -2172,12 +2311,19 @@ Future<int> _qualifyingOrdinal({
   for (final t in tables) {
     final idx = t.standings.indexWhere((s) => s.nationId == nationId);
     if (idx < 0) continue;
-    // Top half, counted the same way the Nations Cup counts it: an odd group
-    // gives the middle place to the top half.
-    return idx < (t.standings.length + 1) ~/ 2 ? 1 : 0;
+    return _metQualifyingBar(idx, t.standings.length, notLast: notLast) ? 1 : 0;
   }
   return 1;
 }
+
+/// Whether the place at [idx] (0 = first) of a qualifying group of [size]
+/// clears the lowest rung of the ladder: the top half, counted the same way
+/// the Nations Cup counts it (an odd group gives the middle place to the top
+/// half), or with [notLast] anywhere but the last place. The softer bar is
+/// only ever set for the cycle after the top half was missed (see
+/// [easedBriefTarget]): as the usual one, it passed itself.
+bool _metQualifyingBar(int idx, int size, {required bool notLast}) =>
+    notLast ? idx < size - 1 : idx < (size + 1) ~/ 2;
 
 /// The board's demand, worded generically — the competition it applies to is
 /// named alongside it, since a cycle now carries a continental objective as

@@ -1726,6 +1726,8 @@
   "objectiveWinWorldCup": "الفوز ببطولة العالم",
   "objectiveReachFinal": "بلوغ النهائي",
   "objectiveReachSemis": "بلوغ نصف النهائي",
+  "objectiveTopThree": "إنهاء البطولة ضمن الثلاثة الأوائل",
+  "objectiveTopTwo": "إنهاء البطولة ضمن المركزين الأولين",
   "objectiveReachQuarters": "بلوغ ربع النهائي",
   "objectiveReachKnockouts": "بلوغ الأدوار الإقصائية",
   "objectiveQualify": "التأهل إلى بطولة العالم",

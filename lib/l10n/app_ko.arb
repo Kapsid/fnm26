@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "세계 선수권 우승",
   "objectiveReachFinal": "결승 진출",
   "objectiveReachSemis": "4강 진출",
+  "objectiveTopThree": "3위 이내로 마치기",
+  "objectiveTopTwo": "2위 이내로 마치기",
   "objectiveReachQuarters": "8강 진출",
   "objectiveReachKnockouts": "토너먼트 진출",
   "objectiveQualify": "세계 선수권 본선 진출",

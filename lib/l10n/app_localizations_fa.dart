@@ -6848,6 +6848,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get objectiveReachSemis => 'رسیدن به نیمه‌نهایی';
 
   @override
+  String get objectiveTopThree => 'قرار گرفتن در میان سه تیم برتر';
+
+  @override
+  String get objectiveTopTwo => 'قرار گرفتن در میان دو تیم برتر';
+
+  @override
   String get objectiveReachQuarters => 'رسیدن به یک‌چهارم نهایی';
 
   @override

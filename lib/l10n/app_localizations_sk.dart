@@ -7112,6 +7112,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get objectiveReachSemis => 'Postúpiť do semifinále';
 
   @override
+  String get objectiveTopThree => 'Skončiť do tretieho miesta';
+
+  @override
+  String get objectiveTopTwo => 'Skončiť do druhého miesta';
+
+  @override
   String get objectiveReachQuarters => 'Postúpiť do štvrťfinále';
 
   @override

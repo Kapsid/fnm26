@@ -6834,6 +6834,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get objectiveReachSemis => 'Umabot sa semifinal';
 
   @override
+  String get objectiveTopThree => 'Magtapos sa top 3';
+
+  @override
+  String get objectiveTopTwo => 'Magtapos sa top 2';
+
+  @override
   String get objectiveReachQuarters => 'Umabot sa quarterfinal';
 
   @override

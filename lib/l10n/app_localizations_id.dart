@@ -6791,6 +6791,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get objectiveReachSemis => 'Capai semifinal';
 
   @override
+  String get objectiveTopThree => 'Finis di tiga besar';
+
+  @override
+  String get objectiveTopTwo => 'Finis di dua besar';
+
+  @override
   String get objectiveReachQuarters => 'Capai perempat final';
 
   @override

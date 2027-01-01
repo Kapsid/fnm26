@@ -6884,6 +6884,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get objectiveReachSemis => 'Arrivare in semifinale';
 
   @override
+  String get objectiveTopThree => 'Chiudere tra le prime tre';
+
+  @override
+  String get objectiveTopTwo => 'Chiudere tra le prime due';
+
+  @override
   String get objectiveReachQuarters => 'Arrivare ai quarti di finale';
 
   @override

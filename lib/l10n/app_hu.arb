@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "Megnyerni a világbajnokságot",
   "objectiveReachFinal": "Bejutni a döntőbe",
   "objectiveReachSemis": "Bejutni az elődöntőbe",
+  "objectiveTopThree": "Az első három között végezni",
+  "objectiveTopTwo": "Az első kettő között végezni",
   "objectiveReachQuarters": "Bejutni a negyeddöntőbe",
   "objectiveReachKnockouts": "Bejutni a kieséses szakaszba",
   "objectiveQualify": "Kijutni a világbajnokságra",
