@@ -9,14 +9,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/club_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/services/squad/absence_outlook.dart';
 import 'package:fnm/domain/services/squad/condition.dart';
+import 'package:fnm/features/player/desktop_player_card.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
-    show PlayerTraitGlyphs;
+    show PlayerDetailScreen, PlayerTraitGlyphs;
 import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/call_up_screen.dart';
@@ -24,9 +26,12 @@ import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/squad_legend_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+
+part 'squad_desktop_layout.dart';
 
 /// The Squad destination on a tablet: every eligible player in a sortable,
 /// full-width table with four views of the same rows. A row opens the
@@ -191,6 +196,22 @@ class _SquadTabletLayoutState extends ConsumerState<SquadTabletLayout> {
           if (data == null) return Center(child: Text(l.tacticsNoSquad));
           final rows = _rowsFor(data);
           final sets = _setsFor(l, data, outlooks, warnings);
+          if (AppLook.desktop) {
+            return _SquadDesktopBody(
+              careerId: widget.careerId,
+              data: data,
+              rows: rows,
+              sets: sets,
+              outlooks: outlooks,
+              line: _line,
+              position: _position,
+              onLine: (c) => setState(() {
+                _line = c;
+                _position = null;
+              }),
+              onPosition: (p) => setState(() => _position = p),
+            );
+          }
           return Padding(
             padding: const EdgeInsets.all(AppSpacing.md),
             child: PanelBox(
@@ -401,7 +422,8 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
           const SizedBox(width: 6),
         ],
         Flexible(child: Text(clubName(l, r.player.club))),
-        if (r.player.clubStars > 0) ...[
+        // On desktop the card beside the table has them.
+        if (r.player.clubStars > 0 && !AppLook.desktop) ...[
           const SizedBox(width: 6),
           ClubStars(r.player.clubStars, size: 10),
         ],
@@ -486,14 +508,22 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
   final conditionMark = GridColumn<NationSquadRow>(
     id: 'condMark',
     label: h(l.gridColCondition),
-    width: 76,
+    width: AppLook.desktop ? 110 : 76,
     gapBefore: 12,
     sortKey: shiftKey,
     firstAscending: true,
-    cell: (r) => Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: ConditionMark(condition: r.condition, size: 13),
-    ),
+    cell: (r) => AppLook.desktop
+        ? Tooltip(
+            message: freshnessWord(l, r.condition),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: SteelMeter(freshnessOf(r.condition)),
+            ),
+          )
+        : Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: ConditionMark(condition: r.condition, size: 13),
+          ),
   );
   return [
     GridColumnSet(

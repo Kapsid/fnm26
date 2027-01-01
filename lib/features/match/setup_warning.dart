@@ -186,9 +186,14 @@ bool setPiecesCovered(
 /// to play, and a manager who means it should not have to argue with a dialog
 /// every match. What he should not do is find out after the shoot-out.
 class SquadSetupWarning extends ConsumerWidget {
-  const SquadSetupWarning({required this.careerId, super.key});
+  const SquadSetupWarning({
+    required this.careerId,
+    this.gapBelow = AppSpacing.md,
+    super.key,
+  });
 
   final int careerId;
+  final double gapBelow;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -211,7 +216,7 @@ class SquadSetupWarning extends ConsumerWidget {
     };
 
     final card = Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: EdgeInsets.only(bottom: gapBelow),
       child: PlainCard(
         // Straight to the tab that holds both the armband and the takers,
         // rather than the lineup the manager then has to navigate off. Index 2

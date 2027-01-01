@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The sidebar's headings, top to bottom.
@@ -12,6 +13,7 @@ enum ShellSection { home, team, competitions, federation, history }
 enum ShellDestinationId {
   hub,
   inbox,
+  schedule,
   y,
   squad,
   tactics,
@@ -44,6 +46,7 @@ class ShellDestination {
     required this.path,
     this.query = const {},
     this.alsoActiveOn = const {},
+    this.desktopOnly = false,
   });
 
   final ShellDestinationId id;
@@ -58,13 +61,23 @@ class ShellDestination {
   /// Other screens that sit under this one, so it stays lit while they are up.
   final Set<String> alsoActiveOn;
 
+  /// A page of its own on the desktop game only; elsewhere the hub leads
+  /// there.
+  final bool desktopOnly;
+
   String location(int careerId) => Uri(
     path: path,
     queryParameters: {'careerId': '$careerId', ...query},
   ).toString();
 }
 
-const List<ShellDestination> shellDestinations = [
+/// The entries of the game being played: see [ShellDestination.desktopOnly].
+List<ShellDestination> get shellDestinations => [
+  for (final d in _allDestinations)
+    if (AppLook.desktop || !d.desktopOnly) d,
+];
+
+const List<ShellDestination> _allDestinations = [
   ShellDestination(
     id: ShellDestinationId.hub,
     section: ShellSection.home,
@@ -81,6 +94,13 @@ const List<ShellDestination> shellDestinations = [
     section: ShellSection.home,
     icon: Icons.mail_outline,
     path: Routes.messages,
+  ),
+  ShellDestination(
+    id: ShellDestinationId.schedule,
+    section: ShellSection.home,
+    icon: Icons.calendar_month_outlined,
+    path: Routes.schedule,
+    desktopOnly: true,
   ),
   ShellDestination(
     id: ShellDestinationId.y,
@@ -246,6 +266,7 @@ String shellDestinationLabel(AppLocalizations l, ShellDestinationId id) =>
     switch (id) {
       ShellDestinationId.hub => l.navHub,
       ShellDestinationId.inbox => l.sideInbox,
+      ShellDestinationId.schedule => l.recordsTileMatches,
       ShellDestinationId.y => l.navY,
       ShellDestinationId.squad => l.sideSquad,
       ShellDestinationId.tactics => l.sideTactics,

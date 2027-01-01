@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/app_date.dart';
@@ -22,11 +23,15 @@ import 'package:fnm/features/hub/progress_views.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/desktop_trend.dart';
+import 'package:fnm/shared/desktop/world_map.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'world_ranking_desktop_layout.dart';
 part 'world_ranking_tablet_layout.dart';
 
 /// The world ranking of every nation, filterable by confederation, with
@@ -139,6 +144,9 @@ class _WorldRankingScreenState extends ConsumerState<WorldRankingScreen> {
   @override
   Widget build(BuildContext context) {
     if (TabletShellScope.isActive(context)) {
+      if (AppLook.desktop) {
+        return _WorldRankingDesktopLayout(careerId: widget.careerId);
+      }
       return _WorldRankingTabletLayout(careerId: widget.careerId);
     }
     final careerId = widget.careerId;

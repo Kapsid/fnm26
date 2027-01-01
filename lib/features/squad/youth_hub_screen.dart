@@ -32,6 +32,12 @@ class YouthHubScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (TabletShellScope.isActive(context)) {
+      if (AppLook.desktop) {
+        return _YouthHubDesktopLayout(
+          careerId: careerId,
+          initialTab: initialTab.clamp(0, tabCount - 1),
+        );
+      }
       return _YouthHubTabletLayout(
         careerId: careerId,
         initialTab: initialTab.clamp(0, tabCount - 1),
@@ -508,7 +514,14 @@ class YouthHubSettings extends ConsumerWidget {
 /// trim of a pool over its limit, a youth injury or graduates that touch
 /// the senior squad.
 class YouthMessagesSwitch extends ConsumerWidget {
-  const YouthMessagesSwitch({required this.careerId, super.key});
+  const YouthMessagesSwitch({
+    required this.careerId,
+    this.short = false,
+    super.key,
+  });
+
+  /// Its name alone, what it does under the mouse: the desktop's strip.
+  final bool short;
 
   static const Key switchKey = Key('youthHub.messages');
 
@@ -518,6 +531,20 @@ class YouthMessagesSwitch extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final prefs = ref.watch(youthPrefsProvider(careerId)).valueOrNull;
+    if (short) {
+      return Tooltip(
+        message: l.youthHubMessagesSub,
+        child: lookSwitchTile(
+          key: switchKey,
+          contentPadding: EdgeInsets.zero,
+          value: prefs?.popups ?? false,
+          onChanged: prefs == null
+              ? null
+              : (v) => unawaited(_set(ref, popups: v)),
+          title: Text(l.youthSetupPopups, style: DesktopText.body),
+        ),
+      );
+    }
     return AppCard(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
       child: lookSwitchTile(
@@ -525,12 +552,7 @@ class YouthMessagesSwitch extends ConsumerWidget {
         value: prefs?.popups ?? false,
         onChanged: prefs == null
             ? null
-            : (v) async {
-                await ref
-                    .read(youthTeamRepositoryProvider)
-                    .setPrefs(careerId, popups: v);
-                ref.invalidate(youthPrefsProvider(careerId));
-              },
+            : (v) => unawaited(_set(ref, popups: v)),
         title: Text(l.youthSetupPopups),
         subtitle: Text(
           l.youthHubMessagesSub,
@@ -540,6 +562,13 @@ class YouthMessagesSwitch extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _set(WidgetRef ref, {required bool popups}) async {
+    await ref
+        .read(youthTeamRepositoryProvider)
+        .setPrefs(careerId, popups: popups);
+    ref.invalidate(youthPrefsProvider(careerId));
   }
 }
 

@@ -323,7 +323,7 @@ class _DesktopTacticsPitchState extends State<DesktopTacticsPitch> {
       children: [
         Positioned.fill(
           child: RepaintBoundary(
-            child: CustomPaint(painter: _GrassPainter(g)),
+            child: CustomPaint(painter: DesktopGrassPainter(g)),
           ),
         ),
         Positioned.fill(
@@ -1075,8 +1075,9 @@ class _RunsPainter extends CustomPainter {
 }
 
 /// Mown grass over the whole of the page, and the pitch's lines on it.
-class _GrassPainter extends CustomPainter {
-  const _GrassPainter(this.g);
+/// The grass under a pitch that lies on its side, its lines at [g].
+class DesktopGrassPainter extends CustomPainter {
+  const DesktopGrassPainter(this.g);
 
   final DesktopPitchGeometry g;
 
@@ -1141,7 +1142,7 @@ class _GrassPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_GrassPainter old) => old.g != g;
+  bool shouldRepaint(DesktopGrassPainter old) => old.g != g;
 }
 
 /// What the three dials say on the pitch: the back line dashed, the press

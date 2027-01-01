@@ -20,6 +20,9 @@ import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_theme.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/tablet/panel.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 String kitPartName(AppLocalizations l, KitPart p) => switch (p) {
   KitPart.home => l.studioKitsHome,
@@ -96,6 +99,10 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
   /// untouched.
   KitSet? _draft;
 
+  /// What the mouse is over, tried on the shirt before it is clicked
+  /// (desktop).
+  KitDesign? _tried;
+
   final TextEditingController _name = TextEditingController();
 
   @override
@@ -149,7 +156,21 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
     final palette = kitPaletteFor(nation);
     final sets = ref.watch(savedKitSetsProvider);
 
-    void edit(KitDesign d) => setState(() => _draft = set.withPart(part, d));
+    void edit(KitDesign d) => setState(() {
+      _draft = set.withPart(part, d);
+      _tried = null;
+    });
+    // A colour, a pattern or a collar under the mouse, worn for as long as
+    // the mouse stays.
+    Widget tries(KitDesign d, Widget child) => !AppLook.desktop
+        ? child
+        : MouseRegion(
+            onEnter: (_) => setState(() => _tried = d),
+            onExit: (_) {
+              if (_tried == d) setState(() => _tried = null);
+            },
+            child: child,
+          );
 
     final label = AppTypography.labelSmall.copyWith(
       fontSize: 11,
@@ -194,16 +215,22 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
               runSpacing: 6,
               children: [
                 for (var i = 0; i < palette.length; i++)
-                  _Swatch(
-                    key: StudioKitsTab.swatchKey(ink.name, i),
-                    colour: palette[i],
-                    selected: palette[i] == current,
-                    onTap: () => edit(switch (ink) {
+                  () {
+                    final d = switch (ink) {
                       _Ink.base => design.copyWith(base: palette[i]),
                       _Ink.detail => design.copyWith(detail: palette[i]),
                       _Ink.number => design.copyWith(number: palette[i]),
-                    }),
-                  ),
+                    };
+                    return tries(
+                      d,
+                      _Swatch(
+                        key: StudioKitsTab.swatchKey(ink.name, i),
+                        colour: palette[i],
+                        selected: palette[i] == current,
+                        onTap: () => edit(d),
+                      ),
+                    );
+                  }(),
               ],
             ),
           ],
@@ -262,13 +289,16 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
               for (final p in KitPattern.values)
                 SizedBox(
                   width: w,
-                  child: _PatternTile(
-                    key: StudioKitsTab.patternKey(p),
-                    pattern: p,
-                    design: design,
-                    name: kitPatternName(l, p),
-                    selected: p == design.pattern,
-                    onTap: () => edit(design.copyWith(pattern: p)),
+                  child: tries(
+                    design.copyWith(pattern: p),
+                    _PatternTile(
+                      key: StudioKitsTab.patternKey(p),
+                      pattern: p,
+                      design: design,
+                      name: kitPatternName(l, p),
+                      selected: p == design.pattern,
+                      onTap: () => edit(design.copyWith(pattern: p)),
+                    ),
                   ),
                 ),
             ],
@@ -281,11 +311,14 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
         runSpacing: 6,
         children: [
           for (final c in KitCollar.values)
-            _Chip(
-              key: StudioKitsTab.collarKey(c),
-              label: kitCollarName(l, c),
-              selected: c == design.collar,
-              onTap: () => edit(design.copyWith(collar: c)),
+            tries(
+              design.copyWith(collar: c),
+              _Chip(
+                key: StudioKitsTab.collarKey(c),
+                label: kitCollarName(l, c),
+                selected: c == design.collar,
+                onTap: () => edit(design.copyWith(collar: c)),
+              ),
             ),
         ],
       ),
@@ -401,6 +434,36 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
         ),
       ],
     ];
+    if (AppLook.desktop) {
+      final tried = _tried ?? shown;
+      return _KitsDesktop(
+        parts: AppSegmentedControl(
+          tabs: [for (final p in KitPart.values) SegmentTab(kitPartName(l, p))],
+          selected: part.index,
+          onSelect: (i) => setState(() {
+            _part = KitPart.values[i];
+            _tried = null;
+          }),
+        ),
+        design: tried,
+        part: part,
+        others: [
+          for (final p in KitPart.values)
+            if (p != part)
+              (p, p == KitPart.keeper ? (worn.keeper ?? set[p] ?? defaults[p]!) : worn[p]!),
+        ],
+        onPart: (p) => setState(() => _part = p),
+        title: kitPartName(l, part),
+        choices: choices,
+        sheets: sheets,
+        bar: _ApplyBar(
+          inUse: custom ? l.studioKitsInUseCustom : l.studioKitsInUseDefault,
+          dirty: dirty,
+          onRevert: _revert,
+          onApply: () => unawaited(_apply(nation!.id, set, defaults)),
+        ),
+      );
+    }
     const listPadding = EdgeInsets.fromLTRB(
       AppSpacing.md,
       AppSpacing.md - 2,
@@ -414,33 +477,144 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
         Expanded(
           // A monitor has the room for the shirt beside its colours, so the
           // shirt stays in sight while they are chosen.
-          child: AppLook.desktop
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(
-                      flex: 5,
-                      child: ListView(
-                        padding: listPadding,
-                        children: [...look, ...sheets],
-                      ),
-                    ),
-                    Expanded(
-                      flex: 6,
-                      child: ListView(padding: listPadding, children: choices),
-                    ),
-                  ],
-                )
-              : ListView(
-                  padding: listPadding,
-                  children: [...look, ...choices, ...sheets],
-                ),
+          child: ListView(
+            padding: listPadding,
+            children: [...look, ...choices, ...sheets],
+          ),
         ),
         _ApplyBar(
           inUse: custom ? l.studioKitsInUseCustom : l.studioKitsInUseDefault,
           dirty: dirty,
           onRevert: _revert,
           onApply: () => unawaited(_apply(nation!.id, set, defaults)),
+        ),
+      ],
+    );
+  }
+}
+
+/// The desktop's kit designer: the shirt as large as the window allows on
+/// silver, the other two beside it, and everything there is to choose on the
+/// right. What the mouse is over is tried on the shirt at once.
+class _KitsDesktop extends StatelessWidget {
+  const _KitsDesktop({
+    required this.parts,
+    required this.design,
+    required this.part,
+    required this.others,
+    required this.onPart,
+    required this.title,
+    required this.choices,
+    required this.sheets,
+    required this.bar,
+  });
+
+  final Widget parts;
+  final KitDesign design;
+  final KitPart part;
+  final List<(KitPart, KitDesign)> others;
+  final ValueChanged<KitPart> onPart;
+  final String title;
+  final List<Widget> choices;
+  final List<Widget> sheets;
+  final Widget bar;
+
+  @override
+  Widget build(BuildContext context) {
+    final keeper = part == KitPart.keeper;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Expanded(
+          flex: 11,
+          child: SilverCard(
+            padding: const EdgeInsets.all(26),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                parts,
+                const SizedBox(height: 16),
+                Expanded(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 5,
+                        child: Semantics(
+                          key: StudioKitsTab.previewKey,
+                          image: true,
+                          label: title,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 20),
+                            child: CustomPaint(
+                              painter: KitShirtPainter(
+                                design,
+                                number: keeper ? 1 : 10,
+                              ),
+                              size: Size.infinite,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        flex: 2,
+                        child: Column(
+                          children: [
+                            for (final (p, d) in others)
+                              Expanded(
+                                child: InkWell(
+                                  onTap: () => onPart(p),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(14),
+                                    child: CustomPaint(
+                                      painter: KitShirtPainter(
+                                        d,
+                                        number: p == KitPart.keeper ? 1 : 10,
+                                      ),
+                                      size: Size.infinite,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            Expanded(
+                              child: CustomPaint(
+                                key: StudioKitsTab.figureKey,
+                                painter: _FigurePreviewPainter(
+                                  design,
+                                  keeper: keeper,
+                                ),
+                                size: Size.infinite,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(width: kDesktopGap),
+        Expanded(
+          flex: 9,
+          child: Panel(
+            title: title,
+            expand: true,
+            padding: EdgeInsets.zero,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    children: [...choices, ...sheets],
+                  ),
+                ),
+                bar,
+              ],
+            ),
+          ),
         ),
       ],
     );
@@ -826,8 +1000,8 @@ class _Swatch extends StatelessWidget {
         onTap: onTap,
         borderRadius: AppRadii.smAll,
         child: Container(
-          width: 36,
-          height: 36,
+          width: AppLook.desktop ? 56 : 36,
+          height: AppLook.desktop ? 34 : 36,
           padding: EdgeInsets.all(selected ? 3 : 0),
           decoration: BoxDecoration(
             borderRadius: AppRadii.smAll,

@@ -97,6 +97,7 @@ class DataGrid<T> extends StatefulWidget {
     required this.columnSets,
     this.selected,
     this.onSelect,
+    this.onHover,
     this.controller,
     this.rowsController,
     this.initialSortId,
@@ -106,11 +107,11 @@ class DataGrid<T> extends StatefulWidget {
   }) : assert(columnSets.length > 0, 'at least one column set');
 
   /// Tighter on desktop, where a pointer needs no fingertip's room.
-  static double get rowHeight => AppLook.desktop ? 30 : 36;
+  static double get rowHeight => AppLook.desktop ? 34 : 36;
 
   /// The header row: as tall as a body row, so each column title is a whole
   /// tap target rather than a strip of text.
-  static double get headerHeight => AppLook.desktop ? 32 : 36;
+  static double get headerHeight => AppLook.desktop ? 36 : 36;
   static const Key headerKey = Key('dataGrid.header');
   static const Key scrollKey = Key('dataGrid.scroll');
 
@@ -121,6 +122,9 @@ class DataGrid<T> extends StatefulWidget {
   final List<GridColumnSet<T>> columnSets;
   final T? selected;
   final ValueChanged<T>? onSelect;
+
+  /// The row under the mouse, or null when the pointer has left the rows.
+  final ValueChanged<T?>? onHover;
 
   /// The rows' vertical scroll, for a screen that scrolls the table itself
   /// ("centre on my nation"). The header never scrolls.
@@ -173,6 +177,8 @@ class _DataGridState<T> extends State<DataGrid<T>> {
   String? _sortedSetId;
   String? _sortedSortId;
   bool _sortedAscending = true;
+
+  T? _hovered;
 
   ScrollController? _ownScroll;
   ScrollController get _scroll =>
@@ -440,6 +446,7 @@ class _DataGridState<T> extends State<DataGrid<T>> {
                   onTap: widget.onSelect == null
                       ? null
                       : () => widget.onSelect!(row),
+                  onHover: _hoverOf(row),
                   child: Ink(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
@@ -482,6 +489,20 @@ class _DataGridState<T> extends State<DataGrid<T>> {
       ],
     );
   }
+
+  ValueChanged<bool>? _hoverOf(T row) => widget.onHover == null
+      ? null
+      : (inside) {
+          if (inside) {
+            _hovered = row;
+          } else if (_hovered == row) {
+            _hovered = null;
+          } else {
+            // The next row has already spoken.
+            return;
+          }
+          widget.onHover!(_hovered);
+        };
 
   Widget _withTooltip(GridColumn<T> c, Widget child) =>
       c.tooltip == null ? child : Tooltip(message: c.tooltip, child: child);

@@ -10,8 +10,11 @@ import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/club_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
@@ -28,6 +31,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/draw_reveal.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
+import 'package:fnm/features/player/desktop_player_card.dart';
 import 'package:fnm/features/player/player_detail_screen.dart'
     show PlayerTraitGlyphs;
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
@@ -46,10 +50,13 @@ import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'call_up_desktop_layout.dart';
 part 'call_up_tablet_layout.dart';
 
 /// Call-ups: choose which of the nation's eligible players are in the squad
@@ -670,20 +677,33 @@ class _CallUpScreenState extends ConsumerState<CallUpScreen> {
               Center(child: Text(l.tacticsCouldNotLoadSquad(e.toString()))),
           data: (data) {
             if (data == null) return Center(child: Text(l.tacticsNoSquad));
-            final layout = _CallUpTabletLayout(
-              state: this,
-              data: data,
-              selected: _selected ??= _startingSquad(data),
-              window: window,
-              locked: locked,
-              coverage: coverage,
-              formation: formation,
-              condition:
-                  ref
-                      .watch(squadConditionProvider(widget.careerId))
-                      .valueOrNull ??
-                  const <int, PlayerCondition>{},
-            );
+            final selected = _selected ??= _startingSquad(data);
+            final condition =
+                ref
+                    .watch(squadConditionProvider(widget.careerId))
+                    .valueOrNull ??
+                const <int, PlayerCondition>{};
+            final layout = AppLook.desktop
+                ? _CallUpDesktopLayout(
+                    state: this,
+                    data: data,
+                    selected: selected,
+                    window: window,
+                    locked: locked,
+                    coverage: coverage,
+                    formation: formation,
+                    condition: condition,
+                  )
+                : _CallUpTabletLayout(
+                    state: this,
+                    data: data,
+                    selected: selected,
+                    window: window,
+                    locked: locked,
+                    coverage: coverage,
+                    formation: formation,
+                    condition: condition,
+                  );
             // Senior / U-21 / U-19, and why a youth side's squad cannot be
             // changed here when it cannot.
             final switcher = teamSwitcherFor(

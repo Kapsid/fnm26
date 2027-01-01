@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
@@ -15,6 +16,7 @@ import 'package:fnm/domain/entities/group_standing.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/confed_playoffs.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
+import 'package:fnm/features/tournaments/desktop_group_table.dart';
 import 'package:fnm/features/tournaments/regional_cup_providers.dart';
 import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -463,6 +465,18 @@ class _GroupCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final mine = group.standings.any((s) => s.nationId == playerNationId);
+    if (AppLook.desktop) {
+      return DesktopGroupPanel(
+        title: l.tourContGroupHeading(group.name),
+        standings: group.standings,
+        code: code,
+        name: name,
+        careerId: careerId,
+        playerNationId: playerNationId,
+        accent: (pos, s) =>
+            through.contains(s.nationId) ? AppColors.positive : null,
+      );
+    }
     return AppCard(
       border: mine
           ? Border.all(color: AppColors.primary.withValues(alpha: 0.5))

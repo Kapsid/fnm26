@@ -12,6 +12,7 @@ import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
 
@@ -43,6 +44,15 @@ class KitDesignerScreen extends ConsumerWidget {
             id == null ? Routes.settings : '${Routes.hub}?careerId=$id',
           );
     final tab = StudioKitsTab(careerId: id);
+    if (AppLook.desktop && useTabletLayout(context, ref)) {
+      return Scaffold(
+        key: tabletLayoutKey,
+        body: Padding(
+          padding: const EdgeInsets.all(kDesktopGap),
+          child: tab,
+        ),
+      );
+    }
     if (useTabletLayout(context, ref)) {
       return Scaffold(
         key: tabletLayoutKey,
@@ -59,7 +69,7 @@ class KitDesignerScreen extends ConsumerWidget {
                     alignment: Alignment.topCenter,
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
-                        maxWidth: AppLook.desktop ? 1280 : 560,
+                        maxWidth: 560,
                       ),
                       child: tab,
                     ),

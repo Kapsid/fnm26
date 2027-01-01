@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/career_label.dart';
@@ -23,6 +24,7 @@ import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
+import 'package:fnm/features/tournaments/desktop_group_table.dart';
 import 'package:fnm/features/tournaments/na_championship_route.dart';
 import 'package:fnm/features/tournaments/na_ranking_view.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart'
@@ -825,6 +827,17 @@ class _GroupCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final mine = group.standings.any((s) => s.nationId == playerNationId);
+    if (AppLook.desktop) {
+      return DesktopGroupPanel(
+        title: l.tourContGroupHeading(group.name),
+        standings: group.standings,
+        code: code,
+        name: name,
+        careerId: careerId,
+        playerNationId: playerNationId,
+        accent: (pos, s) => _zone(pos, s) ?? naRouteMark(naRoute, s.nationId),
+      );
+    }
     return AppCard(
       border: mine
           ? Border.all(color: AppColors.primary.withValues(alpha: 0.5))
@@ -844,8 +857,8 @@ class _GroupCard extends StatelessWidget {
     );
   }
 
-  Widget _row(int pos, GroupStanding s, int total) {
-    final isPlayer = s.nationId == playerNationId;
+  /// Where a side is headed as things stand, as a colour.
+  Color? _zone(int pos, GroupStanding s) {
     // Winner (green) is promoted; the bottom side (red) relegated, or, in an
     // African zone group, the winner (green) reaches the Round of 16 and the
     // two best runners-up (green) follow. A winner or bottom side the
@@ -860,11 +873,16 @@ class _GroupCard extends StatelessWidget {
       isLowestLeague: isLowestLeague,
     );
     final ncMarks = marks;
-    final zone = ncMarks != null
+    return ncMarks != null
         ? NcZoneColors.bar(ncMarks[s.nationId])
         : pos <= adv.direct || ladder.contains(s.nationId)
         ? AppColors.positive
         : null;
+  }
+
+  Widget _row(int pos, GroupStanding s, int total) {
+    final isPlayer = s.nationId == playerNationId;
+    final zone = _zone(pos, s);
     final gd = s.goalDifference;
     return Container(
       decoration: BoxDecoration(

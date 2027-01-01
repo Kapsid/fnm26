@@ -6,11 +6,13 @@ import 'dart:async';
 
 import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/routing/back_navigation.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/rating_colors.dart';
 import 'package:fnm/core/util/app_date.dart';
@@ -42,6 +44,7 @@ import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/player/club_history_card.dart';
 import 'package:fnm/features/player/club_history_providers.dart';
 import 'package:fnm/features/player/current_player.dart';
+import 'package:fnm/features/player/desktop_player_card.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/player/growth_read.dart';
 import 'package:fnm/features/squad/youth_development_card.dart';
@@ -52,14 +55,18 @@ import 'package:fnm/features/tactics/call_up_screen.dart'
     show clubStandingLabel;
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/player_form_look.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/looks/player_portrait.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'player_desktop_layout.dart';
 part 'player_tablet_layout.dart';
 
 typedef _PlayerView = ({
@@ -221,7 +228,8 @@ void invalidatePlayerDetails(Ref ref) {
     ..invalidate(clubHistoryProvider)
     ..invalidate(growthHistoryProvider)
     ..invalidate(clubCareerEndProvider)
-    ..invalidate(playerAwardsProvider);
+    ..invalidate(playerAwardsProvider)
+    ..invalidate(playerMarksProvider);
 }
 
 /// One player's detail read, for tests that check the cascade hands it a
@@ -287,7 +295,9 @@ class PlayerDetailScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (TabletShellScope.isActive(context)) {
-      return _PlayerTabletLayout(careerId: careerId, playerId: playerId);
+      return AppLook.desktop
+          ? _PlayerDesktopLayout(careerId: careerId, playerId: playerId)
+          : _PlayerTabletLayout(careerId: careerId, playerId: playerId);
     }
     final l = AppLocalizations.of(context);
 
@@ -894,7 +904,11 @@ class _PositionFits extends StatelessWidget {
   }
 }
 
-Widget _fact(String label, String value) => Padding(
+Widget _fact(String label, String value) => AppLook.desktop
+    ? FactLine(label, value)
+    : _plainFact(label, value);
+
+Widget _plainFact(String label, String value) => Padding(
   padding: const EdgeInsets.symmetric(vertical: 3),
   child: Row(
     children: [
@@ -943,6 +957,26 @@ class _AttributeBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (AppLook.desktop) {
+      return Column(
+        children: [
+          for (final (i, (label, value)) in rows.indexed) ...[
+            if (i > 0) const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(child: Text(label, style: DesktopText.body)),
+                Text(
+                  '$value',
+                  style: DesktopText.title.copyWith(fontSize: 20),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            SteelMeter(value / 100, height: 12),
+          ],
+        ],
+      );
+    }
     // A table, so the bars all start at the widest name, in any language.
     return Table(
       columnWidths: const {

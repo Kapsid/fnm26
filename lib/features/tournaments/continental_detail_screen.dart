@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -28,6 +29,7 @@ import 'package:fnm/domain/services/competition/trophies.dart';
 import 'package:fnm/features/tournaments/afc_rounds_view.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart';
+import 'package:fnm/features/tournaments/desktop_group_table.dart';
 import 'package:fnm/features/tournaments/euro28_runners_up.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/euro_playoff_providers.dart';
@@ -715,22 +717,33 @@ class _Groups extends StatelessWidget {
         if (!g.standings.any((s) => s.nationId == playerNationId)) g,
     ];
 
-    Widget card(FinalsGroupTable g) => AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l.tourContGroupHeading(g.name),
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+    Widget card(FinalsGroupTable g) => AppLook.desktop
+        ? DesktopGroupPanel(
+            title: l.tourContGroupHeading(g.name),
+            standings: g.standings,
+            code: code,
+            name: name,
+            careerId: careerId,
+            playerNationId: playerNationId,
+            accent: (pos, s) => _accent(pos, s, ladder, playoff, held),
+            tag: (id) => held.contains(id) ? const HostTag() : null,
+          )
+        : AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.tourContGroupHeading(g.name),
+                  style: AppTypography.labelSmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                for (var i = 0; i < g.standings.length; i++)
+                  _row(i + 1, g.standings[i], ladder, playoff, held),
+              ],
             ),
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          for (var i = 0; i < g.standings.length; i++)
-            _row(i + 1, g.standings[i], ladder, playoff, held),
-        ],
-      ),
-    );
+          );
 
     String hostNames() => [for (final h in hostIds) name(h)].join(', ');
     final children = <Widget>[
@@ -843,6 +856,22 @@ class _Groups extends StatelessWidget {
     );
   }
 
+  /// Where each side is headed as things stand, nothing for "still in the
+  /// race" (owner, 1.1.2).
+  Color? _accent(
+    int pos,
+    GroupStanding s,
+    Set<int> ladder,
+    Set<int> playoff,
+    Set<int> held,
+  ) => held.contains(s.nationId)
+      ? AppColors.hostPlace
+      : pos <= directCount || ladder.contains(s.nationId)
+      ? AppColors.positive
+      : playoff.contains(s.nationId)
+      ? AppColors.playoff
+      : null;
+
   Widget _row(
     int pos,
     GroupStanding s,
@@ -851,15 +880,7 @@ class _Groups extends StatelessWidget {
     Set<int> held = const {},
   ]) {
     final isPlayer = s.nationId == playerNationId;
-    // Where each side is headed as things stand, nothing for "still in the
-    // race" (owner, 1.1.2).
-    final accent = held.contains(s.nationId)
-        ? AppColors.hostPlace
-        : pos <= directCount || ladder.contains(s.nationId)
-        ? AppColors.positive
-        : playoff.contains(s.nationId)
-        ? AppColors.playoff
-        : null;
+    final accent = _accent(pos, s, ladder, playoff, held);
     final gd = s.goalDifference;
     return Container(
       decoration: BoxDecoration(
@@ -1008,33 +1029,55 @@ class _ContFinalsGroupsState extends State<_ContFinalsGroups> {
         ..sort((a, b) => a.date.compareTo(b.date));
     }
 
-    Widget card(FinalsGroupTable g) => AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l.tourContGroupHeading(g.name),
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
+    Widget card(FinalsGroupTable g) => AppLook.desktop
+        ? DesktopGroupPanel(
+            title: l.tourContGroupHeading(g.name),
+            standings: g.standings,
+            code: widget.code,
+            name: widget.name,
+            careerId: widget.careerId,
+            playerNationId: widget.playerNationId,
+            accent: (pos, s) =>
+                pos <= widget.directCount || ladder.contains(s.nationId)
+                ? AppColors.positive
+                : null,
+            tag: (id) => widget.guestIds.contains(id) ? const GuestTag() : null,
+            matches: [
+              for (final f in matchesOf(g))
+                MatchResultRow(
+                  fixture: f,
+                  code: widget.code,
+                  careerId: widget.careerId,
+                ),
+            ],
+          )
+        : AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l.tourContGroupHeading(g.name),
+                  style: AppTypography.labelSmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+                // Matches on top, then the table — one box per group.
+                if (matchesOf(g) case final ms when ms.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  for (final f in ms)
+                    MatchResultRow(
+                      fixture: f,
+                      code: widget.code,
+                      careerId: widget.careerId,
+                    ),
+                  const Divider(height: AppSpacing.lg),
+                ],
+                const SizedBox(height: AppSpacing.sm),
+                for (var i = 0; i < g.standings.length; i++)
+                  _row(i + 1, g.standings[i], ladder),
+              ],
             ),
-          ),
-          // Matches on top, then the table — one box per group.
-          if (matchesOf(g) case final ms when ms.isNotEmpty) ...[
-            const SizedBox(height: AppSpacing.xs),
-            for (final f in ms)
-              MatchResultRow(
-                fixture: f,
-                code: widget.code,
-                careerId: widget.careerId,
-              ),
-            const Divider(height: AppSpacing.lg),
-          ],
-          const SizedBox(height: AppSpacing.sm),
-          for (var i = 0; i < g.standings.length; i++)
-            _row(i + 1, g.standings[i], ladder),
-        ],
-      ),
-    );
+          );
 
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.marginMobile),

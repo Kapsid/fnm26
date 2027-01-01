@@ -77,7 +77,11 @@ class PanelHeader extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: desktop
-                ? TabletText.barStrong.copyWith(color: Steel.headerInk)
+                ? TabletText.barStrong.copyWith(
+                    color: Steel.headerInk,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700,
+                  )
                 : TabletText.panelTitle,
           ),
         ),
@@ -85,7 +89,7 @@ class PanelHeader extends StatelessWidget {
       ],
     );
     return desktop
-        ? SteelHeader(height: 34, padding: padding, child: row)
+        ? SteelHeader(height: 40, padding: padding, child: row)
         : Container(
             height: 34,
             color: AppColors.surfaceContainer,

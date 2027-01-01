@@ -118,6 +118,7 @@ import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, surnameOf, TacticsPitch;
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_scale.dart';
 import 'package:fnm/shared/desktop/desktop_app_frame.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -2820,7 +2821,15 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
+  Widget build(BuildContext context) => AppLook.desktop
+      // The match has type of its own, laid out to the pixel.
+      ? DesktopReadableText(
+          lifted: false,
+          child: Builder(builder: _withIntro),
+        )
+      : _withIntro(context);
+
+  Widget _withIntro(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
       _screen(context),

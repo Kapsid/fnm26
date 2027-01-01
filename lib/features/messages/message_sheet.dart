@@ -102,6 +102,15 @@ int? _careerId(BuildContext context) {
   return id == null || id <= 0 ? null : id;
 }
 
+/// Whether [body] is one of the reports drawn as a table or as cards, not
+/// words to read.
+bool isMessageTable(String body) =>
+    decodeSquadDevReport(body) != null ||
+    decodeTransferReport(body) != null ||
+    decodeManagerChanges(body) != null ||
+    decodePotyVote(body) != null ||
+    decodePotyReport(body) != null;
+
 /// One message, full text, for a popup or the inbox.
 ///
 /// [action] adds a confirming button — the hub uses it to step through a run of
@@ -112,8 +121,13 @@ class MessageSheet extends StatelessWidget {
     required this.message,
     this.action,
     this.onOpenManager,
+    this.titled = true,
     super.key,
   });
+
+  /// Whether the sheet opens with the message's title; false where the page
+  /// has already set it.
+  final bool titled;
 
   final MessageItem message;
   final ({String label, VoidCallback onPressed})? action;
@@ -149,7 +163,9 @@ class MessageSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (context.isWideTabletWindow)
+            if (!titled)
+              const SizedBox.shrink()
+            else if (context.isWideTabletWindow)
               Row(
                 children: [
                   Icon(style.icon, color: style.color, size: 22),
@@ -210,7 +226,7 @@ class MessageSheet extends StatelessWidget {
                   ),
                 ],
               ),
-            const SizedBox(height: AppSpacing.md),
+            if (titled) const SizedBox(height: AppSpacing.md),
             // The yearly squad report is a table, not a paragraph — a run of
             // "A 78→82, B 74→76, …" was unreadable once more than a couple of
             // players moved. Anything else is plain text.
@@ -263,7 +279,15 @@ class MessageSheet extends StatelessWidget {
               // it. See [PotyCard].
               PotyCard(rows: winners),
             ] else
-              Text(words.body, style: AppTypography.bodyMedium),
+              Text(
+                words.body,
+                style: titled
+                    ? AppTypography.bodyMedium
+                    : AppTypography.bodyMedium.copyWith(
+                        fontSize: 18,
+                        height: 1.55,
+                      ),
+              ),
             // A rival's approach still open: promise him minutes, or go and
             // call him up (see [PoachActions]).
             if (message.category == poachCategory)

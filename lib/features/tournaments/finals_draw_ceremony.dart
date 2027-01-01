@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/tournaments/animated_draw_ceremony.dart';
@@ -50,7 +51,11 @@ class FinalsDrawCeremony extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return switch (ref.watch(drawStyleProvider)) {
+    // The desktop has one draw of its own, whichever style is chosen.
+    final style = AppLook.desktop && landscape
+        ? DrawStyle.classic
+        : ref.watch(drawStyleProvider);
+    return switch (style) {
       DrawStyle.animated => AnimatedDrawCeremony(
         groups: groups,
         nations: nations,
