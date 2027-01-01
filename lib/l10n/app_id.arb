@@ -3196,6 +3196,7 @@
   "stadiumsBuildTitle": "Bangun stadion baru",
   "stadiumsOtherGrounds": "Stadion lain",
   "stadiumsOtherGroundsBody": "Ditambahkan di basis data Anda. Stadion ini menggelar sebagian laga kandang; turnamen akhir, pencalonan tuan rumah, dan pendapatan stadion berasal dari kumpulan nasional di atas.",
+  "stadiumsCostRise": "Biaya pembangunan dan perawatan naik {step}% setiap siklus, maksimal {cap}% di atas harga siklus pertama.",
   "stadiumsBuildBody": "Cukup mahal: stadion baru di kota pilihan Anda, dibuka sejak awal siklus berikutnya.",
   "stadiumsBuildCity": "Kota",
   "stadiumsBuildButton": "Bangun: {cost}",

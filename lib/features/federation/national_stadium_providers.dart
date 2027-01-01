@@ -283,7 +283,8 @@ class NationalStadiumsView {
   final double fanBase;
 
   /// The cycle whose cost inflation the works' prices take (the stadiums of
-  /// 1.2.0, `kStadiums2`: +4% a cycle from the second); null, today's prices.
+  /// 1.2.0, `kStadiums2`: +4% a cycle from the second, +50% at most); null,
+  /// today's prices.
   final int? inflationCycle;
 
   /// [euros] with the inflation of [inflationCycle], to €0.1M.

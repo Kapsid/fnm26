@@ -12855,6 +12855,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'Adicionados na tua base de dados. Recebem alguns jogos em casa; as fases finais, as candidaturas e as receitas dos estádios vêm do conjunto nacional acima.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Os custos de construção e manutenção sobem $step% a cada ciclo, até $cap% acima dos preços do primeiro ciclo.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Bastante caro: um novo estádio na cidade que escolher, aberto a partir do início do próximo ciclo.';
 

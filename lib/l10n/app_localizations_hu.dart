@@ -12708,6 +12708,11 @@ class AppLocalizationsHu extends AppLocalizations {
       'Az adatbázisodban hozzáadva. Néhány hazai meccsnek adnak otthont; a tornák, a rendezési pályázatok és a stadionbevételek a fenti nemzeti készletből származnak.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Az építés és a fenntartás költsége ciklusonként $step%-kal nő, legfeljebb $cap%-kal az első ciklus árai fölé.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Elég drága: új stadion az általad választott városban, a következő ciklus elejétől használható.';
 

@@ -19548,6 +19548,12 @@ abstract class AppLocalizations {
   /// **'Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.'**
   String get stadiumsOtherGroundsBody;
 
+  /// Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.
+  ///
+  /// In en, this message translates to:
+  /// **'Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.'**
+  String stadiumsCostRise(int step, int cap);
+
   /// National stadiums screen: what building a new stadium means.
   ///
   /// In en, this message translates to:
