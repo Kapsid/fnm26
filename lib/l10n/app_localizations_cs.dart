@@ -25570,9 +25570,48 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Výhra je za $points bodů. Další body přidá účast na šampionátu a každý postup na něm.';
+  String get monthlyScoring => 'Za co jsou body';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points za každou';
   }
+
+  @override
+  String get monthlyUpsets => 'Výhry nad silnějšími';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'navíc $points za každou, soupeř aspoň o $places míst výš v žebříčku';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Vyhrané skupiny';
+
+  @override
+  String get monthlyCups => 'Poháry';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts za vyřazovací část, $runnerUp za finále, $title za titul. Regionální pohár: $regional za titul.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Baráž';
+
+  @override
+  String get monthlyBestCounts =>
+      'Šampionáty a poháry se počítají jednou, podle nejlepšího výsledku. Zápasy a skupiny se sčítají vždy.';
+
+  @override
+  String get monthlySumCounts =>
+      'Sčítá se všechno, co v každém cyklu dokážete.';
 
   @override
   String get monthlyOffline => 'Jde hrát i offline';

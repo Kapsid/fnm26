@@ -25047,9 +25047,47 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Bir galibiyet $points puan değerindedir. Bir şampiyonaya katılmak ve ilerlemek daha fazlasını ekler.';
+  String get monthlyScoring => 'Puanlar nasıl kazanılır';
+
+  @override
+  String monthlyEach(int points) {
+    return 'her biri $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Daha güçlülere karşı galibiyetler';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'rakip sıralamada en az $places basamak yukarıdaysa her biri için $points ek puan';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Kazanılan gruplar';
+
+  @override
+  String get monthlyCups => 'Kupalar';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: eleme turları $knockouts, final $runnerUp, şampiyonluk $title. Bölgesel kupa: şampiyonluk $regional.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Şampiyonalar ve kupalar en iyi sonucunla birer kez sayılır. Maçlar ve gruplar her zaman toplanır.';
+
+  @override
+  String get monthlySumCounts => 'Her döngüde başardığın her şey toplanır.';
 
   @override
   String get monthlyOffline => 'Çevrimdışı oynanabilir';

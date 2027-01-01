@@ -25267,9 +25267,47 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Cada vitória vale $points pontos. Chegar a um campeonato e ir longe nele soma mais.';
+  String get monthlyScoring => 'Como ganhar pontos';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points cada';
   }
+
+  @override
+  String get monthlyUpsets => 'Vitórias sobre mais fortes';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'mais $points cada, com o adversário pelo menos $places posições acima no ranking';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Grupos vencidos';
+
+  @override
+  String get monthlyCups => 'Copas';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts pelo mata-mata, $runnerUp pela final, $title pelo título. Taça regional: $regional pelo título.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Campeonatos e copas contam uma vez, pelo seu melhor resultado. Partidas e grupos sempre se somam.';
+
+  @override
+  String get monthlySumCounts => 'Tudo o que você fizer em cada ciclo se soma.';
 
   @override
   String get monthlyOffline => 'Dá para jogar offline';

@@ -25436,9 +25436,48 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Победа приносит $points очков. Выход на чемпионат и продвижение в нём добавляют ещё.';
+  String get monthlyScoring => 'За что дают очки';
+
+  @override
+  String monthlyEach(int points) {
+    return 'по $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Победы над сильнейшими';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'ещё по $points, если соперник хотя бы на $places мест выше в рейтинге';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Выигранные группы';
+
+  @override
+  String get monthlyCups => 'Кубки';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts за плей-офф, $runnerUp за финал, $title за титул. Региональный кубок: $regional за титул.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Стыковые матчи';
+
+  @override
+  String get monthlyBestCounts =>
+      'Чемпионаты и кубки засчитываются один раз, по лучшему результату. Матчи и группы суммируются всегда.';
+
+  @override
+  String get monthlySumCounts =>
+      'Суммируется всё, чего ты добьёшься в каждом цикле.';
 
   @override
   String get monthlyOffline => 'Можно играть офлайн';

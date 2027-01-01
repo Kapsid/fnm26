@@ -3,7 +3,6 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -21,6 +20,7 @@ import 'package:fnm/features/campaign/campaign_ui.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart';
+import 'package:fnm/features/monthly/monthly_points.dart';
 import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/monthly/monthly_record_store.dart';
 import 'package:fnm/features/monthly/monthly_ui.dart';
@@ -151,6 +151,11 @@ class _MonthlyChallengeScreenState
                             const SizedBox(height: AppSpacing.md),
                             _result(l, record),
                           ],
+                          const SizedBox(height: AppSpacing.md),
+                          MonthlyPointsTable(
+                            challenge: _c,
+                            earned: record?.parts ?? const {},
+                          ),
                           const SizedBox(height: AppSpacing.md),
                           OnlineRows(
                             rows: [
@@ -317,9 +322,7 @@ class _MonthlyChallengeScreenState
         ],
       ],
     );
-    final lit = s == null
-        ? null
-        : math.min(s.crownCycle ?? s.cycle, kDoubleCrownPoints.length - 1);
+    final lit = s == null ? null : s.crownCycle ?? s.cycle;
     final continental = title(
       conf == null ? '' : continentalCupLabel(l, conf),
       s?.continentalYear,
@@ -335,19 +338,21 @@ class _MonthlyChallengeScreenState
       const SizedBox(height: AppSpacing.md),
       Text(l.monthlySpeedPoints, style: AppTypography.plainMedium),
       const SizedBox(height: AppSpacing.sm),
-      Row(
-        children: [
-          for (var i = 0; i < kDoubleCrownPoints.length; i++) ...[
-            if (i > 0) const SizedBox(width: 6),
-            Expanded(child: _pointsTile(l, i, lit: i == lit)),
+      for (final (r, tiles) in monthlyTileRows(_c.cycles).indexed) ...[
+        if (r > 0) const SizedBox(height: 6),
+        Row(
+          children: [
+            for (final (n, i) in tiles.indexed) ...[
+              if (n > 0) const SizedBox(width: 6),
+              Expanded(child: _pointsTile(l, i, lit: i == lit)),
+            ],
           ],
-        ],
-      ),
+        ),
+      ],
     ];
   }
 
   Widget _pointsTile(AppLocalizations l, int i, {required bool lit}) {
-    final last = i == kDoubleCrownPoints.length - 1;
     return Container(
       key: MonthlyChallengeScreen.pointsKey(i),
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
@@ -361,17 +366,21 @@ class _MonthlyChallengeScreenState
       ),
       child: Column(
         children: [
-          Text(
-            '${kDoubleCrownPoints[i]}',
-            style: AppTypography.titleMedium.copyWith(
-              fontWeight: FontWeight.w800,
-              color: lit ? SilverPlate.ink : AppColors.onSurface,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              '${doubleCrownBonus(i)}',
+              maxLines: 1,
+              style: AppTypography.titleMedium.copyWith(
+                fontWeight: FontWeight.w800,
+                color: lit ? SilverPlate.ink : AppColors.onSurface,
+              ),
             ),
           ),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
-              l.monthlyCycle(last ? '${i + 1}+' : '${i + 1}'),
+              l.monthlyCycle('${i + 1}'),
               maxLines: 1,
               style: AppTypography.plainSmall.copyWith(
                 color: lit ? SilverPlate.softInk : AppColors.onSurfaceVariant,
@@ -383,7 +392,7 @@ class _MonthlyChallengeScreenState
     );
   }
 
-  /// The cycles played, the running figures, and how points are earned.
+  /// The cycles played.
   List<Widget> _haul(AppLocalizations l, MonthlyStanding? s) => [
     if (s != null) ...[
       Container(
@@ -441,14 +450,7 @@ class _MonthlyChallengeScreenState
           ],
         ),
       ),
-      const SizedBox(height: 12),
     ],
-    Text(
-      l.monthlyHaulPoints(kLongHaulWinPoints),
-      style: AppTypography.bodySmall.copyWith(
-        color: AppColors.onSurfaceVariant,
-      ),
-    ),
   ];
 
   /// The result kept for the month: points, wins, matches.

@@ -11,7 +11,7 @@ enum MonthlyKind {
   /// Win the continental and the World Championship as early as possible.
   doubleCrown,
 
-  /// Play a long run of cycles, points for wins and championship runs.
+  /// Play a long run of cycles, every one of which adds points.
   longHaul,
 }
 
@@ -141,12 +141,126 @@ abstract final class MonthlyChallenges {
   }
 }
 
-/// What winning both championships is worth, by the cycle (0-based) the
-/// second title came in.
-const List<int> kDoubleCrownPoints = [1000, 750, 550, 400];
+/// A win, a draw, and what a win over a side at least [kUpsetPlaces] places
+/// higher in the world ranking adds.
+const int kMonthlyWinPoints = 10;
+const int kMonthlyDrawPoints = 3;
+const int kMonthlyUpsetPoints = 10;
+const int kUpsetPlaces = 20;
 
-/// A [MonthlyKind.longHaul] run's points for each win.
-const int kLongHaulWinPoints = 10;
+/// Finishing top of a group: in qualifying, a Nations Cup or a finals.
+const int kMonthlyGroupPoints = 30;
+
+/// Winning a regional cup.
+const int kMonthlyRegionalCupPoints = 100;
+
+/// What a double crown adds for the cycle it is completed in and for each one
+/// left after it. More than a cycle's matches and groups bring (a strong side
+/// plays about 45 and tops up to six), so playing on never pays better than
+/// winning both.
+const int kDoubleCrownCyclePoints = 700;
+
+/// The bonus of a double crown completed in [cycle] (0-based).
+int doubleCrownBonus(int cycle) =>
+    math.max(0, MonthlyChallenge.crownCycles - cycle) * kDoubleCrownCyclePoints;
+
+/// How far a side got in one championship, and what that is worth at the
+/// World Championship; a continental one is worth half.
+enum MonthlyStage {
+  none(0),
+
+  /// A play-off for a place at the finals.
+  playoff(100),
+  finals(200),
+
+  /// Only a field of 48 has it.
+  last32(250),
+  last16(300),
+  quarterFinal(400),
+  semiFinal(500),
+  runnerUp(600),
+  champion(700);
+
+  const MonthlyStage(this.world);
+
+  final int world;
+  int get continental => world ~/ 2;
+
+  /// The stage behind a finish ordinal of the campaigns (2 reached the
+  /// finals, 7 champions). [playedLast16] tells the two first knockout rounds
+  /// apart, which share an ordinal; [playedPlayoff] says what a side outside
+  /// the finals got to.
+  static MonthlyStage of(
+    int ordinal, {
+    bool playedLast16 = true,
+    bool playedPlayoff = false,
+  }) => switch (ordinal) {
+    >= 7 => champion,
+    6 => runnerUp,
+    5 => semiFinal,
+    4 => quarterFinal,
+    3 => playedLast16 ? last16 : last32,
+    2 => finals,
+    _ => playedPlayoff ? playoff : none,
+  };
+}
+
+/// How far a side got in one Nations Cup.
+enum NationsCupStage {
+  none(0),
+  knockouts(50),
+  runnerUp(100),
+  champion(150);
+
+  const NationsCupStage(this.points);
+
+  final int points;
+}
+
+/// What a run has done so far, as its points are counted from.
+class MonthlyTally {
+  const MonthlyTally({
+    this.played = 0,
+    this.wins = 0,
+    this.draws = 0,
+    this.upsets = 0,
+    this.groupsWon = 0,
+    this.continental = const [],
+    this.world = const [],
+    this.nationsCups = const [],
+    this.regionalCups = 0,
+    this.crownCycle,
+  });
+
+  /// Competitive matches: played, won (on penalties too), drawn (a shootout
+  /// lost too), and won against a much higher side.
+  final int played;
+  final int wins;
+  final int draws;
+  final int upsets;
+  final int groupsWon;
+
+  /// The championships cycle by cycle, and the Nations Cups one by one.
+  final List<MonthlyStage> continental;
+  final List<MonthlyStage> world;
+  final List<NationsCupStage> nationsCups;
+  final int regionalCups;
+
+  /// The cycle the second title came in (see [doubleCrownCycle]).
+  final int? crownCycle;
+}
+
+/// What points are earned for, in the order they are shown.
+enum MonthlyPart {
+  wins,
+  draws,
+  upsets,
+  groups,
+  world,
+  continental,
+  cups,
+  speed,
+}
 
 /// The cycle (0-based) in which the later of the two titles was won, or null
 /// while either is missing. The runs are finish ordinals cycle by cycle (7
@@ -157,30 +271,32 @@ int? doubleCrownCycle(List<int> continental, List<int> world) {
   return c < 0 || w < 0 ? null : math.max(c, w);
 }
 
-/// The points of a run of [kind]. [continental] and [world] are its finish
-/// ordinals cycle by cycle (2 reached the finals, 7 champions), [wins] its
-/// victories in competitive matches.
+/// The points of a run of [kind], by what they were earned for.
 ///
-/// A double crown is worth what its cycle is, and nothing before it is
-/// complete. A long haul adds up: [kLongHaulWinPoints] a win, 100 for a
-/// place at a continental championship and 50 for each step beyond it, twice
-/// that at a World Championship.
-int monthlyScore(
-  MonthlyKind kind, {
-  required List<int> continental,
-  required List<int> world,
-  required int wins,
-}) {
-  switch (kind) {
-    case MonthlyKind.doubleCrown:
-      final cycle = doubleCrownCycle(continental, world);
-      return cycle == null
-          ? 0
-          : kDoubleCrownPoints[math.min(cycle, kDoubleCrownPoints.length - 1)];
-    case MonthlyKind.longHaul:
-      int run(int ordinal) => ordinal < 2 ? 0 : 100 + 50 * (ordinal - 2);
-      return wins * kLongHaulWinPoints +
-          continental.fold<int>(0, (sum, o) => sum + run(o)) +
-          world.fold<int>(0, (sum, o) => sum + 2 * run(o));
-  }
+/// Matches and groups always add up. So do the championships and cups of a
+/// long haul; of a double crown, which is a race, only the best run in each
+/// counts, and completing it brings the [doubleCrownBonus].
+Map<MonthlyPart, int> monthlyParts(MonthlyKind kind, MonthlyTally t) {
+  final race = kind == MonthlyKind.doubleCrown;
+  int total(Iterable<int> points) =>
+      points.fold(0, (sum, p) => race ? math.max(sum, p) : sum + p);
+  final crown = t.crownCycle;
+  return {
+    MonthlyPart.wins: t.wins * kMonthlyWinPoints,
+    MonthlyPart.draws: t.draws * kMonthlyDrawPoints,
+    MonthlyPart.upsets: t.upsets * kMonthlyUpsetPoints,
+    MonthlyPart.groups: t.groupsWon * kMonthlyGroupPoints,
+    MonthlyPart.world: total([for (final s in t.world) s.world]),
+    MonthlyPart.continental: total([
+      for (final s in t.continental) s.continental,
+    ]),
+    MonthlyPart.cups:
+        total([for (final s in t.nationsCups) s.points]) +
+        total(List.filled(t.regionalCups, kMonthlyRegionalCupPoints)),
+    if (race) MonthlyPart.speed: crown == null ? 0 : doubleCrownBonus(crown),
+  };
 }
+
+/// The sum of [parts].
+int monthlyTotal(Map<MonthlyPart, int> parts) =>
+    parts.values.fold(0, (sum, p) => sum + p);

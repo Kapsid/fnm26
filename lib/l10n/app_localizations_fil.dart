@@ -25186,9 +25186,48 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'May $points puntos ang bawat panalo. May dagdag ang pagpasok at paglayo sa isang kampeonato.';
+  String get monthlyScoring => 'Paano makakuha ng puntos';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points bawat isa';
   }
+
+  @override
+  String get monthlyUpsets => 'Panalo sa mas malalakas';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'dagdag na $points bawat isa, kung ang kalaban ay $places puwesto o higit pang mas mataas sa ranking';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Mga grupong pinangunahan';
+
+  @override
+  String get monthlyCups => 'Mga cup';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts sa knockout, $runnerUp sa final, $title sa titulo. Rehiyonal na cup: $regional sa titulo.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Isang beses lang binibilang ang bawat kampeonato at cup, ayon sa pinakamahusay mong resulta. Laging pinagsasama ang mga laban at grupo.';
+
+  @override
+  String get monthlySumCounts =>
+      'Pinagsasama ang lahat ng magawa mo sa bawat siklo.';
 
   @override
   String get monthlyOffline => 'Puwedeng laruin offline';

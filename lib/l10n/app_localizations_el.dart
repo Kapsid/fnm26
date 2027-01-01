@@ -25271,9 +25271,48 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Κάθε νίκη αξίζει $points πόντους. Η πρόκριση σε πρωτάθλημα και η πορεία σε αυτό δίνουν κι άλλους.';
+  String get monthlyScoring => 'Πώς κερδίζεις πόντους';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points για κάθε μία';
   }
+
+  @override
+  String get monthlyUpsets => 'Νίκες επί ισχυρότερων';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points επιπλέον για κάθε μία, με αντίπαλο τουλάχιστον $places θέσεις ψηλότερα στην κατάταξη';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Πρωτιές σε ομίλους';
+
+  @override
+  String get monthlyCups => 'Κύπελλα';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts για τα νοκ άουτ, $runnerUp για τον τελικό, $title για τον τίτλο. Περιφερειακό κύπελλο: $regional για τον τίτλο.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Μπαράζ';
+
+  @override
+  String get monthlyBestCounts =>
+      'Τα πρωταθλήματα και τα κύπελλα μετρούν μία φορά, με το καλύτερο αποτέλεσμα. Οι αγώνες και οι όμιλοι αθροίζονται πάντα.';
+
+  @override
+  String get monthlySumCounts =>
+      'Αθροίζονται όλα όσα πετυχαίνεις σε κάθε κύκλο.';
 
   @override
   String get monthlyOffline => 'Παίζεται και εκτός σύνδεσης';

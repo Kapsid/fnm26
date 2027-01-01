@@ -24352,9 +24352,47 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return '1승은 $points점입니다. 선수권에 진출해 높이 올라갈수록 점수가 더해집니다.';
+  String get monthlyScoring => '점수 얻는 방법';
+
+  @override
+  String monthlyEach(int points) {
+    return '각 $points점';
   }
+
+  @override
+  String get monthlyUpsets => '강팀 상대 승리';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '랭킹이 $places계단 이상 높은 상대에게 이기면 각 $points점 추가';
+  }
+
+  @override
+  String get monthlyGroupsWon => '조 1위';
+
+  @override
+  String get monthlyCups => '컵 대회';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: 토너먼트 진출 $knockouts, 결승 진출 $runnerUp, 우승 $title. 지역 컵: 우승 $regional.';
+  }
+
+  @override
+  String get monthlyPlayoff => '플레이오프';
+
+  @override
+  String get monthlyBestCounts =>
+      '선수권과 컵 대회는 가장 좋은 성적으로 한 번씩만 계산됩니다. 경기와 조 1위는 항상 더해집니다.';
+
+  @override
+  String get monthlySumCounts => '모든 대회 주기의 성적이 전부 더해집니다.';
 
   @override
   String get monthlyOffline => '오프라인에서도 플레이 가능';

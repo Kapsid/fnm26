@@ -24257,9 +24257,46 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return '每场胜利得$points分。晋级锦标赛并走得更远可获得更多积分。';
+  String get monthlyScoring => '得分方式';
+
+  @override
+  String monthlyEach(int points) {
+    return '每次$points';
   }
+
+  @override
+  String get monthlyUpsets => '战胜更强的球队';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '对手排名至少高出$places位时，每场再加$points';
+  }
+
+  @override
+  String get monthlyGroupsWon => '小组第一次数';
+
+  @override
+  String get monthlyCups => '杯赛';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup：进入淘汰赛$knockouts，进入决赛$runnerUp，夺冠$title。地区杯：夺冠$regional。';
+  }
+
+  @override
+  String get monthlyPlayoff => '附加赛';
+
+  @override
+  String get monthlyBestCounts => '锦标赛和杯赛各按最好成绩计一次。比赛和小组第一始终累加。';
+
+  @override
+  String get monthlySumCounts => '每个周期取得的一切成绩都会累加。';
 
   @override
   String get monthlyOffline => '可离线游玩';

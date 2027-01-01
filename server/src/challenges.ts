@@ -26,9 +26,12 @@ export async function submit(env: Env, me: Player, id: string, body: Json) {
   const played = int(body, "played", 0, 5000);
   const wins = int(body, "wins", 0, played);
   const cycle = int(body, "cycle", 0, 19);
-  // More than a perfect run could earn is not a result: ten points a win,
-  // and at most 350 and 700 for a cycle's two championships.
-  const score = int(body, "score", 0, Math.max(1000, wins * 10 + (cycle + 1) * 1050));
+  // More than a perfect run could earn is not a result (the points are in
+  // lib/domain/services/campaign/monthly_challenges.dart): 20 for a win over
+  // a stronger side, 3 a draw, under 2000 for a cycle's groups, championships
+  // and cups, and 7000 for both titles in the first cycle.
+  const most = wins * 20 + (played - wins) * 3 + (cycle + 1) * 2000 + 7000;
+  const score = int(body, "score", 0, most);
   if (typeof body["finished"] !== "boolean") throw bad();
   await env.DB.prepare(
     `INSERT INTO scores (challenge, player, score, played, wins, cycle, finished, at)

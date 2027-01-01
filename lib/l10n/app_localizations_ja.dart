@@ -24279,9 +24279,47 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return '1勝につき$pointsポイント。選手権への出場と勝ち上がりでさらに加算されます。';
+  String get monthlyScoring => 'ポイントの獲得方法';
+
+  @override
+  String monthlyEach(int points) {
+    return '1回につき$points';
   }
+
+  @override
+  String get monthlyUpsets => '格上からの勝利';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '世界ランキングが$places位以上高い相手なら、1勝につきさらに$points';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'グループ首位';
+
+  @override
+  String get monthlyCups => 'カップ戦';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup：決勝トーナメント進出$knockouts、決勝進出$runnerUp、優勝$title。地域カップ：優勝$regional。';
+  }
+
+  @override
+  String get monthlyPlayoff => 'プレーオフ';
+
+  @override
+  String get monthlyBestCounts =>
+      '選手権とカップ戦は、それぞれ最高成績の1回だけが対象です。試合とグループは常に加算されます。';
+
+  @override
+  String get monthlySumCounts => '全サイクルのすべての成績が加算されます。';
 
   @override
   String get monthlyOffline => 'オフラインでもプレイ可能';

@@ -25218,9 +25218,48 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Voitosta saa $points pistettä. Kisoihin pääsy ja pitkälle eteneminen tuovat lisää.';
+  String get monthlyScoring => 'Mistä pisteitä saa';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points kustakin';
   }
+
+  @override
+  String get monthlyUpsets => 'Voitot vahvemmista';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points lisää kustakin, kun vastustaja on rankingissa vähintään $places sijaa ylempänä';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Lohkovoitot';
+
+  @override
+  String get monthlyCups => 'Cupit';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts pudotuspeleistä, $runnerUp finaalista, $title mestaruudesta. Alueellinen cup: $regional mestaruudesta.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Jatkokarsinta';
+
+  @override
+  String get monthlyBestCounts =>
+      'Kisat ja cupit lasketaan kerran parhaan tuloksen mukaan. Ottelut ja lohkot lasketaan aina yhteen.';
+
+  @override
+  String get monthlySumCounts =>
+      'Kaikki jokaisen kauden saavutukset lasketaan yhteen.';
 
   @override
   String get monthlyOffline => 'Voi pelata ilman verkkoa';

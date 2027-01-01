@@ -38397,11 +38397,71 @@ abstract class AppLocalizations {
   /// **'Cycle {cycle}'**
   String monthlyCycle(String cycle);
 
-  /// Monthly challenge: how the long run of cycles earns points.
+  /// Monthly challenge: heading over the table of what points are earned for.
   ///
   /// In en, this message translates to:
-  /// **'A win is worth {points} points. Reaching a championship and going far in it adds more.'**
-  String monthlyHaulPoints(int points);
+  /// **'How you earn points'**
+  String get monthlyScoring;
+
+  /// Monthly challenge: under "Wins", "Draws" or "Groups won": points for each one.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} each'**
+  String monthlyEach(int points);
+
+  /// Monthly challenge: points row, wins against teams ranked much higher.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins over stronger teams'**
+  String get monthlyUpsets;
+
+  /// Monthly challenge: under "Wins over stronger teams". Extra points a win, and how many places higher the opponent must be.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} extra each, {places} or more places higher in the ranking'**
+  String monthlyUpsetsNote(int points, int places);
+
+  /// Monthly challenge: points row, groups finished top of.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups won'**
+  String get monthlyGroupsWon;
+
+  /// Monthly challenge: points row, Nations Cups and regional cups together.
+  ///
+  /// In en, this message translates to:
+  /// **'Cups'**
+  String get monthlyCups;
+
+  /// Monthly challenge: under "Cups". {cup} is the Nations Cup; the rest are points.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: {knockouts} for the knockouts, {runnerUp} for the final, {title} for the title. Regional cup: {regional} for the title.'**
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  );
+
+  /// Monthly challenge: stage in the points table, a play-off for a place at the finals. Sentence case.
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off'**
+  String get monthlyPlayoff;
+
+  /// Monthly challenge, Double Crown: how the points add up.
+  ///
+  /// In en, this message translates to:
+  /// **'The championships and cups count once each, by your best result. Matches and groups always add up.'**
+  String get monthlyBestCounts;
+
+  /// Monthly challenge over many cycles: how the points add up.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you do in every cycle adds up.'**
+  String get monthlySumCounts;
 
   /// Monthly challenge: note over the button.
   ///

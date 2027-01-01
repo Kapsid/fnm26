@@ -25033,9 +25033,48 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Satu kemenangan bernilai $points poin. Lolos ke kejuaraan dan melaju jauh menambah lebih banyak.';
+  String get monthlyScoring => 'Cara meraih poin';
+
+  @override
+  String monthlyEach(int points) {
+    return 'masing-masing $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Menang atas tim lebih kuat';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'tambahan $points tiap kemenangan, lawan minimal $places peringkat lebih tinggi';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Juara grup';
+
+  @override
+  String get monthlyCups => 'Piala';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts untuk fase gugur, $runnerUp untuk final, $title untuk gelar. Piala regional: $regional untuk gelar.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Kejuaraan dan piala dihitung sekali, menurut hasil terbaikmu. Pertandingan dan grup selalu dijumlahkan.';
+
+  @override
+  String get monthlySumCounts =>
+      'Semua yang kamu raih di setiap siklus dijumlahkan.';
 
   @override
   String get monthlyOffline => 'Bisa dimainkan offline';
