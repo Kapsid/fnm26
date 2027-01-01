@@ -2321,7 +2321,7 @@
   "legacyIntro": "Placez vos points restants dans un stade. Ce que vous bâtissez s’y voit pendant le match en 2D et reste même si vous changez de poste. Aucun effet sur les résultats.",
   "legacyChange": "Changer",
   "legacyAddPoint": "Ajouter un point",
-  "legacyNext": "Ensuite : {step}. Points manquants : {count}",
+  "legacyNext": "Ensuite : {step}. Points manquants : {count}",
   "legacyGroundFull": "Tout est construit ici. Choisissez un autre stade.",
   "legacyPickGround": "Choisissez un stade",
   "legacyStepBanner": "Banderole en tribune",

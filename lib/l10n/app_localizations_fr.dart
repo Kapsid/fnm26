@@ -9303,7 +9303,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String legacyNext(String step, int count) {
-    return 'Ensuite : $step. Points manquants : $count';
+    return 'Ensuite : $step. Points manquants : $count';
   }
 
   @override
