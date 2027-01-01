@@ -487,6 +487,7 @@ extension SeasonRollover on SeasonService {
       await _resetSquadForNewNation(careerId, moveTo, career);
       // A new nation means an unfamiliar squad — the drilled-shape bonus resets.
       await _ref.read(tacticFamiliarityRepositoryProvider).reset(careerId);
+      _ref.invalidate(shapeDrillingProvider);
     }
     if (boardTitle != null) {
       await _comp.addTextMessage(

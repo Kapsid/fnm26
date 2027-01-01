@@ -189,6 +189,7 @@ import 'package:fnm/features/stats/stats_providers.dart'
     show careerStatsProvider, teamOverallHistoryProvider, teamStatsProvider;
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/continental_clash_providers.dart';
@@ -2777,6 +2778,12 @@ class SeasonService implements LiveMatchSeason {
           plan.formation,
           planKey: TeamChemistry.planKey(plan.instructions),
         );
+    // The bar under the shape and the strength panel read it through a
+    // cached provider. A panel closed while it was still loading leaves that
+    // provider held, so without this the squad screen went on showing the
+    // drilling as first read, "unplayed" after a whole cycle of the shape,
+    // until the app was started again.
+    _ref.invalidate(shapeDrillingProvider);
     _managerSetup = null;
     _managerSetupCareer = null;
   }
