@@ -145,10 +145,12 @@ class _StadiumsDesktop extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    Text(l.st2Prices, style: SilverText.strong),
+                    Flexible(
+                      child: Text(l.st2Prices, style: SilverText.strong),
+                    ),
                     const SizedBox(width: 14),
-                    SizedBox(
-                      width: 280,
+                    Flexible(
+                      flex: 3,
                       child: AppSegmentedControl(
                         tabs: [
                           for (final p in TicketPrice.values)

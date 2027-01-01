@@ -129,7 +129,6 @@ class _DesktopSeason extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
     final data = ref.watch(scheduleProvider(careerId)).valueOrNull;
     final next = ref.watch(nextEventProvider(careerId)).valueOrNull;
     final games = ref.watch(summerGamesHubProvider(careerId)).valueOrNull;
