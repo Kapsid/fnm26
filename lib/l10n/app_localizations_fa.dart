@@ -6848,6 +6848,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get objectiveReachSemis => 'رسیدن به نیمه‌نهایی';
 
   @override
+  String get objectiveTopThree => 'قرار گرفتن در میان سه تیم برتر';
+
+  @override
+  String get objectiveTopTwo => 'قرار گرفتن در میان دو تیم برتر';
+
+  @override
   String get objectiveReachQuarters => 'رسیدن به یک‌چهارم نهایی';
 
   @override
@@ -12752,6 +12758,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'در پایگاه داده شما اضافه شده‌اند. میزبان برخی بازی‌های خانگی هستند؛ مرحله نهایی، پیشنهادهای میزبانی و درآمد ورزشگاه از مجموعه ملی بالا می‌آید.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'بودجه تأییدنشده شما هم‌اکنون $amount را در نظر گرفته است. برای آزاد کردن پول ساخت‌وساز آن را کم کنید.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'هزینه‌های ساخت و نگهداری در هر دوره $step% افزایش می‌یابد، حداکثر تا $cap% بالاتر از قیمت‌های دوره اول.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24360,15 +24376,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioCardsLookBlack => 'مشکی';
 
   @override
-  String get studioCardsFace => 'چهره';
-
-  @override
-  String get studioCardsGenerateFace => 'چهرهٔ تازه';
-
-  @override
-  String get studioCardsResetFace => 'بازنشانی';
-
-  @override
   String get studioCardsSignature => 'امضا';
 
   @override
@@ -24440,9 +24447,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'شبکه';
-
-  @override
-  String get studioCardsMoreFaces => 'بیشتر';
 
   @override
   String get studioSupportBlurb =>
@@ -24842,21 +24846,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'فوتبال بازی‌های تابستانی در این دوران مربیگری خاموش است. آن را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'فوتبال بازی‌های تابستانی از دوره بعد شروع می‌شود.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: هر چهار سال، ۱۶ تیم زیر ۲۳ سال که هر کدام حداکثر $max بازیکن بزرگسال دارند. در رده‌بندی جهانی حساب نمی‌شود.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: در این دوران مربیگری خاموش است. مسابقات را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
   }
 
   @override
@@ -24884,9 +24879,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get summerGamesNoHistory => 'هنوز هیچ دوره‌ای برگزار نشده است.';
 
   @override
-  String get settingsCareerHeading => 'این دوران مربیگری';
-
-  @override
   String get settingsGameHeading => 'تنظیمات بازی';
 
   @override
@@ -24895,13 +24887,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'بازی‌ها، گل‌ها، پاس گل‌ها و کلین‌شیت‌های سال جایزه کنار هر نامزد.';
-
-  @override
-  String get settingsSummerGamesTitle => 'فوتبال بازی‌های تابستانی';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25162,7 +25147,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر بازیکن در اتاق به نسخه نامحدود نیاز دارد.';
 
   @override
-  String get multiplayerPlayers => 'تا ۴ بازیکن در یک اتاق';
+  String get multiplayerPlayers => 'تا ۵ بازیکن در یک اتاق';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25883,4 +25868,50 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'برای رد کردن ضربه بزنید';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'واگذاری نوبت به $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'تقویم منتظر همه است';
+
+  @override
+  String get onlineMode => 'حالت بازی';
+
+  @override
+  String get onlineCareer => 'دوران مشترک';
+
+  @override
+  String get onlineCareerNote =>
+      'یک دنیا، و هر کدام با تیم خودتان. نوبتی بازی می‌کنید و تیم‌هایتان به هم می‌رسند.';
+
+  @override
+  String get onlineCareerStart => 'شروع دوران';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'دوران وقتی شروع می‌شود که همه آماده باشند.';
+
+  @override
+  String get onlineCareerLoading => 'در حال بارگیری دوران';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'دستیار به جای $player بازی می‌کند';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'در این میان می‌توانید همه چیز را ببینید و تیم خود را آماده کنید.';
+
+  @override
+  String get onlineCareerNews => 'دوران جلو رفته است';
+
+  @override
+  String get onlineCareerLoad => 'بارگیری تازه‌ها';
+
+  @override
+  String get onlineOnTurn => 'نوبت اوست';
 }

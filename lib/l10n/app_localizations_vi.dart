@@ -6793,6 +6793,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get objectiveReachSemis => 'Vào bán kết';
 
   @override
+  String get objectiveTopThree => 'Kết thúc trong top 3';
+
+  @override
+  String get objectiveTopTwo => 'Kết thúc trong top 2';
+
+  @override
   String get objectiveReachQuarters => 'Vào tứ kết';
 
   @override
@@ -12633,6 +12639,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Được thêm trong cơ sở dữ liệu của bạn. Các sân này tổ chức một số trận sân nhà; vòng chung kết, hồ sơ đăng cai và doanh thu sân lấy từ bộ sân quốc gia ở trên.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Ngân sách chưa xác nhận của bạn đã dùng $amount. Hãy giảm bớt để có tiền cho việc xây dựng.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Chi phí xây dựng và bảo trì tăng $step% mỗi chu kỳ, tối đa cao hơn $cap% so với giá ở chu kỳ đầu tiên.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24232,15 +24248,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsLookBlack => 'Đen';
 
   @override
-  String get studioCardsFace => 'Khuôn mặt';
-
-  @override
-  String get studioCardsGenerateFace => 'Tạo khuôn mặt';
-
-  @override
-  String get studioCardsResetFace => 'Đặt lại';
-
-  @override
   String get studioCardsSignature => 'Chữ ký';
 
   @override
@@ -24312,9 +24319,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Lưới';
-
-  @override
-  String get studioCardsMoreFaces => 'Thêm';
 
   @override
   String get studioSupportBlurb =>
@@ -24713,21 +24717,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Bóng đá Đại hội Thể thao Mùa hè đang tắt trong sự nghiệp này. Bật trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Bóng đá Đại hội Thể thao Mùa hè bắt đầu từ chu kỳ tiếp theo.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: bốn năm một lần, 16 đội U-23, mỗi đội tối đa $max cầu thủ quá tuổi. Không tính vào bảng xếp hạng thế giới.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: đang tắt trong sự nghiệp này. Bật giải đấu trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
   }
 
   @override
@@ -24755,9 +24750,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get summerGamesNoHistory => 'Chưa có kỳ nào được tổ chức.';
 
   @override
-  String get settingsCareerHeading => 'Sự nghiệp này';
-
-  @override
   String get settingsGameHeading => 'Cài đặt trò chơi';
 
   @override
@@ -24767,13 +24759,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Số trận, bàn thắng, kiến tạo và trận giữ sạch lưới của năm trao giải bên cạnh mỗi ứng viên.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Bóng đá Đại hội Thể thao Mùa hè';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25033,7 +25018,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi người chơi trong phòng đều cần Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Tối đa 4 người chơi trong một phòng';
+  String get multiplayerPlayers => 'Tối đa 5 người chơi trong một phòng';
 
   @override
   String get multiplayerPlayersNote => 'Chơi theo lượt và đối đầu trực tiếp';
@@ -25757,4 +25742,50 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Chạm để bỏ qua';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Chuyển lượt cho $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Lịch thi đấu đợi tất cả mọi người';
+
+  @override
+  String get onlineMode => 'Chế độ';
+
+  @override
+  String get onlineCareer => 'Sự nghiệp chung';
+
+  @override
+  String get onlineCareerNote =>
+      'Một thế giới, mỗi người một đội riêng. Các bạn chơi lần lượt và các đội sẽ gặp nhau.';
+
+  @override
+  String get onlineCareerStart => 'Bắt đầu sự nghiệp';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Sự nghiệp có thể bắt đầu khi mọi người đã sẵn sàng.';
+
+  @override
+  String get onlineCareerLoading => 'Đang tải sự nghiệp';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Trợ lý đang chơi thay $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Trong lúc chờ, bạn có thể xem mọi thứ và chuẩn bị đội của mình.';
+
+  @override
+  String get onlineCareerNews => 'Sự nghiệp đã tiến triển';
+
+  @override
+  String get onlineCareerLoad => 'Tải phần mới';
+
+  @override
+  String get onlineOnTurn => 'đang tới lượt';
 }

@@ -37,6 +37,7 @@ dependencies:
   characters: ^1.4.0
   collection: ^1.19.0
   cupertino_icons: ^1.0.8
+  crypto: ^3.0.0 # Names of the pieces a shared career travels in.
   drift: ^2.34.0 # Local relational storage; the save file is the cloud artifact.
   flutter_riverpod: ^2.6.1 # State mgmt + DI (manual providers, no codegen).
   freezed_annotation: ^3.1.0 # Immutable data models.

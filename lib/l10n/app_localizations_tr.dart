@@ -6794,6 +6794,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get objectiveReachSemis => 'Yarı finale çık';
 
   @override
+  String get objectiveTopThree => 'İlk üçe gir';
+
+  @override
+  String get objectiveTopTwo => 'İlk ikiye gir';
+
+  @override
   String get objectiveReachQuarters => 'Çeyrek finale çık';
 
   @override
@@ -12678,6 +12684,16 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Veritabanında eklendi. Bazı iç saha maçlarına ev sahipliği yaparlar; turnuvalar, ev sahipliği adaylıkları ve stadyum gelirleri yukarıdaki ulusal setten gelir.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Onaylanmamış bütçen şimdiden $amount kullanıyor. İnşaata para ayırmak için bütçeyi azalt.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'İnşaat ve bakım maliyetleri her döngüde %$step artar, ilk döngünün fiyatlarının en fazla %$cap üzerine çıkar.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24300,15 +24316,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsLookBlack => 'Siyah';
 
   @override
-  String get studioCardsFace => 'Yüz';
-
-  @override
-  String get studioCardsGenerateFace => 'Yüz oluştur';
-
-  @override
-  String get studioCardsResetFace => 'Sıfırla';
-
-  @override
   String get studioCardsSignature => 'İmza';
 
   @override
@@ -24380,9 +24387,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Izgara';
-
-  @override
-  String get studioCardsMoreFaces => 'Daha fazla';
 
   @override
   String get studioSupportBlurb =>
@@ -24782,21 +24786,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Yaz Oyunları futbolu bu kariyerde kapalı. Ayarlar\'dan aç: bir sonraki döngüden başlar.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Yaz Oyunları futbolu bir sonraki döngüden başlar.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: dört yılda bir, her biri en fazla $max yaş üstü oyuncuyla 16 U-23 takımı. Dünya sıralamasına sayılmaz.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: bu kariyerde kapalı. Turnuvayı Ayarlar\'dan aç: bir sonraki döngüden başlar.';
   }
 
   @override
@@ -24824,9 +24819,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get summerGamesNoHistory => 'Henüz hiçbir turnuva oynanmadı.';
 
   @override
-  String get settingsCareerHeading => 'Bu kariyer';
-
-  @override
   String get settingsGameHeading => 'Oyun ayarları';
 
   @override
@@ -24836,13 +24828,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Ödül yılının maç, gol, asist ve gol yemeden biten maç sayıları her adayın yanında.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Yaz Oyunları futbolu';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Dört yılda bir, Dünya Şampiyonası\'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25104,7 +25089,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Odadaki her oyuncunun Unlimited sahibi olması gerekir.';
 
   @override
-  String get multiplayerPlayers => 'Bir odada en fazla 4 oyuncu';
+  String get multiplayerPlayers => 'Bir odada en fazla 5 oyuncu';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25833,4 +25818,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Atlamak için dokun';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Sırayı devret: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Takvim herkesi bekler';
+
+  @override
+  String get onlineMode => 'Mod';
+
+  @override
+  String get onlineCareer => 'Ortak kariyer';
+
+  @override
+  String get onlineCareerNote =>
+      'Tek bir dünya ve herkesin kendi takımı var. Sırayla oynarsınız ve takımlarınız karşılaşır.';
+
+  @override
+  String get onlineCareerStart => 'Kariyeri başlat';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kariyer, herkes hazır olunca başlayabilir.';
+
+  @override
+  String get onlineCareerLoading => 'Kariyer yükleniyor';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player yerine yardımcı oynuyor';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Bu arada her şeye göz atabilir ve takımını hazırlayabilirsin.';
+
+  @override
+  String get onlineCareerNews => 'Kariyer ilerledi';
+
+  @override
+  String get onlineCareerLoad => 'Yenilikleri yükle';
+
+  @override
+  String get onlineOnTurn => 'sıra onda';
 }

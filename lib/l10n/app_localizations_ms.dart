@@ -6818,6 +6818,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get objectiveReachSemis => 'Mara ke separuh akhir';
 
   @override
+  String get objectiveTopThree => 'Tamat dalam tiga teratas';
+
+  @override
+  String get objectiveTopTwo => 'Tamat dalam dua teratas';
+
+  @override
   String get objectiveReachQuarters => 'Mara ke suku akhir';
 
   @override
@@ -12718,6 +12724,16 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Ditambah dalam pangkalan data anda. Ia menjadi tuan rumah sebahagian perlawanan di laman sendiri; kejohanan akhir, bidaan tuan rumah dan pendapatan stadium datang daripada set kebangsaan di atas.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Bajet anda yang belum disahkan sudah menggunakan $amount. Kurangkannya untuk menyediakan wang bagi pembinaan.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Kos pembinaan dan penyelenggaraan naik $step% setiap kitaran, sehingga $cap% melebihi harga kitaran pertama.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24364,15 +24380,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioCardsLookBlack => 'Hitam';
 
   @override
-  String get studioCardsFace => 'Wajah';
-
-  @override
-  String get studioCardsGenerateFace => 'Jana wajah';
-
-  @override
-  String get studioCardsResetFace => 'Set semula';
-
-  @override
   String get studioCardsSignature => 'Tandatangan';
 
   @override
@@ -24444,9 +24451,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grid';
-
-  @override
-  String get studioCardsMoreFaces => 'Lagi';
 
   @override
   String get studioSupportBlurb =>
@@ -24845,21 +24849,12 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Bola sepak Sukan Musim Panas dimatikan dalam kerjaya ini. Hidupkan dalam Tetapan: ia bermula pada kitaran seterusnya.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Bola sepak Sukan Musim Panas bermula pada kitaran seterusnya.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: setiap empat tahun, 16 pasukan B-23 dengan paling banyak $max pemain senior setiap satu. Tidak dikira dalam ranking dunia.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: dimatikan dalam kerjaya ini. Hidupkan kejohanan ini dalam Tetapan: ia bermula pada kitaran seterusnya.';
   }
 
   @override
@@ -24888,9 +24883,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get summerGamesNoHistory => 'Belum ada edisi dimainkan.';
 
   @override
-  String get settingsCareerHeading => 'Kerjaya ini';
-
-  @override
   String get settingsGameHeading => 'Tetapan permainan';
 
   @override
@@ -24900,13 +24892,6 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Perlawanan, gol, bantuan dan clean sheet tahun anugerah di sebelah setiap calon.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Bola sepak Sukan Musim Panas';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25166,7 +25151,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Setiap pemain dalam bilik memerlukan Tanpa Had.';
 
   @override
-  String get multiplayerPlayers => 'Sehingga 4 pemain dalam satu bilik';
+  String get multiplayerPlayers => 'Sehingga 5 pemain dalam satu bilik';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25896,4 +25881,50 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Ketik untuk langkau';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Serah giliran kepada $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendar menunggu semua orang';
+
+  @override
+  String get onlineMode => 'Mod';
+
+  @override
+  String get onlineCareer => 'Kerjaya bersama';
+
+  @override
+  String get onlineCareerNote =>
+      'Satu dunia, masing-masing dengan pasukan sendiri. Anda bermain bergilir-gilir dan pasukan anda bertemu.';
+
+  @override
+  String get onlineCareerStart => 'Mulakan kerjaya';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kerjaya boleh bermula apabila semua sudah sedia.';
+
+  @override
+  String get onlineCareerLoading => 'Memuatkan kerjaya';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Pembantu bermain untuk $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sementara itu anda boleh melihat-lihat dan menyediakan pasukan anda.';
+
+  @override
+  String get onlineCareerNews => 'Kerjaya sudah bergerak ke depan';
+
+  @override
+  String get onlineCareerLoad => 'Muatkan yang baharu';
+
+  @override
+  String get onlineOnTurn => 'sedang giliran';
 }

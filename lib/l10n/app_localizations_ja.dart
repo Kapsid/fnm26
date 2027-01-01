@@ -6647,6 +6647,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get objectiveReachSemis => '準決勝進出';
 
   @override
+  String get objectiveTopThree => '3位以内に入る';
+
+  @override
+  String get objectiveTopTwo => '2位以内に入る';
+
+  @override
   String get objectiveReachQuarters => '準々決勝進出';
 
   @override
@@ -12299,6 +12305,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'あなたのデータベースで追加されたもの。一部のホームゲームを開催しますが、本大会・開催地立候補・スタジアム収入は上のナショナルセットから算出されます。';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '未確定の予算ですでに$amountを使っています。工事の資金を空けるには配分を減らしてください。';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return '建設費と維持費はサイクルごとに$step%上がります。上限は最初のサイクルの価格の$cap%増です。';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -23547,15 +23563,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioCardsLookBlack => 'ブラック';
 
   @override
-  String get studioCardsFace => '顔';
-
-  @override
-  String get studioCardsGenerateFace => '顔を生成';
-
-  @override
-  String get studioCardsResetFace => 'リセット';
-
-  @override
   String get studioCardsSignature => 'サイン';
 
   @override
@@ -23627,9 +23634,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'グリッド';
-
-  @override
-  String get studioCardsMoreFaces => 'もっと';
 
   @override
   String get studioSupportBlurb =>
@@ -24022,20 +24026,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'このキャリアでは夏季競技大会のサッカーがオフです。設定でオンにすると、次のサイクルから始まります。';
-
-  @override
   String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name：4年に一度、U-23の16チームが出場し、各チーム最大$max人のオーバーエイジを登録できる。世界ランキングには反映されない。';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name：このキャリアではオフです。設定でオンにすると、次のサイクルから始まります。';
   }
 
   @override
@@ -24063,9 +24058,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get summerGamesNoHistory => 'まだ大会は開催されていない。';
 
   @override
-  String get settingsCareerHeading => 'このキャリア';
-
-  @override
   String get settingsGameHeading => 'ゲーム設定';
 
   @override
@@ -24073,13 +24065,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsBallotStatsBlurb => '各候補の横に、表彰年の試合数・得点・アシスト・完封数を表示します。';
-
-  @override
-  String get settingsSummerGamesTitle => '夏季競技大会のサッカー';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      '4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24333,7 +24318,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get multiplayerEveryone => 'ルームの全員に無制限版が必要です。';
 
   @override
-  String get multiplayerPlayers => '1ルーム最大4人';
+  String get multiplayerPlayers => '1ルーム最大5人';
 
   @override
   String get multiplayerPlayersNote => '交代で進め、直接対決はライブで';
@@ -25032,4 +25017,48 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'タップでスキップ';
+
+  @override
+  String hubEventHandOver(String name) {
+    return '$nameに番を渡す';
+  }
+
+  @override
+  String get hubEventHandOverSub => '日程は全員を待ちます';
+
+  @override
+  String get onlineMode => 'モード';
+
+  @override
+  String get onlineCareer => '共同キャリア';
+
+  @override
+  String get onlineCareerNote =>
+      'ひとつの世界で、それぞれが自分のチームを率います。交代でプレイし、チーム同士も対戦します。';
+
+  @override
+  String get onlineCareerStart => 'キャリアを始める';
+
+  @override
+  String get onlineCareerWhenReady => '全員の準備ができたらキャリアを始められます。';
+
+  @override
+  String get onlineCareerLoading => 'キャリアを読み込み中';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$playerの代わりに助手がプレイ中';
+  }
+
+  @override
+  String get onlineCareerWaitNote => '待っている間も、いろいろ見たりチームを準備したりできます。';
+
+  @override
+  String get onlineCareerNews => 'キャリアが進みました';
+
+  @override
+  String get onlineCareerLoad => '新しい内容を読み込む';
+
+  @override
+  String get onlineOnTurn => 'プレイ中';
 }

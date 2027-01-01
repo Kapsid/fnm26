@@ -6730,6 +6730,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get objectiveReachSemis => 'เข้ารอบรองชนะเลิศ';
 
   @override
+  String get objectiveTopThree => 'จบใน 3 อันดับแรก';
+
+  @override
+  String get objectiveTopTwo => 'จบใน 2 อันดับแรก';
+
+  @override
   String get objectiveReachQuarters => 'เข้ารอบ 8 ทีม';
 
   @override
@@ -12520,6 +12526,16 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'เพิ่มในฐานข้อมูลของคุณ ใช้จัดเกมเหย้าบางนัด ส่วนรอบสุดท้าย การยื่นเป็นเจ้าภาพ และรายได้สนามมาจากชุดสนามแห่งชาติด้านบน';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'งบประมาณที่ยังไม่ยืนยันใช้ไปแล้ว $amount ลดลงเพื่อให้มีเงินสำหรับงานก่อสร้าง';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'ค่าก่อสร้างและค่าบำรุงเพิ่มขึ้น $step% ทุกรอบ สูงสุดไม่เกิน $cap% จากราคาในรอบแรก';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24004,15 +24020,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioCardsLookBlack => 'ดำ';
 
   @override
-  String get studioCardsFace => 'ใบหน้า';
-
-  @override
-  String get studioCardsGenerateFace => 'สร้างใบหน้า';
-
-  @override
-  String get studioCardsResetFace => 'รีเซ็ต';
-
-  @override
   String get studioCardsSignature => 'ลายเซ็น';
 
   @override
@@ -24084,9 +24091,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'ตาราง';
-
-  @override
-  String get studioCardsMoreFaces => 'เพิ่มเติม';
 
   @override
   String get studioSupportBlurb =>
@@ -24484,21 +24488,12 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'ฟุตบอลมหกรรมกีฬาฤดูร้อนปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
-
-  @override
   String get summerGamesNextCycleNote =>
       'ฟุตบอลมหกรรมกีฬาฤดูร้อนจะเริ่มตั้งแต่รอบถัดไป';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: ทุกสี่ปี ทีม U-23 สิบหกทีม แต่ละทีมมีนักเตะอายุเกินได้ไม่เกิน $max คน ไม่นับรวมในอันดับโลก';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: ปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
   }
 
   @override
@@ -24526,9 +24521,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get summerGamesNoHistory => 'ยังไม่มีการแข่งขันครั้งใด';
 
   @override
-  String get settingsCareerHeading => 'อาชีพนี้';
-
-  @override
   String get settingsGameHeading => 'การตั้งค่าเกม';
 
   @override
@@ -24537,13 +24529,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'จำนวนนัด ประตู แอสซิสต์ และคลีนชีตของปีที่มอบรางวัล ข้างผู้เข้าชิงแต่ละคน';
-
-  @override
-  String get settingsSummerGamesTitle => 'ฟุตบอลมหกรรมกีฬาฤดูร้อน';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'การแข่งขัน U-23 ทุกสี่ปี สองปีหลังชิงแชมป์โลก การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24801,7 +24786,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get multiplayerEveryone => 'ผู้เล่นทุกคนในห้องต้องมี Unlimited';
 
   @override
-  String get multiplayerPlayers => 'สูงสุด 4 คนต่อห้อง';
+  String get multiplayerPlayers => 'สูงสุด 5 คนต่อห้อง';
 
   @override
   String get multiplayerPlayersNote => 'ผลัดกันเล่น และเจอกันเองแบบสด';
@@ -25517,4 +25502,49 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'แตะเพื่อข้าม';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'ส่งต่อตาให้ $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'ปฏิทินรอทุกคน';
+
+  @override
+  String get onlineMode => 'โหมด';
+
+  @override
+  String get onlineCareer => 'อาชีพร่วมกัน';
+
+  @override
+  String get onlineCareerNote =>
+      'โลกเดียวกัน แต่ละคนคุมทีมของตัวเอง ผลัดกันเล่น และทีมของพวกคุณจะได้พบกัน';
+
+  @override
+  String get onlineCareerStart => 'เริ่มอาชีพ';
+
+  @override
+  String get onlineCareerWhenReady => 'อาชีพเริ่มได้เมื่อทุกคนพร้อม';
+
+  @override
+  String get onlineCareerLoading => 'กำลังโหลดอาชีพ';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'ผู้ช่วยกำลังเล่นแทน $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'ระหว่างนี้คุณดูข้อมูลต่าง ๆ และเตรียมทีมได้';
+
+  @override
+  String get onlineCareerNews => 'อาชีพดำเนินไปต่อแล้ว';
+
+  @override
+  String get onlineCareerLoad => 'โหลดความคืบหน้า';
+
+  @override
+  String get onlineOnTurn => 'ถึงตาแล้ว';
 }

@@ -7112,6 +7112,12 @@ class AppLocalizationsSk extends AppLocalizations {
   String get objectiveReachSemis => 'Postúpiť do semifinále';
 
   @override
+  String get objectiveTopThree => 'Skončiť do tretieho miesta';
+
+  @override
+  String get objectiveTopTwo => 'Skončiť do druhého miesta';
+
+  @override
   String get objectiveReachQuarters => 'Postúpiť do štvrťfinále';
 
   @override
@@ -13175,6 +13181,16 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Pridané vo vašej databáze. Hostia niektoré domáce zápasy; záverečné turnaje, kandidatúry na usporiadateľstvo a príjmy zo štadiónov sa počítajú z národnej sady vyššie.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Nepotvrdený rozpočet už počíta s $amount. Uberte v ňom, ak chcete uvoľniť peniaze na stavby.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Stavba aj údržba zdražujú každý cyklus o $step %, najviac však o $cap % oproti prvému cyklu.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24842,15 +24858,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioCardsLookBlack => 'Čierna';
 
   @override
-  String get studioCardsFace => 'Tvár';
-
-  @override
-  String get studioCardsGenerateFace => 'Vygenerovať tvár';
-
-  @override
-  String get studioCardsResetFace => 'Obnoviť';
-
-  @override
   String get studioCardsSignature => 'Podpis';
 
   @override
@@ -24922,9 +24929,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Mriežka';
-
-  @override
-  String get studioCardsMoreFaces => 'Ďalšie';
 
   @override
   String get studioSupportBlurb =>
@@ -25325,21 +25329,12 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Futbal na Letných hrách je v tejto kariére vypnutý. Zapni ho v Nastaveniach: začne od budúceho cyklu.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Futbal na Letných hrách začne od budúceho cyklu.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: každé štyri roky 16 tímov do 23 rokov, každý s najviac $max staršími hráčmi. Do svetového rebríčka sa nezapočítava.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: v tejto kariére vypnuté. Zapni si turnaj v Nastaveniach: začne od budúceho cyklu.';
   }
 
   @override
@@ -25368,9 +25363,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get summerGamesNoHistory => 'Zatiaľ sa nehral žiadny ročník.';
 
   @override
-  String get settingsCareerHeading => 'Táto kariéra';
-
-  @override
   String get settingsGameHeading => 'Nastavenia hry';
 
   @override
@@ -25380,13 +25372,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Zápasy, góly, asistencie a čisté kontá za rok ocenenia pri každom nominovanom.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Futbal na Letných hrách';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Turnaj do 23 rokov každé štyri roky, dva roky po majstrovstvách sveta. Zmena platí od budúceho cyklu.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25671,7 +25656,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Neobmedzené FNM potrebuje každý hráč v miestnosti.';
 
   @override
-  String get multiplayerPlayers => 'Až 4 hráči v miestnosti';
+  String get multiplayerPlayers => 'Až 5 hráči v miestnosti';
 
   @override
   String get multiplayerPlayersNote => 'Hráte na ťahy a vzájomné zápasy naživo';
@@ -26393,4 +26378,50 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Klepnutím preskočíte';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Odovzdať ťah: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendár čaká na všetkých';
+
+  @override
+  String get onlineMode => 'Režim';
+
+  @override
+  String get onlineCareer => 'Spoločná kariéra';
+
+  @override
+  String get onlineCareerNote =>
+      'Jeden svet a každý z vás má svoj tím. Striedate sa v ťahoch a vaše tímy sa stretávajú.';
+
+  @override
+  String get onlineCareerStart => 'Začať kariéru';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kariéra môže začať, keď budú všetci pripravení.';
+
+  @override
+  String get onlineCareerLoading => 'Načítava sa kariéra';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Za hráča $player hrá asistent';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Medzitým si môžete všetko prezerať a pripraviť svoj tím.';
+
+  @override
+  String get onlineCareerNews => 'Kariéra sa posunula';
+
+  @override
+  String get onlineCareerLoad => 'Načítať novinky';
+
+  @override
+  String get onlineOnTurn => 'na ťahu';
 }

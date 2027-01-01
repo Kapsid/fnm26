@@ -75,6 +75,30 @@ void main() {
       expect(r.homePlan, (formation: Formation.f4231, instructions: live));
     });
 
+    test('dials adjusted live do not hand the match to a late shape', () {
+      // 4-3-3 for an hour over two sets of dials (30 minutes each), then
+      // 4-2-3-1 for the last half-hour: the side played 4-3-3.
+      final mine = _team(1, instructions: sheet);
+      TacticalChange at(int minute, Formation f, TacticalInstructions i) =>
+          TacticalChange(
+            teamNationId: 1,
+            minute: minute,
+            formation: f,
+            instructions: i,
+            xi: mine.xi,
+          );
+      final r = engine.play(
+        home: mine,
+        away: _team(2),
+        rng: SeededRng.forFixture(5, 5),
+        changes: [
+          at(31, Formation.f433, live),
+          at(61, Formation.f4231, live),
+        ],
+      );
+      expect(r.homePlan, (formation: Formation.f433, instructions: live));
+    });
+
     test('a nudge within the same band is the same plan', () {
       final mine = _team(1, instructions: sheet);
       final r = engine.play(

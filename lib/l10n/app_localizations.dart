@@ -10663,6 +10663,18 @@ abstract class AppLocalizations {
   /// **'Reach the semi-finals'**
   String get objectiveReachSemis;
 
+  /// The board's demand at a regional cup decided by a table or a third-place match rather than semi-finals: finish third or better.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top three'**
+  String get objectiveTopThree;
+
+  /// The board's demand at a regional cup decided by a single table, with no final: finish second or better.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top two'**
+  String get objectiveTopTwo;
+
   /// Shared label: objectiveReachQuarters
   ///
   /// In en, this message translates to:
@@ -19547,6 +19559,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.'**
   String get stadiumsOtherGroundsBody;
+
+  /// Stadium screens, under the free funds: the budget being split but not confirmed yet already holds amount, so works can only use the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unconfirmed budget already uses {amount}. Lower it to free money for works.'**
+  String stadiumsBudgetSetAside(String amount);
+
+  /// Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.
+  ///
+  /// In en, this message translates to:
+  /// **'Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.'**
+  String stadiumsCostRise(int step, int cap);
 
   /// National stadiums screen: what building a new stadium means.
   ///
@@ -37275,24 +37299,6 @@ abstract class AppLocalizations {
   /// **'Black'**
   String get studioCardsLookBlack;
 
-  /// Legend card editor heading: the player's generated (made-up, drawn) face on the card.
-  ///
-  /// In en, this message translates to:
-  /// **'Face'**
-  String get studioCardsFace;
-
-  /// Legend card editor button: draw the player a new made-up face. Short; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate face'**
-  String get studioCardsGenerateFace;
-
-  /// Legend card editor button: back to the player's first generated face. One short word; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset'**
-  String get studioCardsResetFace;
-
   /// Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait.
   ///
   /// In en, this message translates to:
@@ -37436,12 +37442,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grid'**
   String get studioCardsViewGrid;
-
-  /// Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get studioCardsMoreFaces;
 
   /// Studio, top of the Support tab: the first thing seen. Supporting the game past Unlimited is optional; the Studio is symbolic and only adds visuals, it changes nothing in play.
   ///
@@ -38025,12 +38025,6 @@ abstract class AppLocalizations {
   /// **'The football tournament of the Summer Games: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
   String summerGamesAbout(int max);
 
-  /// Summer Games page: the career has the setting off.
-  ///
-  /// In en, this message translates to:
-  /// **'Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.'**
-  String get summerGamesOffNote;
-
   /// Summer Games page: the setting is on but the current cycle has no tournament.
   ///
   /// In en, this message translates to:
@@ -38042,12 +38036,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
   String summerGamesAboutNamed(String name, int max);
-
-  /// Summer Games page: the career has the setting off, the tournament renamed in the editor.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: off in this career. Turn it on in Settings: it starts from the next cycle.'**
-  String summerGamesOffNoteNamed(String name);
 
   /// Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.
   ///
@@ -38085,12 +38073,6 @@ abstract class AppLocalizations {
   /// **'No edition has been played yet.'**
   String get summerGamesNoHistory;
 
-  /// Settings: heading over the open career's own settings.
-  ///
-  /// In en, this message translates to:
-  /// **'This career'**
-  String get settingsCareerHeading;
-
   /// Settings: heading over the game settings subsection (how the game presents things, on this device).
   ///
   /// In en, this message translates to:
@@ -38108,18 +38090,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Caps, goals, assists and clean sheets of the award year beside each nominee.'**
   String get settingsBallotStatsBlurb;
-
-  /// Settings: switch for the Summer Games football tournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Summer Games football'**
-  String get settingsSummerGamesTitle;
-
-  /// Settings: what the Summer Games switch does.
-  ///
-  /// In en, this message translates to:
-  /// **'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.'**
-  String get settingsSummerGamesBlurb;
 
   /// A second leg's live score bar and schedule rows: the tie's aggregate (both legs), seen from this match's sides. Very short; the abbreviation of 'aggregate' as broadcasts write it.
   ///
@@ -38490,7 +38460,7 @@ abstract class AppLocalizations {
   /// Multiplayer lock: first thing it offers.
   ///
   /// In en, this message translates to:
-  /// **'Up to 4 players in a room'**
+  /// **'Up to 5 players in a room'**
   String get multiplayerPlayers;
 
   /// Multiplayer lock: under 'Up to 4 players in a room'.
@@ -39788,6 +39758,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to skip'**
   String get matchIntroSkip;
+
+  /// Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand the turn to {name}'**
+  String hubEventHandOver(String name);
+
+  /// Under the button that hands the turn to another manager in an online career.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar waits for everyone'**
+  String get hubEventHandOverSub;
+
+  /// Heading when making an online room: what the room plays, a shared career or a Classic Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get onlineMode;
+
+  /// Online room mode: 2 to 5 managers in one career.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared career'**
+  String get onlineCareer;
+
+  /// Under the choice of the mode Shared career.
+  ///
+  /// In en, this message translates to:
+  /// **'One world, each of you with your own team. You take turns in it, and your teams meet.'**
+  String get onlineCareerNote;
+
+  /// Button of the host in the lobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the career'**
+  String get onlineCareerStart;
+
+  /// Lobby of a shared career.
+  ///
+  /// In en, this message translates to:
+  /// **'The career can start once everyone is ready.'**
+  String get onlineCareerWhenReady;
+
+  /// Shown while the shared career is fetched from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the career'**
+  String get onlineCareerLoading;
+
+  /// Shown while the assistant plays the turn of a manager whose time has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is playing for {player}'**
+  String onlineCareerAssistant(String player);
+
+  /// Under the button that says which manager is on turn.
+  ///
+  /// In en, this message translates to:
+  /// **'You can look around and set up your team in the meantime.'**
+  String get onlineCareerWaitNote;
+
+  /// Shared career: others have played since it was loaded; tap to load.
+  ///
+  /// In en, this message translates to:
+  /// **'The career has moved on'**
+  String get onlineCareerNews;
+
+  /// Button: loads what the others have played.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the news'**
+  String get onlineCareerLoad;
+
+  /// Beside a manager's team in the room's list, lower case: it is their turn.
+  ///
+  /// In en, this message translates to:
+  /// **'on turn'**
+  String get onlineOnTurn;
 }
 
 class _AppLocalizationsDelegate

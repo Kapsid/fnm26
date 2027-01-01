@@ -355,7 +355,7 @@ class _PersonRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs + 2),
         child: Row(
           children: [
-            PlayerPosTile(p),
+            SizedBox(width: 40, child: TacticalChip(p.position.label)),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(

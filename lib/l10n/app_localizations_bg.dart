@@ -6879,6 +6879,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get objectiveReachSemis => 'Стигни до полуфиналите';
 
   @override
+  String get objectiveTopThree => 'Завърши в първите три';
+
+  @override
+  String get objectiveTopTwo => 'Завърши в първите две';
+
+  @override
   String get objectiveReachQuarters => 'Стигни до четвъртфиналите';
 
   @override
@@ -12842,6 +12848,16 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Добавени във вашата база данни. Приемат някои домакински мачове; финалите, кандидатурите за домакинство и приходите от стадиони идват от националния набор по-горе.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Непотвърденият ти бюджет вече заделя $amount. Намали го, за да освободиш пари за строежи.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Разходите за строеж и поддръжка растат с $step% всеки цикъл, но най-много с $cap% над цените от първия цикъл.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24468,15 +24484,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioCardsLookBlack => 'Черно';
 
   @override
-  String get studioCardsFace => 'Лице';
-
-  @override
-  String get studioCardsGenerateFace => 'Ново лице';
-
-  @override
-  String get studioCardsResetFace => 'Нулиране';
-
-  @override
   String get studioCardsSignature => 'Подпис';
 
   @override
@@ -24548,9 +24555,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Мрежа';
-
-  @override
-  String get studioCardsMoreFaces => 'Още';
 
   @override
   String get studioSupportBlurb =>
@@ -24950,21 +24954,12 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Футболът на Летните игри е изключен в тази кариера. Включи го в Настройки: започва от следващия цикъл.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Футболът на Летните игри започва от следващия цикъл.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: на всеки четири години, 16 отбора до 23 г. с най-много $max по-възрастни играчи всеки. Не се брои за световната ранглиста.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: изключено в тази кариера. Включи турнира в Настройки: започва от следващия цикъл.';
   }
 
   @override
@@ -24993,9 +24988,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get summerGamesNoHistory => 'Все още няма изиграно издание.';
 
   @override
-  String get settingsCareerHeading => 'Тази кариера';
-
-  @override
   String get settingsGameHeading => 'Настройки на играта';
 
   @override
@@ -25005,13 +24997,6 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Мачове, голове, асистенции и сухи мрежи от годината на наградата до всеки номиниран.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Футбол на Летните игри';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Турнир до 23 г. на всеки четири години, две години след Световното първенство. Промяната важи от следващия цикъл.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25274,7 +25259,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Всеки играч в стаята трябва да има Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'До 4 играчи в стая';
+  String get multiplayerPlayers => 'До 5 играчи в стая';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25999,4 +25984,50 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Докоснете, за да пропуснете';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Предай хода на $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Календарът чака всички';
+
+  @override
+  String get onlineMode => 'Режим';
+
+  @override
+  String get onlineCareer => 'Обща кариера';
+
+  @override
+  String get onlineCareerNote =>
+      'Един свят, всеки със свой отбор. Играете на ходове и отборите ви се срещат.';
+
+  @override
+  String get onlineCareerStart => 'Започни кариерата';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Кариерата може да започне, когато всички са готови.';
+
+  @override
+  String get onlineCareerLoading => 'Кариерата се зарежда';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Асистентът играе вместо $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Междувременно можеш да разглеждаш и да подготвиш отбора си.';
+
+  @override
+  String get onlineCareerNews => 'Кариерата е продължила';
+
+  @override
+  String get onlineCareerLoad => 'Зареди новото';
+
+  @override
+  String get onlineOnTurn => 'на ред е';
 }

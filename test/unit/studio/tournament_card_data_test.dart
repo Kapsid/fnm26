@@ -249,7 +249,6 @@ void main() {
       final card = tournamentSavedCard(
         tcData(),
         look: CardLook.metal,
-        face: 7,
         signature: CardSignature.right,
       );
       expect(card.isTournament, isTrue);

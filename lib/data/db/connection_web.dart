@@ -38,3 +38,10 @@ LazyDatabase openConnection() {
     }
   });
 }
+
+/// The web editor plays no careers.
+Future<QueryExecutor> openRoomConnection(String room) =>
+    throw UnsupportedError('no rooms on the web');
+
+/// See [openRoomConnection].
+Future<void> deleteRoomFile(String room) async {}

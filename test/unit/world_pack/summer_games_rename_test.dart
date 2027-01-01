@@ -29,9 +29,7 @@ List<String> _copy(AppLocalizations l) => [
   SummerGamesCopy.draw(l),
   SummerGamesCopy.nameSquad(l),
   SummerGamesCopy.about(l, 3),
-  SummerGamesCopy.offNote(l),
   SummerGamesCopy.nextCycleNote(l),
-  SummerGamesCopy.settingTitle(l),
   for (final k in YouthCompKind.values)
     if (k == YouthCompKind.summerGames) ...[
       youthKindLabel(l, k),
@@ -59,14 +57,12 @@ void main() {
   test("the game's own copy is unchanged without a rename", () {
     for (final locale in AppLocalizations.supportedLocales) {
       final l = lookupAppLocalizations(locale);
-      expect(_copy(l).take(7), [
+      expect(_copy(l).take(5), [
         l.compSummerGames,
         l.hubEventSummerGamesDraw,
         l.hubEventSummerGamesSquad,
         l.summerGamesAbout(3),
-        l.summerGamesOffNote,
         l.summerGamesNextCycleNote,
-        l.settingsSummerGamesTitle,
       ]);
     }
   });

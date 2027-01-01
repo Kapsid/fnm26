@@ -6890,6 +6890,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get objectiveReachSemis => 'Πρόκριση στους ημιτελικούς';
 
   @override
+  String get objectiveTopThree => 'Τερματισμός στην πρώτη τριάδα';
+
+  @override
+  String get objectiveTopTwo => 'Τερματισμός στις δύο πρώτες θέσεις';
+
+  @override
   String get objectiveReachQuarters => 'Πρόκριση στους προημιτελικούς';
 
   @override
@@ -12834,6 +12840,16 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Προστέθηκαν στη βάση δεδομένων σας. Φιλοξενούν ορισμένους εντός έδρας αγώνες· οι τελικές φάσεις, οι υποψηφιότητες διοργάνωσης και τα έσοδα γηπέδων προέρχονται από το εθνικό σύνολο παραπάνω.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Ο μη επιβεβαιωμένος προϋπολογισμός σου δεσμεύει ήδη $amount. Μείωσέ τον για να απελευθερώσεις χρήματα για έργα.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Το κόστος κατασκευής και συντήρησης αυξάνεται κατά $step% σε κάθε κύκλο, έως $cap% πάνω από τις τιμές του πρώτου κύκλου.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24521,15 +24537,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get studioCardsLookBlack => 'Μαύρο';
 
   @override
-  String get studioCardsFace => 'Πρόσωπο';
-
-  @override
-  String get studioCardsGenerateFace => 'Νέο πρόσωπο';
-
-  @override
-  String get studioCardsResetFace => 'Επαναφορά';
-
-  @override
   String get studioCardsSignature => 'Υπογραφή';
 
   @override
@@ -24601,9 +24608,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Πλέγμα';
-
-  @override
-  String get studioCardsMoreFaces => 'Περισσότερα';
 
   @override
   String get studioSupportBlurb =>
@@ -25004,21 +25008,12 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Το ποδόσφαιρο των Θερινών Αγώνων είναι απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησέ το στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Το ποδόσφαιρο των Θερινών Αγώνων ξεκινά από τον επόμενο κύκλο.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: κάθε τέσσερα χρόνια, 16 ομάδες U-23 με έως $max μεγαλύτερους παίκτες η καθεμία. Δεν μετράει στην παγκόσμια κατάταξη.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησε το τουρνουά στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
   }
 
   @override
@@ -25048,9 +25043,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν έχει διεξαχθεί ακόμη καμία διοργάνωση.';
 
   @override
-  String get settingsCareerHeading => 'Αυτή η καριέρα';
-
-  @override
   String get settingsGameHeading => 'Ρυθμίσεις παιχνιδιού';
 
   @override
@@ -25060,13 +25052,6 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Συμμετοχές, γκολ, ασίστ και ανέπαφη εστία της χρονιάς του βραβείου δίπλα σε κάθε υποψήφιο.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Ποδόσφαιρο Θερινών Αγώνων';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Ένα τουρνουά U-23 κάθε τέσσερα χρόνια, δύο χρόνια μετά το Παγκόσμιο Πρωτάθλημα. Η αλλαγή ισχύει από τον επόμενο κύκλο.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25329,7 +25314,7 @@ class AppLocalizationsEl extends AppLocalizations {
       'Κάθε παίκτης σε ένα δωμάτιο χρειάζεται το Απεριόριστο.';
 
   @override
-  String get multiplayerPlayers => 'Έως 4 παίκτες σε ένα δωμάτιο';
+  String get multiplayerPlayers => 'Έως 5 παίκτες σε ένα δωμάτιο';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26063,4 +26048,50 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Πατήστε για παράλειψη';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Δώσε τη σειρά: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Το ημερολόγιο περιμένει τους πάντες';
+
+  @override
+  String get onlineMode => 'Τύπος παιχνιδιού';
+
+  @override
+  String get onlineCareer => 'Κοινή καριέρα';
+
+  @override
+  String get onlineCareerNote =>
+      'Ένας κόσμος, και ο καθένας με τη δική του ομάδα. Παίζετε με τη σειρά και οι ομάδες σας συναντιούνται.';
+
+  @override
+  String get onlineCareerStart => 'Έναρξη καριέρας';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Η καριέρα ξεκινά μόλις είναι όλοι έτοιμοι.';
+
+  @override
+  String get onlineCareerLoading => 'Φόρτωση καριέρας';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Ο βοηθός παίζει στη θέση: $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Στο μεταξύ μπορείς να περιηγηθείς και να ετοιμάσεις την ομάδα σου.';
+
+  @override
+  String get onlineCareerNews => 'Η καριέρα προχώρησε';
+
+  @override
+  String get onlineCareerLoad => 'Φόρτωση των νέων';
+
+  @override
+  String get onlineOnTurn => 'έχει σειρά';
 }

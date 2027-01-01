@@ -396,21 +396,11 @@ abstract final class SummerGamesCopy {
     _ => l.summerGamesAbout(maxOverAge),
   };
 
-  /// The career has them switched off.
-  static String offNote(AppLocalizations l) => switch (_renamed) {
-    final name? => l.summerGamesOffNoteNamed(name),
-    _ => l.summerGamesOffNote,
-  };
-
-  /// They are on, from the next cycle.
+  /// The cycle under way has none: they start from the next.
   static String nextCycleNote(AppLocalizations l) => switch (_renamed) {
     final name? => l.summerGamesNextCycleNoteNamed(name),
     _ => l.summerGamesNextCycleNote,
   };
-
-  /// The career setting's title.
-  static String settingTitle(AppLocalizations l) =>
-      _renamed ?? l.settingsSummerGamesTitle;
 }
 
 /// [withWorldNames] for copy written earlier in the active world's language

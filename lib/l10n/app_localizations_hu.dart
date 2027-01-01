@@ -6816,6 +6816,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get objectiveReachSemis => 'Bejutni az elődöntőbe';
 
   @override
+  String get objectiveTopThree => 'Az első három között végezni';
+
+  @override
+  String get objectiveTopTwo => 'Az első kettő között végezni';
+
+  @override
   String get objectiveReachQuarters => 'Bejutni a negyeddöntőbe';
 
   @override
@@ -12706,6 +12712,16 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Az adatbázisodban hozzáadva. Néhány hazai meccsnek adnak otthont; a tornák, a rendezési pályázatok és a stadionbevételek a fenti nemzeti készletből származnak.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'A még jóvá nem hagyott költségvetésed már leköt ennyit: $amount. Csökkentsd, hogy pénz szabaduljon fel az építkezésre.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Az építés és a fenntartás költsége ciklusonként $step%-kal nő, legfeljebb $cap%-kal az első ciklus árai fölé.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24329,15 +24345,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsLookBlack => 'Fekete';
 
   @override
-  String get studioCardsFace => 'Arc';
-
-  @override
-  String get studioCardsGenerateFace => 'Új arc';
-
-  @override
-  String get studioCardsResetFace => 'Visszaállítás';
-
-  @override
   String get studioCardsSignature => 'Aláírás';
 
   @override
@@ -24409,9 +24416,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Rács';
-
-  @override
-  String get studioCardsMoreFaces => 'Több';
 
   @override
   String get studioSupportBlurb =>
@@ -24812,21 +24816,12 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'A Nyári Játékok labdarúgása ebben a karrierben ki van kapcsolva. Kapcsold be a Beállításokban: a következő ciklustól indul.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'A Nyári Játékok labdarúgása a következő ciklustól indul.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: négyévente 16 U23-as csapat, mindegyikben legfeljebb $max korhatár feletti játékossal. Nem számít bele a világranglistába.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: ebben a karrierben kikapcsolva. Kapcsold be a tornát a Beállításokban: a következő ciklustól indul.';
   }
 
   @override
@@ -24855,9 +24850,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get summerGamesNoHistory => 'Még egy torna sem zajlott le.';
 
   @override
-  String get settingsCareerHeading => 'Ez a karrier';
-
-  @override
   String get settingsGameHeading => 'Játékbeállítások';
 
   @override
@@ -24866,13 +24858,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'A díj évének meccsei, góljai, gólpasszai és kapott gól nélküli meccsei minden jelölt mellett.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Labdarúgás a Nyári Játékokon';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25135,7 +25120,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'A szoba minden játékosának Unlimited kell.';
 
   @override
-  String get multiplayerPlayers => 'Legfeljebb 4 játékos egy szobában';
+  String get multiplayerPlayers => 'Legfeljebb 5 játékos egy szobában';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25862,4 +25847,50 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Koppintson a kihagyáshoz';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Kör átadása: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'A naptár mindenkire vár';
+
+  @override
+  String get onlineMode => 'Mód';
+
+  @override
+  String get onlineCareer => 'Közös karrier';
+
+  @override
+  String get onlineCareerNote =>
+      'Egy világ, és mindenkinek saját csapata van. Felváltva játszotok, és a csapataitok találkoznak.';
+
+  @override
+  String get onlineCareerStart => 'Karrier indítása';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'A karrier akkor indulhat, ha mindenki kész.';
+
+  @override
+  String get onlineCareerLoading => 'Karrier betöltése';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'A segéd játszik $player helyett';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Közben nézelődhetsz és beállíthatod a csapatodat.';
+
+  @override
+  String get onlineCareerNews => 'A karrier továbbhaladt';
+
+  @override
+  String get onlineCareerLoad => 'Újdonságok betöltése';
+
+  @override
+  String get onlineOnTurn => 'most jön';
 }

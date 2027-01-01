@@ -7005,6 +7005,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get objectiveReachSemis => 'Stigni do polufinala';
 
   @override
+  String get objectiveTopThree => 'Završi među prva tri';
+
+  @override
+  String get objectiveTopTwo => 'Završi među prva dva';
+
+  @override
   String get objectiveReachQuarters => 'Stigni do četvrtfinala';
 
   @override
@@ -13082,6 +13088,16 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Dodani u vašu bazu podataka. Ugošćuju neke domaće utakmice; završni turniri, kandidature za domaćinstvo i prihodi od stadiona dolaze iz nacionalnog skupa iznad.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Nepotvrđeni proračun već koristi $amount. Smanji ga da oslobodiš novac za radove.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Gradnja i održavanje poskupljuju $step% svaki ciklus, najviše $cap% iznad cijena iz prvog ciklusa.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24737,15 +24753,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get studioCardsLookBlack => 'Crna';
 
   @override
-  String get studioCardsFace => 'Lice';
-
-  @override
-  String get studioCardsGenerateFace => 'Novo lice';
-
-  @override
-  String get studioCardsResetFace => 'Vrati';
-
-  @override
   String get studioCardsSignature => 'Potpis';
 
   @override
@@ -24817,9 +24824,6 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Mreža';
-
-  @override
-  String get studioCardsMoreFaces => 'Još';
 
   @override
   String get studioSupportBlurb =>
@@ -25220,21 +25224,12 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Nogomet na Ljetnim igrama isključen je u ovoj karijeri. Uključi ga u Postavkama: počinje od sljedećeg ciklusa.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Nogomet na Ljetnim igrama počinje od sljedećeg ciklusa.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: svake četiri godine 16 momčadi do 23 godine, svaka s najviše $max starija igrača. Ne računa se za svjetsku ljestvicu.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: isključeno u ovoj karijeri. Uključi turnir u Postavkama: počinje od sljedećeg ciklusa.';
   }
 
   @override
@@ -25263,9 +25258,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get summerGamesNoHistory => 'Još nije odigrano nijedno izdanje.';
 
   @override
-  String get settingsCareerHeading => 'Ova karijera';
-
-  @override
   String get settingsGameHeading => 'Postavke igre';
 
   @override
@@ -25275,13 +25267,6 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Nastupi, golovi, asistencije i čiste mreže iz godine nagrade uz svakog nominiranog.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Nogomet na Ljetnim igrama';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Turnir do 23 godine svake četiri godine, dvije godine nakon Svjetskog prvenstva. Promjena vrijedi od sljedećeg ciklusa.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25545,7 +25530,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get multiplayerEveryone => 'Svaki igrač u sobi treba Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Do 4 igrača u sobi';
+  String get multiplayerPlayers => 'Do 5 igrača u sobi';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26268,4 +26253,50 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Dodirnite za preskakanje';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Predaj potez: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendar čeka sve';
+
+  @override
+  String get onlineMode => 'Način igre';
+
+  @override
+  String get onlineCareer => 'Zajednička karijera';
+
+  @override
+  String get onlineCareerNote =>
+      'Jedan svijet, a svatko ima svoju momčad. Igrate naizmjence i vaše se momčadi susreću.';
+
+  @override
+  String get onlineCareerStart => 'Započni karijeru';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Karijera može početi kad svi budu spremni.';
+
+  @override
+  String get onlineCareerLoading => 'Učitavanje karijere';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Pomoćnik igra umjesto igrača $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'U međuvremenu možeš razgledavati i pripremiti svoju momčad.';
+
+  @override
+  String get onlineCareerNews => 'Karijera je otišla dalje';
+
+  @override
+  String get onlineCareerLoad => 'Učitaj novosti';
+
+  @override
+  String get onlineOnTurn => 'na potezu';
 }

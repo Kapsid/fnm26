@@ -6793,6 +6793,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get objectiveReachSemis => 'सेमीफ़ाइनल में पहुँचें';
 
   @override
+  String get objectiveTopThree => 'टॉप 3 में रहें';
+
+  @override
+  String get objectiveTopTwo => 'टॉप 2 में रहें';
+
+  @override
   String get objectiveReachQuarters => 'क्वार्टरफ़ाइनल में पहुँचें';
 
   @override
@@ -12685,6 +12691,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'आपके डेटाबेस में जोड़े गए। ये कुछ घरेलू मैचों की मेज़बानी करते हैं; फ़ाइनल, मेज़बानी बोलियाँ और स्टेडियम आय ऊपर दिए राष्ट्रीय सेट से आती हैं।';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'आपके अपुष्ट बजट में $amount पहले ही लग चुके हैं। निर्माण के लिए पैसा बचाने को इसे घटाएँ।';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'निर्माण और रखरखाव की लागत हर चक्र में $step% बढ़ती है, पहले चक्र की कीमतों से अधिकतम $cap% ऊपर तक।';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24290,15 +24306,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioCardsLookBlack => 'काला';
 
   @override
-  String get studioCardsFace => 'चेहरा';
-
-  @override
-  String get studioCardsGenerateFace => 'नया चेहरा';
-
-  @override
-  String get studioCardsResetFace => 'रीसेट';
-
-  @override
   String get studioCardsSignature => 'हस्ताक्षर';
 
   @override
@@ -24370,9 +24377,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'ग्रिड';
-
-  @override
-  String get studioCardsMoreFaces => 'और';
 
   @override
   String get studioSupportBlurb =>
@@ -24771,21 +24775,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'इस करियर में ग्रीष्मकालीन खेलों का फ़ुटबॉल बंद है। इसे सेटिंग्स में चालू करें: यह अगले चक्र से शुरू होगा।';
-
-  @override
   String get summerGamesNextCycleNote =>
       'ग्रीष्मकालीन खेलों का फ़ुटबॉल अगले चक्र से शुरू होगा।';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: हर चार साल में 16 U-23 टीमें, हर टीम में अधिकतम $max अधिक उम्र वाले खिलाड़ी। यह विश्व रैंकिंग में नहीं गिना जाता।';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: इस करियर में बंद है। टूर्नामेंट को सेटिंग्स में चालू करें: यह अगले चक्र से शुरू होगा।';
   }
 
   @override
@@ -24814,9 +24809,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get summerGamesNoHistory => 'अभी तक कोई संस्करण नहीं खेला गया।';
 
   @override
-  String get settingsCareerHeading => 'यह करियर';
-
-  @override
   String get settingsGameHeading => 'गेम सेटिंग्स';
 
   @override
@@ -24825,13 +24817,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'हर नामांकित के साथ पुरस्कार वर्ष के मैच, गोल, असिस्ट और क्लीन शीट।';
-
-  @override
-  String get settingsSummerGamesTitle => 'ग्रीष्मकालीन खेलों का फ़ुटबॉल';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'हर चार साल में होने वाला U-23 टूर्नामेंट, विश्व चैंपियनशिप के दो साल बाद। बदलाव अगले चक्र से लागू होता है।';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25091,7 +25076,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को अनलिमिटेड चाहिए।';
 
   @override
-  String get multiplayerPlayers => 'एक कमरे में 4 तक खिलाड़ी';
+  String get multiplayerPlayers => 'एक कमरे में 5 तक खिलाड़ी';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25817,4 +25802,50 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'छोड़ने के लिए टैप करें';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'बारी $name को दें';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'कैलेंडर सबका इंतज़ार करता है';
+
+  @override
+  String get onlineMode => 'मोड';
+
+  @override
+  String get onlineCareer => 'साझा करियर';
+
+  @override
+  String get onlineCareerNote =>
+      'एक दुनिया, और हर एक की अपनी टीम। आप बारी-बारी से खेलते हैं और आपकी टीमें आपस में भिड़ती हैं।';
+
+  @override
+  String get onlineCareerStart => 'करियर शुरू करें';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'सबके तैयार होने पर करियर शुरू हो सकता है।';
+
+  @override
+  String get onlineCareerLoading => 'करियर लोड हो रहा है';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player की जगह सहायक खेल रहा है';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'इस बीच आप सब कुछ देख सकते हैं और अपनी टीम तैयार कर सकते हैं।';
+
+  @override
+  String get onlineCareerNews => 'करियर आगे बढ़ चुका है';
+
+  @override
+  String get onlineCareerLoad => 'नया लोड करें';
+
+  @override
+  String get onlineOnTurn => 'की बारी';
 }

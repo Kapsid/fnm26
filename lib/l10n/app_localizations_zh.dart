@@ -6686,6 +6686,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get objectiveReachSemis => '打进半决赛';
 
   @override
+  String get objectiveTopThree => '进入前三名';
+
+  @override
+  String get objectiveTopTwo => '进入前两名';
+
+  @override
   String get objectiveReachQuarters => '打进八强';
 
   @override
@@ -12318,6 +12324,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       '在你的数据库中添加。它们承办部分主场比赛；决赛、申办和球场收入以上方的国家球场为准。';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '尚未确认的预算已占用$amount。减少分配即可腾出工程资金。';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return '建设费和维护费每个周期上涨$step%，最多比首个周期的价格高$cap%。';
+  }
 
   @override
   String get stadiumsBuildBody => '相当昂贵：在你选择的城市新建一座球场，从下个周期开始启用。';
@@ -23530,15 +23546,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioCardsLookBlack => '黑色';
 
   @override
-  String get studioCardsFace => '面孔';
-
-  @override
-  String get studioCardsGenerateFace => '生成面孔';
-
-  @override
-  String get studioCardsResetFace => '重置';
-
-  @override
   String get studioCardsSignature => '签名';
 
   @override
@@ -23609,9 +23616,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => '网格';
-
-  @override
-  String get studioCardsMoreFaces => '更多';
 
   @override
   String get studioSupportBlurb =>
@@ -24001,19 +24005,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote => '本生涯已关闭夏季运动会足球。可在设置中开启：将从下一周期开始。';
-
-  @override
   String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name：每四年一届，16支U23球队参赛，每队最多$max名超龄球员。不计入世界排名。';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name：本生涯已关闭。可在设置中开启：将从下一周期开始。';
   }
 
   @override
@@ -24041,9 +24037,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get summerGamesNoHistory => '尚未举办过任何一届。';
 
   @override
-  String get settingsCareerHeading => '本生涯';
-
-  @override
   String get settingsGameHeading => '游戏设置';
 
   @override
@@ -24051,12 +24044,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsBallotStatsBlurb => '在每位候选人旁显示评奖年度的出场、进球、助攻和零封。';
-
-  @override
-  String get settingsSummerGamesTitle => '夏季运动会足球';
-
-  @override
-  String get settingsSummerGamesBlurb => '每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24309,7 +24296,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get multiplayerEveryone => '房间内每位玩家都需要无限版。';
 
   @override
-  String get multiplayerPlayers => '每个房间最多4名玩家';
+  String get multiplayerPlayers => '每个房间最多5名玩家';
 
   @override
   String get multiplayerPlayersNote => '轮流进行，彼此的比赛实时对战';
@@ -25002,4 +24989,47 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get matchIntroSkip => '点按跳过';
+
+  @override
+  String hubEventHandOver(String name) {
+    return '把回合交给$name';
+  }
+
+  @override
+  String get hubEventHandOverSub => '日程会等所有人';
+
+  @override
+  String get onlineMode => '模式';
+
+  @override
+  String get onlineCareer => '共同生涯';
+
+  @override
+  String get onlineCareerNote => '同一个世界，每人执教自己的球队。大家轮流进行，你们的球队也会相遇。';
+
+  @override
+  String get onlineCareerStart => '开始生涯';
+
+  @override
+  String get onlineCareerWhenReady => '所有人准备好后即可开始生涯。';
+
+  @override
+  String get onlineCareerLoading => '正在载入生涯';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '助教正在替$player代打';
+  }
+
+  @override
+  String get onlineCareerWaitNote => '等待期间，你可以四处查看并准备自己的球队。';
+
+  @override
+  String get onlineCareerNews => '生涯已有新进展';
+
+  @override
+  String get onlineCareerLoad => '载入新进展';
+
+  @override
+  String get onlineOnTurn => '正在进行';
 }

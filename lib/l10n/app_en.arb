@@ -10955,6 +10955,14 @@
   "@objectiveReachSemis": {
     "description": "Shared label: objectiveReachSemis"
   },
+  "objectiveTopThree": "Finish in the top three",
+  "@objectiveTopThree": {
+    "description": "The board's demand at a regional cup decided by a table or a third-place match rather than semi-finals: finish third or better."
+  },
+  "objectiveTopTwo": "Finish in the top two",
+  "@objectiveTopTwo": {
+    "description": "The board's demand at a regional cup decided by a single table, with no final: finish second or better."
+  },
   "objectiveReachQuarters": "Reach the quarter-finals",
   "@objectiveReachQuarters": {
     "description": "Shared label: objectiveReachQuarters"
@@ -19615,6 +19623,27 @@
   "stadiumsOtherGroundsBody": "Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.",
   "@stadiumsOtherGroundsBody": {
     "description": "National stadiums screen: what the added grounds are for. Keep the meaning: they host some home games; finals, host bids and income use the national set."
+  },
+  "stadiumsBudgetSetAside": "Your unconfirmed budget already uses {amount}. Lower it to free money for works.",
+  "@stadiumsBudgetSetAside": {
+    "description": "Stadium screens, under the free funds: the budget being split but not confirmed yet already holds amount, so works can only use the rest.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsCostRise": "Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.",
+  "@stadiumsCostRise": {
+    "description": "Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
   },
   "stadiumsBuildBody": "Quite expensive: a new ground in the city you choose, open from the start of the next cycle.",
   "@stadiumsBuildBody": {
@@ -37733,18 +37762,6 @@
   "@studioCardsLookBlack": {
     "description": "Legend card look: the app's flat black with silver type. One short word (the colour)."
   },
-  "studioCardsFace": "Face",
-  "@studioCardsFace": {
-    "description": "Legend card editor heading: the player's generated (made-up, drawn) face on the card."
-  },
-  "studioCardsGenerateFace": "Generate face",
-  "@studioCardsGenerateFace": {
-    "description": "Legend card editor button: draw the player a new made-up face. Short; shown in capitals."
-  },
-  "studioCardsResetFace": "Reset",
-  "@studioCardsResetFace": {
-    "description": "Legend card editor button: back to the player's first generated face. One short word; shown in capitals."
-  },
   "studioCardsSignature": "Signature",
   "@studioCardsSignature": {
     "description": "Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait."
@@ -37840,10 +37857,6 @@
   "studioCardsViewGrid": "Grid",
   "@studioCardsViewGrid": {
     "description": "Album toggle (tooltip): show every card small, in a grid. One short word."
-  },
-  "studioCardsMoreFaces": "More",
-  "@studioCardsMoreFaces": {
-    "description": "Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals."
   },
   "studioSupportBlurb": "Want to support the game beyond Unlimited? This is a symbolic studio: it changes nothing in the game, it only adds visuals.",
   "@studioSupportBlurb": {
@@ -38491,10 +38504,6 @@
       }
     }
   },
-  "summerGamesOffNote": "Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.",
-  "@summerGamesOffNote": {
-    "description": "Summer Games page: the career has the setting off."
-  },
   "summerGamesNextCycleNote": "Summer Games football starts from the next cycle.",
   "@summerGamesNextCycleNote": {
     "description": "Summer Games page: the setting is on but the current cycle has no tournament."
@@ -38508,15 +38517,6 @@
       },
       "max": {
         "type": "int"
-      }
-    }
-  },
-  "summerGamesOffNoteNamed": "{name}: off in this career. Turn it on in Settings: it starts from the next cycle.",
-  "@summerGamesOffNoteNamed": {
-    "description": "Summer Games page: the career has the setting off, the tournament renamed in the editor.",
-    "placeholders": {
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -38559,10 +38559,6 @@
   "@summerGamesNoHistory": {
     "description": "Summer Games page: no edition played yet."
   },
-  "settingsCareerHeading": "This career",
-  "@settingsCareerHeading": {
-    "description": "Settings: heading over the open career's own settings."
-  },
   "settingsGameHeading": "Game settings",
   "@settingsGameHeading": {
     "description": "Settings: heading over the game settings subsection (how the game presents things, on this device)."
@@ -38574,14 +38570,6 @@
   "settingsBallotStatsBlurb": "Caps, goals, assists and clean sheets of the award year beside each nominee.",
   "@settingsBallotStatsBlurb": {
     "description": "Settings, game settings: the line under the award ballot stats switch."
-  },
-  "settingsSummerGamesTitle": "Summer Games football",
-  "@settingsSummerGamesTitle": {
-    "description": "Settings: switch for the Summer Games football tournament."
-  },
-  "settingsSummerGamesBlurb": "An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.",
-  "@settingsSummerGamesBlurb": {
-    "description": "Settings: what the Summer Games switch does."
   },
   "matchAggregateShort": "AGG {home}–{away}",
   "@matchAggregateShort": {
@@ -38979,7 +38967,7 @@
   "@multiplayerEveryone": {
     "description": "Multiplayer lock: who needs the purchase. Unlimited is the product's name."
   },
-  "multiplayerPlayers": "Up to 4 players in a room",
+  "multiplayerPlayers": "Up to 5 players in a room",
   "@multiplayerPlayers": {
     "description": "Multiplayer lock: first thing it offers."
   },
@@ -39944,5 +39932,63 @@
   "matchIntroSkip": "Tap to skip",
   "@matchIntroSkip": {
     "description": "On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it."
+  },
+  "hubEventHandOver": "Hand the turn to {name}",
+  "@hubEventHandOver": {
+    "description": "Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.",
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "hubEventHandOverSub": "The calendar waits for everyone",
+  "@hubEventHandOverSub": {
+    "description": "Under the button that hands the turn to another manager in an online career."
+  },
+  "onlineMode": "Mode",
+  "@onlineMode": {
+    "description": "Heading when making an online room: what the room plays, a shared career or a Classic Cup."
+  },
+  "onlineCareer": "Shared career",
+  "@onlineCareer": {
+    "description": "Online room mode: 2 to 5 managers in one career."
+  },
+  "onlineCareerNote": "One world, each of you with your own team. You take turns in it, and your teams meet.",
+  "@onlineCareerNote": {
+    "description": "Under the choice of the mode Shared career."
+  },
+  "onlineCareerStart": "Start the career",
+  "@onlineCareerStart": {
+    "description": "Button of the host in the lobby."
+  },
+  "onlineCareerWhenReady": "The career can start once everyone is ready.",
+  "@onlineCareerWhenReady": {
+    "description": "Lobby of a shared career."
+  },
+  "onlineCareerLoading": "Loading the career",
+  "@onlineCareerLoading": {
+    "description": "Shown while the shared career is fetched from the server."
+  },
+  "onlineCareerAssistant": "The assistant is playing for {player}",
+  "@onlineCareerAssistant": {
+    "description": "Shown while the assistant plays the turn of a manager whose time has run out.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineCareerWaitNote": "You can look around and set up your team in the meantime.",
+  "@onlineCareerWaitNote": {
+    "description": "Under the button that says which manager is on turn."
+  },
+  "onlineCareerNews": "The career has moved on",
+  "@onlineCareerNews": {
+    "description": "Shared career: others have played since it was loaded; tap to load."
+  },
+  "onlineCareerLoad": "Load the news",
+  "@onlineCareerLoad": {
+    "description": "Button: loads what the others have played."
+  },
+  "onlineOnTurn": "on turn",
+  "@onlineOnTurn": {
+    "description": "Beside a manager's team in the room's list, lower case: it is their turn."
   }
 }

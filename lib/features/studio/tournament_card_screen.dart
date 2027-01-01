@@ -27,7 +27,7 @@ import 'package:go_router/go_router.dart';
 
 /// A tournament edition card of one player in one save: the card turning
 /// to its back, the picker of his tournaments (when he played more than
-/// one), the look, the face and the signature, the album and Share.
+/// one), the look and the signature, the album and Share.
 ///
 /// Gated by the cards pack exactly as the legend card editor is: without it
 /// the card is a faded preview in the black look, and every action opens
@@ -38,7 +38,6 @@ class TournamentCardScreen extends ConsumerStatefulWidget {
     required this.playerId,
     this.competitionId,
     this.initialLook = CardLook.black,
-    this.initialFace = 0,
     this.initialSignature = CardSignature.none,
     this.onOpenSupport,
     super.key,
@@ -50,7 +49,6 @@ class TournamentCardScreen extends ConsumerStatefulWidget {
   /// The tournament shown first; null for his latest.
   final int? competitionId;
   final CardLook initialLook;
-  final int initialFace;
   final CardSignature initialSignature;
 
   /// Opens the Support tab. By default the screen closes and the Studio
@@ -73,7 +71,6 @@ class TournamentCardScreen extends ConsumerStatefulWidget {
     required int playerId,
     int? competitionId,
     CardLook look = CardLook.black,
-    int face = 0,
     CardSignature signature = CardSignature.none,
     VoidCallback? onOpenSupport,
   }) => Navigator.of(context, rootNavigator: true).push(
@@ -83,7 +80,6 @@ class TournamentCardScreen extends ConsumerStatefulWidget {
         playerId: playerId,
         competitionId: competitionId,
         initialLook: look,
-        initialFace: face,
         initialSignature: signature,
         onOpenSupport: onOpenSupport,
       ),
@@ -98,7 +94,6 @@ class TournamentCardScreen extends ConsumerStatefulWidget {
 class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
   late int? _competition = widget.competitionId;
   late CardLook _look = widget.initialLook;
-  late int _face = widget.initialFace;
   late CardSignature _signature = widget.initialSignature;
   bool _full = false;
 
@@ -210,7 +205,6 @@ class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
     final saved = tournamentSavedCard(
       data,
       look: look,
-      face: _face,
       signature: _signature,
     );
     final at = album.indexWhere(saved.sameAs);
@@ -220,7 +214,6 @@ class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
       look: look,
       number: number,
       kit: tournamentCardKit(data, worn),
-      face: _face,
       signature: _signature,
     );
     final back = TournamentCardBack(data: data, look: look, number: number);
@@ -283,14 +276,6 @@ class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
                     selected: look,
                     onPick: (f) => setState(() => _look = f),
                     onLocked: _openSupport,
-                  ),
-                  _heading(l.studioCardsFace),
-                  CardFacePicker(
-                    kit: tournamentCardKit(data, worn),
-                    selected: _face,
-                    enabled: perks.legendCards,
-                    onLocked: _openSupport,
-                    onPick: (seed) => setState(() => _face = seed),
                   ),
                   _heading(l.studioCardsSignature),
                   CardSignatureRow(
@@ -368,14 +353,12 @@ class _TournamentCardScreenState extends ConsumerState<TournamentCardScreen> {
 SavedCard tournamentSavedCard(
   TournamentCardData data, {
   required CardLook look,
-  int face = 0,
   CardSignature signature = CardSignature.none,
 }) => SavedCard(
   careerId: data.careerId,
   playerId: data.playerId,
   look: look,
   ribbon: const CardRibbon(CardRibbonKind.prospect),
-  face: face,
   signature: signature,
   name: data.name,
   edition: CardEditionRef(

@@ -45,6 +45,8 @@ import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
 import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
+import 'package:fnm/domain/services/tactics/substitution_rules.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
@@ -134,6 +136,7 @@ MatchResult playWithAiExtraTimeSub({
   required List<Player> aiBench,
   required int saveSeed,
   required int fixtureId,
+  SubLimit limit = kSubLimit,
 }) {
   final first = play(aiSubs);
   if (first.extraTime == null) return first;
@@ -158,6 +161,9 @@ MatchResult playWithAiExtraTimeSub({
     onPitch[s.on.id] = s.on;
     cameOn.add(s.on.id);
   }
+  // An era with no extra change for extra time: only what is left of the
+  // ninety's.
+  if (cameOn.length >= limit.extraTime) return first;
   for (final e in first.events) {
     final out =
         e.type == MatchEventType.redCard || e.type == MatchEventType.injury;
@@ -249,6 +255,7 @@ class MatchPreview {
     this.composureCap = 1.08,
     this.goldenGoal = false,
     this.silverGoal = false,
+    this.subLimit = kSubLimit,
     this.balance = MatchBalance.classic,
     this.crowdAtmosphere,
     this.pitch = 100,
@@ -286,6 +293,10 @@ class MatchPreview {
   /// of Europe's 2004): every (re-)sim is cut there (see `SilverGoal.apply`)
   /// and the clock stops. False everywhere a career plays.
   final bool silverGoal;
+
+  /// The changes each side may make: today's everywhere a career plays, the
+  /// edition's own in a Classic Cup (see `ClassicEdition.subLimit`).
+  final SubLimit subLimit;
 
   /// How much of a team talk's lift each side gets (the manager's side 0.7 in
   /// a `difficulty2` cycle, see `BigGameDifficulty.talkScale`; empty, every
@@ -726,16 +737,52 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
       rngSeed: career.rngSeed,
     ),
   );
-  final oppXi = _xiFrom(oppPool, bestEleven(aiSetup.formation, oppPool));
+  // Another manager of this career (see [SharedWorld]) is on turn elsewhere:
+  // his side is the one he named, in his shape and with his instructions.
+  final rival = await ref.watch(sharedWorldProvider)?.seatIdOf(opponentId);
+  final his = rival == null
+      ? null
+      : await ref.watch(tacticsRepositoryProvider).tacticForCareer(rival);
+  final hisPool = rival == null
+      ? const <Player>[]
+      : selectable(
+          availableSquad(
+            await careerPoolOf(
+              ref,
+              career,
+              opponentId,
+              minAge: PlayerLifecycle.callUpMinAge,
+            ),
+            await ref.watch(squadRepositoryProvider).callUps(rival),
+          ),
+          absences,
+        );
+  final oppChoice = hisPool.length < 11 ? oppPool : hisPool;
+  final hisXi = his == null ? const <Player>[] : _xiFrom(oppChoice, his.lineup);
+  final oppFormation = his?.formation ?? aiSetup.formation;
+  final oppXi = hisXi.length == 11
+      ? hisXi
+      : his != null
+      ? _xiFrom(
+          oppChoice,
+          defaultEleven(oppFormation, oppChoice, slots: his.positions),
+        )
+      : _xiFrom(oppPool, bestEleven(aiSetup.formation, oppPool));
   final oppStartingIds = oppXi.map((p) => p.id).toSet();
-  final oppBench = oppPool.where((p) => !oppStartingIds.contains(p.id)).toList()
-    ..sort((a, b) => b.overall.compareTo(a.overall));
+  final oppBench =
+      oppChoice.where((p) => !oppStartingIds.contains(p.id)).toList()
+        ..sort((a, b) => b.overall.compareTo(a.overall));
   final oppTeam = MatchTeam(
     nationId: opponentId,
     xi: oppXi,
-    instructions: aiSetup.instructions,
-    formation: aiSetup.formation,
-    traitsByPlayer: traitsOf(oppPool),
+    instructions: his?.instructions ?? aiSetup.instructions,
+    formation: oppFormation,
+    fullBacks: his?.fullBacks ?? FullBackPushes.neutral,
+    switches: his?.switches ?? SlotSwitches.none,
+    slotRoles: his?.roles ?? SlotRoles.none,
+    arrows: his?.arrows ?? SlotArrows.none,
+    throwInStyle: his?.throwInStyle ?? ThrowInStyle.neutral,
+    traitsByPlayer: traitsOf(oppChoice),
   );
 
   // Plan the AI's substitutions up front on a stream tied to this fixture,

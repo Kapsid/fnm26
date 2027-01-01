@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/config/contact.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
@@ -22,7 +23,9 @@ import 'package:fnm/features/monthly/monthly_list_screen.dart';
 import 'package:fnm/features/monthly/monthly_providers.dart';
 import 'package:fnm/features/monthly/monthly_ui.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
+import 'package:fnm/features/settings/settings_screen.dart' show openLinkOrCopy;
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -56,6 +59,9 @@ class HomeScreen extends ConsumerWidget {
 
   /// The small Settings tile.
   static const Key settingsKey = Key('home.settings');
+
+  /// The silver Discord icon beside Settings.
+  static const Key discordKey = Key('home.discord');
 
   /// The slim continue card under the big one.
   static const Key secondContinueKey = Key('home.secondContinue');

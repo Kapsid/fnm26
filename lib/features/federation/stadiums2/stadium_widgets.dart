@@ -10,6 +10,8 @@ import 'package:fnm/domain/services/federation/stadiums2/stadium_condition.dart'
 import 'package:fnm/domain/services/federation/stadiums2/stadium_modules.dart';
 import 'package:fnm/domain/services/federation/stadiums2/ticket_price.dart';
 import 'package:fnm/domain/services/federation/stadiums2/venue_choice.dart';
+import 'package:fnm/features/federation/investment_editor.dart'
+    show formatEuros;
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet_page.dart';
 import 'package:fnm/shared/tablet/tablet_shell_scope.dart';
@@ -346,6 +348,38 @@ String priceLabel(AppLocalizations l, TicketPrice p) => switch (p) {
   TicketPrice.normal => l.st2PriceNormal,
   TicketPrice.high => l.st2PriceHigh,
 };
+
+/// Why there is less for works than the federation holds: the budget being
+/// split, not confirmed yet, already has [setAside] of it. Nothing when it
+/// has none.
+class BudgetSetAsideNote extends StatelessWidget {
+  const BudgetSetAsideNote({
+    required this.setAside,
+    this.padding = EdgeInsets.zero,
+    super.key,
+  });
+
+  static const Key noteKey = Key('stadiums.setAside');
+
+  final int setAside;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) => setAside <= 0
+      ? const SizedBox.shrink()
+      : Padding(
+          padding: padding,
+          child: Text(
+            AppLocalizations.of(
+              context,
+            ).stadiumsBudgetSetAside(formatEuros(setAside)),
+            key: noteKey,
+            style: AppTypography.labelSmall.copyWith(
+              color: StadiumColors.warning,
+            ),
+          ),
+        );
+}
 
 /// A horizontal bar of [value] (0..1) in [colour].
 class StadiumBar extends StatelessWidget {

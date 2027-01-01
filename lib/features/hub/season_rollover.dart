@@ -28,6 +28,23 @@ extension SeasonRollover on SeasonService {
         .resolveDue(careerId, atRollover: true);
     final career = await _careers.byId(careerId);
     if (career == null) return;
+    // A career shared by several managers (see [SharedWorld]): each closes
+    // the cycle for himself, and the last of them rolls the world.
+    final shared = _ref.read(sharedWorldProvider);
+    if (shared != null) {
+      final waiting = (await shared.rivals()).any(
+        (s) => s.closed < career.cyclePointer,
+      );
+      if (waiting) {
+        await _closeOwnCycle(
+          career,
+          shared,
+          boardTitle: boardTitle,
+          boardBody: boardBody,
+        );
+        return;
+      }
+    }
     // An unmoved campaign run ends with its last cycle, in the campaigns
     // list; before that it rolls, but always with its own nation (an offer
     // taken elsewhere would leave the campaign behind), and never meets the
@@ -52,7 +69,7 @@ extension SeasonRollover on SeasonService {
         !_ref.read(premiumUnlockedProvider)) {
       return;
     }
-    final moveTo = campaign == null ? switchToNationId : null;
+    final moveTo = campaign == null && shared == null ? switchToNationId : null;
 
     // The free tier is one complete cycle. Rolling a save from cycle 0 to
     // cycle 1 is the single thing being sold, so this is the single gate — and
@@ -61,6 +78,7 @@ extension SeasonRollover on SeasonService {
     // was: the manager keeps everything he has played, and declining to pay
     // costs him nothing. The caller shows the paywall.
     if (campaign == null &&
+        shared == null &&
         trialExhausted(
           cyclePointer: career.cyclePointer,
           premiumUnlocked: _ref.read(premiumUnlockedProvider),
@@ -435,6 +453,14 @@ extension SeasonRollover on SeasonService {
     // screen keeps the figure cached while the manager picks his next job.
     _ref.invalidate(satisfactionProvider(careerId));
     final closingBoard = await _ref.read(satisfactionProvider(careerId).future);
+    // And which of its briefs the side missed, for the next cycle's (see
+    // easedBriefTarget).
+    final missedBriefs = [
+      for (final o in await _ref.read(
+        cycleObjectiveOutcomesProvider(careerId).future,
+      ))
+        if (o.decided && !o.met && easedBriefTiers.contains(o.tier)) o.tier,
+    ];
 
     // The world's managers, seeded (if they never were) before anything
     // moves: as of the closing cycle's opening, with the nation the player
@@ -469,6 +495,7 @@ extension SeasonRollover on SeasonService {
       await _resetSquadForNewNation(careerId, moveTo, career);
       // A new nation means an unfamiliar squad — the drilled-shape bonus resets.
       await _ref.read(tacticFamiliarityRepositoryProvider).reset(careerId);
+      _ref.invalidate(shapeDrillingProvider);
     }
     if (boardTitle != null) {
       await _comp.addTextMessage(
@@ -502,6 +529,11 @@ extension SeasonRollover on SeasonService {
     await _comp.markDrawWatched(careerId, nextCycle, briefRulesV2Kind);
     await _comp.markDrawWatched(careerId, nextCycle, briefRulesV3Kind);
     await _comp.markDrawWatched(careerId, nextCycle, briefRulesV4Kind);
+    if (!switching) {
+      for (final tier in missedBriefs) {
+        await _comp.markDrawWatched(careerId, nextCycle, easedBriefKind(tier));
+      }
+    }
     await _comp.markDrawWatched(careerId, nextCycle, hostVenuesV2Kind);
     await _comp.markDrawWatched(careerId, nextCycle, fluidWindowsKind);
     await _comp.markDrawWatched(
@@ -523,7 +555,7 @@ extension SeasonRollover on SeasonService {
     // save upgraded mid-cycle starts them here, never in the cycle under
     // way (owner answer 3).
     await _ref.read(youthSeasonServiceProvider).stamp(careerId, nextCycle);
-    // And the Summer Games, unless the manager turned them off (1.2.3): an
+    // And the Summer Games, in every save (1.2.3): an
     // old save joins here, never in the cycle under way.
     await _ref
         .read(youthSeasonServiceProvider)
@@ -1265,6 +1297,75 @@ extension SeasonRollover on SeasonService {
       // No growth era: a career on a custom world.
       seededToo: await players.growthEraOf(career.id) != null,
     );
+  }
+
+  /// What [_startNextCycle] does for the manager himself, for one who closes
+  /// the cycle before the others have (see [SharedWorld]): the briefs are
+  /// graded, the cycle's money is banked for the next one and the board's
+  /// verdict is kept. The world moves when the last manager has closed it.
+  Future<void> _closeOwnCycle(
+    Career career,
+    SharedWorld shared, {
+    MsgPart? boardTitle,
+    MsgPart? boardBody,
+  }) async {
+    final careerId = career.id;
+    final cycle = career.cyclePointer;
+    final next = cycle + 1;
+    final me = (await shared.seats.all()).where((s) => s.active).firstOrNull;
+    if (me == null || me.closed >= cycle) return;
+    await _gradeObjectivesIfDecided(careerId);
+    await _fileEliminationsDue(careerId);
+    await _ref.read(youthSeasonServiceProvider).closeCycle(careerId, cycle);
+    final money = await rolloverMoney(_ref, career);
+    await _ref.read(stadiums2ServiceProvider).closeCycle(careerId, cycle);
+    await _ref.read(appDatabaseProvider).transaction(() async {
+      if (await _comp.hasWatchedDraw(careerId, next, cycleBankedKind)) return;
+      await _careers.setBudget(careerId, money.balance);
+      await _comp.markDrawWatched(careerId, next, cycleBankedKind);
+      if (money.stadiumIncome > 0) {
+        await _comp.markDrawWatched(
+          careerId,
+          next,
+          stadiumIncomeKind(next, money.stadiumIncome),
+        );
+      }
+    });
+    _ref.invalidate(satisfactionProvider(careerId));
+    final board = await _ref.read(satisfactionProvider(careerId).future);
+    if (boardTitle != null) {
+      await _comp.addTextMessage(
+        l: _l,
+        careerId: careerId,
+        dedupKey: 'board:$cycle',
+        category: 'board',
+        title: boardTitle,
+        body: boardBody,
+        year: SeasonService.finalsYear(cycle),
+      );
+    }
+    // The clock and the cycle stay as they are; only the verdict is written.
+    await _careers.advanceCycle(
+      careerId,
+      cycle,
+      career.inGameDate,
+      closingBoard: board,
+    );
+    await _careers.recordStint(careerId, next, career.nationId);
+    await _comp.markDrawWatched(careerId, next, BigGameDifficulty.kind);
+    final opened = career.copyWith(
+      cyclePointer: next,
+      inGameDate: DateTime(SeasonService.finalsYear(cycle), 9),
+    );
+    await stampYouthHand(_comp, opened);
+    await _stampSeniorStrength(opened);
+    await shared.seats.setClosed(me.seat, cycle);
+    _ref
+      ..invalidate(hubDataProvider)
+      ..invalidate(nextEventProvider(careerId))
+      ..invalidate(messageInboxProvider(careerId))
+      ..invalidate(unreadMessagesProvider(careerId));
+    _invalidateCompetitionViews();
   }
 
   /// Records the senior side's strength (its top-30 overall) as the cycle

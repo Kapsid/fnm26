@@ -21,6 +21,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/cycle_backup.dart';
 import 'package:fnm/features/career/job_dossier_view.dart';
@@ -243,6 +244,11 @@ class _CycleRolloverScreenState extends ConsumerState<CycleRolloverScreen> {
         ..invalidate(messageInboxProvider(careerId))
         ..invalidate(unreadMessagesProvider(careerId));
       if (!mounted) return;
+      // A shared career lives on the server, not in the cloud backup.
+      if (ref.read(sharedWorldProvider) != null) {
+        router.go('${Routes.hub}?careerId=$careerId');
+        return;
+      }
       // Once a cycle, with the new one in the save: the moment a career is
       // most worth keeping a copy of. The notice outlives this screen (the
       // messenger is the app's), so it is read on the hub.

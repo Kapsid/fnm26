@@ -6834,6 +6834,12 @@ class AppLocalizationsFil extends AppLocalizations {
   String get objectiveReachSemis => 'Umabot sa semifinal';
 
   @override
+  String get objectiveTopThree => 'Magtapos sa top 3';
+
+  @override
+  String get objectiveTopTwo => 'Magtapos sa top 2';
+
+  @override
   String get objectiveReachQuarters => 'Umabot sa quarterfinal';
 
   @override
@@ -12761,6 +12767,16 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Idinagdag sa iyong database. Nagho-host sila ng ilang home game; ang finals, mga bid sa pagho-host at kita ng istadyum ay mula sa pambansang set sa itaas.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Gamit na ng hindi pa kumpirmadong badyet mo ang $amount. Bawasan ito para may pera sa pagpapagawa.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Tumataas nang $step% bawat cycle ang gastos sa pagpapatayo at maintenance, hanggang $cap% na mas mataas sa mga presyo ng unang cycle.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24437,15 +24453,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioCardsLookBlack => 'Itim';
 
   @override
-  String get studioCardsFace => 'Mukha';
-
-  @override
-  String get studioCardsGenerateFace => 'Gumawa ng mukha';
-
-  @override
-  String get studioCardsResetFace => 'I-reset';
-
-  @override
   String get studioCardsSignature => 'Lagda';
 
   @override
@@ -24517,9 +24524,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grid';
-
-  @override
-  String get studioCardsMoreFaces => 'Iba pa';
 
   @override
   String get studioSupportBlurb =>
@@ -24920,21 +24924,12 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Naka-off ang football ng Palarong Pantag-init sa career na ito. I-on ito sa Settings: magsisimula ito sa susunod na cycle.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Magsisimula ang football ng Palarong Pantag-init sa susunod na cycle.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: tuwing apat na taon, 16 na koponang U-23 na may hanggang $max na manlalarong lampas sa edad bawat isa. Hindi ito binibilang sa world ranking.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: naka-off sa career na ito. I-on ang paligsahan sa Settings: magsisimula ito sa susunod na cycle.';
   }
 
   @override
@@ -24963,9 +24958,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get summerGamesNoHistory => 'Wala pang edisyong nalaro.';
 
   @override
-  String get settingsCareerHeading => 'Ang career na ito';
-
-  @override
   String get settingsGameHeading => 'Mga setting ng laro';
 
   @override
@@ -24975,13 +24967,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Mga laro, gol, assist at clean sheet ng taon ng parangal sa tabi ng bawat nominado.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Football ng Palarong Pantag-init';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25243,7 +25228,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kailangan ng bawat manlalaro sa kuwarto ang Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Hanggang 4 na manlalaro sa isang kuwarto';
+  String get multiplayerPlayers => 'Hanggang 5 na manlalaro sa isang kuwarto';
 
   @override
   String get multiplayerPlayersNote => 'Maghalinhinan at magharap nang live';
@@ -25973,4 +25958,50 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'I-tap para laktawan';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Ipasa ang turno kay $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Hinihintay ng kalendaryo ang lahat';
+
+  @override
+  String get onlineMode => 'Uri ng laro';
+
+  @override
+  String get onlineCareer => 'Pinagsamang karera';
+
+  @override
+  String get onlineCareerNote =>
+      'Isang mundo, at may sariling koponan ang bawat isa. Salitan kayong maglalaro at magtatagpo ang mga koponan ninyo.';
+
+  @override
+  String get onlineCareerStart => 'Simulan ang karera';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Puwedeng magsimula ang karera kapag handa na ang lahat.';
+
+  @override
+  String get onlineCareerLoading => 'Nilo-load ang karera';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Naglalaro ang katulong para kay $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Habang naghihintay, puwede kang tumingin-tingin at ihanda ang koponan mo.';
+
+  @override
+  String get onlineCareerNews => 'Umusad na ang karera';
+
+  @override
+  String get onlineCareerLoad => 'I-load ang bago';
+
+  @override
+  String get onlineOnTurn => 'siya na';
 }

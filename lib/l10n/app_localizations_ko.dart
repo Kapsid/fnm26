@@ -6659,6 +6659,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get objectiveReachSemis => '4강 진출';
 
   @override
+  String get objectiveTopThree => '3위 이내로 마치기';
+
+  @override
+  String get objectiveTopTwo => '2위 이내로 마치기';
+
+  @override
   String get objectiveReachQuarters => '8강 진출';
 
   @override
@@ -12331,6 +12337,16 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       '내 데이터베이스에서 추가된 경기장입니다. 일부 홈경기를 개최하며, 본선·개최 신청·경기장 수입은 위의 국가 경기장 세트에서 정해집니다.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '아직 확정하지 않은 예산이 이미 $amount을(를) 사용합니다. 공사 자금을 마련하려면 배분을 줄이세요.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return '건설비와 유지비는 주기마다 $step%씩 오르며, 첫 주기 가격보다 최대 $cap%까지만 오릅니다.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -23618,15 +23634,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsLookBlack => '블랙';
 
   @override
-  String get studioCardsFace => '얼굴';
-
-  @override
-  String get studioCardsGenerateFace => '얼굴 생성';
-
-  @override
-  String get studioCardsResetFace => '초기화';
-
-  @override
   String get studioCardsSignature => '서명';
 
   @override
@@ -23698,9 +23705,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => '그리드';
-
-  @override
-  String get studioCardsMoreFaces => '더 보기';
 
   @override
   String get studioSupportBlurb =>
@@ -24093,20 +24097,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      '이 커리어에서는 하계 경기대회 축구가 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
-
-  @override
   String get summerGamesNextCycleNote => '하계 경기대회 축구는 다음 사이클부터 시작합니다.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: 4년마다 U-23 16개 팀이 팀당 최대 $max명의 와일드카드와 함께 출전한다. 세계 랭킹에는 반영되지 않는다.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: 이 커리어에서는 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
   }
 
   @override
@@ -24134,9 +24129,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get summerGamesNoHistory => '아직 열린 대회가 없다.';
 
   @override
-  String get settingsCareerHeading => '이 커리어';
-
-  @override
   String get settingsGameHeading => '게임 설정';
 
   @override
@@ -24145,13 +24137,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       '후보마다 시상 연도의 경기 수, 골, 도움, 클린시트를 표시합니다.';
-
-  @override
-  String get settingsSummerGamesTitle => '하계 경기대회 축구';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      '4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24406,7 +24391,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get multiplayerEveryone => '방에 있는 모든 플레이어에게 무제한이 필요합니다.';
 
   @override
-  String get multiplayerPlayers => '한 방에 최대 4명';
+  String get multiplayerPlayers => '한 방에 최대 5명';
 
   @override
   String get multiplayerPlayersNote => '차례대로 진행하고 맞대결은 실시간으로';
@@ -25111,4 +25096,48 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get matchIntroSkip => '탭하여 건너뛰기';
+
+  @override
+  String hubEventHandOver(String name) {
+    return '$name에게 차례 넘기기';
+  }
+
+  @override
+  String get hubEventHandOverSub => '일정은 모두를 기다립니다';
+
+  @override
+  String get onlineMode => '모드';
+
+  @override
+  String get onlineCareer => '공동 커리어';
+
+  @override
+  String get onlineCareerNote =>
+      '하나의 세계에서 각자 자기 팀을 맡습니다. 번갈아 플레이하고 서로의 팀이 맞붙습니다.';
+
+  @override
+  String get onlineCareerStart => '커리어 시작';
+
+  @override
+  String get onlineCareerWhenReady => '모두 준비되면 커리어를 시작할 수 있습니다.';
+
+  @override
+  String get onlineCareerLoading => '커리어 불러오는 중';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player 대신 코치가 플레이 중';
+  }
+
+  @override
+  String get onlineCareerWaitNote => '그동안 둘러보거나 팀을 준비할 수 있습니다.';
+
+  @override
+  String get onlineCareerNews => '커리어가 진행되었습니다';
+
+  @override
+  String get onlineCareerLoad => '새 내용 불러오기';
+
+  @override
+  String get onlineOnTurn => '진행 중';
 }

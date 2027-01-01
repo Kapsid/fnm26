@@ -6898,6 +6898,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get objectiveReachSemis => 'Pääse välieriin';
 
   @override
+  String get objectiveTopThree => 'Sijoitu kolmen parhaan joukkoon';
+
+  @override
+  String get objectiveTopTwo => 'Sijoitu kahden parhaan joukkoon';
+
+  @override
   String get objectiveReachQuarters => 'Pääse puolivälieriin';
 
   @override
@@ -12837,6 +12843,16 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Lisätty tietokantaasi. Niillä pelataan osa kotiotteluista; lopputurnaukset, isännyyshakemukset ja stadiontulot tulevat yllä olevasta kansallisesta joukosta.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Vahvistamaton budjettisi käyttää jo $amount. Pienennä sitä, niin rahaa vapautuu rakentamiseen.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Rakentaminen ja ylläpito kallistuvat $step % joka kaudella, enintään $cap % ensimmäisen kauden hinnoista.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -24470,15 +24486,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsLookBlack => 'Musta';
 
   @override
-  String get studioCardsFace => 'Kasvot';
-
-  @override
-  String get studioCardsGenerateFace => 'Luo kasvot';
-
-  @override
-  String get studioCardsResetFace => 'Palauta';
-
-  @override
   String get studioCardsSignature => 'Allekirjoitus';
 
   @override
@@ -24550,9 +24557,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Ruudukko';
-
-  @override
-  String get studioCardsMoreFaces => 'Lisää';
 
   @override
   String get studioSupportBlurb =>
@@ -24952,21 +24956,12 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Kesäkisojen jalkapallo on tässä urassa pois päältä. Kytke se päälle asetuksista: se alkaa seuraavasta syklistä.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Kesäkisojen jalkapallo alkaa seuraavasta syklistä.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: joka neljäs vuosi 16 U23-joukkuetta, kussakin enintään $max yli-ikäistä pelaajaa. Se ei vaikuta maailmanrankingiin.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: pois päältä tässä urassa. Kytke turnaus päälle asetuksista: se alkaa seuraavasta syklistä.';
   }
 
   @override
@@ -24995,9 +24990,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get summerGamesNoHistory => 'Yhtään turnausta ei ole vielä pelattu.';
 
   @override
-  String get settingsCareerHeading => 'Tämä ura';
-
-  @override
   String get settingsGameHeading => 'Peliasetukset';
 
   @override
@@ -25006,13 +24998,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Ottelut, maalit, syötöt ja nollapelit palkintovuodelta jokaisen ehdokkaan kohdalla.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Kesäkisojen jalkapallo';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25275,7 +25260,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Jokainen huoneen pelaaja tarvitsee Unlimitedin.';
 
   @override
-  String get multiplayerPlayers => 'Enintään 4 pelaajaa huoneessa';
+  String get multiplayerPlayers => 'Enintään 5 pelaajaa huoneessa';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25998,4 +25983,50 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Ohita napauttamalla';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Anna vuoro: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalenteri odottaa kaikkia';
+
+  @override
+  String get onlineMode => 'Pelimuoto';
+
+  @override
+  String get onlineCareer => 'Yhteinen ura';
+
+  @override
+  String get onlineCareerNote =>
+      'Yksi maailma, ja jokaisella on oma joukkue. Pelaatte vuorotellen, ja joukkueenne kohtaavat.';
+
+  @override
+  String get onlineCareerStart => 'Aloita ura';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Ura voi alkaa, kun kaikki ovat valmiina.';
+
+  @override
+  String get onlineCareerLoading => 'Uraa ladataan';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Apuri pelaa pelaajan $player puolesta';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sillä välin voit katsella ympärillesi ja valmistella joukkuettasi.';
+
+  @override
+  String get onlineCareerNews => 'Ura on edennyt';
+
+  @override
+  String get onlineCareerLoad => 'Lataa uudet tapahtumat';
+
+  @override
+  String get onlineOnTurn => 'vuorossa';
 }

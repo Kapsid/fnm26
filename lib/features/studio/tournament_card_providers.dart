@@ -12,6 +12,7 @@ import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/studio/cards_providers.dart';
 import 'package:fnm/features/studio/team_card_providers.dart';
 import 'package:fnm/features/studio/tournament_card_data.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 
 /// Where the tournament edition card reads a player's tournaments from:
 /// his stored match lines (the rating table every match in the world
@@ -307,6 +308,7 @@ tournamentCardDataProvider = FutureProvider.autoDispose
         ),
         matches: matches,
         career: cardCareerOf(career, nations),
+        portrait: playerFaceOf(player),
       );
     });
 
