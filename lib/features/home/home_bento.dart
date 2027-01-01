@@ -378,7 +378,8 @@ class _SlimContinueCard extends StatelessWidget {
 }
 
 /// New Game (tall, silver) beside Saves, Campaigns and Classic Cups, then
-/// Multiplayer and the challenge of the month, then Editor and Settings.
+/// Multiplayer and the challenge of the month, then Editor, Settings and the
+/// Discord.
 class _HomeTiles extends StatelessWidget {
   const _HomeTiles({
     required this.hasSave,
@@ -513,12 +514,39 @@ class _HomeTiles extends StatelessWidget {
                   ),
                 ),
               ),
+              SizedBox(width: gap),
+              SizedBox(width: small, child: const _DiscordTile()),
             ],
           ),
         ),
       ],
     );
   }
+}
+
+/// The way to the community Discord: its icon alone on a small silver square.
+class _DiscordTile extends ConsumerWidget {
+  const _DiscordTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => Tooltip(
+    message: 'Discord',
+    excludeFromSemantics: true,
+    child: _Cell(
+      key: HomeScreen.discordKey,
+      onTap: () => openLinkOrCopy(context, ref, kDiscordUrl),
+      border: SilverPlate.edge,
+      gradient: SilverPlate.gradient,
+      child: const Center(
+        child: Icon(
+          Icons.discord,
+          size: 28,
+          color: SilverPlate.ink,
+          semanticLabel: 'Discord',
+        ),
+      ),
+    ),
+  );
 }
 
 /// The challenge of the month: its flag, the days left and the task. On the
@@ -675,19 +703,23 @@ class _SmallTile extends StatelessWidget {
     onTap: onTap,
     color: AppColors.surfaceContainerLow,
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Icon(icon, size: 20, color: AppColors.primary),
-          const SizedBox(width: 10),
+          const SizedBox(width: 8),
           Expanded(
-            child: Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.labelLarge.copyWith(
-                fontSize: 15,
-                color: AppColors.onSurface,
+            // A long word ("Einstellungen") shrinks rather than losing its end.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: AppTypography.labelLarge.copyWith(
+                  fontSize: 15,
+                  color: AppColors.onSurface,
+                ),
               ),
             ),
           ),
