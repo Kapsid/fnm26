@@ -39,6 +39,13 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
   stránky mají obsah široký nejvýš 760 bodů (`MonthlyPage.maxWidth`). Bez
   `--dart-define=FNM_ONLINE_URL` multiplayer hlásí, že není dostupný.
 
+- **Taktika** (`lib/features/tactics/tactics_desktop_layout.dart`,
+  `desktop_tactics_pitch.dart`): vodorovné hřiště přes celé okno, útočí se
+  doprava. Pressing, obranná linie a šířka se táhnou přímo na okrajích hřiště,
+  vlevo je rozestavení a styl, vpravo pásky, standardky a soupeř, dole
+  lavička. Kliknutý hráč se otevře v panelu u kraje (Esc ho zavře), takže
+  hřiště zůstane vidět. Mobil a tablet mají dál svou stránku. Obrázek:
+  `screens/tactics-1440x900.png`.
 - **Zápas**: hřiště zabírá většinu okna a oba panely stojí pod sebou vpravo
   (`_wideRow` v `match_tablet_layout.dart`). Široký obraz se dívá z menší
   výšky (`PitchViewGeometry.desktopTop` a `desktopRise`), kamera při útoku
