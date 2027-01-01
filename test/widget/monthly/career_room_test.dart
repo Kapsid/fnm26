@@ -90,9 +90,9 @@ void main() {
         '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/'
         'material_fonts/MaterialIcons-Regular.otf',
       ).readAsBytesSync();
-      await (FontLoader('MaterialIcons')
-            ..addFont(Future.value(ByteData.sublistView(icons))))
-          .load();
+      await (FontLoader(
+        'MaterialIcons',
+      )..addFont(Future.value(ByteData.sublistView(icons)))).load();
     }
     final server = FakeCareerServer({'me': 'Marta K.', 'bo': 'Bohouš'});
     final own = storyDb();

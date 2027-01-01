@@ -276,8 +276,14 @@ class SharedSeats {
         final had = {for (final r in was) jsonEncode(r)};
         final have = {for (final r in now) jsonEncode(r)};
         out[table] = {
-          'gone': [for (final r in was) if (!have.contains(jsonEncode(r))) r],
-          'new': [for (final r in now) if (!had.contains(jsonEncode(r))) r],
+          'gone': [
+            for (final r in was)
+              if (!have.contains(jsonEncode(r))) r,
+          ],
+          'new': [
+            for (final r in now)
+              if (!had.contains(jsonEncode(r))) r,
+          ],
         };
       }
     }
@@ -395,8 +401,7 @@ class SharedSeats {
       : {
           for (final e in row.entries)
             e.key: switch (e.value) {
-              final int v when e.key.endsWith('fixture_id') =>
-                fixtures[v] ?? v,
+              final int v when e.key.endsWith('fixture_id') => fixtures[v] ?? v,
               final String v when e.key == 'kind' || e.key == 'draft_key' =>
                 v.replaceAllMapped(
                   RegExp(r'(?<=:)\d+$'),
@@ -446,7 +451,9 @@ class SharedSeats {
 
   Future<int> _clockOf(String column) async =>
       (await db
-              .customSelect('SELECT $column AS v FROM careers WHERE id = $careerId')
+              .customSelect(
+                'SELECT $column AS v FROM careers WHERE id = $careerId',
+              )
               .getSingle())
           .read<int>('v');
 
@@ -467,19 +474,18 @@ class SharedSeats {
     int home,
     int away,
   ) async {
-    final r =
-        await db
-            .customSelect(
-              'SELECT id, played FROM fixtures WHERE career_id = ? '
-              'AND date = ? AND home_nation_id = ? AND away_nation_id = ?',
-              variables: [
-                Variable<int>(careerId),
-                Variable<int>(seconds),
-                Variable<int>(home),
-                Variable<int>(away),
-              ],
-            )
-            .get();
+    final r = await db
+        .customSelect(
+          'SELECT id, played FROM fixtures WHERE career_id = ? '
+          'AND date = ? AND home_nation_id = ? AND away_nation_id = ?',
+          variables: [
+            Variable<int>(careerId),
+            Variable<int>(seconds),
+            Variable<int>(home),
+            Variable<int>(away),
+          ],
+        )
+        .get();
     return r.isEmpty
         ? null
         : (id: r.first.read<int>('id'), played: r.first.read<bool>('played'));
@@ -755,7 +761,8 @@ class SharedCopy {
         await seats.take(move);
         if (mine) await seats.count(move, await seats.cycle());
         final m = move.match;
-        if (m != null && await seats.fixtureOf(m.seconds, m.home, m.away) == null) {
+        if (m != null &&
+            await seats.fixtureOf(m.seconds, m.home, m.away) == null) {
           // There is no such match any more.
           match = null;
           move = null;

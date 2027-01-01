@@ -145,8 +145,13 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
       if (_gone || _sending != null || !identical(state, before)) return;
       if (room.turn == _link.me) await _link.noteGone(room);
       if (!_gone) state = before._with(room: room);
-      // It did not get through when it was played.
-      if (before.sealed && room.ahead[_link.me] == null) await sendAhead();
+      // It did not get through when it was played. (Gone with a newer state
+      // it has counted there.)
+      if (before.sealed &&
+          room.version == before.held &&
+          room.ahead[_link.me] == null) {
+        await sendAhead();
+      }
     } on OnlineException catch (e) {
       // I am out of the room, or it is no more.
       if (e.code == 'no_room' || e.code == 'not_member') CareerRoomDoor.leave();

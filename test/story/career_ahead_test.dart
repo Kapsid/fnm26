@@ -66,9 +66,11 @@ Future<T> _guarded<T>(Future<T> Function() read) {
   final answer = Completer<T>();
   final zone = Zone.current;
   runZonedGuarded(
-    () => unawaited(read().then(answer.complete, onError: answer.completeError)),
+    () =>
+        unawaited(read().then(answer.complete, onError: answer.completeError)),
     (e, stack) {
-      final closing = e is StateError &&
+      final closing =
+          e is StateError &&
           (e.message.contains('disposed') ||
               e.message.contains('already completed'));
       if (!closing) zone.handleUncaughtError(e, stack);
@@ -196,8 +198,10 @@ void main() {
     }
     expect(states.toSet().length, lessThanOrEqualTo(1));
     // ignore: avoid_print
-    print('$turns turns, $ahead of ${seen.length} matches ahead, '
-        'version ${server.version}, log ${server.log.length}');
+    print(
+      '$turns turns, $ahead of ${seen.length} matches ahead, '
+      'version ${server.version}, log ${server.log.length}',
+    );
     expect(ahead, greaterThan(1));
     final filed = {for (final t in server.log) (t['match']! as Map)['fixture']};
     expect(filed.length, server.log.length, reason: 'filed twice');
