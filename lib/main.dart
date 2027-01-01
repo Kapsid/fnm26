@@ -92,10 +92,17 @@ void main() {
 /// Flutter cannot relaunch itself on iOS, so this is the closest thing there
 /// is to a restart, and it is enough: nothing outside the scope holds state.
 class FnmRoot extends StatefulWidget {
-  const FnmRoot({this.formFactor = FormFactor.phone, super.key});
+  const FnmRoot({
+    this.formFactor = FormFactor.phone,
+    this.overrides = const [],
+    super.key,
+  });
 
   /// Detected at startup; survives [restart], which rebuilds the scope.
   final FormFactor formFactor;
+
+  /// What a test gives the app in place of its own.
+  final List<Override> overrides;
 
   /// Bumped to rebuild everything. A [ValueNotifier] rather than a callback so
   /// the trigger does not need a BuildContext — a restore finishes on a screen
@@ -118,6 +125,7 @@ class _FnmRootState extends State<FnmRoot> {
       final key = ValueKey((FnmRoot.generation.value, visit));
       final overrides = [
         formFactorProvider.overrideWithValue(widget.formFactor),
+        ...widget.overrides,
       ];
       const app = SaveOpenGate(onRetry: FnmRoot.restart, child: FnmApp());
       // A room's shared career has the app to itself, over a database of its

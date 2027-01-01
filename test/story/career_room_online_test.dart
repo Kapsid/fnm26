@@ -99,7 +99,9 @@ void main() {
           'career': kCareerEngine,
         });
       }
-      await d.post('rooms/$id/team', {'nation': const [england, 26, 46][i]});
+      await d.post('rooms/$id/team', {
+        'nation': const [england, 26, 46][i],
+      });
       await d.post('rooms/$id/ready', {'ready': true});
     }
     final links = [for (final d in devices) d.link(id)];

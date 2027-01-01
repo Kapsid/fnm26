@@ -10,6 +10,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/db/app_database.dart' show CareersCompanion;
 import 'package:fnm/data/repositories/drift_nation_repository.dart';
 import 'package:fnm/data/repositories/world_pack_repository.dart';
+import 'package:fnm/data/repositories/seat_rows.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
@@ -2844,11 +2845,7 @@ class CareerService {
             managerNationalityId: Value(managerNationalityId ?? nationId),
           ),
         );
-    await db.customStatement(
-      'INSERT OR IGNORE INTO draws_watched (career_id, cycle, kind) '
-      'SELECT ?, cycle, kind FROM draws_watched WHERE career_id = ?',
-      [seatId, base.id],
-    );
+    await db.copyDrawsWatched(base.id, seatId);
     final career = (await repo.byId(seatId))!;
     final nations = await _ref
         .read(nationRepositoryProvider)
@@ -2856,8 +2853,7 @@ class CareerService {
     final me = nations.firstWhere((n) => n.id == nationId);
     await repo.recordStint(seatId, 0, nationId);
     await stampYouthHand(comp, career);
-    int start(Department d) =>
-        FederationBuildings.startingEuros(me.ranking, d);
+    int start(Department d) => FederationBuildings.startingEuros(me.ranking, d);
     await repo.setInvestment(seatId, FederationBuildings.startingCycle, (
       youth: start(Department.youth),
       commercial: start(Department.commercial),
@@ -2866,7 +2862,7 @@ class CareerService {
       boardRelations: start(Department.boardRelations),
     ));
     await repo.setBudget(seatId, FederationFinance.initialBudget(me.ranking));
-    await _generateDefaultTactic(career);
+    await db.inWorldOf(base.id, seatId, () => _generateDefaultTactic(career));
   }
 
   Future<void> _generateDefaultTactic(Career career) async {

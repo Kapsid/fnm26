@@ -168,12 +168,13 @@ Future<void> main() async {
       d = drive(c, me);
     }
     // ignore: avoid_print
-    print('$turns turns, $assisted assisted, played $played, met $met, sizes $sizes\n$log');
+    print(
+      '$turns turns, $assisted assisted, played $played, met $met, sizes $sizes\n$log',
+    );
     expect(cycle, 1);
     expect(met, greaterThan(0));
     expect(assisted, greaterThan(5));
     final world = (await c.read(careerRepositoryProvider).byId(id))!;
     expect(world.cyclePointer, 1);
-
   }, timeout: const Timeout(Duration(minutes: 30)));
 }

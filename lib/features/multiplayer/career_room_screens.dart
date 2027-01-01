@@ -127,7 +127,7 @@ class _CareerRoomGateState extends State<CareerRoomGate> {
   Widget build(BuildContext context) {
     if (_open case (final link, final room)) {
       return ProviderScope(
-        overrides: [...widget.overrides, ...careerRoomScope(link, room)],
+        overrides: careerRoomScope(link, room),
         child: widget.child,
       );
     }

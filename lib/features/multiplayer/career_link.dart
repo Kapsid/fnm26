@@ -62,11 +62,11 @@ class CareerLink {
 
   /// What the game reads this career through.
   List<Override> get scope => [
+    ...overrides,
     appDatabaseProvider.overrideWithValue(db),
     sharedWorldProvider.overrideWith((ref) => SharedWorld(ref, careerId)),
     // The device's backups are of its own saves.
     cloudBackupTargetProvider.overrideWithValue(null),
-    ...overrides,
   ];
 
   /// Runs [action] in the game over this career, with no screen on it.
