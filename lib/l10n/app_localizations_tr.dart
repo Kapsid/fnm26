@@ -2892,22 +2892,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get achCatMatches => 'Maçlar';
 
   @override
-  String get achCatQualifications => 'Elemeler';
-
-  @override
-  String get achCatTitles => 'Şampiyonluklar';
-
-  @override
-  String get achCatMisc => 'Çeşitli';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Goller';
-
-  @override
-  String get achCatStreaks => 'Seriler';
 
   @override
   String get achTierBronze => 'Bronz';
@@ -2972,7 +2957,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get achStreakWin5Desc => 'Üst üste beş maç kazan.';
 
   @override
-  String get achStreakWin10 => 'Yükselişte';
+  String get achStreakWin10 => 'Üst Üste On';
 
   @override
   String get achStreakWin10Desc => 'Üst üste on maç kazan.';
@@ -2990,7 +2975,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get achUnbeaten15Desc => 'On beş maç yenilmeden git.';
 
   @override
-  String get achUnbeaten30 => 'Dokunulmaz';
+  String get achUnbeaten30 => 'Otuz Maç Yenilgisiz';
 
   @override
   String get achUnbeaten30Desc => 'Otuz maç yenilmeden git.';
@@ -3419,7 +3404,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Kadrondaki bir oyuncu Dünya Şampiyonası final turnuvasında 6+ gol atsın.';
 
   @override
-  String get achSweep => 'Tam Set';
+  String get achSweep => 'Dünya Dublesi';
 
   @override
   String get achSweepDesc =>
@@ -25902,4 +25887,211 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'sıra onda';
+
+  @override
+  String get achComebacks => 'Geri Dönüş Kralları';
+
+  @override
+  String get achComebacksDesc => 'Geriye düştüğün on maçı kazan.';
+
+  @override
+  String get achLateWinner => 'Son Nefeste';
+
+  @override
+  String get achLateWinnerDesc =>
+      '90. dakikada veya sonrasında atılan golle kazan.';
+
+  @override
+  String get achTenMen => 'On Kişi';
+
+  @override
+  String get achTenMenDesc => 'Bir oyuncunun atıldığı maçı kazan.';
+
+  @override
+  String get achGiant => 'Dev Avcısı';
+
+  @override
+  String get achGiantDesc =>
+      'Sıralamada senden en az 50 basamak yukarıdaki bir takımı yen.';
+
+  @override
+  String get achBeatFirst => 'Tahttan İndirildi';
+
+  @override
+  String get achBeatFirstDesc => 'Dünya bir numarasını yen.';
+
+  @override
+  String get achWcKnockout => 'Gruptan Çıkış';
+
+  @override
+  String get achWcKnockoutDesc => 'Dünya Şampiyonası\'nda eleme turlarına kal.';
+
+  @override
+  String get achWcQuarter => 'Son Sekiz';
+
+  @override
+  String get achWcQuarterDesc => 'Dünya Şampiyonası\'nda çeyrek finale kal.';
+
+  @override
+  String get achWcMedal => 'Dünya Madalyası';
+
+  @override
+  String get achWcMedalDesc => 'Dünya Şampiyonası\'nı ilk üçte bitir.';
+
+  @override
+  String get achContMedal => 'Kıta Madalyası';
+
+  @override
+  String get achContMedalDesc => 'Kıta şampiyonanda madalya kazan.';
+
+  @override
+  String get achHost => 'Ev Sahibi';
+
+  @override
+  String get achHostDesc =>
+      'Bir dünya veya kıta şampiyonasına ev sahipliği yap.';
+
+  @override
+  String get achClimb25 => 'Yükselişte';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Tek bir ülkeyle dünya sıralamasında $count basamak yüksel.';
+  }
+
+  @override
+  String get achClimb50 => 'Göz Kamaştıran Yükseliş';
+
+  @override
+  String get achRankFirst => 'Dünyanın Zirvesi';
+
+  @override
+  String get achRankFirstDesc => 'Dünya sıralamasında lider ol.';
+
+  @override
+  String get achYouthDebut => 'Öz Kaynak';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Genç takımlarından yetişen bir oyuncuya A takımda ilk maçını oynat.';
+
+  @override
+  String get achYouthEleven => 'Altyapı On Biri';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Genç takımlarından yetişen on bir oyuncuyu A takımda oynat.';
+
+  @override
+  String get achYouthPillar => 'Burada Büyüdü';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Genç takımlarından yetişen bir oyuncu A takımda 50 maça ulaşsın.';
+
+  @override
+  String get achGoldenGeneration => 'Altın Kuşak';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'U-17, U-19 ve U-21 ile kıta şampiyonluğunu kazan.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Oyuncun bir dünya veya kıta şampiyonasının en iyisi seçilsin.';
+
+  @override
+  String get achPlayerOfYearDesc => 'Oyuncun yılın dünya oyuncusu seçilsin.';
+
+  @override
+  String get achCaps100 => 'Yüzler Kulübü';
+
+  @override
+  String get achCaps100Desc => 'Oyuncun 100 milli maça ulaşsın.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age Şampiyonasında';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age Kıta Şampiyonu';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age Dünya Şampiyonasında';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age Dünya Şampiyonu';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Katılma hakkı kazan: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Kazan: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Kilometre Taşları';
+
+  @override
+  String get achNearest => 'Çok yakın';
+
+  @override
+  String get achLatest => 'Son kazanılanlar';
+
+  @override
+  String get achCategories => 'Kategoriler';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Şimdi kazanabilirsin: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Diğer kıtalar';
+
+  @override
+  String get achRegionalCups => 'Bölgesel kupalar';
+
+  @override
+  String get achOtherTeam => 'Başka ülke';
+
+  @override
+  String get achNotYet => 'Henüz değil';
+
+  @override
+  String achToGo(String count) {
+    return '$count kaldı';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Sıranın sonuna gelince yeni basamaklar açılır: 5.000 galibiyet, 10.000 maç ve ötesi. Toplama dahil değildir.';
+
+  @override
+  String get achGraduates => 'Altyapıdan yetişenler';
+
+  @override
+  String get achWholeCareer => 'Tüm kariyer';
+
+  @override
+  String get achStepChampionship => 'Turnuva';
+
+  @override
+  String get achStepTitle => 'Şampiyonluk';
+
+  @override
+  String get achStepWorlds => 'Dünya turnuvası';
+
+  @override
+  String get achStepMedal => 'Madalya';
 }

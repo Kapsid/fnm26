@@ -4251,28 +4251,8 @@
   "@achCatMatches": {
     "description": "Achievement category heading."
   },
-  "achCatQualifications": "Qualifications",
-  "@achCatQualifications": {
-    "description": "Achievement category heading."
-  },
-  "achCatTitles": "Titles",
-  "@achCatTitles": {
-    "description": "Achievement category heading."
-  },
-  "achCatMisc": "Misc",
-  "@achCatMisc": {
-    "description": "Achievement category heading."
-  },
-  "achCatMega": "Mega",
-  "@achCatMega": {
-    "description": "Achievement category heading."
-  },
   "achCatGoals": "Goals",
   "@achCatGoals": {
-    "description": "Achievement category heading."
-  },
-  "achCatStreaks": "Streaks",
-  "@achCatStreaks": {
     "description": "Achievement category heading."
   },
   "achTierBronze": "Bronze",
@@ -4335,7 +4315,7 @@
   "@achStreakWin5Desc": {
     "description": "Achievement description."
   },
-  "achStreakWin10": "On a Roll",
+  "achStreakWin10": "Ten Straight",
   "@achStreakWin10": {
     "description": "Achievement title."
   },
@@ -4359,7 +4339,7 @@
   "@achUnbeaten15Desc": {
     "description": "Achievement description."
   },
-  "achUnbeaten30": "Untouchable",
+  "achUnbeaten30": "Thirty Unbeaten",
   "@achUnbeaten30": {
     "description": "Achievement title."
   },
@@ -4684,7 +4664,7 @@
   "@achMarksmanDesc": {
     "description": "Achievement description."
   },
-  "achSweep": "Clean Sweep",
+  "achSweep": "World Double",
   "@achSweep": {
     "description": "Achievement title."
   },
@@ -39997,7 +39977,11 @@
   "hubEventHandOver": "Hand the turn to {name}",
   "@hubEventHandOver": {
     "description": "Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.",
-    "placeholders": {"name": {"type": "String"}}
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "hubEventHandOverSub": "The calendar waits for everyone",
   "@hubEventHandOverSub": {
@@ -40051,5 +40035,290 @@
   "onlineOnTurn": "on turn",
   "@onlineOnTurn": {
     "description": "Beside a manager's team in the room's list, lower case: it is their turn."
+  },
+  "achComebacks": "Comeback Kings",
+  "@achComebacks": {
+    "description": "Achievements screen."
+  },
+  "achComebacksDesc": "Win ten matches after being behind.",
+  "@achComebacksDesc": {
+    "description": "Achievements screen."
+  },
+  "achLateWinner": "At the Death",
+  "@achLateWinner": {
+    "description": "Achievements screen."
+  },
+  "achLateWinnerDesc": "Win with a goal in the 90th minute or later.",
+  "@achLateWinnerDesc": {
+    "description": "Achievements screen."
+  },
+  "achTenMen": "Ten Men",
+  "@achTenMen": {
+    "description": "Achievements screen."
+  },
+  "achTenMenDesc": "Win a match with a player of yours sent off.",
+  "@achTenMenDesc": {
+    "description": "Achievements screen."
+  },
+  "achGiant": "Giant Killers",
+  "@achGiant": {
+    "description": "Achievements screen."
+  },
+  "achGiantDesc": "Beat a side ranked at least 50 places above yours.",
+  "@achGiantDesc": {
+    "description": "Achievements screen."
+  },
+  "achBeatFirst": "Dethroned",
+  "@achBeatFirst": {
+    "description": "Achievements screen."
+  },
+  "achBeatFirstDesc": "Beat the world number one.",
+  "@achBeatFirstDesc": {
+    "description": "Achievements screen."
+  },
+  "achWcKnockout": "Out of the Group",
+  "@achWcKnockout": {
+    "description": "Achievements screen."
+  },
+  "achWcKnockoutDesc": "Reach the knockout rounds of the World Championship.",
+  "@achWcKnockoutDesc": {
+    "description": "Achievements screen."
+  },
+  "achWcQuarter": "Last Eight",
+  "@achWcQuarter": {
+    "description": "Achievements screen."
+  },
+  "achWcQuarterDesc": "Reach the quarter-finals of the World Championship.",
+  "@achWcQuarterDesc": {
+    "description": "Achievements screen."
+  },
+  "achWcMedal": "World Medallists",
+  "@achWcMedal": {
+    "description": "Achievements screen."
+  },
+  "achWcMedalDesc": "Finish in the top three of the World Championship.",
+  "@achWcMedalDesc": {
+    "description": "Achievements screen."
+  },
+  "achContMedal": "Continental Medallists",
+  "@achContMedal": {
+    "description": "Achievements screen."
+  },
+  "achContMedalDesc": "Win a medal at your continental championship.",
+  "@achContMedalDesc": {
+    "description": "Achievements screen."
+  },
+  "achHost": "Hosts",
+  "@achHost": {
+    "description": "Achievements screen."
+  },
+  "achHostDesc": "Host a World or continental championship.",
+  "@achHostDesc": {
+    "description": "Achievements screen."
+  },
+  "achClimb25": "On the Rise",
+  "@achClimb25": {
+    "description": "Achievements screen."
+  },
+  "achClimbDesc": "Climb {count} places in the world ranking with one nation.",
+  "@achClimbDesc": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achClimb50": "Meteoric Rise",
+  "@achClimb50": {
+    "description": "Achievements screen."
+  },
+  "achRankFirst": "Top of the World",
+  "@achRankFirst": {
+    "description": "Achievements screen."
+  },
+  "achRankFirstDesc": "Lead the world ranking.",
+  "@achRankFirstDesc": {
+    "description": "Achievements screen."
+  },
+  "achYouthDebut": "Home Grown",
+  "@achYouthDebut": {
+    "description": "Achievements screen."
+  },
+  "achYouthDebutDesc": "Give a graduate of your youth teams a senior debut.",
+  "@achYouthDebutDesc": {
+    "description": "Achievements screen."
+  },
+  "achYouthEleven": "Academy Eleven",
+  "@achYouthEleven": {
+    "description": "Achievements screen."
+  },
+  "achYouthElevenDesc": "Give eleven graduates of your youth teams a senior cap.",
+  "@achYouthElevenDesc": {
+    "description": "Achievements screen."
+  },
+  "achYouthPillar": "Raised Here",
+  "@achYouthPillar": {
+    "description": "Achievements screen."
+  },
+  "achYouthPillarDesc": "Have a graduate of your youth teams reach 50 senior caps.",
+  "@achYouthPillarDesc": {
+    "description": "Achievements screen."
+  },
+  "achGoldenGeneration": "Golden Generation",
+  "@achGoldenGeneration": {
+    "description": "Achievements screen."
+  },
+  "achGoldenGenerationDesc": "Win the continental title with the U-17, the U-19 and the U-21.",
+  "@achGoldenGenerationDesc": {
+    "description": "Achievements screen."
+  },
+  "achGoldenBallDesc": "Have a player named best of a World or continental championship.",
+  "@achGoldenBallDesc": {
+    "description": "Achievements screen."
+  },
+  "achPlayerOfYearDesc": "Have a player named World Player of the Year.",
+  "@achPlayerOfYearDesc": {
+    "description": "Achievements screen."
+  },
+  "achCaps100": "Centurion",
+  "@achCaps100": {
+    "description": "Achievements screen."
+  },
+  "achCaps100Desc": "Have a player reach 100 caps.",
+  "@achCaps100Desc": {
+    "description": "Achievements screen."
+  },
+  "achYouthAtContinental": "At the {age} Championship",
+  "@achYouthAtContinental": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achYouthContinentalChampions": "{age} Continental Champions",
+  "@achYouthContinentalChampions": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achYouthAtWorlds": "At the {age} World Championship",
+  "@achYouthAtWorlds": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achYouthWorldChampions": "{age} World Champions",
+  "@achYouthWorldChampions": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achReachCompetition": "Qualify: {competition}.",
+  "@achReachCompetition": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "achWinCompetition": "Win: {competition}.",
+  "@achWinCompetition": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "achCatMilestones": "Milestones",
+  "@achCatMilestones": {
+    "description": "Achievements screen."
+  },
+  "achNearest": "Within reach",
+  "@achNearest": {
+    "description": "Achievements screen."
+  },
+  "achLatest": "Latest",
+  "@achLatest": {
+    "description": "Achievements screen."
+  },
+  "achCategories": "Categories",
+  "@achCategories": {
+    "description": "Achievements screen."
+  },
+  "achCanWin": "Yours to win now: {nation}",
+  "@achCanWin": {
+    "description": "Heading over the trophies the present nation can win; {nation} is its name.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "achOtherContinents": "Other continents",
+  "@achOtherContinents": {
+    "description": "Achievements screen."
+  },
+  "achRegionalCups": "Regional cups",
+  "@achRegionalCups": {
+    "description": "Achievements screen."
+  },
+  "achOtherTeam": "Other nations",
+  "@achOtherTeam": {
+    "description": "Under a trophy the present nation cannot win."
+  },
+  "achNotYet": "Not yet",
+  "@achNotYet": {
+    "description": "Under a trophy the present nation can win but has not."
+  },
+  "achToGo": "{count} to go",
+  "@achToGo": {
+    "description": "How much a counter lacks to its next milestone.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "achBonusNote": "Reach the end of a row and further steps open up: 5,000 wins, 10,000 matches and beyond. They do not count toward the total.",
+  "@achBonusNote": {
+    "description": "Achievements screen."
+  },
+  "achGraduates": "Graduates",
+  "@achGraduates": {
+    "description": "Achievements screen."
+  },
+  "achWholeCareer": "Across the career",
+  "@achWholeCareer": {
+    "description": "Achievements screen."
+  },
+  "achStepChampionship": "Championship",
+  "@achStepChampionship": {
+    "description": "Short label of a step: the youth side qualified for its continental championship."
+  },
+  "achStepTitle": "Title",
+  "@achStepTitle": {
+    "description": "Short label of a step: the youth side won its continental championship."
+  },
+  "achStepWorlds": "World finals",
+  "@achStepWorlds": {
+    "description": "Short label of a step: the youth side qualified for the world championship."
+  },
+  "achStepMedal": "Medal",
+  "@achStepMedal": {
+    "description": "Short label of a step: a medal at the Summer Games."
   }
 }

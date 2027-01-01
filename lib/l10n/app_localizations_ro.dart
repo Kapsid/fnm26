@@ -2942,22 +2942,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get achCatMatches => 'Meciuri';
 
   @override
-  String get achCatQualifications => 'Calificări';
-
-  @override
-  String get achCatTitles => 'Titluri';
-
-  @override
-  String get achCatMisc => 'Diverse';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Goluri';
-
-  @override
-  String get achCatStreaks => 'Serii';
 
   @override
   String get achTierBronze => 'Bronz';
@@ -3026,7 +3011,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get achStreakWin5Desc => 'Câștigați cinci meciuri la rând.';
 
   @override
-  String get achStreakWin10 => 'Pe val';
+  String get achStreakWin10 => 'Zece la rând';
 
   @override
   String get achStreakWin10Desc => 'Câștigați zece meciuri la rând.';
@@ -3044,7 +3029,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get achUnbeaten15Desc => 'Rămâneți neînvinși cincisprezece meciuri.';
 
   @override
-  String get achUnbeaten30 => 'De neatins';
+  String get achUnbeaten30 => 'Treizeci fără înfrângere';
 
   @override
   String get achUnbeaten30Desc => 'Rămâneți neînvinși treizeci de meciuri.';
@@ -3520,7 +3505,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'Un jucător din lot marchează 6+ goluri la turneul final al Campionatului Mondial.';
 
   @override
-  String get achSweep => 'Tripla perfectă';
+  String get achSweep => 'Dubla mondială';
 
   @override
   String get achSweepDesc =>
@@ -26448,4 +26433,218 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'la rând';
+
+  @override
+  String get achComebacks => 'Regii revenirilor';
+
+  @override
+  String get achComebacksDesc =>
+      'Câștigați zece meciuri după ce ați fost conduși.';
+
+  @override
+  String get achLateWinner => 'În ultima clipă';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Câștigați cu un gol în minutul 90 sau mai târziu.';
+
+  @override
+  String get achTenMen => 'În zece';
+
+  @override
+  String get achTenMenDesc =>
+      'Câștigați un meci cu un jucător de-al dumneavoastră eliminat.';
+
+  @override
+  String get achGiant => 'Ucigași de giganți';
+
+  @override
+  String get achGiantDesc =>
+      'Învingeți o echipă aflată cu cel puțin 50 de locuri mai sus.';
+
+  @override
+  String get achBeatFirst => 'Detronați';
+
+  @override
+  String get achBeatFirstDesc => 'Învingeți numărul unu mondial.';
+
+  @override
+  String get achWcKnockout => 'Afară din grupă';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Ajungeți în fazele eliminatorii ale Campionatului Mondial.';
+
+  @override
+  String get achWcQuarter => 'Printre primele opt';
+
+  @override
+  String get achWcQuarterDesc =>
+      'Ajungeți în sferturile Campionatului Mondial.';
+
+  @override
+  String get achWcMedal => 'Medalie mondială';
+
+  @override
+  String get achWcMedalDesc =>
+      'Terminați în primele trei la Campionatul Mondial.';
+
+  @override
+  String get achContMedal => 'Medalie continentală';
+
+  @override
+  String get achContMedalDesc =>
+      'Câștigați o medalie la campionatul continental.';
+
+  @override
+  String get achHost => 'Gazdă';
+
+  @override
+  String get achHostDesc => 'Găzduiți un campionat mondial sau continental.';
+
+  @override
+  String get achClimb25 => 'În ascensiune';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Urcați $count de locuri în clasamentul mondial cu o singură națională.';
+  }
+
+  @override
+  String get achClimb50 => 'Ascensiune fulgerătoare';
+
+  @override
+  String get achRankFirst => 'În vârful lumii';
+
+  @override
+  String get achRankFirstDesc => 'Conduceți clasamentul mondial.';
+
+  @override
+  String get achYouthDebut => 'Crescut acasă';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Debutați la prima reprezentativă un jucător format la echipele de tineret.';
+
+  @override
+  String get achYouthEleven => 'Unsprezece de acasă';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Folosiți la prima reprezentativă unsprezece jucători formați la echipele de tineret.';
+
+  @override
+  String get achYouthPillar => 'Format aici';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Un jucător format la echipele de tineret ajunge la 50 de selecții la seniori.';
+
+  @override
+  String get achGoldenGeneration => 'Generația de aur';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Câștigați titlul continental cu U-17, U-19 și U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Un jucător de-al dumneavoastră este cel mai bun la un campionat mondial sau continental.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Un jucător de-al dumneavoastră este jucătorul mondial al anului.';
+
+  @override
+  String get achCaps100 => 'Centenar';
+
+  @override
+  String get achCaps100Desc =>
+      'Un jucător de-al dumneavoastră ajunge la 100 de selecții.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'La campionatul $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Campioni continentali $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'La Campionatul Mondial $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Campioni mondiali $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Calificați-vă: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Câștigați: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Borne';
+
+  @override
+  String get achNearest => 'La îndemână';
+
+  @override
+  String get achLatest => 'Ultimele obținute';
+
+  @override
+  String get achCategories => 'Categorii';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Se pot câștiga acum: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Alte continente';
+
+  @override
+  String get achRegionalCups => 'Cupe regionale';
+
+  @override
+  String get achOtherTeam => 'Altă națională';
+
+  @override
+  String get achNotYet => 'Încă nu';
+
+  @override
+  String achToGo(String count) {
+    return 'mai sunt $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'La capătul unui rând se deschid alte trepte: 5.000 de victorii, 10.000 de meciuri și mai mult. Nu intră în total.';
+
+  @override
+  String get achGraduates => 'Jucători formați';
+
+  @override
+  String get achWholeCareer => 'În toată cariera';
+
+  @override
+  String get achStepChampionship => 'Turneu';
+
+  @override
+  String get achStepTitle => 'Titlu';
+
+  @override
+  String get achStepWorlds => 'Turneu mondial';
+
+  @override
+  String get achStepMedal => 'Medalie';
 }

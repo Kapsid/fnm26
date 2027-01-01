@@ -2817,22 +2817,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get achCatMatches => '경기';
 
   @override
-  String get achCatQualifications => '본선 진출';
-
-  @override
-  String get achCatTitles => '우승';
-
-  @override
-  String get achCatMisc => '기타';
-
-  @override
-  String get achCatMega => '메가';
-
-  @override
   String get achCatGoals => '골';
-
-  @override
-  String get achCatStreaks => '연속 기록';
 
   @override
   String get achTierBronze => '브론즈';
@@ -2895,7 +2880,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get achStreakWin5Desc => '5연승을 달성하세요.';
 
   @override
-  String get achStreakWin10 => '파죽지세';
+  String get achStreakWin10 => '10연승';
 
   @override
   String get achStreakWin10Desc => '10연승을 달성하세요.';
@@ -2913,7 +2898,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get achUnbeaten15Desc => '15경기 연속 무패를 기록하세요.';
 
   @override
-  String get achUnbeaten30 => '철옹성';
+  String get achUnbeaten30 => '30경기 무패';
 
   @override
   String get achUnbeaten30Desc => '30경기 연속 무패를 기록하세요.';
@@ -3332,7 +3317,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get achMarksmanDesc => '스쿼드 선수가 세계 선수권 본선에서 6골 이상 넣게 하세요.';
 
   @override
-  String get achSweep => '싹쓸이';
+  String get achSweep => '세계 더블';
 
   @override
   String get achSweepDesc => '한 커리어에서 세계 선수권과 대륙 선수권 우승을 모두 달성하세요.';
@@ -25178,4 +25163,203 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onlineOnTurn => '진행 중';
+
+  @override
+  String get achComebacks => '역전의 제왕';
+
+  @override
+  String get achComebacksDesc => '끌려가던 경기에서 10승을 거두세요.';
+
+  @override
+  String get achLateWinner => '극장골';
+
+  @override
+  String get achLateWinnerDesc => '90분 이후의 골로 승리하세요.';
+
+  @override
+  String get achTenMen => '열 명으로';
+
+  @override
+  String get achTenMenDesc => '우리 선수가 퇴장당한 경기에서 승리하세요.';
+
+  @override
+  String get achGiant => '거인 사냥꾼';
+
+  @override
+  String get achGiantDesc => '순위가 50계단 이상 높은 팀을 꺾으세요.';
+
+  @override
+  String get achBeatFirst => '왕좌를 무너뜨리다';
+
+  @override
+  String get achBeatFirstDesc => '세계 랭킹 1위를 꺾으세요.';
+
+  @override
+  String get achWcKnockout => '조별리그 통과';
+
+  @override
+  String get achWcKnockoutDesc => '세계 선수권 토너먼트에 진출하세요.';
+
+  @override
+  String get achWcQuarter => '8강';
+
+  @override
+  String get achWcQuarterDesc => '세계 선수권 8강에 진출하세요.';
+
+  @override
+  String get achWcMedal => '세계 메달';
+
+  @override
+  String get achWcMedalDesc => '세계 선수권에서 3위 안에 드세요.';
+
+  @override
+  String get achContMedal => '대륙 메달';
+
+  @override
+  String get achContMedalDesc => '대륙 선수권에서 메달을 따세요.';
+
+  @override
+  String get achHost => '개최국';
+
+  @override
+  String get achHostDesc => '세계 선수권이나 대륙 선수권을 개최하세요.';
+
+  @override
+  String get achClimb25 => '상승세';
+
+  @override
+  String achClimbDesc(int count) {
+    return '한 나라로 세계 랭킹을 $count계단 올리세요.';
+  }
+
+  @override
+  String get achClimb50 => '수직 상승';
+
+  @override
+  String get achRankFirst => '세계 정상';
+
+  @override
+  String get achRankFirstDesc => '세계 랭킹 1위에 오르세요.';
+
+  @override
+  String get achYouthDebut => '우리가 키운 선수';
+
+  @override
+  String get achYouthDebutDesc => '청소년 대표 출신 선수를 성인 대표팀에 데뷔시키세요.';
+
+  @override
+  String get achYouthEleven => '청소년 출신 11인';
+
+  @override
+  String get achYouthElevenDesc => '청소년 대표 출신 11명을 성인 대표팀에서 뛰게 하세요.';
+
+  @override
+  String get achYouthPillar => '여기서 자랐다';
+
+  @override
+  String get achYouthPillarDesc => '청소년 대표 출신 선수가 성인 대표팀에서 50경기를 뛰게 하세요.';
+
+  @override
+  String get achGoldenGeneration => '황금 세대';
+
+  @override
+  String get achGoldenGenerationDesc => 'U-17, U-19, U-21로 대륙 타이틀을 차지하세요.';
+
+  @override
+  String get achGoldenBallDesc => '우리 선수가 세계 선수권이나 대륙 선수권 최우수 선수로 뽑히게 하세요.';
+
+  @override
+  String get achPlayerOfYearDesc => '우리 선수가 올해의 세계 선수로 뽑히게 하세요.';
+
+  @override
+  String get achCaps100 => '센추리 클럽';
+
+  @override
+  String get achCaps100Desc => '우리 선수가 A매치 100경기를 뛰게 하세요.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age 선수권 출전';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age 대륙 챔피언';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age 세계 선수권 출전';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age 세계 챔피언';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return '출전권 획득: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return '우승: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => '이정표';
+
+  @override
+  String get achNearest => '거의 다 왔어요';
+
+  @override
+  String get achLatest => '최근';
+
+  @override
+  String get achCategories => '분류';
+
+  @override
+  String achCanWin(String nation) {
+    return '지금 차지할 수 있음: $nation';
+  }
+
+  @override
+  String get achOtherContinents => '다른 대륙';
+
+  @override
+  String get achRegionalCups => '지역 컵';
+
+  @override
+  String get achOtherTeam => '다른 나라';
+
+  @override
+  String get achNotYet => '아직';
+
+  @override
+  String achToGo(String count) {
+    return '$count 남음';
+  }
+
+  @override
+  String get achBonusNote =>
+      '줄 끝까지 가면 5,000승, 10,000경기 등 다음 단계가 열립니다. 전체 개수에는 포함되지 않습니다.';
+
+  @override
+  String get achGraduates => '청소년 출신';
+
+  @override
+  String get achWholeCareer => '커리어 전체';
+
+  @override
+  String get achStepChampionship => '선수권';
+
+  @override
+  String get achStepTitle => '우승';
+
+  @override
+  String get achStepWorlds => '세계 무대';
+
+  @override
+  String get achStepMedal => '메달';
 }

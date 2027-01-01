@@ -37,7 +37,7 @@ String _firstTitle(AchievementCategory c) => achievementText(
 
 void main() {
   for (final size in kTabletSizes) {
-    testWidgets('achievements: the categories beside the first one, $size', (
+    testWidgets('achievements: the categories beside the overview, $size', (
       tester,
     ) async {
       await _open(tester, Routes.achievements, size);
@@ -45,19 +45,12 @@ void main() {
       expect(find.byKey(AchievementsScreen.tabletLayoutKey), findsOneWidget);
       expect(find.byType(PhoneWidthFrame), findsNothing);
       expect(find.byType(AppBar), findsNothing);
-      // The layout opens on the first category, in the enum's order, that
-      // has any achievement.
-      final first = AchievementCategory.values.firstWhere(
-        (c) => AchievementCatalog.all.any((a) => a.category == c),
-      );
       final list = tester.getRect(
-        find.byKey(ValueKey('achievements.category.${first.name}')),
+        find.byKey(const ValueKey('achievements.category.all')),
       );
-      final open = tester.getRect(
-        _panel(achievementCategoryLabel(enL, first)),
-      );
+      final open = tester.getRect(_panel(enL.tourSharedOverview));
       expect(open.left, greaterThan(list.right));
-      expect(find.text(_firstTitle(first)), findsOneWidget);
+      expect(find.text(enL.achCategories), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     });
 
@@ -76,7 +69,7 @@ void main() {
 
   testWidgets('a category opens beside the list', (tester) async {
     await _open(tester, Routes.achievements, kTabletSize);
-    const picked = AchievementCategory.titles;
+    const picked = AchievementCategory.tournaments;
     expect(find.text(_firstTitle(picked)), findsNothing);
     await tester.tap(
       find.byKey(ValueKey('achievements.category.${picked.name}')),

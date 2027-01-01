@@ -2960,22 +2960,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get achCatMatches => 'Ottelut';
 
   @override
-  String get achCatQualifications => 'Karsinnat';
-
-  @override
-  String get achCatTitles => 'Tittelit';
-
-  @override
-  String get achCatMisc => 'Muut';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Maalit';
-
-  @override
-  String get achCatStreaks => 'Putket';
 
   @override
   String get achTierBronze => 'Pronssi';
@@ -3038,7 +3023,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get achStreakWin5Desc => 'Voita viisi ottelua peräkkäin.';
 
   @override
-  String get achStreakWin10 => 'Vauhdissa';
+  String get achStreakWin10 => 'Kymmenen putkeen';
 
   @override
   String get achStreakWin10Desc => 'Voita kymmenen ottelua peräkkäin.';
@@ -3056,7 +3041,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get achUnbeaten15Desc => 'Pelaa viisitoista ottelua ilman tappiota.';
 
   @override
-  String get achUnbeaten30 => 'Koskematon';
+  String get achUnbeaten30 => 'Kolmekymmentä tappiotta';
 
   @override
   String get achUnbeaten30Desc => 'Pelaa kolmekymmentä ottelua ilman tappiota.';
@@ -3483,7 +3468,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Anna joukkueesi pelaajan tehdä 6 tai enemmän MM-lopputurnauksen maalia.';
 
   @override
-  String get achSweep => 'Puhdas pyyhkäisy';
+  String get achSweep => 'Maailman tuplamestaruus';
 
   @override
   String get achSweepDesc => 'Voita MM-kisat ja mannertitteli yhdellä uralla.';
@@ -26068,4 +26053,211 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'vuorossa';
+
+  @override
+  String get achComebacks => 'Nousujen kuninkaat';
+
+  @override
+  String get achComebacksDesc => 'Voita kymmenen ottelua tappioasemasta.';
+
+  @override
+  String get achLateWinner => 'Viime hetkellä';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Voita 90. minuutilla tai myöhemmin tehdyllä maalilla.';
+
+  @override
+  String get achTenMen => 'Kymmenellä';
+
+  @override
+  String get achTenMenDesc => 'Voita ottelu, jossa pelaajasi ajettiin ulos.';
+
+  @override
+  String get achGiant => 'Jättiläisen kaataja';
+
+  @override
+  String get achGiantDesc =>
+      'Voita joukkue, joka on vähintään 50 sijaa sinua ylempänä.';
+
+  @override
+  String get achBeatFirst => 'Valtaistuimelta';
+
+  @override
+  String get achBeatFirstDesc => 'Voita maailmanlistan ykkönen.';
+
+  @override
+  String get achWcKnockout => 'Ulos lohkosta';
+
+  @override
+  String get achWcKnockoutDesc => 'Selviä MM-kisojen pudotuspeleihin.';
+
+  @override
+  String get achWcQuarter => 'Kahdeksan parhaan joukossa';
+
+  @override
+  String get achWcQuarterDesc => 'Selviä MM-kisojen puolivälieriin.';
+
+  @override
+  String get achWcMedal => 'MM-mitali';
+
+  @override
+  String get achWcMedalDesc => 'Sijoitu MM-kisoissa kolmen parhaan joukkoon.';
+
+  @override
+  String get achContMedal => 'Mannermitali';
+
+  @override
+  String get achContMedalDesc => 'Voita mitali mannerkisoissa.';
+
+  @override
+  String get achHost => 'Isäntämaa';
+
+  @override
+  String get achHostDesc => 'Isännöi MM-kisoja tai mannerkisoja.';
+
+  @override
+  String get achClimb25 => 'Nousussa';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Nouse maailmanlistalla $count sijaa yhdellä maalla.';
+  }
+
+  @override
+  String get achClimb50 => 'Huima nousu';
+
+  @override
+  String get achRankFirst => 'Maailman huipulla';
+
+  @override
+  String get achRankFirstDesc => 'Johda maailmanlistaa.';
+
+  @override
+  String get achYouthDebut => 'Oma kasvatti';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Anna nuorisojoukkueidesi kasvatille debyytti A-maajoukkueessa.';
+
+  @override
+  String get achYouthEleven => 'Kasvattien avaus';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Peluuta A-maajoukkueessa yhtätoista nuorisojoukkueidesi kasvattia.';
+
+  @override
+  String get achYouthPillar => 'Täällä kasvanut';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Nuorisojoukkueidesi kasvatti pelaa 50 A-maaottelua.';
+
+  @override
+  String get achGoldenGeneration => 'Kultainen sukupolvi';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Voita mannermestaruus U-17-, U-19- ja U-21-joukkueilla.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Pelaajasi valitaan MM-kisojen tai mannerkisojen parhaaksi.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Pelaajasi valitaan vuoden maailmanpelaajaksi.';
+
+  @override
+  String get achCaps100 => 'Satanen';
+
+  @override
+  String get achCaps100Desc => 'Pelaajasi pelaa 100 maaottelua.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age-kisoissa';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age-mannermestarit';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age-MM-kisoissa';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age-maailmanmestarit';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Selviä kisoihin: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Voita: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Virstanpylväät';
+
+  @override
+  String get achNearest => 'Käden ulottuvilla';
+
+  @override
+  String get achLatest => 'Viimeisimmät';
+
+  @override
+  String get achCategories => 'Luokat';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Voitettavissa nyt: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Muut maanosat';
+
+  @override
+  String get achRegionalCups => 'Alueelliset turnaukset';
+
+  @override
+  String get achOtherTeam => 'Toinen maa';
+
+  @override
+  String get achNotYet => 'Ei vielä';
+
+  @override
+  String achToGo(String count) {
+    return '$count jäljellä';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Rivin lopussa avautuu lisää askelia: 5 000 voittoa, 10 000 ottelua ja enemmän. Niitä ei lasketa kokonaismäärään.';
+
+  @override
+  String get achGraduates => 'Omat kasvatit';
+
+  @override
+  String get achWholeCareer => 'Koko ura';
+
+  @override
+  String get achStepChampionship => 'Kisat';
+
+  @override
+  String get achStepTitle => 'Mestaruus';
+
+  @override
+  String get achStepWorlds => 'MM-paikka';
+
+  @override
+  String get achStepMedal => 'Mitali';
 }

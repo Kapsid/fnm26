@@ -2895,22 +2895,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get achCatMatches => 'Số trận';
 
   @override
-  String get achCatQualifications => 'Vượt qua vòng loại';
-
-  @override
-  String get achCatTitles => 'Danh hiệu';
-
-  @override
-  String get achCatMisc => 'Khác';
-
-  @override
-  String get achCatMega => 'Siêu cấp';
-
-  @override
   String get achCatGoals => 'Bàn thắng';
-
-  @override
-  String get achCatStreaks => 'Chuỗi trận';
 
   @override
   String get achTierBronze => 'Đồng';
@@ -2973,7 +2958,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get achStreakWin5Desc => 'Thắng năm trận liên tiếp.';
 
   @override
-  String get achStreakWin10 => 'Đang thăng hoa';
+  String get achStreakWin10 => 'Mười trận liền';
 
   @override
   String get achStreakWin10Desc => 'Thắng mười trận liên tiếp.';
@@ -2991,7 +2976,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get achUnbeaten15Desc => 'Bất bại mười lăm trận liên tiếp.';
 
   @override
-  String get achUnbeaten30 => 'Bất khả xâm phạm';
+  String get achUnbeaten30 => 'Ba mươi trận bất bại';
 
   @override
   String get achUnbeaten30Desc => 'Bất bại ba mươi trận liên tiếp.';
@@ -3424,7 +3409,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Có một cầu thủ trong đội hình ghi từ 6 bàn trở lên ở vòng chung kết Giải vô địch thế giới.';
 
   @override
-  String get achSweep => 'Quét sạch mọi danh hiệu';
+  String get achSweep => 'Cú đúp thế giới';
 
   @override
   String get achSweepDesc =>
@@ -25827,4 +25812,211 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'đang tới lượt';
+
+  @override
+  String get achComebacks => 'Vua ngược dòng';
+
+  @override
+  String get achComebacksDesc => 'Thắng mười trận sau khi bị dẫn.';
+
+  @override
+  String get achLateWinner => 'Phút chót';
+
+  @override
+  String get achLateWinnerDesc => 'Thắng nhờ bàn ở phút 90 hoặc muộn hơn.';
+
+  @override
+  String get achTenMen => 'Mười người';
+
+  @override
+  String get achTenMenDesc => 'Thắng một trận mà cầu thủ của bạn bị đuổi.';
+
+  @override
+  String get achGiant => 'Kẻ hạ gục người khổng lồ';
+
+  @override
+  String get achGiantDesc => 'Thắng đội xếp trên bạn ít nhất 50 bậc.';
+
+  @override
+  String get achBeatFirst => 'Truất ngôi';
+
+  @override
+  String get achBeatFirstDesc => 'Thắng đội số một thế giới.';
+
+  @override
+  String get achWcKnockout => 'Vượt vòng bảng';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Vào vòng loại trực tiếp Giải vô địch thế giới.';
+
+  @override
+  String get achWcQuarter => 'Tám đội mạnh nhất';
+
+  @override
+  String get achWcQuarterDesc => 'Vào tứ kết Giải vô địch thế giới.';
+
+  @override
+  String get achWcMedal => 'Huy chương thế giới';
+
+  @override
+  String get achWcMedalDesc => 'Vào top ba Giải vô địch thế giới.';
+
+  @override
+  String get achContMedal => 'Huy chương châu lục';
+
+  @override
+  String get achContMedalDesc =>
+      'Giành huy chương tại giải vô địch châu lục của bạn.';
+
+  @override
+  String get achHost => 'Chủ nhà';
+
+  @override
+  String get achHostDesc => 'Đăng cai giải vô địch thế giới hoặc châu lục.';
+
+  @override
+  String get achClimb25 => 'Đi lên';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Tăng $count bậc trên bảng xếp hạng thế giới với một đội tuyển.';
+  }
+
+  @override
+  String get achClimb50 => 'Thăng tiến thần tốc';
+
+  @override
+  String get achRankFirst => 'Đỉnh thế giới';
+
+  @override
+  String get achRankFirstDesc => 'Dẫn đầu bảng xếp hạng thế giới.';
+
+  @override
+  String get achYouthDebut => 'Cây nhà lá vườn';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Cho một cầu thủ trưởng thành từ đội trẻ của bạn ra mắt đội tuyển.';
+
+  @override
+  String get achYouthEleven => 'Mười một gương mặt trẻ';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Cho mười một cầu thủ trưởng thành từ đội trẻ của bạn đá cho đội tuyển.';
+
+  @override
+  String get achYouthPillar => 'Lớn lên từ đây';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Một cầu thủ trưởng thành từ đội trẻ của bạn đạt 50 trận cho đội tuyển.';
+
+  @override
+  String get achGoldenGeneration => 'Thế hệ vàng';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Vô địch châu lục với U-17, U-19 và U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Cầu thủ của bạn được bầu hay nhất giải vô địch thế giới hoặc châu lục.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Cầu thủ của bạn được bầu là cầu thủ thế giới của năm.';
+
+  @override
+  String get achCaps100 => 'Trăm trận';
+
+  @override
+  String get achCaps100Desc => 'Cầu thủ của bạn đạt 100 trận cho đội tuyển.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Dự giải $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Vô địch châu lục $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Dự giải thế giới $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Vô địch thế giới $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Giành vé: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Vô địch: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Cột mốc';
+
+  @override
+  String get achNearest => 'Sắp đạt được';
+
+  @override
+  String get achLatest => 'Mới nhất';
+
+  @override
+  String get achCategories => 'Hạng mục';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Có thể giành ngay: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Châu lục khác';
+
+  @override
+  String get achRegionalCups => 'Cúp khu vực';
+
+  @override
+  String get achOtherTeam => 'Đội khác';
+
+  @override
+  String get achNotYet => 'Chưa có';
+
+  @override
+  String achToGo(String count) {
+    return 'còn $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Đi hết một hàng sẽ mở thêm các mốc: 5.000 trận thắng, 10.000 trận đấu và hơn nữa. Chúng không tính vào tổng số.';
+
+  @override
+  String get achGraduates => 'Cầu thủ trưởng thành';
+
+  @override
+  String get achWholeCareer => 'Cả sự nghiệp';
+
+  @override
+  String get achStepChampionship => 'Giải đấu';
+
+  @override
+  String get achStepTitle => 'Vô địch';
+
+  @override
+  String get achStepWorlds => 'Giải thế giới';
+
+  @override
+  String get achStepMedal => 'Huy chương';
 }

@@ -2938,22 +2938,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get achCatMatches => 'Matcher';
 
   @override
-  String get achCatQualifications => 'Kvalificeringar';
-
-  @override
-  String get achCatTitles => 'Titlar';
-
-  @override
-  String get achCatMisc => 'Övrigt';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Mål';
-
-  @override
-  String get achCatStreaks => 'Sviter';
 
   @override
   String get achTierBronze => 'Brons';
@@ -3016,7 +3001,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get achStreakWin5Desc => 'Vinn fem matcher i rad.';
 
   @override
-  String get achStreakWin10 => 'Rullar på';
+  String get achStreakWin10 => 'Tio i rad';
 
   @override
   String get achStreakWin10Desc => 'Vinn tio matcher i rad.';
@@ -3034,7 +3019,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get achUnbeaten15Desc => 'Spela femton matcher utan förlust.';
 
   @override
-  String get achUnbeaten30 => 'Oberörbara';
+  String get achUnbeaten30 => 'Trettio obesegrade';
 
   @override
   String get achUnbeaten30Desc => 'Spela trettio matcher utan förlust.';
@@ -3464,7 +3449,7 @@ class AppLocalizationsSv extends AppLocalizations {
       'Låt en spelare i truppen göra 6+ mål i VM-slutspelet.';
 
   @override
-  String get achSweep => 'Svep';
+  String get achSweep => 'Världsdubbel';
 
   @override
   String get achSweepDesc =>
@@ -25978,4 +25963,214 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'på tur';
+
+  @override
+  String get achComebacks => 'Comebackkungar';
+
+  @override
+  String get achComebacksDesc => 'Vinn tio matcher efter underläge.';
+
+  @override
+  String get achLateWinner => 'I sista sekunden';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Vinn på ett mål i 90:e minuten eller senare.';
+
+  @override
+  String get achTenMen => 'Tio man';
+
+  @override
+  String get achTenMenDesc =>
+      'Vinn en match där en av dina spelare blev utvisad.';
+
+  @override
+  String get achGiant => 'Jättedödare';
+
+  @override
+  String get achGiantDesc =>
+      'Slå ett lag som rankas minst 50 platser över ditt.';
+
+  @override
+  String get achBeatFirst => 'Störtad från tronen';
+
+  @override
+  String get achBeatFirstDesc => 'Slå världsettan.';
+
+  @override
+  String get achWcKnockout => 'Ur gruppen';
+
+  @override
+  String get achWcKnockoutDesc => 'Nå utslagsrundorna i Världsmästerskapet.';
+
+  @override
+  String get achWcQuarter => 'Sista åtta';
+
+  @override
+  String get achWcQuarterDesc => 'Nå kvartsfinalen i Världsmästerskapet.';
+
+  @override
+  String get achWcMedal => 'VM-medalj';
+
+  @override
+  String get achWcMedalDesc => 'Sluta bland de tre bästa i Världsmästerskapet.';
+
+  @override
+  String get achContMedal => 'Kontinental medalj';
+
+  @override
+  String get achContMedalDesc =>
+      'Vinn en medalj i ditt kontinentala mästerskap.';
+
+  @override
+  String get achHost => 'Värdland';
+
+  @override
+  String get achHostDesc =>
+      'Arrangera ett världsmästerskap eller kontinentalt mästerskap.';
+
+  @override
+  String get achClimb25 => 'På väg upp';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Klättra $count platser på världsrankingen med ett land.';
+  }
+
+  @override
+  String get achClimb50 => 'Raketkarriär';
+
+  @override
+  String get achRankFirst => 'På toppen av världen';
+
+  @override
+  String get achRankFirstDesc => 'Led världsrankingen.';
+
+  @override
+  String get achYouthDebut => 'Egen talang';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Ge en spelare från dina ungdomslag debut i A-landslaget.';
+
+  @override
+  String get achYouthEleven => 'Ungdomens elva';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Använd elva spelare från dina ungdomslag i A-landslaget.';
+
+  @override
+  String get achYouthPillar => 'Uppvuxen här';
+
+  @override
+  String get achYouthPillarDesc =>
+      'En spelare från dina ungdomslag når 50 A-landskamper.';
+
+  @override
+  String get achGoldenGeneration => 'Gyllene generation';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Vinn den kontinentala titeln med U-17, U-19 och U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Din spelare utses till bäst i ett världsmästerskap eller kontinentalt mästerskap.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Din spelare utses till årets världsspelare.';
+
+  @override
+  String get achCaps100 => 'Hundra landskamper';
+
+  @override
+  String get achCaps100Desc => 'Din spelare når 100 landskamper.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'I $age-mästerskapet';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Kontinentala mästare $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'I VM för $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Världsmästare $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Kvalificera dig: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Vinn: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Milstolpar';
+
+  @override
+  String get achNearest => 'Inom räckhåll';
+
+  @override
+  String get achLatest => 'Senaste';
+
+  @override
+  String get achCategories => 'Kategorier';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Kan vinnas nu: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Andra kontinenter';
+
+  @override
+  String get achRegionalCups => 'Regionala cuper';
+
+  @override
+  String get achOtherTeam => 'Annat land';
+
+  @override
+  String get achNotYet => 'Inte än';
+
+  @override
+  String achToGo(String count) {
+    return '$count kvar';
+  }
+
+  @override
+  String get achBonusNote =>
+      'I slutet av en rad öppnas fler steg: 5 000 segrar, 10 000 matcher och mer. De räknas inte i totalen.';
+
+  @override
+  String get achGraduates => 'Egna talanger';
+
+  @override
+  String get achWholeCareer => 'Hela karriären';
+
+  @override
+  String get achStepChampionship => 'Mästerskap';
+
+  @override
+  String get achStepTitle => 'Titel';
+
+  @override
+  String get achStepWorlds => 'VM-plats';
+
+  @override
+  String get achStepMedal => 'Medalj';
 }
