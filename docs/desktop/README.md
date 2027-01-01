@@ -45,6 +45,26 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
   dostat svou scénu (hlídá to `switch`).
 
 
+- **Obrazovky desktopu**: každá stránka má vlastní rozvržení
+  v `*_desktop_layout.dart` (část souboru své obrazovky), vybírá ho
+  `AppLook.desktop`. Platí pro ně:
+  - Stránka je kreslená pro okno 1440 × 900 a v jiném se zvětší nebo zmenší
+    celá (`desktop_scale.dart`), takže text roste s oknem. Základ písma je
+    15 až 16 bodů, styly jsou `DesktopText` a na stříbře `SilverText`.
+  - Detail nikdy nečeká prázdný: ukazuje první řádek, při najetí myší ten pod
+    kurzorem a kliknutí ho připne (`HoverPick`, `HoverRow`).
+  - Díly jsou v `lib/shared/desktop/`: `desktop_kit.dart` (stříbrná karta,
+    řádky, ukazatele, výhra/remíza/prohra v odstínech oceli),
+    `steel_fader.dart` (vodorovné táhlo rozpočtu), `world_map.dart` (mapa
+    světa), `desktop_trend.dart` (graf), `tile_gallery.dart` (úspěchy
+    a výzvy), `setting_row.dart` (řádek nastavení).
+  - Stránky mimo uloženou hru (hlavní nabídka, kampaně, klasické poháry,
+    nastavení, editor) mají stříbrnou lištu `DesktopFrame`; `TabletPage` ji na
+    desktopu dává sama a tlačítka do ní bere z `desktopActions`.
+  - Editor hráčů je tabulka, do které se píše přímo: Enter a Tab uloží a jdou
+    dál, Esc vrátí, co v buňce bylo.
+  - `desktop_screens_test.dart` otevře všechny stránky ve třech oknech a třech
+    jazycích a hlídá, že nic nepřeteče. Nová stránka patří do jeho seznamu.
 - **Taktika** (`lib/features/tactics/tactics_desktop_layout.dart`,
   `desktop_tactics_pitch.dart`): vodorovné hřiště přes celé okno, útočí se
   doprava. Pressing, obranná linie a šířka se táhnou přímo na okrajích hřiště,

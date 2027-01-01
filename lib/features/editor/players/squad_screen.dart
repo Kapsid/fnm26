@@ -29,6 +29,7 @@ import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_frame.dart';
 import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/setting_row.dart';
 import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';

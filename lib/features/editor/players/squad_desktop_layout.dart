@@ -162,7 +162,7 @@ class _SquadDesktopLayout extends StatelessWidget {
             ),
             const SizedBox(width: kDesktopGap),
             SizedBox(
-              width: 400,
+              width: (MediaQuery.sizeOf(context).width * 0.28).clamp(320, 400),
               child: shown == null
                   ? SingleChildScrollView(
                       child: Column(
@@ -246,7 +246,7 @@ class _Keys<T> extends StatelessWidget {
         SteelButton(
           key: keyOf(v),
           label: labelOf(v).trim(),
-          finish: v == selected ? SteelFinish.plate : SteelFinish.key,
+          finish: choiceFinish(selected: v == selected),
           onPressed: () => onSelect(v),
         ),
     ],

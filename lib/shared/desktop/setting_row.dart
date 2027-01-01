@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/desktop/steel.dart';
@@ -63,6 +64,11 @@ class SettingRow extends StatelessWidget {
   );
 }
 
+/// The metal of one key among several: the one in force stands out from the
+/// page, bright in the dark look and dark in the light one.
+SteelFinish choiceFinish({required bool selected}) =>
+    selected != AppLook.light ? SteelFinish.plate : SteelFinish.key;
+
 /// The choices of a setting as keys of steel, the one in force bright.
 class SettingChoices<T> extends StatelessWidget {
   const SettingChoices({
@@ -91,7 +97,7 @@ class SettingChoices<T> extends StatelessWidget {
           child: SteelButton(
             key: keyOf?.call(v),
             label: labelOf(v),
-            finish: v == selected ? SteelFinish.plate : SteelFinish.key,
+            finish: choiceFinish(selected: v == selected),
             onPressed: () => onSelect(v),
           ),
         ),
@@ -135,12 +141,12 @@ class SettingSwitch extends StatelessWidget {
                   children: [
                     SteelButton(
                       label: l.studioTicketOff,
-                      finish: value ? SteelFinish.key : SteelFinish.plate,
+                      finish: choiceFinish(selected: !value),
                       onPressed: () {},
                     ),
                     SteelButton(
                       label: l.studioTicketOn,
-                      finish: value ? SteelFinish.plate : SteelFinish.key,
+                      finish: choiceFinish(selected: value),
                       onPressed: () {},
                     ),
                   ],
