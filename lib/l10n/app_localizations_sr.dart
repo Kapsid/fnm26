@@ -13107,6 +13107,11 @@ class AppLocalizationsSr extends AppLocalizations {
       'Додати у твоју базу података. Угошћују неке домаће утакмице; завршни турнири, кандидатуре за домаћинство и приходи од стадиона долазе из националног скупа изнад.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Непотврђени буџет већ користи $amount. Смањи га да ослободиш новац за радове.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Градња и одржавање поскупљују $step% сваког циклуса, највише $cap% изнад цена из првог циклуса.';
   }

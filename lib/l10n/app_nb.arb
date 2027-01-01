@@ -3198,6 +3198,7 @@
   "stadiumsBuildTitle": "Bygg et nytt stadion",
   "stadiumsOtherGrounds": "Andre stadioner",
   "stadiumsOtherGroundsBody": "Lagt til i databasen din. De arrangerer noen hjemmekamper; sluttspill, vertsbud og stadioninntekter kommer fra det nasjonale settet ovenfor.",
+  "stadiumsBudgetSetAside": "Det ubekreftede budsjettet ditt bruker allerede {amount}. Senk det for å frigjøre penger til bygging.",
   "stadiumsCostRise": "Bygging og vedlikehold blir {step} % dyrere hver syklus, men høyst {cap} % over prisene i første syklus.",
   "stadiumsBuildBody": "Ganske dyrt: et nytt stadion i byen du velger, åpent fra starten av neste syklus.",
   "stadiumsBuildCity": "By",

@@ -12901,6 +12901,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dodane w twojej bazie danych. Goszczą część meczów u siebie; turnieje finałowe, kandydatury do organizacji i przychody ze stadionów pochodzą z zestawu krajowego powyżej.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Twój niezatwierdzony budżet wykorzystuje już $amount. Zmniejsz go, by zwolnić pieniądze na budowę.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Koszty budowy i utrzymania rosną o $step% w każdym cyklu, maksymalnie do $cap% powyżej cen z pierwszego cyklu.';
   }

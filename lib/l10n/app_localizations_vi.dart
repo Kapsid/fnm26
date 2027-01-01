@@ -12641,6 +12641,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Được thêm trong cơ sở dữ liệu của bạn. Các sân này tổ chức một số trận sân nhà; vòng chung kết, hồ sơ đăng cai và doanh thu sân lấy từ bộ sân quốc gia ở trên.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Ngân sách chưa xác nhận của bạn đã dùng $amount. Hãy giảm bớt để có tiền cho việc xây dựng.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Chi phí xây dựng và bảo trì tăng $step% mỗi chu kỳ, tối đa cao hơn $cap% so với giá ở chu kỳ đầu tiên.';
   }

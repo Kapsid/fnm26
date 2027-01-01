@@ -12326,6 +12326,11 @@ class AppLocalizationsZh extends AppLocalizations {
       '在你的数据库中添加。它们承办部分主场比赛；决赛、申办和球场收入以上方的国家球场为准。';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '尚未确认的预算已占用$amount。减少分配即可腾出工程资金。';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return '建设费和维护费每个周期上涨$step%，最多比首个周期的价格高$cap%。';
   }

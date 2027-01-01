@@ -12676,6 +12676,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Ditambahkan di basis data Anda. Stadion ini menggelar sebagian laga kandang; turnamen akhir, pencalonan tuan rumah, dan pendapatan stadion berasal dari kumpulan nasional di atas.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Anggaran yang belum dikonfirmasi sudah memakai $amount. Kurangi untuk menyediakan dana pembangunan.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Biaya pembangunan dan perawatan naik $step% setiap siklus, maksimal $cap% di atas harga siklus pertama.';
   }

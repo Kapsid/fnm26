@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/layout/form_factor.dart';
@@ -20,8 +23,9 @@ import '../helpers/seeded_save.dart';
 /// selecting budgets)". At the cycle start, on the budget step, the grounds
 /// are opened from the budget screen's row, a marker tapped and the upgrade
 /// ordered out of the money the budget would split; back on the budget
-/// screen that money is less by the price, charged once, and an allocation
-/// made before the work can no longer be confirmed past it.
+/// screen that money is less by the price, charged once. An allocation made
+/// before the work comes off what the grounds have to spend, confirmed or not
+/// (a player spent the same money twice).
 void main() {
   Future<int> free(SeededSave save) async => (await save.container.read(
     federationFundsProvider(save.careerId).future,
@@ -143,8 +147,8 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     });
 
-    testWidgets('an allocation made before the work cannot be confirmed past '
-        'the money left ($formFactor)', (tester) async {
+    testWidgets('money already split between the departments is not there for '
+        'a work ($formFactor)', (tester) async {
       final save = await seedSave(
         tester,
         formFactor: formFactor,
@@ -157,6 +161,7 @@ void main() {
         size: size,
       );
       final bank = (await tester.runAsync(() => balance(save)))!;
+      final before = (await tester.runAsync(() => free(save)))!;
       // Every euro split first.
       final sliders = find.descendant(
         of: find.byType(BudgetSetupScreen),
@@ -167,28 +172,54 @@ void main() {
         s.onChanged!(s.max);
         await tester.pump();
       }
+      final split = investmentTotal(
+        save.container.read(budgetDraftProvider(save.careerId))!.alloc,
+      );
       final confirm = find.widgetWithText(
         PrimaryButton,
         enL.federationConfirmBudget,
       );
       expect(tester.widget<PrimaryButton>(confirm).onPressed, isNotNull);
 
-      final cost = await upgradeFromTheMap(tester, save);
-      await back(tester, save);
-      // Over by what the works took: the confirm is off until some is taken
-      // back, and the balance is charged for the works only.
-      expect(tester.widget<PrimaryButton>(confirm).onPressed, isNull);
+      final entry = find.byKey(NationalStadiumsEntry.entryKey);
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await settle(tester);
+      // The grounds show what is left, and say where the rest went.
       expect(
-        find.textContaining(enL.federationOverBudget('').trim()),
+        find.text(enL.hostBidFreeFunds(formatEuros(before - split))),
         findsOneWidget,
       );
-      expect(await tester.runAsync(() => balance(save)), bank - cost);
-      final set = await tester.runAsync(
-        () => save.container
-            .read(competitionRepositoryProvider)
-            .hasWatchedDraw(save.careerId, 0, budgetSetupKind),
+      expect(
+        find.text(enL.stadiumsBudgetSetAside(formatEuros(split))),
+        findsOneWidget,
       );
-      expect(set, isFalse);
+      final view = save.container
+          .read(nationalStadiumsViewProvider(save.careerId))
+          .requireValue!;
+      bool? done;
+      unawaited(
+        save.container
+            .read(nationalStadiumServiceProvider)
+            .upgrade(save.careerId, view.stadiums.last.ref)
+            .then((ok) => done = ok),
+      );
+      await settle(tester);
+      expect(view.freeFunds, before - split);
+      expect(view.buildBlock, StadiumBlock.funds);
+      expect(view.upgradeBlock(view.stadiums.last), StadiumBlock.funds);
+      expect(done, isFalse);
+      expect(await tester.runAsync(() => balance(save)), bank);
+
+      // The split stands as it was and may still be confirmed.
+      await back(tester, save);
+      expect(tester.widget<PrimaryButton>(confirm).onPressed, isNotNull);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });

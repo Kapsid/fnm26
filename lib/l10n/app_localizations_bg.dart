@@ -12850,6 +12850,11 @@ class AppLocalizationsBg extends AppLocalizations {
       'Добавени във вашата база данни. Приемат някои домакински мачове; финалите, кандидатурите за домакинство и приходите от стадиони идват от националния набор по-горе.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Непотвърденият ти бюджет вече заделя $amount. Намали го, за да освободиш пари за строежи.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Разходите за строеж и поддръжка растат с $step% всеки цикъл, но най-много с $cap% над цените от първия цикъл.';
   }

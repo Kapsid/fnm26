@@ -12764,6 +12764,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Tillagda i din databas. De tar emot vissa hemmamatcher; slutspel, värdansökningar och arenaintäkter kommer från den nationella uppsättningen ovan.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Din obekräftade budget använder redan $amount. Sänk den för att frigöra pengar till bygget.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Bygge och underhåll blir $step% dyrare varje cykel, dock högst $cap% över priserna i första cykeln.';
   }

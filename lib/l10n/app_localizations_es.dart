@@ -12846,6 +12846,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Añadidos en tu base de datos. Acogen algunos partidos como local; las fases finales, las candidaturas y los ingresos de estadios salen del conjunto nacional de arriba.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Tu presupuesto sin confirmar ya usa $amount. Redúcelo para liberar dinero para obras.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'La construcción y el mantenimiento se encarecen un $step% cada ciclo, hasta un máximo del $cap% sobre los precios del primer ciclo.';
   }

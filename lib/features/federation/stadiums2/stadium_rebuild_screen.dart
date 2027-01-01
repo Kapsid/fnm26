@@ -254,6 +254,10 @@ class _StadiumRebuildScreenState extends ConsumerState<StadiumRebuildScreen> {
                       : AppColors.onSurfaceVariant,
                 ),
               ),
+              BudgetSetAsideNote(
+                setAside: v.setAside,
+                padding: const EdgeInsets.only(top: 4),
+              ),
               const SizedBox(height: 8),
               FilledButton(
                 key: StadiumRebuildScreen.orderKey,

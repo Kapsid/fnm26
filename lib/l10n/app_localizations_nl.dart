@@ -12834,6 +12834,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toegevoegd in je database. Ze ontvangen een deel van de thuisduels; eindtoernooien, kandidaturen en stadioninkomsten komen uit de nationale set hierboven.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Je nog niet bevestigde budget gebruikt al $amount. Verlaag het om geld vrij te maken voor de bouw.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Bouw en onderhoud worden elke cyclus $step% duurder, tot maximaal $cap% boven de prijzen van de eerste cyclus.';
   }

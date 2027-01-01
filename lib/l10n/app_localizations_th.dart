@@ -12528,6 +12528,11 @@ class AppLocalizationsTh extends AppLocalizations {
       'เพิ่มในฐานข้อมูลของคุณ ใช้จัดเกมเหย้าบางนัด ส่วนรอบสุดท้าย การยื่นเป็นเจ้าภาพ และรายได้สนามมาจากชุดสนามแห่งชาติด้านบน';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'งบประมาณที่ยังไม่ยืนยันใช้ไปแล้ว $amount ลดลงเพื่อให้มีเงินสำหรับงานก่อสร้าง';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'ค่าก่อสร้างและค่าบำรุงเพิ่มขึ้น $step% ทุกรอบ สูงสุดไม่เกิน $cap% จากราคาในรอบแรก';
   }

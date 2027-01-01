@@ -12845,6 +12845,11 @@ class AppLocalizationsFi extends AppLocalizations {
       'Lisätty tietokantaasi. Niillä pelataan osa kotiotteluista; lopputurnaukset, isännyyshakemukset ja stadiontulot tulevat yllä olevasta kansallisesta joukosta.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Vahvistamaton budjettisi käyttää jo $amount. Pienennä sitä, niin rahaa vapautuu rakentamiseen.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Rakentaminen ja ylläpito kallistuvat $step % joka kaudella, enintään $cap % ensimmäisen kauden hinnoista.';
   }

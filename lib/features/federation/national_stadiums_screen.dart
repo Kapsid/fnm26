@@ -17,6 +17,8 @@ import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/federation/stadiums2/stadium_economy.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/federation/budget_setup_screen.dart'
+    show budgetSettledProvider;
 import 'package:fnm/features/federation/federation_service.dart'
     show federationFundsProvider, financeViewProvider;
 import 'package:fnm/features/federation/investment_editor.dart'
@@ -24,6 +26,8 @@ import 'package:fnm/features/federation/investment_editor.dart'
 import 'package:fnm/features/federation/national_stadium_providers.dart';
 import 'package:fnm/features/federation/stadium_map/nation_geo.dart';
 import 'package:fnm/features/federation/stadium_map/stadium_map.dart';
+import 'package:fnm/features/federation/stadiums2/stadium_widgets.dart'
+    show BudgetSetAsideNote;
 import 'package:fnm/features/federation/stadiums2/ticket_price_controls.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -454,6 +458,10 @@ class _NationalStadiumsScreenState
           ),
         ],
       ),
+      BudgetSetAsideNote(
+        setAside: view.setAside,
+        padding: const EdgeInsets.only(top: 2),
+      ),
       if (!view.window) ...[
         const SizedBox(height: 2),
         Text(
@@ -657,6 +665,10 @@ class _NationalStadiumsScreenState
                 style: AppTypography.labelSmall.copyWith(
                   color: AppColors.onSurfaceVariant,
                 ),
+              ),
+              BudgetSetAsideNote(
+                setAside: view.setAside,
+                padding: const EdgeInsets.only(top: 2),
               ),
               if (!view.window) ...[
                 const SizedBox(height: AppSpacing.sm),
@@ -1573,9 +1585,11 @@ class NationalStadiumsEntry extends ConsumerWidget {
     // Once the budget is set the works window is shut: the row still opens
     // the grounds, and says when works can be ordered again rather than
     // promising an upgrade the page will refuse.
+    //
+    // The settled mark, not the grounds' own view: that one reads the split
+    // being made, so the budget screen would load it at every slider notch.
     final closed =
-        ref.watch(nationalStadiumsViewProvider(careerId)).valueOrNull?.window ==
-        false;
+        ref.watch(budgetSettledProvider(careerId)).valueOrNull ?? false;
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Material(
