@@ -51,8 +51,7 @@ class _SquadDesktopBodyState extends State<_SquadDesktopBody> {
     _Standing.calledUp => r.calledUp,
     _Standing.injured => (r.absence?.injuryMatches ?? 0) > 0,
     _Standing.banned =>
-      !(r.absence?.isAvailable ?? true) &&
-          (r.absence?.injuryMatches ?? 0) == 0,
+      !(r.absence?.isAvailable ?? true) && (r.absence?.injuryMatches ?? 0) == 0,
   };
 
   /// The same list until something changes: the grid sorts by identity.
@@ -98,14 +97,16 @@ class _SquadDesktopBodyState extends State<_SquadDesktopBody> {
                   children: [
                     Text(
                       [
-                        l.squadShowingOf(rows.length, data.size),
-                        '${l.hubAvgRating} ${data.averageRating}',
-                      ].followedBy([
-                        [
-                          l.squadStatAvgAge,
-                          data.averageAge.toStringAsFixed(1),
-                        ].join(' '),
-                      ]).join(', '),
+                            l.squadShowingOf(rows.length, data.size),
+                            '${l.hubAvgRating} ${data.averageRating}',
+                          ]
+                          .followedBy([
+                            [
+                              l.squadStatAvgAge,
+                              data.averageAge.toStringAsFixed(1),
+                            ].join(' '),
+                          ])
+                          .join(', '),
                       style: TabletText.barMeta,
                     ),
                     const SizedBox(width: 8),

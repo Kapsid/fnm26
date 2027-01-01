@@ -7,6 +7,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/features/editor/editor_providers.dart';
+import 'package:fnm/features/editor/players/players_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// A section's name.
@@ -59,7 +60,7 @@ IconData sectionIcon(EditorSection s) => switch (s) {
 
 /// The colour that says [status].
 Color packStatusColor(PackStatus status) => switch (status) {
-  PackStatus.ready => AppColors.positive,
+  PackStatus.ready => editorReadyColor,
   PackStatus.missing => AppColors.warning,
   PackStatus.needsAttention || PackStatus.unreadable => AppColors.error,
 };

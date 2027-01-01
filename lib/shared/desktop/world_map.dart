@@ -3,6 +3,7 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 
+import 'dart:math' as math;
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -149,7 +150,12 @@ class _WorldMapState extends ConsumerState<WorldMap> {
         final size = box.biggest;
         final sx = size.width / view.width;
         final sy = size.height / view.height;
-        final scale = sx < sy ? sx : sy;
+        // One part of the world may run off the panel's longer side a little
+        // rather than leave it half empty.
+        final fit = math.min(sx, sy);
+        final scale = widget.region == null
+            ? fit
+            : math.min(math.max(sx, sy), fit * 1.4);
         final shift = Offset(
           (size.width - view.width * scale) / 2 - view.left * scale,
           (size.height - view.height * scale) / 2 - view.top * scale,

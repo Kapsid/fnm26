@@ -33,6 +33,16 @@ class _EditionTabletLayout extends ConsumerWidget {
         ),
         onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
       ),
+      desktopActions: [
+        KeyButton(
+          label: l.classicHistoryTitle,
+          onPressed: () => context.go('${Routes.classicHistory}?year=$year'),
+        ),
+        KeyButton(
+          label: l.classicMedalsTitle,
+          onPressed: () => context.go('${Routes.classicMedals}?year=$year'),
+        ),
+      ],
       child: switch (world) {
         AsyncData(:final value) when value.allYears.contains(year) =>
           _EditionBody(

@@ -235,8 +235,7 @@ class _DesktopColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     children: [
-      for (final w in children)
-        BottomGap(child: w),
+      for (final w in children) BottomGap(child: w),
     ],
   );
 }
@@ -276,7 +275,8 @@ class _SquadStepsState extends State<_SquadSteps> {
     final top = at * _row;
     final seen = _scroll.position;
     // Stepped out of sight with the arrows: follow him.
-    if (top < seen.pixels || top + _row > seen.pixels + seen.viewportDimension) {
+    if (top < seen.pixels ||
+        top + _row > seen.pixels + seen.viewportDimension) {
       _scroll.jumpTo(_offset.clamp(0, seen.maxScrollExtent));
     }
   }

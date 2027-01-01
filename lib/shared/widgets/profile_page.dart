@@ -62,7 +62,9 @@ class ProfileBlock extends StatelessWidget {
     if (AppLook.desktop) {
       // A desktop block is a panel like any other: metal over dark.
       return caption == null
-          ? PanelBox(child: Padding(padding: padding, child: child))
+          ? PanelBox(
+              child: Padding(padding: padding, child: child),
+            )
           : Panel(title: caption, padding: padding, child: child);
     }
     return Material(

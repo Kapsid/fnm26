@@ -303,7 +303,8 @@ class _PreviewBoardState extends ConsumerState<_PreviewBoard> {
       if (widget.headToHead) (_PreviewTopic.headToHead, l.matchHeadToHead),
       (_PreviewTopic.ground, l.matchGroundTitle),
       if (p.career) (_PreviewTopic.strength, l.matchStrengthTitle),
-      if (p.career && _anyMissing()) (_PreviewTopic.missing, l.absenceUnavailableTitle),
+      if (p.career && _anyMissing())
+        (_PreviewTopic.missing, l.absenceUnavailableTitle),
     ];
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -379,9 +380,8 @@ class _PreviewBoardState extends ConsumerState<_PreviewBoard> {
                                 label: label,
                                 lit: open == topic,
                                 onTap: () => setState(
-                                  () => _pinned = _pinned == topic
-                                      ? null
-                                      : topic,
+                                  () =>
+                                      _pinned = _pinned == topic ? null : topic,
                                 ),
                               ),
                             ),
@@ -495,9 +495,7 @@ class _PreviewPitchState extends State<_PreviewPitch> {
         ..._side(p.homeTeam, lines, home: true, mine: p.playerIsHome),
         ..._side(p.awayTeam, lines, home: false, mine: !p.playerIsHome),
       ];
-      final over = men
-          .where((m) => _over == (m.home, m.slot))
-          .firstOrNull;
+      final over = men.where((m) => _over == (m.home, m.slot)).firstOrNull;
       return ClipRect(
         child: Stack(
           children: [
@@ -568,9 +566,7 @@ class _PreviewPitchState extends State<_PreviewPitch> {
       top: m.at.dy - m.disc / 2,
       width: width,
       child: MouseRegion(
-        cursor: m.mine
-            ? SystemMouseCursors.click
-            : SystemMouseCursors.basic,
+        cursor: m.mine ? SystemMouseCursors.click : SystemMouseCursors.basic,
         onEnter: (_) => setState(() => _over = (m.home, m.slot)),
         onExit: (_) => setState(() {
           if (_over == (m.home, m.slot)) _over = null;
@@ -666,7 +662,9 @@ class _PreviewPitchState extends State<_PreviewPitch> {
             children: [
               Row(
                 children: [
-                  Expanded(child: Text(m.player.name, style: DesktopText.strong)),
+                  Expanded(
+                    child: Text(m.player.name, style: DesktopText.strong),
+                  ),
                   PlayerTraitGlyphs(
                     player: m.player,
                     saveSeed: widget.p.preview.saveSeed,

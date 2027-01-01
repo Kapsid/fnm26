@@ -165,9 +165,7 @@ class _CallUpDesktopLayoutState extends State<_CallUpDesktopLayout> {
           onHover: (p) {
             if (p != null) _shown.value = p;
           },
-          onSelect: widget.locked
-              ? (p) => _open(p)
-              : (p) => _move(p, on: on),
+          onSelect: widget.locked ? (p) => _open(p) : (p) => _move(p, on: on),
         ),
       ),
     ),

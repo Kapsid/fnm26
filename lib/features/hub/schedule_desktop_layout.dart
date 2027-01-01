@@ -301,7 +301,9 @@ class _ScheduleDesktopLayoutState extends State<_ScheduleDesktopLayout> {
     ];
     final notes = [
       if (month?.pending case final p? when on(p.from))
-        p.knockoutStage ? l.scheduleKnockoutPending : l.scheduleNextRoundPending,
+        p.knockoutStage
+            ? l.scheduleKnockoutPending
+            : l.scheduleNextRoundPending,
       for (final t in month?.finals ?? const <ScheduleFinals>[])
         if (on(t.from)) _finalsName(l, t),
     ];

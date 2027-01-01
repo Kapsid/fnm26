@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -20,6 +21,7 @@ import 'package:fnm/features/editor/editor_ui.dart';
 import 'package:fnm/features/editor/pack_issue_text.dart';
 import 'package:fnm/features/editor/players/players_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -327,13 +329,15 @@ class _NationTile extends StatelessWidget {
               color: AppColors.warning,
               text: l.editorCountToFix(row.toFix),
             )
-          else if (row.inPack)
+          // On the desktop only what wants fixing is marked: the rest is
+          // ready, and the names keep the room.
+          else if (row.inPack && !AppLook.desktop)
             _Mark(
               icon: Icons.check_circle,
-              color: AppColors.positive,
+              color: editorReadyColor,
               text: l.editorNationSquadReady,
             ),
-          const Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
+          const RowChevron(color: AppColors.onSurfaceVariant),
         ],
       ),
     );

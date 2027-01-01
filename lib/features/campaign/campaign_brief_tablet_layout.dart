@@ -15,6 +15,35 @@ class _CampaignBriefTabletLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (AppLook.desktop) {
+      return DesktopFrame(
+        key: CampaignBriefScreen.tabletLayoutKey,
+        title: l.campaignsTitle,
+        onBack: () => context.go(Routes.campaigns),
+        child: Padding(
+          padding: const EdgeInsets.all(kDesktopGap),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(
+                flex: 7,
+                child: PanelBox(child: SingleChildScrollView(child: story)),
+              ),
+              const SizedBox(width: kDesktopGap),
+              Expanded(
+                flex: 3,
+                child: PanelBox(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(20),
+                    child: form,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return TabletPage(
       scaffoldKey: CampaignBriefScreen.tabletLayoutKey,
       title: l.campaignsTitle,

@@ -4,8 +4,9 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of 'home_screen.dart';
 
-/// The main menu of the desktop game: a list of what can be opened down the
-/// left, the emblem on brushed steel in the rest of the window.
+/// The main menu of the desktop game: a sheet of silver down the left with
+/// what can be opened, the emblem in the middle, and the game last played on
+/// the right, with one button back into it.
 class _HomeDesktopLayout extends StatelessWidget {
   const _HomeDesktopLayout({
     required this.hasSave,
@@ -17,102 +18,32 @@ class _HomeDesktopLayout extends StatelessWidget {
   final _Resumable? hero;
   final _Resumable? second;
 
-  static const double _menuWidth = 380;
-
   @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return Scaffold(
-      key: HomeScreen.tabletLayoutKey,
-      body: Row(
+  Widget build(BuildContext context) => Scaffold(
+    key: HomeScreen.tabletLayoutKey,
+    body: LayoutBuilder(
+      builder: (context, box) => Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox(
-            width: _menuWidth,
-            child: DecoratedBox(
-              decoration: const BoxDecoration(
-                color: AppColors.surfaceContainerLow,
-                border: Border(right: BorderSide(color: Steel.shade)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Expanded(
-                    child: ListView(
-                      padding: const EdgeInsets.only(top: 40),
-                      children: [
-                        for (final (i, entry) in [?hero, ?second].indexed)
-                          KeyedSubtree(
-                            key: i == 0
-                                ? HomeScreen.heroKey
-                                : HomeScreen.secondContinueKey,
-                            child: _ResumeRow(entry: entry, main: i == 0),
-                          ),
-                        _MenuRow(
-                          key: HomeScreen.newGameKey,
-                          label: l.homeNewGame,
-                          main: hero == null,
-                          onTap: () => context.go(Routes.nations),
-                        ),
-                        _MenuRow(
-                          key: HomeScreen.savesKey,
-                          label: hasSave ? l.homeAllSaves : l.homeLoadGame,
-                          onTap: () => context.go(Routes.saves),
-                        ),
-                        _MenuRow(
-                          key: HomeScreen.campaignsKey,
-                          label: l.homeCampaigns,
-                          onTap: () => context.go(Routes.campaigns),
-                        ),
-                        _MenuRow(
-                          key: HomeScreen.classicKey,
-                          label: l.classicCupsTitle,
-                          onTap: () => context.go(Routes.classic),
-                        ),
-                        _MenuRow(
-                          key: HomeScreen.multiplayerKey,
-                          label: l.multiplayerTitle,
-                          onTap: () => context.go(Routes.multiplayer),
-                        ),
-                        const _MonthlyRow(),
-                        _MenuRow(
-                          key: HomeScreen.editorKey,
-                          label: l.homeEditor,
-                          onTap: () => context.go(Routes.editor),
-                        ),
-                        _MenuRow(
-                          key: HomeScreen.settingsKey,
-                          label: l.homeSettings,
-                          onTap: () => context.go(Routes.settings),
-                        ),
-                      ],
-                    ),
-                  ),
-                  _MenuRow(
-                    key: HomeScreen.quitKey,
-                    label: l.desktopQuit,
-                    onTap: () => unawaited(
-                      ServicesBinding.instance.exitApplication(
-                        AppExitType.cancelable,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                ],
-              ),
-            ),
-          ),
+          SizedBox(width: box.maxWidth * 0.25, child: _nav(context)),
           Expanded(
-            child: SteelPlate(
-              border: const Border(),
-              gradient: Steel.sheet,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: RadialGradient(
+                  radius: 0.8,
+                  colors: [
+                    AppColors.surfaceContainerHigh,
+                    AppColors.surface,
+                  ],
+                ),
+              ),
               child: Stack(
                 children: [
                   Center(
                     child: Padding(
-                      padding: const EdgeInsets.all(48),
+                      padding: const EdgeInsets.all(40),
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxHeight: 640),
+                        constraints: const BoxConstraints(maxHeight: 560),
                         child: Image.asset(
                           'assets/images/fnm_logo.png',
                           key: HomeScreen.brandKey,
@@ -120,14 +51,14 @@ class _HomeDesktopLayout extends StatelessWidget {
                           errorBuilder: (_, _, _) => const Icon(
                             Icons.sports_soccer,
                             size: 160,
-                            color: Steel.ink,
+                            color: AppColors.onSurface,
                           ),
                         ),
                       ),
                     ),
                   ),
                   const PositionedDirectional(
-                    end: 24,
+                    start: 24,
                     bottom: 24,
                     child: Row(
                       children: [
@@ -141,7 +72,78 @@ class _HomeDesktopLayout extends StatelessWidget {
               ),
             ),
           ),
+          if (hero case final hero?)
+            SizedBox(
+              width: box.maxWidth * 0.28,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(0, 28, 28, 28),
+                child: _LastGame(hero: hero, second: second),
+              ),
+            ),
         ],
+      ),
+    ),
+  );
+
+  Widget _nav(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return SilverCard(
+      padding: const EdgeInsets.symmetric(vertical: 28),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final each = (box.maxHeight / 9).clamp(52.0, 100.0);
+          return ListView(
+            itemExtent: each,
+            padding: EdgeInsets.zero,
+            children: [
+              _MenuRow(
+                key: HomeScreen.newGameKey,
+                label: l.homeNewGame,
+                onTap: () => context.go(Routes.nations),
+              ),
+              _MenuRow(
+                key: HomeScreen.savesKey,
+                label: hasSave ? l.homeAllSaves : l.homeLoadGame,
+                onTap: () => context.go(Routes.saves),
+              ),
+              _MenuRow(
+                key: HomeScreen.campaignsKey,
+                label: l.homeCampaigns,
+                onTap: () => context.go(Routes.campaigns),
+              ),
+              _MenuRow(
+                key: HomeScreen.classicKey,
+                label: l.classicCupsTitle,
+                onTap: () => context.go(Routes.classic),
+              ),
+              _MenuRow(
+                key: HomeScreen.multiplayerKey,
+                label: l.multiplayerTitle,
+                onTap: () => context.go(Routes.multiplayer),
+              ),
+              const _MonthlyRow(),
+              _MenuRow(
+                key: HomeScreen.editorKey,
+                label: l.homeEditor,
+                onTap: () => context.go(Routes.editor),
+              ),
+              _MenuRow(
+                key: HomeScreen.settingsKey,
+                label: l.homeSettings,
+                onTap: () => context.go(Routes.settings),
+              ),
+              _MenuRow(
+                key: HomeScreen.quitKey,
+                label: l.desktopQuit,
+                onTap: () => unawaited(
+                  ServicesBinding.instance.exitApplication(
+                    AppExitType.cancelable,
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -161,86 +163,82 @@ class _DiscordButton extends ConsumerWidget {
   );
 }
 
-/// One line of the menu: large words, lit under the pointer. The [main] one
-/// (Continue, or New Game with nothing to continue) is a steel plate.
-class _MenuRow extends StatelessWidget {
+/// One line of the menu: large words on the silver, and under the pointer a
+/// bar of dark metal with the words in white.
+class _MenuRow extends StatefulWidget {
   const _MenuRow({
     required this.label,
     required this.onTap,
-    this.main = false,
     this.above,
-    this.below,
     this.flag,
-    this.locked = false,
     super.key,
   });
 
   final String label;
   final VoidCallback onTap;
-  final bool main;
 
-  /// A small line over the label, and one under it.
+  /// A small line over the label.
   final String? above;
-  final String? below;
   final String? flag;
-  final bool locked;
 
   @override
-  Widget build(BuildContext context) {
-    final ink = main ? Steel.ink : AppColors.onSurface;
-    final quiet = TabletText.navItem.copyWith(
-      color: main ? Steel.inkMuted : AppColors.onSurfaceVariant,
-    );
-    return Semantics(
-      button: true,
-      child: Material(
-        color: Colors.transparent,
-        child: Ink(
-          decoration: BoxDecoration(gradient: main ? Steel.plate : null),
-          child: InkWell(
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(36, 11, 24, 11),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (above case final above?) Text(above, style: quiet),
+  State<_MenuRow> createState() => _MenuRowState();
+}
+
+class _MenuRowState extends State<_MenuRow> {
+  bool _lit = false;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    child: Material(
+      type: MaterialType.transparency,
+      child: Ink(
+        decoration: BoxDecoration(gradient: _lit ? Steel.key : null),
+        child: InkWell(
+          onTap: widget.onTap,
+          onHover: (v) => setState(() => _lit = v),
+          onFocusChange: (v) => setState(() => _lit = v),
+          child: Padding(
+            padding: const EdgeInsetsDirectional.only(start: 36, end: 24),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (widget.above case final above?)
                         Text(
-                          label,
+                          above,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: AppTypography.titleMedium.copyWith(
-                            fontSize: 21,
-                            height: 1.35,
-                            color: ink,
-                            shadows: main ? Steel.engraved : null,
+                          style: SilverText.body.copyWith(
+                            color: _lit ? const Color(0xFFC4CBD2) : null,
                           ),
                         ),
-                        if (below case final below?)
-                          Text(
-                            below,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: quiet,
-                          ),
-                      ],
-                    ),
+                      Text(
+                        widget.label,
+                        maxLines: widget.above == null ? 1 : 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: SilverText.title.copyWith(
+                          fontSize: widget.above == null ? 23 : 19,
+                          color: _lit ? const Color(0xFFFFFFFF) : null,
+                          shadows: _lit ? const [] : null,
+                        ),
+                      ),
+                    ],
                   ),
-                  if (locked)
-                    const Icon(Icons.lock, color: AppColors.warning)
-                  else if (flag case final code?)
-                    SizedBox(width: 54, height: 36, child: CountryFlag(code)),
-                ],
-              ),
+                ),
+                if (widget.flag case final code?)
+                  SizedBox(width: 48, height: 32, child: CountryFlag(code)),
+              ],
             ),
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// The challenge of the month, as a line of the menu: the task, the days left
@@ -263,25 +261,95 @@ class _MonthlyRow extends ConsumerWidget {
   }
 }
 
-/// A way back into a game, as a line of the menu.
-class _ResumeRow extends StatelessWidget {
-  const _ResumeRow({required this.entry, required this.main});
+/// The game played last: whose it is, where it stands, and the button back
+/// into it. The other kind of game (a campaign beside a save) is under it.
+class _LastGame extends StatelessWidget {
+  const _LastGame({required this.hero, required this.second});
 
-  final _Resumable entry;
-  final bool main;
+  final _Resumable hero;
+  final _Resumable? second;
 
   @override
-  Widget build(BuildContext context) => _MenuRow(
-    key: entry.key,
-    main: main,
-    label: main ? entry.nationName : entry.name,
-    above: '${entry.label} · ${entry.date}',
-    below: [
-      ?entry.worldName,
-      entry.subtitle,
-    ].join(' · '),
-    flag: entry.nationCode,
-    locked: entry.locked,
-    onTap: entry.onResume,
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Expanded(
+        child: KeyedSubtree(key: HomeScreen.heroKey, child: _card(hero, true)),
+      ),
+      if (second case final s?) ...[
+        const SizedBox(height: kDesktopGap),
+        KeyedSubtree(
+          key: HomeScreen.secondContinueKey,
+          child: _card(s, false),
+        ),
+      ],
+    ],
   );
+
+  Widget _card(_Resumable e, bool main) {
+    final lines = [
+      Row(
+        children: [
+          if (e.nationCode case final code?)
+            FlagDisc(code, size: main ? 116 : 56),
+          if (e.locked) ...[
+            const Spacer(),
+            const Icon(Icons.lock, color: AppColors.warning),
+          ],
+        ],
+      ),
+      SizedBox(height: main ? 22 : 12),
+      Text(
+        main ? e.nationName : e.name,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+        style: DesktopText.title.copyWith(fontSize: main ? 32 : 22),
+      ),
+      const SizedBox(height: 4),
+      Text(e.date, style: DesktopText.muted),
+      if (e.worldName case final world?) Text(world, style: DesktopText.muted),
+      const SizedBox(height: 14),
+      Text(
+        e.subtitle,
+        maxLines: 4,
+        overflow: TextOverflow.ellipsis,
+        style: DesktopText.body.copyWith(fontSize: 17),
+      ),
+    ];
+    return PanelBox(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (main)
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: lines,
+                  ),
+                ),
+              )
+            else
+              ...lines,
+            const SizedBox(height: 18),
+            if (main)
+              PrimaryButton(
+                key: e.key,
+                label: e.label,
+                icon: e.locked ? Icons.lock_rounded : Icons.play_arrow_rounded,
+                onPressed: e.onResume,
+              )
+            else
+              OutlinedButton(
+                key: e.key,
+                onPressed: e.onResume,
+                child: Text(e.label),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
 }

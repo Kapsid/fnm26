@@ -21,6 +21,7 @@ import 'package:fnm/features/editor/editor_providers.dart';
 import 'package:fnm/features/editor/names/added_items.dart';
 import 'package:fnm/features/editor/names/club_strength_picker.dart';
 import 'package:fnm/features/editor/names/name_sections.dart';
+import 'package:fnm/features/editor/players/players_ui.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -947,14 +948,14 @@ class _NameEditFormState extends ConsumerState<NameEditForm> {
               Icon(
                 short ? Icons.pending_outlined : Icons.check_circle,
                 size: 14,
-                color: short ? AppColors.warning : AppColors.positive,
+                color: short ? AppColors.warning : editorReadyColor,
               ),
               const SizedBox(width: AppSpacing.xs),
               Flexible(
                 child: Text(
                   count(names.length, min),
                   style: AppTypography.bodySmall.copyWith(
-                    color: short ? AppColors.warning : AppColors.positive,
+                    color: short ? AppColors.warning : editorReadyColor,
                   ),
                 ),
               ),

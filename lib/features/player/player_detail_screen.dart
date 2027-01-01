@@ -904,9 +904,8 @@ class _PositionFits extends StatelessWidget {
   }
 }
 
-Widget _fact(String label, String value) => AppLook.desktop
-    ? FactLine(label, value)
-    : _plainFact(label, value);
+Widget _fact(String label, String value) =>
+    AppLook.desktop ? FactLine(label, value) : _plainFact(label, value);
 
 Widget _plainFact(String label, String value) => Padding(
   padding: const EdgeInsets.symmetric(vertical: 3),

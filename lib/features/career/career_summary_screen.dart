@@ -562,15 +562,16 @@ class _RunRow extends StatelessWidget {
 }
 
 /// The career's deeper numbers, in order: each label and its value.
-List<(String, String)> _statTiles(AppLocalizations l, CareerStatsSnapshot s) => [
-    (l.careerStatsWinRate, '${(s.winRate * 100).round()}%'),
-    (l.careerStatsCleanSheets, '${s.cleanSheets}'),
-    (l.careerStatsBiggestWin, '+${s.biggestWinMargin}'),
-    (l.careerStatsWinStreak, '${s.longestWinStreak}'),
-    (l.careerStatsUnbeaten, '${s.longestUnbeatenRun}'),
-    (l.careerStatsShootouts, '${s.shootoutsWon}–${s.shootoutsLost}'),
-    (l.careerStatsMotms, '${s.playerMotms}'),
-    if (s.hatTricks > 0) (l.careerStatsHatTricks, '${s.hatTricks}'),
-    if (s.bestPlayerRating > 0)
-      (l.careerStatsBestRating, s.bestPlayerRating.toStringAsFixed(1)),
-];
+List<(String, String)> _statTiles(AppLocalizations l, CareerStatsSnapshot s) =>
+    [
+      (l.careerStatsWinRate, '${(s.winRate * 100).round()}%'),
+      (l.careerStatsCleanSheets, '${s.cleanSheets}'),
+      (l.careerStatsBiggestWin, '+${s.biggestWinMargin}'),
+      (l.careerStatsWinStreak, '${s.longestWinStreak}'),
+      (l.careerStatsUnbeaten, '${s.longestUnbeatenRun}'),
+      (l.careerStatsShootouts, '${s.shootoutsWon}–${s.shootoutsLost}'),
+      (l.careerStatsMotms, '${s.playerMotms}'),
+      if (s.hatTricks > 0) (l.careerStatsHatTricks, '${s.hatTricks}'),
+      if (s.bestPlayerRating > 0)
+        (l.careerStatsBestRating, s.bestPlayerRating.toStringAsFixed(1)),
+    ];

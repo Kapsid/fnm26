@@ -327,7 +327,10 @@ class DesktopPlayerHead extends StatelessWidget {
         children: [
           Row(
             children: [
-              Text('${p.overall}', style: SilverText.huge.copyWith(fontSize: 56)),
+              Text(
+                '${p.overall}',
+                style: SilverText.huge.copyWith(fontSize: 56),
+              ),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(

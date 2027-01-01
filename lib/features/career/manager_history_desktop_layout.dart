@@ -125,41 +125,44 @@ class ManagerCareerDesktopPage extends ConsumerWidget {
     );
   }
 
-  Widget _foot(BuildContext context, AppLocalizations l, ManagerHistory h) =>
-      Row(
-        children: [
-          for (final (label, route) in [
-            (l.careerSummaryTitle, Routes.careerSummary),
-            (l.potyLabelBest, Routes.potyHistory),
-            (l.careerTeamRecords, Routes.teamStats),
-          ]) ...[
-            OutlinedButton(
-              onPressed: () => context.push('$route?careerId=$careerId'),
-              child: Text(label),
+  Widget _foot(
+    BuildContext context,
+    AppLocalizations l,
+    ManagerHistory h,
+  ) => Row(
+    children: [
+      for (final (label, route) in [
+        (l.careerSummaryTitle, Routes.careerSummary),
+        (l.potyLabelBest, Routes.potyHistory),
+        (l.careerTeamRecords, Routes.teamStats),
+      ]) ...[
+        OutlinedButton(
+          onPressed: () => context.push('$route?careerId=$careerId'),
+          child: Text(label),
+        ),
+        const SizedBox(width: kDesktopGap),
+      ],
+      const Spacer(),
+      for (final (label, result) in [
+        (l.careerBestWin, h.biggestWin),
+        (l.careerWorstDefeat, h.biggestLoss),
+      ])
+        if (result != null) ...[
+          Flexible(
+            flex: 3,
+            child: Text(
+              '$label: ${result.scoreFor}–${result.scoreAgainst} '
+              '${l.careerVsOpponentDate(result.opponentName, AppDate.monthYear(context, result.date))}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: DesktopText.muted,
             ),
-            const SizedBox(width: kDesktopGap),
-          ],
-          const Spacer(),
-          for (final (label, result) in [
-            (l.careerBestWin, h.biggestWin),
-            (l.careerWorstDefeat, h.biggestLoss),
-          ])
-            if (result != null) ...[
-              Flexible(
-                flex: 3,
-                child: Text(
-                  '$label: ${result.scoreFor}–${result.scoreAgainst} '
-                  '${l.careerVsOpponentDate(result.opponentName, AppDate.monthYear(context, result.date))}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: DesktopText.muted,
-                ),
-              ),
-              const SizedBox(width: 20),
-            ],
-          ShareCabinetButton(history: h),
+          ),
+          const SizedBox(width: 20),
         ],
-      );
+      ShareCabinetButton(history: h),
+    ],
+  );
 }
 
 /// One cycle: whom he led, how far they went, and how the matches ended.

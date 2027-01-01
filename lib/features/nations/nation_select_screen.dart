@@ -21,10 +21,14 @@ import 'package:fnm/features/nations/nation_preview.dart';
 import 'package:fnm/features/nations/nation_select_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_frame.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/world_map.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'nation_select_desktop_layout.dart';
 part 'nation_select_tablet_layout.dart';
 
 /// Country selection — pick the national team to manage.
@@ -69,6 +73,12 @@ class _NationSelectScreenState extends ConsumerState<NationSelectScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (AppLook.desktop && useTabletLayout(context, ref)) {
+      return _NationSelectDesktopLayout(
+        previewId: _previewId,
+        onPreview: _preview,
+      );
+    }
     if (useTabletLayout(context, ref)) {
       return _NationSelectTabletLayout(
         previewId: _previewId,

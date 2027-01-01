@@ -150,11 +150,13 @@ class _YouthHubDesktopLayoutState
                         .where((s) => s.level == level)
                         .firstOrNull,
                     nations: comps?.nations ?? const {},
-                    boys: [
-                      ...?pyramid?.byLevel[_ages(level)],
-                    ]..sort(
-                      (a, b) => b.player.overall.compareTo(a.player.overall),
-                    ),
+                    boys:
+                        [
+                          ...?pyramid?.byLevel[_ages(level)],
+                        ]..sort(
+                          (a, b) =>
+                              b.player.overall.compareTo(a.player.overall),
+                        ),
                     onPage: () => setState(() => _tab = i + 1),
                   ),
                 ),

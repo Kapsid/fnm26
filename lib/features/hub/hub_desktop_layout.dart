@@ -396,7 +396,9 @@ class _DuelPlate extends ConsumerWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: SilverText.body.copyWith(
-                    color: isNext && callUpOpen ? const Color(0xFF7A4300) : null,
+                    color: isNext && callUpOpen
+                        ? const Color(0xFF7A4300)
+                        : null,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -566,16 +568,15 @@ class _DesktopSquad extends ConsumerWidget {
     final morale = ref.watch(moraleProvider(careerId)).valueOrNull;
     final out =
         [
-            for (final p in squad?.pool ?? const <Player>[])
-              if (!(squad!.absences[p.id]?.isAvailable ?? true)) p,
-          ]
-          ..sort((a, b) {
-            final calls = squad!.callUps;
-            final c = (calls.contains(b.id) ? 1 : 0).compareTo(
-              calls.contains(a.id) ? 1 : 0,
-            );
-            return c != 0 ? c : b.overall.compareTo(a.overall);
-          });
+          for (final p in squad?.pool ?? const <Player>[])
+            if (!(squad!.absences[p.id]?.isAvailable ?? true)) p,
+        ]..sort((a, b) {
+          final calls = squad!.callUps;
+          final c = (calls.contains(b.id) ? 1 : 0).compareTo(
+            calls.contains(a.id) ? 1 : 0,
+          );
+          return c != 0 ? c : b.overall.compareTo(a.overall);
+        });
     void open() => context.go('${Routes.tactics}?careerId=$careerId&tab=3');
     return Panel(
       title: l.sideSquad,

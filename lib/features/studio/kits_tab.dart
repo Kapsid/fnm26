@@ -450,7 +450,12 @@ class _StudioKitsTabState extends ConsumerState<StudioKitsTab> {
         others: [
           for (final p in KitPart.values)
             if (p != part)
-              (p, p == KitPart.keeper ? (worn.keeper ?? set[p] ?? defaults[p]!) : worn[p]!),
+              (
+                p,
+                p == KitPart.keeper
+                    ? (worn.keeper ?? set[p] ?? defaults[p]!)
+                    : worn[p]!,
+              ),
         ],
         onPart: (p) => setState(() => _part = p),
         title: kitPartName(l, part),

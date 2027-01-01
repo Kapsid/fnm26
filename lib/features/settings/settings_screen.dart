@@ -5,6 +5,9 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
+import 'package:fnm/shared/desktop/desktop_frame.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/setting_row.dart';
 import 'package:fnm/shared/widgets/look_switch_tile.dart';
 import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +41,6 @@ import 'package:fnm/features/settings/backups_card.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/desktop/desktop_title_bar.dart';
 import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -245,6 +247,19 @@ class FullscreenCard extends ConsumerWidget {
     if (!ref.watch(isDesktopProvider)) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final on = ref.watch(fullscreenProvider);
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsFullscreenTitle,
+        note: isMacDesktop
+            ? l.settingsFullscreenBlurbMac
+            : l.settingsFullscreenBlurb,
+        control: SettingSwitch(
+          key: switchKey,
+          value: on,
+          onChanged: (v) => unawaited(setFullscreen(ref.read, v)),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: AppCard(
@@ -290,6 +305,17 @@ class GameSettingsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final on = ref.watch(ballotStatsProvider);
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsBallotStatsTitle,
+        note: l.settingsBallotStatsBlurb,
+        control: SettingSwitch(
+          key: ballotStatsKey,
+          value: on,
+          onChanged: (v) => setBallotStats(ref, v),
+        ),
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -335,6 +361,16 @@ class _SoundHapticsCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final soundHaptics = ref.watch(soundHapticsEnabledProvider);
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsSoundHapticsTitle,
+        note: l.settingsSoundHapticsBlurb,
+        control: SettingSwitch(
+          value: soundHaptics,
+          onChanged: (v) => setSoundHaptics(ref, v),
+        ),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: lookSwitchTile(
@@ -422,6 +458,74 @@ class MatchViewCard extends ConsumerWidget {
       selected: selected,
       onSelected: (_) => onSelected(),
     );
+    if (AppLook.desktop) {
+      return Column(
+        key: cardKey,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SettingRow(
+            title: l.settingsMatchViewTitle,
+            note: l.settingsPitchStyleHint,
+            control: SettingChoices(
+              values: PitchViewStyle.values,
+              selected: style,
+              keyOf: styleKey,
+              labelOf: (s) => s == PitchViewStyle.classic
+                  ? l.pitchViewClassic
+                  : l.pitchViewImmersive,
+              onSelect: (s) =>
+                  ref.read(pitchViewStyleProvider.notifier).choose(s),
+            ),
+          ),
+          if (style == PitchViewStyle.immersive) ...[
+            SettingRow(
+              title: l.settingsPitchViewLabel,
+              control: SettingChoices(
+                values: PitchZoom.values,
+                selected: zoom,
+                keyOf: zoomKey,
+                labelOf: (z) => z.label(lang),
+                onSelect: (z) => ref.read(pitchZoomProvider.notifier).choose(z),
+              ),
+            ),
+            SettingRow(
+              title: l.settingsPitchPlayersLabel,
+              control: SettingChoices(
+                values: PitchPlayers.values,
+                selected: players,
+                keyOf: playersKey,
+                labelOf: (p) => p == PitchPlayers.figures
+                    ? l.settingsPitchPlayersFigures
+                    : l.settingsPitchPlayersShirts,
+                onSelect: (p) =>
+                    ref.read(pitchPlayersProvider.notifier).choose(p),
+              ),
+            ),
+          ],
+          SettingRow(
+            title: l.settingsAutoReplayLabel,
+            note: l.settingsAutoReplayHint,
+            control: SettingChoices(
+              values: AutoReplay.values,
+              selected: autoReplay,
+              keyOf: autoReplayKey,
+              labelOf: (a) => switch (a) {
+                AutoReplay.off => l.settingsAutoReplayOff,
+                AutoReplay.goals => l.settingsAutoReplayGoals,
+                AutoReplay.chances => l.settingsAutoReplayChances,
+              },
+              onSelect: (a) => ref.read(autoReplayProvider.notifier).choose(a),
+            ),
+          ),
+          SettingRow(
+            key: kitDesignerKey,
+            title: l.kitDesignerTitle,
+            note: l.settingsKitDesignerBlurb,
+            onTap: () => unawaited(context.push(Routes.kitDesigner)),
+          ),
+        ],
+      );
+    }
     return AppCard(
       key: cardKey,
       padding: EdgeInsets.zero,
@@ -574,6 +678,19 @@ class _LanguageCard extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     // 'system' when there is no override, otherwise the forced language code.
     final current = ref.watch(localeProvider)?.languageCode ?? 'system';
+    if (AppLook.desktop) {
+      return SettingRow(
+        key: const Key('settings-language-tile'),
+        title: l.settingsLanguageTitle,
+        control: SettingValue(
+          current == 'system'
+              ? l.settingsLanguageSystem
+              : languageEndonyms[current] ?? current,
+          icon: Icons.unfold_more,
+        ),
+        onTap: () => _pickLanguage(context, ref, current),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: ListTile(
@@ -629,6 +746,28 @@ class _DefaultWorldCard extends ConsumerWidget {
     final current = uuid == null
         ? null
         : choices?.firstWhereOrNull((c) => c.uuid == uuid && c.selectable);
+    Future<void> pick() async {
+      final setting = ref.read(defaultWorldProvider.notifier);
+      final pick = await showWorldChoiceSheet(
+        context,
+        selected: (w) => w?.uuid == current?.uuid,
+      );
+      if (pick == null) return;
+      await setting.set(pick.choice?.uuid);
+    }
+
+    if (AppLook.desktop) {
+      return SettingRow(
+        key: SettingsScreen.defaultWorldKey,
+        title: l.settingsDefaultWorldTitle,
+        note: l.settingsDefaultWorldBlurb,
+        control: SettingValue(
+          current?.name ?? l.worldDefault,
+          icon: Icons.unfold_more,
+        ),
+        onTap: pick,
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: ListTile(
@@ -666,15 +805,7 @@ class _DefaultWorldCard extends ConsumerWidget {
             ],
           ),
         ),
-        onTap: () async {
-          final setting = ref.read(defaultWorldProvider.notifier);
-          final pick = await showWorldChoiceSheet(
-            context,
-            selected: (w) => w?.uuid == current?.uuid,
-          );
-          if (pick == null) return;
-          await setting.set(pick.choice?.uuid);
-        },
+        onTap: pick,
       ),
     );
   }
@@ -696,6 +827,20 @@ class _TextSizeCard extends ConsumerWidget {
       TextSize.large => l.settingsTextSizeLarge,
       TextSize.larger => l.settingsTextSizeLarger,
     };
+    if (AppLook.desktop) {
+      return SettingRow(
+        key: const Key('settings-text-size-tile'),
+        title: l.settingsTextSizeTitle,
+        note: l.settingsTextSizeBlurb,
+        control: SettingChoices(
+          values: TextSize.values,
+          selected: current,
+          keyOf: (t) => Key('settings-text-size-${t.name}'),
+          labelOf: label,
+          onSelect: (t) => setTextSize(ref, t),
+        ),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(
@@ -771,6 +916,20 @@ class DateFormatCard extends ConsumerWidget {
       return '$name (${AppDate.dayMonthNumericAs(context, _example, o)})';
     }
 
+    if (AppLook.desktop) {
+      return SettingRow(
+        key: tileKey,
+        title: l.settingsDateFormatTitle,
+        note: l.settingsDateFormatBlurb,
+        control: SettingChoices(
+          values: DateOrder.values,
+          selected: current,
+          keyOf: chipKey,
+          labelOf: label,
+          onSelect: (o) => setDateOrder(ref, o),
+        ),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(
@@ -835,6 +994,20 @@ class _DrawStyleCard extends ConsumerWidget {
       DrawStyle.animated => l.settingsDrawStyleAnimated,
       DrawStyle.classic => l.settingsDrawStyleClassic,
     };
+    if (AppLook.desktop) {
+      return SettingRow(
+        key: tileKey,
+        title: l.settingsDrawStyleTitle,
+        note: l.settingsDrawStyleBlurb,
+        control: SettingChoices(
+          values: DrawStyle.values,
+          selected: current,
+          keyOf: (s) => Key('settings-draw-style-${s.name}'),
+          labelOf: label,
+          onSelect: (s) => setDrawStyle(ref, s),
+        ),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(
@@ -900,6 +1073,13 @@ class _FreeScopeCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final premium = ref.watch(premiumUnlockedProvider);
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: premium ? l.settingsUnlockedTitle : l.settingsFreeScopeTitle,
+        note: premium ? l.settingsUnlockedBlurb : l.settingsFreeScopeBlurb,
+        onTap: () => unawaited(showPaywall(context)),
+      );
+    }
     return AppCard(
       // Tapping it opens the paywall, which is where "Restore
       // purchases" lives. A manager who paid on his old phone needs a
@@ -957,6 +1137,14 @@ class StudioSettingsRow extends ConsumerWidget {
       return const SizedBox.shrink();
     }
     final l = AppLocalizations.of(context);
+    if (AppLook.desktop) {
+      return SettingRow(
+        key: rowKey,
+        title: l.studioTitle,
+        note: l.studioSettingsBlurb,
+        onTap: () => unawaited(context.push(Routes.studio)),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
       child: AppCard(
@@ -998,6 +1186,17 @@ class _FromDeveloperCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final premium = ref.watch(premiumUnlockedProvider);
+    if (AppLook.desktop) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        child: Text(
+          premium
+              ? l.settingsFromDeveloperThanksBlurb
+              : l.settingsFromDeveloperBlurb,
+          style: DesktopText.muted,
+        ),
+      );
+    }
     return AppCard(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1064,6 +1263,18 @@ class _TourCard extends ConsumerWidget {
                 return bt.compareTo(at);
               }))
               .first;
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsTourTitle,
+        note: replayable == null ? l.settingsTourNoSave : l.settingsTourBlurb,
+        onTap: replayable == null
+            ? null
+            : () {
+                startTour(ref, replayable.id);
+                context.go('${Routes.hub}?careerId=${replayable.id}');
+              },
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: ListTile(
@@ -1104,6 +1315,13 @@ class _DiagnosticsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsDiagnosticsTitle,
+        note: l.settingsDiagnosticsBlurb,
+        onTap: () => context.push(Routes.diagnostics),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: ListTile(
@@ -1143,16 +1361,25 @@ class _ContactCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    Future<void> copy() async {
+      await Clipboard.setData(const ClipboardData(text: kContactEmail));
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l.settingsContactCopied)));
+    }
+
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsContactTitle,
+        control: const SettingValue(kContactEmail, icon: Icons.copy_rounded),
+        onTap: copy,
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: ListTile(
-        onTap: () async {
-          await Clipboard.setData(const ClipboardData(text: kContactEmail));
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(l.settingsContactCopied)));
-        },
+        onTap: copy,
         leading: const Icon(Icons.alternate_email, color: AppColors.primary),
         title: Text(l.settingsContactTitle, style: AppTypography.bodyMedium),
         subtitle: Text(
@@ -1232,6 +1459,29 @@ class CommunityCard extends ConsumerWidget {
     final sub = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
+    if (AppLook.desktop) {
+      return SettingRow(
+        title: l.settingsCommunityTitle,
+        control: Wrap(
+          alignment: WrapAlignment.end,
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            for (final (key, name, url) in const [
+              (discordKey, 'Discord', kDiscordUrl),
+              (instagramKey, 'Instagram', kInstagramUrl),
+              (xKey, 'X', kXUrl),
+            ])
+              SteelButton(
+                key: key,
+                label: name,
+                finish: SteelFinish.key,
+                onPressed: () => unawaited(openLinkOrCopy(context, ref, url)),
+              ),
+          ],
+        ),
+      );
+    }
     return AppCard(
       padding: EdgeInsets.zero,
       child: Column(

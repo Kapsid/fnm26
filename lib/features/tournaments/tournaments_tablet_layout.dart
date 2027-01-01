@@ -229,21 +229,21 @@ class _TournamentsTabletLayoutState
           ),
         )
       : Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: MasterDetail(
-          initialFraction: 0.32,
-          minFraction: 0.22,
-          maxFraction: 0.4,
-          minDetailWidth: 480,
-          master: PanelBox(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              children: list,
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: MasterDetail(
+            initialFraction: 0.32,
+            minFraction: 0.22,
+            maxFraction: 0.4,
+            minDetailWidth: 480,
+            master: PanelBox(
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                children: list,
+              ),
             ),
+            detail: PanelBox(child: detail),
           ),
-          detail: PanelBox(child: detail),
-        ),
-      );
+        );
 
   /// The picked competition: its heading over its own view.
   Widget _pane(AppLocalizations l, _Spec shown) => AppLook.desktop

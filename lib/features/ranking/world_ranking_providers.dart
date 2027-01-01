@@ -357,7 +357,6 @@ Map<int, Nation> withLiveRanking(
           },
       };
 
-
 /// Where a nation stood at the start of every campaign of the save, and where
 /// it stands now: its own line in the ranking, whoever manages it.
 final AutoDisposeFutureProviderFamily<
@@ -372,12 +371,15 @@ rankByCampaignProvider = FutureProvider.autoDispose
       final career = await ref
           .watch(careerRepositoryProvider)
           .byId(arg.careerId);
-      final starts = await ref.watch(_campaignRanksProvider(arg.careerId).future);
+      final starts = await ref.watch(
+        _campaignRanksProvider(arg.careerId).future,
+      );
       final live = await ref.watch(worldRankingProvider(arg.careerId).future);
       if (career == null || live == null) return const [];
       return [
         for (final s in starts)
-          if (s.ranks[arg.nationId] case final rank?) (date: s.date, rank: rank),
+          if (s.ranks[arg.nationId] case final rank?)
+            (date: s.date, rank: rank),
         if (live.position[arg.nationId] case final now?)
           (date: career.inGameDate, rank: now),
       ];

@@ -189,10 +189,12 @@ class _MessagesDesktopLayout extends ConsumerWidget {
   /// A message's first line, or null when its body is a table.
   static String? _preview(String body) {
     if (isMessageTable(body)) return null;
-    final line = body.split('\n').firstWhere(
-      (s) => s.trim().isNotEmpty,
-      orElse: () => '',
-    );
+    final line = body
+        .split('\n')
+        .firstWhere(
+          (s) => s.trim().isNotEmpty,
+          orElse: () => '',
+        );
     return line.isEmpty ? null : line;
   }
 
