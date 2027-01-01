@@ -3196,6 +3196,7 @@
   "stadiumsBuildTitle": "Zbuduj nowy stadion",
   "stadiumsOtherGrounds": "Inne stadiony",
   "stadiumsOtherGroundsBody": "Dodane w twojej bazie danych. Goszczą część meczów u siebie; turnieje finałowe, kandydatury do organizacji i przychody ze stadionów pochodzą z zestawu krajowego powyżej.",
+  "stadiumsBudgetSetAside": "Twój niezatwierdzony budżet wykorzystuje już {amount}. Zmniejsz go, by zwolnić pieniądze na budowę.",
   "stadiumsCostRise": "Koszty budowy i utrzymania rosną o {step}% w każdym cyklu, maksymalnie do {cap}% powyżej cen z pierwszego cyklu.",
   "stadiumsBuildBody": "Dość drogie: nowy stadion w wybranym przez ciebie mieście, otwarty od początku następnego cyklu.",
   "stadiumsBuildCity": "Miasto",

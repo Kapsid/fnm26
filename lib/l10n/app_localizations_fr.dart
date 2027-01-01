@@ -12890,6 +12890,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoutés dans votre base de données. Ils accueillent certains matchs à domicile ; les phases finales, les candidatures et les recettes des stades viennent de l\'ensemble national ci-dessus.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Votre budget non validé utilise déjà $amount. Réduisez-le pour libérer de l\'argent pour les travaux.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Les coûts de construction et d\'entretien augmentent de $step % à chaque cycle, jusqu\'à $cap % au-dessus des prix du premier cycle.';
   }

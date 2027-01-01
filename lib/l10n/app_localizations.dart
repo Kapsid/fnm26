@@ -19548,6 +19548,12 @@ abstract class AppLocalizations {
   /// **'Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.'**
   String get stadiumsOtherGroundsBody;
 
+  /// Stadium screens, under the free funds: the budget being split but not confirmed yet already holds amount, so works can only use the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unconfirmed budget already uses {amount}. Lower it to free money for works.'**
+  String stadiumsBudgetSetAside(String amount);
+
   /// Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.
   ///
   /// In en, this message translates to:

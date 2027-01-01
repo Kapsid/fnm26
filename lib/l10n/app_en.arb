@@ -19616,6 +19616,15 @@
   "@stadiumsOtherGroundsBody": {
     "description": "National stadiums screen: what the added grounds are for. Keep the meaning: they host some home games; finals, host bids and income use the national set."
   },
+  "stadiumsBudgetSetAside": "Your unconfirmed budget already uses {amount}. Lower it to free money for works.",
+  "@stadiumsBudgetSetAside": {
+    "description": "Stadium screens, under the free funds: the budget being split but not confirmed yet already holds amount, so works can only use the rest.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "stadiumsCostRise": "Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.",
   "@stadiumsCostRise": {
     "description": "Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.",
