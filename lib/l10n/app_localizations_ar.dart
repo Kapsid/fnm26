@@ -25194,21 +25194,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'كرة القدم في الألعاب الصيفية متوقفة في هذه المسيرة. فعّلها من الإعدادات: تبدأ من الدورة التالية.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'كرة القدم في الألعاب الصيفية تبدأ من الدورة التالية.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: كل أربع سنوات، 16 منتخبًا تحت 23 سنة، لكل منها ما يصل إلى $max لاعبين فوق السن. لا تُحتسب في التصنيف العالمي.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: متوقفة في هذه المسيرة. فعّل البطولة من الإعدادات: تبدأ من الدورة التالية.';
   }
 
   @override
@@ -25236,9 +25227,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get summerGamesNoHistory => 'لم تُلعب أي نسخة بعد.';
 
   @override
-  String get settingsCareerHeading => 'هذه المسيرة';
-
-  @override
   String get settingsGameHeading => 'إعدادات اللعبة';
 
   @override
@@ -25248,13 +25236,6 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'المباريات والأهداف والتمريرات الحاسمة والشباك النظيفة في عام الجائزة بجانب كل مرشح.';
-
-  @override
-  String get settingsSummerGamesTitle => 'كرة القدم في الألعاب الصيفية';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'بطولة تحت 23 سنة كل أربع سنوات، بعد عامين من بطولة العالم. يسري التغيير من الدورة التالية.';
 
   @override
   String matchAggregateShort(int home, int away) {

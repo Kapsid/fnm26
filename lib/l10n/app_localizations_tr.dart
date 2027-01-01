@@ -24770,21 +24770,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Yaz Oyunları futbolu bu kariyerde kapalı. Ayarlar\'dan aç: bir sonraki döngüden başlar.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Yaz Oyunları futbolu bir sonraki döngüden başlar.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: dört yılda bir, her biri en fazla $max yaş üstü oyuncuyla 16 U-23 takımı. Dünya sıralamasına sayılmaz.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: bu kariyerde kapalı. Turnuvayı Ayarlar\'dan aç: bir sonraki döngüden başlar.';
   }
 
   @override
@@ -24812,9 +24803,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get summerGamesNoHistory => 'Henüz hiçbir turnuva oynanmadı.';
 
   @override
-  String get settingsCareerHeading => 'Bu kariyer';
-
-  @override
   String get settingsGameHeading => 'Oyun ayarları';
 
   @override
@@ -24824,13 +24812,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Ödül yılının maç, gol, asist ve gol yemeden biten maç sayıları her adayın yanında.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Yaz Oyunları futbolu';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Dört yılda bir, Dünya Şampiyonası\'ndan iki yıl sonra oynanan bir U-23 turnuvası. Değişiklik bir sonraki döngüden itibaren geçerlidir.';
 
   @override
   String matchAggregateShort(int home, int away) {

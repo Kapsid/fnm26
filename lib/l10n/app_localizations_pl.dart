@@ -25082,21 +25082,12 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Piłka nożna na Igrzyskach Letnich jest w tej karierze wyłączona. Włącz ją w Ustawieniach: zacznie się od następnego cyklu.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Piłka nożna na Igrzyskach Letnich zacznie się od następnego cyklu.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: co cztery lata 16 drużyn U-23, każda z najwyżej $max starszymi zawodnikami. Nie liczy się do rankingu światowego.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: wyłączone w tej karierze. Włącz turniej w Ustawieniach: zacznie się od następnego cyklu.';
   }
 
   @override
@@ -25125,9 +25116,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get summerGamesNoHistory => 'Nie rozegrano jeszcze żadnej edycji.';
 
   @override
-  String get settingsCareerHeading => 'Ta kariera';
-
-  @override
   String get settingsGameHeading => 'Ustawienia gry';
 
   @override
@@ -25137,13 +25125,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Mecze, gole, asysty i czyste konta z roku nagrody przy każdym nominowanym.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Piłka nożna na Igrzyskach Letnich';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Turniej U-23 co cztery lata, dwa lata po mistrzostwach świata. Zmiana obowiązuje od następnego cyklu.';
 
   @override
   String matchAggregateShort(int home, int away) {

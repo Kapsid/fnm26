@@ -24861,21 +24861,12 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Fodbold ved Sommerlegene er slået fra i denne karriere. Slå det til under Indstillinger: det starter fra næste cyklus.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Fodbold ved Sommerlegene starter fra næste cyklus.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: hvert fjerde år, 16 U23-hold med højst $max overårige spillere hver. Den tæller ikke med på verdensranglisten.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: slået fra i denne karriere. Slå turneringen til under Indstillinger: den starter fra næste cyklus.';
   }
 
   @override
@@ -24904,9 +24895,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get summerGamesNoHistory => 'Der er endnu ikke spillet nogen udgave.';
 
   @override
-  String get settingsCareerHeading => 'Denne karriere';
-
-  @override
   String get settingsGameHeading => 'Spilindstillinger';
 
   @override
@@ -24916,13 +24904,6 @@ class AppLocalizationsDa extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Landskampe, mål, assists og rent bur fra prisåret ved hver nomineret.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Fodbold ved Sommerlegene';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'En U23-turnering hvert fjerde år, to år efter verdensmesterskabet. En ændring gælder fra næste cyklus.';
 
   @override
   String matchAggregateShort(int home, int away) {

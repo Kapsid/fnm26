@@ -24851,21 +24851,12 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Fotboll i Sommarspelen är avstängt i den här karriären. Slå på det i Inställningar: det börjar från nästa cykel.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Fotboll i Sommarspelen börjar från nästa cykel.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: vart fjärde år, 16 U23-lag med högst $max överåriga spelare var. Den räknas inte in i världsrankingen.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: avstängt i den här karriären. Slå på turneringen i Inställningar: den börjar från nästa cykel.';
   }
 
   @override
@@ -24894,9 +24885,6 @@ class AppLocalizationsSv extends AppLocalizations {
   String get summerGamesNoHistory => 'Ingen upplaga har spelats ännu.';
 
   @override
-  String get settingsCareerHeading => 'Den här karriären';
-
-  @override
   String get settingsGameHeading => 'Spelinställningar';
 
   @override
@@ -24906,13 +24894,6 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Landskamper, mål, assist och hållna nollor under prisåret vid varje nominerad.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Fotboll i Sommarspelen';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'En U23-turnering vart fjärde år, två år efter världsmästerskapet. En ändring gäller från nästa cykel.';
 
   @override
   String matchAggregateShort(int home, int away) {

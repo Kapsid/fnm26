@@ -24988,21 +24988,12 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'O futebol dos Jogos de Verão está desligado nesta carreira. Ligue-o nas Configurações: começa no próximo ciclo.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'O futebol dos Jogos de Verão começa no próximo ciclo.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: a cada quatro anos, 16 seleções sub-23 com até $max jogadores acima da idade cada. Não conta para o ranking mundial.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: desligado nesta carreira. Ligue o torneio nas Configurações: começa no próximo ciclo.';
   }
 
   @override
@@ -25031,9 +25022,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get summerGamesNoHistory => 'Nenhuma edição foi disputada ainda.';
 
   @override
-  String get settingsCareerHeading => 'Esta carreira';
-
-  @override
   String get settingsGameHeading => 'Definições do jogo';
 
   @override
@@ -25043,13 +25031,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Jogos, golos, assistências e jogos sem sofrer golos do ano do prémio ao lado de cada nomeado.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Futebol dos Jogos de Verão';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Um torneio sub-23 a cada quatro anos, dois anos depois do Campeonato Mundial. A mudança vale a partir do próximo ciclo.';
 
   @override
   String matchAggregateShort(int home, int away) {

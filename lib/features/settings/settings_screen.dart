@@ -19,7 +19,6 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
-import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/date_order.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
@@ -31,7 +30,6 @@ import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/settings/backups_card.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
-import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
@@ -147,11 +145,7 @@ class _LanguageOptions extends StatelessWidget {
 /// App settings: the sound-and-haptics toggle for match cues and the UI
 /// language selector.
 class SettingsScreen extends ConsumerWidget {
-  const SettingsScreen({this.careerId, super.key});
-
-  /// The career Settings was opened from (the hub's gear): its own settings
-  /// are shown first. Null outside a career.
-  final int? careerId;
+  const SettingsScreen({super.key});
 
   static const Key tabletLayoutKey = Key('settings.tabletLayout');
 
@@ -161,7 +155,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (useTabletLayout(context, ref)) {
-      return _SettingsTabletLayout(careerId: careerId);
+      return const _SettingsTabletLayout();
     }
     final l = AppLocalizations.of(context);
     return Scaffold(
@@ -189,97 +183,41 @@ class SettingsScreen extends ConsumerWidget {
           AppSpacing.marginMobile,
           AppSpacing.marginMobile + MediaQuery.viewPaddingOf(context).bottom,
         ),
-        children: [
-          if (careerId case final id?) ...[
-            CareerSettingsCard(careerId: id),
-            const SizedBox(height: AppSpacing.md),
-          ],
-          const _SoundHapticsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _LanguageCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _TextSizeCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _DefaultWorldCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _FreeScopeCard(),
-          const StudioSettingsRow(),
-          const SizedBox(height: AppSpacing.md),
-          const MatchViewCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _DrawStyleCard(),
-          const SizedBox(height: AppSpacing.md),
-          const DateFormatCard(),
-          const SizedBox(height: AppSpacing.md),
-          const GameSettingsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _FromDeveloperCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _TourCard(),
-          const SizedBox(height: AppSpacing.md),
-          const BackupsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _DiagnosticsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _ContactCard(),
-          const SizedBox(height: AppSpacing.md),
-          const CommunityCard(),
-          const SizedBox(height: AppSpacing.lg),
-          const _AboutFooter(),
+        children: const [
+          _SoundHapticsCard(),
+          SizedBox(height: AppSpacing.md),
+          _LanguageCard(),
+          SizedBox(height: AppSpacing.md),
+          _TextSizeCard(),
+          SizedBox(height: AppSpacing.md),
+          _DefaultWorldCard(),
+          SizedBox(height: AppSpacing.md),
+          _FreeScopeCard(),
+          StudioSettingsRow(),
+          SizedBox(height: AppSpacing.md),
+          MatchViewCard(),
+          SizedBox(height: AppSpacing.md),
+          _DrawStyleCard(),
+          SizedBox(height: AppSpacing.md),
+          DateFormatCard(),
+          SizedBox(height: AppSpacing.md),
+          GameSettingsCard(),
+          SizedBox(height: AppSpacing.md),
+          _FromDeveloperCard(),
+          SizedBox(height: AppSpacing.md),
+          _TourCard(),
+          SizedBox(height: AppSpacing.md),
+          BackupsCard(),
+          SizedBox(height: AppSpacing.md),
+          _DiagnosticsCard(),
+          SizedBox(height: AppSpacing.md),
+          _ContactCard(),
+          SizedBox(height: AppSpacing.md),
+          CommunityCard(),
+          SizedBox(height: AppSpacing.lg),
+          _AboutFooter(),
         ],
       ),
-    );
-  }
-}
-
-/// The open career's own settings (1.2.3): "Summer Games football", on by
-/// default (an older save plays them from its next cycle). A change
-/// takes effect from the career's next cycle, so a cycle under way is never
-/// altered.
-class CareerSettingsCard extends ConsumerWidget {
-  const CareerSettingsCard({required this.careerId, super.key});
-
-  final int careerId;
-
-  static const Key summerGamesKey = Key('settings.summerGames');
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final on = ref.watch(summerGamesSettingProvider(careerId)).valueOrNull;
-    if (on == null) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          l.settingsCareerHeading.capsIn(l.localeName),
-          style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        AppCard(
-          padding: EdgeInsets.zero,
-          child: SwitchListTile(
-            key: summerGamesKey,
-            value: on,
-            onChanged: (v) => setSummerGamesSetting(ref, careerId, on: v),
-            activeColor: AppColors.primary,
-            title: Text(
-              SummerGamesCopy.settingTitle(l),
-              style: AppTypography.bodyMedium,
-            ),
-            subtitle: Text(
-              withWorldNames(l, l.settingsSummerGamesBlurb),
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-            secondary: const Icon(
-              Icons.wb_sunny_outlined,
-              color: AppColors.primary,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

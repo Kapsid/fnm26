@@ -24800,21 +24800,12 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'A Nyári Játékok labdarúgása ebben a karrierben ki van kapcsolva. Kapcsold be a Beállításokban: a következő ciklustól indul.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'A Nyári Játékok labdarúgása a következő ciklustól indul.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: négyévente 16 U23-as csapat, mindegyikben legfeljebb $max korhatár feletti játékossal. Nem számít bele a világranglistába.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: ebben a karrierben kikapcsolva. Kapcsold be a tornát a Beállításokban: a következő ciklustól indul.';
   }
 
   @override
@@ -24843,9 +24834,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get summerGamesNoHistory => 'Még egy torna sem zajlott le.';
 
   @override
-  String get settingsCareerHeading => 'Ez a karrier';
-
-  @override
   String get settingsGameHeading => 'Játékbeállítások';
 
   @override
@@ -24854,13 +24842,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'A díj évének meccsei, góljai, gólpasszai és kapott gól nélküli meccsei minden jelölt mellett.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Labdarúgás a Nyári Játékokon';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes.';
 
   @override
   String matchAggregateShort(int home, int away) {

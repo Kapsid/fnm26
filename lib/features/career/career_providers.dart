@@ -370,9 +370,8 @@ class CareerService {
     /// its rollovers stamp the mark as every save's do.
     bool youthCompetitions = true,
 
-    /// Whether the career has "Summer Games football" on (1.2.3, see
-    /// `SummerGames`): its setting, and its first cycle stamped to play
-    /// them. New Game passes true (on by default for a new career); off by
+    /// Whether its first cycle plays the Summer Games (1.2.3, see
+    /// `SummerGames`); every later one does. New Game passes true; off by
     /// default here, so every test world pinned before them, and a
     /// campaign's designed one, keep their world as it was.
     bool summerGames = false,
@@ -734,7 +733,7 @@ class CareerService {
     if (youthCompetitions) {
       await _ref.read(youthSeasonServiceProvider).stamp(career.id, 0);
     }
-    // And the Summer Games, its setting on from the start (1.2.3).
+    // And the Summer Games, from the start (1.2.3).
     if (summerGames) {
       await comp.markDrawWatched(career.id, 0, SummerGames.settingKind);
       await _ref

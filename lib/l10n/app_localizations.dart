@@ -38001,12 +38001,6 @@ abstract class AppLocalizations {
   /// **'The football tournament of the Summer Games: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
   String summerGamesAbout(int max);
 
-  /// Summer Games page: the career has the setting off.
-  ///
-  /// In en, this message translates to:
-  /// **'Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.'**
-  String get summerGamesOffNote;
-
   /// Summer Games page: the setting is on but the current cycle has no tournament.
   ///
   /// In en, this message translates to:
@@ -38018,12 +38012,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
   String summerGamesAboutNamed(String name, int max);
-
-  /// Summer Games page: the career has the setting off, the tournament renamed in the editor.
-  ///
-  /// In en, this message translates to:
-  /// **'{name}: off in this career. Turn it on in Settings: it starts from the next cycle.'**
-  String summerGamesOffNoteNamed(String name);
 
   /// Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.
   ///
@@ -38061,12 +38049,6 @@ abstract class AppLocalizations {
   /// **'No edition has been played yet.'**
   String get summerGamesNoHistory;
 
-  /// Settings: heading over the open career's own settings.
-  ///
-  /// In en, this message translates to:
-  /// **'This career'**
-  String get settingsCareerHeading;
-
   /// Settings: heading over the game settings subsection (how the game presents things, on this device).
   ///
   /// In en, this message translates to:
@@ -38084,18 +38066,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Caps, goals, assists and clean sheets of the award year beside each nominee.'**
   String get settingsBallotStatsBlurb;
-
-  /// Settings: switch for the Summer Games football tournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Summer Games football'**
-  String get settingsSummerGamesTitle;
-
-  /// Settings: what the Summer Games switch does.
-  ///
-  /// In en, this message translates to:
-  /// **'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.'**
-  String get settingsSummerGamesBlurb;
 
   /// A second leg's live score bar and schedule rows: the tie's aggregate (both legs), seen from this match's sides. Very short; the abbreviation of 'aggregate' as broadcasts write it.
   ///

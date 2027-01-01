@@ -24833,21 +24833,12 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Bola sepak Sukan Musim Panas dimatikan dalam kerjaya ini. Hidupkan dalam Tetapan: ia bermula pada kitaran seterusnya.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Bola sepak Sukan Musim Panas bermula pada kitaran seterusnya.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: setiap empat tahun, 16 pasukan B-23 dengan paling banyak $max pemain senior setiap satu. Tidak dikira dalam ranking dunia.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: dimatikan dalam kerjaya ini. Hidupkan kejohanan ini dalam Tetapan: ia bermula pada kitaran seterusnya.';
   }
 
   @override
@@ -24876,9 +24867,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get summerGamesNoHistory => 'Belum ada edisi dimainkan.';
 
   @override
-  String get settingsCareerHeading => 'Kerjaya ini';
-
-  @override
   String get settingsGameHeading => 'Tetapan permainan';
 
   @override
@@ -24888,13 +24876,6 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Perlawanan, gol, bantuan dan clean sheet tahun anugerah di sebelah setiap calon.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Bola sepak Sukan Musim Panas';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.';
 
   @override
   String matchAggregateShort(int home, int away) {
