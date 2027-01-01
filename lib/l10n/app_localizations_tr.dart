@@ -19944,7 +19944,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Çok oyunculu: bir odada en fazla 4 teknik direktör, sırayla, aynı anda en fazla 5 odada. Odadaki herkesin Unlimited sahibi olması gerekir.';
+      'Çok oyunculu: bir odada en fazla 5 teknik direktör, sırayla, aynı anda en fazla 5 odada. Odadaki herkesin Unlimited sahibi olması gerekir.';
 
   @override
   String get paywallBenefitCampaigns =>

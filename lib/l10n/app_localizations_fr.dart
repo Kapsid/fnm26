@@ -20223,7 +20223,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multijoueur : jusqu’à 4 sélectionneurs par salon, à tour de rôle, dans 5 salons à la fois au maximum. Chacun dans le salon a besoin d’Illimité.';
+      'Multijoueur : jusqu’à 5 sélectionneurs par salon, à tour de rôle, dans 5 salons à la fois au maximum. Chacun dans le salon a besoin d’Illimité.';
 
   @override
   String get paywallBenefitCampaigns =>

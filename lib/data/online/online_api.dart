@@ -19,7 +19,7 @@ const int kOnlineApi = 1;
 /// everybody's, so a room only takes players of one and the same number.
 /// Raise it with any change to the match engine, to how the Classic Cups'
 /// squads or draws are made, or to what `RoomCup` writes.
-const int kOnlineEngine = 2;
+const int kOnlineEngine = 3;
 
 /// The same for a shared career: one world goes round all the managers'
 /// phones. Raise it with any change that has an older game read a career

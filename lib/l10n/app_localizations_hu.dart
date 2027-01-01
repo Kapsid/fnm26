@@ -19976,7 +19976,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Többjátékos mód: legfeljebb 4 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
+      'Többjátékos mód: legfeljebb 5 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
 
   @override
   String get paywallBenefitCampaigns =>

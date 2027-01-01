@@ -20022,7 +20022,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Flerspiller: opptil 4 trenere i et rom, som spiller etter tur, i opptil 5 rom samtidig. Alle i rommet trenger Unlimited.';
+      'Flerspiller: opptil 5 trenere i et rom, som spiller etter tur, i opptil 5 rom samtidig. Alle i rommet trenger Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

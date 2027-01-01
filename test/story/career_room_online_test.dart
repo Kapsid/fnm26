@@ -84,7 +84,7 @@ void main() {
         career: true,
         year: 2026,
         size: 5,
-        limit: Duration(hours: 24),
+        limit: Duration(minutes: 5),
         expiry: TurnExpiry.assistant,
         randomTeams: false,
       ).toJson(),

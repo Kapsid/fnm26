@@ -20012,7 +20012,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'چندنفره: تا ۴ مربی در یک اتاق که نوبتی بازی می‌کنند، در حداکثر ۵ اتاق هم‌زمان. همه افراد اتاق به نسخه نامحدود نیاز دارند.';
+      'چندنفره: تا ۵ مربی در یک اتاق که نوبتی بازی می‌کنند، در حداکثر ۵ اتاق هم‌زمان. همه افراد اتاق به نسخه نامحدود نیاز دارند.';
 
   @override
   String get paywallBenefitCampaigns =>

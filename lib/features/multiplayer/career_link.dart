@@ -292,6 +292,11 @@ class CareerLink {
     }
   }
 
+  /// Tells the room that I am playing a match of my turn.
+  Future<OnlineRoom> kickOff(OnlineRoom room) async => OnlineRoom.fromJson(
+    await _api.post('rooms/$id/match', {'version': room.version}),
+  );
+
   /// Ends my turn. The career goes to whoever is to play next.
   Future<OnlineRoom> handOver(OnlineRoom room) async {
     await noteGone(room);

@@ -20066,7 +20066,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.';
+      'Multiplayer: up to 5 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

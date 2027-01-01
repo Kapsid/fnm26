@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,7 +19,6 @@ import 'package:fnm/domain/services/classic/classic_edition.dart';
 import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
-import 'package:fnm/domain/services/online/shared_career.dart';
 import 'package:fnm/features/career/career_providers.dart' show CareerService;
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
@@ -311,8 +311,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
   bool _career = true;
   int _year = 2006;
   int? _packId;
-  int _size = 4;
-  Duration _limit = const Duration(hours: 24);
+  Duration _limit = RoomSettings.defaultLimit;
   TurnExpiry _expiry = TurnExpiry.assistant;
   bool _random = false;
   int _pauses = 3;
@@ -339,7 +338,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
       final settings = RoomSettings(
         career: _career,
         year: _career ? CareerService.cycleStart.year : _year,
-        size: _size,
+        size: RoomSettings.maxSize,
         limit: _limit,
         expiry: _expiry,
         randomTeams: _random,
@@ -359,13 +358,6 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
     });
     if (mounted) setState(() => _busy = false);
   }
-
-  /// What is not on offer in the other mode goes back to what it was.
-  void _pickMode(bool career) => setState(() {
-    _career = career;
-    _size = _size > 4 ? 4 : _size;
-    _limit = const Duration(hours: 24);
-  });
 
   Future<void> _pickCup(ClassicWorld world) async {
     final l = AppLocalizations.of(context);
@@ -429,7 +421,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
           key: NewRoomScreen.modeKey,
           value: _career,
           options: {true: l.onlineCareer, false: l.onlineClassicCup},
-          onChanged: _pickMode,
+          onChanged: (v) => setState(() => _career = v),
         ),
         const SizedBox(height: AppSpacing.sm),
         if (_career)
@@ -465,27 +457,17 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
           options: {false: l.onlineTeamsOwn, true: l.onlineTeamsRandom},
           onChanged: (v) => setState(() => _random = v),
         ),
-        OnlineHeading(l.hubReviewPlayers),
-        _Choice(
-          value: _size,
-          options: {
-            for (var n = 2; n <= (_career ? SharedCareer.maxSeats : 4); n++)
-              n: '$n',
-          },
-          onChanged: (v) => setState(() => _size = v),
-        ),
         OnlineHeading(l.onlineTurnLimit),
         _Choice(
           value: _limit,
+          perRow: 4,
           options: {
-            for (final d
-                in _career ? RoomSettings.careerLimits : RoomSettings.limits)
-              d: _limitLabel(l, d),
+            for (final d in RoomSettings.limits) d: _limitLabel(l, d),
           },
           onChanged: (v) => setState(() => _limit = v),
         ),
         // A career goes on with the assistant, and nobody plays it live yet.
-        if (_limit != Duration.zero && !_career) ...[
+        if (!_career) ...[
           OnlineHeading(l.onlineExpiry),
           _Choice(
             value: _expiry,
@@ -512,36 +494,52 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
   }
 }
 
-/// One of a few, side by side.
+/// One of a few, side by side, [perRow] of them in a row.
 class _Choice<T extends Object> extends StatelessWidget {
   const _Choice({
     required this.value,
     required this.options,
     required this.onChanged,
+    this.perRow = 8,
     super.key,
   });
 
   final T value;
   final Map<T, String> options;
   final ValueChanged<T> onChanged;
+  final int perRow;
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<T>(
-    showSelectedIcon: false,
-    style: SegmentedButton.styleFrom(
-      selectedBackgroundColor: AppColors.silverHigh,
-      selectedForegroundColor: SilverPlate.ink,
-    ),
-    expandedInsets: EdgeInsets.zero,
-    segments: [
-      for (final MapEntry(key: v, value: label) in options.entries)
-        ButtonSegment(
-          value: v,
-          label: Text(label, textAlign: TextAlign.center, maxLines: 2),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, row) in options.entries.slices(perRow).indexed) ...[
+        if (i > 0) const SizedBox(height: AppSpacing.sm),
+        SegmentedButton<T>(
+          showSelectedIcon: false,
+          // What is picked may be in another row.
+          emptySelectionAllowed: true,
+          style: SegmentedButton.styleFrom(
+            selectedBackgroundColor: AppColors.silverHigh,
+            selectedForegroundColor: SilverPlate.ink,
+          ),
+          expandedInsets: EdgeInsets.zero,
+          segments: [
+            for (final MapEntry(key: v, value: label) in row)
+              ButtonSegment(
+                value: v,
+                label: Text(label, textAlign: TextAlign.center, maxLines: 2),
+              ),
+          ],
+          selected: {
+            for (final o in row)
+              if (o.key == value) value,
+          },
+          // A tap on the one picked leaves it so.
+          onSelectionChanged: (s) => onChanged(s.firstOrNull ?? value),
         ),
+      ],
     ],
-    selected: {value},
-    onSelectionChanged: (s) => onChanged(s.first),
   );
 }
 

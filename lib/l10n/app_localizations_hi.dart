@@ -19934,7 +19934,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'मल्टीप्लेयर: एक कमरे में 4 तक मैनेजर, बारी-बारी से, और एक साथ 5 तक कमरे। कमरे में हर किसी को अनलिमिटेड चाहिए।';
+      'मल्टीप्लेयर: एक कमरे में 5 तक मैनेजर, बारी-बारी से, और एक साथ 5 तक कमरे। कमरे में हर किसी को अनलिमिटेड चाहिए।';
 
   @override
   String get paywallBenefitCampaigns =>
