@@ -4,7 +4,17 @@ import { notify } from "./push";
 import { type Env, type Json, shuffled } from "./util";
 
 export const MODES = ["classic", "career"] as const;
-export const LIMITS = [0, 300, 3600, 86_400] as const;
+/**
+ * Seconds a turn may take. None (0) and three days are what games from before
+ * the shorter ones may still ask for.
+ */
+export const LIMITS = [60, 180, 300, 900, 1800, 3600, 14_400, 86_400, 0, 259_200] as const;
+/** The most managers in a room. */
+export const MAX_SIZE = 5;
+/** A match kicked off in time is not lost to a short limit: it gets this long. */
+const MATCH_TIME = 15 * 60_000;
+/** And so long has a rival to come and play one live. */
+const LIVE_WAIT = 3 * 60_000;
 
 export interface Settings {
   mode: (typeof MODES)[number];
@@ -33,6 +43,8 @@ interface Turn {
   player: string;
   since: number;
   deadline: number | null;
+  /** Whether a match of this turn has been given its time already. */
+  match?: boolean;
 }
 
 interface LogEntry {
@@ -65,6 +77,14 @@ const no = (status: number, error: string): Reply => ({ status, error });
 
 /** How long a room nobody touches is kept. */
 const IDLE = 60 * 86_400_000;
+const CAREER_IDLE = 180 * 86_400_000;
+
+/** What a shared career's pieces may be called, and how big they may get. */
+const PART = /^[0-9a-f]{32}(-\d{1,2})?$/;
+const MAX_PART = 1_400_000;
+const MAX_CAREER = 80_000_000;
+/** How much of it one answer carries. */
+const PARTS_AT_ONCE = 3_000_000;
 
 /**
  * One room: who sits in it, whose turn it is and the game itself. Everything
@@ -127,10 +147,69 @@ export class Room extends DurableObject<Env> {
     };
   }
 
-  async join(player: string, engine: number): Promise<Reply> {
+  /**
+   * The pieces [names] of a shared career, as many as one answer holds: the
+   * rest is asked for again. One that is gone belongs to a state that is, too.
+   */
+  async parts(player: string, names: string[]): Promise<Reply> {
+    if (!this.member(player)) return no(403, "not_member");
+    const sql = this.pieces();
+    const parts: Json = {};
+    let size = 0;
+    for (const name of names) {
+      const row = sql.exec<{ data: string }>("SELECT data FROM parts WHERE name = ?", name).toArray()[0];
+      if (!row) return no(409, "stale");
+      size += row.data.length;
+      if (size > PARTS_AT_ONCE && Object.keys(parts).length > 0) break;
+      parts[name] = row.data;
+    }
+    return { ok: { parts } };
+  }
+
+  /** Where a shared career's pieces are kept. */
+  private pieces(): SqlStorage {
+    const { sql } = this.ctx.storage;
+    sql.exec("CREATE TABLE IF NOT EXISTS parts (name TEXT PRIMARY KEY, data TEXT NOT NULL)");
+    return sql;
+  }
+
+  /** Takes pieces in ahead of the state that is made of them. */
+  private async keepParts(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    if (m.settings.mode !== "career") return no(409, "not_playing");
+    if (m.phase === "lobby" ? m.host !== player : !this.mayPlay(player)) return no(409, "not_your_turn");
+    const parts = body["parts"];
+    if (parts === null || typeof parts !== "object") return no(400, "bad_request");
+    const all = Object.entries(parts as Json);
+    if (!all.every(([name, data]) => PART.test(name) && typeof data === "string" && data.length <= MAX_PART)) {
+      return no(400, "bad_request");
+    }
+    const sql = this.pieces();
+    const { size } = sql.exec<{ size: number }>("SELECT COALESCE(SUM(LENGTH(data)), 0) AS size FROM parts").one();
+    if (size + all.reduce((n, [, data]) => n + (data as string).length, 0) > MAX_CAREER) return no(413, "too_large");
+    for (const [name, data] of all) {
+      sql.exec("INSERT OR REPLACE INTO parts (name, data) VALUES (?, ?)", name, data as string);
+    }
+    return { ok: {} };
+  }
+
+  /** Whether everything a state is made of is here; what is not of it goes. */
+  private onlyParts(names: unknown): boolean {
+    if (!Array.isArray(names) || names.length > 5000 || !names.every((n) => typeof n === "string")) return false;
+    const sql = this.pieces();
+    const held = new Set(sql.exec<{ name: string }>("SELECT name FROM parts").toArray().map((r) => r.name));
+    const want = new Set(names as string[]);
+    for (const n of want) if (!held.has(n)) return false;
+    for (const n of held) if (!want.has(n)) sql.exec("DELETE FROM parts WHERE name = ?", n);
+    return true;
+  }
+
+  async join(player: string, engine: number, career: number | null): Promise<Reply> {
     const m = this.meta;
     if (!m) return no(404, "no_room");
     if (this.member(player)) return { ok: this.shown() };
+    // A game from before the shared career does not say it can play one.
+    if (m.settings.mode === "career") engine = career ?? 0;
     // One phone's result is everyone's, so all must run the same rules.
     if (engine !== m.engine) return no(409, engine < m.engine ? "update_needed" : "room_older");
     if (m.phase !== "lobby") return no(409, "already_started");
@@ -197,8 +276,17 @@ export class Room extends DurableObject<Env> {
       case "turn":
         result = await this.playTurn(player, body);
         break;
+      case "parts":
+        result = await this.keepParts(player, body);
+        break;
+      case "career":
+        result = await this.playCareer(player, body);
+        break;
       case "draft":
         result = await this.keepDraft(player, body);
+        break;
+      case "match":
+        result = this.beginMatch(player, body);
         break;
       case "live":
         result = await this.openLive(player, body);
@@ -285,14 +373,70 @@ export class Room extends DurableObject<Env> {
       return no(409, "stale");
     }
     if (typeof body["state"] !== "string") return no(400, "bad_request");
+    if (m.settings.mode === "career" && !this.onlyParts(body["parts"])) return no(409, "parts_missing");
     if (!this.setTurn(body["next"])) return no(400, "bad_request");
     m.phase = "playing";
     await this.keep(body["state"]);
     return null;
   }
 
+  /** Whether the turn is [player]'s to play: theirs, or run out. */
+  private mayPlay(player: string): boolean {
+    const turn = this.meta!.turn;
+    return turn !== null && (turn.player === player || this.expired(turn));
+  }
+
+  /**
+   * Takes in how far a shared career has come. The turn goes to `next`, who
+   * may be the same player: the career is saved after every match, and the
+   * time they have starts again only when they have played one.
+   */
+  private async playCareer(player: string, body: Json): Promise<Reply | null> {
+    const m = this.meta!;
+    const turn = m.turn;
+    if (m.phase !== "playing" || !turn || m.settings.mode !== "career") return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    if (!this.mayPlay(player)) return no(409, "not_your_turn");
+    const matches = body["matches"];
+    if (
+      typeof body["state"] !== "string" || !Array.isArray(matches) || matches.length > 60 ||
+      !matches.every((x) => x !== null && typeof x === "object") || JSON.stringify(matches).length > 20_000
+    ) {
+      return no(400, "bad_request");
+    }
+    if (!m.members.some((x) => x.id === body["next"])) return no(400, "bad_request");
+    if (!this.onlyParts(body["parts"])) return no(409, "parts_missing");
+    const by = turn.player === player ? "player" : "assistant";
+    const same = body["next"] === turn.player;
+    if (!same || matches.length > 0 || by === "assistant") this.setTurn(body["next"]);
+    const at = Date.now();
+    for (const match of matches as Json[]) m.log.push({ at, player: turn.player, by, match });
+    m.log = m.log.slice(-60);
+    await this.keep(body["state"]);
+    for (const match of matches as Json[]) await this.fileMatch(turn.player, match);
+    return null;
+  }
+
+  /** A match of a shared career is being played by the one on turn. */
+  private beginMatch(player: string, body: Json): Reply | null {
+    const m = this.meta!;
+    if (m.phase !== "playing" || !m.turn || m.settings.mode !== "career") return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    if (m.turn.player !== player) return no(409, "not_your_turn");
+    this.giveMatchTime(m.turn);
+    return null;
+  }
+
+  /** Once a turn, so that nobody holds the others up for good. */
+  private giveMatchTime(turn: Turn) {
+    if (turn.match) return;
+    turn.match = true;
+    atLeast(turn, MATCH_TIME);
+  }
+
   private async playTurn(player: string, body: Json): Promise<Reply | null> {
     const m = this.meta!;
+    if (m.settings.mode === "career") return no(409, "not_playing");
     const turn = m.turn;
     if (m.phase !== "playing" || !turn) return no(409, "not_playing");
     if (body["version"] !== m.version) return no(409, "stale");
@@ -319,6 +463,7 @@ export class Room extends DurableObject<Env> {
     if (m.turn.player !== player || this.expired(m.turn)) return no(409, "not_your_turn");
     if (this.live && this.live.phase !== "waiting") return no(409, "live_on");
     if (typeof body["state"] !== "string") return no(400, "bad_request");
+    this.giveMatchTime(m.turn);
     const { version, state, next, match } = body;
     this.draft = { version, state, next, match };
     await this.ctx.storage.put("draft", this.draft);
@@ -367,7 +512,7 @@ export class Room extends DurableObject<Env> {
       (k) => match[k],
     ) as number[];
     if (!rival || rival.id === player) return;
-    if (![fixture, gf, ga].every((n) => Number.isInteger(n) && n! >= 0 && n! < 100_000)) return;
+    if (![fixture, gf, ga].every((n) => Number.isInteger(n) && n! >= 0 && n! < 10_000_000)) return;
     if (![-1, 0, 1].includes(outcome!)) return;
     await this.env.DB.prepare(
       `INSERT OR IGNORE INTO matches (room, fixture, a, b, goals_a, goals_b, outcome, is_final, mode, at)
@@ -395,6 +540,7 @@ export class Room extends DurableObject<Env> {
     }
     this.live = newLive(fixture as number, m.version, players as [string, string], m.settings.pauses, Date.now());
     await this.ctx.storage.put("live", this.live);
+    atLeast(m.turn, LIVE_WAIT);
     return null;
   }
 
@@ -509,7 +655,7 @@ export class Room extends DurableObject<Env> {
   private async save() {
     const m = this.meta!;
     await this.ctx.storage.put("meta", m);
-    await this.ctx.storage.setAlarm(Date.now() + IDLE);
+    await this.ctx.storage.setAlarm(Date.now() + (m.settings.mode === "career" ? CAREER_IDLE : IDLE));
     await this.env.DB.batch([
       this.env.DB.prepare(
         "UPDATE rooms SET host = ?, settings = ?, phase = ?, turn = ?, deadline = ?, updated_at = ? WHERE id = ?",
@@ -539,6 +685,11 @@ export class Room extends DurableObject<Env> {
 }
 
 const seat = (id: string): Member => ({ id, nation: null, ready: false, left: false, lineup: null });
+
+/** Lets [turn] run for [ms] more at the least. */
+function atLeast(turn: Turn, ms: number) {
+  if (turn.deadline !== null) turn.deadline = Math.max(turn.deadline, Date.now() + ms);
+}
 
 const isNation = (n: unknown): n is number =>
   typeof n === "number" && Number.isInteger(n) && n > 0 && n < 1_000_000;

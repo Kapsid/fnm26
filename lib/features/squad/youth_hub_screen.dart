@@ -4,11 +4,11 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of 'youth_screen.dart';
 
-/// The youth hub of 1.2.0 (behind `kYouthTeams`): the nation's two youth
+/// The youth hub of 1.2.0 (behind `kYouthTeams`): the nation's youth
 /// sides beside the pyramid it already had.
 ///
 /// Tabs: Overview (the best players of every age group, the way into the
-/// pyramid, both sides and their next matches, the youth settings; no
+/// pyramid, the sides and their next matches, the youth settings; no
 /// tables), one page per side, the pyramid's levels and the manager's
 /// watchlist.
 class YouthHubScreen extends ConsumerWidget {
@@ -20,9 +20,13 @@ class YouthHubScreen extends ConsumerWidget {
 
   static const Key tabletLayoutKey = Key('youthHub.tabletLayout');
 
+  /// The overview, a page per side, the pyramid and the watchlist.
+  static final int tabCount = youthLevels.length + 3;
+
   final int careerId;
 
-  /// The tab it opens on (`?tab=`): 0 the overview, 1 the U-21, 2 the U-19.
+  /// The tab it opens on (`?tab=`): 0 the overview, then a page per side
+  /// in [youthLevels]' order (1 the U-21, 2 the U-19, 3 the U-17).
   final int initialTab;
 
   @override
@@ -30,14 +34,14 @@ class YouthHubScreen extends ConsumerWidget {
     if (TabletShellScope.isActive(context)) {
       return _YouthHubTabletLayout(
         careerId: careerId,
-        initialTab: initialTab.clamp(0, 4),
+        initialTab: initialTab.clamp(0, tabCount - 1),
       );
     }
     final l = AppLocalizations.of(context);
     final pyramid = ref.watch(youthPyramidProvider(careerId));
     return DefaultTabController(
-      length: 5,
-      initialIndex: initialTab.clamp(0, 4),
+      length: tabCount,
+      initialIndex: initialTab.clamp(0, tabCount - 1),
       child: Scaffold(
         appBar: AppBar(
           leading: IconButton(
@@ -77,8 +81,8 @@ class YouthHubScreen extends ConsumerWidget {
           bottom: AppSegmentedTabBar(
             tabs: [
               SegmentTab(l.youthTabOverview),
-              SegmentTab(l.teamU21Label),
-              SegmentTab(l.teamU19Label),
+              for (final level in youthLevels)
+                SegmentTab(teamLevelLabel(l, level)),
               SegmentTab(l.youthTabPyramid),
               SegmentTab(l.youthWatching),
             ],
@@ -87,8 +91,8 @@ class YouthHubScreen extends ConsumerWidget {
         body: TabBarView(
           children: [
             _YouthOverview(careerId: careerId),
-            YouthTeamPage(careerId: careerId, level: TeamLevel.u21),
-            YouthTeamPage(careerId: careerId, level: TeamLevel.u19),
+            for (final level in youthLevels)
+              YouthTeamPage(careerId: careerId, level: level),
             pyramid.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (e, _) => Center(child: Text('$e')),
@@ -186,6 +190,8 @@ class YouthBadge extends StatelessWidget {
     ),
     child: Text(
       text,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
       style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
     ),
   );
@@ -211,7 +217,7 @@ class YouthStars extends StatelessWidget {
 /// The youth hub's dashboard (tester, 2026-12: "first the best players,
 /// then the pyramid, then the next matches, the settings at the bottom; no
 /// tables on the hub"): a match waiting for him, the five best players of
-/// every age group together, the way into the pyramid, both sides' cards
+/// every age group together, the way into the pyramid, the sides' cards
 /// over their next matches, then the youth settings. The tables stay on
 /// each side's page and the championship pages.
 class _YouthOverview extends ConsumerWidget {
@@ -308,7 +314,9 @@ class _YouthOverview extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         AppCard(
           key: pyramidLinkKey,
-          onTap: () => DefaultTabController.maybeOf(context)?.animateTo(3),
+          onTap: () => DefaultTabController.maybeOf(context)?.animateTo(
+            youthLevels.length + 1,
+          ),
           child: Row(
             children: [
               const Icon(
@@ -344,22 +352,17 @@ class _YouthOverview extends ConsumerWidget {
             ],
           ),
         ),
-        // 3. Both sides and their next matches.
+        // 3. The sides and their next matches.
         _HubHeading(l.youthNextMatchesTitle),
-        if (cards.length == 2) ...[
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(child: cards[0]),
-                const SizedBox(width: AppSpacing.sm),
-                Expanded(child: cards[1]),
-              ],
-            ),
-          ),
+        if (cards.isNotEmpty) ...[
+          // One under the other: three side by side leave no room for the
+          // form on a phone.
+          for (final (i, c) in cards.indexed) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.sm),
+            c,
+          ],
           const SizedBox(height: AppSpacing.sm),
-        ] else
-          for (final c in cards) ...[c, const SizedBox(height: AppSpacing.sm)],
+        ],
         YouthNextMatchesCard(careerId: careerId),
         // 4. The settings, at the bottom.
         _HubHeading(l.settingsTitle),
@@ -409,7 +412,7 @@ class _BestRow extends StatelessWidget {
                 ),
               ),
             ),
-            PlayerPosTile(p),
+            SizedBox(width: 38, child: TacticalChip(p.position.label)),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
@@ -559,7 +562,7 @@ class _TeamCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final max = YouthPools.maxPool(team.level);
+    final max = youthMost(team.level);
     final s = team.setup;
     return AppCard(
       key: Key('youthHub.team.${team.level.name}'),
@@ -571,38 +574,54 @@ class _TeamCard extends StatelessWidget {
           Row(
             children: [
               YouthLevelBadge(team.level),
-              const Spacer(),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: YouthBadge(
+                    s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine,
+                  ),
+                ),
+              ),
               RowChevron.onward(
                 size: 18,
                 color: youthAccent(team.level),
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.xs),
-          YouthBadge(s.hasCoach ? l.youthBadgeCoach : l.youthBadgeMine),
           const SizedBox(height: AppSpacing.sm),
-          if (recent.isEmpty)
-            Text(
-              l.youthNoForm,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            )
-          else
-            YouthFormLine(
-              key: Key('youthHub.form.${team.level.name}'),
-              recent: recent,
-              teamId: team.teamId,
-            ),
-          const SizedBox(height: AppSpacing.xs),
-          if (poolSize != null)
-            Text(
-              l.youthPoolCount(poolSize!, max),
-              key: Key('youthHub.count.${team.level.name}'),
-              style: AppTypography.labelMedium.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
+          Row(
+            children: [
+              if (recent.isEmpty)
+                Expanded(
+                  child: Text(
+                    l.youthNoForm,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTypography.labelSmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                    ),
+                  ),
+                )
+              else ...[
+                YouthFormLine(
+                  key: Key('youthHub.form.${team.level.name}'),
+                  recent: recent,
+                  teamId: team.teamId,
+                ),
+                const Spacer(),
+              ],
+              // The U-17 has no pool of its own to keep under a limit.
+              if (poolSize != null && youthPoolLevels.contains(team.level))
+                Text(
+                  l.youthPoolCount(poolSize!, max),
+                  key: Key('youthHub.count.${team.level.name}'),
+                  style: AppTypography.labelMedium.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
         ],
       ),
     );

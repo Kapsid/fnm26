@@ -215,6 +215,10 @@ class _StadiumDetailScreenState extends ConsumerState<StadiumDetailScreen> {
                 color: AppColors.onSurfaceVariant,
               ),
             ),
+            BudgetSetAsideNote(
+              setAside: v.setAside,
+              padding: const EdgeInsets.only(top: 6),
+            ),
           ],
         ),
       ),

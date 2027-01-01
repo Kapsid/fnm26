@@ -112,7 +112,7 @@ class AppDatabase extends _$AppDatabase {
   /// full set of upgrade paths from it — see `schema_migration_test.dart`.
   /// A hand-written list of paths is a step somebody forgets on the bump that
   /// matters.
-  static const int currentSchemaVersion = 68;
+  static const int currentSchemaVersion = 69;
 
   @override
   int get schemaVersion => currentSchemaVersion;
@@ -517,6 +517,17 @@ class AppDatabase extends _$AppDatabase {
         // from then on.
         from67To68: (m, schema) async {
           await m.createTable(schema.shirtNumbers);
+        },
+        // 68 -> 69: three more things the manager can be good at. Every save
+        // starts them at the neutral level, so it plays as it did.
+        from68To69: (m, schema) async {
+          for (final column in [
+            schema.careers.skillScouting,
+            schema.careers.skillDiplomacy,
+            schema.careers.skillMotivation,
+          ]) {
+            await m.addColumn(schema.careers, column);
+          }
         },
       )(m, from, to);
     },

@@ -17,12 +17,14 @@ import 'package:fnm/shared/widgets/widgets.dart';
 /// 2026-12: "don't use the gradients, use a full colour"), with
 /// [AppColors.onYouth] type on it.
 
-/// [level]'s accent: teal for the U-21, violet for the U-19; the app's
+/// [level]'s accent: teal for the U-21, violet for the U-19, rose for
+/// the U-17; the app's
 /// primary for the senior side.
 Color youthAccent(TeamLevel level) => switch (level) {
   TeamLevel.u21 => AppColors.youthU21,
   TeamLevel.u19 => AppColors.youthU19,
   TeamLevel.u23 => AppColors.youthU23,
+  TeamLevel.u17 => AppColors.youthU17,
   TeamLevel.senior => AppColors.primary,
 };
 
@@ -31,6 +33,7 @@ String teamLevelLabel(AppLocalizations l, TeamLevel level) => switch (level) {
   TeamLevel.u21 => l.teamU21Label,
   TeamLevel.u19 => l.teamU19Label,
   TeamLevel.u23 => l.teamU23Label,
+  TeamLevel.u17 => l.teamU17Label,
   TeamLevel.senior => l.teamSeniorLabel,
 };
 

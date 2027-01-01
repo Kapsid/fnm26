@@ -11,6 +11,8 @@ import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/tournaments/nations_cup_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -97,6 +99,29 @@ void main() {
     expect(find.text('FINALS FOUR'), findsOneWidget);
     expect(find.text('SCORERS'), findsOneWidget);
     expect(find.text('HISTORY'), findsOneWidget);
+  });
+
+  testWidgets("a custom world's name for Europe's cup is its title", (
+    tester,
+  ) async {
+    addTearDown(() => ActiveWorld.current = ActiveWorld.none);
+    await pumpScreen(tester);
+    expect(find.text('NATIONS CUP'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+
+    ActiveWorld.current = ActiveWorld(
+      const WorldPack(
+        uuid: 'real',
+        name: 'Real',
+        author: '',
+        formatVersion: kPackFormatVersion,
+        madeWithVersion: '1.2.3',
+        competitions: {'Nations Cup': 'UEFA Nations League'},
+      ),
+    );
+    await pumpScreen(tester);
+    expect(find.text('UEFA NATIONS LEAGUE'), findsOneWidget);
+    expect(find.text('NATIONS CUP'), findsNothing);
   });
 
   // Another confederation's cup, opened from the tournaments screen: the

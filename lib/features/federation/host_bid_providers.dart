@@ -24,6 +24,7 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/nation/nation_geography.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
@@ -95,6 +96,7 @@ class HostBidOffer {
     required this.freeFunds,
     this.partners = const [],
     this.soloAllowed = true,
+    this.persuasion = 1,
   });
 
   final int careerId;
@@ -141,17 +143,23 @@ class HostBidOffer {
   /// then a partner must be chosen.
   final bool soloAllowed;
 
+  /// What the manager's diplomacy multiplies the chance by.
+  final double persuasion;
+
   /// The quote of a bid of [levels], alone or (with [partner]) jointly.
   HostBidQuote quote(int levels, {HostBidPartnerOption? partner}) =>
-      partner == null
-      ? HostBidOdds.quote(size: size, today: today, levels: levels)
-      : HostBidOdds.jointQuote(
-          size: partner.size,
-          today: today,
-          levels: levels,
-          partnerRank: partner.nation.ranking,
-          neighbour: partner.neighbour,
-        );
+      HostBidOdds.persuaded(
+        partner == null
+            ? HostBidOdds.quote(size: size, today: today, levels: levels)
+            : HostBidOdds.jointQuote(
+                size: partner.size,
+                today: today,
+                levels: levels,
+                partnerRank: partner.nation.ranking,
+                neighbour: partner.neighbour,
+              ),
+        persuasion,
+      );
 
   /// The grant a won bid of [levels] pays, alone or jointly.
   int bonus(int levels, {HostBidPartnerOption? partner}) => partner == null
@@ -665,6 +673,8 @@ typedef HostBidArg = ({int careerId, int? nationId});
 final AutoDisposeFutureProviderFamily<List<HostBidStatus>, HostBidArg>
 hostBidStatusProvider = FutureProvider.autoDispose
     .family<List<HostBidStatus>, HostBidArg>((ref, arg) async {
+      // No bids in a career shared by several managers (see [SharedWorld]).
+      if (ref.watch(sharedWorldProvider) != null) return const [];
       final careerId = arg.careerId;
       final careers = ref.watch(careerRepositoryProvider);
       final comp = ref.watch(competitionRepositoryProvider);
@@ -828,6 +838,9 @@ hostBidStatusProvider = FutureProvider.autoDispose
                   freeFunds: funds,
                   partners: partners,
                   soloAllowed: estateOk,
+                  persuasion: ManagerSkills.bidPersuasion(
+                    career.skillDiplomacy,
+                  ),
                 )
               : null,
         );

@@ -112,7 +112,7 @@ void main() {
       final repo = s.c.read(youthCompetitionRepositoryProvider);
       final mine = TeamId.of(s.career.nationId, TeamLevel.u23);
 
-      // On by default for this career, and its first cycle plays them.
+      // This career's first cycle plays them.
       expect(await comp.hasWatchedDraw(id, 0, SummerGames.settingKind), isTrue);
       expect(await youth.summerGamesOn(id, 0), isTrue);
 
@@ -258,7 +258,7 @@ void main() {
     },
   );
 
-  test('an old save (no setting) is left alone in the cycle under way and '
+  test('an old save is left alone in the cycle under way and '
       'plays the Summer Games from the next', () async {
     final s = await _save(summerGames: false);
     final id = s.career.id;
@@ -269,8 +269,8 @@ void main() {
     expect(await youth.summerGamesOn(id, 0), isFalse);
 
     await youth.catchUp(id, DateTime(2027, 7, 15));
-    // On without a choice made, but this cycle is left exactly as it was.
-    expect(await youth.summerGamesSetting(id), isTrue);
+    // It plays them, but this cycle is left exactly as it was.
+    expect(await youth.playsSummerGames(id), isTrue);
     await youth.catchUp(id, DateTime(2028, 8, 20));
     expect(await youth.summerField(id, 2028), isNull);
     expect(
@@ -285,30 +285,21 @@ void main() {
     await youth.stampSummerGames(id, 1);
     expect(await youth.summerGamesOn(id, 1), isTrue);
     expect(await youth.summerGamesOn(id, 0), isFalse);
-    expect(await youth.summerGamesSetting(id), isTrue);
+    expect(await youth.playsSummerGames(id), isTrue);
   });
 
-  test('a save that turned them off stays off at the rollover', () async {
+  test('a save that turned them off in Settings, when it could, joins at the '
+      'rollover', () async {
     final s = await _save(summerGames: false);
     final id = s.career.id;
     final comp = s.c.read(competitionRepositoryProvider);
     final youth = s.c.read(youthSeasonServiceProvider);
-    await comp.markDrawWatched(id, 0, SummerGames.offKind);
+    // The mark the old switch left.
+    await comp.markDrawWatched(id, 0, 'summerGamesOff');
+    expect(await youth.playsSummerGames(id), isTrue);
     await youth.stampSummerGames(id, 1);
-    expect(await youth.summerGamesSetting(id), isFalse);
-    expect(await youth.summerGamesOn(id, 1), isFalse);
-  });
-
-  test('turned off before the choice was kept: a cycle stamped to play them '
-      'without the setting reads as off', () async {
-    final s = await _save(summerGames: true);
-    final id = s.career.id;
-    final comp = s.c.read(competitionRepositoryProvider);
-    final youth = s.c.read(youthSeasonServiceProvider);
-    await comp.unmarkDrawWatched(id, 0, SummerGames.settingKind);
-    await youth.stampSummerGames(id, 1);
-    expect(await youth.summerGamesSetting(id), isFalse);
-    expect(await youth.summerGamesOn(id, 1), isFalse);
+    expect(await youth.summerGamesOn(id, 1), isTrue);
+    expect(await youth.summerGamesOn(id, 0), isFalse);
   });
 
   test('a campaign run is off until it is moved into the saves', () async {
@@ -317,8 +308,8 @@ void main() {
     final comp = s.c.read(competitionRepositoryProvider);
     final youth = s.c.read(youthSeasonServiceProvider);
     await comp.markDrawWatched(id, 0, 'campaign:${Campaigns.all.first.id}');
-    expect(await youth.summerGamesSetting(id), isFalse);
+    expect(await youth.playsSummerGames(id), isFalse);
     await comp.markDrawWatched(id, 0, campaignMovedKind);
-    expect(await youth.summerGamesSetting(id), isTrue);
+    expect(await youth.playsSummerGames(id), isTrue);
   });
 }

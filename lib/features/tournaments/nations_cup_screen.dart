@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/competition/group_advancement.dart';
 import 'package:fnm/domain/services/competition/na_nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/nations_cups.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/features/tournaments/na_championship_route.dart';
 import 'package:fnm/features/tournaments/na_ranking_view.dart';
@@ -84,8 +85,12 @@ class _NationsCupScreenState extends ConsumerState<NationsCupScreen>
     final liveTab = _ncLiveTab(view);
     final zones = view?.format == NationsCupFormat.zones;
     final na = _hasNaRanking(view);
-    // Europe's cup keeps the title it always had; the others are named.
-    final title = view == null || view.cupName == NationsCups.europe
+    // Europe's cup keeps the title it always had, unless a custom world
+    // renamed it; the others are named.
+    final title =
+        view == null ||
+            (view.cupName == NationsCups.europe &&
+                ActiveWorld.current.competition(view.cupName) == null)
         ? l.tourContNationsCup
         : competitionLabel(l, view.cupName).capsIn(l.localeName);
     return DefaultTabController(

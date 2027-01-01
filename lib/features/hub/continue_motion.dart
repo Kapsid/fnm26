@@ -67,7 +67,10 @@ enum ContinueMotion {
           ? lineUp
           : callUp,
     HubEventKind.press => press,
-    HubEventKind.advance || HubEventKind.watchTournament => forward,
+    HubEventKind.advance ||
+    HubEventKind.watchTournament ||
+    HubEventKind.handOver ||
+    HubEventKind.waiting => forward,
     HubEventKind.budget ||
     HubEventKind.ticketPricing ||
     HubEventKind.sponsor => money,

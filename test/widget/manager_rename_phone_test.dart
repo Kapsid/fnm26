@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 
 import '../helpers/seeded_save.dart';
@@ -21,6 +22,14 @@ Future<SeededSave> _open(WidgetTester tester) async {
       // with no awaits is never left in that state. Revisit at the Riverpod 3
       // upgrade.
       moraleProvider(kSeededCareerId).overrideWith((ref) async => 50),
+      // Nor the youth bonuses: the staff card that reads them is scrolled out
+      // of the built part of the list.
+      youthBonusByCycleProvider(
+        kSeededCareerId,
+      ).overrideWith((ref) async => const {}),
+      intakeStandingByCycleProvider(
+        kSeededCareerId,
+      ).overrideWith((ref) async => const {}),
     ],
   );
   await pumpRoute(tester, save, '${Routes.manager}?careerId=${save.careerId}');

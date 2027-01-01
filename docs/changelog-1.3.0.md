@@ -5,9 +5,10 @@
 
 ## Multiplayer (Neomezené FNM)
 
-- **Místnosti pro 2 až 4 trenéry**, nejvýš pět najednou. Každý má svůj tým a střídáte se v Klasickém poháru. Tým si vyberete, nebo je losujete všem.
-- **Živý zápas proti sobě**, když se vaše týmy potkají, s pauzami (výchozí tři na trenéra a zápas, jde změnit).
-- **Limit na tah** a volba, co se stane, když vyprší: odehraje asistent, nebo prohra 0:3.
+- **Společná kariéra pro 2 až 5 trenérů**, hlavní režim: každý vede svou zemi ve stejném světě a hraje normální kariéru, po tazích. Vzájemný zápas odehraje ten, kdo je na tahu, proti uložené sestavě soupeře.
+- **Klasický pohár** jako druhý režim, také pro 2 až 5 trenérů. Nejvýš pět místností najednou. Tým si vyberete, nebo je losujete všem.
+- **Živý zápas proti sobě** v Klasickém poháru, když se vaše týmy potkají, s pauzami (výchozí tři na trenéra a zápas, jde změnit).
+- **Limit na tah** od 1 minuty po 1 den a volba, co se stane, když vyprší: odehraje asistent, nebo prohra 0:3 (jen v Klasickém poháru).
 - **Vlastní databáze z Editoru** jako svět místnosti.
 - **Pozvánky** přezdívkou nebo kódem.
 - **Online profil:** přezdívka a vlajka, bez e-mailu a hesla; záložní kód ho přenese do jiného telefonu.
@@ -23,10 +24,12 @@
 - **Obličeje hráčů.**
 - **Tři kampaně:** Sto let (Uruguay), Hvězdy knížectví (Monako) a Jen z domova (Brazílie).
 - **Balíček Tisk:** jedenáct míst pro tiskovku, podle výběru nebo ročního období.
+- **Tým U-17** vedle U-21 a U-19: vlastní nominace, taktika a kalendář, kontinentální mistrovství každý rok a světové každé dva. Vede ho trenér, dokud si ho nevezmete. V rozehrané kariéře od příštího cyklu.
 - **Severoamerický Pohár národů každé dva roky**; rozehraný cyklus zůstává, jak je.
 
 ## Úpravy
 
+- **Letní hry jdou v Editoru přejmenovat** jako ostatní soutěže; vlastní název se ukáže všude ve hře.
 - Nabídky práce po velmi dobrém cyklu jsou o něco skromnější.
 - **Slabé a střední země mohou dlouhodobě růst.** Lepší tým vychová lepší mladé v každé zemi mimo 50 nejlepších, pokud má akademii aspoň na 2. úrovni. Ročníky mladých se v každé kariéře liší. Rozehrané kariéry od dalšího ročníku.
 - Popis Neomezeného FNM uvádí multiplayer, kampaně i Klasické poháry.
@@ -39,7 +42,7 @@ Hra pro jednoho hráče běží dál celá offline a bez účtu.
 
 ```
 MULTIPLAYER
-Pozvěte přátele do místnosti pro 2 až 4 trenéry, každý si vezme svůj tým a střídáte se v Klasickém poháru. Když se potkáte, hrajete zápas živě proti sobě. Hraje se s Neomezeným FNM.
+Hrajte společnou kariéru online: 2 až 5 trenérů, každý se svou zemí, v jednom světě a po tazích. Nebo si dejte Klasický pohár, kde se utkáte i živě. Hraje se s Neomezeným FNM.
 
 VÝZVA MĚSÍCE
 Každý měsíc nový úkol a žebříček. Zdarma pro všechny.
@@ -57,7 +60,7 @@ Když hrajete sami, jde to dál offline a bez účtu.
 
 ```
 MULTIPLAYER
-Invite friends to a room for 2 to 4 managers, take a team each and play a Classic Cup in turns. When you meet, you play the match live against each other. Part of Unlimited.
+Share a career online: 2 to 5 managers, each with a nation of their own, in one world and in turns. Or play a Classic Cup, where you can meet live. Part of Unlimited.
 
 CHALLENGE OF THE MONTH
 A new task and a leaderboard every month. Free for everyone.

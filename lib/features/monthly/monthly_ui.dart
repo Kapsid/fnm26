@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// The task's name, without its nation.
@@ -181,13 +182,8 @@ class MonthlyPage extends StatelessWidget {
   static double get maxWidth => AppLook.desktop ? 760 : 560;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      centerTitle: !AppLook.desktop,
-      leading: BackButton(onPressed: onBack),
-      title: Text(title, style: AppTypography.titleMedium),
-    ),
-    body: SafeArea(
+  Widget build(BuildContext context) {
+    final body = SafeArea(
       child: Center(
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxWidth),
@@ -225,8 +221,25 @@ class MonthlyPage extends StatelessWidget {
           ),
         ),
       ),
-    ),
-  );
+    );
+    // Inside a career on a tablet, a page between its bars like the others.
+    if (TabletShellScope.isActive(context)) {
+      return TabletPage(
+        scaffoldKey: const Key('monthly.tablet'),
+        title: title,
+        onBack: onBack,
+        child: body,
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: !AppLook.desktop,
+        leading: BackButton(onPressed: onBack),
+        title: Text(title, style: AppTypography.titleMedium),
+      ),
+      body: body,
+    );
+  }
 }
 
 /// Rows on one panel with a hairline between them.

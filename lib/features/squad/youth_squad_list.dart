@@ -12,11 +12,11 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
 import 'package:fnm/features/squad/youth_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -42,6 +42,7 @@ class YouthSquadList extends ConsumerWidget {
     this.releasedToSenior = const [],
     this.releasedNote,
     this.scout = StaffTier.none,
+    this.eye = ManagerSkills.starting,
     super.key,
   });
 
@@ -64,6 +65,9 @@ class YouthSquadList extends ConsumerWidget {
 
   /// The scout who reads their potential (the pool screen's read).
   final StaffTier scout;
+
+  /// The manager's own scouting skill, which sharpens that read.
+  final int eye;
 
   /// [players] in [sort]'s order. Overall breaks ties within a line, the id
   /// breaks the rest, so equal rows never swap.
@@ -92,6 +96,7 @@ class YouthSquadList extends ConsumerWidget {
   static Map<int, int> topProspects(
     List<Player> players, {
     StaffTier scout = StaffTier.none,
+    int eye = ManagerSkills.starting,
     int count = topCount,
   }) {
     final read =
@@ -99,7 +104,12 @@ class YouthSquadList extends ConsumerWidget {
           for (final p in players)
             (
               player: p,
-              stars: Prospects.scoutedStars(p.id, age: p.age, scout: scout),
+              stars: Prospects.scoutedStars(
+                p.id,
+                age: p.age,
+                scout: scout,
+                eye: eye,
+              ),
             ),
         ]..sort((a, b) {
           final s = b.stars.compareTo(a.stars);
@@ -114,7 +124,7 @@ class YouthSquadList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final sort = ref.watch(youthSquadSortProvider);
-    final top = topProspects(players, scout: scout);
+    final top = topProspects(players, scout: scout, eye: eye);
     final muted = AppTypography.labelSmall.copyWith(
       color: AppColors.onSurfaceVariant,
     );
@@ -196,7 +206,7 @@ class _Row extends StatelessWidget {
     return ListTile(
       key: YouthSquadList.rowKey(player.id),
       dense: true,
-      leading: PlayerPosTile(player),
+      leading: SizedBox(width: 38, child: TacticalChip(player.position.label)),
       title: stars == null
           ? name
           : Row(

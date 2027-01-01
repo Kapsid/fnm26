@@ -15,7 +15,7 @@ void main() {
       save,
       '${Routes.achievements}?careerId=${save.careerId}',
     );
-    expect(find.text(enL.achievementsChallengesHeading), findsWidgets);
+    expect(find.text(enL.careerChallenges), findsWidgets);
     await expectAppGolden('goldens/achievements_phone.png');
   });
 

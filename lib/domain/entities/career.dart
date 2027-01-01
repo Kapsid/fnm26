@@ -51,13 +51,16 @@ abstract class Career with _$Career {
     /// inventing a number for them would be worse than starting at nothing.
     @Default(0) int playedSeconds,
 
-    /// What the manager himself is good at, 1–20 apiece. All four start at
+    /// What the manager himself is good at, 1–20 apiece. All of them start at
     /// [ManagerSkills.starting], which every effect reads as neutral — so a
     /// save that predates them is unaffected until a point is spent.
     @Default(ManagerSkills.starting) int skillManManagement,
     @Default(ManagerSkills.starting) int skillTactical,
     @Default(ManagerSkills.starting) int skillYouthDevelopment,
     @Default(ManagerSkills.starting) int skillNegotiation,
+    @Default(ManagerSkills.starting) int skillScouting,
+    @Default(ManagerSkills.starting) int skillDiplomacy,
+    @Default(ManagerSkills.starting) int skillMotivation,
 
     /// The staff he has hired. Nobody, by default, which costs nothing.
     @Default(StaffTier.none) StaffTier staffAssistant,

@@ -81,7 +81,7 @@ void main() {
   Future<MonthlyRecord> record(ProviderContainer c) async =>
       (await c.read(monthlyRecordStoreProvider).all()).single;
 
-  test('the double crown: a second cycle without Pro, 750 points at its '
+  test('the double crown: a second cycle without Pro, its points at the '
       'second title, then the way back to the challenges', () async {
     today = DateTime(2027, 1, 5);
     final c = container();
@@ -102,18 +102,20 @@ void main() {
     await decide(c, d, CompetitionKind.continentalFinals, m.nationId, 1);
     c.invalidate(campaignProgressProvider(d.careerId));
     final s = (await c.read(monthlyStandingProvider(d.careerId).future))!;
-    expect((s.score, s.settled, s.crownCycle), (750, true, 1));
+    // Two finals won, both titles, and the bonus of the second cycle.
+    const points = 2 * 10 + 700 + 350 + 6300;
+    expect((s.score, s.settled, s.crownCycle), (points, true, 1));
     expect(s.worldYear, CareerService.worldCupYear(0));
     expect(s.continentalYear, CareerService.continentalFinalsYear(1));
 
     await c.read(campaignServiceProvider).acknowledgeVerdict(d.careerId);
     final r = await record(c);
-    expect((r.score, r.finished, r.cycle), (750, true, 1));
+    expect((r.score, r.finished, r.cycle), (points, true, 1));
 
     // The run is thrown away; what it earned is not.
     await c.read(campaignServiceProvider).abandon(d.careerId);
     expect(await c.read(careerRepositoryProvider).byId(d.careerId), isNull);
-    expect((await record(c)).score, 750);
+    expect((await record(c)).score, points);
   }, timeout: const Timeout(Duration(minutes: 5)));
 
   test(

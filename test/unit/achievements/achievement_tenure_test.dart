@@ -9,6 +9,10 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/seed/seed_source.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/achievements/youth_feats.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/stats/stats_providers.dart';
@@ -374,5 +378,41 @@ void main() {
       expect(await service().repairTenureUnlocks(careerId), isEmpty);
       expect(await stored(), contains('title_wc'));
     });
+  });
+
+  test('a youth title counts for him, not for the coach who ran it', () async {
+    Future<void> final_(YouthCompKind kind, String by) => db
+        .into(db.youthFixtures)
+        .insert(
+          YouthFixturesCompanion.insert(
+            careerId: careerId,
+            cycle: 0,
+            edition: YouthEdition(kind, Confederation.europe, 2029).key,
+            stage: YouthStage.finalMatch,
+            matchday: 1,
+            date: DateTime(2029, 7, 10),
+            homeTeamId: TeamId.of(france, kind.level),
+            awayTeamId: TeamId.of(spain, kind.level),
+            homeScore: const Value(2),
+            awayScore: const Value(1),
+            playedBy: Value(by),
+          ),
+        );
+    await final_(YouthCompKind.u17, YouthPlayedBy.manager);
+    await final_(YouthCompKind.u19, YouthPlayedBy.coach);
+
+    final earned = (await service().checkAndRecord(
+      careerId,
+    )).map((a) => a.id).toSet();
+    expect(
+      earned,
+      contains(YouthFeats.idOf(YouthCompKind.u17, YouthFeatStep.title)),
+    );
+    expect(
+      earned,
+      isNot(contains(YouthFeats.idOf(YouthCompKind.u19, YouthFeatStep.title))),
+    );
+    // Recorded once: the next check has nothing new to say.
+    expect(await service().checkAndRecord(careerId), isEmpty);
   });
 }

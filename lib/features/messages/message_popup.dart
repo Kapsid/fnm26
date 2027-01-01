@@ -159,6 +159,10 @@ Future<int> showUnreadMessagePopups(
   //
   // News is announced once. The inbox is where it lives afterwards, and the
   // count below says how much of it went straight there.
+  //
+  // Nor when the hub went away under them, as an online room's does when
+  // another manager's turn comes in: they wait for the next one.
+  if (!context.mounted) return showing.length;
   await ref
       .read(competitionRepositoryProvider)
       .markMessagesRead(careerId, ids: unread.map((m) => m.id).toList());

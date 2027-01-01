@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/staff_card.dart';
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/manager/manager_screen.dart';
 import 'package:fnm/features/shell/tablet_shell.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
@@ -31,6 +34,14 @@ Future<SeededSave> _open(
       // with no awaits is never left in that state. Revisit at the Riverpod 3
       // upgrade.
       moraleProvider(kSeededCareerId).overrideWith((ref) async => 50),
+      // The same for the youth bonuses: on a phone the staff card that reads
+      // them is scrolled out of the built part of the list.
+      youthBonusByCycleProvider(
+        kSeededCareerId,
+      ).overrideWith((ref) async => const {}),
+      intakeStandingByCycleProvider(
+        kSeededCareerId,
+      ).overrideWith((ref) async => const {}),
     ],
   );
   await pumpRoute(
@@ -98,6 +109,73 @@ void main() {
     for (var i = 0; i < 4; i++) {
       expect(tester.widget<IconButton>(_raise(i)).onPressed, isNull);
     }
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('five points into the legacy put up the banner', (tester) async {
+    final save = await _open(tester, kTabletSize, points: 6);
+    final add = find.byKey(ManagerScreen.legacyAddKey);
+    expect(
+      find.text(enL.legacyNext(enL.legacyStepBanner, 5)),
+      findsOneWidget,
+    );
+    for (var i = 0; i < 5; i++) {
+      await tester.ensureVisible(add);
+      await tester.tap(add);
+      await settle(tester);
+    }
+    expect(find.text(enL.managerPointsAvailable(1)), findsOneWidget);
+    expect(find.text(enL.legacyLevel(1)), findsOneWidget);
+    expect(
+      find.text(enL.legacyNext(enL.legacyStepStatue(1), 5)),
+      findsOneWidget,
+    );
+    // It stands at that ground in the next match there, and at no other.
+    final nationId = save.career.nationId;
+    final grounds = save.container
+        .read(
+          legacyGroundsProvider((careerId: save.careerId, nationId: nationId)),
+        )
+        .valueOrNull!;
+    for (final (ground, level) in [(grounds.first, 1), (grounds[1], 0)]) {
+      // Held as the match screen holds it, or it is disposed while loading.
+      final held = save.container.listen(
+        groundLegacyProvider((
+          careerId: save.careerId,
+          ground: (
+            stadium: ground.name,
+            city: ground.city,
+            groundNationId: nationId,
+            capacity: ground.capacity,
+            attendance: 0,
+            soldOut: false,
+          ),
+        )),
+        (_, _) {},
+      );
+      await settle(tester);
+      expect(held.read().valueOrNull?.level, level);
+      held.close();
+    }
+    // The last point goes to another ground he picks.
+    await tester.tap(find.byKey(ManagerScreen.legacyChangeKey));
+    await settle(tester);
+    final second = find.text(grounds[1].name);
+    await tester.ensureVisible(second);
+    await tester.tap(second);
+    await settle(tester);
+    expect(
+      find.text(enL.legacyNext(enL.legacyStepBanner, 5)),
+      findsOneWidget,
+    );
+    await tester.ensureVisible(add);
+    await tester.tap(add);
+    await settle(tester);
+    expect(find.text(enL.managerPointsAvailable(0)), findsOneWidget);
+    expect(
+      find.text(enL.legacyNext(enL.legacyStepBanner, 4)),
+      findsOneWidget,
+    );
     await tester.pumpWidget(const SizedBox());
   });
 

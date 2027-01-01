@@ -18,6 +18,8 @@ import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/manager/job_market.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -223,14 +225,22 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
       dept: Department.boardRelations,
     ),
   );
-  final sackBar = (rep + tolerance >= 60 ? 8 : 15) - tolerance ~/ 3;
+  // What he is worth in the boardroom comes off the bar too, but it never
+  // vanishes: a cycle can always be bad enough.
+  final sackBar = ManagerSkills.sackBar(
+    (rep + tolerance >= 60 ? 8 : 15) - tolerance ~/ 3,
+    career.skillDiplomacy,
+  );
   // A campaign longer than one cycle keeps its manager whatever the board
   // thinks (see campaignBarsSacking): the verdict may still be scathing.
   final shielded = await campaignBarsSacking(
     ref.watch(competitionRepositoryProvider),
     career,
   );
-  final sacked = perf < sackBar && !nationalHero && !shielded;
+  // Nobody changes his job in a career shared by several managers (see
+  // [SharedWorld]), by his own will or the board's.
+  final shared = ref.watch(sharedWorldProvider) != null;
+  final sacked = perf < sackBar && !nationalHero && !shielded && !shared;
 
   // The place in the world the offers gather round (see [offerCentre]).
   final center = offerCentre(
@@ -301,7 +311,7 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
     detail: heroNote == null ? detail : MsgJoin([detail, heroNote]),
     sacked: sacked,
     currentNation: currentNation,
-    offers: offers,
+    offers: shared ? const [] : offers,
     reputation: rep,
     nationalHero: nationalHero,
     cyclesAtNation: cyclesAtNation,

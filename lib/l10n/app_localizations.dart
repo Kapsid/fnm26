@@ -4998,38 +4998,8 @@ abstract class AppLocalizations {
   /// Achievement category heading.
   ///
   /// In en, this message translates to:
-  /// **'Qualifications'**
-  String get achCatQualifications;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Titles'**
-  String get achCatTitles;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Misc'**
-  String get achCatMisc;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Mega'**
-  String get achCatMega;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
   /// **'Goals'**
   String get achCatGoals;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Streaks'**
-  String get achCatStreaks;
 
   /// Achievement rarity tier.
   ///
@@ -5094,7 +5064,7 @@ abstract class AppLocalizations {
   /// Achievement title.
   ///
   /// In en, this message translates to:
-  /// **'On a Roll'**
+  /// **'Ten Straight'**
   String get achStreakWin10;
 
   /// Achievement description.
@@ -5130,7 +5100,7 @@ abstract class AppLocalizations {
   /// Achievement title.
   ///
   /// In en, this message translates to:
-  /// **'Untouchable'**
+  /// **'Thirty Unbeaten'**
   String get achUnbeaten30;
 
   /// Achievement description.
@@ -5886,7 +5856,7 @@ abstract class AppLocalizations {
   /// Achievement title.
   ///
   /// In en, this message translates to:
-  /// **'Clean Sweep'**
+  /// **'World Double'**
   String get achSweep;
 
   /// Achievement description.
@@ -10663,6 +10633,18 @@ abstract class AppLocalizations {
   /// **'Reach the semi-finals'**
   String get objectiveReachSemis;
 
+  /// The board's demand at a regional cup decided by a table or a third-place match rather than semi-finals: finish third or better.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top three'**
+  String get objectiveTopThree;
+
+  /// The board's demand at a regional cup decided by a single table, with no final: finish second or better.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top two'**
+  String get objectiveTopTwo;
+
   /// Shared label: objectiveReachQuarters
   ///
   /// In en, this message translates to:
@@ -14163,6 +14145,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each point is 2% more money out of the federation, every cycle.'**
   String get managerSkillNegotiationBlurb;
+
+  /// Manager skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scouting'**
+  String get managerSkillScouting;
+
+  /// Manager skill effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point closes 4% of the gap between how you read a young player and what he can become. From 15, reports on opponents say more.'**
+  String get managerSkillScoutingBlurb;
+
+  /// Manager skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Diplomacy'**
+  String get managerSkillDiplomacy;
+
+  /// Manager skill effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point makes your bids to host a tournament 1% more likely to win. Every 5 points make the board a little more patient.'**
+  String get managerSkillDiplomacyBlurb;
+
+  /// Manager skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Motivation'**
+  String get managerSkillMotivation;
+
+  /// Manager skill effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point takes 2% off what a bad run does to morale.'**
+  String get managerSkillMotivationBlurb;
+
+  /// Manager screen: heading of the coach's legacy card, where spare skill points build things at a stadium.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s legacy'**
+  String get legacyTitle;
+
+  /// The level of the coach's legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String legacyLevel(int level);
+
+  /// Under the legacy heading: what it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Put spare points into a stadium. What you build shows in the 2D match there and stays when you change jobs. It has no effect on results.'**
+  String get legacyIntro;
+
+  /// Button: choose another stadium for the legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get legacyChange;
+
+  /// Button: put one skill point into the legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a point'**
+  String get legacyAddPoint;
+
+  /// What the next level adds and how many points it still takes. step is one of the legacyStep texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {step}. Points needed: {count}'**
+  String legacyNext(String step, int count);
+
+  /// Shown when every level at this stadium is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is built here. Choose another stadium.'**
+  String get legacyGroundFull;
+
+  /// Title of the stadium list.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stadium'**
+  String get legacyPickGround;
+
+  /// Legacy level: a fans' banner with the manager's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner in the stands'**
+  String get legacyStepBanner;
+
+  /// Legacy level: a statue of the manager, the first to the fourth.
+  ///
+  /// In en, this message translates to:
+  /// **'Statue {number}'**
+  String legacyStepStatue(int number);
+
+  /// Legacy level: a stand named after the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand with your name'**
+  String get legacyStepStand;
+
+  /// Legacy level: a fans' choreography for the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Choreography in your honour'**
+  String get legacyStepChoreo;
+
+  /// Legacy level: the stadium named after the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Stadium with your name'**
+  String get legacyStepStadium;
+
+  /// The sign on the stand in the 2D match, shown in capitals. The name is never inflected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} Stand'**
+  String legacyStandSign(String name);
+
+  /// The sign over the roof in the 2D match, shown in capitals. The name is never inflected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} Stadium'**
+  String legacyStadiumSign(String name);
 
   /// Manager screen: staff section heading.
   ///
@@ -19547,6 +19655,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.'**
   String get stadiumsOtherGroundsBody;
+
+  /// Stadium screens, under the free funds: the budget being split but not confirmed yet already holds amount, so works can only use the rest.
+  ///
+  /// In en, this message translates to:
+  /// **'Your unconfirmed budget already uses {amount}. Lower it to free money for works.'**
+  String stadiumsBudgetSetAside(String amount);
+
+  /// Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.
+  ///
+  /// In en, this message translates to:
+  /// **'Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.'**
+  String stadiumsCostRise(int step, int cap);
 
   /// National stadiums screen: what building a new stadium means.
   ///
@@ -30361,7 +30481,7 @@ abstract class AppLocalizations {
   /// Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label.
   ///
   /// In en, this message translates to:
-  /// **'Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.'**
+  /// **'Multiplayer: up to 5 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.'**
   String get paywallBenefitMultiplayer;
 
   /// Paywall benefit line: every campaign is playable, including those that need Unlimited, from the opening brief to the verdict at the end. A sentence, not a label.
@@ -30766,10 +30886,10 @@ abstract class AppLocalizations {
   /// **'Senior'**
   String get teamSeniorLabel;
 
-  /// Hub event subtitle: choose who runs the two youth sides.
+  /// Hub event subtitle: choose who runs the youth sides.
   ///
   /// In en, this message translates to:
-  /// **'Choose who runs the U-21 and U-19 sides'**
+  /// **'Choose who runs the U-21, U-19 and U-17 sides'**
   String get hubEventYouthSetupSub;
 
   /// Guided tour step on the youth setup page.
@@ -37275,24 +37395,6 @@ abstract class AppLocalizations {
   /// **'Black'**
   String get studioCardsLookBlack;
 
-  /// Legend card editor heading: the player's generated (made-up, drawn) face on the card.
-  ///
-  /// In en, this message translates to:
-  /// **'Face'**
-  String get studioCardsFace;
-
-  /// Legend card editor button: draw the player a new made-up face. Short; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate face'**
-  String get studioCardsGenerateFace;
-
-  /// Legend card editor button: back to the player's first generated face. One short word; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset'**
-  String get studioCardsResetFace;
-
   /// Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait.
   ///
   /// In en, this message translates to:
@@ -37436,12 +37538,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grid'**
   String get studioCardsViewGrid;
-
-  /// Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get studioCardsMoreFaces;
 
   /// Studio, top of the Support tab: the first thing seen. Supporting the game past Unlimited is optional; the Studio is symbolic and only adds visuals, it changes nothing in play.
   ///
@@ -38025,17 +38121,23 @@ abstract class AppLocalizations {
   /// **'The football tournament of the Summer Games: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
   String summerGamesAbout(int max);
 
-  /// Summer Games page: the career has the setting off.
-  ///
-  /// In en, this message translates to:
-  /// **'Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.'**
-  String get summerGamesOffNote;
-
   /// Summer Games page: the setting is on but the current cycle has no tournament.
   ///
   /// In en, this message translates to:
   /// **'Summer Games football starts from the next cycle.'**
   String get summerGamesNextCycleNote;
+
+  /// Summer Games page: the tournament under the name the player gave it in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
+  String summerGamesAboutNamed(String name, int max);
+
+  /// Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: starts from the next cycle.'**
+  String summerGamesNextCycleNoteNamed(String name);
 
   /// Summer Games page: how sides qualify.
   ///
@@ -38049,6 +38151,12 @@ abstract class AppLocalizations {
   /// **'Name your squad'**
   String get summerGamesNameSquad;
 
+  /// Hub button: name the squad for the tournament, renamed in the editor to {name}.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: Name your squad'**
+  String summerGamesNameSquadNamed(String name);
+
   /// Summer Games page: the manager's side is not in this edition.
   ///
   /// In en, this message translates to:
@@ -38060,12 +38168,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No edition has been played yet.'**
   String get summerGamesNoHistory;
-
-  /// Settings: heading over the open career's own settings.
-  ///
-  /// In en, this message translates to:
-  /// **'This career'**
-  String get settingsCareerHeading;
 
   /// Settings: heading over the game settings subsection (how the game presents things, on this device).
   ///
@@ -38084,18 +38186,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Caps, goals, assists and clean sheets of the award year beside each nominee.'**
   String get settingsBallotStatsBlurb;
-
-  /// Settings: switch for the Summer Games football tournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Summer Games football'**
-  String get settingsSummerGamesTitle;
-
-  /// Settings: what the Summer Games switch does.
-  ///
-  /// In en, this message translates to:
-  /// **'An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.'**
-  String get settingsSummerGamesBlurb;
 
   /// A second leg's live score bar and schedule rows: the tie's aggregate (both legs), seen from this match's sides. Very short; the abbreviation of 'aggregate' as broadcasts write it.
   ///
@@ -38403,11 +38493,71 @@ abstract class AppLocalizations {
   /// **'Cycle {cycle}'**
   String monthlyCycle(String cycle);
 
-  /// Monthly challenge: how the long run of cycles earns points.
+  /// Monthly challenge: heading over the table of what points are earned for.
   ///
   /// In en, this message translates to:
-  /// **'A win is worth {points} points. Reaching a championship and going far in it adds more.'**
-  String monthlyHaulPoints(int points);
+  /// **'How you earn points'**
+  String get monthlyScoring;
+
+  /// Monthly challenge: under "Wins", "Draws" or "Groups won": points for each one.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} each'**
+  String monthlyEach(int points);
+
+  /// Monthly challenge: points row, wins against teams ranked much higher.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins over stronger teams'**
+  String get monthlyUpsets;
+
+  /// Monthly challenge: under "Wins over stronger teams". Extra points a win, and how many places higher the opponent must be.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} extra each, {places} or more places higher in the ranking'**
+  String monthlyUpsetsNote(int points, int places);
+
+  /// Monthly challenge: points row, groups finished top of.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups won'**
+  String get monthlyGroupsWon;
+
+  /// Monthly challenge: points row, Nations Cups and regional cups together.
+  ///
+  /// In en, this message translates to:
+  /// **'Cups'**
+  String get monthlyCups;
+
+  /// Monthly challenge: under "Cups". {cup} is the Nations Cup; the rest are points.
+  ///
+  /// In en, this message translates to:
+  /// **'{cup}: {knockouts} for the knockouts, {runnerUp} for the final, {title} for the title. Regional cup: {regional} for the title.'**
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  );
+
+  /// Monthly challenge: stage in the points table, a play-off for a place at the finals. Sentence case.
+  ///
+  /// In en, this message translates to:
+  /// **'Play-off'**
+  String get monthlyPlayoff;
+
+  /// Monthly challenge, Double Crown: how the points add up.
+  ///
+  /// In en, this message translates to:
+  /// **'The championships and cups count once each, by your best result. Matches and groups always add up.'**
+  String get monthlyBestCounts;
+
+  /// Monthly challenge over many cycles: how the points add up.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything you do in every cycle adds up.'**
+  String get monthlySumCounts;
 
   /// Monthly challenge: note over the button.
   ///
@@ -38466,7 +38616,7 @@ abstract class AppLocalizations {
   /// Multiplayer lock: first thing it offers.
   ///
   /// In en, this message translates to:
-  /// **'Up to 4 players in a room'**
+  /// **'Up to 5 players in a room'**
   String get multiplayerPlayers;
 
   /// Multiplayer lock: under 'Up to 4 players in a room'.
@@ -39722,6 +39872,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code does not work. Check it and try again.'**
   String get onlineBackupWrong;
+
+  /// Short label of the national under-17 side.
+  ///
+  /// In en, this message translates to:
+  /// **'U-17'**
+  String get teamU17Label;
+
+  /// Competition name: the confederation's under-17 championship. Generic; no trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-17 Championship'**
+  String get compYouthU17;
+
+  /// Competition name: the world under-17 championship. Generic; no trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-17 Championship'**
+  String get compWorldU17;
+
+  /// Schedule row, short competition label of the continental under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-17'**
+  String get scheduleYouthCompU17;
+
+  /// Schedule row, short competition label of the world under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-17'**
+  String get scheduleYouthCompWorldU17;
+
+  /// A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'This side\'s championships start with your next cycle.'**
+  String get youthStartsNextCycle;
+
+  /// On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to skip'**
+  String get matchIntroSkip;
+
+  /// Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand the turn to {name}'**
+  String hubEventHandOver(String name);
+
+  /// Under the button that hands the turn to another manager in an online career.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar waits for everyone'**
+  String get hubEventHandOverSub;
+
+  /// Heading when making an online room: what the room plays, a shared career or a Classic Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get onlineMode;
+
+  /// Online room mode: 2 to 5 managers in one career.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared career'**
+  String get onlineCareer;
+
+  /// Under the choice of the mode Shared career.
+  ///
+  /// In en, this message translates to:
+  /// **'One world, each of you with your own team. You take turns in it, and your teams meet.'**
+  String get onlineCareerNote;
+
+  /// Button of the host in the lobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the career'**
+  String get onlineCareerStart;
+
+  /// Lobby of a shared career.
+  ///
+  /// In en, this message translates to:
+  /// **'The career can start once everyone is ready.'**
+  String get onlineCareerWhenReady;
+
+  /// Shown while the shared career is fetched from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the career'**
+  String get onlineCareerLoading;
+
+  /// Shown while the assistant plays the turn of a manager whose time has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is playing for {player}'**
+  String onlineCareerAssistant(String player);
+
+  /// Under the button that says which manager is on turn.
+  ///
+  /// In en, this message translates to:
+  /// **'You can look around and set up your team in the meantime.'**
+  String get onlineCareerWaitNote;
+
+  /// Shared career: others have played since it was loaded; tap to load.
+  ///
+  /// In en, this message translates to:
+  /// **'The career has moved on'**
+  String get onlineCareerNews;
+
+  /// Button: loads what the others have played.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the news'**
+  String get onlineCareerLoad;
+
+  /// Beside a manager's team in the room's list, lower case: it is their turn.
+  ///
+  /// In en, this message translates to:
+  /// **'on turn'**
+  String get onlineOnTurn;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Comeback Kings'**
+  String get achComebacks;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win ten matches after being behind.'**
+  String get achComebacksDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At the Death'**
+  String get achLateWinner;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win with a goal in the 90th minute or later.'**
+  String get achLateWinnerDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten Men'**
+  String get achTenMen;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a match with a player of yours sent off.'**
+  String get achTenMenDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Giant Killers'**
+  String get achGiant;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat a side ranked at least 50 places above yours.'**
+  String get achGiantDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Dethroned'**
+  String get achBeatFirst;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat the world number one.'**
+  String get achBeatFirstDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the Group'**
+  String get achWcKnockout;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the knockout rounds of the World Championship.'**
+  String get achWcKnockoutDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Eight'**
+  String get achWcQuarter;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the quarter-finals of the World Championship.'**
+  String get achWcQuarterDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'World Medallists'**
+  String get achWcMedal;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top three of the World Championship.'**
+  String get achWcMedalDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental Medallists'**
+  String get achContMedal;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a medal at your continental championship.'**
+  String get achContMedalDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts'**
+  String get achHost;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Host a World or continental championship.'**
+  String get achHostDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Rise'**
+  String get achClimb25;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb {count} places in the world ranking with one nation.'**
+  String achClimbDesc(int count);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteoric Rise'**
+  String get achClimb50;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Top of the World'**
+  String get achRankFirst;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead the world ranking.'**
+  String get achRankFirstDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Grown'**
+  String get achYouthDebut;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a graduate of your youth teams a senior debut.'**
+  String get achYouthDebutDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy Eleven'**
+  String get achYouthEleven;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Give eleven graduates of your youth teams a senior cap.'**
+  String get achYouthElevenDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Raised Here'**
+  String get achYouthPillar;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a graduate of your youth teams reach 50 senior caps.'**
+  String get achYouthPillarDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Generation'**
+  String get achGoldenGeneration;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the continental title with the U-17, the U-19 and the U-21.'**
+  String get achGoldenGenerationDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a player named best of a World or continental championship.'**
+  String get achGoldenBallDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a player named World Player of the Year.'**
+  String get achPlayerOfYearDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Centurion'**
+  String get achCaps100;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a player reach 100 caps.'**
+  String get achCaps100Desc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At the {age} Championship'**
+  String achYouthAtContinental(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} Continental Champions'**
+  String achYouthContinentalChampions(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At the {age} World Championship'**
+  String achYouthAtWorlds(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} World Champions'**
+  String achYouthWorldChampions(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify: {competition}.'**
+  String achReachCompetition(String competition);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win: {competition}.'**
+  String achWinCompetition(String competition);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get achCatMilestones;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Within reach'**
+  String get achNearest;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get achLatest;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get achCategories;
+
+  /// Heading over the trophies the present nation can win; {nation} is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours to win now: {nation}'**
+  String achCanWin(String nation);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Other continents'**
+  String get achOtherContinents;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional cups'**
+  String get achRegionalCups;
+
+  /// Under a trophy the present nation cannot win.
+  ///
+  /// In en, this message translates to:
+  /// **'Other nations'**
+  String get achOtherTeam;
+
+  /// Under a trophy the present nation can win but has not.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get achNotYet;
+
+  /// How much a counter lacks to its next milestone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String achToGo(String count);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the end of a row and further steps open up: 5,000 wins, 10,000 matches and beyond. They do not count toward the total.'**
+  String get achBonusNote;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduates'**
+  String get achGraduates;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Across the career'**
+  String get achWholeCareer;
+
+  /// Short label of a step: the youth side qualified for its continental championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Championship'**
+  String get achStepChampionship;
+
+  /// Short label of a step: the youth side won its continental championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get achStepTitle;
+
+  /// Short label of a step: the youth side qualified for the world championship.
+  ///
+  /// In en, this message translates to:
+  /// **'World finals'**
+  String get achStepWorlds;
+
+  /// Short label of a step: a medal at the Summer Games.
+  ///
+  /// In en, this message translates to:
+  /// **'Medal'**
+  String get achStepMedal;
 
   /// Desktop only: the Settings switch that puts the game window into fullscreen.
   ///

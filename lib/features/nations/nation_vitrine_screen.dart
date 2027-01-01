@@ -39,7 +39,6 @@ import 'package:fnm/features/world_managers/manager_detail_screen.dart';
 import 'package:fnm/features/world_managers/manager_row.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -81,6 +80,9 @@ class NationVitrineScreen extends ConsumerWidget {
   static const Key againstYouKey = Key('nationVitrine.againstYou');
   static const Key upcomingKey = Key('nationVitrine.upcoming');
   static const Key resultsKey = Key('nationVitrine.results');
+
+  /// A competition's name over its matches, on the Results tab.
+  static const Key competitionKey = Key('nationVitrine.competition');
   static const Key allMatchesKey = Key('nationVitrine.allMatches');
   static const Key hostingKey = Key('nationVitrine.hosting');
   static const Key managerKey = Key('nationVitrine.manager');
@@ -933,7 +935,8 @@ class _CollapsedBar extends StatelessWidget {
   }
 }
 
-/// One W/D/L result as a small coloured pip.
+/// One W/D/L result as a small pip, told apart as on the match preview: a win
+/// is filled, a draw outlined, a defeat only a dim letter.
 class _FormPip extends StatelessWidget {
   const _FormPip(this.outcome);
 
@@ -942,15 +945,23 @@ class _FormPip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final color = _outcomeColor(outcome);
+    final (fill, edge, ink) = switch (outcome) {
+      'W' => (AppColors.primary, AppColors.primary, AppColors.onPrimary),
+      'L' => (
+        AppColors.surfaceContainerHigh,
+        AppColors.surfaceContainerHigh,
+        AppColors.onSurfaceVariant,
+      ),
+      _ => (Colors.transparent, AppColors.outline, AppColors.onSurface),
+    };
     return Container(
       width: 24,
       height: 24,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.18),
+        color: fill,
         borderRadius: AppRadii.smAll,
-        border: Border.all(color: color.withValues(alpha: 0.5)),
+        border: Border.all(color: edge),
       ),
       child: Text(
         switch (outcome) {
@@ -958,8 +969,9 @@ class _FormPip extends StatelessWidget {
           'L' => l.careerStatLostShort,
           _ => l.careerStatDrawnShort,
         },
-        style: AppTypography.labelSmall.copyWith(
-          color: color,
+        style: AppTypography.plainSmall.copyWith(
+          color: ink,
+          height: 1,
           fontWeight: FontWeight.w700,
         ),
       ),

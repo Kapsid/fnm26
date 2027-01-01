@@ -14,8 +14,11 @@ import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/platform/desktop.dart';
 import 'package:fnm/core/platform/desktop_window.dart';
+import 'package:fnm/core/routing/app_router.dart' show startLocationProvider;
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
+import 'package:fnm/features/multiplayer/career_room_screens.dart';
 import 'package:fnm/shared/widgets/app_crash_box.dart';
 import 'package:fnm/core/theme/desktop_look.dart';
 import 'package:fnm/shared/widgets/save_open_gate.dart';
@@ -101,10 +104,17 @@ void main() {
 /// Flutter cannot relaunch itself on iOS, so this is the closest thing there
 /// is to a restart, and it is enough: nothing outside the scope holds state.
 class FnmRoot extends StatefulWidget {
-  const FnmRoot({this.formFactor = FormFactor.phone, super.key});
+  const FnmRoot({
+    this.formFactor = FormFactor.phone,
+    this.overrides = const [],
+    super.key,
+  });
 
   /// Detected at startup; survives [restart], which rebuilds the scope.
   final FormFactor formFactor;
+
+  /// What a test gives the app in place of its own.
+  final List<Override> overrides;
 
   /// Bumped to rebuild everything. A [ValueNotifier] rather than a callback so
   /// the trigger does not need a BuildContext — a restore finishes on a screen
@@ -120,12 +130,34 @@ class FnmRoot extends StatefulWidget {
 
 class _FnmRootState extends State<FnmRoot> {
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<int>(
-    valueListenable: FnmRoot.generation,
-    builder: (_, generation, _) => ProviderScope(
-      key: ValueKey(generation),
-      overrides: [formFactorProvider.overrideWithValue(widget.formFactor)],
-      child: const SaveOpenGate(onRetry: FnmRoot.restart, child: FnmApp()),
-    ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([FnmRoot.generation, CareerRoomDoor.where]),
+    builder: (_, _) {
+      final (:room, :at, :visit) = CareerRoomDoor.where.value;
+      final key = ValueKey((FnmRoot.generation.value, visit));
+      final overrides = [
+        formFactorProvider.overrideWithValue(widget.formFactor),
+        ...widget.overrides,
+      ];
+      const app = SaveOpenGate(onRetry: FnmRoot.restart, child: FnmApp());
+      // A room's shared career has the app to itself, over a database of its
+      // own.
+      if (room != null) {
+        return CareerRoomGate(
+          key: key,
+          id: room,
+          overrides: overrides,
+          child: app,
+        );
+      }
+      return ProviderScope(
+        key: key,
+        overrides: [
+          ...overrides,
+          if (at != null) startLocationProvider.overrideWithValue(at),
+        ],
+        child: app,
+      );
+    },
   );
 }

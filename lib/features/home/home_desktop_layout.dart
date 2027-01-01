@@ -129,7 +129,13 @@ class _HomeDesktopLayout extends StatelessWidget {
                   const PositionedDirectional(
                     end: 24,
                     bottom: 24,
-                    child: DesktopLookButton(),
+                    child: Row(
+                      children: [
+                        _DiscordButton(),
+                        SizedBox(width: 8),
+                        DesktopLookButton(),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -139,6 +145,20 @@ class _HomeDesktopLayout extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The way to the community Discord, a steel button beside the look's.
+class _DiscordButton extends ConsumerWidget {
+  const _DiscordButton();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => SteelButton(
+    key: HomeScreen.discordKey,
+    icon: Icons.discord,
+    tooltip: 'Discord',
+    padding: const EdgeInsets.symmetric(horizontal: 8),
+    onPressed: () => openLinkOrCopy(context, ref, kDiscordUrl),
+  );
 }
 
 /// One line of the menu: large words, lit under the pointer. The [main] one

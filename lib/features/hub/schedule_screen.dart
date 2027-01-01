@@ -46,7 +46,7 @@ enum ScheduleFilter {
 
 /// Whose matches the schedule shows (1.2.0 youth teams): every side's, or
 /// one side's.
-enum ScheduleTeam { all, senior, u23, u21, u19 }
+enum ScheduleTeam { all, senior, u23, u21, u19, u17 }
 
 /// A draw ceremony still to be watched, placed in the month of the first
 /// match it decides.
@@ -206,7 +206,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     );
   }
 
-  /// All / Senior / U-21 / U-19: whose matches the schedule shows, in the
+  /// All / Senior / U-21 / U-19 / U-17: whose matches the schedule shows, in the
   /// app's one tab control, as every other Senior / youth switch.
   Widget _teamChips(AppLocalizations l) {
     String label(ScheduleTeam t) => switch (t) {
@@ -215,14 +215,20 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       ScheduleTeam.u23 => l.teamU23Label,
       ScheduleTeam.u21 => l.teamU21Label,
       ScheduleTeam.u19 => l.teamU19Label,
+      ScheduleTeam.u17 => l.teamU17Label,
     };
-    // The under-23s only in a cycle that has them play (the Summer Games).
-    final games =
-        _team == ScheduleTeam.u23 ||
-        (_youth?.matches.any((e) => e.level == TeamLevel.u23) ?? false);
+    // The under-23s only in a cycle that has them play (the Summer Games),
+    // the U-17 only in one that has its championships.
+    bool plays(ScheduleTeam t, TeamLevel level) =>
+        _team == t || (_youth?.matches.any((e) => e.level == level) ?? false);
     final teams = [
       for (final t in ScheduleTeam.values)
-        if (t != ScheduleTeam.u23 || games) t,
+        if (switch (t) {
+          ScheduleTeam.u23 => plays(t, TeamLevel.u23),
+          ScheduleTeam.u17 => plays(t, TeamLevel.u17),
+          _ => true,
+        })
+          t,
     ];
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -245,6 +251,7 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
     final level = switch (_team) {
       ScheduleTeam.u21 => TeamLevel.u21,
       ScheduleTeam.u19 => TeamLevel.u19,
+      ScheduleTeam.u17 => TeamLevel.u17,
       _ => null,
     };
     if (level == null) return null;
@@ -286,6 +293,10 @@ class _ScheduleScreenState extends ConsumerState<ScheduleScreen> {
       ScheduleTeam.u19 => [
         for (final e in all)
           if (e.level == TeamLevel.u19) e,
+      ],
+      ScheduleTeam.u17 => [
+        for (final e in all)
+          if (e.level == TeamLevel.u17) e,
       ],
     };
   }

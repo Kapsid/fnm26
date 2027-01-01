@@ -600,12 +600,14 @@ class ClassicTournament {
         xi: home.team.xi,
         bench: home.bench,
         rng: rng.fork(0x51),
+        maxSubs: edition.subLimit.ninety,
       ),
       ...AiSubstitutions.plan(
         nationId: f.away,
         xi: away.team.xi,
         bench: away.bench,
         rng: rng.fork(0x52),
+        maxSubs: edition.subLimit.ninety,
       ),
     ];
     final host = venueHostOf(f);

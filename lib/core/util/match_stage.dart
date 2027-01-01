@@ -370,33 +370,52 @@ abstract final class MatchStage {
     Fixture f, {
     Confederation? conf,
   }) {
+    final (:name, :stage) = plainParts(l, f, conf: conf);
+    return stage == null ? name : '$name · $stage';
+  }
+
+  /// [labelPlain] in its two parts, for a list that writes the competition
+  /// once above its matches and only the round on each of them.
+  static ({String name, String? stage}) plainParts(
+    AppLocalizations l,
+    Fixture f, {
+    Confederation? conf,
+  }) {
     final round = f.round;
     final cup = round == 'FRIENDLY'
         ? FriendlyTournamentLabels.of(f.competitionId)
         : null;
     if (cup != null) {
-      final stage = switch (FriendlyTournamentLabels.stageOf(f)) {
-        FriendlyCupStage.quarterFinal => l.matchTinyQuarterFinal,
-        FriendlyCupStage.semiFinal => l.matchTinySemiFinal,
-        FriendlyCupStage.thirdPlace => l.matchTinyThirdPlace,
-        FriendlyCupStage.finalMatch => l.matchTinyFinal,
-        _ => l.matchStageMatchday(f.matchday),
-      };
-      return '${withYear(cup, ContinentalEditionYears.of(f.competitionId))}'
-          ' · $stage';
+      return (
+        name: withYear(cup, ContinentalEditionYears.of(f.competitionId)),
+        stage: switch (FriendlyTournamentLabels.stageOf(f)) {
+          FriendlyCupStage.quarterFinal => l.matchTinyQuarterFinal,
+          FriendlyCupStage.semiFinal => l.matchTinySemiFinal,
+          FriendlyCupStage.thirdPlace => l.matchTinyThirdPlace,
+          FriendlyCupStage.finalMatch => l.matchTinyFinal,
+          _ => l.matchStageMatchday(f.matchday),
+        },
+      );
     }
-    final name = category(
-      l,
-      round,
-      conf: conf,
-      competitionId: f.competitionId,
+    return (
+      name: category(
+        l,
+        round,
+        conf: conf,
+        competitionId: f.competitionId,
+      ),
+      stage: switch (round) {
+        'FRIENDLY' ||
+        'FFINAL' ||
+        'GROUP' ||
+        'CGROUP' ||
+        'NGROUP' ||
+        'NL' => null,
+        null || 'CQ' => l.matchStageMatchday(f.matchday),
+        _ when RegionalCups.isGroupRound(round) => null,
+        _ => ladderLabel(l, round),
+      },
     );
-    return switch (round) {
-      'FRIENDLY' || 'FFINAL' || 'GROUP' || 'CGROUP' || 'NGROUP' || 'NL' => name,
-      null || 'CQ' => '$name · ${l.matchStageMatchday(f.matchday)}',
-      _ when RegionalCups.isGroupRound(round) => name,
-      _ => '$name · ${ladderLabel(l, round)}',
-    };
   }
 
   /// [name] with the edition's [year] after it ("Nations Championship

@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/squad_label.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/squad/camp_scandal.dart';
@@ -21,7 +22,6 @@ import 'package:fnm/features/squad/camp_scandal_providers.dart';
 import 'package:fnm/features/tactics/nomination_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -300,7 +300,7 @@ class _CampScandalScreenState extends ConsumerState<CampScandalScreen> {
         children: [
           const Icon(Icons.local_bar_rounded, size: 20, color: color),
           const SizedBox(width: AppSpacing.md),
-          PlayerPosTile(p),
+          SizedBox(width: 40, child: TacticalChip(p.position.label)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(
@@ -343,7 +343,10 @@ class _CampScandalScreenState extends ConsumerState<CampScandalScreen> {
           ),
           child: Row(
             children: [
-              PlayerPosTile(p, emphasized: samePosition),
+              SizedBox(
+                width: 40,
+                child: TacticalChip(p.position.label, emphasized: samePosition),
+              ),
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Text(

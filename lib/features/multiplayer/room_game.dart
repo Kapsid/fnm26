@@ -8,8 +8,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
-import 'package:fnm/core/theme/app_dimens.dart';
-import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/data/online/online_api.dart';
 import 'package:fnm/data/online/online_models.dart';
@@ -20,13 +18,14 @@ import 'package:fnm/domain/services/classic/classic_run.dart';
 import 'package:fnm/domain/services/online/room_cup.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/match/match_memory.dart';
+import 'package:fnm/features/multiplayer/career_link.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/multiplayer/live_match.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/online_ui.dart';
+import 'package:fnm/features/nations/nation_select_providers.dart';
+import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/widgets/row_chevron.dart';
-import 'package:fnm/shared/widgets/silver_plate.dart';
-import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -70,6 +69,50 @@ final FutureProviderFamily<ClassicWorld, String> roomWorldProvider =
               ClassicEdits.fromJson((jsonDecode(raw) as Map).cast()),
             );
     });
+
+/// A nation to choose in the lobby of a shared career; [overall] is 0 where
+/// it is not known.
+typedef RoomNation = ({int id, String name, String code, int overall});
+
+/// The nations of the world a room's career will be played in, the strongest
+/// first. A custom database is the host's alone until the career starts, so
+/// what it calls its nations comes with the room.
+final FutureProviderFamily<Map<int, RoomNation>, String> roomNationsProvider =
+    FutureProvider.family((ref, id) async {
+      final api = await ref.watch(onlineApiProvider.future);
+      final raw = (await api.get('rooms/$id/world'))['edits'] as String?;
+      if (raw != null) {
+        return {
+          for (final n in (jsonDecode(raw) as Map)['nations'] as List)
+            if (n case [
+              final int id,
+              final String name,
+              final String code,
+              final int overall,
+            ])
+              id: (id: id, name: name, code: code, overall: overall),
+        };
+      }
+      return ref.watch(_worldNationsProvider(null).future);
+    });
+
+/// The same for a career yet to be made on database [int] (null: the game's
+/// own world).
+final AutoDisposeFutureProviderFamily<Map<int, RoomNation>, int?>
+_worldNationsProvider = FutureProvider.autoDispose.family((ref, pack) async {
+  final nations = await ref.watch(newGameNationsProvider(pack).future);
+  final strengths = await ref.watch(newGameStrengthsProvider(pack).future);
+  final all = [
+    for (final n in nations)
+      (
+        id: n.id,
+        name: n.name,
+        code: n.code,
+        overall: strengths[n.id]?.overall ?? 0,
+      ),
+  ]..sort((a, b) => b.overall.compareTo(a.overall));
+  return {for (final n in all) n.id: n};
+});
 
 /// A room's cup under way, from my bench.
 class RoomGame {
@@ -142,6 +185,9 @@ class RoomService {
 
   static String _pendingKey(String id) => 'room_turn_v1:$id';
 
+  /// The database I, the host, have picked for a career.
+  static String _packKey(String id) => 'room_pack_v1:$id';
+
   /// The match I am in the middle of (see [_RoomMemory]).
   static String _matchKey(String id) => 'room_match_v1:$id';
 
@@ -149,24 +195,46 @@ class RoomService {
     required String name,
     required RoomSettings settings,
     ClassicEdits edits = const ClassicEdits(),
+    int? pack,
   }) async {
+    final nations = settings.career && pack != null
+        ? await _ref.read(_worldNationsProvider(pack).future)
+        : null;
     final room = OnlineRoom.fromJson(
       await (await _api).post('rooms', {
         'name': name,
         'engine': kOnlineEngine,
+        if (settings.career) 'career': kCareerEngine,
         ...settings.toJson(),
         if (!edits.isEmpty) 'edits': jsonEncode(edits.toJson()),
+        if (nations != null)
+          'edits': jsonEncode({
+            'nations': [
+              for (final n in nations.values) [n.id, n.name, n.code, n.overall],
+            ],
+          }),
       }),
     );
+    if (settings.career && pack != null) {
+      await (await SharedPreferences.getInstance()).setInt(
+        _packKey(room.id),
+        pack,
+      );
+    }
     _ref.invalidate(roomsProvider);
     return room;
   }
 
   Future<OnlineRoom> join(String code) =>
-      _enter('join', {'code': code, 'engine': kOnlineEngine});
+      _enter('join', {'code': code, ..._rules});
 
   Future<OnlineRoom> accept(RoomInvite invite) =>
-      _enter('invites/${invite.id}', {'engine': kOnlineEngine});
+      _enter('invites/${invite.id}', _rules);
+
+  static const JsonMap _rules = {
+    'engine': kOnlineEngine,
+    'career': kCareerEngine,
+  };
 
   Future<OnlineRoom> _enter(String path, JsonMap body) async {
     final room = OnlineRoom.fromJson(await (await _api).post(path, body));
@@ -192,7 +260,9 @@ class RoomService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_pendingKey(room));
     await prefs.remove(_matchKey(room));
+    await prefs.remove(_packKey(room));
     _ref.invalidate(roomsProvider);
+    await forgetRoomDatabase(room);
   }
 
   Future<void> _act(String room, String action, JsonMap body) async {
@@ -211,21 +281,54 @@ class RoomService {
       _act(room, 'ready', {'ready': ready});
 
   /// Deals everybody a team, or ([deal] false) lets them choose again.
-  Future<void> drawTeams(OnlineRoom room, {required bool deal}) async {
-    final world = await _ref.read(roomWorldProvider(room.id).future);
-    await _act(room.id, 'draw', {
-      'nations': deal
-          ? [
-              for (final t in world.edition(room.settings.year).teams)
-                t.nationId,
-            ]
-          : null,
-    });
+  Future<void> drawTeams(OnlineRoom room, {required bool deal}) async =>
+      _act(room.id, 'draw', {
+        'nations': !deal
+            ? null
+            : room.settings.career
+            ? (await _ref.read(
+                roomNationsProvider(room.id).future,
+              )).keys.toList()
+            : [
+                for (final t in (await _ref.read(
+                  roomWorldProvider(room.id).future,
+                )).edition(room.settings.year).teams)
+                  t.nationId,
+              ],
+      });
+
+  /// Makes the career [room] is going to share and hands out the first turn.
+  Future<void> _startCareer(OnlineRoom room) async {
+    final pack = (await SharedPreferences.getInstance()).getInt(
+      _packKey(room.id),
+    );
+    CareerWorld? world;
+    if (room.settings.world != null) {
+      final repo = _ref.read(worldPackRepositoryProvider);
+      final it = pack == null ? null : await repo.load(pack);
+      // The one who picked it has left, or deleted it.
+      if (it == null) throw const OnlineException('no_database');
+      world = (pack: it, trophies: await repo.trophies(pack!));
+    }
+    await forgetRoomDatabase(room.id);
+    final db = await openRoomDatabase(room.id);
+    try {
+      await CareerLink(
+        api: await _api,
+        id: room.id,
+        db: db,
+        overrides: _ref.read(careerOverridesProvider),
+      ).start(room, world: world);
+    } finally {
+      await db.close();
+      _ref.invalidate(roomProvider(room.id));
+    }
   }
 
   /// Draws up the cup for the teams as they stand and hands out the first
   /// turn.
   Future<void> start(OnlineRoom room) async {
+    if (room.settings.career) return _startCareer(room);
     final world = await _ref.read(roomWorldProvider(room.id).future);
     final year = room.settings.year;
     final cup = RoomCup.start(
@@ -680,9 +783,6 @@ class RoomScope extends ConsumerStatefulWidget {
   /// change under them.
   final bool follow;
 
-  /// How often a room is looked at while I wait for others.
-  static const Duration poll = Duration(seconds: 20);
-
   @override
   ConsumerState<RoomScope> createState() => _RoomScopeState();
 }
@@ -701,8 +801,14 @@ class _RoomScopeState extends ConsumerState<RoomScope> {
         final game = ref.read(roomGameProvider(widget.id));
         if (!game.isLoading) ref.invalidate(roomGameProvider(widget.id));
       });
-      _poll = Timer.periodic(RoomScope.poll, (_) {
+      const tick = Duration(seconds: 5);
+      var waited = Duration.zero;
+      _poll = Timer.periodic(tick, (_) {
         final game = ref.read(roomGameProvider(widget.id));
+        waited += tick;
+        final every = game.valueOrNull?.room.settings.poll;
+        if (waited < (every ?? const Duration(seconds: 20))) return;
+        waited = Duration.zero;
         // While a match of mine can be played nobody else can change a thing.
         if (game.isLoading || (game.valueOrNull?.myTurn ?? false)) return;
         ref.invalidate(roomGameProvider(widget.id));
@@ -796,73 +902,17 @@ class RoomBar extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final room = game.room;
     final onTurn = room.member(room.turn);
-    final left = room.timeLeft;
-    return Material(
-      color: Colors.transparent,
-      child: Ink(
-        decoration: BoxDecoration(gradient: SilverPlate.gradient),
-        child: InkWell(
-          key: barKey,
-          onTap: () => context.go('${Routes.roomTable}?id=${room.id}'),
-          child: SafeArea(
-            bottom: false,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 56),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.marginMobile,
-                  vertical: AppSpacing.sm,
-                ),
-                child: Row(
-                  children: [
-                    if (onTurn?.flag case final code?) ...[
-                      FlagDisc(code, size: 32),
-                      const SizedBox(width: 12),
-                    ],
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            game.unsent || game.spent
-                                ? l.onlineSending
-                                : onTurn == null
-                                ? l.onlineRoomOver
-                                : game.myTurn
-                                ? l.onlineYourTurn
-                                : l.onlinePlaying(onlineName(l, onTurn)),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.titleMedium.copyWith(
-                              fontSize: 15,
-                              color: SilverPlate.ink,
-                            ),
-                          ),
-                          Text(
-                            room.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.plainSmall.copyWith(
-                              color: SilverPlate.softInk,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (left != null && !room.expired)
-                      SilverPlateChip(onlineTimeLeft(l, left)),
-                    const SizedBox(width: 4),
-                    const RowChevron.rounded(
-                      color: SilverPlate.softInk,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
+    return OnlineTurnBar(
+      key: barKey,
+      room: room,
+      text: game.unsent || game.spent
+          ? l.onlineSending
+          : onTurn == null
+          ? l.onlineRoomOver
+          : game.myTurn
+          ? l.onlineYourTurn
+          : l.onlinePlaying(onlineName(l, onTurn)),
+      onTap: () => context.go('${Routes.roomTable}?id=${room.id}'),
     );
   }
 }

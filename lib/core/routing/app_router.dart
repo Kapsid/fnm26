@@ -69,6 +69,7 @@ import 'package:fnm/features/messages/messages_screen.dart';
 import 'package:fnm/features/monthly/monthly_challenge_screen.dart';
 import 'package:fnm/features/monthly/monthly_list_screen.dart';
 import 'package:fnm/features/monthly/monthly_providers.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/multiplayer/online_routes.dart';
 import 'package:fnm/features/nations/nation_select_screen.dart';
 import 'package:fnm/features/nations/nation_vitrine_screen.dart';
@@ -306,7 +307,7 @@ abstract final class Routes {
   static const youthSetup = '/youth-setup';
 
   /// A youth side's pool, to release players from. Expects `?careerId=` and
-  /// `&team=u21|u19`.
+  /// `&team=u21|u19|u17`.
   static const youthPool = '/youth-pool';
 
   /// A youth match the manager takes over, on the live match screen.
@@ -330,16 +331,16 @@ abstract final class Routes {
 
   /// The youth championships' past editions: winners, finals, the
   /// manager's sides' finishes and scorers. Expects `?careerId=`, and
-  /// `&comp=u21|u19|worldU20` to open on one competition.
+  /// `&comp=u21|u19|worldU20|u17|worldU17` to open on one competition.
   static const youthChampionshipHistory = '/youth-championship-history';
 
   /// One youth side's own hub: its next match, group, results, squad
   /// status and the coach / I run it switch. Expects `?careerId=` and
-  /// `&team=u21|u19`.
+  /// `&team=u21|u19|u17`.
   static const youthSide = '/youth-side';
 
   /// The youth championship a side is playing: every group and the
-  /// knockout rounds. Expects `?careerId=` and `&team=u21|u19`.
+  /// knockout rounds. Expects `?careerId=` and `&team=u21|u19|u17`.
   static const youthCompetition = '/youth-competition';
 
   /// The social feed.
@@ -460,6 +461,7 @@ abstract final class Routes {
   static const roomNew = '/room-new';
   static const room = '/room';
   static const roomTable = '/room-table';
+  static const careerRoom = '/career-room';
   static const roomInvites = '/room-invites';
   static const roomInvite = '/room-invite';
 
@@ -625,6 +627,10 @@ abstract final class Routes {
   };
 }
 
+/// Where the app opens: the menu, unless it was sent somewhere as it was
+/// built anew (see `CareerRoomDoor`).
+final Provider<String> startLocationProvider = Provider((_) => Routes.home);
+
 /// Provides the app's [GoRouter]. Exposed as a provider so routing can later
 /// depend on app state (e.g. redirecting based on whether a save exists or the
 /// premium entitlement) without a global singleton.
@@ -736,9 +742,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
     GoRoute(
       path: Routes.settings,
-      builder: (context, state) => SettingsScreen(
-        careerId: int.tryParse(state.uri.queryParameters['careerId'] ?? ''),
-      ),
+      builder: (context, state) => const SettingsScreen(),
     ),
     GoRoute(
       path: Routes.studio,
@@ -810,7 +814,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         // which both live on the second one; landing on the lineup instead
         // left the manager to find the thing they had just been told about.
         final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0;
-        // `?team=u21` / `u19`: a youth side's tactics (1.2.0, behind its
+        // `?team=u21` / `u19` / `u17`: a youth side's tactics (1.2.0, behind its
         // flag), in a scope of their own; the senior screen otherwise.
         return YouthTeamRoute(
           careerId: id,
@@ -862,7 +866,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return MatchScreen(careerId: id);
+        return MatchScreen(careerId: id, intro: true);
       },
     ),
     GoRoute(
@@ -1046,9 +1050,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       builder: (context, state) => YouthSideHubScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
-        level: state.uri.queryParameters[teamQueryParam] == 'u19'
-            ? TeamLevel.u19
-            : TeamLevel.u21,
+        level: youthLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
       ),
     ),
     GoRoute(
@@ -1056,9 +1058,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       builder: (context, state) => YouthCompetitionScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
-        level: state.uri.queryParameters[teamQueryParam] == 'u19'
-            ? TeamLevel.u19
-            : TeamLevel.u21,
+        level: youthLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
         competition: state.uri.queryParameters[youthCompetitionQueryParam],
       ),
     ),
@@ -1721,7 +1721,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
   ];
   final router = GoRouter(
-    initialLocation: Routes.home,
+    initialLocation: ref.read(startLocationProvider),
     // A Pro-locked save opens to its gate, whichever route asked for it: the
     // saves list, the home card, a campaign's resume, a deep link.
     //
@@ -1735,6 +1735,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: Routes.editorPack,
           queryParameters: {'id': state.uri.queryParameters['id'] ?? '0'},
         ).toString();
+      }
+      if (careerRoomRedirect(ref, state.uri) case final instead?) {
+        return instead;
       }
       final entering = enterActiveWorld(ref, state.uri);
       return entering == null

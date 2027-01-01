@@ -2935,22 +2935,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get achCatMatches => 'Kamper';
 
   @override
-  String get achCatQualifications => 'Kvalifiseringer';
-
-  @override
-  String get achCatTitles => 'Titler';
-
-  @override
-  String get achCatMisc => 'Diverse';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Mål';
-
-  @override
-  String get achCatStreaks => 'Rekker';
 
   @override
   String get achTierBronze => 'Bronse';
@@ -3013,7 +2998,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get achStreakWin5Desc => 'Vinn fem kamper på rad.';
 
   @override
-  String get achStreakWin10 => 'På en rull';
+  String get achStreakWin10 => 'Ti på rad';
 
   @override
   String get achStreakWin10Desc => 'Vinn ti kamper på rad.';
@@ -3031,7 +3016,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get achUnbeaten15Desc => 'Gå femten kamper uten tap.';
 
   @override
-  String get achUnbeaten30 => 'Urørlig';
+  String get achUnbeaten30 => 'Tretti uten tap';
 
   @override
   String get achUnbeaten30Desc => 'Gå tretti kamper uten tap.';
@@ -3460,7 +3445,7 @@ class AppLocalizationsNb extends AppLocalizations {
       'La en troppsspiller score 6+ mål i VM-sluttspillet.';
 
   @override
-  String get achSweep => 'Rent bord';
+  String get achSweep => 'Verdensdouble';
 
   @override
   String get achSweepDesc =>
@@ -6849,6 +6834,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get objectiveReachSemis => 'Nå semifinalen';
 
   @override
+  String get objectiveTopThree => 'Bli blant de tre beste';
+
+  @override
+  String get objectiveTopTwo => 'Bli blant de to beste';
+
+  @override
   String get objectiveReachQuarters => 'Nå kvartfinalen';
 
   @override
@@ -9165,6 +9156,83 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Hvert poeng gir 2 % mer penger fra forbundet, hver syklus.';
+
+  @override
+  String get managerSkillScouting => 'Speiding';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Hvert poeng minsker feilen i vurderingen av unge spillere med 4 %. Fra 15 forteller rapporter om motstandere mer.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomati';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Hvert poeng gir søknadene dine om å arrangere et mesterskap 1 % større sjanse. For hvert 5. poeng blir styret litt mer tålmodig.';
+
+  @override
+  String get managerSkillMotivation => 'Motivasjon';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Hvert poeng demper virkningen av en dårlig rekke på moralen med 2 %.';
+
+  @override
+  String get legacyTitle => 'Trenerens ettermæle';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Nivå $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Bruk poeng til overs på et stadion. Det du bygger, ses der i 2D-kampen og blir stående selv om du bytter jobb. Det påvirker ikke resultatene.';
+
+  @override
+  String get legacyChange => 'Endre';
+
+  @override
+  String get legacyAddPoint => 'Legg til et poeng';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Neste: $step. Poeng som mangler: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Her er alt bygget. Velg et annet stadion.';
+
+  @override
+  String get legacyPickGround => 'Velg et stadion';
+
+  @override
+  String get legacyStepBanner => 'Banner på tribunen';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Statue $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Tribune med navnet ditt';
+
+  @override
+  String get legacyStepChoreo => 'Tifo til ære for deg';
+
+  @override
+  String get legacyStepStadium => 'Stadion med navnet ditt';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Tribune $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Stadion $name';
+  }
 
   @override
   String get managerStaff => 'STABEN DIN';
@@ -12759,6 +12827,16 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Lagt til i databasen din. De arrangerer noen hjemmekamper; sluttspill, vertsbud og stadioninntekter kommer fra det nasjonale settet ovenfor.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Det ubekreftede budsjettet ditt bruker allerede $amount. Senk det for å frigjøre penger til bygging.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Bygging og vedlikehold blir $step % dyrere hver syklus, men høyst $cap % over prisene i første syklus.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -20006,7 +20084,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Flerspiller: opptil 4 trenere i et rom, som spiller etter tur, i opptil 5 rom samtidig. Alle i rommet trenger Unlimited.';
+      'Flerspiller: opptil 5 trenere i et rom, som spiller etter tur, i opptil 5 rom samtidig. Alle i rommet trenger Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20239,7 +20317,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get teamSeniorLabel => 'A-landslaget';
 
   @override
-  String get hubEventYouthSetupSub => 'Velg hvem som styrer U21 og U19';
+  String get hubEventYouthSetupSub => 'Velg hvem som styrer U21, U19 og U17';
 
   @override
   String get tourYouthBody =>
@@ -24376,15 +24454,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studioCardsLookBlack => 'Svart';
 
   @override
-  String get studioCardsFace => 'Ansikt';
-
-  @override
-  String get studioCardsGenerateFace => 'Nytt ansikt';
-
-  @override
-  String get studioCardsResetFace => 'Tilbakestill';
-
-  @override
   String get studioCardsSignature => 'Signatur';
 
   @override
@@ -24456,9 +24525,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Rutenett';
-
-  @override
-  String get studioCardsMoreFaces => 'Flere';
 
   @override
   String get studioSupportBlurb =>
@@ -24857,12 +24923,18 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Fotball i Sommerlekene er slått av i denne karrieren. Slå det på i Innstillinger: det starter fra neste syklus.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Fotball i Sommerlekene starter fra neste syklus.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: hvert fjerde år, 16 U23-lag med maks $max overårige spillere hver. Den teller ikke på verdensrankingen.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: starter fra neste syklus.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24873,14 +24945,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get summerGamesNameSquad => 'Ta ut troppen';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Ta ut troppen';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'Laget ditt kvalifiserte seg ikke til denne utgaven.';
 
   @override
   String get summerGamesNoHistory => 'Ingen utgave er spilt ennå.';
-
-  @override
-  String get settingsCareerHeading => 'Denne karrieren';
 
   @override
   String get settingsGameHeading => 'Spillinnstillinger';
@@ -24892,13 +24966,6 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Landskamper, mål, assist og holdt nullen i prisåret ved hver nominert.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Fotball i Sommerlekene';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'En U23-turnering hvert fjerde år, to år etter verdensmesterskapet. En endring gjelder fra neste syklus.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25118,9 +25185,47 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'En seier gir $points poeng. Å nå et sluttspill og komme langt gir flere.';
+  String get monthlyScoring => 'Slik får du poeng';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points per stykk';
   }
+
+  @override
+  String get monthlyUpsets => 'Seire over sterkere lag';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points ekstra per seier, når motstanderen ligger minst $places plasser høyere på rankingen';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Gruppeseire';
+
+  @override
+  String get monthlyCups => 'Cuper';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts for utslagskampene, $runnerUp for finalen, $title for tittelen. Regional cup: $regional for tittelen.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Playoff';
+
+  @override
+  String get monthlyBestCounts =>
+      'Mesterskap og cuper teller én gang hver, med ditt beste resultat. Kamper og grupper legges alltid sammen.';
+
+  @override
+  String get monthlySumCounts => 'Alt du oppnår i hver syklus, legges sammen.';
 
   @override
   String get monthlyOffline => 'Kan spilles frakoblet';
@@ -25160,7 +25265,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get multiplayerEveryone => 'Alle spillere i et rom trenger Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Opptil 4 spillere i et rom';
+  String get multiplayerPlayers => 'Opptil 5 spillere i et rom';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25861,6 +25966,282 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'Koden virker ikke. Sjekk den og prøv igjen.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentalt U17-mesterskap';
+
+  @override
+  String get compWorldU17 => 'U17-verdensmesterskapet';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentalt U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-VM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Dette lagets mesterskap starter med din neste syklus.';
+
+  @override
+  String get matchIntroSkip => 'Trykk for å hoppe over';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Gi turen til $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalenderen venter på alle';
+
+  @override
+  String get onlineMode => 'Spilltype';
+
+  @override
+  String get onlineCareer => 'Felles karriere';
+
+  @override
+  String get onlineCareerNote =>
+      'Én verden, og hver av dere har sitt eget lag. Dere spiller etter tur, og lagene deres møtes.';
+
+  @override
+  String get onlineCareerStart => 'Start karrieren';
+
+  @override
+  String get onlineCareerWhenReady => 'Karrieren kan starte når alle er klare.';
+
+  @override
+  String get onlineCareerLoading => 'Laster inn karrieren';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Assistenten spiller for $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Imens kan du se deg rundt og gjøre laget ditt klart.';
+
+  @override
+  String get onlineCareerNews => 'Karrieren har gått videre';
+
+  @override
+  String get onlineCareerLoad => 'Last inn nytt';
+
+  @override
+  String get onlineOnTurn => 'har turen';
+
+  @override
+  String get achComebacks => 'Comebackkonger';
+
+  @override
+  String get achComebacksDesc => 'Vinn ti kamper etter å ha ligget under.';
+
+  @override
+  String get achLateWinner => 'På overtid';
+
+  @override
+  String get achLateWinnerDesc => 'Vinn på et mål i 90. minutt eller senere.';
+
+  @override
+  String get achTenMen => 'Ti mann';
+
+  @override
+  String get achTenMenDesc =>
+      'Vinn en kamp der en av spillerne dine ble utvist.';
+
+  @override
+  String get achGiant => 'Kjempedreper';
+
+  @override
+  String get achGiantDesc =>
+      'Slå et lag som er rangert minst 50 plasser over ditt.';
+
+  @override
+  String get achBeatFirst => 'Støtt fra tronen';
+
+  @override
+  String get achBeatFirstDesc => 'Slå verdens nummer én.';
+
+  @override
+  String get achWcKnockout => 'Ut av gruppen';
+
+  @override
+  String get achWcKnockoutDesc => 'Nå sluttspillrundene i Verdensmesterskapet.';
+
+  @override
+  String get achWcQuarter => 'Siste åtte';
+
+  @override
+  String get achWcQuarterDesc => 'Nå kvartfinalen i Verdensmesterskapet.';
+
+  @override
+  String get achWcMedal => 'VM-medalje';
+
+  @override
+  String get achWcMedalDesc => 'Bli blant de tre beste i Verdensmesterskapet.';
+
+  @override
+  String get achContMedal => 'Kontinental medalje';
+
+  @override
+  String get achContMedalDesc =>
+      'Vinn en medalje i ditt kontinentale mesterskap.';
+
+  @override
+  String get achHost => 'Vertskap';
+
+  @override
+  String get achHostDesc =>
+      'Arranger et verdensmesterskap eller kontinentalt mesterskap.';
+
+  @override
+  String get achClimb25 => 'På vei opp';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Klatre $count plasser på verdensrankingen med ett land.';
+  }
+
+  @override
+  String get achClimb50 => 'Lynrask klatring';
+
+  @override
+  String get achRankFirst => 'På toppen av verden';
+
+  @override
+  String get achRankFirstDesc => 'Led verdensrankingen.';
+
+  @override
+  String get achYouthDebut => 'Egenutviklet';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Gi en spiller fra ungdomslagene dine debut på A-landslaget.';
+
+  @override
+  String get achYouthEleven => 'Ungdommens ellever';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Bruk elleve spillere fra ungdomslagene dine på A-landslaget.';
+
+  @override
+  String get achYouthPillar => 'Oppvokst her';
+
+  @override
+  String get achYouthPillarDesc =>
+      'En spiller fra ungdomslagene dine når 50 A-landskamper.';
+
+  @override
+  String get achGoldenGeneration => 'Gyllen generasjon';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Vinn den kontinentale tittelen med U-17, U-19 og U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Spilleren din kåres til best i et verdensmesterskap eller kontinentalt mesterskap.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Spilleren din kåres til årets verdensspiller.';
+
+  @override
+  String get achCaps100 => 'Hundre kamper';
+
+  @override
+  String get achCaps100Desc => 'Spilleren din når 100 landskamper.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'I $age-mesterskapet';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Kontinentale mestere $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'I VM for $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Verdensmestere $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Kvalifiser deg: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Vinn: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Milepæler';
+
+  @override
+  String get achNearest => 'Innen rekkevidde';
+
+  @override
+  String get achLatest => 'Siste';
+
+  @override
+  String get achCategories => 'Kategorier';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Kan vinnes nå: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Andre kontinenter';
+
+  @override
+  String get achRegionalCups => 'Regionale cuper';
+
+  @override
+  String get achOtherTeam => 'Annet land';
+
+  @override
+  String get achNotYet => 'Ikke ennå';
+
+  @override
+  String achToGo(String count) {
+    return '$count igjen';
+  }
+
+  @override
+  String get achBonusNote =>
+      'På slutten av en rad åpnes flere trinn: 5000 seire, 10 000 kamper og mer. De teller ikke med i totalen.';
+
+  @override
+  String get achGraduates => 'Egne talenter';
+
+  @override
+  String get achWholeCareer => 'Hele karrieren';
+
+  @override
+  String get achStepChampionship => 'Mesterskap';
+
+  @override
+  String get achStepTitle => 'Tittel';
+
+  @override
+  String get achStepWorlds => 'VM-plass';
+
+  @override
+  String get achStepMedal => 'Medalje';
 
   @override
   String get settingsFullscreenTitle => 'Fullskjerm';

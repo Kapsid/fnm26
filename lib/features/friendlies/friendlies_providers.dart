@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/competition/ofc_qualifying.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/competition/south_america_cup.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/friendlies/undrawn_windows.dart';
 import 'package:fnm/features/friendlies/warm_up_providers.dart';
@@ -221,11 +222,19 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
     // A ranking-plausible candidate pool (closest ~60 by strength), then a
     // seeded shuffle so the suggested opponents vary cycle to cycle instead of
     // always being the same static nearest-neighbours list.
+    // Another manager of this career is invited by name, never suggested.
+    final others =
+        await ref.watch(sharedWorldProvider)?.rivalNations() ?? const <int>{};
     final byProximity =
         live.values
             // North America's associates play no friendlies (see
             // Nation.isAssociate).
-            .where((n) => n.id != career.nationId && !n.isAssociate)
+            .where(
+              (n) =>
+                  n.id != career.nationId &&
+                  !n.isAssociate &&
+                  !others.contains(n.id),
+            )
             .toList()
           ..sort(
             (a, b) => (a.ranking - myRank).abs().compareTo(
@@ -281,6 +290,7 @@ friendliesPlanProvider = FutureProvider.autoDispose.family<FriendliesPlan?, int>
       }
       field
         ..remove(career.nationId)
+        ..removeAll(others)
         ..removeAll(rivals);
     }
     final ranked = rivalNations.isEmpty

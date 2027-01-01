@@ -9,6 +9,7 @@ import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/monthly/monthly_record_store.dart';
+import 'package:fnm/features/monthly/monthly_tally.dart';
 
 /// The clock the months are read off: the device's own. Tests pin it.
 final Provider<DateTime Function()> monthlyClockProvider = Provider(
@@ -19,11 +20,13 @@ final Provider<DateTime Function()> monthlyClockProvider = Provider(
 /// [worldYear] are when the nation first won each championship, or null;
 /// [continentalNext] and [worldNext] when the next one it may still win is
 /// decided, null once the run has none left. [crownCycle] is the cycle the
-/// second of the two titles came in (see [doubleCrownCycle]).
+/// second of the two titles came in (see [doubleCrownCycle]), [parts] what the
+/// [score] is made of.
 typedef MonthlyStanding = ({
   MonthlyChallenge challenge,
   int cycle,
   int score,
+  Map<MonthlyPart, int> parts,
   int wins,
   int played,
   bool settled,
@@ -55,15 +58,17 @@ monthlyStandingProvider = FutureProvider.autoDispose
         cycle,
         await comp.cycleFixturesForNation(careerId, nationId),
       );
-      var wins = 0;
-      var played = 0;
-      for (final f in fixtures) {
-        if (f.round == 'FRIENDLY' || !f.hasResult) continue;
-        played++;
-        if (campaignNationWon(f, nationId)) wins++;
-      }
       final continental = [for (final r in progress.cycleRuns) r.ordinal];
       final world = [for (final r in progress.worldRuns) r.ordinal];
+      final tally = await monthlyTally(
+        comp,
+        careerId,
+        nationId: nationId,
+        fixtures: fixtures,
+        continental: continental,
+        world: world,
+      );
+      final parts = monthlyParts(challenge.kind, tally);
       int? wonIn(List<int> runs, int Function(int cycle) year) {
         final c = runs.indexWhere((o) => o >= 7);
         return c < 0 ? null : year(c);
@@ -80,14 +85,10 @@ monthlyStandingProvider = FutureProvider.autoDispose
       return (
         challenge: challenge,
         cycle: cycle,
-        score: monthlyScore(
-          challenge.kind,
-          continental: continental,
-          world: world,
-          wins: wins,
-        ),
-        wins: wins,
-        played: played,
+        score: monthlyTotal(parts),
+        parts: parts,
+        wins: tally.wins,
+        played: tally.played,
         settled: progress.settled,
         continentalYear: wonIn(
           continental,
@@ -99,7 +100,7 @@ monthlyStandingProvider = FutureProvider.autoDispose
           CareerService.continentalFinalsYear,
         ),
         worldNext: nextOf(progress.worldRuns, CareerService.worldCupYear),
-        crownCycle: doubleCrownCycle(continental, world),
+        crownCycle: tally.crownCycle,
       );
     });
 
@@ -151,7 +152,11 @@ class MonthlyService {
             wins: s.wins,
             played: s.played,
             cycle: s.cycle,
-            finished: s.settled && s.score > 0,
+            finished:
+                s.settled &&
+                (s.challenge.kind == MonthlyKind.longHaul ||
+                    s.crownCycle != null),
+            parts: s.parts,
           ),
         );
   }

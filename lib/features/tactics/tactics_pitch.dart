@@ -22,7 +22,6 @@ import 'package:fnm/domain/services/tactics/position_fit.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
 import 'package:fnm/features/tactics/switched_layout.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 export 'package:fnm/domain/services/match/pitch/formation_slots.dart'
@@ -2221,7 +2220,7 @@ class SubDragRow extends StatelessWidget {
       // what needs the width.
       contentPadding: const EdgeInsets.symmetric(horizontal: 8),
       horizontalTitleGap: 10,
-      leading: PlayerPosTile(player),
+      leading: SizedBox(width: 40, child: TacticalChip(player.position.label)),
       // Position is already shown by the leading chip — no role subtitle.
       title: playerNameWithCard(player.name, card),
       onTap: onTap,

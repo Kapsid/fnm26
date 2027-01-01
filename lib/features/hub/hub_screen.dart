@@ -353,7 +353,7 @@ class _HubScreenState extends ConsumerState<HubScreen> {
             tooltip: l.homeSettings,
             icon: Icon(Icons.settings_outlined, color: accent),
             // push (not go) so Settings' back button returns to the hub.
-            // The career's own settings come first there.
+            // The career stays in the address: its world's names, its lock.
             onPressed: () =>
                 context.push('${Routes.settings}?careerId=$careerId'),
           ),

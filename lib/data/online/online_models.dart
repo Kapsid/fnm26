@@ -160,10 +160,12 @@ class RoomSettings {
     required this.randomTeams,
     this.pauses = 3,
     this.world,
+    this.career = false,
   });
 
   RoomSettings.fromJson(JsonMap j)
-    : year = j['year']! as int,
+    : career = j['mode'] == 'career',
+      year = j['year']! as int,
       size = j['size']! as int,
       limit = Duration(seconds: j['limit']! as int),
       expiry = TurnExpiry.values.byName(j['expiry']! as String),
@@ -171,15 +173,28 @@ class RoomSettings {
       pauses = j['pauses'] as int? ?? 3,
       world = j['world'] as String?;
 
-  /// The turn limits on offer; none ([Duration.zero]) is no limit.
+  /// The turn limits on offer. Rooms from before these may have none
+  /// ([Duration.zero]) or three days.
   static const List<Duration> limits = [
+    Duration(minutes: 1),
+    Duration(minutes: 3),
     Duration(minutes: 5),
+    Duration(minutes: 15),
+    Duration(minutes: 30),
     Duration(hours: 1),
-    Duration(hours: 24),
-    Duration.zero,
+    Duration(hours: 4),
+    defaultLimit,
   ];
 
-  /// The Classic Cup played.
+  static const Duration defaultLimit = Duration(hours: 24);
+
+  /// The most managers in a room. It starts with two or more.
+  static const int maxSize = 5;
+
+  /// Whether the room plays a career together; a Classic Cup otherwise.
+  final bool career;
+
+  /// The Classic Cup played, or the year the career begins in.
   final int year;
   final int size;
   final Duration limit;
@@ -189,11 +204,18 @@ class RoomSettings {
   /// How often each manager may stop a live match.
   final int pauses;
 
+  /// How often a room is looked at while I wait for others: a turn of a few
+  /// minutes leaves no time to spare.
+  Duration get poll =>
+      limit == Duration.zero || limit > const Duration(minutes: 15)
+      ? const Duration(seconds: 20)
+      : const Duration(seconds: 5);
+
   /// The database's name, or null for the game's own world.
   final String? world;
 
   JsonMap toJson() => {
-    'mode': 'classic',
+    'mode': career ? 'career' : 'classic',
     'year': year,
     'size': size,
     'pauses': pauses,

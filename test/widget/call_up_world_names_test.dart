@@ -38,6 +38,26 @@ const _pack = WorldPack(
   },
 );
 
+/// Names a tester's database gives the competitions: several hold the game's
+/// own name for one inside them.
+const _realNames = WorldPack(
+  uuid: 'real',
+  name: 'Real',
+  author: '',
+  formatVersion: kPackFormatVersion,
+  madeWithVersion: '1.2.3',
+  competitions: {
+    'World Championship': 'FIFA World Cup',
+    'European Championship': 'UEFA European Championship',
+    'Asian Championship': 'AFC Asian Cup',
+    'North America Cup': 'CONCACAF Gold Cup',
+    'Oceania Cup': 'OFC Nations Cup',
+    'Nations Cup': 'UEFA Nations League',
+    'North America Nations Cup': 'CONCACAF Nations League',
+    'African Nations Cup': 'African Nations League',
+  },
+);
+
 Fixture _at(String? round, {int id = 1}) => Fixture(
   id: id,
   careerId: 1,
@@ -109,6 +129,53 @@ void main() {
       // Africa's cup shares Europe's English name: the manager's is meant.
       MatchStage.careerConfederation = Confederation.africa;
       expect(withWorldNames(enL, enL.objectiveNcWinIt), enL.objectiveNcWinIt);
+    });
+
+    test('a new name holding a game name inside it is swapped once', () {
+      ActiveWorld.current = ActiveWorld(_realNames);
+      MatchStage.careerConfederation = Confederation.europe;
+      for (final stored in _realNames.competitions.keys) {
+        for (final name in [
+          competitionLabel(enL, stored),
+          competitionLabel(enL, '$stored Qualifiers'),
+          competitionLabel(enL, stored, year: 2028),
+          competitionLabel(enL, stored).toUpperCase(),
+        ]) {
+          expect(withWorldNames(enL, name), name);
+        }
+      }
+      // The game's own words are still read as the world's, once.
+      expect(
+        withWorldNames(enL, 'The European Championship is here'),
+        'The UEFA European Championship is here',
+      );
+    });
+
+    test('plain "Nations Cup" copy means the cup of the manager', () {
+      ActiveWorld.current = ActiveWorld(_realNames);
+      String squad() => withWorldNames(enL, enL.hubCallUpNationsCup);
+      MatchStage.careerConfederation = Confederation.europe;
+      expect(squad(), 'Name your UEFA Nations League squad');
+      MatchStage.careerConfederation = Confederation.northAmerica;
+      expect(squad(), 'Name your CONCACAF Nations League squad');
+      expect(
+        withWorldNames(enL, enL.objectiveNcWinItNorthAmerica),
+        'Win the CONCACAF Nations League',
+      );
+      // Europe's, named by its new name, stays Europe's.
+      expect(
+        withWorldNames(enL, competitionLabel(enL, 'Nations Cup')),
+        'UEFA Nations League',
+      );
+      MatchStage.careerConfederation = Confederation.africa;
+      expect(squad(), 'Name your African Nations League squad');
+      // A continent with no such cup is not handed Europe's name.
+      MatchStage.careerConfederation = Confederation.asia;
+      expect(squad(), enL.hubCallUpNationsCup);
+      // Nor is North America, when the world renamed only Europe's.
+      ActiveWorld.current = ActiveWorld(_pack);
+      MatchStage.careerConfederation = Confederation.northAmerica;
+      expect(squad(), enL.hubCallUpNationsCup);
     });
 
     test("headings without a confederation use the career's", () {

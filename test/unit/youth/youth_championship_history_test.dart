@@ -272,6 +272,8 @@ void main() {
         'u21:europe',
         'u19:europe',
         'worldU20:world',
+        'u17:europe',
+        'worldU17:world',
       });
       // Back to the earliest editions the world can name: the finals
       // with the Soviet Union or East Germany in them are left out.

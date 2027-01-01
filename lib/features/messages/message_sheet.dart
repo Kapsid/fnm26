@@ -22,6 +22,7 @@ import 'package:fnm/features/messages/squad_dev_report.dart';
 import 'package:fnm/features/messages/transfer_report.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
 import 'package:fnm/features/squad/poaching_providers.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -454,7 +455,7 @@ class _ManagerLinks extends ConsumerWidget {
   }
 }
 
-/// The small U-21 / U-19 tag on a youth message (see
+/// The small U-21 / U-19 / U-17 tag on a youth message (see
 /// [youthMessageLevelOf]): an outlined mono label, as the youth screens draw
 /// a side.
 class YouthMessageTag extends StatelessWidget {
@@ -472,7 +473,7 @@ class YouthMessageTag extends StatelessWidget {
         borderRadius: AppRadii.circular(AppRadii.sm),
       ),
       child: Text(
-        level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+        teamLevelLabel(l, level),
         style: AppTypography.labelSmall.copyWith(
           color: AppColors.onSurfaceVariant,
         ),

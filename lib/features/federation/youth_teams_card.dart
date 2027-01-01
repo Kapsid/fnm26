@@ -9,7 +9,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
-import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -56,9 +56,7 @@ class YouthTeamsCard extends ConsumerWidget {
                         SizedBox(
                           width: 56,
                           child: Text(
-                            t.level == TeamLevel.u21
-                                ? l.teamU21Label
-                                : l.teamU19Label,
+                            teamLevelLabel(l, t.level),
                             style: AppTypography.titleMedium,
                           ),
                         ),

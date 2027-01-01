@@ -46,7 +46,7 @@ const List<Confederation> youthStandingsConfederations = [
 ];
 
 /// Every youth competition [key]'s side's level plays (the U-19 side's
-/// takes in the World U-20), each with its status; null without a save.
+/// takes in the World U-20, the U-17's the World U-17), each with its status; null without a save.
 final AutoDisposeFutureProviderFamily<YouthStandingsOverview?, YouthSideKey>
 youthStandingsOverviewProvider = FutureProvider.autoDispose
     .family<YouthStandingsOverview?, YouthSideKey>((ref, key) async {
@@ -91,9 +91,11 @@ YouthStandingsOverview youthStandingsOverviewOf(
   required Iterable<YouthHonour> honours,
   required Map<int, Nation> nations,
 }) {
-  final continental = level == TeamLevel.u19
-      ? YouthCompKind.u19
-      : YouthCompKind.u21;
+  final (continental, world) = switch (level) {
+    TeamLevel.u19 => (YouthCompKind.u19, YouthCompKind.worldU20),
+    TeamLevel.u17 => (YouthCompKind.u17, YouthCompKind.worldU17),
+    _ => (YouthCompKind.u21, null),
+  };
   final byComp = <String, List<YouthMatch>>{};
   for (final f in fixtures) {
     (byComp[f.edition.competitionKey] ??= []).add(f);
@@ -157,7 +159,7 @@ YouthStandingsOverview youthStandingsOverviewOf(
   );
 
   final mine = <YouthStandingsEntry>[
-    if (continental == YouthCompKind.u19) entry(YouthCompKind.worldU20, null),
+    if (world != null) entry(world, null),
     if (playerConfederation != null) entry(continental, playerConfederation),
   ];
   int rank(TournamentPhase p) => switch (p) {

@@ -2895,22 +2895,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get achCatMatches => 'Số trận';
 
   @override
-  String get achCatQualifications => 'Vượt qua vòng loại';
-
-  @override
-  String get achCatTitles => 'Danh hiệu';
-
-  @override
-  String get achCatMisc => 'Khác';
-
-  @override
-  String get achCatMega => 'Siêu cấp';
-
-  @override
   String get achCatGoals => 'Bàn thắng';
-
-  @override
-  String get achCatStreaks => 'Chuỗi trận';
 
   @override
   String get achTierBronze => 'Đồng';
@@ -2973,7 +2958,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get achStreakWin5Desc => 'Thắng năm trận liên tiếp.';
 
   @override
-  String get achStreakWin10 => 'Đang thăng hoa';
+  String get achStreakWin10 => 'Mười trận liền';
 
   @override
   String get achStreakWin10Desc => 'Thắng mười trận liên tiếp.';
@@ -2991,7 +2976,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get achUnbeaten15Desc => 'Bất bại mười lăm trận liên tiếp.';
 
   @override
-  String get achUnbeaten30 => 'Bất khả xâm phạm';
+  String get achUnbeaten30 => 'Ba mươi trận bất bại';
 
   @override
   String get achUnbeaten30Desc => 'Bất bại ba mươi trận liên tiếp.';
@@ -3424,7 +3409,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Có một cầu thủ trong đội hình ghi từ 6 bàn trở lên ở vòng chung kết Giải vô địch thế giới.';
 
   @override
-  String get achSweep => 'Quét sạch mọi danh hiệu';
+  String get achSweep => 'Cú đúp thế giới';
 
   @override
   String get achSweepDesc =>
@@ -6793,6 +6778,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get objectiveReachSemis => 'Vào bán kết';
 
   @override
+  String get objectiveTopThree => 'Kết thúc trong top 3';
+
+  @override
+  String get objectiveTopTwo => 'Kết thúc trong top 2';
+
+  @override
   String get objectiveReachQuarters => 'Vào tứ kết';
 
   @override
@@ -9034,6 +9025,83 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Mỗi điểm là thêm 2% tiền từ liên đoàn, mỗi chu kỳ.';
+
+  @override
+  String get managerSkillScouting => 'Tuyển trạch';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Mỗi điểm giảm 4% sai số khi đánh giá cầu thủ trẻ. Từ 15, báo cáo về đối thủ cho biết nhiều hơn.';
+
+  @override
+  String get managerSkillDiplomacy => 'Ngoại giao';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Mỗi điểm tăng 1% cơ hội cho hồ sơ đăng cai giải đấu của bạn. Cứ 5 điểm, ban lãnh đạo kiên nhẫn hơn một chút.';
+
+  @override
+  String get managerSkillMotivation => 'Truyền động lực';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Mỗi điểm giảm 2% tác động của chuỗi trận tệ lên tinh thần.';
+
+  @override
+  String get legacyTitle => 'Di sản huấn luyện viên';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Cấp $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Đặt điểm còn dư vào một sân vận động. Những gì bạn xây hiện ra ở đó trong trận đấu 2D và vẫn còn khi bạn đổi việc. Không ảnh hưởng đến kết quả.';
+
+  @override
+  String get legacyChange => 'Đổi';
+
+  @override
+  String get legacyAddPoint => 'Thêm điểm';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Tiếp theo: $step. Số điểm còn thiếu: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Ở đây đã xây đủ. Hãy chọn sân khác.';
+
+  @override
+  String get legacyPickGround => 'Chọn sân vận động';
+
+  @override
+  String get legacyStepBanner => 'Băng rôn trên khán đài';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Tượng $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Khán đài mang tên bạn';
+
+  @override
+  String get legacyStepChoreo => 'Màn xếp hình vinh danh bạn';
+
+  @override
+  String get legacyStepStadium => 'Sân vận động mang tên bạn';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Khán đài $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Sân vận động $name';
+  }
 
   @override
   String get managerStaff => 'BAN HUẤN LUYỆN CỦA BẠN';
@@ -12633,6 +12701,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Được thêm trong cơ sở dữ liệu của bạn. Các sân này tổ chức một số trận sân nhà; vòng chung kết, hồ sơ đăng cai và doanh thu sân lấy từ bộ sân quốc gia ở trên.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Ngân sách chưa xác nhận của bạn đã dùng $amount. Hãy giảm bớt để có tiền cho việc xây dựng.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Chi phí xây dựng và bảo trì tăng $step% mỗi chu kỳ, tối đa cao hơn $cap% so với giá ở chu kỳ đầu tiên.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -19858,7 +19936,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Nhiều người chơi: tối đa 4 huấn luyện viên trong một phòng, chơi theo lượt, tối đa 5 phòng cùng lúc. Mọi người trong phòng đều cần Unlimited.';
+      'Nhiều người chơi: tối đa 5 huấn luyện viên trong một phòng, chơi theo lượt, tối đa 5 phòng cùng lúc. Mọi người trong phòng đều cần Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20094,7 +20172,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get teamSeniorLabel => 'Đội tuyển';
 
   @override
-  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21 và U19';
+  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21, U19 và U17';
 
   @override
   String get tourYouthBody =>
@@ -24232,15 +24310,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsLookBlack => 'Đen';
 
   @override
-  String get studioCardsFace => 'Khuôn mặt';
-
-  @override
-  String get studioCardsGenerateFace => 'Tạo khuôn mặt';
-
-  @override
-  String get studioCardsResetFace => 'Đặt lại';
-
-  @override
   String get studioCardsSignature => 'Chữ ký';
 
   @override
@@ -24312,9 +24381,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Lưới';
-
-  @override
-  String get studioCardsMoreFaces => 'Thêm';
 
   @override
   String get studioSupportBlurb =>
@@ -24713,12 +24779,18 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Bóng đá Đại hội Thể thao Mùa hè đang tắt trong sự nghiệp này. Bật trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Bóng đá Đại hội Thể thao Mùa hè bắt đầu từ chu kỳ tiếp theo.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: bốn năm một lần, 16 đội U-23, mỗi đội tối đa $max cầu thủ quá tuổi. Không tính vào bảng xếp hạng thế giới.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: bắt đầu từ chu kỳ tiếp theo.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24729,13 +24801,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get summerGamesNameSquad => 'Chọn đội hình';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Chọn đội hình';
+  }
+
+  @override
   String get summerGamesNotQualified => 'Đội của bạn không giành vé dự kỳ này.';
 
   @override
   String get summerGamesNoHistory => 'Chưa có kỳ nào được tổ chức.';
-
-  @override
-  String get settingsCareerHeading => 'Sự nghiệp này';
 
   @override
   String get settingsGameHeading => 'Cài đặt trò chơi';
@@ -24747,13 +24821,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Số trận, bàn thắng, kiến tạo và trận giữ sạch lưới của năm trao giải bên cạnh mỗi ứng viên.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Bóng đá Đại hội Thể thao Mùa hè';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24971,9 +25038,48 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Mỗi trận thắng được $points điểm. Dự một giải vô địch và tiến xa sẽ có thêm điểm.';
+  String get monthlyScoring => 'Cách kiếm điểm';
+
+  @override
+  String monthlyEach(int points) {
+    return 'mỗi lần $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Thắng đội mạnh hơn';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'thêm $points mỗi trận, khi đối thủ xếp cao hơn ít nhất $places bậc';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Số lần nhất bảng';
+
+  @override
+  String get monthlyCups => 'Cúp';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts cho vòng loại trực tiếp, $runnerUp cho trận chung kết, $title cho chức vô địch. Cúp khu vực: $regional cho chức vô địch.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Mỗi giải vô địch và cúp chỉ tính một lần theo kết quả tốt nhất. Các trận và bảng đấu luôn được cộng dồn.';
+
+  @override
+  String get monthlySumCounts =>
+      'Mọi thành tích trong từng chu kỳ đều được cộng dồn.';
 
   @override
   String get monthlyOffline => 'Chơi được khi ngoại tuyến';
@@ -25013,7 +25119,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi người chơi trong phòng đều cần Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Tối đa 4 người chơi trong một phòng';
+  String get multiplayerPlayers => 'Tối đa 5 người chơi trong một phòng';
 
   @override
   String get multiplayerPlayersNote => 'Chơi theo lượt và đối đầu trực tiếp';
@@ -25715,6 +25821,281 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Mã này không dùng được. Hãy kiểm tra và thử lại.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Giải vô địch U-17 châu lục';
+
+  @override
+  String get compWorldU17 => 'Giải vô địch thế giới U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'U-17 châu lục';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17 thế giới';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Các giải vô địch của đội này bắt đầu từ chu kỳ tiếp theo của bạn.';
+
+  @override
+  String get matchIntroSkip => 'Chạm để bỏ qua';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Chuyển lượt cho $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Lịch thi đấu đợi tất cả mọi người';
+
+  @override
+  String get onlineMode => 'Chế độ';
+
+  @override
+  String get onlineCareer => 'Sự nghiệp chung';
+
+  @override
+  String get onlineCareerNote =>
+      'Một thế giới, mỗi người một đội riêng. Các bạn chơi lần lượt và các đội sẽ gặp nhau.';
+
+  @override
+  String get onlineCareerStart => 'Bắt đầu sự nghiệp';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Sự nghiệp có thể bắt đầu khi mọi người đã sẵn sàng.';
+
+  @override
+  String get onlineCareerLoading => 'Đang tải sự nghiệp';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Trợ lý đang chơi thay $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Trong lúc chờ, bạn có thể xem mọi thứ và chuẩn bị đội của mình.';
+
+  @override
+  String get onlineCareerNews => 'Sự nghiệp đã tiến triển';
+
+  @override
+  String get onlineCareerLoad => 'Tải phần mới';
+
+  @override
+  String get onlineOnTurn => 'đang tới lượt';
+
+  @override
+  String get achComebacks => 'Vua ngược dòng';
+
+  @override
+  String get achComebacksDesc => 'Thắng mười trận sau khi bị dẫn.';
+
+  @override
+  String get achLateWinner => 'Phút chót';
+
+  @override
+  String get achLateWinnerDesc => 'Thắng nhờ bàn ở phút 90 hoặc muộn hơn.';
+
+  @override
+  String get achTenMen => 'Mười người';
+
+  @override
+  String get achTenMenDesc => 'Thắng một trận mà cầu thủ của bạn bị đuổi.';
+
+  @override
+  String get achGiant => 'Kẻ hạ gục người khổng lồ';
+
+  @override
+  String get achGiantDesc => 'Thắng đội xếp trên bạn ít nhất 50 bậc.';
+
+  @override
+  String get achBeatFirst => 'Truất ngôi';
+
+  @override
+  String get achBeatFirstDesc => 'Thắng đội số một thế giới.';
+
+  @override
+  String get achWcKnockout => 'Vượt vòng bảng';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Vào vòng loại trực tiếp Giải vô địch thế giới.';
+
+  @override
+  String get achWcQuarter => 'Tám đội mạnh nhất';
+
+  @override
+  String get achWcQuarterDesc => 'Vào tứ kết Giải vô địch thế giới.';
+
+  @override
+  String get achWcMedal => 'Huy chương thế giới';
+
+  @override
+  String get achWcMedalDesc => 'Vào top ba Giải vô địch thế giới.';
+
+  @override
+  String get achContMedal => 'Huy chương châu lục';
+
+  @override
+  String get achContMedalDesc =>
+      'Giành huy chương tại giải vô địch châu lục của bạn.';
+
+  @override
+  String get achHost => 'Chủ nhà';
+
+  @override
+  String get achHostDesc => 'Đăng cai giải vô địch thế giới hoặc châu lục.';
+
+  @override
+  String get achClimb25 => 'Đi lên';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Tăng $count bậc trên bảng xếp hạng thế giới với một đội tuyển.';
+  }
+
+  @override
+  String get achClimb50 => 'Thăng tiến thần tốc';
+
+  @override
+  String get achRankFirst => 'Đỉnh thế giới';
+
+  @override
+  String get achRankFirstDesc => 'Dẫn đầu bảng xếp hạng thế giới.';
+
+  @override
+  String get achYouthDebut => 'Cây nhà lá vườn';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Cho một cầu thủ trưởng thành từ đội trẻ của bạn ra mắt đội tuyển.';
+
+  @override
+  String get achYouthEleven => 'Mười một gương mặt trẻ';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Cho mười một cầu thủ trưởng thành từ đội trẻ của bạn đá cho đội tuyển.';
+
+  @override
+  String get achYouthPillar => 'Lớn lên từ đây';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Một cầu thủ trưởng thành từ đội trẻ của bạn đạt 50 trận cho đội tuyển.';
+
+  @override
+  String get achGoldenGeneration => 'Thế hệ vàng';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Vô địch châu lục với U-17, U-19 và U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Cầu thủ của bạn được bầu hay nhất giải vô địch thế giới hoặc châu lục.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Cầu thủ của bạn được bầu là cầu thủ thế giới của năm.';
+
+  @override
+  String get achCaps100 => 'Trăm trận';
+
+  @override
+  String get achCaps100Desc => 'Cầu thủ của bạn đạt 100 trận cho đội tuyển.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Dự giải $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Vô địch châu lục $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Dự giải thế giới $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Vô địch thế giới $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Giành vé: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Vô địch: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Cột mốc';
+
+  @override
+  String get achNearest => 'Sắp đạt được';
+
+  @override
+  String get achLatest => 'Mới nhất';
+
+  @override
+  String get achCategories => 'Hạng mục';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Có thể giành ngay: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Châu lục khác';
+
+  @override
+  String get achRegionalCups => 'Cúp khu vực';
+
+  @override
+  String get achOtherTeam => 'Đội khác';
+
+  @override
+  String get achNotYet => 'Chưa có';
+
+  @override
+  String achToGo(String count) {
+    return 'còn $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Đi hết một hàng sẽ mở thêm các mốc: 5.000 trận thắng, 10.000 trận đấu và hơn nữa. Chúng không tính vào tổng số.';
+
+  @override
+  String get achGraduates => 'Cầu thủ trưởng thành';
+
+  @override
+  String get achWholeCareer => 'Cả sự nghiệp';
+
+  @override
+  String get achStepChampionship => 'Giải đấu';
+
+  @override
+  String get achStepTitle => 'Vô địch';
+
+  @override
+  String get achStepWorlds => 'Giải thế giới';
+
+  @override
+  String get achStepMedal => 'Huy chương';
 
   @override
   String get settingsFullscreenTitle => 'Toàn màn hình';

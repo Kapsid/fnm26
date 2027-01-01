@@ -9,6 +9,7 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/competition/trophies.dart';
@@ -43,7 +44,6 @@ class SummerGamesScreen extends ConsumerWidget {
   final int careerId;
 
   static const Key squadButtonKey = Key('summerGames.squad');
-  static const Key offNoteKey = Key('summerGames.offNote');
   static const Key nextCycleNoteKey = Key('summerGames.nextCycleNote');
   static const Key tabletLayoutKey = Key('summerGames.tabletLayout');
 
@@ -71,7 +71,7 @@ class SummerGamesScreen extends ConsumerWidget {
     final async = ref.watch(summerGamesPageProvider(careerId));
     final view = async.valueOrNull?.view;
     final title = [
-      l.compSummerGames,
+      summerGamesLabel(l),
       if (view != null && view.on) '${view.year}',
     ].join(' ').capsIn(l.localeName);
     if (TabletShellScope.isActive(context)) {
@@ -224,7 +224,7 @@ class _Body extends ConsumerWidget {
         .where((h) => v.played && h.year == v.year)
         .firstOrNull
         ?.championId;
-    final title = '${l.compSummerGames} ${v.year}';
+    final title = '${summerGamesLabel(l)} ${v.year}';
 
     return Column(
       children: [
@@ -308,8 +308,8 @@ class _Body extends ConsumerWidget {
     );
   }
 
-  /// The summary's own cards: what the tournament is, whether the career
-  /// plays it, and the manager's squad.
+  /// The summary's own cards: what the tournament is, whether this
+  /// cycle plays it, and the manager's squad.
   List<Widget> _notes(
     BuildContext context,
     AppLocalizations l,
@@ -318,16 +318,13 @@ class _Body extends ConsumerWidget {
     final v = page.view;
     final mineLeft = v.fixtures.any((f) => f.involves(v.myTeam) && !f.played);
     return [
-      QualifyingNoteCard(text: l.summerGamesAbout(SummerGames.maxOverAge)),
-      if (!v.setting)
-        QualifyingNoteCard(
-          key: SummerGamesScreen.offNoteKey,
-          text: l.summerGamesOffNote,
-        )
-      else if (!v.on)
+      QualifyingNoteCard(
+        text: SummerGamesCopy.about(l, SummerGames.maxOverAge),
+      ),
+      if (!v.on)
         QualifyingNoteCard(
           key: SummerGamesScreen.nextCycleNoteKey,
-          text: l.summerGamesNextCycleNote,
+          text: SummerGamesCopy.nextCycleNote(l),
         ),
       if (v.on && v.qualified && mineLeft) ...[
         PrimaryButton(
@@ -353,9 +350,7 @@ class _Body extends ConsumerWidget {
   ) {
     final v = page.view;
     if (!v.on) {
-      return TournamentSoon(
-        message: v.setting ? l.summerGamesNextCycleNote : l.summerGamesOffNote,
-      );
+      return TournamentSoon(message: SummerGamesCopy.nextCycleNote(l));
     }
     final me = TeamId.nationOf(v.myTeam);
     final playoff = [

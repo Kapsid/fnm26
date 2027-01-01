@@ -2903,22 +2903,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get achCatMatches => 'Perlawanan';
 
   @override
-  String get achCatQualifications => 'Kelayakan';
-
-  @override
-  String get achCatTitles => 'Kejuaraan';
-
-  @override
-  String get achCatMisc => 'Pelbagai';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Gol';
-
-  @override
-  String get achCatStreaks => 'Rentetan';
 
   @override
   String get achTierBronze => 'Gangsa';
@@ -2981,7 +2966,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get achStreakWin5Desc => 'Menang lima perlawanan berturut-turut.';
 
   @override
-  String get achStreakWin10 => 'Terus Melonjak';
+  String get achStreakWin10 => 'Sepuluh Berturut';
 
   @override
   String get achStreakWin10Desc => 'Menang sepuluh perlawanan berturut-turut.';
@@ -3000,7 +2985,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get achUnbeaten15Desc => 'Tanpa kalah dalam lima belas perlawanan.';
 
   @override
-  String get achUnbeaten30 => 'Tidak Tersentuh';
+  String get achUnbeaten30 => 'Tiga Puluh Tanpa Kalah';
 
   @override
   String get achUnbeaten30Desc => 'Tanpa kalah dalam tiga puluh perlawanan.';
@@ -3434,7 +3419,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Pastikan pemain skuad menjaringkan 6+ gol di pusingan akhir Kejohanan Dunia.';
 
   @override
-  String get achSweep => 'Sapu Bersih';
+  String get achSweep => 'Gandaan Dunia';
 
   @override
   String get achSweepDesc =>
@@ -6818,6 +6803,12 @@ class AppLocalizationsMs extends AppLocalizations {
   String get objectiveReachSemis => 'Mara ke separuh akhir';
 
   @override
+  String get objectiveTopThree => 'Tamat dalam tiga teratas';
+
+  @override
+  String get objectiveTopTwo => 'Tamat dalam dua teratas';
+
+  @override
   String get objectiveReachQuarters => 'Mara ke suku akhir';
 
   @override
@@ -9109,6 +9100,84 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Setiap mata bermakna 2% lebih wang daripada persatuan, setiap kitaran.';
+
+  @override
+  String get managerSkillScouting => 'Pencarian bakat';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Setiap mata mengurangkan 4% ralat dalam menilai pemain muda. Mulai 15, laporan tentang lawan lebih terperinci.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomasi';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Setiap mata menambah 1% peluang bidaan anda untuk menjadi tuan rumah kejohanan. Setiap 5 mata menjadikan lembaga lebih sabar sedikit.';
+
+  @override
+  String get managerSkillMotivation => 'Motivasi';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Setiap mata mengurangkan 2% kesan rentetan buruk terhadap semangat.';
+
+  @override
+  String get legacyTitle => 'Legasi jurulatih';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Tahap $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Gunakan mata lebihan pada sebuah stadium. Apa yang anda bina kelihatan di sana dalam perlawanan 2D dan kekal walaupun anda bertukar kerja. Ia tidak menjejaskan keputusan.';
+
+  @override
+  String get legacyChange => 'Tukar';
+
+  @override
+  String get legacyAddPoint => 'Tambah mata';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Seterusnya: $step. Mata yang diperlukan: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Semuanya sudah dibina di sini. Pilih stadium lain.';
+
+  @override
+  String get legacyPickGround => 'Pilih stadium';
+
+  @override
+  String get legacyStepBanner => 'Sepanduk di tribun';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Patung $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Tribun dengan nama anda';
+
+  @override
+  String get legacyStepChoreo => 'Koreografi untuk menghormati anda';
+
+  @override
+  String get legacyStepStadium => 'Stadium dengan nama anda';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Tribun $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Stadium $name';
+  }
 
   @override
   String get managerStaff => 'KAKITANGAN ANDA';
@@ -12718,6 +12787,16 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Ditambah dalam pangkalan data anda. Ia menjadi tuan rumah sebahagian perlawanan di laman sendiri; kejohanan akhir, bidaan tuan rumah dan pendapatan stadium datang daripada set kebangsaan di atas.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Bajet anda yang belum disahkan sudah menggunakan $amount. Kurangkannya untuk menyediakan wang bagi pembinaan.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Kos pembinaan dan penyelenggaraan naik $step% setiap kitaran, sehingga $cap% melebihi harga kitaran pertama.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -19982,7 +20061,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Berbilang pemain: sehingga 4 pengurus dalam satu bilik, bermain mengikut giliran, dalam sehingga 5 bilik serentak. Semua orang dalam bilik memerlukan Tanpa Had.';
+      'Berbilang pemain: sehingga 5 pengurus dalam satu bilik, bermain mengikut giliran, dalam sehingga 5 bilik serentak. Semua orang dalam bilik memerlukan Tanpa Had.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20221,7 +20300,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Pilih siapa yang mengendalikan B-21 dan B-19';
+      'Pilih siapa yang mengendalikan B-21, B-19 dan B-17';
 
   @override
   String get tourYouthBody =>
@@ -24364,15 +24443,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioCardsLookBlack => 'Hitam';
 
   @override
-  String get studioCardsFace => 'Wajah';
-
-  @override
-  String get studioCardsGenerateFace => 'Jana wajah';
-
-  @override
-  String get studioCardsResetFace => 'Set semula';
-
-  @override
   String get studioCardsSignature => 'Tandatangan';
 
   @override
@@ -24444,9 +24514,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grid';
-
-  @override
-  String get studioCardsMoreFaces => 'Lagi';
 
   @override
   String get studioSupportBlurb =>
@@ -24845,12 +24912,18 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Bola sepak Sukan Musim Panas dimatikan dalam kerjaya ini. Hidupkan dalam Tetapan: ia bermula pada kitaran seterusnya.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Bola sepak Sukan Musim Panas bermula pada kitaran seterusnya.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: setiap empat tahun, 16 pasukan B-23 dengan paling banyak $max pemain senior setiap satu. Tidak dikira dalam ranking dunia.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: bermula pada kitaran seterusnya.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24861,14 +24934,16 @@ class AppLocalizationsMs extends AppLocalizations {
   String get summerGamesNameSquad => 'Pilih skuad';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Pilih skuad';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'Pasukan anda tidak layak ke edisi ini.';
 
   @override
   String get summerGamesNoHistory => 'Belum ada edisi dimainkan.';
-
-  @override
-  String get settingsCareerHeading => 'Kerjaya ini';
 
   @override
   String get settingsGameHeading => 'Tetapan permainan';
@@ -24880,13 +24955,6 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Perlawanan, gol, bantuan dan clean sheet tahun anugerah di sebelah setiap calon.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Bola sepak Sukan Musim Panas';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Kejohanan B-23 setiap empat tahun, dua tahun selepas Kejohanan Dunia. Perubahan berkuat kuasa mulai kitaran seterusnya.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25104,9 +25172,48 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Satu kemenangan bernilai $points mata. Layak ke kejohanan dan mara jauh menambah lagi.';
+  String get monthlyScoring => 'Cara meraih mata';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points setiap satu';
   }
+
+  @override
+  String get monthlyUpsets => 'Menang ke atas pasukan lebih kuat';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'tambahan $points setiap satu, lawan sekurang-kurangnya $places tempat lebih tinggi dalam ranking';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Juara kumpulan';
+
+  @override
+  String get monthlyCups => 'Piala';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts untuk pusingan kalah mati, $runnerUp untuk final, $title untuk gelaran. Piala serantau: $regional untuk gelaran.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Kejohanan dan piala dikira sekali, mengikut keputusan terbaik anda. Perlawanan dan kumpulan sentiasa dicampur.';
+
+  @override
+  String get monthlySumCounts =>
+      'Semua yang anda capai dalam setiap kitaran dicampur.';
 
   @override
   String get monthlyOffline => 'Boleh dimainkan di luar talian';
@@ -25146,7 +25253,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Setiap pemain dalam bilik memerlukan Tanpa Had.';
 
   @override
-  String get multiplayerPlayers => 'Sehingga 4 pemain dalam satu bilik';
+  String get multiplayerPlayers => 'Sehingga 5 pemain dalam satu bilik';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25854,6 +25961,284 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Kod ini tidak berfungsi. Semak dan cuba lagi.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kejohanan Benua B-17';
+
+  @override
+  String get compWorldU17 => 'Kejohanan Dunia B-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Benua B-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Dunia B-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Kejohanan pasukan ini bermula pada kitaran anda yang seterusnya.';
+
+  @override
+  String get matchIntroSkip => 'Ketik untuk langkau';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Serah giliran kepada $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendar menunggu semua orang';
+
+  @override
+  String get onlineMode => 'Mod';
+
+  @override
+  String get onlineCareer => 'Kerjaya bersama';
+
+  @override
+  String get onlineCareerNote =>
+      'Satu dunia, masing-masing dengan pasukan sendiri. Anda bermain bergilir-gilir dan pasukan anda bertemu.';
+
+  @override
+  String get onlineCareerStart => 'Mulakan kerjaya';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kerjaya boleh bermula apabila semua sudah sedia.';
+
+  @override
+  String get onlineCareerLoading => 'Memuatkan kerjaya';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Pembantu bermain untuk $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sementara itu anda boleh melihat-lihat dan menyediakan pasukan anda.';
+
+  @override
+  String get onlineCareerNews => 'Kerjaya sudah bergerak ke depan';
+
+  @override
+  String get onlineCareerLoad => 'Muatkan yang baharu';
+
+  @override
+  String get onlineOnTurn => 'sedang giliran';
+
+  @override
+  String get achComebacks => 'Raja Kebangkitan';
+
+  @override
+  String get achComebacksDesc =>
+      'Menang sepuluh perlawanan selepas ketinggalan.';
+
+  @override
+  String get achLateWinner => 'Saat Akhir';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Menang dengan gol pada minit ke-90 atau selepasnya.';
+
+  @override
+  String get achTenMen => 'Sepuluh Orang';
+
+  @override
+  String get achTenMenDesc =>
+      'Menang perlawanan ketika pemain anda dibuang padang.';
+
+  @override
+  String get achGiant => 'Penumbang Gergasi';
+
+  @override
+  String get achGiantDesc =>
+      'Tewaskan pasukan sekurang-kurangnya 50 anak tangga di atas anda.';
+
+  @override
+  String get achBeatFirst => 'Hilang Takhta';
+
+  @override
+  String get achBeatFirstDesc => 'Tewaskan pasukan nombor satu dunia.';
+
+  @override
+  String get achWcKnockout => 'Keluar dari Kumpulan';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Mara ke pusingan kalah mati Kejohanan Dunia.';
+
+  @override
+  String get achWcQuarter => 'Lapan Terbaik';
+
+  @override
+  String get achWcQuarterDesc => 'Mara ke suku akhir Kejohanan Dunia.';
+
+  @override
+  String get achWcMedal => 'Pingat Dunia';
+
+  @override
+  String get achWcMedalDesc => 'Tamatkan Kejohanan Dunia dalam tiga terbaik.';
+
+  @override
+  String get achContMedal => 'Pingat Benua';
+
+  @override
+  String get achContMedalDesc => 'Menangi pingat di kejohanan benua anda.';
+
+  @override
+  String get achHost => 'Tuan Rumah';
+
+  @override
+  String get achHostDesc => 'Jadi tuan rumah kejohanan dunia atau benua.';
+
+  @override
+  String get achClimb25 => 'Semakin Naik';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Naik $count anak tangga ranking dunia dengan satu negara.';
+  }
+
+  @override
+  String get achClimb50 => 'Lonjakan Pantas';
+
+  @override
+  String get achRankFirst => 'Puncak Dunia';
+
+  @override
+  String get achRankFirstDesc => 'Dahului ranking dunia.';
+
+  @override
+  String get achYouthDebut => 'Hasil Sendiri';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Beri kemunculan pertama pasukan senior kepada lepasan pasukan belia anda.';
+
+  @override
+  String get achYouthEleven => 'Sebelas Lepasan';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Turunkan sebelas lepasan pasukan belia anda dalam pasukan senior.';
+
+  @override
+  String get achYouthPillar => 'Dibesarkan di Sini';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Lepasan pasukan belia anda mencapai 50 penampilan senior.';
+
+  @override
+  String get achGoldenGeneration => 'Generasi Emas';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Menangi gelaran benua dengan U-17, U-19 dan U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Pemain anda dinamakan terbaik di kejohanan dunia atau benua.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Pemain anda dinamakan pemain terbaik dunia.';
+
+  @override
+  String get achCaps100 => 'Seratus Penampilan';
+
+  @override
+  String get achCaps100Desc => 'Pemain anda mencapai 100 penampilan.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Di Kejohanan $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Juara Benua $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Di Kejohanan Dunia $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Juara Dunia $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Layak: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Menangi: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Pencapaian';
+
+  @override
+  String get achNearest => 'Hampir dicapai';
+
+  @override
+  String get achLatest => 'Terkini';
+
+  @override
+  String get achCategories => 'Kategori';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Boleh dimenangi sekarang: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Benua lain';
+
+  @override
+  String get achRegionalCups => 'Piala serantau';
+
+  @override
+  String get achOtherTeam => 'Negara lain';
+
+  @override
+  String get achNotYet => 'Belum lagi';
+
+  @override
+  String achToGo(String count) {
+    return '$count lagi';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Di hujung baris, tahap baharu dibuka: 5,000 kemenangan, 10,000 perlawanan dan seterusnya. Tidak dikira dalam jumlah.';
+
+  @override
+  String get achGraduates => 'Lepasan belia';
+
+  @override
+  String get achWholeCareer => 'Sepanjang kerjaya';
+
+  @override
+  String get achStepChampionship => 'Kejohanan';
+
+  @override
+  String get achStepTitle => 'Gelaran';
+
+  @override
+  String get achStepWorlds => 'Pentas dunia';
+
+  @override
+  String get achStepMedal => 'Pingat';
 
   @override
   String get settingsFullscreenTitle => 'Skrin penuh';

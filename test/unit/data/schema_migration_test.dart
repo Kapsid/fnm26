@@ -21,6 +21,7 @@ import '../../generated_migrations/schema_v58.dart' as v58;
 import '../../generated_migrations/schema_v59.dart' as v59;
 import '../../generated_migrations/schema_v65.dart' as v65;
 import '../../generated_migrations/schema_v66.dart' as v66;
+import '../../generated_migrations/schema_v68.dart' as v68;
 
 /// Guards the promise that a save survives a schema bump.
 ///
@@ -366,7 +367,7 @@ void main() {
 
     final db = AppDatabase.forTesting(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 52);
+    await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
 
     final row = await db.select(db.careers).getSingle();
     expect(row.managerName, 'Skipper');
@@ -403,7 +404,7 @@ void main() {
 
     final db = AppDatabase.forTesting(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 53);
+    await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
 
     final careers = await db.select(db.careers).get();
     expect(careers.map((c) => c.managerName), ['First', 'Second']);
@@ -438,7 +439,7 @@ void main() {
 
     final db = AppDatabase.forTesting(schema.newConnection());
     addTearDown(db.close);
-    await verifier.migrateAndValidate(db, 54);
+    await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
     final careers = await db.select(db.careers).get();
     expect(careers.map((c) => c.managerName), ['Kept']);
   });
@@ -464,7 +465,7 @@ void main() {
 
       final db = AppDatabase.forTesting(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 55);
+      await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
 
       final careers = await db.select(db.careers).get();
       expect(careers.map((c) => c.managerName), ['First', 'Second']);
@@ -508,7 +509,7 @@ void main() {
 
       final db = AppDatabase.forTesting(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 56);
+      await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
 
       expect((await db.select(db.careers).get()).map((c) => c.managerName), [
         'Kept',
@@ -549,7 +550,7 @@ void main() {
 
       final db = AppDatabase.forTesting(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 57);
+      await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
 
       final career = await db.select(db.careers).getSingle();
       expect(career.managerName, 'Veteran');
@@ -696,7 +697,7 @@ void main() {
 
       final db = AppDatabase.forTesting(schema.newConnection());
       addTearDown(db.close);
-      await verifier.migrateAndValidate(db, 66);
+      await verifier.migrateAndValidate(db, AppDatabase.currentSchemaVersion);
       final rows = await (db.select(
         db.careers,
       )..orderBy([(t) => OrderingTerm(expression: t.id)])).get();
@@ -717,6 +718,32 @@ void main() {
       expect((first.nationId, first.managerNationalityId), (60, 51));
     },
   );
+
+  test('68 -> 69 starts the new skills where they do nothing', () async {
+    final schema = await verifier.schemaAt(68);
+    final old = v68.DatabaseAtV68(schema.newConnection());
+    await old.customStatement('PRAGMA foreign_keys = OFF');
+    await old.customStatement(
+      'INSERT INTO careers (id, nation_id, manager_name, created_at, '
+      'in_game_date, rng_seed, cycle_pointer, budget, skill_negotiation) '
+      "VALUES (1, 35, 'M', 0, 0, 7, 1, 0, 20)",
+    );
+    await old.close();
+
+    final db = AppDatabase.forTesting(schema.newConnection());
+    addTearDown(db.close);
+    await verifier.migrateAndValidate(db, 69);
+    final row = await db.select(db.careers).getSingle();
+    expect(
+      (
+        row.skillNegotiation,
+        row.skillScouting,
+        row.skillDiplomacy,
+        row.skillMotivation,
+      ),
+      (20, 5, 5, 5),
+    );
+  });
 
   test(
     '66 -> 67 keeps every absence and reads its reason as unknown',

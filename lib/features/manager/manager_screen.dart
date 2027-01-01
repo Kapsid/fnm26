@@ -8,16 +8,20 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/awards/manager_of_year.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
+import 'package:fnm/domain/services/federation/national_stadiums.dart';
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/manager/manager_age.dart';
 import 'package:fnm/domain/services/manager/manager_nationality.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/profanity/profanity_filter.dart';
 import 'package:fnm/features/awards/manager_of_year_widgets.dart';
 import 'package:fnm/features/federation/staff_card.dart';
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/manager/nationality_picker.dart';
@@ -27,9 +31,11 @@ import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/features/studio/supporter_tag.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'legacy_card.dart';
 part 'manager_tablet_layout.dart';
 
 /// The manager's own page: what he is good at, who he employs, and what the
@@ -47,6 +53,11 @@ class ManagerScreen extends ConsumerWidget {
 
   /// The skills card on the tablet page.
   static const Key skillsKey = Key('manager.skills');
+
+  /// The coach's legacy: its card, the change of ground and the button.
+  static const Key legacyKey = Key('manager.legacy');
+  static const Key legacyChangeKey = Key('manager.legacy.change');
+  static const Key legacyAddKey = Key('manager.legacy.add');
 
   /// The manager's nationality under his name, and its pencil.
   static const Key nationalityKey = Key('manager.nationality');
@@ -94,6 +105,8 @@ class ManagerScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: AppSpacing.md),
                   _SkillsCard(careerId: careerId, view: view),
+                  const SizedBox(height: AppSpacing.md),
+                  _LegacyCard(careerId: careerId, view: view),
                   const SizedBox(height: AppSpacing.md),
                   // Who is in each job, read-only. HIRING happens on the
                   // budget screen, where the wages can be weighed against the
@@ -342,6 +355,9 @@ String _skillName(AppLocalizations l, ManagerSkill s) => switch (s) {
   ManagerSkill.tactical => l.managerSkillTactical,
   ManagerSkill.youthDevelopment => l.managerSkillYouth,
   ManagerSkill.negotiation => l.managerSkillNegotiation,
+  ManagerSkill.scouting => l.managerSkillScouting,
+  ManagerSkill.diplomacy => l.managerSkillDiplomacy,
+  ManagerSkill.motivation => l.managerSkillMotivation,
 };
 
 String _skillBlurb(AppLocalizations l, ManagerSkill s) => switch (s) {
@@ -349,6 +365,9 @@ String _skillBlurb(AppLocalizations l, ManagerSkill s) => switch (s) {
   ManagerSkill.tactical => l.managerSkillTacticalBlurb,
   ManagerSkill.youthDevelopment => l.managerSkillYouthBlurb,
   ManagerSkill.negotiation => l.managerSkillNegotiationBlurb,
+  ManagerSkill.scouting => l.managerSkillScoutingBlurb,
+  ManagerSkill.diplomacy => l.managerSkillDiplomacyBlurb,
+  ManagerSkill.motivation => l.managerSkillMotivationBlurb,
 };
 
 class _SkillsCard extends ConsumerWidget {
@@ -360,13 +379,13 @@ class _SkillsCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    return AppCard(
+    return PlainCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
             l.managerSkills,
-            style: AppTypography.labelMedium.copyWith(
+            style: AppTypography.plainSmall.copyWith(
               color: AppColors.primary,
             ),
           ),
@@ -375,23 +394,23 @@ class _SkillsCard extends ConsumerWidget {
             l.managerPointsAvailable(view.pointsAvailable),
             style: AppTypography.titleMedium.copyWith(
               color: view.pointsAvailable > 0
-                  ? AppColors.positive
+                  ? AppColors.primaryFixed
                   : AppColors.onSurfaceVariant,
             ),
           ),
           Text(
             l.managerPointsHow,
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.plainSmall.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
           ),
-          // What the numbers on the bars MEAN. Four levels on a twenty-point
+          // What the numbers on the bars MEAN. Levels on a twenty-point
           // scale, all starting at five, is not readable from the bars alone —
           // and a manager deciding where to put a permanent point should be
           // told it is permanent before he taps.
           Text(
             l.managerSkillsScale,
-            style: AppTypography.labelSmall.copyWith(
+            style: AppTypography.plainSmall.copyWith(
               color: AppColors.onSurfaceVariant,
             ),
           ),
@@ -405,6 +424,7 @@ class _SkillsCard extends ConsumerWidget {
                 skill: skill,
                 earned: view.pointsEarned,
                 levels: view.skills,
+                legacyPoints: view.legacy.length,
               ),
               onRaise: () =>
                   ref.read(managerServiceProvider).raise(careerId, skill),
@@ -440,13 +460,12 @@ class _SkillRow extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(name, style: AppTypography.bodyMedium),
+            Text(name, style: AppTypography.plainMedium),
             const SizedBox(height: 2),
             Text(
               blurb,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
-                height: 1.3,
               ),
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -477,7 +496,7 @@ class _SkillRow extends StatelessWidget {
         onPressed: canRaise ? onRaise : null,
         icon: Icon(
           Icons.add_circle,
-          color: canRaise ? AppColors.positive : AppColors.outlineVariant,
+          color: canRaise ? AppColors.primaryFixed : AppColors.outlineVariant,
         ),
       ),
     ],

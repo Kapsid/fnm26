@@ -33,6 +33,7 @@ NationalStadiumsView _view({
   List<String> cities = const ['Berlin', 'Hamburg', 'Mönchengladbach-Rheydt'],
 }) => NationalStadiumsView(
   careerId: 1,
+  inflationCycle: 0,
   nationId: 20,
   cycle: 1,
   stadiums: [

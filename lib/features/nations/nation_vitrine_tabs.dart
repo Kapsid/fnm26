@@ -355,7 +355,7 @@ class _PersonRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs + 2),
         child: Row(
           children: [
-            PlayerPosTile(p),
+            SizedBox(width: 40, child: TacticalChip(p.position.label)),
             const SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Column(
@@ -481,12 +481,13 @@ List<Widget> _results(BuildContext context, int careerId, NationDetail d) {
         child: upcoming.isEmpty
             ? _muted(l.nationNowNoNext)
             : Column(
-                children: [
-                  for (var i = 0; i < upcoming.length; i++) ...[
-                    if (i > 0) const Divider(height: AppSpacing.md),
-                    _FixtureRow(careerId: careerId, d: d, f: upcoming[i]),
-                  ],
-                ],
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: _byCompetition(
+                  l,
+                  d,
+                  upcoming,
+                  (i) => _FixtureRow(careerId: careerId, d: d, f: upcoming[i]),
+                ),
               ),
       ),
       key: NationVitrineScreen.upcomingKey,
@@ -581,37 +582,114 @@ class _AgainstYouCard extends StatelessWidget {
   }
 }
 
-/// Where [f] is played, from the page's nation's side: home, away, or a neutral
-/// finals (with its host's flag).
-Widget _venueTag(
+/// [fixtures]' rows with each run of one competition under its name. The
+/// name has the card's whole width (and a second line when it needs one): on
+/// every row, beside the date and the venue, it was cut to "World Cup Q…".
+List<Widget> _byCompetition(
   AppLocalizations l,
   NationDetail d,
-  Fixture f,
+  List<Fixture> fixtures,
+  Widget Function(int index) row,
 ) {
-  final nationId = d.vitrine.nation.id;
-  final v = d.venues[f.id];
-  if (v == null) return const SizedBox.shrink();
-  final style = AppTypography.labelSmall.copyWith(
-    color: AppColors.onSurfaceVariant,
-  );
-  if (isHomeVenue(v, f, nationId)) return Text(l.statsHome, style: style);
-  if (!v.neutral) return Text(l.statsAway, style: style);
-  final host = v.tournamentHostIds.isEmpty
-      ? null
-      : d.nations[v.tournamentHostIds.first];
-  return Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Text(l.statsNeutral, style: style),
-      if (host != null) ...[
-        const SizedBox(width: 4),
-        FlagDisc(host.code, size: 12),
-      ],
-    ],
+  final out = <Widget>[];
+  String? open;
+  for (var i = 0; i < fixtures.length; i++) {
+    final name = MatchStage.plainParts(
+      l,
+      fixtures[i],
+      conf: _worldConf(d),
+    ).name;
+    if (name != open) {
+      if (i > 0) out.add(const SizedBox(height: AppSpacing.md));
+      out
+        ..add(_CompetitionHeading(name))
+        ..add(const SizedBox(height: AppSpacing.sm));
+      open = name;
+    } else {
+      out.add(const Divider(height: AppSpacing.md));
+    }
+    out.add(row(i));
+  }
+  return out;
+}
+
+/// A competition's name over its matches: the name in full on a raised band.
+class _CompetitionHeading extends StatelessWidget {
+  const _CompetitionHeading(this.name);
+
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(
+      horizontal: AppSpacing.sm,
+      vertical: 6,
+    ),
+    decoration: BoxDecoration(
+      color: Theme.of(context).colorScheme.surfaceContainerHigh,
+      borderRadius: AppRadii.smAll,
+    ),
+    child: Text(
+      name,
+      key: NationVitrineScreen.competitionKey,
+      style: AppTypography.plainSmall.copyWith(
+        color: AppColors.primary,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
   );
 }
 
-/// A match still to play: the date, the opponent, the competition and where.
+/// The line under an opponent's name: when ([date], left out where the row
+/// leads with it), where (home, away, or neutral at a finals, with its
+/// host's flag) and which round. Wraps rather than cut anything.
+class _MatchDetail extends StatelessWidget {
+  const _MatchDetail({required this.d, required this.f, this.date});
+
+  final NationDetail d;
+  final Fixture f;
+  final String? date;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final v = d.venues[f.id];
+    final venue = v == null
+        ? null
+        : isHomeVenue(v, f, d.vitrine.nation.id)
+        ? l.statsHome
+        : v.neutral
+        ? l.statsNeutral
+        : l.statsAway;
+    final host = v == null || venue != l.statsNeutral
+        ? null
+        : d.nations[v.tournamentHostIds.firstOrNull];
+    final stage = MatchStage.plainParts(l, f, conf: _worldConf(d)).stage;
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: [?date, ?venue].join(' · ')),
+          if (host != null) ...[
+            const TextSpan(text: ' '),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: FlagDisc(host.code, size: 12),
+            ),
+          ],
+          if (stage != null)
+            TextSpan(
+              text: date == null && venue == null ? stage : ' · $stage',
+            ),
+        ],
+      ),
+      style: AppTypography.plainSmall.copyWith(
+        color: AppColors.onSurfaceVariant,
+      ),
+    );
+  }
+}
+
+/// A match still to play: the date, the opponent, where and which round.
 class _FixtureRow extends StatelessWidget {
   const _FixtureRow({required this.careerId, required this.d, required this.f});
 
@@ -621,7 +699,6 @@ class _FixtureRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
     final nationId = d.vitrine.nation.id;
     final oppId = f.homeNationId == nationId ? f.awayNationId : f.homeNationId;
     return _MatchLine(
@@ -632,24 +709,18 @@ class _FixtureRow extends StatelessWidget {
         width: 48,
         child: Text(
           AppDate.dayMonth(context, f.date),
-          style: AppTypography.labelMedium,
-        ),
-      ),
-      detail: [
-        Flexible(
-          child: Text(
-            MatchStage.labelCompact(l, f, conf: _worldConf(d)),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
+          style: AppTypography.plainSmall.copyWith(
+            fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(width: AppSpacing.xs),
-        _venueTag(l, d, f),
-      ],
-      trailing: Text('${f.date.year}', style: AppTypography.labelSmall),
+      ),
+      detail: _MatchDetail(d: d, f: f),
+      trailing: Text(
+        '${f.date.year}',
+        style: AppTypography.plainSmall.copyWith(
+          color: AppColors.onSurfaceVariant,
+        ),
+      ),
     );
   }
 }
@@ -670,7 +741,7 @@ class _MatchLine extends StatelessWidget {
   final Nation? opponent;
   final int opponentId;
   final Widget lead;
-  final List<Widget> detail;
+  final Widget detail;
   final Widget trailing;
 
   @override
@@ -692,11 +763,11 @@ class _MatchLine extends StatelessWidget {
               children: [
                 Text(
                   opponent?.name ?? '',
-                  maxLines: 1,
+                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTypography.bodyMedium,
+                  style: AppTypography.plainMedium,
                 ),
-                Row(children: detail),
+                detail,
               ],
             ),
           ),
@@ -735,10 +806,12 @@ class _ResultsCardState extends State<_ResultsCard> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          for (var i = 0; i < shown.length; i++) ...[
-            if (i > 0) const Divider(height: AppSpacing.md),
-            _ResultRow(careerId: widget.careerId, d: d, c: shown[i]),
-          ],
+          ..._byCompetition(
+            l,
+            d,
+            [for (final c in shown) c.fixture],
+            (i) => _ResultRow(careerId: widget.careerId, d: d, c: shown[i]),
+          ),
           if (more || d.isPlayerNation)
             Align(
               alignment: AlignmentDirectional.centerEnd,
@@ -768,8 +841,8 @@ class _ResultsCardState extends State<_ResultsCard> {
   }
 }
 
-/// A played match: its W/D/L pip, the opponent, the competition, where it
-/// was played and when, and the score from the nation's side.
+/// A played match: its W/D/L pip, the opponent, when and where it was played
+/// and which round, and the score from the nation's side.
 class _ResultRow extends StatelessWidget {
   const _ResultRow({required this.careerId, required this.d, required this.c});
 
@@ -793,21 +866,11 @@ class _ResultRow extends StatelessWidget {
       opponent: d.nations[c.opponentId],
       opponentId: c.opponentId,
       lead: _FormPip(c.outcome),
-      detail: [
-        Flexible(
-          child: Text(
-            '${AppDate.dayMonthShortYear(context, f.date)} · '
-            '${MatchStage.labelCompact(l, f, conf: _worldConf(d))}',
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTypography.labelSmall.copyWith(
-              color: AppColors.onSurfaceVariant,
-            ),
-          ),
-        ),
-        const SizedBox(width: AppSpacing.xs),
-        _venueTag(l, d, f),
-      ],
+      detail: _MatchDetail(
+        d: d,
+        f: f,
+        date: AppDate.dayMonthShortYear(context, f.date),
+      ),
       trailing: Column(
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
@@ -818,7 +881,7 @@ class _ResultRow extends StatelessWidget {
           if (pens != null)
             Text(
               pens,
-              style: AppTypography.labelSmall.copyWith(
+              style: AppTypography.plainSmall.copyWith(
                 color: AppColors.onSurfaceVariant,
               ),
             ),

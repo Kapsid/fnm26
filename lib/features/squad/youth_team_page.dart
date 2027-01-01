@@ -10,9 +10,11 @@ import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
@@ -24,7 +26,6 @@ import 'package:fnm/features/squad/youth_squad_list.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -48,9 +49,8 @@ class YouthTeamPage extends ConsumerWidget {
     final squad = squads?.where((s) => s.level == level).firstOrNull;
     final formation = ref.watch(currentFormationProvider(careerId)).valueOrNull;
     final coachTier = ref.watch(youthCoachTierProvider(careerId)).valueOrNull;
-    final scout =
-        ref.watch(careerByIdProvider(careerId)).valueOrNull?.staffScout ??
-        StaffTier.none;
+    final career = ref.watch(careerByIdProvider(careerId)).valueOrNull;
+    final scout = career?.staffScout ?? StaffTier.none;
     if (team == null || pools == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -69,10 +69,7 @@ class YouthTeamPage extends ConsumerWidget {
     }
 
     final priority = pools.priority[team.teamId] ?? const <int>{};
-    final eligible = [
-      if (level == TeamLevel.u21) ...pools.split.u21,
-      ...pools.split.u19,
-    ];
+    final eligible = youthEligible(pools, level);
     final byId = {for (final p in eligible) p.id: p};
     final muted = AppTypography.bodySmall.copyWith(
       color: AppColors.onSurfaceVariant,
@@ -368,6 +365,7 @@ class YouthTeamPage extends ConsumerWidget {
           ],
           releasedNote: l.youthTeamReleasedToSenior,
           scout: scout,
+          eye: career?.skillScouting ?? ManagerSkills.starting,
         ),
       ],
     );
@@ -405,7 +403,10 @@ class YouthTeamPage extends ConsumerWidget {
             children: [
               for (final p in pool)
                 ListTile(
-                  leading: PlayerPosTile(p),
+                  leading: SizedBox(
+                    width: 38,
+                    child: TacticalChip(p.position.label),
+                  ),
                   title: Text(p.name),
                   trailing: Text('${p.overall}'),
                   onTap: () => Navigator.of(sheetContext).pop(p),

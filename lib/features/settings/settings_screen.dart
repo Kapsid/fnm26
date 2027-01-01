@@ -36,7 +36,6 @@ import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/settings/backups_card.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
-import 'package:fnm/features/tournaments/summer_games_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_title_bar.dart';
@@ -155,11 +154,7 @@ class _LanguageOptions extends StatelessWidget {
 /// App settings: the sound-and-haptics toggle for match cues and the UI
 /// language selector.
 class SettingsScreen extends ConsumerWidget {
-  const SettingsScreen({this.careerId, super.key});
-
-  /// The career Settings was opened from (the hub's gear): its own settings
-  /// are shown first. Null outside a career.
-  final int? careerId;
+  const SettingsScreen({super.key});
 
   static const Key tabletLayoutKey = Key('settings.tabletLayout');
 
@@ -169,7 +164,7 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (useTabletLayout(context, ref)) {
-      return _SettingsTabletLayout(careerId: careerId);
+      return const _SettingsTabletLayout();
     }
     final l = AppLocalizations.of(context);
     return Scaffold(
@@ -197,44 +192,40 @@ class SettingsScreen extends ConsumerWidget {
           AppSpacing.marginMobile,
           AppSpacing.marginMobile + MediaQuery.viewPaddingOf(context).bottom,
         ),
-        children: [
-          const FullscreenCard(),
-          if (careerId case final id?) ...[
-            CareerSettingsCard(careerId: id),
-            const SizedBox(height: AppSpacing.md),
-          ],
-          const _SoundHapticsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _LanguageCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _TextSizeCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _DefaultWorldCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _FreeScopeCard(),
-          const StudioSettingsRow(),
-          const SizedBox(height: AppSpacing.md),
-          const MatchViewCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _DrawStyleCard(),
-          const SizedBox(height: AppSpacing.md),
-          const DateFormatCard(),
-          const SizedBox(height: AppSpacing.md),
-          const GameSettingsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _FromDeveloperCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _TourCard(),
-          const SizedBox(height: AppSpacing.md),
-          const BackupsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _DiagnosticsCard(),
-          const SizedBox(height: AppSpacing.md),
-          const _ContactCard(),
-          const SizedBox(height: AppSpacing.md),
-          const CommunityCard(),
-          const SizedBox(height: AppSpacing.lg),
-          const _AboutFooter(),
+        children: const [
+          FullscreenCard(),
+          _SoundHapticsCard(),
+          SizedBox(height: AppSpacing.md),
+          _LanguageCard(),
+          SizedBox(height: AppSpacing.md),
+          _TextSizeCard(),
+          SizedBox(height: AppSpacing.md),
+          _DefaultWorldCard(),
+          SizedBox(height: AppSpacing.md),
+          _FreeScopeCard(),
+          StudioSettingsRow(),
+          SizedBox(height: AppSpacing.md),
+          MatchViewCard(),
+          SizedBox(height: AppSpacing.md),
+          _DrawStyleCard(),
+          SizedBox(height: AppSpacing.md),
+          DateFormatCard(),
+          SizedBox(height: AppSpacing.md),
+          GameSettingsCard(),
+          SizedBox(height: AppSpacing.md),
+          _FromDeveloperCard(),
+          SizedBox(height: AppSpacing.md),
+          _TourCard(),
+          SizedBox(height: AppSpacing.md),
+          BackupsCard(),
+          SizedBox(height: AppSpacing.md),
+          _DiagnosticsCard(),
+          SizedBox(height: AppSpacing.md),
+          _ContactCard(),
+          SizedBox(height: AppSpacing.md),
+          CommunityCard(),
+          SizedBox(height: AppSpacing.lg),
+          _AboutFooter(),
         ],
       ),
     );
@@ -281,58 +272,6 @@ class FullscreenCard extends ConsumerWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// The open career's own settings (1.2.3): "Summer Games football", on by
-/// default (an older save plays them from its next cycle). A change
-/// takes effect from the career's next cycle, so a cycle under way is never
-/// altered.
-class CareerSettingsCard extends ConsumerWidget {
-  const CareerSettingsCard({required this.careerId, super.key});
-
-  final int careerId;
-
-  static const Key summerGamesKey = Key('settings.summerGames');
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final on = ref.watch(summerGamesSettingProvider(careerId)).valueOrNull;
-    if (on == null) return const SizedBox.shrink();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          l.settingsCareerHeading.capsIn(l.localeName),
-          style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        AppCard(
-          padding: EdgeInsets.zero,
-          child: lookSwitchTile(
-            key: summerGamesKey,
-            value: on,
-            onChanged: (v) => setSummerGamesSetting(ref, careerId, on: v),
-            activeColor: AppColors.primary,
-            title: Text(
-              l.settingsSummerGamesTitle,
-              style: AppTypography.bodyMedium,
-            ),
-            subtitle: Text(
-              l.settingsSummerGamesBlurb,
-              style: AppTypography.labelSmall.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
-            ),
-            secondary: const Icon(
-              Icons.wb_sunny_outlined,
-              color: AppColors.primary,
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -1258,29 +1197,34 @@ final linkLauncherProvider = Provider<Future<bool> Function(Uri url)>(
       (url) => launchUrl(url, mode: LaunchMode.externalApplication),
 );
 
-/// Where managers gather: the Discord, the Instagram and the X account. Tapping
-/// opens the link in the browser or app; if the phone cannot (or it throws),
-/// the link is copied instead, as the contact card does.
+/// Opens [url] in the browser or app; if the phone cannot (or it throws), the
+/// link is copied instead, as the contact card does.
+Future<void> openLinkOrCopy(
+  BuildContext context,
+  WidgetRef ref,
+  String url,
+) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  var opened = false;
+  try {
+    opened = await ref.read(linkLauncherProvider)(Uri.parse(url));
+  } on Object {
+    opened = false;
+  }
+  if (opened) return;
+  await Clipboard.setData(ClipboardData(text: url));
+  messenger.showSnackBar(SnackBar(content: Text(l.settingsLinkCopied)));
+}
+
+/// Where managers gather: the Discord, the Instagram and the X account, each
+/// opened with [openLinkOrCopy].
 class CommunityCard extends ConsumerWidget {
   const CommunityCard({super.key});
 
   static const Key discordKey = Key('settings.discord');
   static const Key instagramKey = Key('settings.instagram');
   static const Key xKey = Key('settings.x');
-
-  Future<void> _open(BuildContext context, WidgetRef ref, String url) async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    var opened = false;
-    try {
-      opened = await ref.read(linkLauncherProvider)(Uri.parse(url));
-    } on Object {
-      opened = false;
-    }
-    if (opened) return;
-    await Clipboard.setData(ClipboardData(text: url));
-    messenger.showSnackBar(SnackBar(content: Text(l.settingsLinkCopied)));
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1309,7 +1253,7 @@ class CommunityCard extends ConsumerWidget {
           ),
           ListTile(
             key: discordKey,
-            onTap: () => _open(context, ref, kDiscordUrl),
+            onTap: () => openLinkOrCopy(context, ref, kDiscordUrl),
             leading: const Icon(Icons.forum_outlined, color: AppColors.primary),
             title: const Text('Discord', style: AppTypography.bodyMedium),
             subtitle: Text(l.settingsDiscordSubtitle, style: sub),
@@ -1321,7 +1265,7 @@ class CommunityCard extends ConsumerWidget {
           ),
           ListTile(
             key: instagramKey,
-            onTap: () => _open(context, ref, kInstagramUrl),
+            onTap: () => openLinkOrCopy(context, ref, kInstagramUrl),
             leading: const Icon(
               Icons.photo_camera_outlined,
               color: AppColors.primary,
@@ -1336,7 +1280,7 @@ class CommunityCard extends ConsumerWidget {
           ),
           ListTile(
             key: xKey,
-            onTap: () => _open(context, ref, kXUrl),
+            onTap: () => openLinkOrCopy(context, ref, kXUrl),
             leading: const Icon(
               Icons.alternate_email,
               color: AppColors.primary,

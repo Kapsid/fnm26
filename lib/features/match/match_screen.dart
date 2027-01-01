@@ -40,6 +40,7 @@ import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart' show Sponsor;
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/golden_goal.dart';
@@ -59,6 +60,7 @@ import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
+import 'package:fnm/domain/services/tactics/substitution_rules.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart'
     show ActiveWorld;
 import 'package:fnm/features/achievements/achievement_popup.dart';
@@ -70,9 +72,12 @@ import 'package:fnm/features/federation/national_stadium_providers.dart'
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/features/match/full_time_tabs.dart';
 import 'package:fnm/features/match/ground_card.dart';
+import 'package:fnm/features/match/intro/intro_bracket.dart';
+import 'package:fnm/features/match/intro/match_intro.dart';
 import 'package:fnm/features/match/live_duel.dart';
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
@@ -83,6 +88,7 @@ import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_team_level.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart' show PitchZoom;
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
@@ -113,10 +119,12 @@ import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, surnameOf, TacticsPitch;
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_app_frame.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
+
+export 'package:fnm/domain/services/tactics/substitution_rules.dart'
+    show kMaxSubs, kMaxSubsExtraTime;
 
 part 'match_broadcast_board.dart';
 part 'match_duel.dart';
@@ -131,22 +139,17 @@ part 'match_summary_tab.dart';
 part 'match_tablet_layout.dart';
 part 'match_tv_header.dart';
 
-/// The maximum substitutions a manager may make in a match.
-const int kMaxSubs = 5;
-
-/// The substitutions allowed once a level knockout reaches extra time: one
-/// more than [kMaxSubs], as the laws allow, for the extra thirty minutes.
-const int kMaxSubsExtraTime = 6;
-
 /// The substitutions the manager may make: the whole bench in a [friendly],
-/// else [kMaxSubs], or [kMaxSubsExtraTime] once [extraTime] is being played.
+/// else the match's [limit], for the ninety or, once [extraTime] is being
+/// played, for all of it.
 int maxSubsAllowed({
   required bool friendly,
   required int benchSize,
   required bool extraTime,
+  SubLimit limit = kSubLimit,
 }) {
   if (friendly) return benchSize;
-  return extraTime ? kMaxSubsExtraTime : kMaxSubs;
+  return extraTime ? limit.extraTime : limit.ninety;
 }
 
 /// The localised button label for a team-talk [tone]. The engine owns the tone's
@@ -199,9 +202,13 @@ List<TeamTalkTone> offeredTalkTones(int saveSeed, int fixtureId) {
 /// rest of the match is re-simulated from the same seed with the new XI, so
 /// the change actually affects the outcome. Commits the result on Continue.
 class MatchScreen extends ConsumerStatefulWidget {
-  const MatchScreen({required this.careerId, super.key});
+  const MatchScreen({required this.careerId, this.intro = false, super.key});
 
   final int careerId;
+
+  /// Whether a finals match watched on the pitch opens with [MatchIntro]: a
+  /// career's own matches do.
+  final bool intro;
 
   static const Key tabletLayoutKey = Key('match.tabletLayout');
 
@@ -252,6 +259,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   bool _playing = true;
   int _speedIdx = 0;
   bool _started = false;
+
+  /// The film before a finals match (see [MatchIntro]): up now, and already
+  /// shown to this match. The match kicks off when it is over.
+  bool _introUp = false;
+  bool _introSeen = false;
   Timer? _timer;
 
   /// Live tactical changes the manager has made (shape / XI / instructions),
@@ -1494,6 +1506,85 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     ),
   );
 
+  /// Whether [preview]'s match, not yet kicked off, opens with the intro: a
+  /// match of a finals tournament watched on the pitch, once, and never one
+  /// picked up where it was left.
+  bool _introFits(MatchPreview preview) =>
+      widget.intro &&
+      !_introSeen &&
+      !_started &&
+      !_recalled &&
+      _duel == null &&
+      _mode == MatchViewMode.pitch &&
+      _pc.stadium != null &&
+      MatchIntroRounds.applies(preview.fixture.round) &&
+      !MediaQuery.disableAnimationsOf(context);
+
+  Widget _intro(MatchPreview preview) {
+    final l = AppLocalizations.of(context);
+    final f = preview.fixture;
+    final conf =
+        preview.cupConfederation ??
+        preview.nations[preview.playerNationId]?.confederation;
+    final key = sameDayKey(f);
+    final group = ref.watch(groupBeforeProvider(key)).valueOrNull;
+    final home = preview.nations[f.homeNationId];
+    final away = preview.nations[f.awayNationId];
+    final homeKit = _dressed(preview).byId(f.homeNationId);
+    final awayKit = _dressed(preview).byId(f.awayNationId);
+    final (homeC, awayC) = homeKit != null && awayKit != null
+        ? KitClash.barColours(homeKit, awayKit)
+        : (AppColors.primary, AppColors.secondary);
+    final order = ref.watch(liveTableOrderProvider) ?? GroupStanding.table;
+    return MatchIntro(
+      stadium: _pc.stadium!,
+      theme:
+          ref.watch(matchScoreBugThemeProvider) ??
+          ScoreBugTheme.forRound(f.round, conf) ??
+          ScoreBugTheme.all[ScoreBugThemeKind.worldChampionship]!,
+      home: (
+        id: f.homeNationId,
+        code: home?.code ?? '??',
+        name: home?.name ?? 'Unknown',
+        colour: homeC,
+      ),
+      away: (
+        id: f.awayNationId,
+        code: away?.code ?? '??',
+        name: away?.name ?? 'Unknown',
+        colour: awayC,
+      ),
+      city: preview.ground.city,
+      competition: MatchStage.category(
+        l,
+        f.round,
+        conf: conf,
+        competitionId: f.competitionId,
+      ),
+      round: f.round ?? '',
+      groupName: ref.watch(introGroupNameProvider(key)).valueOrNull,
+      code: (id) => preview.nations[id]?.code ?? '??',
+      name: (id) => preview.nations[id]?.name ?? 'Unknown',
+      table: group == null ? null : order(group.members, group.before),
+      bracket: ref
+          .watch(introBracketProvider((fixture: key, confederation: conf)))
+          .valueOrNull,
+      zoom: (ref.watch(pitchZoomProvider).valueOrNull ?? PitchZoom.x1).magFor(
+        MediaQuery.sizeOf(context),
+      ),
+      landing: () {
+        final box = _pitchViewKey.currentContext?.findRenderObject();
+        return box is RenderBox && box.hasSize
+            ? box.localToGlobal(Offset.zero) & box.size
+            : null;
+      },
+      onDone: () {
+        if (!mounted || !_introUp) return;
+        setState(() => _introUp = false);
+      },
+    );
+  }
+
   Widget _shareButton(MatchPreview preview, MatchResult r) {
     final data = matchShareData(
       context,
@@ -1598,6 +1689,25 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     MatchPreview preview,
   ) => groundWorksProvider((careerId: widget.careerId, ground: preview.ground));
 
+  AutoDisposeFutureProvider<({int level, String managerName})> _groundLegacyOf(
+    MatchPreview preview,
+  ) =>
+      groundLegacyProvider((careerId: widget.careerId, ground: preview.ground));
+
+  /// What the manager's legacy has put at [preview]'s ground, in the
+  /// player's language (cosmetic only).
+  GroundLegacy _legacyOf(MatchPreview preview) {
+    final had = ref.read(_groundLegacyOf(preview)).valueOrNull;
+    if (had == null || had.level == 0) return GroundLegacy.none;
+    final l = AppLocalizations.of(context);
+    return GroundLegacy.of(
+      level: had.level,
+      managerName: had.managerName,
+      standSign: l.legacyStandSign,
+      stadiumSign: l.legacyStadiumSign,
+    );
+  }
+
   /// The brands on the ground's boards, as printed: the federation's own
   /// sponsor at its own ground, then the ground's pick of the game's
   /// fictional brands, never one the world deletes (cosmetic only).
@@ -1667,6 +1777,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // was up (cosmetic only: a ground still loading looks as it was).
       works: ref.read(_groundWorksOf(preview)).valueOrNull ?? GroundWorks.none,
       sponsors: _boardSponsors(preview),
+      legacy: _legacyOf(preview),
       ownKit: _ownKit(preview),
     );
     if (_pc.names.isEmpty) _pc.names = pitchNamesForPreview(preview);
@@ -2434,14 +2545,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   /// The substitutions allowed right now. A friendly has no cap but the bench
-  /// (nobody comes back on, so the bench is the natural limit); otherwise one
-  /// more once a level knockout is through the ninety. Its regulation is
+  /// (nobody comes back on, so the bench is the natural limit); otherwise the
+  /// match's own limit (an old Classic Cup's is lower), which today's laws
+  /// raise by one once a level knockout is through the ninety. Its regulation is
   /// settled by then (a change made at 90 or in stoppage lands at 91), so the
   /// sixth can only touch extra time.
   int _maxSubsFor(MatchPreview preview) => maxSubsAllowed(
     friendly: preview.fixture.round == Rounds.friendly,
     benchSize: preview.bench.length,
     extraTime: _fullTimeMinute > 90 && _minute >= 90,
+    limit: preview.subLimit,
   );
 
   /// The nation the manager is NOT controlling in this fixture — the side whose
@@ -2475,6 +2588,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
           aiBench: preview.opponentBench,
           saveSeed: preview.saveSeed,
           fixtureId: preview.fixture.id,
+          limit: preview.subLimit,
         );
 
   MatchResult _simulate(MatchPreview preview, List<Substitution> subs) =>
@@ -2706,7 +2820,23 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      _screen(context),
+      // Over all of the screen, its bar included. Read after the screen is
+      // built, which pins the preview and decides on the intro.
+      if (_introUp && _livePreview != null)
+        BlockSemantics(
+          child: Material(
+            type: MaterialType.transparency,
+            child: _intro(_livePreview!),
+          ),
+        ),
+    ],
+  );
+
+  Widget _screen(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tablet = useTabletLayout(context, ref);
     // How this device watches matches: null while loading, or when the
@@ -2774,6 +2904,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // Loaded ahead of kick-off for the Pitch view's ground.
               ref
                 ..watch(_groundWorksOf(preview))
+                ..watch(_groundLegacyOf(preview))
                 ..watch(matchCareerSponsorProvider(widget.careerId));
               _ensureLiveSetup(preview);
               final r = _result!;
@@ -2800,9 +2931,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   !remembered.isLoading &&
                   _firstAskRead &&
                   _firstAsk;
-              if (!_started && _mode != null) {
+              if (!_introUp && _introFits(preview)) {
+                _introUp = true;
+                _introSeen = true;
+              }
+              if (!_started && _mode != null && !_introUp) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted && !_started) _begin();
+                  if (mounted && !_started && !_introUp) _begin();
                 });
               }
 
@@ -3929,7 +4064,8 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   ? () => _continue(preview, r)
                   : null,
               child: DesktopKeyActions(
-                actions: _fullTime
+                // None under the intro: its own keys skip it.
+                actions: _fullTime || _introUp
                     ? const <LogicalKeyboardKey, VoidCallback?>{}
                     : {
                         // Against another manager as the keys do: a pause is

@@ -422,6 +422,7 @@ String youthTeamLabel(AppLocalizations l, int teamId) =>
       TeamLevel.u21 => l.teamU21Label,
       TeamLevel.u19 => l.teamU19Label,
       TeamLevel.u23 => l.teamU23Label,
+      TeamLevel.u17 => l.teamU17Label,
       TeamLevel.senior => '',
     };
 

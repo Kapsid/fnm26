@@ -2992,22 +2992,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get achCatMatches => 'Матчи';
 
   @override
-  String get achCatQualifications => 'Выходы в финал';
-
-  @override
-  String get achCatTitles => 'Титулы';
-
-  @override
-  String get achCatMisc => 'Разное';
-
-  @override
-  String get achCatMega => 'Мега';
-
-  @override
   String get achCatGoals => 'Голы';
-
-  @override
-  String get achCatStreaks => 'Серии';
 
   @override
   String get achTierBronze => 'Бронза';
@@ -3080,7 +3065,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get achStreakWin5Desc => 'Выиграй пять матчей подряд.';
 
   @override
-  String get achStreakWin10 => 'На кураже';
+  String get achStreakWin10 => 'Десять подряд';
 
   @override
   String get achStreakWin10Desc => 'Выиграй десять матчей подряд.';
@@ -3098,7 +3083,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get achUnbeaten15Desc => 'Проведи пятнадцать матчей без поражений.';
 
   @override
-  String get achUnbeaten30 => 'Неприкасаемые';
+  String get achUnbeaten30 => 'Тридцать без поражений';
 
   @override
   String get achUnbeaten30Desc => 'Проведи тридцать матчей без поражений.';
@@ -3536,7 +3521,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Пусть игрок твоей сборной забьёт 6+ голов в финальном турнире чемпионата мира.';
 
   @override
-  String get achSweep => 'Полный комплект';
+  String get achSweep => 'Мировой дубль';
 
   @override
   String get achSweepDesc =>
@@ -6952,6 +6937,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get objectiveReachSemis => 'Выйти в полуфинал';
 
   @override
+  String get objectiveTopThree => 'Войти в тройку лучших';
+
+  @override
+  String get objectiveTopTwo => 'Занять место не ниже второго';
+
+  @override
   String get objectiveReachQuarters => 'Выйти в четвертьфинал';
 
   @override
@@ -9335,6 +9326,83 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Каждое очко – это на 2% больше денег от федерации в каждом цикле.';
+
+  @override
+  String get managerSkillScouting => 'Скаутинг';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Каждое очко на 4% уменьшает ошибку в оценке молодого игрока. С 15 отчёты о соперниках подробнее.';
+
+  @override
+  String get managerSkillDiplomacy => 'Дипломатия';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Каждое очко на 1% повышает шансы твоих заявок на проведение турнира. Каждые 5 очков делают руководство чуть терпеливее.';
+
+  @override
+  String get managerSkillMotivation => 'Мотивация';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Каждое очко на 2% смягчает влияние плохой серии на мораль.';
+
+  @override
+  String get legacyTitle => 'Наследие тренера';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Уровень $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Вложи лишние очки в стадион. Построенное видно там в 2D-матче и остаётся, даже если ты сменишь работу. На результаты это не влияет.';
+
+  @override
+  String get legacyChange => 'Изменить';
+
+  @override
+  String get legacyAddPoint => 'Вложить очко';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Далее: $step. Осталось очков: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Здесь построено всё. Выбери другой стадион.';
+
+  @override
+  String get legacyPickGround => 'Выбери стадион';
+
+  @override
+  String get legacyStepBanner => 'Баннер на трибуне';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Статуя $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Трибуна с твоим именем';
+
+  @override
+  String get legacyStepChoreo => 'Хореография в твою честь';
+
+  @override
+  String get legacyStepStadium => 'Стадион с твоим именем';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Трибуна $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Стадион $name';
+  }
 
   @override
   String get managerStaff => 'ТВОЙ ШТАБ';
@@ -12951,6 +13019,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Добавлены в твоей базе данных. На них проходят некоторые домашние матчи; финалы, заявки на проведение и доход стадионов идут от национального набора выше.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Неутверждённый бюджет уже занимает $amount. Уменьши его, чтобы освободить деньги на строительство.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Строительство и содержание дорожают на $step% каждый цикл, но не более чем на $cap% относительно цен первого цикла.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -20291,7 +20369,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Мультиплеер: до 4 тренеров в комнате, игра по очереди, до 5 комнат одновременно. Unlimited нужен каждому в комнате.';
+      'Мультиплеер: до 5 тренеров в комнате, игра по очереди, до 5 комнат одновременно. Unlimited нужен каждому в комнате.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20525,7 +20603,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get teamSeniorLabel => 'Основная';
 
   @override
-  String get hubEventYouthSetupSub => 'Выберите, кто ведёт U-21 и U-19';
+  String get hubEventYouthSetupSub => 'Выберите, кто ведёт U-21, U-19 и U-17';
 
   @override
   String get tourYouthBody =>
@@ -24679,15 +24757,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get studioCardsLookBlack => 'Чёрный';
 
   @override
-  String get studioCardsFace => 'Лицо';
-
-  @override
-  String get studioCardsGenerateFace => 'Создать лицо';
-
-  @override
-  String get studioCardsResetFace => 'Сбросить';
-
-  @override
   String get studioCardsSignature => 'Подпись';
 
   @override
@@ -24759,9 +24828,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Сетка';
-
-  @override
-  String get studioCardsMoreFaces => 'Ещё';
 
   @override
   String get studioSupportBlurb =>
@@ -25165,12 +25231,18 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Футбол на Летних играх в этой карьере выключен. Включите его в настройках: он начнётся со следующего цикла.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Футбол на Летних играх начнётся со следующего цикла.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: раз в четыре года, 16 команд U-23, у каждой не более $max старших игроков. В мировой рейтинг не идёт.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: начало со следующего цикла.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -25181,14 +25253,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get summerGamesNameSquad => 'Назвать состав';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Назвать состав';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'Ваша команда не прошла отбор на этот турнир.';
 
   @override
   String get summerGamesNoHistory => 'Ни один турнир ещё не сыгран.';
-
-  @override
-  String get settingsCareerHeading => 'Эта карьера';
 
   @override
   String get settingsGameHeading => 'Настройки игры';
@@ -25200,13 +25274,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Матчи, голы, передачи и сухие матчи за год награды рядом с каждым номинантом.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Футбол на Летних играх';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Турнир U-23 раз в четыре года, через два года после чемпионата мира. Изменение действует со следующего цикла.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25431,9 +25498,48 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Победа приносит $points очков. Выход на чемпионат и продвижение в нём добавляют ещё.';
+  String get monthlyScoring => 'За что дают очки';
+
+  @override
+  String monthlyEach(int points) {
+    return 'по $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Победы над сильнейшими';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'ещё по $points, если соперник хотя бы на $places мест выше в рейтинге';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Выигранные группы';
+
+  @override
+  String get monthlyCups => 'Кубки';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts за плей-офф, $runnerUp за финал, $title за титул. Региональный кубок: $regional за титул.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Стыковые матчи';
+
+  @override
+  String get monthlyBestCounts =>
+      'Чемпионаты и кубки засчитываются один раз, по лучшему результату. Матчи и группы суммируются всегда.';
+
+  @override
+  String get monthlySumCounts =>
+      'Суммируется всё, чего ты добьёшься в каждом цикле.';
 
   @override
   String get monthlyOffline => 'Можно играть офлайн';
@@ -25475,7 +25581,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get multiplayerEveryone => 'Каждому игроку в комнате нужен Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'До 4 игроков в комнате';
+  String get multiplayerPlayers => 'До 5 игроков в комнате';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26178,6 +26284,282 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Код не подходит. Проверьте его и попробуйте ещё раз.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Континентальный чемпионат U-17';
+
+  @override
+  String get compWorldU17 => 'Чемпионат мира U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Континентальный U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'ЧМ U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Чемпионаты этой команды начнутся со следующего цикла.';
+
+  @override
+  String get matchIntroSkip => 'Нажмите, чтобы пропустить';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Передать ход: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Календарь ждёт всех';
+
+  @override
+  String get onlineMode => 'Режим';
+
+  @override
+  String get onlineCareer => 'Общая карьера';
+
+  @override
+  String get onlineCareerNote =>
+      'Один мир, и у каждого своя сборная. Вы ходите по очереди, и ваши команды встречаются.';
+
+  @override
+  String get onlineCareerStart => 'Начать карьеру';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Карьеру можно начать, когда все будут готовы.';
+
+  @override
+  String get onlineCareerLoading => 'Карьера загружается';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Ассистент играет за $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'А пока можно всё посмотреть и подготовить свою команду.';
+
+  @override
+  String get onlineCareerNews => 'Карьера продвинулась';
+
+  @override
+  String get onlineCareerLoad => 'Загрузить новое';
+
+  @override
+  String get onlineOnTurn => 'сейчас ходит';
+
+  @override
+  String get achComebacks => 'Короли камбэков';
+
+  @override
+  String get achComebacksDesc =>
+      'Выиграй десять матчей, в которых ты проигрывал.';
+
+  @override
+  String get achLateWinner => 'На последнем дыхании';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Выиграй благодаря голу на 90-й минуте или позже.';
+
+  @override
+  String get achTenMen => 'Вдесятером';
+
+  @override
+  String get achTenMenDesc => 'Выиграй матч, в котором твоего игрока удалили.';
+
+  @override
+  String get achGiant => 'Победитель гигантов';
+
+  @override
+  String get achGiantDesc => 'Обыграй команду минимум на 50 мест выше твоей.';
+
+  @override
+  String get achBeatFirst => 'Свергнутый король';
+
+  @override
+  String get achBeatFirstDesc => 'Обыграй первую команду мира.';
+
+  @override
+  String get achWcKnockout => 'Выход из группы';
+
+  @override
+  String get achWcKnockoutDesc => 'Выйди в плей-офф чемпионата мира.';
+
+  @override
+  String get achWcQuarter => 'В восьмёрке лучших';
+
+  @override
+  String get achWcQuarterDesc => 'Выйди в четвертьфинал чемпионата мира.';
+
+  @override
+  String get achWcMedal => 'Медаль чемпионата мира';
+
+  @override
+  String get achWcMedalDesc => 'Займи место в тройке на чемпионате мира.';
+
+  @override
+  String get achContMedal => 'Континентальная медаль';
+
+  @override
+  String get achContMedalDesc =>
+      'Завоюй медаль на своём континентальном чемпионате.';
+
+  @override
+  String get achHost => 'Хозяева';
+
+  @override
+  String get achHostDesc => 'Прими чемпионат мира или континента.';
+
+  @override
+  String get achClimb25 => 'На подъёме';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Поднимись на $count мест в мировом рейтинге с одной сборной.';
+  }
+
+  @override
+  String get achClimb50 => 'Стремительный взлёт';
+
+  @override
+  String get achRankFirst => 'На вершине мира';
+
+  @override
+  String get achRankFirstDesc => 'Возглавь мировой рейтинг.';
+
+  @override
+  String get achYouthDebut => 'Свой воспитанник';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Дай воспитаннику своих молодёжных команд дебют в главной сборной.';
+
+  @override
+  String get achYouthEleven => 'Одиннадцать воспитанников';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Выпусти в главной сборной одиннадцать воспитанников своих молодёжных команд.';
+
+  @override
+  String get achYouthPillar => 'Вырос здесь';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Воспитанник твоих молодёжных команд проводит 50 матчей за главную сборную.';
+
+  @override
+  String get achGoldenGeneration => 'Золотое поколение';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Выиграй континентальный титул с U-17, U-19 и U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Твой игрок признан лучшим на чемпионате мира или континента.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Твой игрок признан лучшим игроком мира за год.';
+
+  @override
+  String get achCaps100 => 'Сотня';
+
+  @override
+  String get achCaps100Desc => 'Твой игрок проводит 100 матчей за сборную.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'На чемпионате $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Чемпионы континента $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'На чемпионате мира $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Чемпионы мира $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Пройди отбор: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Выиграй: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Вехи';
+
+  @override
+  String get achNearest => 'Уже близко';
+
+  @override
+  String get achLatest => 'Последние';
+
+  @override
+  String get achCategories => 'Категории';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Можно выиграть сейчас: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Другие континенты';
+
+  @override
+  String get achRegionalCups => 'Региональные кубки';
+
+  @override
+  String get achOtherTeam => 'Другая сборная';
+
+  @override
+  String get achNotYet => 'Пока нет';
+
+  @override
+  String achToGo(String count) {
+    return 'осталось $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'В конце ряда открываются новые ступени: 5000 побед, 10 000 матчей и больше. В общий счёт они не входят.';
+
+  @override
+  String get achGraduates => 'Воспитанники';
+
+  @override
+  String get achWholeCareer => 'За всю карьеру';
+
+  @override
+  String get achStepChampionship => 'Чемпионат';
+
+  @override
+  String get achStepTitle => 'Титул';
+
+  @override
+  String get achStepWorlds => 'Выход на ЧМ';
+
+  @override
+  String get achStepMedal => 'Медаль';
 
   @override
   String get settingsFullscreenTitle => 'Полный экран';

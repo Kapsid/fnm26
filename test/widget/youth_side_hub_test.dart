@@ -93,7 +93,10 @@ void main() {
   /// would, so the screens underneath are what the shots show.
   Future<void> closePopups(WidgetTester tester) async {
     for (var i = 0; i < 5; i++) {
-      final done = find.text('Done');
+      // A report's Done, or an unlocked achievement's Nice!
+      final done = find.byWidgetPredicate(
+        (w) => w is Text && (w.data == 'Done' || w.data == 'Nice!'),
+      );
       if (done.evaluate().isEmpty) return;
       await tester.tap(done.first);
       await settle(tester);

@@ -97,6 +97,9 @@ extension CareerRowMapper on CareerRow {
     skillTactical: skillTactical,
     skillYouthDevelopment: skillYouthDevelopment,
     skillNegotiation: skillNegotiation,
+    skillScouting: skillScouting,
+    skillDiplomacy: skillDiplomacy,
+    skillMotivation: skillMotivation,
     staffAssistant:
         StaffTier.values[staffAssistant.clamp(
           0,

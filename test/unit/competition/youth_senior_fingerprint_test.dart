@@ -231,6 +231,11 @@ const String kSeniorCycleFingerprintWithYouthInjuries =
 // graduates). With the youth teams off altogether (a release build before
 // 1.2.0) the cycle is the original one, `youth teams off` below.
 
+/// The youth trophies of one cycle, the six confederations each: two U-21,
+/// four U-19 and four U-17 championships, and two World Championships at
+/// U-20 and U-17 (the U-17 since 2026-12-31).
+const int kYouthHonours = (2 + 4 + 4) * 6 + 2 + 2;
+
 void main() {
   test(
     'with youth injuries kept to the youth sides, a seeded cycle plays the '
@@ -241,10 +246,10 @@ void main() {
       print('senior fingerprint: ${run.fingerprint}');
       expect(run.fingerprint, kSeniorCycleFingerprint);
       // ...and the youth championships were played beside it: every
-      // continental edition and both World U-20s crowned.
+      // continental edition, both World U-20s and both World U-17s crowned.
       expect(run.youthPlayed, greaterThan(1000));
       expect(run.youthUnplayed, 0);
-      expect(run.youthHonours, 2 * 6 + 4 * 6 + 2);
+      expect(run.youthHonours, kYouthHonours);
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );
@@ -299,7 +304,7 @@ void main() {
       expect(run.youthInjuries, greaterThan(0));
       expect(run.fingerprint, kSeniorCycleFingerprintWithYouthInjuries);
       expect(run.youthUnplayed, 0);
-      expect(run.youthHonours, 2 * 6 + 4 * 6 + 2);
+      expect(run.youthHonours, kYouthHonours);
     },
     timeout: const Timeout(Duration(minutes: 10)),
   );

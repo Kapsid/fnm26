@@ -116,6 +116,7 @@ Future<void> _sweepShell(WidgetTester tester, Size size) async {
     Routes.worldManager: '&managerId=1',
     Routes.trainingCamp: '',
     Routes.intercontinentalPlayoff: '',
+    Routes.careerRoom: '',
   };
 
   // The list above must be the shell's routes, all of them: a route added

@@ -113,6 +113,8 @@ class YouthPoolService {
     var changed = false;
     final coachTier = await _read(youthCoachTierProvider(careerId).future);
     for (final team in teams) {
+      // The U-17 has no pool of its own to review.
+      if (!youthPoolLevels.contains(team.level)) continue;
       final kind = reviewKind(team.teamId, pools.agingYears);
       final due = force || !await comp.hasWatchedDraw(careerId, 0, kind);
       if (!due) continue;
@@ -262,7 +264,7 @@ youthCutSuggestionsProvider = FutureProvider.autoDispose
       if (career == null) return const [];
       final eye = await ref.watch(youthCoachTierProvider(careerId).future);
       return [
-        for (final level in [TeamLevel.u21, TeamLevel.u19])
+        for (final level in youthPoolLevels)
           if (YouthPools.overBy(level, pools.split) case final over
               when over > 0)
             (

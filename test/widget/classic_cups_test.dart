@@ -80,6 +80,9 @@ Future<_Shown> _playOut(WidgetTester tester, {int? changeAt}) async {
       // An injury pause: close the editor with nothing changed.
       await tester.tap(find.text(enL.tacticsApply));
       await tester.pumpAndSettle();
+      // On the Pitch view the picture is told again off the UI thread: let
+      // it come in, or the clock waits for it for ever.
+      await settle(tester);
       continue;
     }
     final probe = tester.state(find.byType(MatchScreen)) as MatchScreenProbe;
@@ -877,6 +880,8 @@ void main() {
       probe.switchMode();
       await settle(tester);
       expect(probe.mode, MatchViewMode.pitch);
+      // Three changes in 1998, not today's five.
+      expect(find.text('0/3'), findsOneWidget);
       // The picture's match ends at the golden goal: no minute after it.
       final pb = probe.pitchMode.playback!;
       expect(pb.result.lastMinute, golden);

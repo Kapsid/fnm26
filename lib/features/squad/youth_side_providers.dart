@@ -48,6 +48,10 @@ typedef YouthSideView = ({
   /// over.
   YouthMatch? next,
 
+  /// Its championships start with the next cycle: the U-17 in a cycle begun
+  /// before the side existed.
+  bool startsNextCycle,
+
   /// Whether [next] waits for the manager on its day (he runs the side
   /// and plays it, or took it over).
   bool nextWaits,
@@ -172,7 +176,11 @@ youthSideViewProvider = FutureProvider.autoDispose
 
       // Its scorers over the save, from its records.
       final names = <int, String>{
-        for (final p in [...?pools?.split.u21, ...?pools?.split.u19])
+        for (final p in [
+          ...?pools?.split.u21,
+          ...?pools?.split.u19,
+          ...?pools?.u17,
+        ])
           p.id: p.name,
         for (final p in squad) p.id: p.name,
       };
@@ -212,6 +220,12 @@ youthSideViewProvider = FutureProvider.autoDispose
         setup: setup,
         today: today,
         next: next,
+        startsNextCycle:
+            key.level == TeamLevel.u17 &&
+            next == null &&
+            !await ref
+                .watch(youthSeasonServiceProvider)
+                .u17On(careerId, career.cyclePointer),
         nextWaits: nextWaits,
         pendingToday: pendingToday,
         upcoming: unplayed.skip(1).take(3).toList(),
@@ -223,7 +237,9 @@ youthSideViewProvider = FutureProvider.autoDispose
         squadSize: squad.length,
         poolSize: pools == null
             ? null
-            : YouthPools.counted(YouthPools.of(pools.split, key.level)),
+            : youthPoolLevels.contains(key.level)
+            ? YouthPools.counted(YouthPools.of(pools.split, key.level))
+            : squad.length,
         injured: injured,
         lastReport: lastReport,
         scorers: scorers,
@@ -294,6 +310,8 @@ youthWindowProvider = FutureProvider.autoDispose.family<YouthWindowView?, int>((
     final firsts = [
       ...YouthCalendar.qualifyingDates(YouthCompKind.u21, w - 3),
       ...YouthCalendar.qualifyingDates(YouthCompKind.u19, w - 3),
+      if (await season.u17On(careerId, career.cyclePointer))
+        ...YouthCalendar.qualifyingDates(YouthCompKind.u17, w - 3),
     ]..sort();
     nearest = firsts.where((d) => !d.isBefore(today)).firstOrNull;
   }
@@ -330,6 +348,7 @@ Future<void> setYouthRunBy(
   }
   await repo.save(careerId, teamId, setup.runningBy(by));
   if (by == YouthRunBy.coach &&
+      youthPoolLevels.contains(level) &&
       await ref.read(youthPoolServiceProvider).review(careerId, force: true)) {
     // His cut is out of the pools, the pyramid and the watchlist too.
     invalidateYouthPools(ref.invalidate, careerId);
