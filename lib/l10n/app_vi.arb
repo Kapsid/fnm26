@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, other{{points} điểm}}",
   "multiplayerTitle": "Nhiều người chơi",
   "multiplayerEveryone": "Mỗi người chơi trong phòng đều cần Unlimited.",
-  "multiplayerPlayers": "Tối đa 4 người chơi trong một phòng",
+  "multiplayerPlayers": "Tối đa 5 người chơi trong một phòng",
   "multiplayerPlayersNote": "Chơi theo lượt và đối đầu trực tiếp",
   "multiplayerRooms": "Tối đa 5 phòng cùng lúc",
   "multiplayerRoomsNote": "Mỗi phòng có giới hạn lượt riêng",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "U-17 châu lục",
   "scheduleYouthCompWorldU17": "U-17 thế giới",
   "youthStartsNextCycle": "Các giải vô địch của đội này bắt đầu từ chu kỳ tiếp theo của bạn.",
-  "matchIntroSkip": "Chạm để bỏ qua"
+  "matchIntroSkip": "Chạm để bỏ qua",
+  "hubEventHandOver": "Chuyển lượt cho {name}",
+  "hubEventHandOverSub": "Lịch thi đấu đợi tất cả mọi người",
+  "onlineMode": "Chế độ",
+  "onlineCareer": "Sự nghiệp chung",
+  "onlineCareerNote": "Một thế giới, mỗi người một đội riêng. Các bạn chơi lần lượt và các đội sẽ gặp nhau.",
+  "onlineCareerStart": "Bắt đầu sự nghiệp",
+  "onlineCareerWhenReady": "Sự nghiệp có thể bắt đầu khi mọi người đã sẵn sàng.",
+  "onlineCareerLoading": "Đang tải sự nghiệp",
+  "onlineCareerAssistant": "Trợ lý đang chơi thay {player}",
+  "onlineCareerWaitNote": "Trong lúc chờ, bạn có thể xem mọi thứ và chuẩn bị đội của mình.",
+  "onlineCareerNews": "Sự nghiệp đã tiến triển",
+  "onlineCareerLoad": "Tải phần mới",
+  "onlineOnTurn": "đang tới lượt"
 }

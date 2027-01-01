@@ -24309,7 +24309,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get multiplayerEveryone => '房间内每位玩家都需要无限版。';
 
   @override
-  String get multiplayerPlayers => '每个房间最多4名玩家';
+  String get multiplayerPlayers => '每个房间最多5名玩家';
 
   @override
   String get multiplayerPlayersNote => '轮流进行，彼此的比赛实时对战';
@@ -25005,47 +25005,44 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return '把回合交给$name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => '日程会等所有人';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => '模式';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => '共同生涯';
 
   @override
-  String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+  String get onlineCareerNote => '同一个世界，每人执教自己的球队。大家轮流进行，你们的球队也会相遇。';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => '开始生涯';
 
   @override
-  String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+  String get onlineCareerWhenReady => '所有人准备好后即可开始生涯。';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => '正在载入生涯';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return '助教正在替$player代打';
   }
 
   @override
-  String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+  String get onlineCareerWaitNote => '等待期间，你可以四处查看并准备自己的球队。';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => '生涯已有新进展';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => '载入新进展';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => '正在进行';
 }

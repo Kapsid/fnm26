@@ -25275,7 +25275,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Jokainen huoneen pelaaja tarvitsee Unlimitedin.';
 
   @override
-  String get multiplayerPlayers => 'Enintään 4 pelaajaa huoneessa';
+  String get multiplayerPlayers => 'Enintään 5 pelaajaa huoneessa';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26001,47 +26001,47 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Anna vuoro: $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'Kalenteri odottaa kaikkia';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'Pelimuoto';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Yhteinen ura';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'Yksi maailma, ja jokaisella on oma joukkue. Pelaatte vuorotellen, ja joukkueenne kohtaavat.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Aloita ura';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'Ura voi alkaa, kun kaikki ovat valmiina.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Uraa ladataan';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'Apuri pelaa pelaajan $player puolesta';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'Sillä välin voit katsella ympärillesi ja valmistella joukkuettasi.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'Ura on edennyt';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Lataa uudet tapahtumat';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'vuorossa';
 }

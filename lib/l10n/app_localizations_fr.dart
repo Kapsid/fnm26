@@ -25407,7 +25407,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Chaque joueur d’un salon a besoin d’Illimité.';
 
   @override
-  String get multiplayerPlayers => 'Jusqu’à 4 joueurs par salon';
+  String get multiplayerPlayers => 'Jusqu’à 5 joueurs par salon';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26145,47 +26145,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Passer la main à $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'Le calendrier attend tout le monde';
 
   @override
   String get onlineMode => 'Mode';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Carrière commune';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'Un seul monde, et chacun sa sélection. Vous jouez à tour de rôle et vos équipes se rencontrent.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Lancer la carrière';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'La carrière peut commencer dès que tout le monde est prêt.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Chargement de la carrière';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'L’adjoint joue pour $player';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'En attendant, vous pouvez regarder autour de vous et préparer votre équipe.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'La carrière a avancé';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Charger les nouveautés';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'à son tour';
 }

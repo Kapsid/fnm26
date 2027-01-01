@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} poäng} other{{points} poäng}}",
   "multiplayerTitle": "Flerspelarläge",
   "multiplayerEveryone": "Alla spelare i ett rum behöver Unlimited.",
-  "multiplayerPlayers": "Upp till 4 spelare i ett rum",
+  "multiplayerPlayers": "Upp till 5 spelare i ett rum",
   "multiplayerPlayersNote": "Turas om och möt varandra live",
   "multiplayerRooms": "Upp till 5 rum samtidigt",
   "multiplayerRoomsNote": "Vart och ett med egen tidsgräns per tur",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Kontinentala U17",
   "scheduleYouthCompWorldU17": "U17-VM",
   "youthStartsNextCycle": "Det här lagets mästerskap börjar med din nästa cykel.",
-  "matchIntroSkip": "Tryck för att hoppa över"
+  "matchIntroSkip": "Tryck för att hoppa över",
+  "hubEventHandOver": "Lämna över turen till {name}",
+  "hubEventHandOverSub": "Kalendern väntar på alla",
+  "onlineMode": "Spelläge",
+  "onlineCareer": "Gemensam karriär",
+  "onlineCareerNote": "En värld, och var och en har sitt eget lag. Ni turas om att spela och era lag möts.",
+  "onlineCareerStart": "Starta karriären",
+  "onlineCareerWhenReady": "Karriären kan starta när alla är redo.",
+  "onlineCareerLoading": "Karriären laddas",
+  "onlineCareerAssistant": "Assistenten spelar åt {player}",
+  "onlineCareerWaitNote": "Under tiden kan du se dig omkring och förbereda ditt lag.",
+  "onlineCareerNews": "Karriären har gått vidare",
+  "onlineCareerLoad": "Ladda nytt",
+  "onlineOnTurn": "på tur"
 }

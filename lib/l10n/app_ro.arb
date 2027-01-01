@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} punct} few{{points} puncte} other{{points} de puncte}}",
   "multiplayerTitle": "Multiplayer",
   "multiplayerEveryone": "Fiecare jucător dintr-o cameră are nevoie de Unlimited.",
-  "multiplayerPlayers": "Până la 4 jucători într-o cameră",
+  "multiplayerPlayers": "Până la 5 jucători într-o cameră",
   "multiplayerPlayersNote": "Jucați pe rând, iar meciurile directe în timp real",
   "multiplayerRooms": "Până la 5 camere simultan",
   "multiplayerRoomsNote": "Fiecare cu propria limită de timp",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Continental U-17",
   "scheduleYouthCompWorldU17": "Mondial U-17",
   "youthStartsNextCycle": "Campionatele acestei echipe încep cu următorul tău ciclu.",
-  "matchIntroSkip": "Atingeți pentru a sări"
+  "matchIntroSkip": "Atingeți pentru a sări",
+  "hubEventHandOver": "Predați rândul: {name}",
+  "hubEventHandOverSub": "Calendarul îi așteaptă pe toți",
+  "onlineMode": "Mod",
+  "onlineCareer": "Carieră comună",
+  "onlineCareerNote": "O singură lume, fiecare cu echipa sa. Jucați pe rând, iar echipele voastre se întâlnesc.",
+  "onlineCareerStart": "Începeți cariera",
+  "onlineCareerWhenReady": "Cariera poate începe când toți sunt gata.",
+  "onlineCareerLoading": "Se încarcă cariera",
+  "onlineCareerAssistant": "Secundul joacă pentru {player}",
+  "onlineCareerWaitNote": "Între timp puteți răsfoi totul și vă puteți pregăti echipa.",
+  "onlineCareerNews": "Cariera a mers mai departe",
+  "onlineCareerLoad": "Încărcați noutățile",
+  "onlineOnTurn": "la rând"
 }

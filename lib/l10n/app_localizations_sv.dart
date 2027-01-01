@@ -25186,7 +25186,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get multiplayerEveryone => 'Alla spelare i ett rum behöver Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Upp till 4 spelare i ett rum';
+  String get multiplayerPlayers => 'Upp till 5 spelare i ett rum';
 
   @override
   String get multiplayerPlayersNote => 'Turas om och möt varandra live';
@@ -25913,47 +25913,46 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Lämna över turen till $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'Kalendern väntar på alla';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'Spelläge';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Gemensam karriär';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'En värld, och var och en har sitt eget lag. Ni turas om att spela och era lag möts.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Starta karriären';
 
   @override
-  String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+  String get onlineCareerWhenReady => 'Karriären kan starta när alla är redo.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Karriären laddas';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'Assistenten spelar åt $player';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'Under tiden kan du se dig omkring och förbereda ditt lag.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'Karriären har gått vidare';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Ladda nytt';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'på tur';
 }

@@ -25238,7 +25238,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get multiplayerEveryone => 'Every player in a room needs Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Up to 4 players in a room';
+  String get multiplayerPlayers => 'Up to 5 players in a room';
 
   @override
   String get multiplayerPlayersNote => 'Take turns and play each other live';

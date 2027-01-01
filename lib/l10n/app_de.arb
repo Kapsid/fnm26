@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} Punkt} other{{points} Punkte}}",
   "multiplayerTitle": "Mehrspieler",
   "multiplayerEveryone": "Jeder Spieler in einem Raum braucht Unlimited.",
-  "multiplayerPlayers": "Bis zu 4 Spieler in einem Raum",
+  "multiplayerPlayers": "Bis zu 5 Spieler in einem Raum",
   "multiplayerPlayersNote": "Abwechselnd ziehen, direkte Duelle live spielen",
   "multiplayerRooms": "Bis zu 5 Räume gleichzeitig",
   "multiplayerRoomsNote": "Jeder mit eigenem Zeitlimit pro Zug",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Kontinental U-17",
   "scheduleYouthCompWorldU17": "U-17-WM",
   "youthStartsNextCycle": "Die Meisterschaften dieses Teams beginnen mit Ihrem nächsten Zyklus.",
-  "matchIntroSkip": "Zum Überspringen tippen"
+  "matchIntroSkip": "Zum Überspringen tippen",
+  "hubEventHandOver": "Zug übergeben an {name}",
+  "hubEventHandOverSub": "Der Kalender wartet auf alle",
+  "onlineMode": "Modus",
+  "onlineCareer": "Gemeinsame Karriere",
+  "onlineCareerNote": "Eine Welt, und jeder hat sein eigenes Team. Sie spielen abwechselnd, und Ihre Teams treffen aufeinander.",
+  "onlineCareerStart": "Karriere starten",
+  "onlineCareerWhenReady": "Die Karriere kann beginnen, sobald alle bereit sind.",
+  "onlineCareerLoading": "Karriere wird geladen",
+  "onlineCareerAssistant": "Der Co-Trainer spielt für {player}",
+  "onlineCareerWaitNote": "Inzwischen können Sie sich umsehen und Ihr Team einstellen.",
+  "onlineCareerNews": "Die Karriere ist weitergegangen",
+  "onlineCareerLoad": "Neues laden",
+  "onlineOnTurn": "am Zug"
 }

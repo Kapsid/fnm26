@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, other{{points} poin}}",
   "multiplayerTitle": "Multipemain",
   "multiplayerEveryone": "Setiap pemain di sebuah ruang memerlukan Unlimited.",
-  "multiplayerPlayers": "Hingga 4 pemain dalam satu ruang",
+  "multiplayerPlayers": "Hingga 5 pemain dalam satu ruang",
   "multiplayerPlayersNote": "Bermain bergiliran dan saling bertanding langsung",
   "multiplayerRooms": "Hingga 5 ruang sekaligus",
   "multiplayerRoomsNote": "Masing-masing dengan batas waktu giliran sendiri",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Kontinental U-17",
   "scheduleYouthCompWorldU17": "Dunia U-17",
   "youthStartsNextCycle": "Kejuaraan tim ini dimulai pada siklus Anda berikutnya.",
-  "matchIntroSkip": "Ketuk untuk melewati"
+  "matchIntroSkip": "Ketuk untuk melewati",
+  "hubEventHandOver": "Serahkan giliran ke {name}",
+  "hubEventHandOverSub": "Kalender menunggu semua orang",
+  "onlineMode": "Mode",
+  "onlineCareer": "Karier bersama",
+  "onlineCareerNote": "Satu dunia, masing-masing dengan timnya sendiri. Kalian bermain bergiliran dan tim kalian saling bertemu.",
+  "onlineCareerStart": "Mulai karier",
+  "onlineCareerWhenReady": "Karier bisa dimulai setelah semua siap.",
+  "onlineCareerLoading": "Memuat karier",
+  "onlineCareerAssistant": "Asisten bermain untuk {player}",
+  "onlineCareerWaitNote": "Sementara itu Anda bisa melihat-lihat dan menyiapkan tim Anda.",
+  "onlineCareerNews": "Karier sudah berlanjut",
+  "onlineCareerLoad": "Muat yang baru",
+  "onlineOnTurn": "sedang giliran"
 }

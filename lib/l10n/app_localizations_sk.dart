@@ -25671,7 +25671,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Neobmedzené FNM potrebuje každý hráč v miestnosti.';
 
   @override
-  String get multiplayerPlayers => 'Až 4 hráči v miestnosti';
+  String get multiplayerPlayers => 'Až 5 hráči v miestnosti';
 
   @override
   String get multiplayerPlayersNote => 'Hráte na ťahy a vzájomné zápasy naživo';
@@ -26396,47 +26396,47 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Odovzdať ťah: $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'Kalendár čaká na všetkých';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'Režim';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Spoločná kariéra';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'Jeden svet a každý z vás má svoj tím. Striedate sa v ťahoch a vaše tímy sa stretávajú.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Začať kariéru';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'Kariéra môže začať, keď budú všetci pripravení.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Načítava sa kariéra';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'Za hráča $player hrá asistent';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'Medzitým si môžete všetko prezerať a pripraviť svoj tím.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'Kariéra sa posunula';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Načítať novinky';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'na ťahu';
 }

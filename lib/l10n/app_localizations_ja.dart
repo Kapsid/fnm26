@@ -24333,7 +24333,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get multiplayerEveryone => 'ルームの全員に無制限版が必要です。';
 
   @override
-  String get multiplayerPlayers => '1ルーム最大4人';
+  String get multiplayerPlayers => '1ルーム最大5人';
 
   @override
   String get multiplayerPlayersNote => '交代で進め、直接対決はライブで';
@@ -25035,47 +25035,45 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return '$nameに番を渡す';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => '日程は全員を待ちます';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'モード';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => '共同キャリア';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'ひとつの世界で、それぞれが自分のチームを率います。交代でプレイし、チーム同士も対戦します。';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'キャリアを始める';
 
   @override
-  String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+  String get onlineCareerWhenReady => '全員の準備ができたらキャリアを始められます。';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'キャリアを読み込み中';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return '$playerの代わりに助手がプレイ中';
   }
 
   @override
-  String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+  String get onlineCareerWaitNote => '待っている間も、いろいろ見たりチームを準備したりできます。';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'キャリアが進みました';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => '新しい内容を読み込む';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'プレイ中';
 }

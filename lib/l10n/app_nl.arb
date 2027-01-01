@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} punt} other{{points} punten}}",
   "multiplayerTitle": "Multiplayer",
   "multiplayerEveryone": "Elke speler in een kamer heeft Unlimited nodig.",
-  "multiplayerPlayers": "Tot 4 spelers in een kamer",
+  "multiplayerPlayers": "Tot 5 spelers in een kamer",
   "multiplayerPlayersNote": "Speel om de beurt en onderlinge duels live",
   "multiplayerRooms": "Tot 5 kamers tegelijk",
   "multiplayerRoomsNote": "Elk met een eigen tijdslimiet per beurt",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Continentaal O17",
   "scheduleYouthCompWorldU17": "WK O17",
   "youthStartsNextCycle": "De kampioenschappen van dit team beginnen met je volgende cyclus.",
-  "matchIntroSkip": "Tik om over te slaan"
+  "matchIntroSkip": "Tik om over te slaan",
+  "hubEventHandOver": "Beurt doorgeven aan {name}",
+  "hubEventHandOverSub": "De kalender wacht op iedereen",
+  "onlineMode": "Modus",
+  "onlineCareer": "Gezamenlijke loopbaan",
+  "onlineCareerNote": "Eén wereld, en ieder heeft een eigen team. Jullie spelen om de beurt en jullie teams komen elkaar tegen.",
+  "onlineCareerStart": "Loopbaan starten",
+  "onlineCareerWhenReady": "De loopbaan kan beginnen zodra iedereen klaar is.",
+  "onlineCareerLoading": "Loopbaan laden",
+  "onlineCareerAssistant": "De assistent speelt voor {player}",
+  "onlineCareerWaitNote": "Intussen kun je rondkijken en je team klaarzetten.",
+  "onlineCareerNews": "De loopbaan is verdergegaan",
+  "onlineCareerLoad": "Nieuws laden",
+  "onlineOnTurn": "aan de beurt"
 }

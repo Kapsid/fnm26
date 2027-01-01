@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} pont} other{{points} pont}}",
   "multiplayerTitle": "Többjátékos mód",
   "multiplayerEveryone": "A szoba minden játékosának Unlimited kell.",
-  "multiplayerPlayers": "Legfeljebb 4 játékos egy szobában",
+  "multiplayerPlayers": "Legfeljebb 5 játékos egy szobában",
   "multiplayerPlayersNote": "Játsszatok felváltva, egymás ellen élőben",
   "multiplayerRooms": "Legfeljebb 5 szoba egyszerre",
   "multiplayerRoomsNote": "Mindegyik saját időkorláttal",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Kontinentális U17",
   "scheduleYouthCompWorldU17": "U17-es vb",
   "youthStartsNextCycle": "Ennek a csapatnak a bajnokságai a következő ciklusával indulnak.",
-  "matchIntroSkip": "Koppintson a kihagyáshoz"
+  "matchIntroSkip": "Koppintson a kihagyáshoz",
+  "hubEventHandOver": "Kör átadása: {name}",
+  "hubEventHandOverSub": "A naptár mindenkire vár",
+  "onlineMode": "Mód",
+  "onlineCareer": "Közös karrier",
+  "onlineCareerNote": "Egy világ, és mindenkinek saját csapata van. Felváltva játszotok, és a csapataitok találkoznak.",
+  "onlineCareerStart": "Karrier indítása",
+  "onlineCareerWhenReady": "A karrier akkor indulhat, ha mindenki kész.",
+  "onlineCareerLoading": "Karrier betöltése",
+  "onlineCareerAssistant": "A segéd játszik {player} helyett",
+  "onlineCareerWaitNote": "Közben nézelődhetsz és beállíthatod a csapatodat.",
+  "onlineCareerNews": "A karrier továbbhaladt",
+  "onlineCareerLoad": "Újdonságok betöltése",
+  "onlineOnTurn": "most jön"
 }

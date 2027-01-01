@@ -25162,7 +25162,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر بازیکن در اتاق به نسخه نامحدود نیاز دارد.';
 
   @override
-  String get multiplayerPlayers => 'تا ۴ بازیکن در یک اتاق';
+  String get multiplayerPlayers => 'تا ۵ بازیکن در یک اتاق';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25886,47 +25886,47 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'واگذاری نوبت به $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'تقویم منتظر همه است';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'حالت بازی';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'دوران مشترک';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'یک دنیا، و هر کدام با تیم خودتان. نوبتی بازی می‌کنید و تیم‌هایتان به هم می‌رسند.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'شروع دوران';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'دوران وقتی شروع می‌شود که همه آماده باشند.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'در حال بارگیری دوران';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'دستیار به جای $player بازی می‌کند';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'در این میان می‌توانید همه چیز را ببینید و تیم خود را آماده کنید.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'دوران جلو رفته است';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'بارگیری تازه‌ها';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'نوبت اوست';
 }

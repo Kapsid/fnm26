@@ -38490,7 +38490,7 @@ abstract class AppLocalizations {
   /// Multiplayer lock: first thing it offers.
   ///
   /// In en, this message translates to:
-  /// **'Up to 4 players in a room'**
+  /// **'Up to 5 players in a room'**
   String get multiplayerPlayers;
 
   /// Multiplayer lock: under 'Up to 4 players in a room'.

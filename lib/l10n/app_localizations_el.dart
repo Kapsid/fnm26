@@ -25329,7 +25329,7 @@ class AppLocalizationsEl extends AppLocalizations {
       'Κάθε παίκτης σε ένα δωμάτιο χρειάζεται το Απεριόριστο.';
 
   @override
-  String get multiplayerPlayers => 'Έως 4 παίκτες σε ένα δωμάτιο';
+  String get multiplayerPlayers => 'Έως 5 παίκτες σε ένα δωμάτιο';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26066,47 +26066,47 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Δώσε τη σειρά: $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'Το ημερολόγιο περιμένει τους πάντες';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'Τύπος παιχνιδιού';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Κοινή καριέρα';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'Ένας κόσμος, και ο καθένας με τη δική του ομάδα. Παίζετε με τη σειρά και οι ομάδες σας συναντιούνται.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Έναρξη καριέρας';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'Η καριέρα ξεκινά μόλις είναι όλοι έτοιμοι.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Φόρτωση καριέρας';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'Ο βοηθός παίζει στη θέση: $player';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'Στο μεταξύ μπορείς να περιηγηθείς και να ετοιμάσεις την ομάδα σου.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'Η καριέρα προχώρησε';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Φόρτωση των νέων';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'έχει σειρά';
 }

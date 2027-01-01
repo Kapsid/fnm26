@@ -25135,7 +25135,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'A szoba minden játékosának Unlimited kell.';
 
   @override
-  String get multiplayerPlayers => 'Legfeljebb 4 játékos egy szobában';
+  String get multiplayerPlayers => 'Legfeljebb 5 játékos egy szobában';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25865,47 +25865,47 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Kör átadása: $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'A naptár mindenkire vár';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'Mód';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Közös karrier';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'Egy világ, és mindenkinek saját csapata van. Felváltva játszotok, és a csapataitok találkoznak.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Karrier indítása';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'A karrier akkor indulhat, ha mindenki kész.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Karrier betöltése';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'A segéd játszik $player helyett';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'Közben nézelődhetsz és beállíthatod a csapatodat.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'A karrier továbbhaladt';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Újdonságok betöltése';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'most jön';
 }

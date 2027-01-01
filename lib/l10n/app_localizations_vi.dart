@@ -25033,7 +25033,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi người chơi trong phòng đều cần Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Tối đa 4 người chơi trong một phòng';
+  String get multiplayerPlayers => 'Tối đa 5 người chơi trong một phòng';
 
   @override
   String get multiplayerPlayersNote => 'Chơi theo lượt và đối đầu trực tiếp';
@@ -25760,47 +25760,47 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String hubEventHandOver(String name) {
-    return 'Hand the turn to $name';
+    return 'Chuyển lượt cho $name';
   }
 
   @override
-  String get hubEventHandOverSub => 'The calendar waits for everyone';
+  String get hubEventHandOverSub => 'Lịch thi đấu đợi tất cả mọi người';
 
   @override
-  String get onlineMode => 'Mode';
+  String get onlineMode => 'Chế độ';
 
   @override
-  String get onlineCareer => 'Shared career';
+  String get onlineCareer => 'Sự nghiệp chung';
 
   @override
   String get onlineCareerNote =>
-      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+      'Một thế giới, mỗi người một đội riêng. Các bạn chơi lần lượt và các đội sẽ gặp nhau.';
 
   @override
-  String get onlineCareerStart => 'Start the career';
+  String get onlineCareerStart => 'Bắt đầu sự nghiệp';
 
   @override
   String get onlineCareerWhenReady =>
-      'The career can start once everyone is ready.';
+      'Sự nghiệp có thể bắt đầu khi mọi người đã sẵn sàng.';
 
   @override
-  String get onlineCareerLoading => 'Loading the career';
+  String get onlineCareerLoading => 'Đang tải sự nghiệp';
 
   @override
   String onlineCareerAssistant(String player) {
-    return 'The assistant is playing for $player';
+    return 'Trợ lý đang chơi thay $player';
   }
 
   @override
   String get onlineCareerWaitNote =>
-      'You can look around and set up your team in the meantime.';
+      'Trong lúc chờ, bạn có thể xem mọi thứ và chuẩn bị đội của mình.';
 
   @override
-  String get onlineCareerNews => 'The career has moved on';
+  String get onlineCareerNews => 'Sự nghiệp đã tiến triển';
 
   @override
-  String get onlineCareerLoad => 'Load the news';
+  String get onlineCareerLoad => 'Tải phần mới';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'đang tới lượt';
 }

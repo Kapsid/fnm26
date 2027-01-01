@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} piste} other{{points} pistettä}}",
   "multiplayerTitle": "Moninpeli",
   "multiplayerEveryone": "Jokainen huoneen pelaaja tarvitsee Unlimitedin.",
-  "multiplayerPlayers": "Enintään 4 pelaajaa huoneessa",
+  "multiplayerPlayers": "Enintään 5 pelaajaa huoneessa",
   "multiplayerPlayersNote": "Pelatkaa vuorotellen ja keskinäiset ottelut livenä",
   "multiplayerRooms": "Enintään 5 huonetta yhtä aikaa",
   "multiplayerRoomsNote": "Jokaisessa oma vuoron aikaraja",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Mantereen U17",
   "scheduleYouthCompWorldU17": "U17-MM",
   "youthStartsNextCycle": "Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi.",
-  "matchIntroSkip": "Ohita napauttamalla"
+  "matchIntroSkip": "Ohita napauttamalla",
+  "hubEventHandOver": "Anna vuoro: {name}",
+  "hubEventHandOverSub": "Kalenteri odottaa kaikkia",
+  "onlineMode": "Pelimuoto",
+  "onlineCareer": "Yhteinen ura",
+  "onlineCareerNote": "Yksi maailma, ja jokaisella on oma joukkue. Pelaatte vuorotellen, ja joukkueenne kohtaavat.",
+  "onlineCareerStart": "Aloita ura",
+  "onlineCareerWhenReady": "Ura voi alkaa, kun kaikki ovat valmiina.",
+  "onlineCareerLoading": "Uraa ladataan",
+  "onlineCareerAssistant": "Apuri pelaa pelaajan {player} puolesta",
+  "onlineCareerWaitNote": "Sillä välin voit katsella ympärillesi ja valmistella joukkuettasi.",
+  "onlineCareerNews": "Ura on edennyt",
+  "onlineCareerLoad": "Lataa uudet tapahtumat",
+  "onlineOnTurn": "vuorossa"
 }

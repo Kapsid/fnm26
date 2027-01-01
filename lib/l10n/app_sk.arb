@@ -6363,7 +6363,7 @@
   "monthlyPoints": "{points, plural, one{{points} bod} few{{points} body} other{{points} bodov}}",
   "multiplayerTitle": "Multiplayer",
   "multiplayerEveryone": "Neobmedzené FNM potrebuje každý hráč v miestnosti.",
-  "multiplayerPlayers": "Až 4 hráči v miestnosti",
+  "multiplayerPlayers": "Až 5 hráči v miestnosti",
   "multiplayerPlayersNote": "Hráte na ťahy a vzájomné zápasy naživo",
   "multiplayerRooms": "Až 5 miestností naraz",
   "multiplayerRoomsNote": "Každá s vlastným limitom na ťah",
@@ -6579,5 +6579,18 @@
   "scheduleYouthCompU17": "Kontinentálne U-17",
   "scheduleYouthCompWorldU17": "MS U-17",
   "youthStartsNextCycle": "Súťaže tohto tímu sa začnú vaším ďalším cyklom.",
-  "matchIntroSkip": "Klepnutím preskočíte"
+  "matchIntroSkip": "Klepnutím preskočíte",
+  "hubEventHandOver": "Odovzdať ťah: {name}",
+  "hubEventHandOverSub": "Kalendár čaká na všetkých",
+  "onlineMode": "Režim",
+  "onlineCareer": "Spoločná kariéra",
+  "onlineCareerNote": "Jeden svet a každý z vás má svoj tím. Striedate sa v ťahoch a vaše tímy sa stretávajú.",
+  "onlineCareerStart": "Začať kariéru",
+  "onlineCareerWhenReady": "Kariéra môže začať, keď budú všetci pripravení.",
+  "onlineCareerLoading": "Načítava sa kariéra",
+  "onlineCareerAssistant": "Za hráča {player} hrá asistent",
+  "onlineCareerWaitNote": "Medzitým si môžete všetko prezerať a pripraviť svoj tím.",
+  "onlineCareerNews": "Kariéra sa posunula",
+  "onlineCareerLoad": "Načítať novinky",
+  "onlineOnTurn": "na ťahu"
 }
