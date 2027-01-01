@@ -34,7 +34,6 @@ import 'package:fnm/features/squad/youth_team_page.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/squad/youth_watch_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/directional_icons.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -293,7 +292,7 @@ class _ProspectRow extends ConsumerWidget {
       ),
       child: Row(
         children: [
-          PlayerPosTile(p),
+          SizedBox(width: 38, child: TacticalChip(p.position.label)),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
             child: Column(
@@ -485,7 +484,8 @@ class _WatchRow extends StatelessWidget {
         children: [
           Row(
             children: [
-              if (player != null) PlayerPosTile(player),
+              if (player != null)
+                SizedBox(width: 38, child: TacticalChip(player.position.label)),
               if (player != null) const SizedBox(width: AppSpacing.sm),
               Expanded(
                 child: Row(

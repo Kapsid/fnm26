@@ -24232,15 +24232,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studioCardsLookBlack => 'Đen';
 
   @override
-  String get studioCardsFace => 'Khuôn mặt';
-
-  @override
-  String get studioCardsGenerateFace => 'Tạo khuôn mặt';
-
-  @override
-  String get studioCardsResetFace => 'Đặt lại';
-
-  @override
   String get studioCardsSignature => 'Chữ ký';
 
   @override
@@ -24312,9 +24303,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Lưới';
-
-  @override
-  String get studioCardsMoreFaces => 'Thêm';
 
   @override
   String get studioSupportBlurb =>

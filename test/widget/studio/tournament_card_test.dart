@@ -608,7 +608,7 @@ void main() {
     ) async {
       await pumpStudio(
         tester,
-        album: [tournamentSavedCard(winner, look: CardLook.metal, face: 3)],
+        album: [tournamentSavedCard(winner, look: CardLook.metal)],
       );
       final thumb = find.descendant(
         of: find.byKey(StudioCardsTab.albumKey),
@@ -616,13 +616,11 @@ void main() {
       );
       expect(thumb, findsOneWidget);
       expect(tester.widget<TournamentCard>(thumb).look, CardLook.metal);
-      expect(tester.widget<TournamentCard>(thumb).face, 3);
       // Opening it goes to its own page, as saved.
       await tester.tap(thumb);
       await tester.pumpAndSettle();
       expect(find.byType(TournamentCardScreen), findsOneWidget);
       expect(shown(tester).look, CardLook.metal);
-      expect(shown(tester).face, 3);
       expect(find.text('IN ALBUM'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

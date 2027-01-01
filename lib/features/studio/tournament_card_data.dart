@@ -7,6 +7,8 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/team_card.dart';
+import 'package:fnm/shared/looks/nation_dress.dart';
+import 'package:fnm/shared/looks/player_face.dart';
 
 /// The tournament edition card: one player at one finals tournament with
 /// his nation (a World Championship, a continental championship, the South
@@ -244,6 +246,7 @@ class TournamentCardData {
     this.hosts = const [],
     this.matches = const [],
     this.career,
+    this.portrait,
   });
 
   final TournamentCardEdition edition;
@@ -271,6 +274,14 @@ class TournamentCardData {
 
   /// The save the card comes from.
   final CardCareer? career;
+
+  /// His face today ([playerFaceOf]); null where only his id is known.
+  final PlayerFace? portrait;
+
+  /// The face the card draws.
+  PlayerFace get face =>
+      portrait ??
+      PlayerFace.of(playerId, origin: originCodeOf(playerId, nation.id));
 
   int get careerId => edition.careerId;
   int get competitionId => edition.competitionId;

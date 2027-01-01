@@ -23530,15 +23530,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioCardsLookBlack => '黑色';
 
   @override
-  String get studioCardsFace => '面孔';
-
-  @override
-  String get studioCardsGenerateFace => '生成面孔';
-
-  @override
-  String get studioCardsResetFace => '重置';
-
-  @override
   String get studioCardsSignature => '签名';
 
   @override
@@ -23609,9 +23600,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => '网格';
-
-  @override
-  String get studioCardsMoreFaces => '更多';
 
   @override
   String get studioSupportBlurb =>

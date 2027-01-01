@@ -24437,15 +24437,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get studioCardsLookBlack => 'Itim';
 
   @override
-  String get studioCardsFace => 'Mukha';
-
-  @override
-  String get studioCardsGenerateFace => 'Gumawa ng mukha';
-
-  @override
-  String get studioCardsResetFace => 'I-reset';
-
-  @override
   String get studioCardsSignature => 'Lagda';
 
   @override
@@ -24517,9 +24508,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grid';
-
-  @override
-  String get studioCardsMoreFaces => 'Iba pa';
 
   @override
   String get studioSupportBlurb =>

@@ -336,54 +336,16 @@ void main() {
     }
   });
 
-  testWidgets('faces: his own by default, the same for the same seed, a '
-      'new one on Generate, one picked from the grid, Reset', (tester) async {
-    final c = await pumpEditor(tester);
-    expect(shown(tester).face, 0);
-    final own = shown(tester).faceSeed;
-    expect(FaceSpec.of(own), FaceSpec.of(own));
-    expect(
-      tester.widget<LegendFace>(onCard(find.byType(LegendFace))).spec,
-      FaceSpec.of(own),
-    );
-    await tapKey(tester, StudioCardsTab.faceGenerateKey);
-    final generated = shown(tester).face;
-    expect(generated, isNot(0));
-    expect(shown(tester).faceSeed, isNot(own));
-    await tapKey(tester, StudioCardsTab.facePickKey(5));
-    final picked = shown(tester).face;
-    expect(picked, isNot(generated));
-    expect(
-      tester.widget<LegendFace>(onCard(find.byType(LegendFace))).spec,
-      FaceSpec.of(picked),
-    );
-    // More draws twelve others.
-    final before = tester
-        .widget<LegendFace>(
-          find.descendant(
-            of: find.byKey(StudioCardsTab.facePickKey(0)),
-            matching: find.byType(LegendFace),
-          ),
-        )
-        .spec;
-    await tapKey(tester, StudioCardsTab.faceMoreKey);
-    expect(
-      tester
-          .widget<LegendFace>(
-            find.descendant(
-              of: find.byKey(StudioCardsTab.facePickKey(0)),
-              matching: find.byType(LegendFace),
-            ),
-          )
-          .spec,
-      isNot(before),
-    );
-    // Saved with its face, read back with it.
-    await tapKey(tester, StudioCardsTab.addKey);
-    expect(c.read(cardAlbumProvider).single.face, picked);
-    expect((await readCardAlbum()).single.face, picked);
-    await tapKey(tester, StudioCardsTab.faceResetKey);
-    expect(shown(tester).face, 0);
+  testWidgets('the card wears his own face, with nothing to pick', (
+    tester,
+  ) async {
+    await pumpEditor(tester);
+    final face = tester
+        .widget<LegendFace>(onCard(find.byType(LegendFace)))
+        .face;
+    expect(face, shown(tester).data.face);
+    expect(face.id, 41);
+    expect(find.byType(LegendFace), findsOneWidget);
   });
 
   testWidgets('saved to the one album, with its career', (tester) async {
@@ -427,11 +389,8 @@ void main() {
     expect(support, 2);
     await tapKey(tester, StudioCardsTab.shareKey);
     expect(support, 3);
-    await tapKey(tester, StudioCardsTab.faceGenerateKey);
-    expect(support, 4);
     await tapKey(tester, StudioCardsTab.layoutKey(CardLayout.pass));
-    expect(support, 5);
-    expect(shown(tester).face, 0);
+    expect(support, 4);
     expect(shown(tester).layout, CardLayout.collector);
     expect(c.read(cardAlbumProvider), isEmpty);
     expect(find.byType(Dialog), findsNothing);
@@ -559,7 +518,6 @@ void main() {
                 playerId: 41,
                 look: CardLook.metal,
                 ribbon: CardRibbon(CardRibbonKind.worldChampion, year: 2034),
-                face: 3,
                 layout: CardLayout.pass,
               ),
             ],
@@ -593,7 +551,6 @@ void main() {
     expect(find.byType(LegendCardEditorScreen), findsOneWidget);
     expect(shown(tester).data.playerId, 41);
     expect(shown(tester).look, CardLook.metal);
-    expect(shown(tester).face, 3);
     expect(shown(tester).layout, CardLayout.pass);
     expect(tester.takeException(), isNull);
   });

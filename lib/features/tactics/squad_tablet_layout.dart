@@ -24,7 +24,6 @@ import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/squad_legend_sheet.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -308,7 +307,7 @@ List<GridColumnSet<NationSquadRow>> squadColumnSets(
     label: h(l.squadDevPosition),
     width: 52,
     sortKey: (r) => r.player.position.index,
-    cell: (r) => PlayerPosTile(r.player, width: PlayerPosTile.gridWidth),
+    cell: (r) => TacticalChip(r.player.position.label),
   );
   GridColumn<NationSquadRow> name() => GridColumn(
     id: 'name',

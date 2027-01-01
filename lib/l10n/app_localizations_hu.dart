@@ -24329,15 +24329,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsLookBlack => 'Fekete';
 
   @override
-  String get studioCardsFace => 'Arc';
-
-  @override
-  String get studioCardsGenerateFace => 'Új arc';
-
-  @override
-  String get studioCardsResetFace => 'Visszaállítás';
-
-  @override
   String get studioCardsSignature => 'Aláírás';
 
   @override
@@ -24409,9 +24400,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Rács';
-
-  @override
-  String get studioCardsMoreFaces => 'Több';
 
   @override
   String get studioSupportBlurb =>

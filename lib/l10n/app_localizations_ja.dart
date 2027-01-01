@@ -23547,15 +23547,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioCardsLookBlack => 'ブラック';
 
   @override
-  String get studioCardsFace => '顔';
-
-  @override
-  String get studioCardsGenerateFace => '顔を生成';
-
-  @override
-  String get studioCardsResetFace => 'リセット';
-
-  @override
   String get studioCardsSignature => 'サイン';
 
   @override
@@ -23627,9 +23618,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'グリッド';
-
-  @override
-  String get studioCardsMoreFaces => 'もっと';
 
   @override
   String get studioSupportBlurb =>

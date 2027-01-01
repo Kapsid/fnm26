@@ -23618,15 +23618,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get studioCardsLookBlack => '블랙';
 
   @override
-  String get studioCardsFace => '얼굴';
-
-  @override
-  String get studioCardsGenerateFace => '얼굴 생성';
-
-  @override
-  String get studioCardsResetFace => '초기화';
-
-  @override
   String get studioCardsSignature => '서명';
 
   @override
@@ -23698,9 +23689,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => '그리드';
-
-  @override
-  String get studioCardsMoreFaces => '더 보기';
 
   @override
   String get studioSupportBlurb =>

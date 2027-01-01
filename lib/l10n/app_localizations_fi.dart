@@ -24470,15 +24470,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsLookBlack => 'Musta';
 
   @override
-  String get studioCardsFace => 'Kasvot';
-
-  @override
-  String get studioCardsGenerateFace => 'Luo kasvot';
-
-  @override
-  String get studioCardsResetFace => 'Palauta';
-
-  @override
   String get studioCardsSignature => 'Allekirjoitus';
 
   @override
@@ -24550,9 +24541,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Ruudukko';
-
-  @override
-  String get studioCardsMoreFaces => 'Lisää';
 
   @override
   String get studioSupportBlurb =>
