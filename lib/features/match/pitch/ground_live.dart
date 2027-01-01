@@ -9,6 +9,7 @@ import 'package:flutter/rendering.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/domain/services/match/stadium/choreo.dart';
 import 'package:fnm/domain/services/match/stadium/ground_look.dart';
+import 'package:fnm/features/match/pitch/board_names.dart';
 import 'package:fnm/features/match/pitch/crowd_live.dart';
 import 'package:fnm/features/match/pitch/net_ripple.dart';
 import 'package:fnm/features/match/pitch/pitch_projection.dart';
@@ -64,6 +65,10 @@ class GroundLive extends ChangeNotifier {
   /// The flag a big match's home fans hold up (the card mosaic and the
   /// giant flag, see `Choreo`); null when they stage none.
   ui.Image? choreoFlag;
+
+  /// The coach's surname across the giant flag, where his legacy has earned
+  /// him a choreography; null otherwise.
+  String? choreoName;
 
   /// How much of the card mosaic and of the giant flag is up now.
   double get mosaic => choreoFlag == null ? 0 : Choreo.mosaicAt(minute);
@@ -271,6 +276,7 @@ class LiveGroundPainter extends CustomPainter {
 
   final GroundLive live;
   final _text = <String, TextPainter>{};
+  final _names = BoardNames();
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -285,6 +291,16 @@ class LiveGroundPainter extends CustomPainter {
         live.mosaic,
       );
       CrowdMoments.giantFlag(canvas, a.mainFlag, flag, live.giantFlag, live.t);
+      final name = live.choreoName;
+      if (name != null) {
+        CrowdMoments.nameOnFlag(
+          canvas,
+          a.mainFlag,
+          name,
+          live.giantFlag,
+          _names,
+        );
+      }
     }
     final wave = live.waveAt;
     if (wave != null) CrowdMoments.wave(canvas, a.slices, wave);

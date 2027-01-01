@@ -59,6 +59,7 @@ slotPickerPotentialProvider = FutureProvider.autoDispose
                 age: p.age,
                 caps: caps[p.id] ?? 0,
                 scout: career.staffScout,
+                eye: career.skillScouting,
               ).stars,
             );
     });

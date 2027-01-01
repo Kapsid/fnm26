@@ -9042,6 +9042,83 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi điểm là thêm 2% tiền từ liên đoàn, mỗi chu kỳ.';
 
   @override
+  String get managerSkillScouting => 'Tuyển trạch';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Mỗi điểm giảm 4% sai số khi đánh giá cầu thủ trẻ. Từ 15, báo cáo về đối thủ cho biết nhiều hơn.';
+
+  @override
+  String get managerSkillDiplomacy => 'Ngoại giao';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Mỗi điểm tăng 1% cơ hội cho hồ sơ đăng cai giải đấu của bạn. Cứ 5 điểm, ban lãnh đạo kiên nhẫn hơn một chút.';
+
+  @override
+  String get managerSkillMotivation => 'Truyền động lực';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Mỗi điểm giảm 2% tác động của chuỗi trận tệ lên tinh thần.';
+
+  @override
+  String get legacyTitle => 'Di sản huấn luyện viên';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Cấp $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Đặt điểm còn dư vào một sân vận động. Những gì bạn xây hiện ra ở đó trong trận đấu 2D và vẫn còn khi bạn đổi việc. Không ảnh hưởng đến kết quả.';
+
+  @override
+  String get legacyChange => 'Đổi';
+
+  @override
+  String get legacyAddPoint => 'Thêm điểm';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Tiếp theo: $step. Số điểm còn thiếu: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Ở đây đã xây đủ. Hãy chọn sân khác.';
+
+  @override
+  String get legacyPickGround => 'Chọn sân vận động';
+
+  @override
+  String get legacyStepBanner => 'Băng rôn trên khán đài';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Tượng $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Khán đài mang tên bạn';
+
+  @override
+  String get legacyStepChoreo => 'Màn xếp hình vinh danh bạn';
+
+  @override
+  String get legacyStepStadium => 'Sân vận động mang tên bạn';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Khán đài $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Sân vận động $name';
+  }
+
+  @override
   String get managerStaff => 'BAN HUẤN LUYỆN CỦA BẠN';
 
   @override

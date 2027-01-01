@@ -16,6 +16,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_pacer.dart';
@@ -125,6 +126,7 @@ class PitchStadium {
     this.dressing = MatchDressing.none,
     this.sponsors = const [],
     this.choreo,
+    this.legacy = GroundLegacy.none,
   });
 
   /// The ground of [ground] for [home] against [away] on [date], kicking
@@ -149,6 +151,7 @@ class PitchStadium {
     GroundWorks works = GroundWorks.none,
     List<String> sponsors = const [],
     String? choreo,
+    GroundLegacy legacy = GroundLegacy.none,
     MatchKitDesigns designs = MatchKitDesigns.none,
   }) {
     final code = groundNationCode ?? home.code;
@@ -178,6 +181,7 @@ class PitchStadium {
         works,
         sponsors.join('|'),
         choreo,
+        legacy,
         designs,
       ),
       spec: StadiumSpec.from(
@@ -200,6 +204,7 @@ class PitchStadium {
       dressing: dressing,
       sponsors: sponsors,
       choreo: choreo,
+      legacy: legacy,
     );
   }
 
@@ -231,6 +236,9 @@ class PitchStadium {
   /// mosaic before kick-off and a giant flag over the main stand through
   /// the first half (see `Choreo`). Null when they stage none.
   final String? choreo;
+
+  /// What the coach's legacy has put at the ground (cosmetic only).
+  final GroundLegacy legacy;
 
   /// The light at match minute [minute] (+[stoppage]); before kick-off,
   /// the first minute's.
@@ -300,6 +308,7 @@ class PitchStadiumBaker {
       light: light,
       dressing: stadium.dressing,
       sponsors: stadium.sponsors,
+      legacy: stadium.legacy,
       // The view lays the far stand's shadow over the looks itself, moved
       // with the sun (see `PitchMatchView`).
       standShadow: false,
@@ -776,7 +785,8 @@ final Provider<WeatherKind?> pitchForcedWeatherProvider =
 /// both kits, the dressing of the occasion, the kick-off time and the
 /// weather ([matchConditionsShown]; [weather] pins the weather). [works] is
 /// what the manager's federation has done to the ground (see
-/// `groundWorksProvider`). [ownKit] is the kit set the manager designed
+/// `groundWorksProvider`), and [legacy] what the manager's legacy has put
+/// there (see `groundLegacyProvider`). [ownKit] is the kit set the manager designed
 /// for his nation in the Studio, as his ticket lets it be worn (null: his
 /// side in its own kit): his side, senior or youth, runs out in the kit of
 /// it [CustomKitChoice] picks against the opponent, and so do his fans.
@@ -785,6 +795,7 @@ PitchStadium pitchStadiumForPreview(
   WeatherKind? weather,
   GroundWorks works = GroundWorks.none,
   List<String> sponsors = const [],
+  GroundLegacy legacy = GroundLegacy.none,
   KitSet? ownKit,
 }) {
   final f = preview.fixture;
@@ -820,14 +831,20 @@ PitchStadium pitchStadiumForPreview(
     weather: shown.weather,
     works: works,
     sponsors: sponsors,
+    legacy: legacy,
     choreo:
-        Choreo.stages(
-          round: f.round,
-          homeCode: home.code,
-          awayCode: away.code,
-          homeRank: home.ranking,
-          neutral: preview.neutralGround,
-        )
+        // The coach's own choreography is staged at every home match.
+        (legacy.has(LegacyStep.choreo) &&
+                !preview.neutralGround &&
+                TeamId.nationOf(f.homeNationId) ==
+                    preview.ground.groundNationId) ||
+            Choreo.stages(
+              round: f.round,
+              homeCode: home.code,
+              awayCode: away.code,
+              homeRank: home.ranking,
+              neutral: preview.neutralGround,
+            )
         ? home.code
         : null,
     groundColours: groundNation == null

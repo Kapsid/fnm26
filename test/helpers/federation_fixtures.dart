@@ -7,6 +7,7 @@ import 'package:fnm/domain/services/press/y_feed.dart';
 import 'package:fnm/domain/services/squad/training_camp.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/budget_setup_screen.dart';
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/shell/tablet_top_bar.dart';
 import 'package:fnm/features/squad/training_camp_providers.dart';
@@ -130,7 +131,14 @@ Override managerWithPoints(int earned) =>
         ManagerSkill.tactical: career.skillTactical,
         ManagerSkill.youthDevelopment: career.skillYouthDevelopment,
         ManagerSkill.negotiation: career.skillNegotiation,
+        ManagerSkill.scouting: career.skillScouting,
+        ManagerSkill.diplomacy: career.skillDiplomacy,
+        ManagerSkill.motivation: career.skillMotivation,
       };
+      final legacy = await legacyPointsOf(
+        ref.watch(competitionRepositoryProvider),
+        kSeededCareerId,
+      );
       return (
         career: career,
         skills: skills,
@@ -138,7 +146,9 @@ Override managerWithPoints(int earned) =>
         pointsAvailable: ManagerSkills.pointsAvailable(
           earned: earned,
           levels: skills,
+          legacyPoints: legacy.length,
         ),
+        legacy: legacy,
         // As the real provider derives it.
         staffWages: Staff.totalCost({
           StaffRole.assistant: career.staffAssistant,

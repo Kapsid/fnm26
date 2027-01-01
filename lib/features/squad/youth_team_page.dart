@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/domain/services/squad/youth_eligibility.dart';
@@ -47,9 +48,8 @@ class YouthTeamPage extends ConsumerWidget {
     final squad = squads?.where((s) => s.level == level).firstOrNull;
     final formation = ref.watch(currentFormationProvider(careerId)).valueOrNull;
     final coachTier = ref.watch(youthCoachTierProvider(careerId)).valueOrNull;
-    final scout =
-        ref.watch(careerByIdProvider(careerId)).valueOrNull?.staffScout ??
-        StaffTier.none;
+    final career = ref.watch(careerByIdProvider(careerId)).valueOrNull;
+    final scout = career?.staffScout ?? StaffTier.none;
     if (team == null || pools == null) {
       return const Center(child: CircularProgressIndicator());
     }
@@ -364,6 +364,7 @@ class YouthTeamPage extends ConsumerWidget {
           ],
           releasedNote: l.youthTeamReleasedToSenior,
           scout: scout,
+          eye: career?.skillScouting ?? ManagerSkills.starting,
         ),
       ],
     );

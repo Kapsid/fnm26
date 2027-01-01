@@ -9086,6 +9086,83 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her puan, federasyondan her dönem %2 daha fazla para demektir.';
 
   @override
+  String get managerSkillScouting => 'Oyuncu gözlemi';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Her puan, genç bir oyuncuyu değerlendirmedeki hatayı %4 azaltır. 15\'ten itibaren rakip raporları daha çok şey söyler.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomasi';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Her puan, turnuva ev sahipliği adaylıklarının şansını %1 artırır. Her 5 puanda yönetim biraz daha sabırlı olur.';
+
+  @override
+  String get managerSkillMotivation => 'Motivasyon';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Her puan, kötü bir serinin morale etkisini %2 azaltır.';
+
+  @override
+  String get legacyTitle => 'Teknik direktörün mirası';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Seviye $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Artan puanları bir stadyuma yatır. Yaptıkların 2D maçta orada görünür ve iş değiştirsen de kalır. Sonuçları etkilemez.';
+
+  @override
+  String get legacyChange => 'Değiştir';
+
+  @override
+  String get legacyAddPoint => 'Puan ekle';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Sırada: $step. Gereken puan: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Burada her şey tamam. Başka bir stadyum seç.';
+
+  @override
+  String get legacyPickGround => 'Stadyum seç';
+
+  @override
+  String get legacyStepBanner => 'Tribünde pankart';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Heykel $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Adını taşıyan tribün';
+
+  @override
+  String get legacyStepChoreo => 'Onuruna koreografi';
+
+  @override
+  String get legacyStepStadium => 'Adını taşıyan stadyum';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name Tribünü';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name Stadyumu';
+  }
+
+  @override
   String get managerStaff => 'TEKNİK EKİBİN';
 
   @override

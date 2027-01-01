@@ -9232,6 +9232,84 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cada punto es un 2% más de dinero de la federación, en cada ciclo.';
 
   @override
+  String get managerSkillScouting => 'Ojeo';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Cada punto reduce un 4% el error al valorar a un joven. Desde 15, los informes sobre rivales dicen más.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomacia';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Cada punto da un 1% más de opciones a tus candidaturas para organizar un torneo. Cada 5 puntos, la directiva es algo más paciente.';
+
+  @override
+  String get managerSkillMotivation => 'Motivación';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Cada punto reduce un 2% el efecto de una mala racha en la moral.';
+
+  @override
+  String get legacyTitle => 'Legado del entrenador';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Invierte los puntos sobrantes en un estadio. Lo que construyas se ve allí en el partido 2D y se queda aunque cambies de trabajo. No afecta a los resultados.';
+
+  @override
+  String get legacyChange => 'Cambiar';
+
+  @override
+  String get legacyAddPoint => 'Añadir un punto';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Siguiente: $step. Puntos que faltan: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Aquí ya está todo construido. Elige otro estadio.';
+
+  @override
+  String get legacyPickGround => 'Elige un estadio';
+
+  @override
+  String get legacyStepBanner => 'Pancarta en la grada';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Estatua $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Grada con tu nombre';
+
+  @override
+  String get legacyStepChoreo => 'Coreografía en tu honor';
+
+  @override
+  String get legacyStepStadium => 'Estadio con tu nombre';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Grada $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Estadio $name';
+  }
+
+  @override
   String get managerStaff => 'TU CUERPO TÉCNICO';
 
   @override

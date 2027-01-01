@@ -14423,6 +14423,118 @@
   "@managerSkillNegotiationBlurb": {
     "description": "Manager skill effect."
   },
+  "managerSkillScouting": "Scouting",
+  "@managerSkillScouting": {
+    "description": "Manager skill name."
+  },
+  "managerSkillScoutingBlurb": "Each point closes 4% of the gap between how you read a young player and what he can become. From 15, reports on opponents say more.",
+  "@managerSkillScoutingBlurb": {
+    "description": "Manager skill effect."
+  },
+  "managerSkillDiplomacy": "Diplomacy",
+  "@managerSkillDiplomacy": {
+    "description": "Manager skill name."
+  },
+  "managerSkillDiplomacyBlurb": "Each point makes your bids to host a tournament 1% more likely to win. Every 5 points make the board a little more patient.",
+  "@managerSkillDiplomacyBlurb": {
+    "description": "Manager skill effect."
+  },
+  "managerSkillMotivation": "Motivation",
+  "@managerSkillMotivation": {
+    "description": "Manager skill name."
+  },
+  "managerSkillMotivationBlurb": "Each point takes 2% off what a bad run does to morale.",
+  "@managerSkillMotivationBlurb": {
+    "description": "Manager skill effect."
+  },
+  "legacyTitle": "Coach's legacy",
+  "@legacyTitle": {
+    "description": "Manager screen: heading of the coach's legacy card, where spare skill points build things at a stadium."
+  },
+  "legacyLevel": "Level {level}",
+  "@legacyLevel": {
+    "description": "The level of the coach's legacy.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyIntro": "Put spare points into a stadium. What you build shows in the 2D match there and stays when you change jobs. It has no effect on results.",
+  "@legacyIntro": {
+    "description": "Under the legacy heading: what it is."
+  },
+  "legacyChange": "Change",
+  "@legacyChange": {
+    "description": "Button: choose another stadium for the legacy."
+  },
+  "legacyAddPoint": "Add a point",
+  "@legacyAddPoint": {
+    "description": "Button: put one skill point into the legacy."
+  },
+  "legacyNext": "Next: {step}. Points needed: {count}",
+  "@legacyNext": {
+    "description": "What the next level adds and how many points it still takes. step is one of the legacyStep texts.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyGroundFull": "Everything is built here. Choose another stadium.",
+  "@legacyGroundFull": {
+    "description": "Shown when every level at this stadium is reached."
+  },
+  "legacyPickGround": "Choose a stadium",
+  "@legacyPickGround": {
+    "description": "Title of the stadium list."
+  },
+  "legacyStepBanner": "Banner in the stands",
+  "@legacyStepBanner": {
+    "description": "Legacy level: a fans' banner with the manager's name."
+  },
+  "legacyStepStatue": "Statue {number}",
+  "@legacyStepStatue": {
+    "description": "Legacy level: a statue of the manager, the first to the fourth.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyStepStand": "Stand with your name",
+  "@legacyStepStand": {
+    "description": "Legacy level: a stand named after the manager."
+  },
+  "legacyStepChoreo": "Choreography in your honour",
+  "@legacyStepChoreo": {
+    "description": "Legacy level: a fans' choreography for the manager."
+  },
+  "legacyStepStadium": "Stadium with your name",
+  "@legacyStepStadium": {
+    "description": "Legacy level: the stadium named after the manager."
+  },
+  "legacyStandSign": "{name} Stand",
+  "@legacyStandSign": {
+    "description": "The sign on the stand in the 2D match, shown in capitals. The name is never inflected.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "legacyStadiumSign": "{name} Stadium",
+  "@legacyStadiumSign": {
+    "description": "The sign over the roof in the 2D match, shown in capitals. The name is never inflected.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "managerStaff": "YOUR STAFF",
   "@managerStaff": {
     "description": "Manager screen: staff section heading."

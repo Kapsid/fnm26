@@ -28,6 +28,7 @@ import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/host_bid_news.dart';
 import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/hosts.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
@@ -1284,6 +1285,7 @@ class MessageService {
             after,
             l.msgThroughNote,
             scout: career.staffScout,
+            eye: career.skillScouting,
             veterans: intlRetired,
           ),
         );
@@ -1313,7 +1315,11 @@ class MessageService {
           youthBonusByCycle: academyBonus,
           careerStartsByPlayer: careerDev,
         );
-        final intake = intakeRows(pyramid, scout: career.staffScout);
+        final intake = intakeRows(
+          pyramid,
+          scout: career.staffScout,
+          eye: career.skillScouting,
+        );
         // Which of the two causes brought a better crop through, as a KEY: the
         // note above the table is stored as meaning like the rest of the
         // message, so it is written in the language it is read in.
@@ -1857,6 +1863,7 @@ String? _newcomerReport(
   Map<int, Player> after,
   String note, {
   StaffTier scout = StaffTier.none,
+  int eye = ManagerSkills.starting,
   Set<int> veterans = const {},
 }) {
   final rows = <SquadDevRow>[
@@ -1874,6 +1881,7 @@ String? _newcomerReport(
             e.value.id,
             age: e.value.age,
             scout: scout,
+            eye: eye,
           ),
           wonderkid:
               e.value.age <= 21 &&

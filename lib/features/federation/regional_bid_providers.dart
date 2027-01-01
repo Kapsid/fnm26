@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_host_bids.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -48,6 +49,7 @@ class RegionalBidOffer {
     required this.decidedOn,
     this.partners = const [],
     this.soloAllowed = true,
+    this.persuasion = 1,
   });
 
   final int careerId;
@@ -71,6 +73,9 @@ class RegionalBidOffer {
   /// The nation's grounds reach the requirement alone.
   final bool soloAllowed;
 
+  /// What the manager's diplomacy multiplies the chance by.
+  final double persuasion;
+
   int get maxLevels {
     final affordable = freeFunds ~/ RegionalHostBids.levelPrice;
     return affordable < RegionalHostBids.maxLevels
@@ -79,7 +84,10 @@ class RegionalBidOffer {
   }
 
   HostBidQuote quote(int levels, {RegionalBidPartner? partner}) =>
-      RegionalHostBids.quote(size: partner?.size ?? size, levels: levels);
+      HostBidOdds.persuaded(
+        RegionalHostBids.quote(size: partner?.size ?? size, levels: levels),
+        persuasion,
+      );
 
   int bonus(int levels, {RegionalBidPartner? partner}) =>
       RegionalHostBids.bonusFor(levels, joint: partner != null);
@@ -286,6 +294,7 @@ Future<List<RegionalBidStatus>> regionalBidStatuses(
           decidedOn: RegionalHostBids.decidedOn(cup, year),
           partners: partners,
           soloAllowed: estateOk,
+          persuasion: ManagerSkills.bidPersuasion(career.skillDiplomacy),
         );
       }
     }

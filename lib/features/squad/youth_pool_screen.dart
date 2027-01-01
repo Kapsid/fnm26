@@ -13,6 +13,7 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/youth_team_repository.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
@@ -263,6 +264,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
             p,
             suggested: suggested.contains(p.id),
             scout: career?.staffScout ?? StaffTier.none,
+            eye: career?.skillScouting ?? ManagerSkills.starting,
             caps: caps[p.id] ?? 0,
           ),
         ),
@@ -432,6 +434,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
     Player p, {
     required bool suggested,
     required StaffTier scout,
+    required int eye,
     required int caps,
   }) {
     final growth = GrowthProfile.read(
@@ -439,6 +442,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
       age: p.age,
       caps: caps,
       scout: scout,
+      eye: eye,
     );
     final marked = _marked.contains(p.id);
     return Opacity(
@@ -500,6 +504,7 @@ class _YouthPoolScreenState extends ConsumerState<YouthPoolScreen> {
                               p.id,
                               age: p.age,
                               scout: scout,
+                              eye: eye,
                             ),
                             size: YouthPoolScreen.starSize,
                           ),

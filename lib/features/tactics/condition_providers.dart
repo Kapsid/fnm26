@@ -86,10 +86,15 @@ moraleProvider = FutureProvider.autoDispose.family<int, int>((
   final aggrieved = await ref.watch(grievanceMoraleProvider(careerId).future);
   // How hard any of that lands depends on the man saying it. A poor
   // man-manager gets less back from the same words and does more damage with
-  // them; results are untouched, because nobody talks a defeat into a win.
+  // them; a good run is untouched, and a bad one only as far as he knows how
+  // to lift a side after it (his motivation).
   final swing = ManagerSkills.moraleSwing(career.skillManManagement);
   final said = ((press.morale + captain + aggrieved) * swing).round();
-  return (Condition.morale(fixtures, career.nationId) + said).clamp(0, 100);
+  final results = ManagerSkills.liftedMorale(
+    Condition.morale(fixtures, career.nationId),
+    career.skillMotivation,
+  );
+  return (results + said).clamp(0, 100);
 });
 
 /// Every squad player's live condition (form + fatigue + the morale shift),

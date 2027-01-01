@@ -8871,6 +8871,82 @@ class AppLocalizationsJa extends AppLocalizations {
       '1ポイントごとに、毎サイクル協会から引き出せる資金が2%増えます。';
 
   @override
+  String get managerSkillScouting => 'スカウティング';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      '1ポイントごとに、若手の見立ての誤差が4%縮まります。15以上で、対戦相手のレポートが詳しくなります。';
+
+  @override
+  String get managerSkillDiplomacy => '外交';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      '1ポイントごとに、大会開催地への立候補が選ばれる確率が1%上がります。5ポイントごとに、理事会が少し寛容になります。';
+
+  @override
+  String get managerSkillMotivation => 'モチベーション';
+
+  @override
+  String get managerSkillMotivationBlurb => '1ポイントごとに、不調が士気に与える影響が2%和らぎます。';
+
+  @override
+  String get legacyTitle => '監督のレガシー';
+
+  @override
+  String legacyLevel(int level) {
+    return 'レベル$level';
+  }
+
+  @override
+  String get legacyIntro =>
+      '余ったポイントをスタジアムに使えます。建てたものはそこでの2D試合に表示され、職を変えても残ります。結果には影響しません。';
+
+  @override
+  String get legacyChange => '変更';
+
+  @override
+  String get legacyAddPoint => 'ポイントを使う';
+
+  @override
+  String legacyNext(String step, int count) {
+    return '次：$step　必要ポイント：$count';
+  }
+
+  @override
+  String get legacyGroundFull => 'ここはすべて完成しています。別のスタジアムを選んでください。';
+
+  @override
+  String get legacyPickGround => 'スタジアムを選ぶ';
+
+  @override
+  String get legacyStepBanner => 'スタンドの横断幕';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '銅像$number';
+  }
+
+  @override
+  String get legacyStepStand => 'あなたの名を冠したスタンド';
+
+  @override
+  String get legacyStepChoreo => 'あなたを称えるコレオグラフィー';
+
+  @override
+  String get legacyStepStadium => 'あなたの名を冠したスタジアム';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$nameスタンド';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$nameスタジアム';
+  }
+
+  @override
   String get managerStaff => 'スタッフ';
 
   @override

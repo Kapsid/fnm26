@@ -23,6 +23,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/club/club_form.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/international_retirement.dart';
@@ -91,6 +92,9 @@ typedef _PlayerView = ({
   /// Who is reading young players' ceilings for this save, so the potential
   /// shown here is the same read the youth screens give.
   StaffTier scout,
+
+  /// And the manager's own scouting skill, which sharpens that read.
+  int eye,
 
   /// His international retirement in this save (and comeback), if any.
   IntlRetirement? intlRetirement,
@@ -190,6 +194,7 @@ _playerDetailProvider = FutureProvider.autoDispose
         saveSeed: career?.rngSeed ?? 0,
         asOf: career?.inGameDate ?? CareerService.cycleStart,
         scout: career?.staffScout ?? StaffTier.none,
+        eye: career?.skillScouting ?? ManagerSkills.starting,
         player: player,
         nation: nation,
         careerNationId: career?.nationId,
@@ -578,6 +583,7 @@ _playerSections(
                     p,
                     caps: view.stats?.caps ?? 0,
                     scout: view.scout,
+                    eye: view.eye,
                   ),
                 ),
               ),
@@ -1279,6 +1285,7 @@ Widget _growthFact(AppLocalizations l, _PlayerView view, Player p) {
     age: p.age,
     caps: view.stats?.caps ?? 0,
     scout: view.scout,
+    eye: view.eye,
   );
   return Padding(
     padding: const EdgeInsets.symmetric(vertical: 3),
@@ -1318,12 +1325,14 @@ String _potentialStars(
   Player p, {
   required int caps,
   required StaffTier scout,
+  required int eye,
 }) {
   final filled = Prospects.read(
     p.id,
     age: p.age,
     caps: caps,
     scout: scout,
+    eye: eye,
   ).stars;
   return '★' * filled + '☆' * (5 - filled);
 }

@@ -14176,6 +14176,132 @@ abstract class AppLocalizations {
   /// **'Each point is 2% more money out of the federation, every cycle.'**
   String get managerSkillNegotiationBlurb;
 
+  /// Manager skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scouting'**
+  String get managerSkillScouting;
+
+  /// Manager skill effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point closes 4% of the gap between how you read a young player and what he can become. From 15, reports on opponents say more.'**
+  String get managerSkillScoutingBlurb;
+
+  /// Manager skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Diplomacy'**
+  String get managerSkillDiplomacy;
+
+  /// Manager skill effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point makes your bids to host a tournament 1% more likely to win. Every 5 points make the board a little more patient.'**
+  String get managerSkillDiplomacyBlurb;
+
+  /// Manager skill name.
+  ///
+  /// In en, this message translates to:
+  /// **'Motivation'**
+  String get managerSkillMotivation;
+
+  /// Manager skill effect.
+  ///
+  /// In en, this message translates to:
+  /// **'Each point takes 2% off what a bad run does to morale.'**
+  String get managerSkillMotivationBlurb;
+
+  /// Manager screen: heading of the coach's legacy card, where spare skill points build things at a stadium.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach\'s legacy'**
+  String get legacyTitle;
+
+  /// The level of the coach's legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {level}'**
+  String legacyLevel(int level);
+
+  /// Under the legacy heading: what it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Put spare points into a stadium. What you build shows in the 2D match there and stays when you change jobs. It has no effect on results.'**
+  String get legacyIntro;
+
+  /// Button: choose another stadium for the legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get legacyChange;
+
+  /// Button: put one skill point into the legacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a point'**
+  String get legacyAddPoint;
+
+  /// What the next level adds and how many points it still takes. step is one of the legacyStep texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {step}. Points needed: {count}'**
+  String legacyNext(String step, int count);
+
+  /// Shown when every level at this stadium is reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is built here. Choose another stadium.'**
+  String get legacyGroundFull;
+
+  /// Title of the stadium list.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stadium'**
+  String get legacyPickGround;
+
+  /// Legacy level: a fans' banner with the manager's name.
+  ///
+  /// In en, this message translates to:
+  /// **'Banner in the stands'**
+  String get legacyStepBanner;
+
+  /// Legacy level: a statue of the manager, the first to the fourth.
+  ///
+  /// In en, this message translates to:
+  /// **'Statue {number}'**
+  String legacyStepStatue(int number);
+
+  /// Legacy level: a stand named after the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand with your name'**
+  String get legacyStepStand;
+
+  /// Legacy level: a fans' choreography for the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Choreography in your honour'**
+  String get legacyStepChoreo;
+
+  /// Legacy level: the stadium named after the manager.
+  ///
+  /// In en, this message translates to:
+  /// **'Stadium with your name'**
+  String get legacyStepStadium;
+
+  /// The sign on the stand in the 2D match, shown in capitals. The name is never inflected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} Stand'**
+  String legacyStandSign(String name);
+
+  /// The sign over the roof in the 2D match, shown in capitals. The name is never inflected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} Stadium'**
+  String legacyStadiumSign(String name);
+
   /// Manager screen: staff section heading.
   ///
   /// In en, this message translates to:

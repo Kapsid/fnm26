@@ -8993,6 +8993,83 @@ class AppLocalizationsTh extends AppLocalizations {
       'แต่ละแต้มได้เงินจากสมาคมเพิ่มขึ้น 2% ทุกรอบ';
 
   @override
+  String get managerSkillScouting => 'การค้นหานักเตะ';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'แต่ละแต้มลดความคลาดเคลื่อนในการประเมินนักเตะดาวรุ่งลง 4% ตั้งแต่ 15 รายงานคู่แข่งจะบอกมากขึ้น';
+
+  @override
+  String get managerSkillDiplomacy => 'การทูต';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'แต่ละแต้มเพิ่มโอกาสในการเสนอตัวเป็นเจ้าภาพทัวร์นาเมนต์ 1% ทุก 5 แต้มบอร์ดจะอดทนขึ้นเล็กน้อย';
+
+  @override
+  String get managerSkillMotivation => 'การสร้างแรงจูงใจ';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'แต่ละแต้มลดผลของช่วงฟอร์มแย่ต่อขวัญกำลังใจลง 2%';
+
+  @override
+  String get legacyTitle => 'ตำนานของโค้ช';
+
+  @override
+  String legacyLevel(int level) {
+    return 'เลเวล $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'ใส่แต้มที่เหลือให้สนามกีฬา สิ่งที่คุณสร้างจะเห็นที่นั่นในแมตช์ 2D และคงอยู่แม้คุณเปลี่ยนงาน ไม่มีผลต่อผลการแข่งขัน';
+
+  @override
+  String get legacyChange => 'เปลี่ยน';
+
+  @override
+  String get legacyAddPoint => 'เพิ่มแต้ม';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'ถัดไป: $step แต้มที่ยังขาด: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'ที่นี่สร้างครบแล้ว เลือกสนามอื่น';
+
+  @override
+  String get legacyPickGround => 'เลือกสนาม';
+
+  @override
+  String get legacyStepBanner => 'แบนเนอร์บนอัฒจันทร์';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'รูปปั้น $number';
+  }
+
+  @override
+  String get legacyStepStand => 'อัฒจันทร์ชื่อของคุณ';
+
+  @override
+  String get legacyStepChoreo => 'การแปรอักษรเพื่อเป็นเกียรติแก่คุณ';
+
+  @override
+  String get legacyStepStadium => 'สนามชื่อของคุณ';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'อัฒจันทร์ $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'สนาม $name';
+  }
+
+  @override
   String get managerStaff => 'สตาฟฟ์ของคุณ';
 
   @override

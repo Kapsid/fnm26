@@ -71,7 +71,7 @@ abstract final class SharedCareer {
     'potyBallot:', 'regionalKickoff:', 'warmUpOffer:', 'stadiumIncome:',
     'difficulty2.youthHand:', 'growth2.top30:', 'growth3.core:',
     'historic:', 'hostBidDeclined:', 'regionalBidDeclined:', 'youthFocus:',
-    'bidNewsDue:', 'bidNewsShown:',
+    'bidNewsDue:', 'bidNewsShown:', 'legacyPoint:',
   ];
 
   static bool isOwnMark(String kind) =>

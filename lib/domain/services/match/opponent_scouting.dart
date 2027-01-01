@@ -7,6 +7,7 @@ import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/player_attributes.dart';
 import 'package:fnm/domain/entities/tactics.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/match/ai_tactics.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
@@ -194,12 +195,24 @@ abstract final class OpponentScouting {
     aerialDefence: 0.55,
   );
 
-  static ScoutDepth depthFor(StaffTier scout) => switch (scout) {
-    StaffTier.none => ScoutDepth.glimpse,
-    StaffTier.basic => ScoutDepth.outline,
-    StaffTier.good => ScoutDepth.detailed,
-    StaffTier.elite => ScoutDepth.full,
-  };
+  /// How much the report says: by the [scout]'s tier, and one tier more once
+  /// the manager's own [eye] (his scouting skill) is good enough. Words
+  /// only: what a dossier is worth in the match stays the scout's
+  /// (`Staff.dossierBonus`).
+  static ScoutDepth depthFor(
+    StaffTier scout, {
+    int eye = ManagerSkills.starting,
+  }) {
+    final own = switch (scout) {
+      StaffTier.none => ScoutDepth.glimpse,
+      StaffTier.basic => ScoutDepth.outline,
+      StaffTier.good => ScoutDepth.detailed,
+      StaffTier.elite => ScoutDepth.full,
+    };
+    return eye < ManagerSkills.deeperReportFrom || own == ScoutDepth.full
+        ? own
+        : ScoutDepth.values[own.index + 1];
+  }
 
   /// The shape used most in [recent] (newest first), a tie going to the one
   /// used most recently; [fallback] when there is no history.
@@ -452,8 +465,9 @@ abstract final class OpponentScouting {
     bool Function(List<Player> xi)? hasSetPieceSpecialist,
     List<Player> bench = const [],
     List<PlayerTrait> Function(Player)? traitsOf,
+    int eye = ManagerSkills.starting,
   }) {
-    final depth = depthFor(scout);
+    final depth = depthFor(scout, eye: eye);
     final setups = recentSetups.isNotEmpty ? recentSetups : fallbackSetups;
     final typical = meanInstructions(setups);
     if (depth == ScoutDepth.glimpse) {

@@ -12,6 +12,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/match/match_moments.dart';
 import 'package:fnm/domain/services/match/pitch/match_officials.dart';
 import 'package:fnm/domain/services/match/pitch/moment_staging.dart';
@@ -653,7 +654,11 @@ class PitchMatchViewState extends ConsumerState<PitchMatchView>
       return;
     }
     final oldChoreo = _live.choreoFlag;
-    _live.choreoFlag = choreoFlag;
+    _live
+      ..choreoFlag = choreoFlag
+      ..choreoName = want.stadium.legacy.has(LegacyStep.choreo)
+          ? want.stadium.legacy.banner
+          : null;
     oldChoreo?.dispose();
     final show = await baker.show(
       want.stadium,
