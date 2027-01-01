@@ -18,6 +18,7 @@ import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/online/room_cup.dart';
 import 'package:fnm/features/match/live_duel.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/room_game.dart';
 import 'package:http/http.dart' as http;
@@ -54,6 +55,8 @@ class _Line extends http.BaseClient {
 }
 
 void main() {
+  // No files here for a room that is left.
+  forgetRoomDatabase = (_) async {};
   final line = _Line();
   final skip = _url == null ? 'no FNM_ONLINE_URL' : false;
   final world = loadClassicWorld();

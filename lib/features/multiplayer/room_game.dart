@@ -261,8 +261,8 @@ class RoomService {
     await prefs.remove(_pendingKey(room));
     await prefs.remove(_matchKey(room));
     await prefs.remove(_packKey(room));
-    await forgetRoomDatabase(room);
     _ref.invalidate(roomsProvider);
+    await forgetRoomDatabase(room);
   }
 
   Future<void> _act(String room, String action, JsonMap body) async {

@@ -31,6 +31,35 @@ The trial address must never be in a build for the stores.
 Migrations go first: `npx wrangler d1 migrations apply <database> --remote`
 (with `--env test` for the trial one).
 
+## The shared career
+
+The main mode of a room: 2 to 5 managers in one world, one after another.
+
+- The career is a save like any other, in a database file of its own on each
+  phone (`rooms/<room>.sqlite`), never among the player's own saves. Entering
+  a room rebuilds the game over that file (`CareerRoomDoor`, `FnmRoot`).
+- A handed over turn goes up as compressed pieces (`SharedSave`); only the
+  pieces that changed are sent. The server keeps them in the room and knows
+  nothing of football.
+- `SharedWorld` decides whose turn it is and when a cycle may close,
+  `SharedSeats` keeps what belongs to each manager apart, `CareerLink` talks
+  to the server.
+- All phones in a room need the same `kCareerEngine`
+  (`lib/data/online/online_api.dart`). **Raise it when the database schema or
+  the turn rules change**: an older game then cannot enter and says that it
+  needs an update. `kOnlineEngine` is for the live Classic Cup match.
+- When a turn runs out, or a manager has left, the assistant plays it on the
+  phone of whoever opens the room next. The server cannot play by itself.
+
+Checks: `test/story/shared_career_test.dart` (a whole cycle with three
+managers), `test/unit/online/career_link_test.dart` and
+`test/widget/monthly/career_room_test.dart` (stand-in server), and against a
+running server:
+
+```
+FNM_ONLINE_URL=http://127.0.0.1:8788 flutter test test/story/career_room_online_test.dart
+```
+
 ## Purchases
 
 `server/src/purchases.ts` checks the store's own signature, so no key and no
