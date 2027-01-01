@@ -180,7 +180,8 @@ class _Ribbon extends ConsumerWidget {
       height: height,
       child: LayoutBuilder(
         builder: (context, box) {
-          final roomy = box.maxWidth >= 1280;
+          // The search gives up its words before Continue gives up its width.
+          final roomy = box.maxWidth >= 1366;
           return Row(
             children: [
               RibbonWordmark(
@@ -221,8 +222,9 @@ class _Ribbon extends ConsumerWidget {
                     context.push('${Routes.settings}?careerId=$careerId'),
               ),
               const SizedBox(width: 10),
+              // The full height of the bar, out to the window's corner.
               SizedBox(
-                width: roomy ? 280 : 220,
+                width: box.maxWidth >= 1280 ? 340 : 264,
                 child: HubEventButton(
                   careerId: careerId,
                   compact: true,
@@ -230,7 +232,6 @@ class _Ribbon extends ConsumerWidget {
                   onSteel: true,
                 ),
               ),
-              const SizedBox(width: 10),
             ],
           );
         },

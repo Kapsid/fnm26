@@ -14,6 +14,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/features/awards/award_providers.dart';
@@ -23,6 +24,8 @@ import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
 import 'package:fnm/features/hub/assistant_match.dart';
+import 'package:fnm/features/hub/continue_button.dart';
+import 'package:fnm/features/hub/continue_motion.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/round_popup.dart';
@@ -111,36 +114,49 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
     // such as a sponsor round over a world that cannot be read): the
     // button says so and tries again, rather than acting on a stale event.
     final failed = next.hasError && !next.isLoading;
-    final button = PrimaryButton(
-      key: (widget.tourTarget ?? !widget.compact) ? TourKeys.hubAction : null,
-      label: failed ? l.commonRetry : event?.label ?? l.hubContinue,
-      icon: failed
-          ? Icons.refresh_rounded
-          : event?.icon ?? Icons.play_arrow_rounded,
-      isLoading: busy,
-      onSilver: widget.onSteel,
-      // The tablet top bar gives the button room to read as metal: 44 tall
-      // with breathing space above and below.
-      height: widget.onSteel
-          ? 38
-          : widget.compact
-          ? 44
-          : AppSpacing.minHitArea + 8,
-      onPressed: failed
-          ? () => ref
-              ..invalidate(sponsorRoundProvider(careerId))
-              ..invalidate(nextEventProvider(careerId))
-          : event == null
-          ? null
-          : () => _dispatch(context, ref, event),
-    );
+    final onPressed = failed
+        ? () => ref
+            ..invalidate(sponsorRoundProvider(careerId))
+            ..invalidate(nextEventProvider(careerId))
+        : event == null
+        ? null
+        : () => _dispatch(context, ref, event);
+    final key = (widget.tourTarget ?? !widget.compact)
+        ? TourKeys.hubAction
+        : null;
+    final label = failed ? l.commonRetry : event?.label ?? l.hubContinue;
+    final button = widget.onSteel
+        ? ContinueButton(
+            key: key,
+            label: label,
+            subtitle: failed
+                ? l.commonSomethingWentWrong
+                : event?.subtitle ?? _fixtureLine(context, event),
+            motion: failed || event == null ? null : ContinueMotion.of(event),
+            icon: failed ? Icons.refresh_rounded : Icons.play_arrow_rounded,
+            years: _cycleYears(),
+            isLoading: busy,
+            onPressed: onPressed,
+          )
+        : PrimaryButton(
+            key: key,
+            label: label,
+            icon: failed
+                ? Icons.refresh_rounded
+                : event?.icon ?? Icons.play_arrow_rounded,
+            isLoading: busy,
+            // The tablet top bar gives the button room to read as metal: 44
+            // tall with breathing space above and below.
+            height: widget.compact ? 44 : AppSpacing.minHitArea + 8,
+            onPressed: onPressed,
+          );
     // Desktop: Enter is Continue on the hub. Only the button that carries
     // the tour's key listens (one per screen), and only while the hub is
     // the screen showing.
     final enter = (widget.tourTarget ?? !widget.compact) && isDesktop;
     final pressable = enter
         ? DesktopEnterAction(
-            onEnter: busy ? null : button.onPressed,
+            onEnter: busy ? null : onPressed,
             active: () =>
                 GoRouter.of(
                   context,
@@ -226,6 +242,38 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
           ),
         ],
       ],
+    );
+  }
+
+  /// The competition and the day, under his own senior match on the desktop
+  /// bar; null for anything else (a youth match has its card on the hub).
+  String? _fixtureLine(BuildContext context, HubEvent? event) {
+    if (event?.kind != HubEventKind.match || event?.youthLevel != null) {
+      return null;
+    }
+    final hub = ref.watch(hubDataProvider(careerId)).valueOrNull;
+    final next = hub?.next;
+    if (hub == null || next == null) return null;
+    final stage = MatchStage.labelCompact(
+      AppLocalizations.of(context),
+      next,
+      conf: hub.nations[hub.career.nationId]?.confederation,
+    );
+    return '$stage, ${AppDate.dayMonth(context, next.date)}';
+  }
+
+  /// This cycle's finals year and the next one's, in two digits.
+  (String, String)? _cycleYears() {
+    final cycle = ref
+        .watch(hubDataProvider(careerId))
+        .valueOrNull
+        ?.career
+        .cyclePointer;
+    if (cycle == null) return null;
+    String digits(int year) => '${year % 100}'.padLeft(2, '0');
+    return (
+      digits(SeasonService.finalsYear(cycle)),
+      digits(SeasonService.finalsYear(cycle + 1)),
     );
   }
 
