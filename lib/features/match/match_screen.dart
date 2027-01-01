@@ -56,6 +56,7 @@ import 'package:fnm/domain/services/match/stadium/kick_off.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
+import 'package:fnm/domain/services/tactics/substitution_rules.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart'
     show ActiveWorld;
 import 'package:fnm/features/achievements/achievement_popup.dart';
@@ -116,6 +117,9 @@ import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+export 'package:fnm/domain/services/tactics/substitution_rules.dart'
+    show kMaxSubs, kMaxSubsExtraTime;
+
 part 'match_broadcast_board.dart';
 part 'match_duel.dart';
 part 'match_recall.dart';
@@ -129,22 +133,17 @@ part 'match_summary_tab.dart';
 part 'match_tablet_layout.dart';
 part 'match_tv_header.dart';
 
-/// The maximum substitutions a manager may make in a match.
-const int kMaxSubs = 5;
-
-/// The substitutions allowed once a level knockout reaches extra time: one
-/// more than [kMaxSubs], as the laws allow, for the extra thirty minutes.
-const int kMaxSubsExtraTime = 6;
-
 /// The substitutions the manager may make: the whole bench in a [friendly],
-/// else [kMaxSubs], or [kMaxSubsExtraTime] once [extraTime] is being played.
+/// else the match's [limit], for the ninety or, once [extraTime] is being
+/// played, for all of it.
 int maxSubsAllowed({
   required bool friendly,
   required int benchSize,
   required bool extraTime,
+  SubLimit limit = kSubLimit,
 }) {
   if (friendly) return benchSize;
-  return extraTime ? kMaxSubsExtraTime : kMaxSubs;
+  return extraTime ? limit.extraTime : limit.ninety;
 }
 
 /// The localised button label for a team-talk [tone]. The engine owns the tone's
@@ -2520,14 +2519,16 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   /// The substitutions allowed right now. A friendly has no cap but the bench
-  /// (nobody comes back on, so the bench is the natural limit); otherwise one
-  /// more once a level knockout is through the ninety. Its regulation is
+  /// (nobody comes back on, so the bench is the natural limit); otherwise the
+  /// match's own limit (an old Classic Cup's is lower), which today's laws
+  /// raise by one once a level knockout is through the ninety. Its regulation is
   /// settled by then (a change made at 90 or in stoppage lands at 91), so the
   /// sixth can only touch extra time.
   int _maxSubsFor(MatchPreview preview) => maxSubsAllowed(
     friendly: preview.fixture.round == Rounds.friendly,
     benchSize: preview.bench.length,
     extraTime: _fullTimeMinute > 90 && _minute >= 90,
+    limit: preview.subLimit,
   );
 
   /// The nation the manager is NOT controlling in this fixture — the side whose
@@ -2561,6 +2562,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
           aiBench: preview.opponentBench,
           saveSeed: preview.saveSeed,
           fixtureId: preview.fixture.id,
+          limit: preview.subLimit,
         );
 
   MatchResult _simulate(MatchPreview preview, List<Substitution> subs) =>

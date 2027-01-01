@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/services/match/ai_substitutions.dart';
 import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/tactics/substitution_rules.dart';
 import 'package:fnm/features/match/match_providers.dart';
 
 import '../../helpers/fixtures.dart';
@@ -108,5 +109,57 @@ void main() {
     ]);
     expect(sub, isNotNull);
     expect(sub!.offId, isNot(weakId));
+  });
+
+  test('no extra-time change once the limit is spent, one more in 2018', () {
+    final on = [
+      for (var i = 0; i < 3; i++)
+        player(
+          id: 270 + i,
+          nationId: 2,
+          position: base.xi[strikerSlot].position,
+          attributes: flatAttributes(75),
+        ),
+    ];
+    final planned = [
+      for (var i = 0; i < 3; i++)
+        Substitution(
+          teamNationId: 2,
+          minute: 60 + i,
+          offId: aiTeam.xi[i + 1].id,
+          on: on[i],
+        ),
+    ];
+    final made = [
+      for (final s in planned)
+        MatchEvent(
+          minute: s.minute,
+          type: MatchEventType.substitution,
+          teamNationId: 2,
+          playerId: s.on.id,
+          playerName: '',
+        ),
+    ];
+    int plays(SubLimit limit, int changes) {
+      var n = 0;
+      playWithAiExtraTimeSub(
+        play: (subs) {
+          n++;
+          return levelAfterEt(made.take(changes).toList());
+        },
+        aiSubs: planned.take(changes).toList(),
+        aiTeam: aiTeam,
+        aiBench: [...bench, ...on],
+        saveSeed: 42,
+        fixtureId: 7,
+        limit: limit,
+      );
+      return n;
+    }
+
+    expect(plays((ninety: 3, extraTime: 3), 3), 1);
+    expect(plays((ninety: 3, extraTime: 3), 2), 2);
+    expect(plays((ninety: 3, extraTime: 4), 3), 2);
+    expect(plays(kSubLimit, 3), 2);
   });
 }

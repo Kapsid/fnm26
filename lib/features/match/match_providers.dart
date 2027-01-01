@@ -45,6 +45,7 @@ import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
 import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
+import 'package:fnm/domain/services/tactics/substitution_rules.dart';
 import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
@@ -135,6 +136,7 @@ MatchResult playWithAiExtraTimeSub({
   required List<Player> aiBench,
   required int saveSeed,
   required int fixtureId,
+  SubLimit limit = kSubLimit,
 }) {
   final first = play(aiSubs);
   if (first.extraTime == null) return first;
@@ -159,6 +161,9 @@ MatchResult playWithAiExtraTimeSub({
     onPitch[s.on.id] = s.on;
     cameOn.add(s.on.id);
   }
+  // An era with no extra change for extra time: only what is left of the
+  // ninety's.
+  if (cameOn.length >= limit.extraTime) return first;
   for (final e in first.events) {
     final out =
         e.type == MatchEventType.redCard || e.type == MatchEventType.injury;
@@ -250,6 +255,7 @@ class MatchPreview {
     this.composureCap = 1.08,
     this.goldenGoal = false,
     this.silverGoal = false,
+    this.subLimit = kSubLimit,
     this.balance = MatchBalance.classic,
     this.crowdAtmosphere,
     this.pitch = 100,
@@ -287,6 +293,10 @@ class MatchPreview {
   /// of Europe's 2004): every (re-)sim is cut there (see `SilverGoal.apply`)
   /// and the clock stops. False everywhere a career plays.
   final bool silverGoal;
+
+  /// The changes each side may make: today's everywhere a career plays, the
+  /// edition's own in a Classic Cup (see `ClassicEdition.subLimit`).
+  final SubLimit subLimit;
 
   /// How much of a team talk's lift each side gets (the manager's side 0.7 in
   /// a `difficulty2` cycle, see `BigGameDifficulty.talkScale`; empty, every
