@@ -24364,15 +24364,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get studioCardsLookBlack => 'Hitam';
 
   @override
-  String get studioCardsFace => 'Wajah';
-
-  @override
-  String get studioCardsGenerateFace => 'Jana wajah';
-
-  @override
-  String get studioCardsResetFace => 'Set semula';
-
-  @override
   String get studioCardsSignature => 'Tandatangan';
 
   @override
@@ -24444,9 +24435,6 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grid';
-
-  @override
-  String get studioCardsMoreFaces => 'Lagi';
 
   @override
   String get studioSupportBlurb =>

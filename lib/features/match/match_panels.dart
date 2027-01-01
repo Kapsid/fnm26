@@ -1058,7 +1058,7 @@ class MatchLineups extends StatelessWidget {
             child: Row(
               children: [
                 ?_number(p.id),
-                PlayerPosTile(p, width: PlayerPosTile.lineupWidth),
+                SizedBox(width: 36, child: TacticalChip(p.position.label)),
                 const SizedBox(width: AppSpacing.sm),
                 // The name and his markers share what the fixed columns
                 // leave, the name first. In a narrow column the markers go
@@ -1127,7 +1127,7 @@ class MatchLineups extends StatelessWidget {
               child: Row(
                 children: [
                   ?_number(p.id),
-                  PlayerPosTile(p, width: PlayerPosTile.lineupWidth),
+                  SizedBox(width: 36, child: TacticalChip(p.position.label)),
                   const SizedBox(width: AppSpacing.sm),
                   Expanded(
                     child: Text(

@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/legend_card.dart';
 import 'package:fnm/features/studio/legend_face.dart';
+import 'package:fnm/shared/looks/player_face.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 
@@ -217,159 +218,7 @@ void main() {
   });
 
   group('faces', () {
-    test('one seed, one face; seeds differ; a card wears its own', () {
-      expect(FaceSpec.of(1234), FaceSpec.of(1234));
-      final a = FaceSpec.of(1234);
-      final b = FaceSpec.of(1234);
-      expect(
-        [a.shape, a.skin, a.hair, a.hairStyle, a.beard, a.ey, a.my],
-        [b.shape, b.skin, b.hair, b.hairStyle, b.beard, b.ey, b.my],
-      );
-      final styles = <int>{};
-      final beards = <int>{};
-      for (var s = 1; s < 400; s++) {
-        final f = FaceSpec.of(s);
-        styles.add(f.hairStyle);
-        beards.add(f.beard);
-        expect(f.hw, inInclusiveRange(49, 65));
-      }
-      expect(styles, hasLength(kFaceHairStyles), reason: 'every style drawn');
-      expect(beards, hasLength(kFaceBeards));
-      expect(faceSeedFor(9, 0), defaultFaceSeed(9));
-      expect(faceSeedFor(9, 77), 77);
-    });
-
-    test('mulberry32 as the mock draws it', () {
-      // The mock's R(1)(): the first number of seed 1.
-      final r = FaceRandom(1);
-      expect(r.next(), closeTo(0.6270739405881613, 1e-12));
-      expect(r.next(), closeTo(0.002735721180215478, 1e-12));
-    });
-
-    test('a seed draws the same face as in the design mock', () {
-      // From the mock's face() run on these seeds: shape, skin, old, hair,
-      // style, beard, headband, eyes, nose, mouth, eye black, scar,
-      // collar, stripes, head width, ears.
-      const mock = {
-        1: [
-          2,
-          8,
-          true,
-          10,
-          9,
-          7,
-          false,
-          1,
-          1,
-          3,
-          false,
-          false,
-          0,
-          false,
-          60.457207,
-          1.192925,
-        ],
-        42: [
-          2,
-          6,
-          false,
-          7,
-          3,
-          3,
-          false,
-          2,
-          0,
-          3,
-          false,
-          false,
-          0,
-          false,
-          60.769747,
-          1.103216,
-        ],
-        9999: [
-          3,
-          0,
-          false,
-          6,
-          5,
-          0,
-          false,
-          0,
-          2,
-          0,
-          false,
-          false,
-          2,
-          false,
-          54.84479,
-          1.044202,
-        ],
-        123456: [
-          2,
-          7,
-          false,
-          3,
-          14,
-          0,
-          false,
-          1,
-          1,
-          3,
-          false,
-          false,
-          1,
-          false,
-          58.302738,
-          1.055391,
-        ],
-        7: [
-          0,
-          6,
-          true,
-          10,
-          12,
-          0,
-          false,
-          2,
-          1,
-          3,
-          false,
-          false,
-          1,
-          false,
-          53.002802,
-          0.854932,
-        ],
-      };
-      for (final MapEntry(key: seed, value: m) in mock.entries) {
-        final f = FaceSpec.of(seed);
-        expect(
-          [
-            f.shape,
-            f.skin,
-            f.old,
-            f.hair,
-            f.hairStyle,
-            f.beard,
-            f.headband,
-            f.eyeStyle,
-            f.noseStyle,
-            f.mouth,
-            f.eyeBlack,
-            f.scar,
-            f.collar,
-            f.stripes,
-          ],
-          m.sublist(0, 14),
-          reason: 'seed $seed',
-        );
-        expect(f.hw, closeTo(m[14] as double, 1e-5));
-        expect(f.ears, closeTo(m[15] as double, 1e-5));
-      }
-    });
-
-    testWidgets('the face paints for many seeds without a fault', (
+    testWidgets('the face paints for many players without a fault', (
       tester,
     ) async {
       await tester.pumpApp(
@@ -379,7 +228,10 @@ void main() {
               SizedBox(
                 width: 40,
                 height: 48,
-                child: LegendFace(spec: FaceSpec.of(s * 977), kit: kit),
+                child: LegendFace(
+                  face: PlayerFace.of(s * 977, age: 16 + s),
+                  kit: kit,
+                ),
               ),
           ],
         ),

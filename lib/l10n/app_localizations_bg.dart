@@ -24468,15 +24468,6 @@ class AppLocalizationsBg extends AppLocalizations {
   String get studioCardsLookBlack => 'Черно';
 
   @override
-  String get studioCardsFace => 'Лице';
-
-  @override
-  String get studioCardsGenerateFace => 'Ново лице';
-
-  @override
-  String get studioCardsResetFace => 'Нулиране';
-
-  @override
   String get studioCardsSignature => 'Подпис';
 
   @override
@@ -24548,9 +24539,6 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Мрежа';
-
-  @override
-  String get studioCardsMoreFaces => 'Още';
 
   @override
   String get studioSupportBlurb =>

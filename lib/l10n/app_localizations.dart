@@ -37275,24 +37275,6 @@ abstract class AppLocalizations {
   /// **'Black'**
   String get studioCardsLookBlack;
 
-  /// Legend card editor heading: the player's generated (made-up, drawn) face on the card.
-  ///
-  /// In en, this message translates to:
-  /// **'Face'**
-  String get studioCardsFace;
-
-  /// Legend card editor button: draw the player a new made-up face. Short; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Generate face'**
-  String get studioCardsGenerateFace;
-
-  /// Legend card editor button: back to the player's first generated face. One short word; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset'**
-  String get studioCardsResetFace;
-
   /// Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait.
   ///
   /// In en, this message translates to:
@@ -37436,12 +37418,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grid'**
   String get studioCardsViewGrid;
-
-  /// Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals.
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get studioCardsMoreFaces;
 
   /// Studio, top of the Support tab: the first thing seen. Supporting the game past Unlimited is optional; the Studio is symbolic and only adds visuals, it changes nothing in play.
   ///

@@ -24004,15 +24004,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get studioCardsLookBlack => 'ดำ';
 
   @override
-  String get studioCardsFace => 'ใบหน้า';
-
-  @override
-  String get studioCardsGenerateFace => 'สร้างใบหน้า';
-
-  @override
-  String get studioCardsResetFace => 'รีเซ็ต';
-
-  @override
   String get studioCardsSignature => 'ลายเซ็น';
 
   @override
@@ -24084,9 +24075,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'ตาราง';
-
-  @override
-  String get studioCardsMoreFaces => 'เพิ่มเติม';
 
   @override
   String get studioSupportBlurb =>

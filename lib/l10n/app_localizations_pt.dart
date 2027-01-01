@@ -24517,15 +24517,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get studioCardsLookBlack => 'Preto';
 
   @override
-  String get studioCardsFace => 'Rosto';
-
-  @override
-  String get studioCardsGenerateFace => 'Gerar rosto';
-
-  @override
-  String get studioCardsResetFace => 'Repor';
-
-  @override
   String get studioCardsSignature => 'Assinatura';
 
   @override
@@ -24597,9 +24588,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grelha';
-
-  @override
-  String get studioCardsMoreFaces => 'Mais';
 
   @override
   String get studioSupportBlurb =>

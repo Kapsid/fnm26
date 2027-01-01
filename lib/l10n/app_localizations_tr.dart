@@ -24300,15 +24300,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get studioCardsLookBlack => 'Siyah';
 
   @override
-  String get studioCardsFace => 'Yüz';
-
-  @override
-  String get studioCardsGenerateFace => 'Yüz oluştur';
-
-  @override
-  String get studioCardsResetFace => 'Sıfırla';
-
-  @override
   String get studioCardsSignature => 'İmza';
 
   @override
@@ -24380,9 +24371,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Izgara';
-
-  @override
-  String get studioCardsMoreFaces => 'Daha fazla';
 
   @override
   String get studioSupportBlurb =>

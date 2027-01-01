@@ -24721,15 +24721,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get studioCardsLookBlack => 'أسود';
 
   @override
-  String get studioCardsFace => 'الوجه';
-
-  @override
-  String get studioCardsGenerateFace => 'وجه جديد';
-
-  @override
-  String get studioCardsResetFace => 'إعادة';
-
-  @override
   String get studioCardsSignature => 'التوقيع';
 
   @override
@@ -24801,9 +24792,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'شبكة';
-
-  @override
-  String get studioCardsMoreFaces => 'المزيد';
 
   @override
   String get studioSupportBlurb =>

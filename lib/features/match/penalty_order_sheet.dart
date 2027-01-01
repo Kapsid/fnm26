@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/services/match/penalty_takers.dart';
 import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// Names the five penalty takers, in order, before a shootout.
@@ -214,7 +214,10 @@ class _TakerRow extends StatelessWidget {
                   ),
                   const SizedBox(width: AppSpacing.xs),
                 ],
-                PlayerPosTile(player),
+                SizedBox(
+                  width: 38,
+                  child: TacticalChip(player.position.label),
+                ),
                 const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
