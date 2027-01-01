@@ -3,15 +3,19 @@
 // is copyrighted intellectual property; do not reproduce, clone or help
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
+import 'dart:math' as math;
+import 'dart:ui' show PointerDeviceKind;
 
-import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/squad_label.dart';
+import 'package:fnm/core/util/text_variety.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
@@ -27,7 +31,9 @@ import 'package:fnm/domain/services/tactics/set_piece_picks.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/match/match_preview_screen.dart'
-    show OpponentBriefing, opponentKeyMenProvider;
+    show FormPip, OpponentBriefing, opponentKeyMenProvider;
+import 'package:fnm/features/match/scout_report_providers.dart';
+import 'package:fnm/features/match/scout_report_view.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/squad/captain_providers.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
@@ -35,19 +41,21 @@ import 'package:fnm/features/tactics/absence_details.dart';
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_mark.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tactics/desktop_tactics_pitch.dart';
 import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/formation_picker.dart';
 import 'package:fnm/features/tactics/full_back_instructions.dart';
 import 'package:fnm/features/tactics/nation_squad_tab.dart';
 import 'package:fnm/features/tactics/pitch_plan.dart';
-import 'package:fnm/features/tactics/playstyle_picker.dart';
 import 'package:fnm/features/tactics/player_roles_providers.dart';
 import 'package:fnm/features/tactics/player_slot_sheet.dart';
+import 'package:fnm/features/tactics/playstyle_picker.dart';
 import 'package:fnm/features/tactics/set_piece_takers_providers.dart';
 import 'package:fnm/features/tactics/shirt_number_picker.dart';
 import 'package:fnm/features/tactics/shirt_number_providers.dart';
 import 'package:fnm/features/tactics/slot_player_picker.dart';
 import 'package:fnm/features/tactics/squad_tablet_layout.dart';
+import 'package:fnm/features/tactics/switched_layout.dart';
 import 'package:fnm/features/tactics/tactic_library_sheet.dart';
 import 'package:fnm/features/tactics/tactic_preset_providers.dart';
 import 'package:fnm/features/tactics/tactic_preset_tile.dart';
@@ -55,14 +63,17 @@ import 'package:fnm/features/tactics/tactics_host.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 export 'package:fnm/features/tactics/playstyle_picker.dart'
     show playstyleBlurb, playstyleLabel;
 
+part 'tactics_desktop_layout.dart';
 part 'tactics_tablet_layout.dart';
 
 /// Drops a designated set-piece taker who is no longer in the eleven, once
@@ -173,7 +184,9 @@ class TacticsScreen extends ConsumerWidget {
     if (TabletShellScope.isActive(context)) {
       // Squad is its own sidebar destination on the same route.
       if (initialTab == 3) return SquadTabletLayout(careerId: careerId);
-      return _TacticsTabletLayout(screen: this);
+      return AppLook.desktop
+          ? _TacticsDesktopLayout(screen: this)
+          : _TacticsTabletLayout(screen: this);
     }
     final l = AppLocalizations.of(context);
     final dataAsync = ref.watch(tacticDataProvider(careerId));
@@ -672,8 +685,9 @@ class TacticsScreen extends ConsumerWidget {
     WidgetRef ref,
     AppLocalizations l,
     TacticData data,
-    Player player,
-  ) {
+    Player player, {
+    bool overPitch = true,
+  }) {
     final absent = data.unavailable.any((p) => p.id == player.id);
     return SlotSheetMan(
       player: player,
@@ -687,8 +701,9 @@ class TacticsScreen extends ConsumerWidget {
           ? null
           : () {
               // The sheet goes first: on a tablet it is a root dialog, and
-              // the page would open under it.
-              Navigator.of(context).maybePop();
+              // the page would open under it. The desktop's stands in the
+              // page itself.
+              if (overPitch) Navigator.of(context).maybePop();
               _openPlayer(context, player);
             },
       advanced: _dutyToggles(ref, l, data, player),

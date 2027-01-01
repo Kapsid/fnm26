@@ -7,6 +7,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/squad_label.dart';
 import 'package:fnm/domain/entities/player_role.dart';
@@ -76,7 +77,10 @@ String pitchRunLabel(AppLocalizations l, PitchRun run) =>
 
 /// The colour a role's natural run is drawn in, by the way it goes, in the
 /// set arrows' colours: forward green, deeper amber, the rest the accent.
+///
+/// On desktop every run is steel: which way it goes is the arrow's to say.
 Color roleRunColor(RoleRun r) {
+  if (AppLook.desktop) return AppColors.primary;
   if (r.twoWay) return AppColors.primary;
   final (_, y) = r.vector(0);
   if (y < -0.1) return AppColors.positive;
@@ -150,7 +154,7 @@ void paintPitchRun(
 
   if (run.isManual) {
     final dir = dirs.single;
-    _paintArrow(
+    paintRunArrow(
       canvas,
       centre + dir * (disc / 2 + 1),
       dir,
@@ -193,7 +197,7 @@ void paintPitchRun(
       roleTip * 1.1,
       math.min(base * run.role.reach, roomOf(i) - roleTip * 0.3),
     );
-    _paintArrow(
+    paintRunArrow(
       canvas,
       centre + d * (disc / 2 + 1),
       d,
@@ -207,7 +211,7 @@ void paintPitchRun(
 }
 
 /// One arrow from [start] along [dir], [length] long to the base of its head.
-void _paintArrow(
+void paintRunArrow(
   Canvas canvas,
   Offset start,
   Offset dir,
@@ -394,25 +398,31 @@ class PitchLegendButton extends StatelessWidget {
         size: 20,
         color: AppColors.onSurfaceVariant,
       ),
-      onPressed: () => showDialog<void>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          backgroundColor: AppColors.surfaceContainerHigh,
-          title: Text(
-            l.tacticsLegendTooltip,
-            style: AppTypography.titleMedium,
-          ),
-          content: const PitchRunLegend(),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(MaterialLocalizations.of(context).okButtonLabel),
-            ),
-          ],
-        ),
-      ),
+      onPressed: () => showPitchLegend(context),
     );
   }
+}
+
+/// The legend and what a click and a drag do.
+Future<void> showPitchLegend(BuildContext context) {
+  final l = AppLocalizations.of(context);
+  return showDialog<void>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      backgroundColor: AppColors.surfaceContainerHigh,
+      title: Text(
+        l.tacticsLegendTooltip,
+        style: AppTypography.titleMedium,
+      ),
+      content: const PitchRunLegend(),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(),
+          child: Text(MaterialLocalizations.of(context).okButtonLabel),
+        ),
+      ],
+    ),
+  );
 }
 
 /// The line under the pitch: what a tap and a hold do, and the legend
@@ -505,13 +515,15 @@ Color roleFitColor(RoleFit f) => switch (f) {
 /// The colour a movement arrow is drawn in on the pitch: forward runs in the
 /// full-back arrow's green, sitting deeper in its amber, the sideways ones in
 /// the accent.
-Color moveArrowColor(MoveArrow a) => switch (a) {
-  MoveArrow.back => AppColors.warning,
-  MoveArrow.forward ||
-  MoveArrow.forwardInside ||
-  MoveArrow.forwardOutside => AppColors.positive,
-  _ => AppColors.primary,
-};
+Color moveArrowColor(MoveArrow a) => AppLook.desktop
+    ? AppColors.primary
+    : switch (a) {
+        MoveArrow.back => AppColors.warning,
+        MoveArrow.forward ||
+        MoveArrow.forwardInside ||
+        MoveArrow.forwardOutside => AppColors.positive,
+        _ => AppColors.primary,
+      };
 
 /// An arrow glyph pointing the way [a] goes for a man on [flank].
 Widget moveArrowGlyph(
