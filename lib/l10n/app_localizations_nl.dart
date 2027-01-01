@@ -25254,9 +25254,48 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Een zege is $points punten waard. Een kampioenschap halen en er ver komen levert meer op.';
+  String get monthlyScoring => 'Zo verdien je punten';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points per stuk';
   }
+
+  @override
+  String get monthlyUpsets => 'Zeges op sterkere teams';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points extra per zege, tegenstander minstens $places plaatsen hoger op de ranglijst';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Gewonnen groepen';
+
+  @override
+  String get monthlyCups => 'Bekers';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts voor de knock-outfase, $runnerUp voor de finale, $title voor de titel. Regionale cup: $regional voor de titel.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Kampioenschappen en bekers tellen één keer, met je beste resultaat. Wedstrijden en groepen worden altijd opgeteld.';
+
+  @override
+  String get monthlySumCounts =>
+      'Alles wat je in elke cyclus bereikt, wordt opgeteld.';
 
   @override
   String get monthlyOffline => 'Ook offline te spelen';

@@ -25614,9 +25614,48 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Výhra je za $points bodov. Ďalšie body pridá účasť na šampionáte a každý postup na ňom.';
+  String get monthlyScoring => 'Za čo sú body';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points za každú';
   }
+
+  @override
+  String get monthlyUpsets => 'Výhry nad silnejšími';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'navyše $points za každú, súper aspoň o $places miest vyššie v rebríčku';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Vyhrané skupiny';
+
+  @override
+  String get monthlyCups => 'Poháre';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts za vyraďovaciu časť, $runnerUp za finále, $title za titul. Regionálny pohár: $regional za titul.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Baráž';
+
+  @override
+  String get monthlyBestCounts =>
+      'Šampionáty a poháre sa počítajú raz, podľa najlepšieho výsledku. Zápasy a skupiny sa sčítavajú vždy.';
+
+  @override
+  String get monthlySumCounts =>
+      'Sčítava sa všetko, čo v každom cykle dokážete.';
 
   @override
   String get monthlyOffline => 'Dá sa hrať aj offline';

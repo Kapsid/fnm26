@@ -25078,9 +25078,48 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Egy győzelem $points pontot ér. A tornákra kijutás és a továbbjutás továbbiakat ad.';
+  String get monthlyScoring => 'Miért jár pont';
+
+  @override
+  String monthlyEach(int points) {
+    return 'egyenként $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Győzelmek erősebbek ellen';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'egyenként további $points, ha az ellenfél legalább $places hellyel előrébb áll a ranglistán';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Megnyert csoportok';
+
+  @override
+  String get monthlyCups => 'Kupák';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts a kieséses szakaszért, $runnerUp a döntőért, $title a címért. Regionális kupa: $regional a címért.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Pótselejtező';
+
+  @override
+  String get monthlyBestCounts =>
+      'A bajnokságok és a kupák egyszer számítanak, a legjobb eredménnyel. A meccsek és a csoportok mindig összeadódnak.';
+
+  @override
+  String get monthlySumCounts =>
+      'Minden összeadódik, amit az egyes ciklusokban elérsz.';
 
   @override
   String get monthlyOffline => 'Offline is játszható';

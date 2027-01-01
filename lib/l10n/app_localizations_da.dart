@@ -25140,9 +25140,48 @@ class AppLocalizationsDa extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'En sejr giver $points point. At nå en slutrunde og komme langt giver flere.';
+  String get monthlyScoring => 'Sådan får du point';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points pr. styk';
   }
+
+  @override
+  String get monthlyUpsets => 'Sejre over stærkere hold';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points ekstra pr. sejr, når modstanderen ligger mindst $places pladser højere på ranglisten';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Vundne grupper';
+
+  @override
+  String get monthlyCups => 'Cupper';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts for knockoutkampene, $runnerUp for finalen, $title for titlen. Regional cup: $regional for titlen.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Playoff';
+
+  @override
+  String get monthlyBestCounts =>
+      'Mesterskaber og cupper tæller én gang hver med dit bedste resultat. Kampe og grupper lægges altid sammen.';
+
+  @override
+  String get monthlySumCounts =>
+      'Alt, hvad du opnår i hver cyklus, lægges sammen.';
 
   @override
   String get monthlyOffline => 'Kan spilles offline';

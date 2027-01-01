@@ -25036,9 +25036,48 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'हर जीत के $points अंक हैं। चैंपियनशिप में पहुँचने और आगे बढ़ने पर और अंक मिलते हैं।';
+  String get monthlyScoring => 'अंक कैसे मिलते हैं';
+
+  @override
+  String monthlyEach(int points) {
+    return 'हर एक के $points';
   }
+
+  @override
+  String get monthlyUpsets => 'मज़बूत टीमों पर जीत';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'हर जीत के $points अतिरिक्त, जब विरोधी रैंकिंग में कम से कम $places स्थान ऊपर हो';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'जीते गए ग्रुप';
+
+  @override
+  String get monthlyCups => 'कप';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: नॉकआउट के $knockouts, फ़ाइनल के $runnerUp, ख़िताब के $title। क्षेत्रीय कप: ख़िताब के $regional।';
+  }
+
+  @override
+  String get monthlyPlayoff => 'प्ले-ऑफ़';
+
+  @override
+  String get monthlyBestCounts =>
+      'हर चैंपियनशिप और कप एक बार, सबसे अच्छे नतीजे से गिना जाता है। मैच और ग्रुप हमेशा जुड़ते हैं।';
+
+  @override
+  String get monthlySumCounts =>
+      'हर चक्र में आप जो भी हासिल करें, सब जुड़ता है।';
 
   @override
   String get monthlyOffline => 'ऑफ़लाइन भी खेल सकते हैं';

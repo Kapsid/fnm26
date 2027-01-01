@@ -25182,9 +25182,47 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'A win is worth $points points. Reaching a championship and going far in it adds more.';
+  String get monthlyScoring => 'How you earn points';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points each';
   }
+
+  @override
+  String get monthlyUpsets => 'Wins over stronger teams';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points extra each, $places or more places higher in the ranking';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Groups won';
+
+  @override
+  String get monthlyCups => 'Cups';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts for the knockouts, $runnerUp for the final, $title for the title. Regional cup: $regional for the title.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'The championships and cups count once each, by your best result. Matches and groups always add up.';
+
+  @override
+  String get monthlySumCounts => 'Everything you do in every cycle adds up.';
 
   @override
   String get monthlyOffline => 'Can be played offline';

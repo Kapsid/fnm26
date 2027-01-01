@@ -25593,9 +25593,47 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'O victorie valorează $points puncte. Calificarea la un campionat și un parcurs lung aduc mai multe.';
+  String get monthlyScoring => 'Cum se câștigă puncte';
+
+  @override
+  String monthlyEach(int points) {
+    return 'câte $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Victorii cu echipe mai puternice';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'câte $points în plus, cu un adversar aflat cu cel puțin $places locuri mai sus în clasament';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Grupe câștigate';
+
+  @override
+  String get monthlyCups => 'Cupe';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts pentru fazele eliminatorii, $runnerUp pentru finală, $title pentru titlu. Cupa regională: $regional pentru titlu.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Baraj';
+
+  @override
+  String get monthlyBestCounts =>
+      'Campionatele și cupele se punctează o singură dată, după cel mai bun rezultat. Meciurile și grupele se adună mereu.';
+
+  @override
+  String get monthlySumCounts => 'Se adună tot ce realizați în fiecare ciclu.';
 
   @override
   String get monthlyOffline => 'Se poate juca offline';

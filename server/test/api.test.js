@@ -140,6 +140,9 @@ test("challenge: the better result is kept and the board is in order", async () 
   // Nobody to share a match with yet: only myself.
   assert.deepEqual((await good(a, "GET", `challenges/${month()}?scope=mates`)).top.map((r) => r.id), [a.id]);
   await refused("challenge_over", a, "PUT", "challenges/mc-2026-01", { score: 1, played: 1, wins: 1, cycle: 0, finished: false });
+  // Both titles in the first cycle with every match won still fits.
+  const crown = { score: 8700, played: 30, wins: 30, cycle: 0, finished: true };
+  assert.equal((await good(a, "PUT", `challenges/${month()}`, crown)).score, 8700);
   await refused("bad_request", a, "PUT", `challenges/${month()}`, { score: 999999, played: 1, wins: 1, cycle: 0, finished: true });
 });
 

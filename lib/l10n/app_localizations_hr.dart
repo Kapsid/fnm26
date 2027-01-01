@@ -25489,9 +25489,48 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Pobjeda vrijedi $points bodova. Plasman na prvenstvo i daljnji prolazak donose još.';
+  String get monthlyScoring => 'Za što se dobivaju bodovi';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points za svaku';
   }
+
+  @override
+  String get monthlyUpsets => 'Pobjede nad jačima';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'još $points za svaku, protivnik barem $places mjesta više na ljestvici';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Osvojene skupine';
+
+  @override
+  String get monthlyCups => 'Kupovi';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts za nokaut-fazu, $runnerUp za finale, $title za naslov. Regionalni kup: $regional za naslov.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Doigravanje';
+
+  @override
+  String get monthlyBestCounts =>
+      'Prvenstva i kupovi broje se jednom, prema najboljem rezultatu. Utakmice i skupine uvijek se zbrajaju.';
+
+  @override
+  String get monthlySumCounts =>
+      'Zbraja se sve što postigneš u svakom ciklusu.';
 
   @override
   String get monthlyOffline => 'Može se igrati izvan mreže';

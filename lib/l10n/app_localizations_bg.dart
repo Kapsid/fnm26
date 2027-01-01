@@ -25216,9 +25216,48 @@ class AppLocalizationsBg extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Победата носи $points точки. Класирането за първенство и напредването в него добавят още.';
+  String get monthlyScoring => 'За какво има точки';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points за всяка';
   }
+
+  @override
+  String get monthlyUpsets => 'Победи над по-силни отбори';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'още $points за всяка, при съперник поне $places места по-нагоре в ранглистата';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Спечелени групи';
+
+  @override
+  String get monthlyCups => 'Купи';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts за елиминациите, $runnerUp за финала, $title за титлата. Регионална купа: $regional за титлата.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Плейоф';
+
+  @override
+  String get monthlyBestCounts =>
+      'Първенствата и купите се броят по веднъж, с най-добрия резултат. Мачовете и групите се събират винаги.';
+
+  @override
+  String get monthlySumCounts =>
+      'Събира се всичко, което постигнеш във всеки цикъл.';
 
   @override
   String get monthlyOffline => 'Може да се играе офлайн';

@@ -38917,14 +38917,75 @@
       }
     }
   },
-  "monthlyHaulPoints": "A win is worth {points} points. Reaching a championship and going far in it adds more.",
-  "@monthlyHaulPoints": {
-    "description": "Monthly challenge: how the long run of cycles earns points.",
+  "monthlyScoring": "How you earn points",
+  "@monthlyScoring": {
+    "description": "Monthly challenge: heading over the table of what points are earned for."
+  },
+  "monthlyEach": "{points} each",
+  "@monthlyEach": {
+    "description": "Monthly challenge: under \"Wins\", \"Draws\" or \"Groups won\": points for each one.",
     "placeholders": {
       "points": {
         "type": "int"
       }
     }
+  },
+  "monthlyUpsets": "Wins over stronger teams",
+  "@monthlyUpsets": {
+    "description": "Monthly challenge: points row, wins against teams ranked much higher."
+  },
+  "monthlyUpsetsNote": "{points} extra each, {places} or more places higher in the ranking",
+  "@monthlyUpsetsNote": {
+    "description": "Monthly challenge: under \"Wins over stronger teams\". Extra points a win, and how many places higher the opponent must be.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyGroupsWon": "Groups won",
+  "@monthlyGroupsWon": {
+    "description": "Monthly challenge: points row, groups finished top of."
+  },
+  "monthlyCups": "Cups",
+  "@monthlyCups": {
+    "description": "Monthly challenge: points row, Nations Cups and regional cups together."
+  },
+  "monthlyCupsNote": "{cup}: {knockouts} for the knockouts, {runnerUp} for the final, {title} for the title. Regional cup: {regional} for the title.",
+  "@monthlyCupsNote": {
+    "description": "Monthly challenge: under \"Cups\". {cup} is the Nations Cup; the rest are points.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "knockouts": {
+        "type": "int"
+      },
+      "runnerUp": {
+        "type": "int"
+      },
+      "title": {
+        "type": "int"
+      },
+      "regional": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyPlayoff": "Play-off",
+  "@monthlyPlayoff": {
+    "description": "Monthly challenge: stage in the points table, a play-off for a place at the finals. Sentence case."
+  },
+  "monthlyBestCounts": "The championships and cups count once each, by your best result. Matches and groups always add up.",
+  "@monthlyBestCounts": {
+    "description": "Monthly challenge, Double Crown: how the points add up."
+  },
+  "monthlySumCounts": "Everything you do in every cycle adds up.",
+  "@monthlySumCounts": {
+    "description": "Monthly challenge over many cycles: how the points add up."
   },
   "monthlyOffline": "Can be played offline",
   "@monthlyOffline": {

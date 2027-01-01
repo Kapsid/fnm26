@@ -25105,9 +25105,47 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'هر برد $points امتیاز دارد. رسیدن به یک قهرمانی و پیشروی در آن امتیاز بیشتری می‌دهد.';
+  String get monthlyScoring => 'امتیازها از کجا می‌آیند';
+
+  @override
+  String monthlyEach(int points) {
+    return 'هر کدام $points';
   }
+
+  @override
+  String get monthlyUpsets => 'برد برابر تیم‌های قوی‌تر';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'هر کدام $points امتیاز اضافه، اگر حریف دست‌کم $places پله بالاتر در رده‌بندی باشد';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'صدرنشینی در گروه';
+
+  @override
+  String get monthlyCups => 'جام‌ها';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts برای مرحله حذفی، $runnerUp برای فینال، $title برای قهرمانی. جام منطقه‌ای: $regional برای قهرمانی.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'پلی‌آف';
+
+  @override
+  String get monthlyBestCounts =>
+      'هر مسابقه قهرمانی و هر جام یک بار و با بهترین نتیجه حساب می‌شود. بازی‌ها و گروه‌ها همیشه جمع می‌شوند.';
+
+  @override
+  String get monthlySumCounts => 'هر چه در هر دوره به دست بیاورید جمع می‌شود.';
 
   @override
   String get monthlyOffline => 'آفلاین هم قابل بازی است';

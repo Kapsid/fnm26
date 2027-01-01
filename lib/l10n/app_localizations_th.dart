@@ -24747,9 +24747,47 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'ชนะหนึ่งนัดได้ $points คะแนน การได้ไปรายการชิงแชมป์และเข้ารอบลึกได้คะแนนเพิ่ม';
+  String get monthlyScoring => 'วิธีรับคะแนน';
+
+  @override
+  String monthlyEach(int points) {
+    return 'ครั้งละ $points';
   }
+
+  @override
+  String get monthlyUpsets => 'ชนะทีมที่แข็งกว่า';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'เพิ่มอีกครั้งละ $points เมื่อคู่แข่งอยู่สูงกว่าอย่างน้อย $places อันดับ';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'แชมป์กลุ่ม';
+
+  @override
+  String get monthlyCups => 'ถ้วย';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: รอบน็อกเอาต์ $knockouts รอบชิง $runnerUp แชมป์ $title ถ้วยระดับภูมิภาค: แชมป์ $regional';
+  }
+
+  @override
+  String get monthlyPlayoff => 'เพลย์ออฟ';
+
+  @override
+  String get monthlyBestCounts =>
+      'รายการชิงแชมป์และถ้วยนับรายการละครั้งตามผลงานที่ดีที่สุด ส่วนนัดและกลุ่มนับรวมเสมอ';
+
+  @override
+  String get monthlySumCounts => 'ทุกผลงานในทุกรอบนับรวมกันทั้งหมด';
 
   @override
   String get monthlyOffline => 'เล่นแบบออฟไลน์ได้';

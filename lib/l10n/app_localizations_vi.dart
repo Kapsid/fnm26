@@ -24976,9 +24976,48 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Mỗi trận thắng được $points điểm. Dự một giải vô địch và tiến xa sẽ có thêm điểm.';
+  String get monthlyScoring => 'Cách kiếm điểm';
+
+  @override
+  String monthlyEach(int points) {
+    return 'mỗi lần $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Thắng đội mạnh hơn';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'thêm $points mỗi trận, khi đối thủ xếp cao hơn ít nhất $places bậc';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Số lần nhất bảng';
+
+  @override
+  String get monthlyCups => 'Cúp';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts cho vòng loại trực tiếp, $runnerUp cho trận chung kết, $title cho chức vô địch. Cúp khu vực: $regional cho chức vô địch.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Play-off';
+
+  @override
+  String get monthlyBestCounts =>
+      'Mỗi giải vô địch và cúp chỉ tính một lần theo kết quả tốt nhất. Các trận và bảng đấu luôn được cộng dồn.';
+
+  @override
+  String get monthlySumCounts =>
+      'Mọi thành tích trong từng chu kỳ đều được cộng dồn.';
 
   @override
   String get monthlyOffline => 'Chơi được khi ngoại tuyến';
