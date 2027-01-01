@@ -1255,6 +1255,7 @@ achievementsViewProvider = FutureProvider.autoDispose
 Set<String> winnableCups(Confederation confederation, String code) => {
   for (final c in achievementCups.entries)
     if (c.value == ContinentalCups.byConfederation[confederation]?.name ||
+        c.key == 'title_wc' ||
         c.key == 'title_finalissima' ||
         c.key == 'title_nations_league' &&
             NationsCups.forConfederation(confederation) != null ||
@@ -1264,6 +1265,7 @@ Set<String> winnableCups(Confederation confederation, String code) => {
 
 /// The competition whose trophy each cup achievement shows, by stored name.
 final Map<String, String> achievementCups = {
+  'title_wc': worldCupHonourName,
   'title_euro': ContinentalCups.byConfederation[Confederation.europe]!.name,
   'title_copa':
       ContinentalCups.byConfederation[Confederation.southAmerica]!.name,

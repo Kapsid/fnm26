@@ -34,6 +34,15 @@ void main() {
         expect(find.text('1,000'), findsWidgets);
         expect(find.text('5,000'), findsNothing);
       }
+      if (c == AchievementCategory.cups) {
+        // The biggest cup of all leads the ones this nation can win.
+        final world = tester.getCenter(find.text(enL.compWorldCup));
+        final euro = tester.getCenter(
+          find.text(enL.compEuropeanChampionship),
+        );
+        expect(world.dy, closeTo(euro.dy, 20));
+        expect(world.dx, lessThan(euro.dx));
+      }
       if (c == AchievementCategory.youth) {
         expect(find.text(enL.achGoldenGeneration), findsOneWidget);
       }
