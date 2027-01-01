@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The sidebar's headings, top to bottom.
@@ -29,6 +30,7 @@ enum ShellDestinationId {
   manager,
   records,
   legends,
+  worldRecords,
   headToHead,
   achievements,
   career,
@@ -222,6 +224,13 @@ const List<ShellDestination> _allDestinations = [
     path: Routes.legends,
   ),
   ShellDestination(
+    id: ShellDestinationId.worldRecords,
+    section: ShellSection.history,
+    icon: Icons.public,
+    path: Routes.allTimeRecords,
+    desktopOnly: true,
+  ),
+  ShellDestination(
     id: ShellDestinationId.headToHead,
     section: ShellSection.history,
     icon: Icons.compare_arrows,
@@ -299,6 +308,9 @@ String shellDestinationLabel(AppLocalizations l, ShellDestinationId id) =>
       ShellDestinationId.manager => l.sideManager,
       ShellDestinationId.records => l.sideRecords,
       ShellDestinationId.legends => l.sideLegends,
+      ShellDestinationId.worldRecords => l.recordsAllTimeWorld.sentenceIn(
+        l.localeName,
+      ),
       ShellDestinationId.headToHead => l.sideHeadToHead,
       ShellDestinationId.achievements => l.sideAchievements,
       ShellDestinationId.career => l.sideCareer,

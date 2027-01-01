@@ -7,14 +7,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/features/records/all_time_records_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'all_time_records_desktop_layout.dart';
 part 'all_time_records_tablet_layout.dart';
 
 /// The save's global all-time records across every nation — the greatest
@@ -48,6 +52,14 @@ class _AllTimeRecordsScreenState extends ConsumerState<AllTimeRecordsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _AllTimeDesktopLayout(
+        careerId: widget.careerId,
+        query: _query,
+        search: _search,
+        onQuery: (v) => setState(() => _query = v),
+      );
+    }
     if (TabletShellScope.isActive(context)) {
       return _AllTimeTabletLayout(
         careerId: widget.careerId,

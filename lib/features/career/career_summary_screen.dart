@@ -7,19 +7,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/bidi.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/career_label.dart';
 import 'package:fnm/core/util/competition_label.dart';
+import 'package:fnm/domain/services/stats/career_stats.dart';
 import 'package:fnm/features/career/career_summary_providers.dart';
 import 'package:fnm/features/manager/manager_age_widgets.dart';
 import 'package:fnm/features/share/share_cabinet_button.dart';
 import 'package:fnm/features/stats/stats_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'career_summary_desktop_layout.dart';
 part 'career_summary_tablet_layout.dart';
 
 const _gold = AppColors.medalGold;
@@ -37,6 +43,9 @@ class CareerSummaryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _CareerSummaryDesktopLayout(careerId: careerId);
+    }
     if (TabletShellScope.isActive(context)) {
       return _CareerSummaryTabletLayout(careerId: careerId);
     }
@@ -266,18 +275,7 @@ class _CareerStatsSection extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final s = ref.watch(careerStatsProvider(careerId)).valueOrNull;
     if (s == null || s.played == 0) return const SizedBox.shrink();
-    final tiles = <(String, String)>[
-      (l.careerStatsWinRate, '${(s.winRate * 100).round()}%'),
-      (l.careerStatsCleanSheets, '${s.cleanSheets}'),
-      (l.careerStatsBiggestWin, '+${s.biggestWinMargin}'),
-      (l.careerStatsWinStreak, '${s.longestWinStreak}'),
-      (l.careerStatsUnbeaten, '${s.longestUnbeatenRun}'),
-      (l.careerStatsShootouts, '${s.shootoutsWon}–${s.shootoutsLost}'),
-      (l.careerStatsMotms, '${s.playerMotms}'),
-      if (s.hatTricks > 0) (l.careerStatsHatTricks, '${s.hatTricks}'),
-      if (s.bestPlayerRating > 0)
-        (l.careerStatsBestRating, s.bestPlayerRating.toStringAsFixed(1)),
-    ];
+    final tiles = _statTiles(l, s);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -562,3 +560,17 @@ class _RunRow extends StatelessWidget {
     );
   }
 }
+
+/// The career's deeper numbers, in order: each label and its value.
+List<(String, String)> _statTiles(AppLocalizations l, CareerStatsSnapshot s) => [
+    (l.careerStatsWinRate, '${(s.winRate * 100).round()}%'),
+    (l.careerStatsCleanSheets, '${s.cleanSheets}'),
+    (l.careerStatsBiggestWin, '+${s.biggestWinMargin}'),
+    (l.careerStatsWinStreak, '${s.longestWinStreak}'),
+    (l.careerStatsUnbeaten, '${s.longestUnbeatenRun}'),
+    (l.careerStatsShootouts, '${s.shootoutsWon}–${s.shootoutsLost}'),
+    (l.careerStatsMotms, '${s.playerMotms}'),
+    if (s.hatTricks > 0) (l.careerStatsHatTricks, '${s.hatTricks}'),
+    if (s.bestPlayerRating > 0)
+      (l.careerStatsBestRating, s.bestPlayerRating.toStringAsFixed(1)),
+];

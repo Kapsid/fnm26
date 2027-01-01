@@ -7,20 +7,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/formation.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/entities/tactics.dart';
 import 'package:fnm/domain/services/squad/legends.dart';
+import 'package:fnm/features/player/desktop_player_card.dart';
 import 'package:fnm/features/records/legends_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:go_router/go_router.dart';
 
+part 'legends_desktop_layout.dart';
 part 'legends_tablet_layout.dart';
 
 /// The nation's Legends: an all-time XI and a hall of fame ranked across every
@@ -53,6 +58,9 @@ class LegendsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _LegendsDesktopLayout(careerId: careerId);
+    }
     if (TabletShellScope.isActive(context)) {
       return _LegendsTabletLayout(careerId: careerId);
     }
@@ -366,11 +374,7 @@ class _LegendCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = career;
-    final years = switch ((c?.from, c?.to)) {
-      (final a?, final b?) when a == b => '$a',
-      (final a?, final b?) => '$a–$b',
-      _ => null,
-    };
+    final years = _legendYears(c);
     final titles = c?.titles ?? 0;
     return Material(
       color: AppColors.surfaceContainer,

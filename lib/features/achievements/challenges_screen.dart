@@ -7,16 +7,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/achievements/challenges.dart';
 import 'package:fnm/features/achievements/challenge_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/tile_gallery.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/silver_plate.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'challenges_desktop_layout.dart';
 part 'challenges_tablet_layout.dart';
 
 /// The brutal, career-long challenges — win multiple World Cups, conquer every
@@ -30,6 +33,9 @@ class ChallengesScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _ChallengesDesktopLayout(careerId: careerId);
+    }
     if (TabletShellScope.isActive(context)) {
       return _ChallengesTabletLayout(careerId: careerId);
     }

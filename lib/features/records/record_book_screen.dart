@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/theme/text_size.dart';
 import 'package:fnm/core/util/caps.dart';
@@ -16,10 +17,12 @@ import 'package:fnm/features/records/record_book_providers.dart';
 import 'package:fnm/features/records/rivalry_providers.dart';
 import 'package:fnm/features/shell/detail_pane_host.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'record_book_desktop_layout.dart';
 part 'record_book_tablet_layout.dart';
 
 /// The nation's all-time record book: leaderboards for caps, goals and assists,
@@ -33,6 +36,9 @@ class RecordBookScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _RecordBookDesktopLayout(careerId: careerId);
+    }
     if (TabletShellScope.isActive(context)) {
       return _RecordBookTabletLayout(careerId: careerId);
     }

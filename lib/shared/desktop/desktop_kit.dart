@@ -722,3 +722,52 @@ class KeyButton extends StatelessWidget {
     ),
   );
 }
+
+/// Wins, draws and defeats as one bar: silver, grey and the dark groove.
+class WdlBar extends StatelessWidget {
+  const WdlBar({
+    required this.wins,
+    required this.draws,
+    required this.losses,
+    this.height = 20,
+    super.key,
+  });
+
+  final int wins;
+  final int draws;
+  final int losses;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox(
+      height: height,
+      child: Row(
+        children: [
+          if (wins > 0) Expanded(flex: wins, child: _part(Steel.plate)),
+          if (draws > 0)
+            Expanded(
+              flex: draws,
+              child: _part(
+                const LinearGradient(
+                  colors: [Color(0xFF7D8791), Color(0xFF6B757F)],
+                ),
+              ),
+            ),
+          if (losses > 0) Expanded(flex: losses, child: _part(Steel.key)),
+        ],
+      ),
+    ),
+  );
+
+  Widget _part(Gradient fill) => Padding(
+    padding: const EdgeInsetsDirectional.only(end: 2),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: fill,
+        border: Border.all(color: Steel.shade),
+      ),
+      child: const SizedBox.expand(),
+    ),
+  );
+}

@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:math' as math;
 
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/shared/desktop/tile_gallery.dart';
 import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +30,7 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 
+part 'achievements_desktop_layout.dart';
 part 'achievements_tablet_layout.dart';
 
 /// The per-save achievements screen: how many are unlocked and what is
@@ -51,6 +54,9 @@ class _AchievementsScreenState extends ConsumerState<AchievementsScreen> {
   @override
   Widget build(BuildContext context) {
     final careerId = widget.careerId;
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _AchievementsDesktopLayout(careerId: careerId);
+    }
     if (TabletShellScope.isActive(context)) {
       return _AchievementsTabletLayout(careerId: careerId);
     }
@@ -244,15 +250,15 @@ List<AchievementView> _nearest(List<AchievementView> views, {int count = 3}) {
   return open.take(count).toList();
 }
 
-/// The last achievements earned: up to two of the latest year.
-List<AchievementView> _latest(List<AchievementView> views) {
+/// The last achievements earned: up to [count] of the latest year.
+List<AchievementView> _latest(List<AchievementView> views, {int count = 2}) {
   final dated = [
     for (final v in views)
       if (v.earned && v.year != null) v,
   ];
   if (dated.isEmpty) return const [];
   final last = dated.map((v) => v.year!).reduce((a, b) => a > b ? a : b);
-  return dated.reversed.where((v) => v.year == last).take(2).toList();
+  return dated.reversed.where((v) => v.year == last).take(count).toList();
 }
 
 List<Widget> _overview(
