@@ -39,6 +39,13 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
   stránky mají obsah široký nejvýš 760 bodů (`MonthlyPage.maxWidth`). Bez
   `--dart-define=FNM_ONLINE_URL` multiplayer hlásí, že není dostupný.
 
+- **Pokračovat** (`lib/features/hub/continue_button.dart`): klávesa přes
+  celou výšku lišty s podtitulkem. Ikona vlevo při najetí myší předvede, co
+  přijde; kterou scénu má která událost, říká `ContinueMotion.of`, kreslí ji
+  `continue_motion_painter.dart`. Každý průběh začíná a končí ikonou v klidu,
+  takže po odjetí myši doběhne a neskočí. Nový druh `HubEventKind` musí
+  dostat svou scénu (hlídá to `switch`).
+
 - **Zápas**: hřiště zabírá většinu okna a oba panely stojí pod sebou vpravo
   (`_wideRow` v `match_tablet_layout.dart`). Široký obraz se dívá z menší
   výšky (`PitchViewGeometry.desktopTop` a `desktopRise`), kamera při útoku
