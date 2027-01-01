@@ -25859,4 +25859,7 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Ennek a csapatnak a bajnokságai a következő ciklusával indulnak.';
+
+  @override
+  String get matchIntroSkip => 'Koppintson a kihagyáshoz';
 }

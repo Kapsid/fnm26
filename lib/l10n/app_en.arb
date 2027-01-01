@@ -39940,5 +39940,9 @@
   "youthStartsNextCycle": "This side's championships start with your next cycle.",
   "@youthStartsNextCycle": {
     "description": "A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle."
+  },
+  "matchIntroSkip": "Tap to skip",
+  "@matchIntroSkip": {
+    "description": "On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it."
   }
 }

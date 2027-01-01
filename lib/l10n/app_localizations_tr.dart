@@ -25830,4 +25830,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Bu takımın şampiyonaları bir sonraki döngünüzle başlar.';
+
+  @override
+  String get matchIntroSkip => 'Atlamak için dokun';
 }

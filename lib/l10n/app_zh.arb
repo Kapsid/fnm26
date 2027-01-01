@@ -6578,5 +6578,6 @@
   "compWorldU17": "U17世界锦标赛",
   "scheduleYouthCompU17": "洲U17",
   "scheduleYouthCompWorldU17": "世界U17",
-  "youthStartsNextCycle": "该队的锦标赛将从你的下一个周期开始。"
+  "youthStartsNextCycle": "该队的锦标赛将从你的下一个周期开始。",
+  "matchIntroSkip": "点按跳过"
 }

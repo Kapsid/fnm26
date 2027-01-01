@@ -26253,4 +26253,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'تبدأ بطولات هذا المنتخب مع دورتك القادمة.';
+
+  @override
+  String get matchIntroSkip => 'انقر للتخطي';
 }

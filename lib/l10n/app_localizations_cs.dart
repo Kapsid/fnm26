@@ -26345,4 +26345,7 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Soutěže tohoto týmu začnou vaším příštím cyklem.';
+
+  @override
+  String get matchIntroSkip => 'Klepnutím přeskočíte';
 }

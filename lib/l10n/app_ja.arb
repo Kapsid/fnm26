@@ -6578,5 +6578,6 @@
   "compWorldU17": "U-17世界選手権",
   "scheduleYouthCompU17": "大陸U-17",
   "scheduleYouthCompWorldU17": "U-17世界",
-  "youthStartsNextCycle": "このチームの選手権は次のサイクルから始まります。"
+  "youthStartsNextCycle": "このチームの選手権は次のサイクルから始まります。",
+  "matchIntroSkip": "タップでスキップ"
 }

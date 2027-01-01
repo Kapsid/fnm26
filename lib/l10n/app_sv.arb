@@ -6578,5 +6578,6 @@
   "compWorldU17": "U17-världsmästerskapet",
   "scheduleYouthCompU17": "Kontinentala U17",
   "scheduleYouthCompWorldU17": "U17-VM",
-  "youthStartsNextCycle": "Det här lagets mästerskap börjar med din nästa cykel."
+  "youthStartsNextCycle": "Det här lagets mästerskap börjar med din nästa cykel.",
+  "matchIntroSkip": "Tryck för att hoppa över"
 }

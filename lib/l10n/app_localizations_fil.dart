@@ -25970,4 +25970,7 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Magsisimula ang mga kampeonato ng koponang ito sa susunod mong siklo.';
+
+  @override
+  String get matchIntroSkip => 'I-tap para laktawan';
 }

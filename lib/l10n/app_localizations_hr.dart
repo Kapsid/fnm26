@@ -26265,4 +26265,7 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Prvenstva ove momčadi počinju s vašim sljedećim ciklusom.';
+
+  @override
+  String get matchIntroSkip => 'Dodirnite za preskakanje';
 }

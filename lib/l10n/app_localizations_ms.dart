@@ -25893,4 +25893,7 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Kejohanan pasukan ini bermula pada kitaran anda yang seterusnya.';
+
+  @override
+  String get matchIntroSkip => 'Ketik untuk langkau';
 }

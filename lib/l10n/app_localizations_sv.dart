@@ -25907,4 +25907,7 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Det här lagets mästerskap börjar med din nästa cykel.';
+
+  @override
+  String get matchIntroSkip => 'Tryck för att hoppa över';
 }

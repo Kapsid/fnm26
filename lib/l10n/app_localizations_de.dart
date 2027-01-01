@@ -26100,4 +26100,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Die Meisterschaften dieses Teams beginnen mit Ihrem nächsten Zyklus.';
+
+  @override
+  String get matchIntroSkip => 'Zum Überspringen tippen';
 }

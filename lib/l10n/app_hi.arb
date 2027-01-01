@@ -6578,5 +6578,6 @@
   "compWorldU17": "विश्व U-17 चैंपियनशिप",
   "scheduleYouthCompU17": "महाद्वीपीय U-17",
   "scheduleYouthCompWorldU17": "विश्व U-17",
-  "youthStartsNextCycle": "इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।"
+  "youthStartsNextCycle": "इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।",
+  "matchIntroSkip": "छोड़ने के लिए टैप करें"
 }

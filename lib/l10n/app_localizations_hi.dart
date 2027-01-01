@@ -25814,4 +25814,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।';
+
+  @override
+  String get matchIntroSkip => 'छोड़ने के लिए टैप करें';
 }

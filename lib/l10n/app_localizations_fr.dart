@@ -26139,4 +26139,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Les championnats de cette équipe commencent avec votre prochain cycle.';
+
+  @override
+  String get matchIntroSkip => 'Touchez pour passer';
 }

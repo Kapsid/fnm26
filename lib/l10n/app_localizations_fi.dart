@@ -25995,4 +25995,7 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi.';
+
+  @override
+  String get matchIntroSkip => 'Ohita napauttamalla';
 }

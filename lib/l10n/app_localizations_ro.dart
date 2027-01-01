@@ -26376,4 +26376,7 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get youthStartsNextCycle =>
       'Campionatele acestei echipe încep cu următorul tău ciclu.';
+
+  @override
+  String get matchIntroSkip => 'Atingeți pentru a sări';
 }

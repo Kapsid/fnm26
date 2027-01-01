@@ -6578,5 +6578,6 @@
   "compWorldU17": "U-17 세계 선수권",
   "scheduleYouthCompU17": "대륙 U-17",
   "scheduleYouthCompWorldU17": "U-17 세계",
-  "youthStartsNextCycle": "이 팀의 선수권은 다음 주기부터 시작됩니다."
+  "youthStartsNextCycle": "이 팀의 선수권은 다음 주기부터 시작됩니다.",
+  "matchIntroSkip": "탭하여 건너뛰기"
 }
