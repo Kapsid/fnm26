@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "คว้าแชมป์ชิงแชมป์โลก",
   "objectiveReachFinal": "เข้าชิงชนะเลิศ",
   "objectiveReachSemis": "เข้ารอบรองชนะเลิศ",
+  "objectiveTopThree": "จบใน 3 อันดับแรก",
+  "objectiveTopTwo": "จบใน 2 อันดับแรก",
   "objectiveReachQuarters": "เข้ารอบ 8 ทีม",
   "objectiveReachKnockouts": "เข้ารอบน็อกเอาต์",
   "objectiveQualify": "ผ่านเข้ารอบชิงแชมป์โลก",

@@ -6876,6 +6876,12 @@ class AppLocalizationsNl extends AppLocalizations {
   String get objectiveReachSemis => 'Bereik de halve finale';
 
   @override
+  String get objectiveTopThree => 'Eindig bij de beste drie';
+
+  @override
+  String get objectiveTopTwo => 'Eindig bij de beste twee';
+
+  @override
   String get objectiveReachQuarters => 'Bereik de kwartfinale';
 
   @override

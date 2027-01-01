@@ -6793,6 +6793,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get objectiveReachSemis => 'सेमीफ़ाइनल में पहुँचें';
 
   @override
+  String get objectiveTopThree => 'टॉप 3 में रहें';
+
+  @override
+  String get objectiveTopTwo => 'टॉप 2 में रहें';
+
+  @override
   String get objectiveReachQuarters => 'क्वार्टरफ़ाइनल में पहुँचें';
 
   @override

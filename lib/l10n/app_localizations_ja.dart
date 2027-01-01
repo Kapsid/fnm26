@@ -6647,6 +6647,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get objectiveReachSemis => '準決勝進出';
 
   @override
+  String get objectiveTopThree => '3位以内に入る';
+
+  @override
+  String get objectiveTopTwo => '2位以内に入る';
+
+  @override
   String get objectiveReachQuarters => '準々決勝進出';
 
   @override

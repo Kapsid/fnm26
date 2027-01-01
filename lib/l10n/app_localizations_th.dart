@@ -6730,6 +6730,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get objectiveReachSemis => 'เข้ารอบรองชนะเลิศ';
 
   @override
+  String get objectiveTopThree => 'จบใน 3 อันดับแรก';
+
+  @override
+  String get objectiveTopTwo => 'จบใน 2 อันดับแรก';
+
+  @override
   String get objectiveReachQuarters => 'เข้ารอบ 8 ทีม';
 
   @override

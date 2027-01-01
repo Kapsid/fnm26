@@ -6851,6 +6851,12 @@ class AppLocalizationsSv extends AppLocalizations {
   String get objectiveReachSemis => 'Nå semifinal';
 
   @override
+  String get objectiveTopThree => 'Sluta bland de tre bästa';
+
+  @override
+  String get objectiveTopTwo => 'Sluta bland de två bästa';
+
+  @override
   String get objectiveReachQuarters => 'Nå kvartsfinal';
 
   @override

@@ -6915,6 +6915,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get objectiveReachSemis => 'Atteindre les demi-finales';
 
   @override
+  String get objectiveTopThree => 'Finir dans les trois premiers';
+
+  @override
+  String get objectiveTopTwo => 'Finir dans les deux premiers';
+
+  @override
   String get objectiveReachQuarters => 'Atteindre les quarts de finale';
 
   @override

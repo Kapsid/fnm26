@@ -1745,6 +1745,8 @@
   "objectiveWinWorldCup": "Voita MM-kisat",
   "objectiveReachFinal": "Pääse finaaliin",
   "objectiveReachSemis": "Pääse välieriin",
+  "objectiveTopThree": "Sijoitu kolmen parhaan joukkoon",
+  "objectiveTopTwo": "Sijoitu kahden parhaan joukkoon",
   "objectiveReachQuarters": "Pääse puolivälieriin",
   "objectiveReachKnockouts": "Pääse pudotuspeleihin",
   "objectiveQualify": "Selviä MM-kisoihin",

@@ -453,6 +453,14 @@ extension SeasonRollover on SeasonService {
     // screen keeps the figure cached while the manager picks his next job.
     _ref.invalidate(satisfactionProvider(careerId));
     final closingBoard = await _ref.read(satisfactionProvider(careerId).future);
+    // And which of its briefs the side missed, for the next cycle's (see
+    // easedBriefTarget).
+    final missedBriefs = [
+      for (final o in await _ref.read(
+        cycleObjectiveOutcomesProvider(careerId).future,
+      ))
+        if (o.decided && !o.met && easedBriefTiers.contains(o.tier)) o.tier,
+    ];
 
     // The world's managers, seeded (if they never were) before anything
     // moves: as of the closing cycle's opening, with the nation the player
@@ -521,6 +529,11 @@ extension SeasonRollover on SeasonService {
     await _comp.markDrawWatched(careerId, nextCycle, briefRulesV2Kind);
     await _comp.markDrawWatched(careerId, nextCycle, briefRulesV3Kind);
     await _comp.markDrawWatched(careerId, nextCycle, briefRulesV4Kind);
+    if (!switching) {
+      for (final tier in missedBriefs) {
+        await _comp.markDrawWatched(careerId, nextCycle, easedBriefKind(tier));
+      }
+    }
     await _comp.markDrawWatched(careerId, nextCycle, hostVenuesV2Kind);
     await _comp.markDrawWatched(careerId, nextCycle, fluidWindowsKind);
     await _comp.markDrawWatched(

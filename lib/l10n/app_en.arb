@@ -10955,6 +10955,14 @@
   "@objectiveReachSemis": {
     "description": "Shared label: objectiveReachSemis"
   },
+  "objectiveTopThree": "Finish in the top three",
+  "@objectiveTopThree": {
+    "description": "The board's demand at a regional cup decided by a table or a third-place match rather than semi-finals: finish third or better."
+  },
+  "objectiveTopTwo": "Finish in the top two",
+  "@objectiveTopTwo": {
+    "description": "The board's demand at a regional cup decided by a single table, with no final: finish second or better."
+  },
   "objectiveReachQuarters": "Reach the quarter-finals",
   "@objectiveReachQuarters": {
     "description": "Shared label: objectiveReachQuarters"

@@ -6975,6 +6975,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get objectiveReachSemis => 'Дійти до півфіналу';
 
   @override
+  String get objectiveTopThree => 'Посісти місце не нижче третього';
+
+  @override
+  String get objectiveTopTwo => 'Посісти місце не нижче другого';
+
+  @override
   String get objectiveReachQuarters => 'Дійти до чвертьфіналу';
 
   @override

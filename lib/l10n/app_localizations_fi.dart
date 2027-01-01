@@ -6898,6 +6898,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get objectiveReachSemis => 'Pääse välieriin';
 
   @override
+  String get objectiveTopThree => 'Sijoitu kolmen parhaan joukkoon';
+
+  @override
+  String get objectiveTopTwo => 'Sijoitu kahden parhaan joukkoon';
+
+  @override
   String get objectiveReachQuarters => 'Pääse puolivälieriin';
 
   @override

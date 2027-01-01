@@ -6879,6 +6879,12 @@ class AppLocalizationsBg extends AppLocalizations {
   String get objectiveReachSemis => 'Стигни до полуфиналите';
 
   @override
+  String get objectiveTopThree => 'Завърши в първите три';
+
+  @override
+  String get objectiveTopTwo => 'Завърши в първите две';
+
+  @override
   String get objectiveReachQuarters => 'Стигни до четвъртфиналите';
 
   @override

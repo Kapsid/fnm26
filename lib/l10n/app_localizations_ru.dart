@@ -6952,6 +6952,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get objectiveReachSemis => 'Выйти в полуфинал';
 
   @override
+  String get objectiveTopThree => 'Войти в тройку лучших';
+
+  @override
+  String get objectiveTopTwo => 'Занять место не ниже второго';
+
+  @override
   String get objectiveReachQuarters => 'Выйти в четвертьфинал';
 
   @override

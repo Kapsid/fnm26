@@ -6890,6 +6890,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get objectiveReachSemis => 'Πρόκριση στους ημιτελικούς';
 
   @override
+  String get objectiveTopThree => 'Τερματισμός στην πρώτη τριάδα';
+
+  @override
+  String get objectiveTopTwo => 'Τερματισμός στις δύο πρώτες θέσεις';
+
+  @override
   String get objectiveReachQuarters => 'Πρόκριση στους προημιτελικούς';
 
   @override

@@ -7005,6 +7005,12 @@ class AppLocalizationsHr extends AppLocalizations {
   String get objectiveReachSemis => 'Stigni do polufinala';
 
   @override
+  String get objectiveTopThree => 'Završi među prva tri';
+
+  @override
+  String get objectiveTopTwo => 'Završi među prva dva';
+
+  @override
   String get objectiveReachQuarters => 'Stigni do četvrtfinala';
 
   @override
