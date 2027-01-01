@@ -58,6 +58,16 @@ void main() {
     'lib/features/multiplayer/online_providers.dart': {
       'nationRepositoryProvider.all',
     },
+    // The managers' flags, which are their profiles' (see above), looked up
+    // before the room's career exists.
+    'lib/features/multiplayer/career_link.dart': {
+      'nationRepositoryProvider.all',
+    },
+    // The teams a room picks from, before its career exists.
+    'lib/features/multiplayer/room_game.dart': {
+      'newGameNationsProvider',
+      'newGameStrengthsProvider',
+    },
     // The Supporter Studio's nation themes, picked from Settings: every
     // nation of the base world, no career in scope.
     'lib/features/studio/studio_theme.dart': {'nationsProvider'},
