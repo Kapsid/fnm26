@@ -57,6 +57,33 @@ LazyDatabase openConnection() {
   });
 }
 
+/// Where the shared career of an online room is kept: a file of its own, so
+/// the saves of this device are never in the same place as somebody else's.
+Future<File> _roomFile(String room) async {
+  final dir = await getApplicationSupportDirectory();
+  final name = room.replaceAll(RegExp('[^A-Za-z0-9_-]'), '_');
+  return File(p.join(dir.path, 'rooms', '$name.sqlite'));
+}
+
+/// Opens the shared career of [room].
+Future<QueryExecutor> openRoomConnection(String room) async {
+  final file = await _roomFile(room);
+  await file.parent.create(recursive: true);
+  return NativeDatabase.createInBackground(
+    file,
+    setup: configureSaveConnection,
+  );
+}
+
+/// Takes the shared career of [room] off this device. The server has it.
+Future<void> deleteRoomFile(String room) async {
+  final file = await _roomFile(room);
+  for (final end in const ['', '-wal', '-shm']) {
+    final f = File('${file.path}$end');
+    if (f.existsSync()) await f.delete();
+  }
+}
+
 /// Connection settings for the save file, applied on every open.
 ///
 /// WAL with `synchronous = NORMAL`: a commit is an append to `fnm.sqlite-wal`

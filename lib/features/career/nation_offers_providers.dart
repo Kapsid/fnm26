@@ -18,6 +18,7 @@ import 'package:fnm/domain/services/federation/building_split.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/domain/services/federation/national_stadiums.dart';
 import 'package:fnm/domain/services/manager/job_market.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
@@ -230,7 +231,10 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
     ref.watch(competitionRepositoryProvider),
     career,
   );
-  final sacked = perf < sackBar && !nationalHero && !shielded;
+  // Nobody changes his job in a career shared by several managers (see
+  // [SharedWorld]), by his own will or the board's.
+  final shared = ref.watch(sharedWorldProvider) != null;
+  final sacked = perf < sackBar && !nationalHero && !shielded && !shared;
 
   // The place in the world the offers gather round (see [offerCentre]).
   final center = offerCentre(
@@ -301,7 +305,7 @@ rolloverVerdictProvider = FutureProvider.autoDispose.family<RolloverVerdict?, in
     detail: heroNote == null ? detail : MsgJoin([detail, heroNote]),
     sacked: sacked,
     currentNation: currentNation,
-    offers: offers,
+    offers: shared ? const [] : offers,
     reputation: rep,
     nationalHero: nationalHero,
     cyclesAtNation: cyclesAtNation,

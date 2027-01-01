@@ -12,8 +12,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/app.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/layout/form_factor.dart';
+import 'package:fnm/core/routing/app_router.dart' show startLocationProvider;
 import 'package:fnm/core/theme/app_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
+import 'package:fnm/features/multiplayer/career_room_screens.dart';
 import 'package:fnm/shared/widgets/app_crash_box.dart';
 import 'package:fnm/shared/widgets/save_open_gate.dart';
 
@@ -108,12 +111,33 @@ class FnmRoot extends StatefulWidget {
 
 class _FnmRootState extends State<FnmRoot> {
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<int>(
-    valueListenable: FnmRoot.generation,
-    builder: (_, generation, _) => ProviderScope(
-      key: ValueKey(generation),
-      overrides: [formFactorProvider.overrideWithValue(widget.formFactor)],
-      child: const SaveOpenGate(onRetry: FnmRoot.restart, child: FnmApp()),
-    ),
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([FnmRoot.generation, CareerRoomDoor.where]),
+    builder: (_, _) {
+      final (:room, :at, :visit) = CareerRoomDoor.where.value;
+      final key = ValueKey((FnmRoot.generation.value, visit));
+      final overrides = [
+        formFactorProvider.overrideWithValue(widget.formFactor),
+      ];
+      const app = SaveOpenGate(onRetry: FnmRoot.restart, child: FnmApp());
+      // A room's shared career has the app to itself, over a database of its
+      // own.
+      if (room != null) {
+        return CareerRoomGate(
+          key: key,
+          id: room,
+          overrides: overrides,
+          child: app,
+        );
+      }
+      return ProviderScope(
+        key: key,
+        overrides: [
+          ...overrides,
+          if (at != null) startLocationProvider.overrideWithValue(at),
+        ],
+        child: app,
+      );
+    },
   );
 }

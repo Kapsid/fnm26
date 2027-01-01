@@ -24,6 +24,7 @@ import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/nation/nation_geography.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
@@ -665,6 +666,8 @@ typedef HostBidArg = ({int careerId, int? nationId});
 final AutoDisposeFutureProviderFamily<List<HostBidStatus>, HostBidArg>
 hostBidStatusProvider = FutureProvider.autoDispose
     .family<List<HostBidStatus>, HostBidArg>((ref, arg) async {
+      // No bids in a career shared by several managers (see [SharedWorld]).
+      if (ref.watch(sharedWorldProvider) != null) return const [];
       final careerId = arg.careerId;
       final careers = ref.watch(careerRepositoryProvider);
       final comp = ref.watch(competitionRepositoryProvider);

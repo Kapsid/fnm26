@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/cloud/cloud_backup_policy.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_store.dart';
 import 'package:fnm/domain/services/cloud/cloud_backup_target.dart';
 import 'package:fnm/features/cloud/cloud_backup_providers.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/settings/backup_restore_prompt.dart';
 import 'package:fnm/features/settings/save_backup_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -233,6 +234,8 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
 
   @override
   Widget build(BuildContext context) {
+    // The saves of this device are out of reach in a room's shared career.
+    if (ref.watch(careerLinkProvider) != null) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final settings = ref.watch(backupSettingsProvider);
     final kind = ref.watch(cloudProviderKindProvider);

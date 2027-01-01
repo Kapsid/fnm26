@@ -26042,4 +26042,50 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Tocca per saltare';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Hand the turn to $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'The calendar waits for everyone';
+
+  @override
+  String get onlineMode => 'Mode';
+
+  @override
+  String get onlineCareer => 'Shared career';
+
+  @override
+  String get onlineCareerNote =>
+      'One world, each of you with your own team. You take turns in it, and your teams meet.';
+
+  @override
+  String get onlineCareerStart => 'Start the career';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'The career can start once everyone is ready.';
+
+  @override
+  String get onlineCareerLoading => 'Loading the career';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'The assistant is playing for $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'You can look around and set up your team in the meantime.';
+
+  @override
+  String get onlineCareerNews => 'The career has moved on';
+
+  @override
+  String get onlineCareerLoad => 'Load the news';
+
+  @override
+  String get onlineOnTurn => 'on turn';
 }

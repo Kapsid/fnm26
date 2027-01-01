@@ -13,6 +13,7 @@ import 'package:fnm/domain/services/competition/host_bidding.dart';
 import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/regional_host_bids.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_service.dart';
@@ -172,6 +173,8 @@ final AutoDisposeFutureProviderFamily<List<RegionalBidStatus>, int>
 regionalBidStatusProvider = FutureProvider.autoDispose
     .family<List<RegionalBidStatus>, int>((ref, careerId) async {
       if (!ref.watch(regionalCupsEnabledProvider)) return const [];
+      // No bids in a career shared by several managers (see [SharedWorld]).
+      if (ref.watch(sharedWorldProvider) != null) return const [];
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return const [];
       final comp = ref.watch(competitionRepositoryProvider);

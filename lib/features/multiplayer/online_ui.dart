@@ -520,3 +520,85 @@ class ProfileGate extends ConsumerWidget {
         builder: (me) => me == null ? setup : builder(me),
       );
 }
+
+/// The silver bar over a room's game: the one on turn, [text] and how long
+/// they have.
+class OnlineTurnBar extends StatelessWidget {
+  const OnlineTurnBar({
+    required this.room,
+    required this.text,
+    required this.onTap,
+    super.key,
+  });
+
+  final OnlineRoom room;
+  final String text;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final left = room.timeLeft;
+    return Material(
+      color: Colors.transparent,
+      child: Ink(
+        decoration: const BoxDecoration(gradient: SilverPlate.gradient),
+        child: InkWell(
+          onTap: onTap,
+          child: SafeArea(
+            bottom: false,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.marginMobile,
+                  vertical: AppSpacing.sm,
+                ),
+                child: Row(
+                  children: [
+                    if (room.member(room.turn)?.flag case final code?) ...[
+                      FlagDisc(code, size: 32),
+                      const SizedBox(width: 12),
+                    ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            text,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.titleMedium.copyWith(
+                              fontSize: 15,
+                              color: SilverPlate.ink,
+                            ),
+                          ),
+                          Text(
+                            room.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.plainSmall.copyWith(
+                              color: SilverPlate.softInk,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (left != null && !room.expired)
+                      SilverPlateChip(onlineTimeLeft(l, left)),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: SilverPlate.softInk,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
