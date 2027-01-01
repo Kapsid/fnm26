@@ -42,9 +42,21 @@ abstract final class StadiumEconomy {
   static const double costInflation = 0.04;
   static const double ticketInflation = 0.03;
 
-  /// The factor on costs and upkeep in [cycle] (1.0 in cycle 0).
-  static double costFactor(int cycle) =>
-      math.pow(1 + costInflation, math.max(0, cycle)).toDouble();
+  /// The most [costFactor] reaches: half as much again (owner, 2027-01-01).
+  /// The grants and sponsors do not grow with the cycles, so an unbounded
+  /// rise priced a long career out of building (x2.6 by its 25th cycle).
+  static const double maxCostFactor = 1.5;
+
+  /// The factor on costs and upkeep in [cycle]: 1.0 in cycle 0, held at
+  /// [maxCostFactor] from cycle pointer 11.
+  static double costFactor(int cycle) => math.min(
+    maxCostFactor,
+    math.pow(1 + costInflation, math.max(0, cycle)).toDouble(),
+  );
+
+  /// [costInflation] and the cap as whole percents, for the screens.
+  static int get costRisePercent => (costInflation * 100).round();
+  static int get maxCostRisePercent => ((maxCostFactor - 1) * 100).round();
 
   /// The factor on the ticket base in [cycle].
   static double ticketFactor(int cycle) =>

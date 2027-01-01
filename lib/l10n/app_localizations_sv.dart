@@ -12764,6 +12764,11 @@ class AppLocalizationsSv extends AppLocalizations {
       'Tillagda i din databas. De tar emot vissa hemmamatcher; slutspel, värdansökningar och arenaintäkter kommer från den nationella uppsättningen ovan.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Bygge och underhåll blir $step% dyrare varje cykel, dock högst $cap% över priserna i första cykeln.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Ganska dyrt: en ny arena i staden du väljer, öppen från början av nästa cykel.';
 

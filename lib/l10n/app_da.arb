@@ -3198,6 +3198,7 @@
   "stadiumsBuildTitle": "Byg et nyt stadion",
   "stadiumsOtherGrounds": "Andre stadioner",
   "stadiumsOtherGroundsBody": "Tilføjet i din database. De lægger græs til nogle hjemmekampe; slutrunder, værtsbud og stadionindtægter kommer fra det nationale sæt ovenfor.",
+  "stadiumsCostRise": "Byggeri og vedligehold bliver {step} % dyrere hver cyklus, dog højst {cap} % over priserne i første cyklus.",
   "stadiumsBuildBody": "Ret dyrt: et nyt stadion i den by, du vælger, åbent fra starten af næste cyklus.",
   "stadiumsBuildCity": "By",
   "stadiumsBuildButton": "Byg: {cost}",

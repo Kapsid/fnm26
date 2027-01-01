@@ -179,6 +179,14 @@ void main() {
       expect(StadiumEconomy.ticketFactor(2), closeTo(1.0609, 1e-9));
     });
 
+    test('costs stop rising at half as much again', () {
+      expect(StadiumEconomy.costFactor(10), closeTo(1.4802, 1e-4));
+      expect(StadiumEconomy.costFactor(11), 1.5);
+      expect(StadiumEconomy.costFactor(40), 1.5);
+      expect(StadiumEconomy.inflate(20000000, 24), 30000000);
+      expect(StadiumEconomy.upkeep(seats: 10000, cycle: 24), 29000);
+    });
+
     test('upkeep grows with modules and cycles; income floored and capped', () {
       expect(StadiumEconomy.upkeep(seats: 10000, cycle: 0), 19000);
       expect(

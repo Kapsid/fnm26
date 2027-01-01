@@ -96,6 +96,15 @@ void main() {
     StadiumLook look() => tester
         .widget<StadiumIllustration>(find.byType(StadiumIllustration))
         .look;
+    await tester.scrollUntilVisible(
+      find.text(
+        'Building and upkeep costs rise by 4% every cycle, up to 50% above '
+        'first-cycle prices.',
+      ),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(tester.takeException(), isNull);
     expect(look().floodlights, isFalse);
     final order = find.byKey(StadiumRebuildScreen.orderKey);
     expect(tester.widget<FilledButton>(order).onPressed, isNull);

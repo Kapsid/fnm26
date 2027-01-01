@@ -3198,6 +3198,7 @@
   "stadiumsBuildTitle": "Construiți un stadion nou",
   "stadiumsOtherGrounds": "Alte stadioane",
   "stadiumsOtherGroundsBody": "Adăugate în baza ta de date. Găzduiesc unele meciuri de acasă; turneele finale, candidaturile de organizare și veniturile din stadioane vin din setul național de mai sus.",
+  "stadiumsCostRise": "Costurile de construcție și întreținere cresc cu {step}% în fiecare ciclu, până la cel mult {cap}% peste prețurile din primul ciclu.",
   "stadiumsBuildBody": "Destul de scump: un stadion nou în orașul ales, deschis de la începutul ciclului următor.",
   "stadiumsBuildCity": "Oraș",
   "stadiumsBuildButton": "Construcție: {cost}",

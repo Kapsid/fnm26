@@ -12767,6 +12767,11 @@ class AppLocalizationsNb extends AppLocalizations {
       'Lagt til i databasen din. De arrangerer noen hjemmekamper; sluttspill, vertsbud og stadioninntekter kommer fra det nasjonale settet ovenfor.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Bygging og vedlikehold blir $step % dyrere hver syklus, men høyst $cap % over prisene i første syklus.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Ganske dyrt: et nytt stadion i byen du velger, åpent fra starten av neste syklus.';
 

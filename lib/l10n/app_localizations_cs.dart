@@ -13163,6 +13163,11 @@ class AppLocalizationsCs extends AppLocalizations {
       'Přidané ve vaší databázi. Hostí některé domácí zápasy; závěrečné turnaje, kandidatury na pořadatelství a příjmy ze stadionů se počítají z národní sady výše.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Stavba i údržba zdražují každý cyklus o $step %, nejvýš však o $cap % oproti prvnímu cyklu.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Docela drahé: nový stadion ve městě podle vašeho výběru, otevřený od začátku příštího cyklu.';
 

@@ -12834,6 +12834,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Toegevoegd in je database. Ze ontvangen een deel van de thuisduels; eindtoernooien, kandidaturen en stadioninkomsten komen uit de nationale set hierboven.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Bouw en onderhoud worden elke cyclus $step% duurder, tot maximaal $cap% boven de prijzen van de eerste cyclus.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Behoorlijk duur: een nieuw stadion in de stad van je keuze, open vanaf het begin van de volgende cyclus.';
 

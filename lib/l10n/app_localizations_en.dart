@@ -12792,6 +12792,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Building and upkeep costs rise by $step% every cycle, up to $cap% above first-cycle prices.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Quite expensive: a new ground in the city you choose, open from the start of the next cycle.';
 

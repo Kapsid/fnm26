@@ -19624,6 +19624,18 @@
   "@stadiumsOtherGroundsBody": {
     "description": "National stadiums screen: what the added grounds are for. Keep the meaning: they host some home games; finals, host bids and income use the national set."
   },
+  "stadiumsCostRise": "Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.",
+  "@stadiumsCostRise": {
+    "description": "Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
+  },
   "stadiumsBuildBody": "Quite expensive: a new ground in the city you choose, open from the start of the next cycle.",
   "@stadiumsBuildBody": {
     "description": "National stadiums screen: what building a new stadium means."

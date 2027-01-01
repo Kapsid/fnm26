@@ -13128,6 +13128,11 @@ class AppLocalizationsRo extends AppLocalizations {
       'Adăugate în baza ta de date. Găzduiesc unele meciuri de acasă; turneele finale, candidaturile de organizare și veniturile din stadioane vin din setul național de mai sus.';
 
   @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Costurile de construcție și întreținere cresc cu $step% în fiecare ciclu, până la cel mult $cap% peste prețurile din primul ciclu.';
+  }
+
+  @override
   String get stadiumsBuildBody =>
       'Destul de scump: un stadion nou în orașul ales, deschis de la începutul ciclului următor.';
 

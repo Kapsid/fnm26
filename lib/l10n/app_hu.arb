@@ -3198,6 +3198,7 @@
   "stadiumsBuildTitle": "Új stadion építése",
   "stadiumsOtherGrounds": "További stadionok",
   "stadiumsOtherGroundsBody": "Az adatbázisodban hozzáadva. Néhány hazai meccsnek adnak otthont; a tornák, a rendezési pályázatok és a stadionbevételek a fenti nemzeti készletből származnak.",
+  "stadiumsCostRise": "Az építés és a fenntartás költsége ciklusonként {step}%-kal nő, legfeljebb {cap}%-kal az első ciklus árai fölé.",
   "stadiumsBuildBody": "Elég drága: új stadion az általad választott városban, a következő ciklus elejétől használható.",
   "stadiumsBuildCity": "Város",
   "stadiumsBuildButton": "Építés: {cost}",
