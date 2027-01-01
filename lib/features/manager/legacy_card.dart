@@ -157,50 +157,48 @@ class _LegacyCardState extends ConsumerState<_LegacyCard> {
 
   Future<void> _pick(List<NationalStadium> grounds, StadiumRef current) async {
     final l = AppLocalizations.of(context);
-    final picked = await showModalBottomSheet<StadiumRef>(
+    final picked = await showAdaptiveSheet<StadiumRef>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => SafeArea(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-          ),
-          child: ListView(
-            shrinkWrap: true,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                child: Text(
-                  l.legacyPickGround,
-                  style: AppTypography.titleMedium,
-                ),
+      builder: (context) => ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+        ),
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Text(
+                l.legacyPickGround,
+                style: AppTypography.titleMedium,
               ),
-              for (final g in grounds)
-                ListTile(
-                  selected: g.ref == current,
-                  title: Text(g.name, style: AppTypography.plainMedium),
-                  subtitle: Text(
-                    g.city,
-                    style: AppTypography.plainSmall.copyWith(
-                      color: AppColors.onSurfaceVariant,
-                    ),
+            ),
+            for (final g in grounds)
+              ListTile(
+                selected: g.ref == current,
+                title: Text(g.name, style: AppTypography.plainMedium),
+                subtitle: Text(
+                  g.city,
+                  style: AppTypography.plainSmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
                   ),
-                  trailing: Text(
-                    l.legacyLevel(
-                      CoachLegacy.levelOf(
-                        CoachLegacy.pointsAt(
-                          widget.view.legacy,
-                          widget.view.career.nationId,
-                          g.ref,
-                        ),
+                ),
+                trailing: Text(
+                  l.legacyLevel(
+                    CoachLegacy.levelOf(
+                      CoachLegacy.pointsAt(
+                        widget.view.legacy,
+                        widget.view.career.nationId,
+                        g.ref,
                       ),
                     ),
-                    style: AppTypography.plainSmall,
                   ),
-                  onTap: () => Navigator.of(context).pop(g.ref),
+                  style: AppTypography.plainSmall,
                 ),
-            ],
-          ),
+                onTap: () => Navigator.of(context).pop(g.ref),
+              ),
+          ],
         ),
       ),
     );
