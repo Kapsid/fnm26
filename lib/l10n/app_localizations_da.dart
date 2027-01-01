@@ -20032,7 +20032,7 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multiplayer: op til 4 trænere i et rum, som skiftes til at spille, i op til 5 rum på én gang. Alle i rummet skal have Unlimited.';
+      'Multiplayer: op til 5 trænere i et rum, som skiftes til at spille, i op til 5 rum på én gang. Alle i rummet skal have Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

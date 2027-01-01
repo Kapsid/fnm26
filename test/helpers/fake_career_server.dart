@@ -35,6 +35,9 @@ class FakeCareerServer {
   int version = 0;
   bool down = false;
 
+  /// How many matches it was told of as they were kicked off.
+  int kickedOff = 0;
+
   OnlineApi as(String id) => OnlineApi(
     baseUrl: 'http://server.test',
     client: client,
@@ -113,6 +116,10 @@ class FakeCareerServer {
       case 'POST rooms/r1/parts':
         parts.addAll((body['parts']! as Map).cast());
         return {};
+      case 'POST rooms/r1/match':
+        if (body['version'] != version) return {'error': 'stale'};
+        if (turn != me) return {'error': 'not_your_turn'};
+        kickedOff++;
       case 'POST rooms/r1/start' || 'POST rooms/r1/career':
         if (phase == 'playing') {
           if (body['version'] != version) return {'error': 'stale'};
@@ -141,7 +148,8 @@ class FakeCareerServer {
 
   JsonMap _room({bool summary = false}) {
     final now = DateTime.now().millisecondsSinceEpoch;
-    final deadline = now + (expired ? -1000 : 21 * 3600 * 1000);
+    final deadline =
+        now + (expired ? -1000 : (settings['limit']! as int) * 1000);
     return {
       'id': 'r1',
       'code': 'K7MPXR',

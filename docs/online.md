@@ -60,6 +60,16 @@ running server:
 FNM_ONLINE_URL=http://127.0.0.1:8788 flutter test test/story/career_room_online_test.dart
 ```
 
+## Turns
+
+A room takes 2 to 5 managers in either mode and starts with two or more. A
+turn lasts 1, 3, 5, 15 or 30 minutes, 1 or 4 hours or a day
+(`RoomSettings.limits`, `LIMITS` in `server/src/room.ts`; the server still
+takes the older "none" and three days). A match kicked off in time has
+15 minutes of its own, once a turn, so a short limit never takes a match
+away; a rival has 3 minutes to come to a live one. With limits up to 15
+minutes the waiting phones look every 5 seconds, otherwise every 20.
+
 ## Purchases
 
 `server/src/purchases.ts` checks the store's own signature, so no key and no

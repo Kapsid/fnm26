@@ -20360,7 +20360,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'اللعب الجماعي: حتى 4 مدربين في الغرفة يلعبون بالتناوب، وفي 5 غرف في الوقت نفسه كحد أقصى. يحتاج كل من في الغرفة إلى الإصدار غير المحدود.';
+      'اللعب الجماعي: حتى 5 مدربين في الغرفة يلعبون بالتناوب، وفي 5 غرف في الوقت نفسه كحد أقصى. يحتاج كل من في الغرفة إلى الإصدار غير المحدود.';
 
   @override
   String get paywallBenefitCampaigns =>

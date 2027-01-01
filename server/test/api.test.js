@@ -435,8 +435,8 @@ test("a shared career: five managers, its pieces, turns that are saved on the wa
   const [a, b, c, d, e, f] = [await player(), await player(), await player(), await player(), await player(), await player()];
   const career = { ...settings, mode: "career", size: 5, limit: 259200, expiry: "forfeit", career: 3 };
   await refused("bad_request", a, "POST", "rooms", { ...career, career: undefined });
-  await refused("bad_request", a, "POST", "rooms", { ...career, limit: 300 });
-  await refused("bad_request", a, "POST", "rooms", { ...settings, size: 5 });
+  await refused("bad_request", a, "POST", "rooms", { ...career, limit: 120 });
+  await refused("bad_request", a, "POST", "rooms", { ...settings, size: 6 });
   const room = await good(a, "POST", "rooms", career);
   assert.equal(room.settings.expiry, "assistant");
   // A game that knows nothing of shared careers is told to update.
@@ -491,3 +491,44 @@ test("a shared career: five managers, its pieces, turns that are saved on the wa
   assert.deepEqual(await good(c, "GET", `${at}/game`), { version: 4, state: "s4" });
   await refused("not_playing", c, "POST", `${at}/turn`, { version: 4, state: "x", next: a.id, match: null });
 });
+
+test("a turn of a minute, in either mode: it runs out, but not under a match", async () => {
+  for (const mode of ["classic", "career"]) {
+    const [a, b] = [await player(), await player()];
+    const room = await good(a, "POST", "rooms", { ...settings, mode, size: 5, limit: 60, career: 3 });
+    await good(b, "POST", "join", { code: room.code, engine: 1, career: 3 });
+    const seats = { [a.id]: 1, [b.id]: 2 };
+    for (const p of [a, b]) {
+      await good(p, "POST", `rooms/${room.id}/team`, { nation: seats[p.id] });
+      await good(p, "POST", `rooms/${room.id}/ready`, { ready: true });
+    }
+    const at = `rooms/${room.id}`;
+    const begun = await good(a, "POST", `${at}/start`, { state: "s", parts: [], next: a.id, seats });
+    const left = (r) => Math.round((r.turn.deadline - r.now) / 1000);
+    assert.ok(left(begun) > 55 && left(begun) <= 60);
+    const [path, body] = mode === "career"
+      ? ["match", { version: 1 }]
+      : ["draft", { version: 1, state: "d", next: b.id, match: null }];
+    await refused("not_your_turn", b, "POST", `${at}/${path}`, body);
+    const playing = await good(a, "POST", `${at}/${path}`, body);
+    assert.ok(left(playing) > 890 && left(playing) <= 900);
+    // Once a turn.
+    const again = await good(a, "POST", `${at}/${path}`, body);
+    assert.equal(again.turn.deadline, playing.turn.deadline);
+    // The next one has the minute again.
+    const next = mode === "career"
+      ? await good(a, "POST", `${at}/career`, { version: 1, state: "t", parts: [], next: b.id, matches: [] })
+      : await good(a, "POST", `${at}/turn`, { version: 1, state: "t", next: b.id, match: null });
+    assert.ok(left(next) > 55 && left(next) <= 60);
+  }
+});
+
+for (const limit of [180, 300, 900, 1800, 3600, 14400, 86400]) {
+  test(`a limit of ${limit} seconds is on offer`, async () => {
+    const a = await player();
+    for (const mode of ["classic", "career"]) {
+      const room = await good(a, "POST", "rooms", { ...settings, mode, limit, size: 5, career: 1 });
+      assert.deepEqual([room.settings.limit, room.settings.size], [limit, 5]);
+    }
+  });
+}

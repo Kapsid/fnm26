@@ -6,9 +6,9 @@
 ## Multiplayer (Neomezené FNM)
 
 - **Společná kariéra pro 2 až 5 trenérů**, hlavní režim: každý vede svou zemi ve stejném světě a hraje normální kariéru, po tazích. Vzájemný zápas odehraje ten, kdo je na tahu, proti uložené sestavě soupeře.
-- **Klasický pohár** v místnosti pro 2 až 4 trenéry. Nejvýš pět místností najednou. Tým si vyberete, nebo je losujete všem.
+- **Klasický pohár** jako druhý režim, také pro 2 až 5 trenérů. Nejvýš pět místností najednou. Tým si vyberete, nebo je losujete všem.
 - **Živý zápas proti sobě** v Klasickém poháru, když se vaše týmy potkají, s pauzami (výchozí tři na trenéra a zápas, jde změnit).
-- **Limit na tah** a volba, co se stane, když vyprší: odehraje asistent, nebo prohra 0:3 (jen v Klasickém poháru).
+- **Limit na tah** od 1 minuty po 1 den a volba, co se stane, když vyprší: odehraje asistent, nebo prohra 0:3 (jen v Klasickém poháru).
 - **Vlastní databáze z Editoru** jako svět místnosti.
 - **Pozvánky** přezdívkou nebo kódem.
 - **Online profil:** přezdívka a vlajka, bez e-mailu a hesla; záložní kód ho přenese do jiného telefonu.

@@ -19937,7 +19937,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multipemain: hingga 4 pelatih dalam satu ruang, bermain bergiliran, di hingga 5 ruang sekaligus. Semua orang di ruang itu memerlukan Unlimited.';
+      'Multipemain: hingga 5 pelatih dalam satu ruang, bermain bergiliran, di hingga 5 ruang sekaligus. Semua orang di ruang itu memerlukan Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -19368,7 +19368,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      '멀티플레이: 한 방에 최대 4명의 감독이 차례대로 진행하며, 동시에 5개 방까지 참여할 수 있습니다. 방에 있는 모두에게 무제한이 필요합니다.';
+      '멀티플레이: 한 방에 최대 5명의 감독이 차례대로 진행하며, 동시에 5개 방까지 참여할 수 있습니다. 방에 있는 모두에게 무제한이 필요합니다.';
 
   @override
   String get paywallBenefitCampaigns =>

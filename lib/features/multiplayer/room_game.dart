@@ -783,9 +783,6 @@ class RoomScope extends ConsumerStatefulWidget {
   /// change under them.
   final bool follow;
 
-  /// How often a room is looked at while I wait for others.
-  static const Duration poll = Duration(seconds: 20);
-
   @override
   ConsumerState<RoomScope> createState() => _RoomScopeState();
 }
@@ -804,8 +801,14 @@ class _RoomScopeState extends ConsumerState<RoomScope> {
         final game = ref.read(roomGameProvider(widget.id));
         if (!game.isLoading) ref.invalidate(roomGameProvider(widget.id));
       });
-      _poll = Timer.periodic(RoomScope.poll, (_) {
+      const tick = Duration(seconds: 5);
+      var waited = Duration.zero;
+      _poll = Timer.periodic(tick, (_) {
         final game = ref.read(roomGameProvider(widget.id));
+        waited += tick;
+        final every = game.valueOrNull?.room.settings.poll;
+        if (waited < (every ?? const Duration(seconds: 20))) return;
+        waited = Duration.zero;
         // While a match of mine can be played nobody else can change a thing.
         if (game.isLoading || (game.valueOrNull?.myTurn ?? false)) return;
         ref.invalidate(roomGameProvider(widget.id));

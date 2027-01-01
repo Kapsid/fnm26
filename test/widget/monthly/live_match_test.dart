@@ -477,11 +477,11 @@ void main() {
     await pair.until(() => pair.screen(1).liveMinute >= 8);
     expect(pair.screen(1).mode, MatchViewMode.pitch);
     // The tactics key of a running match asks for a pause and opens them.
-    await tester.tap(pair.on(1, find.textContaining('0/5')).first);
+    await tester.tap(pair.on(1, find.textContaining('0/3')).first);
     await pair.until(() => pair.stopped);
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
-    await tester.tap(pair.on(0, find.textContaining('0/5')).first);
+    await tester.tap(pair.on(0, find.textContaining('0/3')).first);
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 400));
     final step = pair.live.stop!['step']! as int;
@@ -511,7 +511,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump(const Duration(milliseconds: 400));
       // Mine to see at once; the other one's only when play goes on.
-      expect(pair.on(i, find.textContaining('1/5')), findsWidgets);
+      expect(pair.on(i, find.textContaining('1/3')), findsWidgets);
     }
     await pair.done(0);
     await pair.done(1);

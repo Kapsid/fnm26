@@ -20373,7 +20373,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Мультиплеєр: до 4 тренерів у кімнаті, гра по черзі, до 5 кімнат одночасно. Unlimited потрібен кожному в кімнаті.';
+      'Мультиплеєр: до 5 тренерів у кімнаті, гра по черзі, до 5 кімнат одночасно. Unlimited потрібен кожному в кімнаті.';
 
   @override
   String get paywallBenefitCampaigns =>

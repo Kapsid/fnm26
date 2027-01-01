@@ -20237,7 +20237,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multiplayer: do 4 trenerów w pokoju, gra na tury, w maksymalnie 5 pokojach naraz. Każdy w pokoju potrzebuje Unlimited.';
+      'Multiplayer: do 5 trenerów w pokoju, gra na tury, w maksymalnie 5 pokojach naraz. Każdy w pokoju potrzebuje Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>

@@ -20307,7 +20307,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Мультиплеер: до 4 тренеров в комнате, игра по очереди, до 5 комнат одновременно. Unlimited нужен каждому в комнате.';
+      'Мультиплеер: до 5 тренеров в комнате, игра по очереди, до 5 комнат одновременно. Unlimited нужен каждому в комнате.';
 
   @override
   String get paywallBenefitCampaigns =>

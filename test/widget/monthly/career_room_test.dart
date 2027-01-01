@@ -134,13 +134,23 @@ void main() {
     final create = find.byKey(NewRoomScreen.createKey);
     await until(tester, () => sees(create));
     expect(find.text(enL.onlineCareerNote), findsOneWidget);
-    expect(find.text('5'), findsOneWidget);
+    // Nobody is asked for how many, and a turn may be short.
+    expect(find.text(enL.hubReviewPlayers), findsNothing);
+    for (final m in [1, 3, 5, 15, 30]) {
+      expect(find.text(enL.onlineMinutesShort(m)), findsOneWidget);
+    }
+    for (final h in [1, 4, 24]) {
+      expect(find.text(enL.onlineHoursShort(h)), findsOneWidget);
+    }
+    expect(find.text(enL.onlineNoLimit), findsNothing);
+    await tapOn(find.text(enL.onlineMinutesShort(3)));
     expect(find.text(enL.livePausesRule), findsNothing);
     await picture(tester, '1-new');
     await tapOn(create);
     final team = find.byKey(LobbyScreen.teamKey);
     await until(tester, () => sees(team));
     expect(server.settings['mode'], 'career');
+    expect([server.settings['size'], server.settings['limit']], [5, 180]);
 
     await tapOn(team);
     final search = find.byKey(LobbyScreen.searchKey);
@@ -169,6 +179,21 @@ void main() {
     expect(server.turn, 'me');
     expect(find.text(enL.onlineYourTurn), findsOneWidget);
     await picture(tester, '4-mine');
+
+    // The seconds run, and a match is given its time.
+    expect(find.textContaining(RegExp(r'^[23]:\d\d$')), findsOneWidget);
+    final hub =
+        '${Routes.hub}?careerId='
+        '${app().read(careerLinkProvider)!.careerId}';
+    expect(server.kickedOff, 0);
+    app().read(routerProvider).go(hub.replaceFirst(Routes.hub, Routes.match));
+    await tester.pump(const Duration(milliseconds: 300));
+    await until(tester, () => server.kickedOff > 0);
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 200));
+    }
+    app().read(routerProvider).go(hub);
+    await until(tester, () => sees(find.text(enL.onlineYourTurn)));
 
     // My turn goes on, and I wait.
     act();
@@ -201,7 +226,7 @@ void main() {
       await link.handOver(await link.open());
     });
     expect(server.turn, 'me');
-    await tester.pump(CareerRoomNotifier.poll);
+    await tester.pump(const Duration(seconds: 5));
     await until(
       tester,
       () => !sees(waiting) && sees(find.text(enL.onlineYourTurn)),
@@ -212,7 +237,7 @@ void main() {
     await until(tester, () => server.turn == 'bo');
     await until(tester, () => sees(waiting));
     server.expired = true;
-    await tester.pump(CareerRoomNotifier.poll);
+    await tester.pump(const Duration(seconds: 5));
     await until(
       tester,
       () => server.turn == 'me' && sees(find.text(enL.onlineYourTurn)),

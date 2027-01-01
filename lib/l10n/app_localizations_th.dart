@@ -19685,7 +19685,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'ผู้เล่นหลายคน: ผู้จัดการทีมสูงสุด 4 คนต่อห้อง ผลัดกันเล่น ได้พร้อมกันสูงสุด 5 ห้อง ทุกคนในห้องต้องมี Unlimited';
+      'ผู้เล่นหลายคน: ผู้จัดการทีมสูงสุด 5 คนต่อห้อง ผลัดกันเล่น ได้พร้อมกันสูงสุด 5 ห้อง ทุกคนในห้องต้องมี Unlimited';
 
   @override
   String get paywallBenefitCampaigns =>

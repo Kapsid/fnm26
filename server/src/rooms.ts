@@ -2,7 +2,7 @@ import { waitUntil } from "cloudflare:workers";
 import { checkNickname, isClean, nickKey } from "./names";
 import type { Player } from "./players";
 import { notify } from "./push";
-import { CAREER_LIMITS, LIMITS, MODES, type Reply, type Settings } from "./room";
+import { LIMITS, MAX_SIZE, MODES, type Reply, type Settings } from "./room";
 import { ApiError, type Env, type Json, bad, int, oneOf, randomCode, randomHex, str } from "./util";
 
 /** How many rooms one player may sit in at once. */
@@ -57,14 +57,14 @@ export async function create(env: Env, me: Player, body: Json) {
   const mode = oneOf(body, "mode", MODES);
   const career = mode === "career";
   const limit = int(body, "limit", 0, 259_200);
-  if (!(career ? CAREER_LIMITS : LIMITS).includes(limit as never)) throw bad();
+  if (!LIMITS.includes(limit as never)) throw bad();
   const world = body["world"] == null ? null : str(body, "world", 60);
   if (world !== null && !isClean(world)) throw new ApiError(400, "name_refused");
   const settings: Settings = {
     mode,
     year: int(body, "year", 1900, 2100),
     world,
-    size: int(body, "size", 2, career ? 5 : 4),
+    size: int(body, "size", 2, MAX_SIZE),
     pauses: int(body, "pauses", 0, 5),
     limit,
     // No match of a career is ever forfeited: the assistant plays it.

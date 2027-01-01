@@ -85,15 +85,12 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
   Future<void>? _sending;
   bool _gone = false;
 
-  /// How often the room is looked at while I wait for others.
-  static const Duration poll = Duration(seconds: 20);
-
   @override
   CareerRoomState? build() {
     final link = ref.watch(careerLinkProvider);
     final room = ref.watch(careerRoomOpenedProvider);
     if (link == null || room == null) return null;
-    _poll = Timer.periodic(poll, (_) => unawaited(look()));
+    _poll = Timer.periodic(room.settings.poll, (_) => unawaited(look()));
     ref.onDispose(() {
       _gone = true;
       _poll?.cancel();
@@ -136,6 +133,21 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
       if (e.code != 'stale' && e.code != 'not_your_turn') rethrow;
     }
     CareerRoomDoor.enter(_link.id);
+  }
+
+  /// A match of mine is being kicked off: the server gives it its time, so
+  /// that a short turn does not run out under it.
+  Future<void> kickOff() async {
+    final now = state;
+    if (now == null || !now.playableBy(_link.me)) return;
+    try {
+      final room = await _link.kickOff(now.room);
+      if (!_gone && identical(state, now)) {
+        state = CareerRoomState(room, held: now.held);
+      }
+    } on OnlineException {
+      // Somebody was quicker, or no connection: the next look tells.
+    }
   }
 
   /// Sends how far I have come after a match, without a word.
@@ -234,6 +246,9 @@ String? careerRoomRedirect(Ref ref, Uri to) {
     // Not now: the router may be asked in the middle of a build.
     scheduleMicrotask(() => CareerRoomDoor.leave('$to'));
     return hub;
+  }
+  if (const {Routes.match, Routes.youthMatch}.contains(to.path)) {
+    scheduleMicrotask(() => ref.read(careerRoomProvider.notifier).kickOff());
   }
   return const {
             Routes.match,

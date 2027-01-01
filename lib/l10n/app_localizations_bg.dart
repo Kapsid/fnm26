@@ -20110,7 +20110,7 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Мултиплейър: до 4 мениджъри в стая, които играят на ходове, в до 5 стаи едновременно. Всеки в стаята трябва да има Unlimited.';
+      'Мултиплейър: до 5 мениджъри в стая, които играят на ходове, в до 5 стаи едновременно. Всеки в стаята трябва да има Unlimited.';
 
   @override
   String get paywallBenefitCampaigns =>
