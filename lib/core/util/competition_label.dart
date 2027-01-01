@@ -331,15 +331,6 @@ _Swaps _worldSwaps(AppLocalizations l, ActiveWorld world) {
   for (final form in every) {
     to.putIfAbsent(form, () => form);
   }
-  // The world's own names too, so copy that already carries one ("Summer
-  // Games Paris") is not renamed a second time.
-  for (final (stored, _) in names) {
-    final named = world.competition(stored);
-    if (named == null || named.trim().isEmpty) continue;
-    for (final form in {named, named.toUpperCase()}) {
-      if (every.add(form)) to[form] = form;
-    }
-  }
   final renamedAny = to.entries.any((e) => e.key != e.value);
   final sorted = every.toList()..sort((a, b) => b.length - a.length);
   final swaps = (
