@@ -20,6 +20,7 @@ import 'package:fnm/domain/services/tactics/team_chemistry.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/match/match_providers.dart';
+import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -161,6 +162,53 @@ void main() {
       expect(row.predictability, greaterThan(0));
     },
   );
+
+  test('the drilling shown follows each match, played or skipped', () async {
+    // A player's report, 2027-01-01: 5-3-2 "unplayed" after a whole cycle
+    // of it. The strength panel, closed while still loading, kept the
+    // drilling provider alive, and every later visit to the squad screen
+    // read what it had held then.
+    final w = open();
+    await w.c.read(seedLoaderProvider).ensureSeeded();
+    final career =
+        (await w.c
+                .read(careerServiceProvider)
+                .create(nationId: czechia, managerName: 'M', rngSeed: 77))
+            .valueOrNull!;
+    await w.c
+        .read(tacticServiceProvider)
+        .setFormation(career.id, Formation.f532);
+
+    // What such a panel leaves behind: a hold nothing ever lets go of.
+    final hold = w.c.listen(shapeDrillingProvider(career.id), (_, _) {});
+    addTearDown(hold.close);
+
+    Future<double?> shown() async => (await w.c.read(
+      shapeDrillingProvider(career.id).future,
+    ))[Formation.f532];
+    Future<double?> stored() async =>
+        (await w.c
+                .read(tacticFamiliarityRepositoryProvider)
+                .forCareer(career.id))[Formation.f532]
+            ?.familiarity;
+
+    expect(await shown(), isNull);
+    final held = w.c.listen(matchPreviewProvider(career.id), (_, _) {});
+    final preview = (await w.c.read(matchPreviewProvider(career.id).future))!;
+    await w.c
+        .read(seasonServiceProvider)
+        .playPlayerMatch(career.id, preview.fixture, preview.result);
+    held.close();
+    final afterPlayed = await shown();
+    expect(afterPlayed, isNotNull);
+    expect(afterPlayed, await stored());
+
+    for (var i = 0; i < 6 && await stored() == afterPlayed; i++) {
+      await w.c.read(seasonServiceProvider).advance(career.id);
+    }
+    expect(await stored(), greaterThan(afterPlayed!));
+    expect(await shown(), await stored());
+  });
 
   test(
     'a played match records once; the world it catches up records nothing',
