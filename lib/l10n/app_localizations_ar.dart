@@ -12995,6 +12995,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'أُضيفت في قاعدة بياناتك. تستضيف بعض المباريات على أرضك؛ أما النهائيات وملفات الاستضافة ودخل الملاعب فتأتي من المجموعة الوطنية أعلاه.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'ميزانيتك غير المؤكدة تحجز ⁦$amount⁩ بالفعل. خفّضها لتوفير المال للأعمال.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'ترتفع تكاليف البناء والصيانة بنسبة $step% كل دورة، وبحد أقصى $cap% فوق أسعار الدورة الأولى.';
   }

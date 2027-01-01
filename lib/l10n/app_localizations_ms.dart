@@ -12720,6 +12720,11 @@ class AppLocalizationsMs extends AppLocalizations {
       'Ditambah dalam pangkalan data anda. Ia menjadi tuan rumah sebahagian perlawanan di laman sendiri; kejohanan akhir, bidaan tuan rumah dan pendapatan stadium datang daripada set kebangsaan di atas.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Bajet anda yang belum disahkan sudah menggunakan $amount. Kurangkannya untuk menyediakan wang bagi pembinaan.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Kos pembinaan dan penyelenggaraan naik $step% setiap kitaran, sehingga $cap% melebihi harga kitaran pertama.';
   }

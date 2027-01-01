@@ -12301,6 +12301,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'あなたのデータベースで追加されたもの。一部のホームゲームを開催しますが、本大会・開催地立候補・スタジアム収入は上のナショナルセットから算出されます。';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '未確定の予算ですでに$amountを使っています。工事の資金を空けるには配分を減らしてください。';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return '建設費と維持費はサイクルごとに$step%上がります。上限は最初のサイクルの価格の$cap%増です。';
   }

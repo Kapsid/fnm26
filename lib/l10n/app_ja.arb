@@ -3196,6 +3196,7 @@
   "stadiumsBuildTitle": "新スタジアムを建設",
   "stadiumsOtherGrounds": "その他のスタジアム",
   "stadiumsOtherGroundsBody": "あなたのデータベースで追加されたもの。一部のホームゲームを開催しますが、本大会・開催地立候補・スタジアム収入は上のナショナルセットから算出されます。",
+  "stadiumsBudgetSetAside": "未確定の予算ですでに{amount}を使っています。工事の資金を空けるには配分を減らしてください。",
   "stadiumsCostRise": "建設費と維持費はサイクルごとに{step}%上がります。上限は最初のサイクルの価格の{cap}%増です。",
   "stadiumsBuildBody": "費用はかなり高額です。選んだ都市に新スタジアムを建て、次のサイクル開始から使用できます。",
   "stadiumsBuildCity": "都市",

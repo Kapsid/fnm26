@@ -12680,6 +12680,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Veritabanında eklendi. Bazı iç saha maçlarına ev sahipliği yaparlar; turnuvalar, ev sahipliği adaylıkları ve stadyum gelirleri yukarıdaki ulusal setten gelir.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Onaylanmamış bütçen şimdiden $amount kullanıyor. İnşaata para ayırmak için bütçeyi azalt.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'İnşaat ve bakım maliyetleri her döngüde %$step artar, ilk döngünün fiyatlarının en fazla %$cap üzerine çıkar.';
   }

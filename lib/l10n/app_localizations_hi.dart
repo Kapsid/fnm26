@@ -12687,6 +12687,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपके डेटाबेस में जोड़े गए। ये कुछ घरेलू मैचों की मेज़बानी करते हैं; फ़ाइनल, मेज़बानी बोलियाँ और स्टेडियम आय ऊपर दिए राष्ट्रीय सेट से आती हैं।';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'आपके अपुष्ट बजट में $amount पहले ही लग चुके हैं। निर्माण के लिए पैसा बचाने को इसे घटाएँ।';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'निर्माण और रखरखाव की लागत हर चक्र में $step% बढ़ती है, पहले चक्र की कीमतों से अधिकतम $cap% ऊपर तक।';
   }

@@ -12953,6 +12953,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Добавлены в твоей базе данных. На них проходят некоторые домашние матчи; финалы, заявки на проведение и доход стадионов идут от национального набора выше.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Неутверждённый бюджет уже занимает $amount. Уменьши его, чтобы освободить деньги на строительство.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'Строительство и содержание дорожают на $step% каждый цикл, но не более чем на $cap% относительно цен первого цикла.';
   }

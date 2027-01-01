@@ -31,7 +31,11 @@ import 'package:fnm/domain/services/match/stadium/choreo.dart';
 import 'package:fnm/domain/services/match/stadium/match_weather.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
+import 'package:fnm/features/federation/budget_setup_screen.dart'
+    show budgetDraftProvider;
 import 'package:fnm/features/federation/fan_base_providers.dart';
+import 'package:fnm/features/federation/federation_service.dart'
+    show federationFundsProvider, financeViewProvider;
 import 'package:fnm/features/federation/national_stadium_providers.dart';
 import 'package:fnm/features/match/match_ground.dart';
 import 'package:fnm/features/settings/settings_providers.dart'
@@ -865,7 +869,7 @@ class Stadiums2Service {
       final g = estate.where((g) => g.ref == stadium).firstOrNull;
       if (g == null) return;
       final cost = repairCost(g, part, career.cyclePointer);
-      if (freeFunds(career) < cost) return;
+      if ((await worksFunds(_ref, career)).free < cost) return;
       await _repo.saveCondition(
         careerId,
         career.nationId,
@@ -931,7 +935,8 @@ class Stadiums2Service {
     )) {
       return RebuildBlock.thisCycle;
     }
-    if (freeFunds(career) < modulesCost(ground, modules, career.cyclePointer)) {
+    final funds = await worksFunds(_ref, career);
+    if (funds.free < modulesCost(ground, modules, career.cyclePointer)) {
       return RebuildBlock.funds;
     }
     return null;
@@ -1040,6 +1045,15 @@ class Stadiums2Service {
       ..invalidate(ticketPriceProvider(careerId))
       ..invalidate(venuePlanProvider(careerId))
       ..invalidate(venueOptionsProvider);
+    // Works are paid out of the balance the hub and the budget show. Only
+    // where one is on screen: in debug an invalidate starts a provider nobody
+    // reads, and drops it half loaded.
+    for (final shown in [
+      federationFundsProvider(careerId),
+      financeViewProvider(careerId),
+    ]) {
+      if (_ref.exists(shown)) _ref.invalidate(shown);
+    }
   }
 }
 
@@ -1106,6 +1120,7 @@ class Stadiums2View {
     required this.fillChange,
     required this.gatePerMatch,
     required this.freeFunds,
+    this.setAside = 0,
     required this.price,
     this.nation,
   });
@@ -1124,6 +1139,9 @@ class Stadiums2View {
   final int? fillChange;
   final int? gatePerMatch;
   final int freeFunds;
+
+  /// The unconfirmed budget's share, already off [freeFunds] ([worksFunds]).
+  final int setAside;
   final TicketPrice price;
 
   OverviewGround get national => grounds.first;
@@ -1142,6 +1160,7 @@ double? _meanFill(Iterable<HomeAttendance> rows) {
 final AutoDisposeFutureProviderFamily<Stadiums2View?, int>
 stadiums2OverviewProvider = FutureProvider.autoDispose
     .family<Stadiums2View?, int>((ref, careerId) async {
+      ref.watch(budgetDraftProvider(careerId));
       final career = await ref.watch(careerRepositoryProvider).byId(careerId);
       if (career == null) return null;
       final estate = await estate2(ref, career);
@@ -1194,6 +1213,7 @@ stadiums2OverviewProvider = FutureProvider.autoDispose
       final nations = await ref
           .read(nationRepositoryProvider)
           .forCareer(careerId);
+      final funds = await worksFunds(ref, career);
       return Stadiums2View(
         careerId: careerId,
         nationId: career.nationId,
@@ -1211,7 +1231,8 @@ stadiums2OverviewProvider = FutureProvider.autoDispose
         gatePerMatch: cycleRows.isEmpty
             ? null
             : cycleRows.fold<int>(0, (s, r) => s + r.gate) ~/ cycleRows.length,
-        freeFunds: freeFunds(career),
+        freeFunds: funds.free,
+        setAside: funds.setAside,
         price: await ticketPriceOf(
           ref.read(competitionRepositoryProvider),
           careerId,
@@ -1232,6 +1253,7 @@ class StadiumDetailView {
     required this.repairedThisCycle,
     required this.history,
     required this.freeFunds,
+    this.setAside = 0,
     required this.opponents,
   });
 
@@ -1248,6 +1270,9 @@ class StadiumDetailView {
   /// The works and modules, newest first: (cycle, what).
   final List<({int cycle, StadiumModule? module, StadiumWork? work})> history;
   final int freeFunds;
+
+  /// The unconfirmed budget's share, already off [freeFunds] ([worksFunds]).
+  final int setAside;
 
   /// The opponents' names by id.
   final Map<int, Nation> opponents;
@@ -1323,6 +1348,7 @@ stadiumDetailProvider = FutureProvider.autoDispose
       final nations = await ref
           .read(nationRepositoryProvider)
           .forCareer(a.careerId);
+      final funds = await worksFunds(ref, career);
       return StadiumDetailView(
         careerId: a.careerId,
         cycle: career.cyclePointer,
@@ -1339,7 +1365,8 @@ stadiumDetailProvider = FutureProvider.autoDispose
         },
         repairedThisCycle: repaired,
         history: history,
-        freeFunds: freeFunds(career),
+        freeFunds: funds.free,
+        setAside: funds.setAside,
         opponents: {for (final n in nations) n.id: n},
       );
     });

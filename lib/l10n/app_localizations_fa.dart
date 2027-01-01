@@ -12754,6 +12754,11 @@ class AppLocalizationsFa extends AppLocalizations {
       'در پایگاه داده شما اضافه شده‌اند. میزبان برخی بازی‌های خانگی هستند؛ مرحله نهایی، پیشنهادهای میزبانی و درآمد ورزشگاه از مجموعه ملی بالا می‌آید.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'بودجه تأییدنشده شما هم‌اکنون $amount را در نظر گرفته است. برای آزاد کردن پول ساخت‌وساز آن را کم کنید.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'هزینه‌های ساخت و نگهداری در هر دوره $step% افزایش می‌یابد، حداکثر تا $cap% بالاتر از قیمت‌های دوره اول.';
   }

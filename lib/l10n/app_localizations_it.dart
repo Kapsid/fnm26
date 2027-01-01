@@ -12828,6 +12828,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Aggiunti nel tuo database. Ospitano alcune partite in casa; le fasi finali, le candidature e gli incassi degli stadi vengono dall\'insieme nazionale qui sopra.';
 
   @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Il budget non ancora confermato impegna già $amount. Riducilo per liberare soldi per i lavori.';
+  }
+
+  @override
   String stadiumsCostRise(int step, int cap) {
     return 'I costi di costruzione e manutenzione aumentano del $step% a ogni ciclo, fino a un massimo del $cap% sopra i prezzi del primo ciclo.';
   }
