@@ -2910,22 +2910,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get achCatMatches => 'Mérkőzések';
 
   @override
-  String get achCatQualifications => 'Kvalifikációk';
-
-  @override
-  String get achCatTitles => 'Címek';
-
-  @override
-  String get achCatMisc => 'Egyéb';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Gólok';
-
-  @override
-  String get achCatStreaks => 'Sorozatok';
 
   @override
   String get achTierBronze => 'Bronz';
@@ -2988,7 +2973,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get achStreakWin5Desc => 'Nyerj meg öt mérkőzést egymás után.';
 
   @override
-  String get achStreakWin10 => 'Szárnyalás';
+  String get achStreakWin10 => 'Tíz egymás után';
 
   @override
   String get achStreakWin10Desc => 'Nyerj meg tíz mérkőzést egymás után.';
@@ -3006,7 +2991,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get achUnbeaten15Desc => 'Maradj veretlen tizenöt mérkőzésen át.';
 
   @override
-  String get achUnbeaten30 => 'Érinthetetlen';
+  String get achUnbeaten30 => 'Harminc veretlenül';
 
   @override
   String get achUnbeaten30Desc => 'Maradj veretlen harminc mérkőzésen át.';
@@ -3438,7 +3423,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'Egy keretbeli játékosod szerezzen 6 vagy több gólt egy vb-döntő tornán.';
 
   @override
-  String get achSweep => 'Tarolás';
+  String get achSweep => 'Világduplázás';
 
   @override
   String get achSweepDesc =>
@@ -6816,6 +6801,12 @@ class AppLocalizationsHu extends AppLocalizations {
   String get objectiveReachSemis => 'Bejutni az elődöntőbe';
 
   @override
+  String get objectiveTopThree => 'Az első három között végezni';
+
+  @override
+  String get objectiveTopTwo => 'Az első kettő között végezni';
+
+  @override
   String get objectiveReachQuarters => 'Bejutni a negyeddöntőbe';
 
   @override
@@ -9110,6 +9101,84 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Minden pont 2%-kal több pénzt hoz a szövetségtől, minden ciklusban.';
+
+  @override
+  String get managerSkillScouting => 'Játékosmegfigyelés';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Minden pont 4%-kal csökkenti a fiatalok megítélésének hibáját. 15-től az ellenfelekről szóló jelentések többet mondanak.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomácia';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Minden pont 1%-kal növeli a tornarendezési pályázataid esélyét. 5 pontonként a vezetőség kicsit türelmesebb.';
+
+  @override
+  String get managerSkillMotivation => 'Motiváció';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Minden pont 2%-kal enyhíti egy rossz sorozat hatását a morálra.';
+
+  @override
+  String get legacyTitle => 'Az edző öröksége';
+
+  @override
+  String legacyLevel(int level) {
+    return '$level. szint';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Tedd a felesleges pontokat egy stadionba. Amit építesz, ott látszik a 2D meccsen, és akkor is marad, ha munkahelyet váltasz. Az eredményekre nincs hatása.';
+
+  @override
+  String get legacyChange => 'Csere';
+
+  @override
+  String get legacyAddPoint => 'Pont hozzáadása';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Következő: $step. Hiányzó pontok: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Itt már minden felépült. Válassz másik stadiont.';
+
+  @override
+  String get legacyPickGround => 'Válassz stadiont';
+
+  @override
+  String get legacyStepBanner => 'Molinó a lelátón';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '$number. szobor';
+  }
+
+  @override
+  String get legacyStepStand => 'A nevedet viselő lelátó';
+
+  @override
+  String get legacyStepChoreo => 'Koreográfia a tiszteletedre';
+
+  @override
+  String get legacyStepStadium => 'A nevedet viselő stadion';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name lelátó';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name Stadion';
+  }
 
   @override
   String get managerStaff => 'A STÁBOD';
@@ -12706,6 +12775,16 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Az adatbázisodban hozzáadva. Néhány hazai meccsnek adnak otthont; a tornák, a rendezési pályázatok és a stadionbevételek a fenti nemzeti készletből származnak.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'A még jóvá nem hagyott költségvetésed már leköt ennyit: $amount. Csökkentsd, hogy pénz szabaduljon fel az építkezésre.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Az építés és a fenntartás költsége ciklusonként $step%-kal nő, legfeljebb $cap%-kal az első ciklus árai fölé.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -19960,7 +20039,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Többjátékos mód: legfeljebb 4 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
+      'Többjátékos mód: legfeljebb 5 edző egy szobában, felváltva játszva, egyszerre akár 5 szobában. A szobában mindenkinek Unlimited kell.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20197,7 +20276,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Döntse el, ki irányítja az U21-et és az U19-et';
+      'Döntse el, ki irányítja az U21-et, az U19-et és az U17-et';
 
   @override
   String get tourYouthBody =>
@@ -24329,15 +24408,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get studioCardsLookBlack => 'Fekete';
 
   @override
-  String get studioCardsFace => 'Arc';
-
-  @override
-  String get studioCardsGenerateFace => 'Új arc';
-
-  @override
-  String get studioCardsResetFace => 'Visszaállítás';
-
-  @override
   String get studioCardsSignature => 'Aláírás';
 
   @override
@@ -24409,9 +24479,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Rács';
-
-  @override
-  String get studioCardsMoreFaces => 'Több';
 
   @override
   String get studioSupportBlurb =>
@@ -24812,12 +24879,18 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'A Nyári Játékok labdarúgása ebben a karrierben ki van kapcsolva. Kapcsold be a Beállításokban: a következő ciklustól indul.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'A Nyári Játékok labdarúgása a következő ciklustól indul.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: négyévente 16 U23-as csapat, mindegyikben legfeljebb $max korhatár feletti játékossal. Nem számít bele a világranglistába.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: a következő ciklustól indul.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24828,14 +24901,16 @@ class AppLocalizationsHu extends AppLocalizations {
   String get summerGamesNameSquad => 'Keret kihirdetése';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Keret kihirdetése';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'A csapatod nem jutott ki erre a tornára.';
 
   @override
   String get summerGamesNoHistory => 'Még egy torna sem zajlott le.';
-
-  @override
-  String get settingsCareerHeading => 'Ez a karrier';
 
   @override
   String get settingsGameHeading => 'Játékbeállítások';
@@ -24846,13 +24921,6 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'A díj évének meccsei, góljai, gólpasszai és kapott gól nélküli meccsei minden jelölt mellett.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Labdarúgás a Nyári Játékokon';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Négyévente megrendezett U23-as torna, két évvel a világbajnokság után. A változás a következő ciklustól érvényes.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25073,9 +25141,48 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Egy győzelem $points pontot ér. A tornákra kijutás és a továbbjutás továbbiakat ad.';
+  String get monthlyScoring => 'Miért jár pont';
+
+  @override
+  String monthlyEach(int points) {
+    return 'egyenként $points';
   }
+
+  @override
+  String get monthlyUpsets => 'Győzelmek erősebbek ellen';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'egyenként további $points, ha az ellenfél legalább $places hellyel előrébb áll a ranglistán';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Megnyert csoportok';
+
+  @override
+  String get monthlyCups => 'Kupák';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts a kieséses szakaszért, $runnerUp a döntőért, $title a címért. Regionális kupa: $regional a címért.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Pótselejtező';
+
+  @override
+  String get monthlyBestCounts =>
+      'A bajnokságok és a kupák egyszer számítanak, a legjobb eredménnyel. A meccsek és a csoportok mindig összeadódnak.';
+
+  @override
+  String get monthlySumCounts =>
+      'Minden összeadódik, amit az egyes ciklusokban elérsz.';
 
   @override
   String get monthlyOffline => 'Offline is játszható';
@@ -25115,7 +25222,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'A szoba minden játékosának Unlimited kell.';
 
   @override
-  String get multiplayerPlayers => 'Legfeljebb 4 játékos egy szobában';
+  String get multiplayerPlayers => 'Legfeljebb 5 játékos egy szobában';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25820,6 +25927,281 @@ class AppLocalizationsHu extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Ez a kód nem működik. Ellenőrizd, és próbáld újra.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentális U17-es bajnokság';
+
+  @override
+  String get compWorldU17 => 'U17-es világbajnokság';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentális U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-es vb';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Ennek a csapatnak a bajnokságai a következő ciklusával indulnak.';
+
+  @override
+  String get matchIntroSkip => 'Koppintson a kihagyáshoz';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Kör átadása: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'A naptár mindenkire vár';
+
+  @override
+  String get onlineMode => 'Mód';
+
+  @override
+  String get onlineCareer => 'Közös karrier';
+
+  @override
+  String get onlineCareerNote =>
+      'Egy világ, és mindenkinek saját csapata van. Felváltva játszotok, és a csapataitok találkoznak.';
+
+  @override
+  String get onlineCareerStart => 'Karrier indítása';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'A karrier akkor indulhat, ha mindenki kész.';
+
+  @override
+  String get onlineCareerLoading => 'Karrier betöltése';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'A segéd játszik $player helyett';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Közben nézelődhetsz és beállíthatod a csapatodat.';
+
+  @override
+  String get onlineCareerNews => 'A karrier továbbhaladt';
+
+  @override
+  String get onlineCareerLoad => 'Újdonságok betöltése';
+
+  @override
+  String get onlineOnTurn => 'most jön';
+
+  @override
+  String get achComebacks => 'A fordítás királyai';
+
+  @override
+  String get achComebacksDesc => 'Nyerj meg tíz mérkőzést hátrányból.';
+
+  @override
+  String get achLateWinner => 'Az utolsó pillanatban';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Nyerj a 90. percben vagy később szerzett góllal.';
+
+  @override
+  String get achTenMen => 'Tíz emberrel';
+
+  @override
+  String get achTenMenDesc =>
+      'Nyerj meg egy mérkőzést, amelyen kiállították egy játékosodat.';
+
+  @override
+  String get achGiant => 'Óriásölő';
+
+  @override
+  String get achGiantDesc =>
+      'Győzz le egy legalább 50 hellyel előtted álló csapatot.';
+
+  @override
+  String get achBeatFirst => 'Trónfosztás';
+
+  @override
+  String get achBeatFirstDesc => 'Győzd le a világelsőt.';
+
+  @override
+  String get achWcKnockout => 'Ki a csoportból';
+
+  @override
+  String get achWcKnockoutDesc => 'Juss a világbajnokság kieséses szakaszába.';
+
+  @override
+  String get achWcQuarter => 'A legjobb nyolc között';
+
+  @override
+  String get achWcQuarterDesc => 'Juss a világbajnokság negyeddöntőjébe.';
+
+  @override
+  String get achWcMedal => 'Világbajnoki érem';
+
+  @override
+  String get achWcMedalDesc => 'Végezz az első háromban a világbajnokságon.';
+
+  @override
+  String get achContMedal => 'Kontinentális érem';
+
+  @override
+  String get achContMedalDesc => 'Nyerj érmet a kontinentális bajnokságodon.';
+
+  @override
+  String get achHost => 'Házigazda';
+
+  @override
+  String get achHostDesc => 'Rendezz világ- vagy kontinentális bajnokságot.';
+
+  @override
+  String get achClimb25 => 'Felfelé';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Lépj előre $count helyet a világranglistán egy válogatottal.';
+  }
+
+  @override
+  String get achClimb50 => 'Meteorikus felemelkedés';
+
+  @override
+  String get achRankFirst => 'A világ tetején';
+
+  @override
+  String get achRankFirstDesc => 'Vezesd a világranglistát.';
+
+  @override
+  String get achYouthDebut => 'Saját nevelés';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Mutass be a felnőttcsapatban egy ifjúsági csapataidban nevelt játékost.';
+
+  @override
+  String get achYouthEleven => 'Tizenegy saját nevelés';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Szerepeltess a felnőttcsapatban tizenegy ifjúsági csapataidban nevelt játékost.';
+
+  @override
+  String get achYouthPillar => 'Itt nőtt fel';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Egy ifjúsági csapataidban nevelt játékos érje el az 50 felnőtt válogatottságot.';
+
+  @override
+  String get achGoldenGeneration => 'Arany generáció';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Nyerd meg a kontinentális címet az U-17, az U-19 és az U-21 csapattal.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Egy játékosod legyen egy világ- vagy kontinentális bajnokság legjobbja.';
+
+  @override
+  String get achPlayerOfYearDesc => 'Egy játékosod legyen az év világjátékosa.';
+
+  @override
+  String get achCaps100 => 'Százszoros válogatott';
+
+  @override
+  String get achCaps100Desc => 'Egy játékosod érje el a 100 válogatottságot.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age: ott a bajnokságon';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age kontinensbajnokok';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age: ott a világbajnokságon';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age világbajnokok';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Kvalifikáld magad: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Nyerd meg: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Mérföldkövek';
+
+  @override
+  String get achNearest => 'Elérhető közelségben';
+
+  @override
+  String get achLatest => 'Legutóbbiak';
+
+  @override
+  String get achCategories => 'Kategóriák';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Most megnyerhető: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Más kontinensek';
+
+  @override
+  String get achRegionalCups => 'Regionális kupák';
+
+  @override
+  String get achOtherTeam => 'Más válogatott';
+
+  @override
+  String get achNotYet => 'Még nem';
+
+  @override
+  String achToGo(String count) {
+    return 'még $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'A sor végén további fokozatok nyílnak: 5000 győzelem, 10 000 mérkőzés és még több. Ezek nem számítanak az összesbe.';
+
+  @override
+  String get achGraduates => 'Saját nevelésűek';
+
+  @override
+  String get achWholeCareer => 'Az egész karrier';
+
+  @override
+  String get achStepChampionship => 'Torna';
+
+  @override
+  String get achStepTitle => 'Cím';
+
+  @override
+  String get achStepWorlds => 'Vb-részvétel';
+
+  @override
+  String get achStepMedal => 'Érem';
 
   @override
   String get settingsFullscreenTitle => 'Teljes képernyő';

@@ -625,11 +625,12 @@ class MatchResult {
 
   int get awayPossession => 100 - homePossession;
 
-  /// The plan each side held for the most minutes of the ninety, live changes
-  /// included: the shape and the instructions it was actually playing, not
-  /// the ones on its team sheet. Two plans are the same when they share a
-  /// formation and a [TeamChemistry.planKey], and a tie goes to the one held
-  /// later (what the side finished on). Null when not recorded.
+  /// The plan each side played for most of the ninety, live changes included:
+  /// the shape it held for the most minutes, whatever its instructions, and
+  /// the instructions held longest in that shape (the same ones when they
+  /// share a [TeamChemistry.planKey]), not the ones on its team sheet. A tie
+  /// goes to the one held later (what the side finished on). Null when not
+  /// recorded.
   ///
   /// This is what the opposition's video room sees of a match, so it is what
   /// the manager's drilling records: a decoy plan named on the sheet and
@@ -815,21 +816,46 @@ class _Live {
     );
   }
 
-  /// The plan held for the most minutes; a tie goes to the one held later.
+  /// The shape held for the most minutes, with the instructions held longest
+  /// in it; a tie goes to the one held later.
+  ///
+  /// The shape is settled first, over all its instructions together. Judged
+  /// per plan, a manager who adjusted his dials during the match split his
+  /// shape's minutes between them, and another shape he only ended the match
+  /// in was recorded as the one he played: his own never grew drilled.
   FieldedPlan get dominantPlan {
-    (Formation, int)? best;
-    for (final e in _planMinutes.entries) {
-      final b = best == null ? null : _planMinutes[best]!;
+    final shapes = <Formation, ({int minutes, int last})>{};
+    for (final MapEntry(key: (shape, _), value: held)
+        in _planMinutes.entries) {
+      final was = shapes[shape];
+      shapes[shape] = (
+        minutes: (was?.minutes ?? 0) + held.minutes,
+        last: max(was?.last ?? 0, held.last),
+      );
+    }
+    Formation? shape;
+    for (final e in shapes.entries) {
+      final b = shapes[shape];
       if (b == null ||
           e.value.minutes > b.minutes ||
           (e.value.minutes == b.minutes && e.value.last > b.last)) {
-        best = e.key;
+        shape = e.key;
       }
     }
-    if (best == null) {
+    if (shape == null) {
       return (formation: formation, instructions: instructions);
     }
-    return (formation: best.$1, instructions: _planMinutes[best]!.instructions);
+    ({int minutes, int last, TacticalInstructions instructions})? best;
+    for (final e in _planMinutes.entries) {
+      if (e.key.$1 != shape) continue;
+      final b = best;
+      if (b == null ||
+          e.value.minutes > b.minutes ||
+          (e.value.minutes == b.minutes && e.value.last > b.last)) {
+        best = e.value;
+      }
+    }
+    return (formation: shape, instructions: best!.instructions);
   }
 
   /// The formation's attacker / defender counts, fixed when the shape is set

@@ -6,9 +6,9 @@ import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
 
-/// The three youth competitions of 1.2.0 (no trademarks: the copy names
-/// them "Continental U-21 Championship", "Continental U-19 Championship" and
-/// "World U-20 Championship").
+/// The youth competitions (no trademarks: the copy names them "Continental
+/// U-21 Championship", "World U-20 Championship" and so on). Kept in this
+/// order: new ones go last.
 enum YouthCompKind {
   /// A confederation's U-21 championship: finals in June of the odd years,
   /// qualifying groups the autumn and spring before.
@@ -27,6 +27,15 @@ enum YouthCompKind {
   /// under-23 sides with up to three over-age men each (see `SummerGames`).
   /// Played only in a career that has it on (`SummerGames.kind`).
   summerGames,
+
+  /// A confederation's U-17 championship: every year, a qualifying
+  /// mini-group in October and March, finals in May. Played only in a cycle
+  /// stamped [YouthCalendar.u17Kind].
+  u17,
+
+  /// The World U-17 Championship: October-November of the odd years, the
+  /// best of that spring's continental finals.
+  worldU17,
 }
 
 extension YouthCompKindX on YouthCompKind {
@@ -35,6 +44,15 @@ extension YouthCompKindX on YouthCompKind {
     YouthCompKind.u21 => TeamLevel.u21,
     YouthCompKind.u19 || YouthCompKind.worldU20 => TeamLevel.u19,
     YouthCompKind.summerGames => TeamLevel.u23,
+    YouthCompKind.u17 || YouthCompKind.worldU17 => TeamLevel.u17,
+  };
+
+  /// The continental championship whose finals fill a world championship;
+  /// null for any other competition.
+  YouthCompKind? get feeder => switch (this) {
+    YouthCompKind.worldU20 => YouthCompKind.u19,
+    YouthCompKind.worldU17 => YouthCompKind.u17,
+    _ => null,
   };
 }
 
@@ -86,6 +104,8 @@ class YouthEdition {
 /// | Continental U-21 | W-3, W-1 | Sep-Nov F-1 and Mar F, 8 dates | June F |
 /// | Continental U-19 | W-3, W-2, W-1, W | Nov F-1 (2) and Mar F (1) | 1-11 July F |
 /// | World U-20 | W-3, W-1 | the U-19 continental finals of F | 20 Sep-8 Oct F |
+/// | Continental U-17 | W-3, W-2, W-1, W | Oct F-1 (2) and Mar F (1) | 12-28 May F |
+/// | World U-17 | W-3, W-1 | the U-17 continental finals of F | 20 Oct-7 Nov F |
 ///
 /// The youth sides play in the senior side's international windows (a day
 /// or two off its dates); the senior side has first call on every player.
@@ -99,17 +119,24 @@ abstract final class YouthCalendar {
   /// mark, so its youth competitions start next cycle (owner answer 3).
   static const String kind = 'youth1';
 
+  /// The per-cycle marker of the U-17 championships, stamped beside [kind]:
+  /// a cycle under way when the U-17 side arrived has none, so its U-17
+  /// football starts with the next cycle.
+  static const String u17Kind = 'youth17';
+
   /// The World Championship year of [cycle] (`CareerService.worldCupYear`).
   static int wcYear(int cycle) => 2030 + 4 * cycle;
 
   /// The cycle a World Championship year [wc] closes.
   static int cycleOfWcYear(int wc) => (wc - 2030) ~/ 4;
 
-  /// Every edition [cycle] plays, for [confederations].
+  /// Every edition [cycle] plays, for [confederations]; the U-17's, last,
+  /// only with [u17].
   static List<YouthEdition> editionsOf(
     int cycle,
-    Iterable<Confederation> confederations,
-  ) {
+    Iterable<Confederation> confederations, {
+    bool u17 = true,
+  }) {
     final w = wcYear(cycle);
     return [
       for (final y in [w - 3, w - 1])
@@ -118,11 +145,17 @@ abstract final class YouthCalendar {
         for (final c in confederations) YouthEdition(YouthCompKind.u19, c, y),
       for (final y in [w - 3, w - 1])
         YouthEdition(YouthCompKind.worldU20, null, y),
+      if (u17) ...[
+        for (final y in [w - 3, w - 2, w - 1, w])
+          for (final c in confederations) YouthEdition(YouthCompKind.u17, c, y),
+        for (final y in [w - 3, w - 1])
+          YouthEdition(YouthCompKind.worldU17, null, y),
+      ],
     ];
   }
 
   /// The qualifying dates of an edition with finals in [year] (none for the
-  /// World U-20).
+  /// world championships).
   static List<DateTime> qualifyingDates(YouthCompKind kind, int year) =>
       switch (kind) {
         YouthCompKind.u21 => [
@@ -140,7 +173,14 @@ abstract final class YouthCalendar {
           DateTime(year - 1, 11, 16),
           DateTime(year, 3, 25),
         ],
-        YouthCompKind.worldU20 || YouthCompKind.summerGames => const [],
+        YouthCompKind.u17 => [
+          DateTime(year - 1, 10, 11),
+          DateTime(year - 1, 10, 15),
+          DateTime(year, 3, 26),
+        ],
+        YouthCompKind.worldU20 ||
+        YouthCompKind.worldU17 ||
+        YouthCompKind.summerGames => const [],
       };
 
   /// [rounds] of qualifying spread over [dates], first and last kept.
@@ -172,6 +212,16 @@ abstract final class YouthCalendar {
           DateTime(year, 9, 23),
           DateTime(year, 9, 26),
         ],
+        YouthCompKind.u17 => [
+          DateTime(year, 5, 12),
+          DateTime(year, 5, 15),
+          DateTime(year, 5, 18),
+        ],
+        YouthCompKind.worldU17 => [
+          DateTime(year, 10, 20),
+          DateTime(year, 10, 23),
+          DateTime(year, 10, 26),
+        ],
         YouthCompKind.summerGames => SummerGames.groupDates(year),
       };
 
@@ -196,6 +246,16 @@ abstract final class YouthCalendar {
         YouthStage.quarterFinal: DateTime(year, 9, 30),
         YouthStage.semiFinal: DateTime(year, 10, 4),
         YouthStage.finalMatch: DateTime(year, 10, 8),
+      },
+      YouthCompKind.u17 => {
+        YouthStage.quarterFinal: DateTime(year, 5, 21),
+        YouthStage.semiFinal: DateTime(year, 5, 24),
+        YouthStage.finalMatch: DateTime(year, 5, 28),
+      },
+      YouthCompKind.worldU17 => {
+        YouthStage.quarterFinal: DateTime(year, 10, 30),
+        YouthStage.semiFinal: DateTime(year, 11, 3),
+        YouthStage.finalMatch: DateTime(year, 11, 7),
       },
       YouthCompKind.summerGames => const <String, DateTime>{},
     };
@@ -231,10 +291,10 @@ abstract final class YouthStage {
 /// The shape of each youth competition.
 abstract final class YouthFormat {
   /// How many sides an edition's finals hold: Europe's and Asia's U-21 16,
-  /// Oceania 4, everyone else 8; the World U-20 16.
+  /// Oceania 4, everyone else 8; the World U-20 and U-17 16.
   static int finalsSize(YouthCompKind kind, Confederation? conf) =>
       switch ((kind, conf)) {
-        (YouthCompKind.worldU20, _) => 16,
+        (YouthCompKind.worldU20 || YouthCompKind.worldU17, _) => 16,
         (YouthCompKind.summerGames, _) => SummerGames.finalsSize,
         (_, Confederation.oceania) => 4,
         (YouthCompKind.u21, Confederation.europe) => 16,
@@ -243,11 +303,12 @@ abstract final class YouthFormat {
       };
 
   /// Whether a qualifying group plays home and away (the U-21's), or once
-  /// (the U-19's mini-groups).
+  /// (the U-19's and U-17's mini-groups).
   static bool qualifyingTwice(YouthCompKind kind) => kind == YouthCompKind.u21;
 
-  /// The World U-20 places each confederation's U-19 finals earn (16).
-  static const Map<Confederation, int> worldU20Berths = {
+  /// The World U-20 places each confederation's U-19 finals earn, and the
+  /// World U-17 places its U-17 finals do (16).
+  static const Map<Confederation, int> worldBerths = {
     Confederation.europe: 5,
     Confederation.southAmerica: 3,
     Confederation.africa: 3,

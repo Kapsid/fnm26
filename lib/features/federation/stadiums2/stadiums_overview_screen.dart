@@ -213,6 +213,10 @@ class StadiumsOverviewScreen extends ConsumerWidget {
             ],
           ),
         ),
+        BudgetSetAsideNote(
+          setAside: v.setAside,
+          padding: const EdgeInsets.only(top: 6),
+        ),
         if (v.gatePerMatch case final gate?) ...[
           const SizedBox(height: 6),
           // The tile is the whole take; most of it pays for the match.

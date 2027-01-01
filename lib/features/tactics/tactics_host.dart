@@ -107,6 +107,7 @@ class TacticsHost {
     final nominal = switch (team) {
       TeamLevel.u21 => 21,
       TeamLevel.u19 => 19,
+      TeamLevel.u17 => 17,
       // The Summer Games' side marks its over-age men itself (see
       // [summerGamesYear]).
       TeamLevel.senior || TeamLevel.u23 => null,

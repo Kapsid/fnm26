@@ -6,6 +6,7 @@ import 'package:drift/drift.dart';
 import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/repositories/intl_retirement_cache.dart';
 import 'package:fnm/data/repositories/mappers.dart';
+import 'package:fnm/domain/services/online/shared_career.dart';
 import 'package:fnm/domain/entities/career.dart';
 // FederationInvestment typedef.
 import 'package:fnm/domain/repositories/career_repository.dart';
@@ -222,6 +223,9 @@ class DriftCareerRepository implements CareerRepository {
       ManagerSkill.tactical => 'skill_tactical',
       ManagerSkill.youthDevelopment => 'skill_youth_development',
       ManagerSkill.negotiation => 'skill_negotiation',
+      ManagerSkill.scouting => 'skill_scouting',
+      ManagerSkill.diplomacy => 'skill_diplomacy',
+      ManagerSkill.motivation => 'skill_motivation',
     };
     await _db.customStatement(
       'UPDATE careers SET $column = MIN($column + 1, ?) WHERE id = ?',
@@ -407,6 +411,18 @@ class DriftCareerRepository implements CareerRepository {
     ];
   }
 
+  /// Filed under [careerId], or under one of the other managers' numbers when
+  /// it is a career they share (see [SharedCareer]).
+  static Expression<bool> _filedUnder(
+    GeneratedColumn<int> column,
+    int careerId,
+  ) => SharedCareer.isShared(careerId)
+      ? column.isBetweenValues(
+          careerId,
+          careerId + SharedCareer.maxSeats,
+        )
+      : column.equals(careerId);
+
   @override
   Future<List<NaturalizationLink>> acceptedNaturalizations(
     int careerId,
@@ -414,17 +430,23 @@ class DriftCareerRepository implements CareerRepository {
     final rows =
         await (_db.select(_db.naturalizedPlayers)..where(
               (t) =>
-                  t.careerId.equals(careerId) &
+                  _filedUnder(t.careerId, careerId) &
                   (t.status.equals('accepted') |
                       t.status.like('$poachedStatusPrefix%')),
             ))
             .get();
+    // The men of a waiting manager of a shared career play for his nation.
+    final theirs = <int, int>{
+      if (SharedCareer.isShared(careerId))
+        for (final c in await _db.select(_db.careers).get())
+          if (c.id != careerId) c.id: c.nationId,
+    };
     final out = <NaturalizationLink>[];
     for (final r in rows) {
       // A player lured away by a rival carries the rival in his status; one
       // this build cannot read is left out rather than sent to nowhere.
       final target = r.status == 'accepted'
-          ? null
+          ? theirs[r.careerId]
           : int.tryParse(r.status.substring(poachedStatusPrefix.length));
       if (r.status != 'accepted' && target == null) continue;
       out.add((

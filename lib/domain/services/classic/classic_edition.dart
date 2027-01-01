@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/services/competition/tournament_calendar.dart';
 import 'package:fnm/domain/services/competition/venues.dart';
+import 'package:fnm/domain/services/tactics/substitution_rules.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
 
 /// One team at a Classic Cup edition: the nation and how strong it was THEN,
@@ -381,6 +382,15 @@ class ClassicEdition {
   /// Whether the era's tables split teams still level on goals by their own
   /// meetings: the World Championship from 1994.
   bool get eraHeadToHead => !isEurope && year >= 1994;
+
+  /// The changes each side may make. Five, and a sixth in extra time, from
+  /// Europe's 2020 (played in 2021, the first finals under the five-change
+  /// law); three before it, with a fourth in extra time at the World
+  /// Championship of 2018 alone. The finals before 1998 really allowed fewer
+  /// (two from 1970, none until then): they play with three too, so that a
+  /// manager always has a bench to use.
+  SubLimit get subLimit =>
+      year >= 2020 ? kSubLimit : (ninety: 3, extraTime: year == 2018 ? 4 : 3);
 
   /// Two seeds per group who meet only the two unseeded teams (1954): four
   /// matches a group over two matchdays. The seeds are drawn first.

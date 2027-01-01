@@ -2960,22 +2960,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achCatMatches => 'Partidos';
 
   @override
-  String get achCatQualifications => 'Clasificaciones';
-
-  @override
-  String get achCatTitles => 'Títulos';
-
-  @override
-  String get achCatMisc => 'Varios';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Goles';
-
-  @override
-  String get achCatStreaks => 'Rachas';
 
   @override
   String get achTierBronze => 'Bronce';
@@ -3038,7 +3023,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achStreakWin5Desc => 'Gana cinco partidos seguidos.';
 
   @override
-  String get achStreakWin10 => 'En racha';
+  String get achStreakWin10 => 'Diez seguidas';
 
   @override
   String get achStreakWin10Desc => 'Gana diez partidos seguidos.';
@@ -3056,7 +3041,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get achUnbeaten15Desc => 'Encadena quince partidos invicto.';
 
   @override
-  String get achUnbeaten30 => 'Intocable';
+  String get achUnbeaten30 => 'Treinta sin perder';
 
   @override
   String get achUnbeaten30Desc => 'Encadena treinta partidos invicto.';
@@ -3489,7 +3474,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Que un jugador de tu plantilla marque 6 o más goles en la fase final del Campeonato del Mundo.';
 
   @override
-  String get achSweep => 'Pleno';
+  String get achSweep => 'Doblete mundial';
 
   @override
   String get achSweepDesc =>
@@ -6885,6 +6870,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get objectiveReachSemis => 'Llegar a semifinales';
 
   @override
+  String get objectiveTopThree => 'Acabar entre los tres primeros';
+
+  @override
+  String get objectiveTopTwo => 'Acabar entre los dos primeros';
+
+  @override
   String get objectiveReachQuarters => 'Llegar a cuartos de final';
 
   @override
@@ -9224,6 +9215,84 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Cada punto es un 2% más de dinero de la federación, en cada ciclo.';
+
+  @override
+  String get managerSkillScouting => 'Ojeo';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Cada punto reduce un 4% el error al valorar a un joven. Desde 15, los informes sobre rivales dicen más.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomacia';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Cada punto da un 1% más de opciones a tus candidaturas para organizar un torneo. Cada 5 puntos, la directiva es algo más paciente.';
+
+  @override
+  String get managerSkillMotivation => 'Motivación';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Cada punto reduce un 2% el efecto de una mala racha en la moral.';
+
+  @override
+  String get legacyTitle => 'Legado del entrenador';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Nivel $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Invierte los puntos sobrantes en un estadio. Lo que construyas se ve allí en el partido 2D y se queda aunque cambies de trabajo. No afecta a los resultados.';
+
+  @override
+  String get legacyChange => 'Cambiar';
+
+  @override
+  String get legacyAddPoint => 'Añadir un punto';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Siguiente: $step. Puntos que faltan: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Aquí ya está todo construido. Elige otro estadio.';
+
+  @override
+  String get legacyPickGround => 'Elige un estadio';
+
+  @override
+  String get legacyStepBanner => 'Pancarta en la grada';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Estatua $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Grada con tu nombre';
+
+  @override
+  String get legacyStepChoreo => 'Coreografía en tu honor';
+
+  @override
+  String get legacyStepStadium => 'Estadio con tu nombre';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Grada $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Estadio $name';
+  }
 
   @override
   String get managerStaff => 'TU CUERPO TÉCNICO';
@@ -12838,6 +12907,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Añadidos en tu base de datos. Acogen algunos partidos como local; las fases finales, las candidaturas y los ingresos de estadios salen del conjunto nacional de arriba.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Tu presupuesto sin confirmar ya usa $amount. Redúcelo para liberar dinero para obras.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'La construcción y el mantenimiento se encarecen un $step% cada ciclo, hasta un máximo del $cap% sobre los precios del primer ciclo.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -20127,7 +20206,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Multijugador: hasta 4 seleccionadores por sala, por turnos, en hasta 5 salas a la vez. Todos en la sala necesitan Ilimitado.';
+      'Multijugador: hasta 5 seleccionadores por sala, por turnos, en hasta 5 salas a la vez. Todos en la sala necesitan Ilimitado.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20365,7 +20444,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Elige quién dirige la sub-21 y la sub-19';
+      'Elige quién dirige la sub-21, la sub-19 y la sub-17';
 
   @override
   String get tourYouthBody =>
@@ -24524,15 +24603,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get studioCardsLookBlack => 'Negro';
 
   @override
-  String get studioCardsFace => 'Cara';
-
-  @override
-  String get studioCardsGenerateFace => 'Generar cara';
-
-  @override
-  String get studioCardsResetFace => 'Restablecer';
-
-  @override
   String get studioCardsSignature => 'Firma';
 
   @override
@@ -24604,9 +24674,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Cuadrícula';
-
-  @override
-  String get studioCardsMoreFaces => 'Más';
 
   @override
   String get studioSupportBlurb =>
@@ -25008,12 +25075,18 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'El fútbol de los Juegos de Verano está desactivado en esta carrera. Actívalo en Ajustes: empezará en el próximo ciclo.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'El fútbol de los Juegos de Verano empieza en el próximo ciclo.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: cada cuatro años, 16 selecciones sub-23 con hasta $max jugadores mayores cada una. No cuenta para el ranking mundial.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: empieza en el próximo ciclo.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -25024,14 +25097,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get summerGamesNameSquad => 'Convoca tu plantilla';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Convoca tu plantilla';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'Tu selección no se clasificó para esta edición.';
 
   @override
   String get summerGamesNoHistory => 'Aún no se ha jugado ninguna edición.';
-
-  @override
-  String get settingsCareerHeading => 'Esta carrera';
 
   @override
   String get settingsGameHeading => 'Ajustes del juego';
@@ -25043,13 +25118,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Partidos, goles, asistencias y porterías a cero del año del premio junto a cada nominado.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Fútbol de los Juegos de Verano';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Un torneo sub-23 cada cuatro años, dos años después del Campeonato del Mundo. El cambio se aplica desde el próximo ciclo.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25269,9 +25337,47 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Cada victoria vale $points puntos. Llegar a un campeonato y avanzar en él suma más.';
+  String get monthlyScoring => 'Cómo se ganan puntos';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points por cada una';
   }
+
+  @override
+  String get monthlyUpsets => 'Victorias ante rivales superiores';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points más por cada una, con el rival al menos $places puestos por encima en la clasificación mundial';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Grupos ganados';
+
+  @override
+  String get monthlyCups => 'Copas';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts por las eliminatorias, $runnerUp por la final, $title por el título. Copa regional: $regional por el título.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Repesca';
+
+  @override
+  String get monthlyBestCounts =>
+      'Los campeonatos y las copas cuentan una vez, con tu mejor resultado. Los partidos y los grupos siempre se suman.';
+
+  @override
+  String get monthlySumCounts => 'Se suma todo lo que consigas en cada ciclo.';
 
   @override
   String get monthlyOffline => 'Se puede jugar sin conexión';
@@ -25312,7 +25418,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cada jugador de una sala necesita Ilimitado.';
 
   @override
-  String get multiplayerPlayers => 'Hasta 4 jugadores por sala';
+  String get multiplayerPlayers => 'Hasta 5 jugadores por sala';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26021,6 +26127,285 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Este código no funciona. Revísalo e inténtalo de nuevo.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Campeonato Continental Sub-17';
+
+  @override
+  String get compWorldU17 => 'Campeonato Mundial Sub-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continental Sub-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Campeonato Mundial Sub-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Los campeonatos de este equipo empiezan en tu próximo ciclo.';
+
+  @override
+  String get matchIntroSkip => 'Toca para saltar';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Pasar el turno a $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'El calendario espera a todos';
+
+  @override
+  String get onlineMode => 'Modo';
+
+  @override
+  String get onlineCareer => 'Carrera compartida';
+
+  @override
+  String get onlineCareerNote =>
+      'Un solo mundo y cada uno con su selección. Jugáis por turnos y vuestros equipos se enfrentan.';
+
+  @override
+  String get onlineCareerStart => 'Empezar la carrera';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'La carrera puede empezar cuando todos estén listos.';
+
+  @override
+  String get onlineCareerLoading => 'Cargando la carrera';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'El ayudante juega por $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Mientras tanto puedes echar un vistazo y preparar tu equipo.';
+
+  @override
+  String get onlineCareerNews => 'La carrera ha avanzado';
+
+  @override
+  String get onlineCareerLoad => 'Cargar novedades';
+
+  @override
+  String get onlineOnTurn => 'le toca';
+
+  @override
+  String get achComebacks => 'Reyes de la remontada';
+
+  @override
+  String get achComebacksDesc => 'Gana diez partidos tras ir perdiendo.';
+
+  @override
+  String get achLateWinner => 'Sobre la bocina';
+
+  @override
+  String get achLateWinnerDesc => 'Gana con un gol en el minuto 90 o después.';
+
+  @override
+  String get achTenMen => 'Con diez';
+
+  @override
+  String get achTenMenDesc => 'Gana un partido con un jugador tuyo expulsado.';
+
+  @override
+  String get achGiant => 'Matagigantes';
+
+  @override
+  String get achGiantDesc =>
+      'Gana a una selección al menos 50 puestos por encima de la tuya.';
+
+  @override
+  String get achBeatFirst => 'Destronado';
+
+  @override
+  String get achBeatFirstDesc => 'Gana al número uno del mundo.';
+
+  @override
+  String get achWcKnockout => 'Fuera del grupo';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Llega a las eliminatorias del Campeonato del Mundo.';
+
+  @override
+  String get achWcQuarter => 'Entre los ocho';
+
+  @override
+  String get achWcQuarterDesc =>
+      'Llega a los cuartos de final del Campeonato del Mundo.';
+
+  @override
+  String get achWcMedal => 'Medalla mundial';
+
+  @override
+  String get achWcMedalDesc =>
+      'Termina entre los tres primeros del Campeonato del Mundo.';
+
+  @override
+  String get achContMedal => 'Medalla continental';
+
+  @override
+  String get achContMedalDesc =>
+      'Gana una medalla en tu campeonato continental.';
+
+  @override
+  String get achHost => 'Anfitrión';
+
+  @override
+  String get achHostDesc => 'Organiza un Campeonato del Mundo o continental.';
+
+  @override
+  String get achClimb25 => 'En ascenso';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Sube $count puestos en la clasificación mundial con una selección.';
+  }
+
+  @override
+  String get achClimb50 => 'Ascenso meteórico';
+
+  @override
+  String get achRankFirst => 'En la cima del mundo';
+
+  @override
+  String get achRankFirstDesc => 'Lidera la clasificación mundial.';
+
+  @override
+  String get achYouthDebut => 'De la casa';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Haz debutar en la absoluta a un canterano de tus equipos juveniles.';
+
+  @override
+  String get achYouthEleven => 'Once de la cantera';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Haz jugar en la absoluta a once canteranos de tus equipos juveniles.';
+
+  @override
+  String get achYouthPillar => 'Criado aquí';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Un canterano de tus equipos juveniles llega a 50 partidos con la absoluta.';
+
+  @override
+  String get achGoldenGeneration => 'Generación dorada';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Gana el título continental con la U-17, la U-19 y la U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Un jugador tuyo es elegido el mejor de un Campeonato del Mundo o continental.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Un jugador tuyo es elegido mejor jugador mundial del año.';
+
+  @override
+  String get achCaps100 => 'Centenario';
+
+  @override
+  String get achCaps100Desc =>
+      'Un jugador tuyo llega a 100 partidos internacionales.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'En el campeonato $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Campeones continentales $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'En el Campeonato del Mundo $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Campeones del mundo $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Clasifícate: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Gana: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Hitos';
+
+  @override
+  String get achNearest => 'Al alcance';
+
+  @override
+  String get achLatest => 'Últimos logros';
+
+  @override
+  String get achCategories => 'Categorías';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Puedes ganar ahora: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Otros continentes';
+
+  @override
+  String get achRegionalCups => 'Copas regionales';
+
+  @override
+  String get achOtherTeam => 'Otra selección';
+
+  @override
+  String get achNotYet => 'Aún no';
+
+  @override
+  String achToGo(String count) {
+    return 'faltan $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Al completar una fila se abren más niveles: 5000 victorias, 10 000 partidos y más. No cuentan para el total.';
+
+  @override
+  String get achGraduates => 'Canteranos';
+
+  @override
+  String get achWholeCareer => 'En toda la carrera';
+
+  @override
+  String get achStepChampionship => 'Torneo';
+
+  @override
+  String get achStepTitle => 'Título';
+
+  @override
+  String get achStepWorlds => 'Torneo mundial';
+
+  @override
+  String get achStepMedal => 'Medalla';
 
   @override
   String get settingsFullscreenTitle => 'Pantalla completa';

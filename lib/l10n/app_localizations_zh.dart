@@ -2848,22 +2848,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achCatMatches => '比赛';
 
   @override
-  String get achCatQualifications => '晋级';
-
-  @override
-  String get achCatTitles => '冠军';
-
-  @override
-  String get achCatMisc => '其他';
-
-  @override
-  String get achCatMega => '超级';
-
-  @override
   String get achCatGoals => '进球';
-
-  @override
-  String get achCatStreaks => '连续纪录';
 
   @override
   String get achTierBronze => '铜';
@@ -2926,7 +2911,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achStreakWin5Desc => '连胜五场。';
 
   @override
-  String get achStreakWin10 => '势如破竹';
+  String get achStreakWin10 => '十连胜';
 
   @override
   String get achStreakWin10Desc => '连胜十场。';
@@ -2944,7 +2929,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achUnbeaten15Desc => '连续十五场不败。';
 
   @override
-  String get achUnbeaten30 => '无人能挡';
+  String get achUnbeaten30 => '三十场不败';
 
   @override
   String get achUnbeaten30Desc => '连续三十场不败。';
@@ -3363,7 +3348,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achMarksmanDesc => '阵中球员在世界锦标赛决赛圈打进6球以上。';
 
   @override
-  String get achSweep => '大满贯';
+  String get achSweep => '世界双冠王';
 
   @override
   String get achSweepDesc => '在一段生涯中同时拿下世界锦标赛和洲际冠军。';
@@ -6686,6 +6671,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get objectiveReachSemis => '打进半决赛';
 
   @override
+  String get objectiveTopThree => '进入前三名';
+
+  @override
+  String get objectiveTopTwo => '进入前两名';
+
+  @override
   String get objectiveReachQuarters => '打进八强';
 
   @override
@@ -8922,6 +8913,80 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get managerSkillNegotiationBlurb => '每一点让你每个周期从足协多拿2%的资金。';
+
+  @override
+  String get managerSkillScouting => '球探';
+
+  @override
+  String get managerSkillScoutingBlurb => '每一点让你对年轻球员的判断误差减少4%。达到15后，对手报告会更详细。';
+
+  @override
+  String get managerSkillDiplomacy => '外交';
+
+  @override
+  String get managerSkillDiplomacyBlurb => '每一点让你申办赛事的成功率提高1%。每5点让管理层更有耐心一些。';
+
+  @override
+  String get managerSkillMotivation => '激励';
+
+  @override
+  String get managerSkillMotivationBlurb => '每一点让糟糕战绩对士气的影响减轻2%。';
+
+  @override
+  String get legacyTitle => '教练传承';
+
+  @override
+  String legacyLevel(int level) {
+    return '等级$level';
+  }
+
+  @override
+  String get legacyIntro =>
+      '把多余的点数投入一座球场。你建造的一切会出现在那里的2D比赛中，即使换了工作也会保留。不影响比赛结果。';
+
+  @override
+  String get legacyChange => '更换';
+
+  @override
+  String get legacyAddPoint => '投入一点';
+
+  @override
+  String legacyNext(String step, int count) {
+    return '下一项：$step。还需点数：$count';
+  }
+
+  @override
+  String get legacyGroundFull => '这里已全部建成。请选择另一座球场。';
+
+  @override
+  String get legacyPickGround => '选择球场';
+
+  @override
+  String get legacyStepBanner => '看台横幅';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '雕像$number';
+  }
+
+  @override
+  String get legacyStepStand => '以你命名的看台';
+
+  @override
+  String get legacyStepChoreo => '向你致敬的看台表演';
+
+  @override
+  String get legacyStepStadium => '以你命名的球场';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name看台';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name球场';
+  }
 
   @override
   String get managerStaff => '你的教练组';
@@ -12318,6 +12383,16 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       '在你的数据库中添加。它们承办部分主场比赛；决赛、申办和球场收入以上方的国家球场为准。';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '尚未确认的预算已占用$amount。减少分配即可腾出工程资金。';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return '建设费和维护费每个周期上涨$step%，最多比首个周期的价格高$cap%。';
+  }
 
   @override
   String get stadiumsBuildBody => '相当昂贵：在你选择的城市新建一座球场，从下个周期开始启用。';
@@ -19309,7 +19384,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      '多人游戏：每个房间最多4名主教练轮流进行，最多可同时加入5个房间。房间内每个人都需要无限版。';
+      '多人游戏：每个房间最多5名主教练轮流进行，最多可同时加入5个房间。房间内每个人都需要无限版。';
 
   @override
   String get paywallBenefitCampaigns => '所有征程，包括无限版专属的，从第一份简报到最终评判。';
@@ -19527,7 +19602,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get teamSeniorLabel => '成年队';
 
   @override
-  String get hubEventYouthSetupSub => '选择由谁执教U21和U19';
+  String get hubEventYouthSetupSub => '选择由谁执教U21、U19和U17';
 
   @override
   String get tourYouthBody => '让足协教练执教各支青年队，或者亲自执教。随时可以更改。';
@@ -23530,15 +23605,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studioCardsLookBlack => '黑色';
 
   @override
-  String get studioCardsFace => '面孔';
-
-  @override
-  String get studioCardsGenerateFace => '生成面孔';
-
-  @override
-  String get studioCardsResetFace => '重置';
-
-  @override
   String get studioCardsSignature => '签名';
 
   @override
@@ -23609,9 +23675,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => '网格';
-
-  @override
-  String get studioCardsMoreFaces => '更多';
 
   @override
   String get studioSupportBlurb =>
@@ -24001,10 +24064,17 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote => '本生涯已关闭夏季运动会足球。可在设置中开启：将从下一周期开始。';
+  String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
 
   @override
-  String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name：每四年一届，16支U23球队参赛，每队最多$max名超龄球员。不计入世界排名。';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name：将从下一周期开始。';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24015,13 +24085,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get summerGamesNameSquad => '选定大名单';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name：选定大名单';
+  }
+
+  @override
   String get summerGamesNotQualified => '你的球队未能获得本届参赛资格。';
 
   @override
   String get summerGamesNoHistory => '尚未举办过任何一届。';
-
-  @override
-  String get settingsCareerHeading => '本生涯';
 
   @override
   String get settingsGameHeading => '游戏设置';
@@ -24031,12 +24103,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsBallotStatsBlurb => '在每位候选人旁显示评奖年度的出场、进球、助攻和零封。';
-
-  @override
-  String get settingsSummerGamesTitle => '夏季运动会足球';
-
-  @override
-  String get settingsSummerGamesBlurb => '每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24250,9 +24316,46 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return '每场胜利得$points分。晋级锦标赛并走得更远可获得更多积分。';
+  String get monthlyScoring => '得分方式';
+
+  @override
+  String monthlyEach(int points) {
+    return '每次$points';
   }
+
+  @override
+  String get monthlyUpsets => '战胜更强的球队';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '对手排名至少高出$places位时，每场再加$points';
+  }
+
+  @override
+  String get monthlyGroupsWon => '小组第一次数';
+
+  @override
+  String get monthlyCups => '杯赛';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup：进入淘汰赛$knockouts，进入决赛$runnerUp，夺冠$title。地区杯：夺冠$regional。';
+  }
+
+  @override
+  String get monthlyPlayoff => '附加赛';
+
+  @override
+  String get monthlyBestCounts => '锦标赛和杯赛各按最好成绩计一次。比赛和小组第一始终累加。';
+
+  @override
+  String get monthlySumCounts => '每个周期取得的一切成绩都会累加。';
 
   @override
   String get monthlyOffline => '可离线游玩';
@@ -24289,7 +24392,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get multiplayerEveryone => '房间内每位玩家都需要无限版。';
 
   @override
-  String get multiplayerPlayers => '每个房间最多4名玩家';
+  String get multiplayerPlayers => '每个房间最多5名玩家';
 
   @override
   String get multiplayerPlayersNote => '轮流进行，彼此的比赛实时对战';
@@ -24961,6 +25064,268 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => '此代码无效。请检查后重试。';
+
+  @override
+  String get teamU17Label => 'U17';
+
+  @override
+  String get compYouthU17 => '洲U17锦标赛';
+
+  @override
+  String get compWorldU17 => 'U17世界锦标赛';
+
+  @override
+  String get scheduleYouthCompU17 => '洲U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => '世界U17';
+
+  @override
+  String get youthStartsNextCycle => '该队的锦标赛将从你的下一个周期开始。';
+
+  @override
+  String get matchIntroSkip => '点按跳过';
+
+  @override
+  String hubEventHandOver(String name) {
+    return '把回合交给$name';
+  }
+
+  @override
+  String get hubEventHandOverSub => '日程会等所有人';
+
+  @override
+  String get onlineMode => '模式';
+
+  @override
+  String get onlineCareer => '共同生涯';
+
+  @override
+  String get onlineCareerNote => '同一个世界，每人执教自己的球队。大家轮流进行，你们的球队也会相遇。';
+
+  @override
+  String get onlineCareerStart => '开始生涯';
+
+  @override
+  String get onlineCareerWhenReady => '所有人准备好后即可开始生涯。';
+
+  @override
+  String get onlineCareerLoading => '正在载入生涯';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '助教正在替$player代打';
+  }
+
+  @override
+  String get onlineCareerWaitNote => '等待期间，你可以四处查看并准备自己的球队。';
+
+  @override
+  String get onlineCareerNews => '生涯已有新进展';
+
+  @override
+  String get onlineCareerLoad => '载入新进展';
+
+  @override
+  String get onlineOnTurn => '正在进行';
+
+  @override
+  String get achComebacks => '逆转之王';
+
+  @override
+  String get achComebacksDesc => '在落后的情况下赢下十场比赛。';
+
+  @override
+  String get achLateWinner => '绝杀';
+
+  @override
+  String get achLateWinnerDesc => '凭借第90分钟或之后的进球取胜。';
+
+  @override
+  String get achTenMen => '十人作战';
+
+  @override
+  String get achTenMenDesc => '在己方球员被罚下的比赛中取胜。';
+
+  @override
+  String get achGiant => '巨人杀手';
+
+  @override
+  String get achGiantDesc => '击败排名至少高你50位的球队。';
+
+  @override
+  String get achBeatFirst => '拉下王座';
+
+  @override
+  String get achBeatFirstDesc => '击败世界第一。';
+
+  @override
+  String get achWcKnockout => '小组出线';
+
+  @override
+  String get achWcKnockoutDesc => '晋级世界锦标赛淘汰赛。';
+
+  @override
+  String get achWcQuarter => '八强';
+
+  @override
+  String get achWcQuarterDesc => '晋级世界锦标赛四分之一决赛。';
+
+  @override
+  String get achWcMedal => '世界奖牌';
+
+  @override
+  String get achWcMedalDesc => '在世界锦标赛中进入前三名。';
+
+  @override
+  String get achContMedal => '洲际奖牌';
+
+  @override
+  String get achContMedalDesc => '在你所在大洲的锦标赛上赢得奖牌。';
+
+  @override
+  String get achHost => '东道主';
+
+  @override
+  String get achHostDesc => '举办世界锦标赛或洲际锦标赛。';
+
+  @override
+  String get achClimb25 => '稳步上升';
+
+  @override
+  String achClimbDesc(int count) {
+    return '带领一支国家队在世界排名上升$count位。';
+  }
+
+  @override
+  String get achClimb50 => '火速蹿升';
+
+  @override
+  String get achRankFirst => '世界之巅';
+
+  @override
+  String get achRankFirstDesc => '登顶世界排名。';
+
+  @override
+  String get achYouthDebut => '自家培养';
+
+  @override
+  String get achYouthDebutDesc => '让青年队毕业的球员在成年队首次出场。';
+
+  @override
+  String get achYouthEleven => '青训十一人';
+
+  @override
+  String get achYouthElevenDesc => '让十一名青年队毕业的球员为成年队出场。';
+
+  @override
+  String get achYouthPillar => '在此成长';
+
+  @override
+  String get achYouthPillarDesc => '让一名青年队毕业的球员为成年队出场50次。';
+
+  @override
+  String get achGoldenGeneration => '黄金一代';
+
+  @override
+  String get achGoldenGenerationDesc => '率领U17、U19和U21赢得洲际冠军。';
+
+  @override
+  String get achGoldenBallDesc => '你的球员当选世界锦标赛或洲际锦标赛最佳球员。';
+
+  @override
+  String get achPlayerOfYearDesc => '你的球员当选年度世界最佳球员。';
+
+  @override
+  String get achCaps100 => '百场先生';
+
+  @override
+  String get achCaps100Desc => '你的球员为国家队出场100次。';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age锦标赛参赛';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age洲际冠军';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age世界锦标赛参赛';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age世界冠军';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return '获得参赛资格：$competition。';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return '夺冠：$competition。';
+  }
+
+  @override
+  String get achCatMilestones => '里程碑';
+
+  @override
+  String get achNearest => '触手可及';
+
+  @override
+  String get achLatest => '最新';
+
+  @override
+  String get achCategories => '类别';
+
+  @override
+  String achCanWin(String nation) {
+    return '现在可以赢得：$nation';
+  }
+
+  @override
+  String get achOtherContinents => '其他大洲';
+
+  @override
+  String get achRegionalCups => '地区杯赛';
+
+  @override
+  String get achOtherTeam => '其他球队';
+
+  @override
+  String get achNotYet => '尚未获得';
+
+  @override
+  String achToGo(String count) {
+    return '还差$count';
+  }
+
+  @override
+  String get achBonusNote => '走到一行的尽头会开启更多级别：5,000场胜利、10,000场比赛等。它们不计入总数。';
+
+  @override
+  String get achGraduates => '青训毕业生';
+
+  @override
+  String get achWholeCareer => '整个生涯';
+
+  @override
+  String get achStepChampionship => '锦标赛';
+
+  @override
+  String get achStepTitle => '冠军';
+
+  @override
+  String get achStepWorlds => '世界赛场';
+
+  @override
+  String get achStepMedal => '奖牌';
 
   @override
   String get settingsFullscreenTitle => '全屏';

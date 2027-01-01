@@ -12,6 +12,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/warm_ups.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/messages/message_providers.dart';
@@ -246,7 +247,10 @@ pendingWarmUpOfferProvider = FutureProvider.autoDispose
         career,
         nations,
       );
-      return offers.firstOrNull;
+      // Another manager of this career invites for himself.
+      final others =
+          await ref.watch(sharedWorldProvider)?.rivalNations() ?? const <int>{};
+      return offers.where((o) => !others.contains(o.nationId)).firstOrNull;
     });
 
 /// Answers the warm-up offers, and files them in the inbox.
@@ -337,11 +341,16 @@ class WarmUpOfferService {
           in await _ref.read(nationRepositoryProvider).forCareer(career.id))
         n.id: n,
     };
-    return pendingWarmUpOffers(
-      _ref.read(competitionRepositoryProvider),
-      career,
-      nations,
-    );
+    final others =
+        await _ref.read(sharedWorldProvider)?.rivalNations() ?? const <int>{};
+    return [
+      for (final o in await pendingWarmUpOffers(
+        _ref.read(competitionRepositoryProvider),
+        career,
+        nations,
+      ))
+        if (!others.contains(o.nationId)) o,
+    ];
   }
 
   void _invalidate(int careerId) => _ref

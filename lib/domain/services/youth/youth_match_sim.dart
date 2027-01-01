@@ -35,6 +35,7 @@ abstract final class YouthMatchSim {
   static int youthGap(TeamLevel level) => switch (level) {
     TeamLevel.u23 => 5,
     TeamLevel.u21 => 8,
+    TeamLevel.u17 => 15,
     _ => 12,
   };
 

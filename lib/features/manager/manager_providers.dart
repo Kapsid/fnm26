@@ -7,12 +7,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
+import 'package:fnm/domain/services/federation/national_stadiums.dart';
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/youth_hand.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 
@@ -23,6 +26,9 @@ typedef ManagerView = ({
   Map<ManagerSkill, int> skills,
   int pointsEarned,
   int pointsAvailable,
+
+  /// The points he has put into his legacy, oldest first.
+  List<LegacyPoint> legacy,
 
   /// What the wage bill will cost at the next rollover.
   int staffWages,
@@ -60,7 +66,14 @@ final AutoDisposeFutureProviderFamily<ManagerView?, int> managerViewProvider =
         ManagerSkill.tactical: career.skillTactical,
         ManagerSkill.youthDevelopment: career.skillYouthDevelopment,
         ManagerSkill.negotiation: career.skillNegotiation,
+        ManagerSkill.scouting: career.skillScouting,
+        ManagerSkill.diplomacy: career.skillDiplomacy,
+        ManagerSkill.motivation: career.skillMotivation,
       };
+      final legacy = await legacyPointsOf(
+        ref.watch(competitionRepositoryProvider),
+        careerId,
+      );
       final earned = ManagerSkills.pointsEarned(
         cyclesCompleted: career.cyclePointer,
         trophies: trophies,
@@ -72,7 +85,9 @@ final AutoDisposeFutureProviderFamily<ManagerView?, int> managerViewProvider =
         pointsAvailable: ManagerSkills.pointsAvailable(
           earned: earned,
           levels: skills,
+          legacyPoints: legacy.length,
         ),
+        legacy: legacy,
         staffWages: Staff.totalCost({
           StaffRole.assistant: career.staffAssistant,
           StaffRole.scout: career.staffScout,
@@ -97,12 +112,44 @@ class ManagerService {
       skill: skill,
       earned: view.pointsEarned,
       levels: view.skills,
+      legacyPoints: view.legacy.length,
     )) {
       return false;
     }
     await _ref.read(careerRepositoryProvider).raiseSkill(careerId, skill);
     if (skill == ManagerSkill.youthDevelopment) await _stampYouthHand(careerId);
     _invalidate(careerId);
+    return true;
+  }
+
+  /// Puts a point into his legacy at [ground], one of his nation's. Refuses
+  /// when there is none to spend, when the ground has everything already, or
+  /// when it is not his nation's. Two taps in one frame write the same
+  /// marker, so they spend one point.
+  Future<bool> investLegacy(int careerId, StadiumRef ground) async {
+    final view = await _ref.read(managerViewProvider(careerId).future);
+    if (view == null || view.pointsAvailable <= 0) return false;
+    final nationId = view.career.nationId;
+    final grounds = await _ref.read(
+      legacyGroundsProvider((careerId: careerId, nationId: nationId)).future,
+    );
+    if (!grounds.any((g) => g.ref == ground)) return false;
+    if (CoachLegacy.pointsAt(view.legacy, nationId, ground) >=
+        CoachLegacy.pointsPerGround) {
+      return false;
+    }
+    final seq = view.legacy.isEmpty ? 1 : view.legacy.last.seq + 1;
+    await _ref
+        .read(competitionRepositoryProvider)
+        .markDrawWatched(
+          careerId,
+          0,
+          LegacyPoint(seq: seq, nationId: nationId, ground: ground).encode(),
+        );
+    // Nothing but this page and the match picture reads it.
+    _ref
+      ..invalidate(managerViewProvider(careerId))
+      ..invalidate(groundLegacyProvider);
     return true;
   }
 

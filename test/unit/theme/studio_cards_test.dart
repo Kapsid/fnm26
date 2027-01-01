@@ -314,20 +314,17 @@ void main() {
         CardLook.black,
         CardLook.black,
       ]);
-      expect(old.every((c) => c.face == 0), isTrue);
       expect(old.every((c) => c.layout == CardLayout.collector), isTrue);
       expect(old[1].name, 'Bo');
-      // Written back in the new shape; a face and a layout kept.
+      // Written back in the new shape; the layout kept.
       const card = SavedCard(
         careerId: 1,
         playerId: 9,
         look: CardLook.metal,
         ribbon: CardRibbon(CardRibbonKind.prospect),
-        face: 424242,
         layout: CardLayout.pass,
       );
       final back = decodeCardAlbum(encodeCardAlbum([card])).single;
-      expect(back.face, 424242);
       expect(back.layout, CardLayout.pass);
       expect(back.sameAs(card), isTrue);
     });

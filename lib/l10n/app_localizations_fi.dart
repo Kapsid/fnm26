@@ -2960,22 +2960,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get achCatMatches => 'Ottelut';
 
   @override
-  String get achCatQualifications => 'Karsinnat';
-
-  @override
-  String get achCatTitles => 'Tittelit';
-
-  @override
-  String get achCatMisc => 'Muut';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Maalit';
-
-  @override
-  String get achCatStreaks => 'Putket';
 
   @override
   String get achTierBronze => 'Pronssi';
@@ -3038,7 +3023,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get achStreakWin5Desc => 'Voita viisi ottelua peräkkäin.';
 
   @override
-  String get achStreakWin10 => 'Vauhdissa';
+  String get achStreakWin10 => 'Kymmenen putkeen';
 
   @override
   String get achStreakWin10Desc => 'Voita kymmenen ottelua peräkkäin.';
@@ -3056,7 +3041,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get achUnbeaten15Desc => 'Pelaa viisitoista ottelua ilman tappiota.';
 
   @override
-  String get achUnbeaten30 => 'Koskematon';
+  String get achUnbeaten30 => 'Kolmekymmentä tappiotta';
 
   @override
   String get achUnbeaten30Desc => 'Pelaa kolmekymmentä ottelua ilman tappiota.';
@@ -3483,7 +3468,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Anna joukkueesi pelaajan tehdä 6 tai enemmän MM-lopputurnauksen maalia.';
 
   @override
-  String get achSweep => 'Puhdas pyyhkäisy';
+  String get achSweep => 'Maailman tuplamestaruus';
 
   @override
   String get achSweepDesc => 'Voita MM-kisat ja mannertitteli yhdellä uralla.';
@@ -6898,6 +6883,12 @@ class AppLocalizationsFi extends AppLocalizations {
   String get objectiveReachSemis => 'Pääse välieriin';
 
   @override
+  String get objectiveTopThree => 'Sijoitu kolmen parhaan joukkoon';
+
+  @override
+  String get objectiveTopTwo => 'Sijoitu kahden parhaan joukkoon';
+
+  @override
   String get objectiveReachQuarters => 'Pääse puolivälieriin';
 
   @override
@@ -9234,6 +9225,84 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'Jokainen piste tuo liitolta 2 % enemmän rahaa joka kausi.';
+
+  @override
+  String get managerSkillScouting => 'Kykyjenetsintä';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Jokainen piste pienentää nuoren pelaajan arvion virhettä 4 %. Tasolta 15 alkaen vastustajaraportit kertovat enemmän.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomatia';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Jokainen piste antaa kisaisännyyshauillesi 1 % paremmat mahdollisuudet. Joka 5. piste tekee johdosta hieman kärsivällisemmän.';
+
+  @override
+  String get managerSkillMotivation => 'Motivointi';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Jokainen piste lieventää huonon jakson vaikutusta moraaliin 2 %.';
+
+  @override
+  String get legacyTitle => 'Valmentajan perintö';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Taso $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Käytä ylimääräiset pisteet stadioniin. Rakentamasi näkyy siellä 2D-ottelussa ja jää paikalleen, vaikka vaihtaisit työtä. Se ei vaikuta tuloksiin.';
+
+  @override
+  String get legacyChange => 'Vaihda';
+
+  @override
+  String get legacyAddPoint => 'Lisää piste';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Seuraavaksi: $step. Pisteitä puuttuu: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Täällä on jo kaikki rakennettu. Valitse toinen stadion.';
+
+  @override
+  String get legacyPickGround => 'Valitse stadion';
+
+  @override
+  String get legacyStepBanner => 'Banderolli katsomossa';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Patsas $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Nimeäsi kantava katsomo';
+
+  @override
+  String get legacyStepChoreo => 'Koreografia kunniaksesi';
+
+  @override
+  String get legacyStepStadium => 'Nimeäsi kantava stadion';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Katsomo $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Stadion $name';
+  }
 
   @override
   String get managerStaff => 'HENKILÖSTÖSI';
@@ -12837,6 +12906,16 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'Lisätty tietokantaasi. Niillä pelataan osa kotiotteluista; lopputurnaukset, isännyyshakemukset ja stadiontulot tulevat yllä olevasta kansallisesta joukosta.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'Vahvistamaton budjettisi käyttää jo $amount. Pienennä sitä, niin rahaa vapautuu rakentamiseen.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'Rakentaminen ja ylläpito kallistuvat $step % joka kaudella, enintään $cap % ensimmäisen kauden hinnoista.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -20090,7 +20169,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'Moninpeli: enintään 4 valmentajaa huoneessa, vuorotellen pelaten, jopa 5 huoneessa yhtä aikaa. Jokainen huoneessa tarvitsee Unlimitedin.';
+      'Moninpeli: enintään 5 valmentajaa huoneessa, vuorotellen pelaten, jopa 5 huoneessa yhtä aikaa. Jokainen huoneessa tarvitsee Unlimitedin.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20327,7 +20406,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Valitse, kuka johtaa U21- ja U19-joukkueita';
+      'Valitse, kuka johtaa U21-, U19- ja U17-joukkueita';
 
   @override
   String get tourYouthBody =>
@@ -24470,15 +24549,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get studioCardsLookBlack => 'Musta';
 
   @override
-  String get studioCardsFace => 'Kasvot';
-
-  @override
-  String get studioCardsGenerateFace => 'Luo kasvot';
-
-  @override
-  String get studioCardsResetFace => 'Palauta';
-
-  @override
   String get studioCardsSignature => 'Allekirjoitus';
 
   @override
@@ -24550,9 +24620,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Ruudukko';
-
-  @override
-  String get studioCardsMoreFaces => 'Lisää';
 
   @override
   String get studioSupportBlurb =>
@@ -24952,12 +25019,18 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Kesäkisojen jalkapallo on tässä urassa pois päältä. Kytke se päälle asetuksista: se alkaa seuraavasta syklistä.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Kesäkisojen jalkapallo alkaa seuraavasta syklistä.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: joka neljäs vuosi 16 U23-joukkuetta, kussakin enintään $max yli-ikäistä pelaajaa. Se ei vaikuta maailmanrankingiin.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: alkaa seuraavasta syklistä.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24968,14 +25041,16 @@ class AppLocalizationsFi extends AppLocalizations {
   String get summerGamesNameSquad => 'Valitse joukkue';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Valitse joukkue';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'Joukkueesi ei päässyt tähän turnaukseen.';
 
   @override
   String get summerGamesNoHistory => 'Yhtään turnausta ei ole vielä pelattu.';
-
-  @override
-  String get settingsCareerHeading => 'Tämä ura';
 
   @override
   String get settingsGameHeading => 'Peliasetukset';
@@ -24986,13 +25061,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Ottelut, maalit, syötöt ja nollapelit palkintovuodelta jokaisen ehdokkaan kohdalla.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Kesäkisojen jalkapallo';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25213,9 +25281,48 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'Voitosta saa $points pistettä. Kisoihin pääsy ja pitkälle eteneminen tuovat lisää.';
+  String get monthlyScoring => 'Mistä pisteitä saa';
+
+  @override
+  String monthlyEach(int points) {
+    return '$points kustakin';
   }
+
+  @override
+  String get monthlyUpsets => 'Voitot vahvemmista';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '$points lisää kustakin, kun vastustaja on rankingissa vähintään $places sijaa ylempänä';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'Lohkovoitot';
+
+  @override
+  String get monthlyCups => 'Cupit';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts pudotuspeleistä, $runnerUp finaalista, $title mestaruudesta. Alueellinen cup: $regional mestaruudesta.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'Jatkokarsinta';
+
+  @override
+  String get monthlyBestCounts =>
+      'Kisat ja cupit lasketaan kerran parhaan tuloksen mukaan. Ottelut ja lohkot lasketaan aina yhteen.';
+
+  @override
+  String get monthlySumCounts =>
+      'Kaikki jokaisen kauden saavutukset lasketaan yhteen.';
 
   @override
   String get monthlyOffline => 'Voi pelata ilman verkkoa';
@@ -25255,7 +25362,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Jokainen huoneen pelaaja tarvitsee Unlimitedin.';
 
   @override
-  String get multiplayerPlayers => 'Enintään 4 pelaajaa huoneessa';
+  String get multiplayerPlayers => 'Enintään 5 pelaajaa huoneessa';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25956,6 +26063,281 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Koodi ei toimi. Tarkista se ja yritä uudelleen.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Mantereen U17-mestaruus';
+
+  @override
+  String get compWorldU17 => 'U17-maailmanmestaruus';
+
+  @override
+  String get scheduleYouthCompU17 => 'Mantereen U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-MM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi.';
+
+  @override
+  String get matchIntroSkip => 'Ohita napauttamalla';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Anna vuoro: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalenteri odottaa kaikkia';
+
+  @override
+  String get onlineMode => 'Pelimuoto';
+
+  @override
+  String get onlineCareer => 'Yhteinen ura';
+
+  @override
+  String get onlineCareerNote =>
+      'Yksi maailma, ja jokaisella on oma joukkue. Pelaatte vuorotellen, ja joukkueenne kohtaavat.';
+
+  @override
+  String get onlineCareerStart => 'Aloita ura';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Ura voi alkaa, kun kaikki ovat valmiina.';
+
+  @override
+  String get onlineCareerLoading => 'Uraa ladataan';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Apuri pelaa pelaajan $player puolesta';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sillä välin voit katsella ympärillesi ja valmistella joukkuettasi.';
+
+  @override
+  String get onlineCareerNews => 'Ura on edennyt';
+
+  @override
+  String get onlineCareerLoad => 'Lataa uudet tapahtumat';
+
+  @override
+  String get onlineOnTurn => 'vuorossa';
+
+  @override
+  String get achComebacks => 'Nousujen kuninkaat';
+
+  @override
+  String get achComebacksDesc => 'Voita kymmenen ottelua tappioasemasta.';
+
+  @override
+  String get achLateWinner => 'Viime hetkellä';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Voita 90. minuutilla tai myöhemmin tehdyllä maalilla.';
+
+  @override
+  String get achTenMen => 'Kymmenellä';
+
+  @override
+  String get achTenMenDesc => 'Voita ottelu, jossa pelaajasi ajettiin ulos.';
+
+  @override
+  String get achGiant => 'Jättiläisen kaataja';
+
+  @override
+  String get achGiantDesc =>
+      'Voita joukkue, joka on vähintään 50 sijaa sinua ylempänä.';
+
+  @override
+  String get achBeatFirst => 'Valtaistuimelta';
+
+  @override
+  String get achBeatFirstDesc => 'Voita maailmanlistan ykkönen.';
+
+  @override
+  String get achWcKnockout => 'Ulos lohkosta';
+
+  @override
+  String get achWcKnockoutDesc => 'Selviä MM-kisojen pudotuspeleihin.';
+
+  @override
+  String get achWcQuarter => 'Kahdeksan parhaan joukossa';
+
+  @override
+  String get achWcQuarterDesc => 'Selviä MM-kisojen puolivälieriin.';
+
+  @override
+  String get achWcMedal => 'MM-mitali';
+
+  @override
+  String get achWcMedalDesc => 'Sijoitu MM-kisoissa kolmen parhaan joukkoon.';
+
+  @override
+  String get achContMedal => 'Mannermitali';
+
+  @override
+  String get achContMedalDesc => 'Voita mitali mannerkisoissa.';
+
+  @override
+  String get achHost => 'Isäntämaa';
+
+  @override
+  String get achHostDesc => 'Isännöi MM-kisoja tai mannerkisoja.';
+
+  @override
+  String get achClimb25 => 'Nousussa';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Nouse maailmanlistalla $count sijaa yhdellä maalla.';
+  }
+
+  @override
+  String get achClimb50 => 'Huima nousu';
+
+  @override
+  String get achRankFirst => 'Maailman huipulla';
+
+  @override
+  String get achRankFirstDesc => 'Johda maailmanlistaa.';
+
+  @override
+  String get achYouthDebut => 'Oma kasvatti';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Anna nuorisojoukkueidesi kasvatille debyytti A-maajoukkueessa.';
+
+  @override
+  String get achYouthEleven => 'Kasvattien avaus';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Peluuta A-maajoukkueessa yhtätoista nuorisojoukkueidesi kasvattia.';
+
+  @override
+  String get achYouthPillar => 'Täällä kasvanut';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Nuorisojoukkueidesi kasvatti pelaa 50 A-maaottelua.';
+
+  @override
+  String get achGoldenGeneration => 'Kultainen sukupolvi';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Voita mannermestaruus U-17-, U-19- ja U-21-joukkueilla.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Pelaajasi valitaan MM-kisojen tai mannerkisojen parhaaksi.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Pelaajasi valitaan vuoden maailmanpelaajaksi.';
+
+  @override
+  String get achCaps100 => 'Satanen';
+
+  @override
+  String get achCaps100Desc => 'Pelaajasi pelaa 100 maaottelua.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age-kisoissa';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age-mannermestarit';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age-MM-kisoissa';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age-maailmanmestarit';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Selviä kisoihin: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Voita: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Virstanpylväät';
+
+  @override
+  String get achNearest => 'Käden ulottuvilla';
+
+  @override
+  String get achLatest => 'Viimeisimmät';
+
+  @override
+  String get achCategories => 'Luokat';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Voitettavissa nyt: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Muut maanosat';
+
+  @override
+  String get achRegionalCups => 'Alueelliset turnaukset';
+
+  @override
+  String get achOtherTeam => 'Toinen maa';
+
+  @override
+  String get achNotYet => 'Ei vielä';
+
+  @override
+  String achToGo(String count) {
+    return '$count jäljellä';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Rivin lopussa avautuu lisää askelia: 5 000 voittoa, 10 000 ottelua ja enemmän. Niitä ei lasketa kokonaismäärään.';
+
+  @override
+  String get achGraduates => 'Omat kasvatit';
+
+  @override
+  String get achWholeCareer => 'Koko ura';
+
+  @override
+  String get achStepChampionship => 'Kisat';
+
+  @override
+  String get achStepTitle => 'Mestaruus';
+
+  @override
+  String get achStepWorlds => 'MM-paikka';
+
+  @override
+  String get achStepMedal => 'Mitali';
 
   @override
   String get settingsFullscreenTitle => 'Koko näyttö';

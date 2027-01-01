@@ -17,6 +17,7 @@ import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/awards/award_providers.dart';
 import 'package:fnm/features/awards/awards_ceremony_screen.dart';
 import 'package:fnm/features/awards/manager_of_year_widgets.dart';
@@ -33,6 +34,7 @@ import 'package:fnm/features/messages/message_popup.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/messages/message_sheet.dart';
 import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
+import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_desk.dart';
@@ -396,6 +398,10 @@ class _HubEventButtonState extends ConsumerState<HubEventButton> {
         );
       case HubEventKind.advance:
         _guarded(context, () => season.advance(careerId));
+      case HubEventKind.handOver:
+      case HubEventKind.waiting:
+        final act = ref.read(sharedHandOverProvider);
+        if (act != null) _guarded(context, () => onlineTry(context, act));
       case HubEventKind.grievance:
         final open = ref.read(grievanceProvider(careerId)).valueOrNull;
         if (open == null || open.isEmpty) return;

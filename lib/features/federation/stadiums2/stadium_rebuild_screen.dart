@@ -217,6 +217,15 @@ class _StadiumRebuildScreenState extends ConsumerState<StadiumRebuildScreen> {
                 _moduleRow(l, v, m, service),
                 const SizedBox(height: 8),
               ],
+              Text(
+                l.stadiumsCostRise(
+                  StadiumEconomy.costRisePercent,
+                  StadiumEconomy.maxCostRisePercent,
+                ),
+                style: AppTypography.labelSmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
             ],
           ),
         ),
@@ -246,6 +255,10 @@ class _StadiumRebuildScreenState extends ConsumerState<StadiumRebuildScreen> {
                       ? StadiumColors.warning
                       : AppColors.onSurfaceVariant,
                 ),
+              ),
+              BudgetSetAsideNote(
+                setAside: v.setAside,
+                padding: const EdgeInsets.only(top: 4),
               ),
               const SizedBox(height: 8),
               FilledButton(

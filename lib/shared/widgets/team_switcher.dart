@@ -8,7 +8,7 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 /// The query parameter that names a youth side on the tactics and call-up
-/// routes (`team=u21`, `team=u19`); absent for the senior side.
+/// routes (`team=u21`, `team=u19`, `team=u17`); absent for the senior side.
 const String teamQueryParam = 'team';
 
 /// The side a route's `team` parameter names; the senior side when absent or
@@ -17,7 +17,16 @@ TeamLevel teamLevelFromQuery(String? value) => switch (value) {
   'u21' => TeamLevel.u21,
   'u19' => TeamLevel.u19,
   'u23' => TeamLevel.u23,
+  'u17' => TeamLevel.u17,
   _ => TeamLevel.senior,
+};
+
+/// The youth side a route's [teamQueryParam] names; the U-21 for anything
+/// else.
+TeamLevel youthLevelFromQuery(String? value) => switch (value) {
+  'u19' => TeamLevel.u19,
+  'u17' => TeamLevel.u17,
+  _ => TeamLevel.u21,
 };
 
 /// [route] (a path) for [careerId] and [team]: the senior side's route is
@@ -54,10 +63,16 @@ class TeamSwitcher extends StatelessWidget {
       TeamLevel.u21 => l.teamU21Label,
       TeamLevel.u19 => l.teamU19Label,
       TeamLevel.u23 => l.teamU23Label,
+      TeamLevel.u17 => l.teamU17Label,
     };
     // The app's one tab control, as every other Senior / youth switch. The
     // Summer Games' side is reached from its own tournament, never here.
-    const teams = [TeamLevel.senior, TeamLevel.u21, TeamLevel.u19];
+    const teams = [
+      TeamLevel.senior,
+      TeamLevel.u21,
+      TeamLevel.u19,
+      TeamLevel.u17,
+    ];
     return AppSegmentedControl(
       key: switcherKey,
       tabs: [

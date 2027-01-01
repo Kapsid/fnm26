@@ -22,7 +22,7 @@ import 'package:fnm/domain/services/youth/youth_calendar.dart';
 /// Played by the youth championships' machinery (`YouthSeasonService`,
 /// [YouthCompKind.summerGames]) on the [TeamLevel.u23] side, on the youth
 /// streams, so it never moves a senior match; and only in a cycle stamped
-/// [kind] (the career setting, read at the cycle's start). Not in the world
+/// [kind] at the cycle's start. Not in the world
 /// ranking; its medals are honours ([name]).
 abstract final class SummerGames {
   /// The stored name of its honours (the senior roll of honour, so the
@@ -31,22 +31,15 @@ abstract final class SummerGames {
   static const String name = 'Summer Games';
 
   /// The per-cycle mark: a cycle stamped with it plays the tournament (at
-  /// career creation and at every rollover, while the career's setting is
-  /// on). An old save's cycle under way has no mark, so it is never altered
+  /// career creation and at every rollover). An old save's cycle under way has no mark, so it is never altered
   /// mid-cycle.
   static const String kind = 'summerGames1';
 
-  /// The career's setting ("Summer Games football") on, stored at cycle 0:
-  /// from the start for every career created since 1.2.3, and in an older
-  /// save from its first rollover. A save with neither this nor [offKind]
-  /// reads as on, unless it was plainly turned off (see
-  /// `YouthSeasonService.summerGamesSetting`).
+  /// The career plays them, stored at cycle 0 with its first stamped cycle.
+  /// Every save does (Martin, 2027-01-01), so the game no longer needs it;
+  /// kept because a version that still had the switch reads a stamped cycle
+  /// without it as turned off, and because a campaign run could turn them on.
   static const String settingKind = 'summerGamesOn';
-
-  /// The career's setting turned off by the manager, stored at cycle 0: what
-  /// tells his choice apart from a save older than the setting. Must not
-  /// begin with [kind].
-  static const String offKind = 'summerGamesOff';
 
   /// Watched once the manager has seen an edition's draw (per cycle).
   static const String drawWatchedKind = 'summerGamesDraw';

@@ -26,13 +26,27 @@ import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 
-/// The two youth levels, U-21 first (the order squads are picked in).
-const List<TeamLevel> youthLevels = [TeamLevel.u21, TeamLevel.u19];
+/// The youth levels, U-21 first (the order squads are picked in).
+const List<TeamLevel> youthLevels = [
+  TeamLevel.u21,
+  TeamLevel.u19,
+  TeamLevel.u17,
+];
+
+/// The youth levels with a pool of their own to keep within its maximum
+/// ([YouthPools.maxPool]); the U-17 picks from the U-19's and the academy.
+const List<TeamLevel> youthPoolLevels = [TeamLevel.u21, TeamLevel.u19];
+
+/// The most players [level]'s side may hold: its pool's maximum or, for the
+/// U-17, which has none, its squad's.
+int youthMost(TeamLevel level) => youthPoolLevels.contains(level)
+    ? YouthPools.maxPool(level)
+    : YouthSquadSelection.squadSize(level);
 
 /// One youth side of the manager's nation and how it is run.
 typedef YouthTeam = ({TeamLevel level, int teamId, YouthTeamSetup setup});
 
-/// Both youth sides of the manager's current nation, U-21 first.
+/// Every youth side of the manager's current nation, U-21 first.
 final AutoDisposeFutureProviderFamily<List<YouthTeam>, int> youthTeamsProvider =
     FutureProvider.autoDispose.family<List<YouthTeam>, int>((
       ref,
@@ -98,7 +112,20 @@ typedef YouthPoolsState = ({
   /// [YouthPools.minAge]), best first: promoted into a side that cannot
   /// otherwise carry two keepers (`YouthSquadSelection.pick`).
   List<Player> reserveKeepers,
+
+  /// Who may play for the U-17 side, best first ([YouthPools.u17Pool]).
+  List<Player> u17,
 });
+
+/// Who [level]'s side may pick from [pools]: the U-21 its own pool and the
+/// U-19's beneath it, the U-19 its own, the U-17 the youngest of that and
+/// of the academy.
+List<Player> youthEligible(YouthPoolsState pools, TeamLevel level) =>
+    switch (level) {
+      TeamLevel.u21 => [...pools.split.u21, ...pools.split.u19],
+      TeamLevel.u17 => pools.u17,
+      _ => pools.split.u19,
+    };
 
 /// The manager's nation's U-21 and U-19 pools: his call-up pool (fifteen and
 /// up, naturalised players included when their birth year fits, those who
@@ -202,6 +229,12 @@ youthPoolsProvider = FutureProvider.autoDispose.family<YouthPoolsState?, int>((
           final c = b.overall.compareTo(a.overall);
           return c != 0 ? c : a.id.compareTo(b.id);
         }),
+    u17: YouthPools.u17Pool(
+      u19Pool: split.u19,
+      academy: academy,
+      agingYears: years,
+      released: kept,
+    ),
   );
 });
 
@@ -288,7 +321,7 @@ typedef YouthSquad = ({
   bool namedByManager,
 });
 
-/// The players the senior side claims before either youth side names
+/// The players the senior side claims before any youth side names
 /// anyone ([YouthSquadSelection.seniorClaims]): its named squad or, with
 /// none named, the best 23 of its pool the manager has not named for a
 /// youth side ([_managerNamedYouth]). One reading for the youth squads
@@ -349,8 +382,13 @@ Set<int> youthSeniorClaims(
   absences: squad.absences,
 );
 
-/// Both youth squads of the manager's nation, U-21 first: the senior side
-/// first, then the U-21, then the U-19; a player is in one squad at most.
+/// The youth squads of the manager's nation, U-21 first: the senior side
+/// first, then the U-21, then the U-19; a player is in one of those at most.
+///
+/// The U-17 shares its boys with both, as the Summer Games' side does: its
+/// championships are never played alongside theirs ([YouthCalendar]), so a
+/// boy good enough for the U-19 still plays for his own age. Left only what
+/// the older sides did not want, it was a side of fourteen-year-olds.
 final AutoDisposeFutureProviderFamily<List<YouthSquad>, int>
 youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
   ref,
@@ -373,7 +411,10 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
     formation,
     namedYouth: {for (final ids in namedBy.values) ...ids},
   );
-  final claimed = {...senior};
+  // What the U-17 has named or marked is nothing to the older sides.
+  final namedForU17 =
+      namedBy.remove(TeamId.of(pools.nationId, TeamLevel.u17)) ?? const <int>{};
+  final older = {...senior};
   final out = <YouthSquad>[];
   // A boy named for both is the U-19's. Naming him for one side now takes
   // him out of the other's squad (`_YouthSquadService`), so only a save from
@@ -388,9 +429,10 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
   for (final team in teams) {
     final level = team.level;
     final eligible = [
-      if (level == TeamLevel.u21) ...pools.split.u21,
-      ...pools.split.u19,
-      ...pools.reserveKeepers,
+      ...youthEligible(pools, level),
+      // (The U-17's own list already has the older of them.)
+      for (final p in pools.reserveKeepers)
+        if (level != TeamLevel.u17 || p.age < YouthPools.u17MinAge) p,
     ];
     final priority = pools.priority[team.teamId] ?? const <int>{};
     // A U-19 priority player is the U-19's unless the U-21 wants him too.
@@ -399,7 +441,9 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
                   const <int>{})
               .difference(priority)
         : const <int>{};
-    final stored = namedBy[team.teamId] ?? const <int>{};
+    final u17 = level == TeamLevel.u17;
+    final claimed = u17 ? senior : older;
+    final stored = u17 ? namedForU17 : namedBy[team.teamId] ?? const <int>{};
     // The boys the manager named for the OTHER youth side: never this
     // side's pick. Until 2026-12-27 the U-21 (read first) picked and
     // borrowed from the U-19 pool as though the U-19 had named nobody, and
@@ -408,11 +452,13 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
     // empty bench (player report, 2026-12-27).
     final namedElsewhere = {
       for (final e in namedBy.entries)
-        if (e.key != team.teamId) ...e.value,
+        if (!u17 && e.key != team.teamId) ...e.value,
     };
     YouthSquadPick pickFrom(Set<int> taken) => YouthSquadSelection.pick(
       level: level,
-      eligible: level == TeamLevel.u21 ? pools.split.u21 : pools.split.u19,
+      eligible: level == TeamLevel.u21
+          ? pools.split.u21
+          : youthEligible(pools, level),
       lowerPool: level == TeamLevel.u21 ? pools.split.u19 : const [],
       claimed: taken,
       priority: priority,
@@ -477,7 +523,7 @@ youthSquadsProvider = FutureProvider.autoDispose.family<List<YouthSquad>, int>((
       ids = pick.ids;
       shortFilled = pick.shortFilled;
     }
-    claimed.addAll(ids);
+    if (!u17) older.addAll(ids);
     out.add((
       level: level,
       teamId: team.teamId,

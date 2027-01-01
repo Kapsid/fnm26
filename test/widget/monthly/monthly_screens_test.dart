@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/campaign/campaign_providers.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/home/home_screen.dart';
 import 'package:fnm/features/monthly/monthly_challenge_screen.dart';
 import 'package:fnm/features/monthly/monthly_list_screen.dart';
+import 'package:fnm/features/monthly/monthly_points.dart';
 import 'package:fnm/features/multiplayer/multiplayer_screen.dart';
 import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -88,7 +90,8 @@ void main() {
     final save = await seedSave(tester);
     SharedPreferences.setMockInitialValues({
       'monthly_record_v1:mc-2026-10':
-          '{"score":1840,"wins":96,"played":180,"cycle":19,"finished":true}',
+          '{"score":1840,"wins":96,"played":180,"cycle":19,"finished":true,'
+          '"parts":{"wins":960,"world":880}}',
       'monthly_record_v1:mc-2027-01':
           '{"score":0,"wins":1,"played":2,"cycle":0,"finished":false}',
     });
@@ -103,6 +106,17 @@ void main() {
     await tapOn(tester, MonthlyListScreen.rowKey('mc-2026-10'));
     expect(at(save).queryParameters['id'], 'mc-2026-10');
     expect(find.text(enL.monthlyFinal), findsOneWidget);
+    // What the points were for.
+    final wins = find.byKey(MonthlyPointsTable.partKey(MonthlyPart.wins));
+    await tester.scrollUntilVisible(
+      wins,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(
+      find.descendant(of: wins, matching: find.text('960')),
+      findsOneWidget,
+    );
     // Over, and no run of it: nothing to press.
     expect(find.byKey(MonthlyChallengeScreen.playKey), findsNothing);
     await close(tester, save);

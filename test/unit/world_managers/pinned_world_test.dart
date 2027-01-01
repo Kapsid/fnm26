@@ -134,6 +134,13 @@ void main() {
     // first North America Cup waits for it (the March 2031 preliminaries are
     // drawn from its table). The first cycle, 2741 fixtures, is unchanged;
     // the results from September 2030 on move (3589 to 3585 rows).
+    // Re-pinned again on 2026-12-31 for the U-17 side: its fixtures sit
+    // among the youth fixtures, whose matches are seeded by their ids, so
+    // England's U-21 and U-19 finals from June 2027 on play out differently
+    // and bank other growth credits, and one international's form in the
+    // summer of 2030 with them. The U-17's own matches bank none: with the
+    // credits off (youthDevelopmentProvider) the worlds with and without
+    // it are the same. Fixture 2713, 24 June 2030, is the first to move.
     // Since 1.1.4 a long step pauses a quarter in (stepStopBefore), which
     // adds steps without moving a single result: the walk now runs until as
     // many fixtures are played as the pinned world holds.

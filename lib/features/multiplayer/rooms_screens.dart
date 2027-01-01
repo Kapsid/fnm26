@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,11 +16,14 @@ import 'package:fnm/core/util/share_origin.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/data/online/online_models.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
+import 'package:fnm/domain/services/classic/classic_edits.dart';
 import 'package:fnm/domain/services/classic/classic_format.dart';
 import 'package:fnm/domain/services/classic/classic_run.dart';
+import 'package:fnm/features/career/career_providers.dart' show CareerService;
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/features/classic/classic_providers.dart';
 import 'package:fnm/features/monthly/monthly_ui.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:fnm/features/multiplayer/profile_screens.dart';
@@ -33,24 +37,28 @@ import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
-/// "Classic Cup 2006".
+/// "Classic Cup 2006", or "Shared career".
 String roomCupName(AppLocalizations l, RoomSettings s) =>
-    '${l.onlineClassicCup} ${s.year}';
+    s.career ? l.onlineCareer : '${l.onlineClassicCup} ${s.year}';
 
 String _limitLabel(AppLocalizations l, Duration limit) =>
     limit == Duration.zero ? l.onlineNoLimit : onlineTimeLeft(l, limit);
 
-/// Opens a room where it stands: the lobby, or the cup under way.
+/// Opens a room where it stands: the lobby, or the game under way.
 void openRoom(
   BuildContext context, {
   required String id,
   required RoomPhase phase,
-  required int year,
-}) => context.go(
-  phase == RoomPhase.lobby
-      ? '${Routes.room}?id=$id'
-      : '${Routes.classicRun}?year=$year&room=$id',
-);
+  required RoomSettings settings,
+}) {
+  if (phase == RoomPhase.lobby) {
+    context.go('${Routes.room}?id=$id');
+  } else if (settings.career) {
+    CareerRoomDoor.enter(id);
+  } else {
+    context.go('${Routes.classicRun}?year=${settings.year}&room=$id');
+  }
+}
 
 /// My rooms: those that wait for me first.
 class RoomsScreen extends ConsumerWidget {
@@ -195,7 +203,7 @@ class RoomsScreen extends ConsumerWidget {
         context,
         id: r.id,
         phase: r.phase,
-        year: r.settings.year,
+        settings: r.settings,
       ),
     );
   }
@@ -216,7 +224,7 @@ class RoomsScreen extends ConsumerWidget {
         context,
         id: room.id,
         phase: room.phase,
-        year: room.settings.year,
+        settings: room.settings,
       );
     });
   }
@@ -290,6 +298,7 @@ class NewRoomScreen extends ConsumerStatefulWidget {
   const NewRoomScreen({super.key});
 
   static const Key nameKey = Key('online.new.name');
+  static const Key modeKey = Key('online.new.mode');
   static const Key cupKey = Key('online.new.cup');
   static const Key createKey = Key('online.new.create');
 
@@ -299,10 +308,10 @@ class NewRoomScreen extends ConsumerStatefulWidget {
 
 class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
   final TextEditingController _name = TextEditingController();
+  bool _career = true;
   int _year = 2006;
   int? _packId;
-  int _size = 4;
-  Duration _limit = const Duration(hours: 24);
+  Duration _limit = RoomSettings.defaultLimit;
   TurnExpiry _expiry = TurnExpiry.assistant;
   bool _random = false;
   int _pauses = 3;
@@ -320,13 +329,16 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
     final router = GoRouter.of(context);
     await onlineTry(context, () async {
       final pack = _packId;
-      final edits = await ref.read(classicPackEditsProvider(pack).future);
+      final edits = _career
+          ? const ClassicEdits()
+          : await ref.read(classicPackEditsProvider(pack).future);
       final worlds = pack == null
           ? const <WorldChoice>[]
           : await ref.read(worldChoicesProvider.future);
       final settings = RoomSettings(
-        year: _year,
-        size: _size,
+        career: _career,
+        year: _career ? CareerService.cycleStart.year : _year,
+        size: RoomSettings.maxSize,
         limit: _limit,
         expiry: _expiry,
         randomTeams: _random,
@@ -340,6 +352,7 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
             name: name.isEmpty ? roomCupName(l, settings) : name,
             settings: settings,
             edits: edits,
+            pack: pack,
           );
       router.go('${Routes.room}?id=${room.id}');
     });
@@ -399,22 +412,37 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
           controller: _name,
           inputFormatters: [LengthLimitingTextInputFormatter(30)],
           decoration: InputDecoration(
-            hintText: '${l.onlineClassicCup} $_year',
+            hintText: _career ? l.onlineCareer : '${l.onlineClassicCup} $_year',
             border: const OutlineInputBorder(borderRadius: AppRadii.lgAll),
           ),
         ),
-        OnlineHeading(l.onlineClassicCup),
-        OnlineRows(
-          rows: [
-            OnlineRow(
-              key: NewRoomScreen.cupKey,
-              title: world == null
-                  ? '$_year'
-                  : classicEditionLabel(l, world, world.edition(_year)),
-              onTap: world == null ? null : () => _pickCup(world),
-            ),
-          ],
+        OnlineHeading(l.onlineMode),
+        _Choice(
+          key: NewRoomScreen.modeKey,
+          value: _career,
+          options: {true: l.onlineCareer, false: l.onlineClassicCup},
+          onChanged: (v) => setState(() => _career = v),
         ),
+        const SizedBox(height: AppSpacing.sm),
+        if (_career)
+          Text(
+            l.onlineCareerNote,
+            style: AppTypography.plainSmall.copyWith(
+              color: AppColors.onSurfaceVariant,
+            ),
+          )
+        else
+          OnlineRows(
+            rows: [
+              OnlineRow(
+                key: NewRoomScreen.cupKey,
+                title: world == null
+                    ? '$_year'
+                    : classicEditionLabel(l, world, world.edition(_year)),
+                onTap: world == null ? null : () => _pickCup(world),
+              ),
+            ],
+          ),
         const SizedBox(height: AppSpacing.sm),
         Align(
           alignment: AlignmentDirectional.centerStart,
@@ -429,21 +457,17 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
           options: {false: l.onlineTeamsOwn, true: l.onlineTeamsRandom},
           onChanged: (v) => setState(() => _random = v),
         ),
-        OnlineHeading(l.hubReviewPlayers),
-        _Choice(
-          value: _size,
-          options: const {2: '2', 3: '3', 4: '4'},
-          onChanged: (v) => setState(() => _size = v),
-        ),
         OnlineHeading(l.onlineTurnLimit),
         _Choice(
           value: _limit,
+          perRow: 4,
           options: {
             for (final d in RoomSettings.limits) d: _limitLabel(l, d),
           },
           onChanged: (v) => setState(() => _limit = v),
         ),
-        if (_limit != Duration.zero) ...[
+        // A career goes on with the assistant, and nobody plays it live yet.
+        if (!_career) ...[
           OnlineHeading(l.onlineExpiry),
           _Choice(
             value: _expiry,
@@ -454,49 +478,68 @@ class _NewRoomScreenState extends ConsumerState<NewRoomScreen> {
             onChanged: (v) => setState(() => _expiry = v),
           ),
         ],
-        OnlineHeading(l.livePausesRule),
-        _Choice(
-          value: _pauses,
-          options: {
-            for (final n in const [0, 1, 2, 3, 5]) n: '$n',
-          },
-          onChanged: (v) => setState(() => _pauses = v),
-        ),
+        if (!_career) ...[
+          OnlineHeading(l.livePausesRule),
+          _Choice(
+            value: _pauses,
+            options: {
+              for (final n in const [0, 1, 2, 3, 5]) n: '$n',
+            },
+            onChanged: (v) => setState(() => _pauses = v),
+          ),
+        ],
         const SizedBox(height: AppSpacing.md),
       ],
     );
   }
 }
 
-/// One of a few, side by side.
+/// One of a few, side by side, [perRow] of them in a row.
 class _Choice<T extends Object> extends StatelessWidget {
   const _Choice({
     required this.value,
     required this.options,
     required this.onChanged,
+    this.perRow = 8,
+    super.key,
   });
 
   final T value;
   final Map<T, String> options;
   final ValueChanged<T> onChanged;
+  final int perRow;
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<T>(
-    showSelectedIcon: false,
-    style: SegmentedButton.styleFrom(
-      selectedBackgroundColor: AppColors.primaryFixed,
-      selectedForegroundColor: AppColors.onPrimaryFixed,
-    ),
-    expandedInsets: EdgeInsets.zero,
-    segments: [
-      for (final MapEntry(key: v, value: label) in options.entries)
-        ButtonSegment(
-          value: v,
-          label: Text(label, textAlign: TextAlign.center, maxLines: 2),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final (i, row) in options.entries.slices(perRow).indexed) ...[
+        if (i > 0) const SizedBox(height: AppSpacing.sm),
+        SegmentedButton<T>(
+          showSelectedIcon: false,
+          // What is picked may be in another row.
+          emptySelectionAllowed: true,
+          style: SegmentedButton.styleFrom(
+            selectedBackgroundColor: AppColors.primaryFixed,
+            selectedForegroundColor: AppColors.onPrimaryFixed,
+          ),
+          expandedInsets: EdgeInsets.zero,
+          segments: [
+            for (final MapEntry(key: v, value: label) in row)
+              ButtonSegment(
+                value: v,
+                label: Text(label, textAlign: TextAlign.center, maxLines: 2),
+              ),
+          ],
+          selected: {
+            for (final o in row)
+              if (o.key == value) value,
+          },
+          // A tap on the one picked leaves it so.
+          onSelectionChanged: (s) => onChanged(s.firstOrNull ?? value),
         ),
+      ],
     ],
-    selected: {value},
-    onSelectionChanged: (s) => onChanged(s.first),
   );
 }
 
@@ -508,6 +551,7 @@ class LobbyScreen extends ConsumerStatefulWidget {
 
   static const Key codeKey = Key('online.lobby.code');
   static const Key teamKey = Key('online.lobby.team');
+  static const Key searchKey = Key('online.lobby.search');
   static const Key inviteKey = Key('online.lobby.invite');
   static const Key drawKey = Key('online.lobby.draw');
   static const Key readyKey = Key('online.lobby.ready');
@@ -549,7 +593,25 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
     return done;
   }
 
+  /// Any nation there is, for a shared career.
+  Future<void> _pickNation(OnlineRoom room) async {
+    final nations = await ref.read(roomNationsProvider(room.id).future);
+    if (!mounted) return;
+    final pick = await showAdaptiveSheet<int>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.8,
+        child: _NationSheet(room: room, nations: nations),
+      ),
+    );
+    if (pick != null && mounted) {
+      await _do(() => _rooms.pickTeam(room.id, pick));
+    }
+  }
+
   Future<void> _pickTeam(OnlineRoom room) async {
+    if (room.settings.career) return _pickNation(room);
     final world = await ref.read(roomWorldProvider(room.id).future);
     if (!mounted) return;
     final l = AppLocalizations.of(context);
@@ -635,7 +697,7 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
           context,
           id: id,
           phase: room.phase,
-          year: room.settings.year,
+          settings: room.settings,
         );
       }
     });
@@ -647,7 +709,25 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
       builder: (room) {
         final my = room.member(me);
         final host = room.host == me;
-        final world = ref.watch(roomWorldProvider(id)).valueOrNull;
+        final career = room.settings.career;
+        final world = career
+            ? null
+            : ref.watch(roomWorldProvider(id)).valueOrNull;
+        final nations = career
+            ? ref.watch(roomNationsProvider(id)).valueOrNull
+            : null;
+        final edition = world?.edition(room.settings.year);
+        // The team [n] as the room shows it, once its world is here.
+        ({String flag, String name})? teamOf(int? n) {
+          if (n == null) return null;
+          if (nations?[n] case final t?) return (flag: t.code, name: t.name);
+          if (world == null) return null;
+          return (
+            flag: classicCode(world, n, edition: edition),
+            name: classicNationName(l, world, n, edition: edition),
+          );
+        }
+
         final dealt = room.drawn || room.settings.randomTeams;
         final ready = my?.ready ?? false;
         final all =
@@ -662,7 +742,9 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
             children: [
               Text(
                 !all
-                    ? l.onlineStartWhenReady
+                    ? career
+                          ? l.onlineCareerWhenReady
+                          : l.onlineStartWhenReady
                     : host
                     ? l.onlineEveryoneReady
                     : l.onlineHostStarts,
@@ -675,7 +757,7 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
               if (host && all)
                 PrimaryButton(
                   key: LobbyScreen.startKey,
-                  label: l.onlineStart,
+                  label: career ? l.onlineCareerStart : l.onlineStart,
                   isLoading: _busy,
                   onPressed: _busy ? null : () => _do(() => _rooms.start(room)),
                 )
@@ -700,7 +782,14 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
             OnlineRows(
               rows: [
                 for (final m in room.members)
-                  _member(l, room, m, world, mine: m.id == me, dealt: dealt),
+                  _member(
+                    l,
+                    room,
+                    m,
+                    teamOf(m.nation),
+                    mine: m.id == me,
+                    dealt: dealt,
+                  ),
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -796,24 +885,17 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
     AppLocalizations l,
     OnlineRoom room,
     RoomMember m,
-    ClassicWorld? world, {
+    ({String flag, String name})? team, {
     required bool mine,
     required bool dealt,
   }) {
-    final edition = world?.edition(room.settings.year);
-    final nation = m.nation;
-    final team = nation == null || world == null
-        ? null
-        : classicNationName(l, world, nation, edition: edition);
     final row = OnlineRow(
       key: mine ? LobbyScreen.teamKey : null,
       // The team they lead here; their own flag until they have one.
-      flag: nation == null || world == null
-          ? m.flag
-          : classicCode(world, nation, edition: edition),
+      flag: team?.flag ?? m.flag,
       title: onlineName(l, m),
       note: [
-        team ??
+        team?.name ??
             (dealt
                 ? l.onlineTeamsRandom
                 : mine
@@ -841,6 +923,78 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
             child: row,
           )
         : row;
+  }
+}
+
+/// The nations a shared career can be played with, the strongest first, with
+/// a search: there are over two hundred.
+class _NationSheet extends StatefulWidget {
+  const _NationSheet({required this.room, required this.nations});
+
+  final OnlineRoom room;
+  final Map<int, RoomNation> nations;
+
+  @override
+  State<_NationSheet> createState() => _NationSheetState();
+}
+
+class _NationSheetState extends State<_NationSheet> {
+  String _query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final taken = {
+      for (final m in widget.room.members)
+        if (m.nation case final n?) n: m,
+    };
+    final shown = [
+      for (final n in widget.nations.values)
+        if (n.name.toLowerCase().contains(_query)) n,
+    ];
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: TextField(
+              key: LobbyScreen.searchKey,
+              onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
+              decoration: InputDecoration(
+                hintText: l.nationsSearchHint,
+                prefixIcon: const Icon(Icons.search_rounded),
+                border: const OutlineInputBorder(borderRadius: AppRadii.lgAll),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              itemCount: shown.length,
+              itemBuilder: (context, i) {
+                final n = shown[i];
+                final by = taken[n.id];
+                return OnlineRow(
+                  key: Key('online.team.${n.id}'),
+                  flag: n.code,
+                  title: n.name,
+                  note: by == null ? null : onlineName(l, by),
+                  trailing: n.overall == 0
+                      ? const SizedBox()
+                      : Text('${n.overall}', style: AppTypography.titleMedium),
+                  onTap: by != null
+                      ? null
+                      : () => Navigator.of(context).pop(n.id),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -890,7 +1044,9 @@ class RoomRules extends StatelessWidget {
     );
     return OnlineRows(
       rows: [
-        row(l.onlineClassicCup, '${settings.year}'),
+        settings.career
+            ? row(l.onlineMode, l.onlineCareer)
+            : row(l.onlineClassicCup, '${settings.year}'),
         row(l.onlineDatabase, settings.world ?? l.worldDefault),
         row(
           l.onlineTeams,
@@ -904,7 +1060,7 @@ class RoomRules extends StatelessWidget {
                 ? l.onlineExpiryAssistant
                 : l.onlineExpiryForfeit,
           ),
-        row(l.livePausesRule, '${settings.pauses}'),
+        if (!settings.career) row(l.livePausesRule, '${settings.pauses}'),
       ],
     );
   }
@@ -937,7 +1093,7 @@ class RoomTableScreen extends ConsumerWidget {
           context,
           id: id,
           phase: room.phase,
-          year: room.settings.year,
+          settings: room.settings,
         );
         return MonthlyPage(
           title: room.name,
@@ -1215,7 +1371,7 @@ class InviteScreen extends ConsumerWidget {
                     context,
                     id: joined.id,
                     phase: joined.phase,
-                    year: joined.settings.year,
+                    settings: joined.settings,
                   );
                 }),
               ),

@@ -7,9 +7,7 @@ part of 'settings_screen.dart';
 /// The desktop game's settings: the subjects down the left, the open one's
 /// settings beside them. Every card is the phone's own.
 class _SettingsDesktopLayout extends StatefulWidget {
-  const _SettingsDesktopLayout({this.careerId});
-
-  final int? careerId;
+  const _SettingsDesktopLayout();
 
   @override
   State<_SettingsDesktopLayout> createState() => _SettingsDesktopLayoutState();
@@ -34,12 +32,11 @@ class _SettingsDesktopLayoutState extends State<_SettingsDesktopLayout> {
       ),
       (
         l.settingsCatGame,
-        [
-          if (widget.careerId case final id?) CareerSettingsCard(careerId: id),
-          const MatchViewCard(),
-          const _DrawStyleCard(),
-          const GameSettingsCard(),
-          const _DefaultWorldCard(),
+        const [
+          MatchViewCard(),
+          _DrawStyleCard(),
+          GameSettingsCard(),
+          _DefaultWorldCard(),
         ],
       ),
       (l.settingsLanguageTitle, const [_LanguageCard()]),

@@ -64,7 +64,6 @@ import 'package:fnm/features/tactics/tactics_pitch.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/desktop/steel.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
@@ -1723,7 +1722,10 @@ class _CaptainCard extends ConsumerWidget {
           for (final p in candidates)
             ListTile(
               dense: true,
-              leading: PlayerPosTile(p),
+              leading: SizedBox(
+                width: 40,
+                child: TacticalChip(p.position.label),
+              ),
               title: Text(p.name, style: AppTypography.bodyMedium),
               subtitle: Text(
                 [

@@ -31,6 +31,7 @@ import 'package:fnm/features/classic/scenes/classic_scene.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart'
     show groundWorksProvider;
 import 'package:fnm/features/hub/hub_providers.dart' show hubDataProvider;
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/match/broadcast_look.dart'
     show BroadcastBugStyle, RetroFilterLevel;
 import 'package:fnm/features/match/live_group_table.dart';
@@ -148,6 +149,7 @@ MatchPreview classicMatchPreview({
     xi: opp.team.xi,
     bench: oppBench,
     rng: SeededRng.forFixture(saveSeed, f.id ^ 0x5195),
+    maxSubs: t.edition.subLimit.ninety,
   );
   MatchPreview build(MatchResult result) => MatchPreview(
     fixture: fixture,
@@ -166,6 +168,7 @@ MatchPreview classicMatchPreview({
     ground: ground,
     goldenGoal: knockout && t.edition.goldenGoal,
     silverGoal: knockout && t.edition.silverGoal,
+    subLimit: t.edition.subLimit,
     replayIfLevel: knockout && t.edition.replaysRound(f.round) && !f.replay,
   );
   // The bare seed's match: what the screen plays at salt 0.
@@ -220,6 +223,7 @@ MatchResult _livePlay(MatchPreview preview, {required int salt}) =>
       aiBench: preview.opponentBench,
       saveSeed: preview.saveSeed,
       fixtureId: preview.fixture.id,
+      limit: preview.subLimit,
     );
 
 /// The season a Classic match is played in: the run. It commits the
@@ -408,6 +412,9 @@ List<Override> classicMatchOverrides({
   // A career's own state, read or written by the screen through its id.
   hubDataProvider.overrideWith((ref, careerId) async => null),
   groundWorksProvider.overrideWith((ref, key) async => GroundWorks.none),
+  groundLegacyProvider.overrideWith(
+    (ref, key) async => (level: 0, managerName: ''),
+  ),
   matchCareerSponsorProvider.overrideWith((ref, careerId) async => null),
   firstMatchViewAskProvider.overrideWith((ref, careerId) async => false),
   achievementServiceProvider.overrideWith(_ClassicAchievements.new),

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/home/home_screen.dart';
+import 'package:fnm/features/settings/settings_screen.dart';
 
 import '../helpers/pump_app.dart';
 
@@ -36,6 +37,25 @@ void main() {
       ]) {
         expect(find.byKey(key), findsOneWidget);
       }
+    });
+
+    testWidgets('the silver icon opens the Discord', (tester) async {
+      final opened = <String>[];
+      await tester.pumpApp(
+        const HomeScreen(),
+        overrides: [
+          savesProvider.overrideWith((ref) async => const []),
+          linkLauncherProvider.overrideWithValue((u) async {
+            opened.add('$u');
+            return true;
+          }),
+        ],
+      );
+      await tester.pump();
+
+      expect(find.bySemanticsLabel('Discord'), findsOneWidget);
+      await tester.tap(find.byKey(HomeScreen.discordKey));
+      expect(opened, ['https://discord.gg/SEnYCRnU6J']);
     });
   });
 }

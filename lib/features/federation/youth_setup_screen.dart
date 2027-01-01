@@ -15,6 +15,7 @@ import 'package:fnm/domain/services/manager/youth_coaching.dart';
 import 'package:fnm/features/federation/staff_card.dart';
 import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -172,16 +173,17 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
                       // The heading carries the title.
                       ...intro.skip(2),
                       const SizedBox(height: AppSpacing.md),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final (i, side) in sides.indexed) ...[
-                              if (i > 0) const SizedBox(width: AppSpacing.md),
-                              Expanded(child: side),
-                            ],
+                      // Not stretched by an IntrinsicHeight: a list tile
+                      // reports too little for a subtitle that wraps. The
+                      // cards say the same, so they come out level.
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final (i, side) in sides.indexed) ...[
+                            if (i > 0) const SizedBox(width: AppSpacing.md),
+                            Expanded(child: side),
                           ],
-                        ),
+                        ],
                       ),
                       const SizedBox(height: AppSpacing.md),
                       notifications,
@@ -245,7 +247,7 @@ class _YouthSetupScreenState extends ConsumerState<YouthSetupScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            t.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+            teamLevelLabel(l, t.level),
             style: AppTypography.labelSmall.copyWith(color: AppColors.primary),
           ),
           const SizedBox(height: AppSpacing.sm),

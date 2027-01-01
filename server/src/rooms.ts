@@ -2,7 +2,7 @@ import { waitUntil } from "cloudflare:workers";
 import { checkNickname, isClean, nickKey } from "./names";
 import type { Player } from "./players";
 import { notify } from "./push";
-import { LIMITS, MODES, type Reply, type Settings } from "./room";
+import { LIMITS, MAX_SIZE, MODES, type Reply, type Settings } from "./room";
 import { ApiError, type Env, type Json, bad, int, oneOf, randomCode, randomHex, str } from "./util";
 
 /** How many rooms one player may sit in at once. */
@@ -55,23 +55,23 @@ export async function create(env: Env, me: Player, body: Json) {
   const name = str(body, "name", 30).trim();
   if (name === "" || !isClean(name)) throw new ApiError(400, "name_refused");
   const mode = oneOf(body, "mode", MODES);
-  // The shared career comes last; until then no room is made for it.
-  if (mode === "career") throw new ApiError(501, "mode_not_ready");
-  const limit = int(body, "limit", 0, 86_400);
-  if (!LIMITS.includes(limit as (typeof LIMITS)[number])) throw bad();
+  const career = mode === "career";
+  const limit = int(body, "limit", 0, 259_200);
+  if (!LIMITS.includes(limit as never)) throw bad();
   const world = body["world"] == null ? null : str(body, "world", 60);
   if (world !== null && !isClean(world)) throw new ApiError(400, "name_refused");
   const settings: Settings = {
     mode,
     year: int(body, "year", 1900, 2100),
     world,
-    size: int(body, "size", 2, 4),
+    size: int(body, "size", 2, MAX_SIZE),
     pauses: int(body, "pauses", 0, 5),
     limit,
-    expiry: oneOf(body, "expiry", ["assistant", "forfeit"]),
+    // No match of a career is ever forfeited: the assistant plays it.
+    expiry: career ? "assistant" : oneOf(body, "expiry", ["assistant", "forfeit"]),
     teams: oneOf(body, "teams", ["own", "random"]),
   };
-  const engine = int(body, "engine", 1, 1_000_000);
+  const engine = int(body, career ? "career" : "engine", 1, 1_000_000);
   const edits = body["edits"] == null ? null : str(body, "edits", 1_400_000);
   const id = randomHex(16);
   let code = "";
@@ -126,12 +126,16 @@ export async function list(env: Env, me: Player) {
   return { rooms, max: MAX_ROOMS, now: Date.now() };
 }
 
-async function enter(env: Env, me: Player, id: string, engine: number) {
+async function enter(env: Env, me: Player, id: string, body: Json) {
   needsUnlimited(me);
   const seated = await env.DB.prepare("SELECT 1 FROM members WHERE room = ? AND player = ?")
     .bind(id, me.id).first();
   if (!seated) await claimSeat(env, me, id);
-  const reply = await stub(env, id).join(me.id, engine);
+  const reply = await stub(env, id).join(
+    me.id,
+    int(body, "engine", 1, 1_000_000),
+    body["career"] === undefined ? null : int(body, "career", 1, 1_000_000),
+  );
   if ("error" in reply && !seated) await dropSeat(env, me, id);
   const room = ok(reply);
   await env.DB.prepare("DELETE FROM invites WHERE room = ? AND target = ?").bind(id, me.id).run();
@@ -142,7 +146,7 @@ export async function join(env: Env, me: Player, body: Json) {
   const code = str(body, "code", 12).toUpperCase().replace(/[\s-]/g, "");
   const room = await env.DB.prepare("SELECT id FROM rooms WHERE code = ?").bind(code).first<{ id: string }>();
   if (!room) throw new ApiError(404, "no_room");
-  return enter(env, me, room.id, int(body, "engine", 1, 1_000_000));
+  return enter(env, me, room.id, body);
 }
 
 export async function leave(env: Env, me: Player, id: string) {
@@ -153,6 +157,8 @@ export async function leave(env: Env, me: Player, id: string) {
 
 export async function act(env: Env, me: Player, id: string, action: string, body: Json) {
   needsUnlimited(me);
+  // Nothing of the room changes, nor is anything of it shown.
+  if (action === "parts") return ok(await stub(env, id).act(me.id, action, body));
   return withNames(env, ok(await stub(env, id).act(me.id, action, body)));
 }
 
@@ -169,6 +175,13 @@ export async function game(env: Env, me: Player, id: string) {
   const g = await stub(env, id).game(me.id);
   if (!g) throw new ApiError(404, "no_game");
   return g;
+}
+
+/** Pieces of a shared career, by their names with commas between them. */
+export async function parts(env: Env, me: Player, id: string, names: string) {
+  const all = names.split(",").filter((n) => n !== "");
+  if (all.length === 0 || all.length > 100) throw bad();
+  return ok(await stub(env, id).parts(me.id, all));
 }
 
 export async function world(env: Env, me: Player, id: string) {
@@ -241,7 +254,7 @@ async function mine(env: Env, me: Player, id: string, end: "target" | "sender" |
 
 export async function accept(env: Env, me: Player, id: string, body: Json) {
   const row = await mine(env, me, id, "target");
-  return enter(env, me, row.room, int(body, "engine", 1, 1_000_000));
+  return enter(env, me, row.room, body);
 }
 
 /** Turns an invitation down, or takes back one I sent. */

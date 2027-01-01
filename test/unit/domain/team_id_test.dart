@@ -52,6 +52,7 @@ void main() {
       expect(TeamId.stateKey(TeamId.of(id, TeamLevel.senior)), 0);
       expect(TeamId.stateKey(TeamId.of(id, TeamLevel.u21)), 10000 + id);
       expect(TeamId.stateKey(TeamId.of(id, TeamLevel.u19)), 20000 + id);
+      expect(TeamId.stateKey(TeamId.of(id, TeamLevel.u17)), 40000 + id);
     }
   });
 

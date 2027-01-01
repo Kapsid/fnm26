@@ -19,7 +19,14 @@ const int kOnlineApi = 1;
 /// everybody's, so a room only takes players of one and the same number.
 /// Raise it with any change to the match engine, to how the Classic Cups'
 /// squads or draws are made, or to what `RoomCup` writes.
-const int kOnlineEngine = 2;
+const int kOnlineEngine = 3;
+
+/// The same for a shared career: one world goes round all the managers'
+/// phones. Raise it with any change that has an older game read a career
+/// otherwise than this one does: the nations and players it starts from, or
+/// what `SharedSave` writes. A new column with a default needs no raise, as
+/// an older game is told to update.
+const int kCareerEngine = 1;
 
 /// Why a call to the server came to nothing.
 class OnlineException implements Exception {
@@ -76,6 +83,14 @@ class OnlineApi {
   final http.Client client;
   final OnlineIdentity? identity;
   final Duration timeout;
+
+  /// The same, waiting longer: a career is a good deal more than a word.
+  OnlineApi patient() => OnlineApi(
+    baseUrl: baseUrl,
+    client: client,
+    identity: identity,
+    timeout: const Duration(seconds: 90),
+  );
 
   Future<JsonMap> get(String path, [Map<String, String>? query]) =>
       _send('GET', path, query: query);

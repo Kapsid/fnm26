@@ -245,10 +245,9 @@ class _LevelGrid extends ConsumerWidget {
           GridColumn<Prospect>(
             id: 'pos',
             label: l.squadDevPosition,
-            width: PlayerPosTile.columnWidth,
+            width: 48,
             sortKey: (p) => p.player.position.index,
-            cell: (p) =>
-                PlayerPosTile(p.player, width: PlayerPosTile.gridWidth),
+            cell: (p) => TacticalChip(p.player.position.label),
           ),
           GridColumn<Prospect>(
             id: 'name',
@@ -390,11 +389,11 @@ class _WatchGrid extends ConsumerWidget {
           GridColumn<WatchedBoy>(
             id: 'pos',
             label: l.squadDevPosition,
-            width: PlayerPosTile.columnWidth,
+            width: 48,
             sortKey: (b) => b.player?.position.index ?? 1 << 20,
             cell: (b) => b.player == null
                 ? const SizedBox.shrink()
-                : PlayerPosTile(b.player!, width: PlayerPosTile.gridWidth),
+                : TacticalChip(b.player!.position.label),
           ),
           GridColumn<WatchedBoy>(
             id: 'name',

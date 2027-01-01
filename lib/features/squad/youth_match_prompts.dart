@@ -223,7 +223,11 @@ class _YouthReportSheet extends ConsumerWidget {
     final view = ref.watch(youthCompetitionsViewProvider(careerId)).valueOrNull;
     final pools = ref.watch(youthPoolsProvider(careerId)).valueOrNull;
     final names = {
-      for (final p in [...?pools?.split.u21, ...?pools?.split.u19])
+      for (final p in [
+        ...?pools?.split.u21,
+        ...?pools?.split.u19,
+        ...?pools?.u17,
+      ])
         p.id: p.name,
     };
     String name(int? id) => id == null ? '' : (names[id] ?? '');

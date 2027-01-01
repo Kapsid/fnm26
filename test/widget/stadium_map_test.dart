@@ -40,6 +40,7 @@ NationalStadiumsView _view(
   );
   return NationalStadiumsView(
     careerId: 1,
+    inflationCycle: 0,
     nationId: nationId,
     cycle: 1,
     stadiums: NationalStadiums.nationalSet(all),
@@ -250,6 +251,19 @@ void main() {
     expect(
       find.textContaining(
         '-seat stadium in ${_view(58).stadiums.first.city}',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('under the build button: how costs rise, and where they stop', (
+    tester,
+  ) async {
+    await _pump(tester, 20);
+    expect(
+      find.text(
+        'Building and upkeep costs rise by 4% every cycle, up to 50% above '
+        'first-cycle prices.',
       ),
       findsOneWidget,
     );

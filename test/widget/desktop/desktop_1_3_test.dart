@@ -10,8 +10,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/home/home_screen.dart';
-import 'package:fnm/shared/looks/player_portrait.dart';
-import 'package:fnm/shared/tablet/data_grid.dart';
+import 'package:fnm/features/manager/manager_screen.dart';
 
 import '../../helpers/seeded_save.dart';
 
@@ -51,17 +50,22 @@ void main() {
     await close(tester, save);
   });
 
-  testWidgets('a face and its position fit a row of the table', (tester) async {
+  testWidgets('the menu has the Discord, the manager page his legacy beside '
+      'his skills', (tester) async {
     final save = await seed(tester);
+    await pumpRoute(tester, save, Routes.home, size: const Size(1440, 900));
+    expect(find.byKey(HomeScreen.discordKey), findsOneWidget);
     await pumpRoute(
       tester,
       save,
-      '${Routes.callUps}?careerId=${save.careerId}',
+      '${Routes.manager}?careerId=${save.careerId}',
       size: const Size(1440, 900),
     );
-    final tile = tester.getSize(find.byType(PlayerPosTile).first);
-    expect(tile.height, lessThan(DataGrid.rowHeight));
-    expect(tile.width, lessThanOrEqualTo(PlayerPosTile.columnWidth));
+    final skills = tester.getRect(find.byKey(ManagerScreen.skillsKey));
+    final add = tester.getRect(find.byKey(const Key('manager.legacy.add')));
+    expect(add.left, greaterThan(skills.right));
+    expect(add.bottom, lessThan(900));
+    expect(tester.takeException(), isNull);
     await close(tester, save);
   });
 }

@@ -4,6 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/player_lifecycle.dart';
 
@@ -50,12 +51,13 @@ abstract final class Prospects {
     required int age,
     required int caps,
     StaffTier scout = StaffTier.none,
+    int eye = ManagerSkills.starting,
   }) {
     final certain = caps >= capsToKnowWith(scout);
     return (
       stars: certain
           ? trueStars(playerId, age: age)
-          : scoutedStars(playerId, age: age, scout: scout),
+          : scoutedStars(playerId, age: age, scout: scout, eye: eye),
       certain: certain,
     );
   }
@@ -70,13 +72,14 @@ abstract final class Prospects {
     List<Player> previousPool = const [],
     Map<int, int> capsByPlayer = const {},
     StaffTier scout = StaffTier.none,
+    int eye = ManagerSkills.starting,
   }) {
     final before = {for (final p in previousPool) p.id: p.overall};
     final out = <Prospect>[];
     for (final p in pool) {
       if (p.age > maxAge) continue;
       final caps = capsByPlayer[p.id] ?? 0;
-      final r = read(p.id, age: p.age, caps: caps, scout: scout);
+      final r = read(p.id, age: p.age, caps: caps, scout: scout, eye: eye);
       out.add((
         player: p,
         yearGain: p.overall - (before[p.id] ?? p.overall),
@@ -128,16 +131,20 @@ abstract final class Prospects {
   /// dead right, the rest being the ordinary ±1 guess. Both are hashed from
   /// the player's id, never rolled, so the read is the same on every screen
   /// and every refresh; and with [StaffTier.none] the arithmetic is exactly
-  /// what it always was.
+  /// what it always was. The manager's own scouting skill, [eye], widens the
+  /// share read dead right (see [ManagerSkills.exactReadShare]).
   static int scoutedStars(
     int playerId, {
     int age = 20,
     StaffTier scout = StaffTier.none,
+    int eye = ManagerSkills.starting,
   }) {
     final truth = trueStars(playerId, age: age);
-    if (scout != StaffTier.none &&
-        _mix(playerId ^ 0x5C0A7) % 100 <
-            (Staff.exactReadShare(scout) * 100).round()) {
+    final exact = ManagerSkills.exactReadShare(
+      Staff.exactReadShare(scout),
+      eye,
+    );
+    if (_mix(playerId ^ 0x5C0A7) % 100 < (exact * 100).round()) {
       return truth;
     }
     final spread = scout == StaffTier.none && age < YouthLevel.u19.minAge

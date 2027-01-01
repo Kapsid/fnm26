@@ -143,6 +143,12 @@ mixin _SentenceCase on AppLocalizations {
   String get absenceTapForDetails => _s(super.absenceTapForDetails);
 
   @override
+  String get achCaps100Desc => _s(super.achCaps100Desc);
+
+  @override
+  String get achGoldenGenerationDesc => _s(super.achGoldenGenerationDesc);
+
+  @override
   String get achMotm10Desc => _s(super.achMotm10Desc);
 
   @override
@@ -150,6 +156,15 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get achShootoutDesc => _s(super.achShootoutDesc);
+
+  @override
+  String get achYouthDebutDesc => _s(super.achYouthDebutDesc);
+
+  @override
+  String get achYouthElevenDesc => _s(super.achYouthElevenDesc);
+
+  @override
+  String get achYouthPillarDesc => _s(super.achYouthPillarDesc);
 
   @override
   String get achievementsBoardSatisfaction => _s(super.achievementsBoardSatisfaction);
@@ -340,7 +355,13 @@ mixin _SentenceCase on AppLocalizations {
   String get classicNationSovietUnion => _s(super.classicNationSovietUnion);
 
   @override
+  String get compWorldU17 => _s(super.compWorldU17);
+
+  @override
   String get compWorldU20 => _s(super.compWorldU20);
+
+  @override
+  String get compYouthU17 => _s(super.compYouthU17);
 
   @override
   String get compYouthU19 => _s(super.compYouthU19);
@@ -583,6 +604,9 @@ mixin _SentenceCase on AppLocalizations {
   String get injuryCoverTitle => _s(super.injuryCoverTitle);
 
   @override
+  String get legacyIntro => _s(super.legacyIntro);
+
+  @override
   String get liveNameTakers => _s(super.liveNameTakers);
 
   @override
@@ -641,6 +665,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String matchHeatExpected(int temp) => _s(super.matchHeatExpected(temp));
+
+  @override
+  String get matchIntroSkip => _s(super.matchIntroSkip);
 
   @override
   String get matchMomentum => _s(super.matchMomentum);
@@ -1333,10 +1360,16 @@ mixin _SentenceCase on AppLocalizations {
   String get scandalTitle => _s(super.scandalTitle);
 
   @override
+  String get scheduleYouthCompU17 => _s(super.scheduleYouthCompU17);
+
+  @override
   String get scheduleYouthCompU19 => _s(super.scheduleYouthCompU19);
 
   @override
   String get scheduleYouthCompU21 => _s(super.scheduleYouthCompU21);
+
+  @override
+  String get scheduleYouthCompWorldU17 => _s(super.scheduleYouthCompWorldU17);
 
   @override
   String get scheduleYouthCompWorldU20 => _s(super.scheduleYouthCompWorldU20);
@@ -1349,9 +1382,6 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String get settingsMatchViewBlurb => _s(super.settingsMatchViewBlurb);
-
-  @override
-  String get settingsSummerGamesBlurb => _s(super.settingsSummerGamesBlurb);
 
   @override
   String get settingsTitle => _s(super.settingsTitle);
@@ -1484,6 +1514,9 @@ mixin _SentenceCase on AppLocalizations {
 
   @override
   String summerGamesAbout(int max) => _s(super.summerGamesAbout(max));
+
+  @override
+  String summerGamesAboutNamed(String name, int max) => _s(super.summerGamesAboutNamed(name, max));
 
   @override
   String summerGamesQualifyingNote(String year) => _s(super.summerGamesQualifyingNote(year));

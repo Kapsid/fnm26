@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/data/seed/pool_generator.dart';
@@ -13,8 +12,6 @@ import 'package:fnm/features/match/pitch/figure_painter.dart';
 import 'package:fnm/shared/looks/nation_dress.dart';
 import 'package:fnm/shared/looks/nation_looks.dart';
 import 'package:fnm/shared/looks/player_face.dart' show FacialHair, PlayerFace;
-import 'package:fnm/shared/looks/player_portrait.dart';
-import 'package:fnm/shared/tablet/tablet.dart';
 
 List<T> _read<T>(String file, T Function(Map<String, Object?>) of) => [
   for (final e
@@ -81,28 +78,5 @@ void main() {
         PlayerFace.of(p.id, age: p.age, origin: code).skin,
       );
     }
-  });
-
-  testWidgets('the tile fits a table row and any text size', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: MediaQuery(
-          data: const MediaQueryData(textScaler: TextScaler.linear(3)),
-          child: Center(
-            child: PlayerPosTile(
-              players.first,
-              width: PlayerPosTile.gridWidth,
-              emphasized: true,
-            ),
-          ),
-        ),
-      ),
-    );
-    expect(tester.takeException(), isNull);
-    expect(find.text('GK'), findsOneWidget);
-    expect(
-      tester.getSize(find.byType(PlayerPosTile)).height,
-      lessThanOrEqualTo(DataGrid.rowHeight),
-    );
   });
 }

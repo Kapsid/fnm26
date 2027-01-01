@@ -2809,22 +2809,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achCatMatches => '試合';
 
   @override
-  String get achCatQualifications => '予選突破';
-
-  @override
-  String get achCatTitles => 'タイトル';
-
-  @override
-  String get achCatMisc => 'その他';
-
-  @override
-  String get achCatMega => 'メガ';
-
-  @override
   String get achCatGoals => 'ゴール';
-
-  @override
-  String get achCatStreaks => '連続記録';
 
   @override
   String get achTierBronze => 'ブロンズ';
@@ -2887,7 +2872,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achStreakWin5Desc => '5連勝する。';
 
   @override
-  String get achStreakWin10 => '破竹の勢い';
+  String get achStreakWin10 => '10連勝';
 
   @override
   String get achStreakWin10Desc => '10連勝する。';
@@ -2905,7 +2890,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achUnbeaten15Desc => '15試合無敗を達成する。';
 
   @override
-  String get achUnbeaten30 => 'アンタッチャブル';
+  String get achUnbeaten30 => '30試合無敗';
 
   @override
   String get achUnbeaten30Desc => '30試合無敗を達成する。';
@@ -3324,7 +3309,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achMarksmanDesc => 'メンバーの選手が世界選手権本大会で6ゴール以上を決める。';
 
   @override
-  String get achSweep => '完全制覇';
+  String get achSweep => '世界ダブル';
 
   @override
   String get achSweepDesc => '1つのキャリアで世界選手権と大陸選手権の両タイトルを手にする。';
@@ -6647,6 +6632,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get objectiveReachSemis => '準決勝進出';
 
   @override
+  String get objectiveTopThree => '3位以内に入る';
+
+  @override
+  String get objectiveTopTwo => '2位以内に入る';
+
+  @override
   String get objectiveReachQuarters => '準々決勝進出';
 
   @override
@@ -8863,6 +8854,82 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       '1ポイントごとに、毎サイクル協会から引き出せる資金が2%増えます。';
+
+  @override
+  String get managerSkillScouting => 'スカウティング';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      '1ポイントごとに、若手の見立ての誤差が4%縮まります。15以上で、対戦相手のレポートが詳しくなります。';
+
+  @override
+  String get managerSkillDiplomacy => '外交';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      '1ポイントごとに、大会開催地への立候補が選ばれる確率が1%上がります。5ポイントごとに、理事会が少し寛容になります。';
+
+  @override
+  String get managerSkillMotivation => 'モチベーション';
+
+  @override
+  String get managerSkillMotivationBlurb => '1ポイントごとに、不調が士気に与える影響が2%和らぎます。';
+
+  @override
+  String get legacyTitle => '監督のレガシー';
+
+  @override
+  String legacyLevel(int level) {
+    return 'レベル$level';
+  }
+
+  @override
+  String get legacyIntro =>
+      '余ったポイントをスタジアムに使えます。建てたものはそこでの2D試合に表示され、職を変えても残ります。結果には影響しません。';
+
+  @override
+  String get legacyChange => '変更';
+
+  @override
+  String get legacyAddPoint => 'ポイントを使う';
+
+  @override
+  String legacyNext(String step, int count) {
+    return '次：$step　必要ポイント：$count';
+  }
+
+  @override
+  String get legacyGroundFull => 'ここはすべて完成しています。別のスタジアムを選んでください。';
+
+  @override
+  String get legacyPickGround => 'スタジアムを選ぶ';
+
+  @override
+  String get legacyStepBanner => 'スタンドの横断幕';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '銅像$number';
+  }
+
+  @override
+  String get legacyStepStand => 'あなたの名を冠したスタンド';
+
+  @override
+  String get legacyStepChoreo => 'あなたを称えるコレオグラフィー';
+
+  @override
+  String get legacyStepStadium => 'あなたの名を冠したスタジアム';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$nameスタンド';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$nameスタジアム';
+  }
 
   @override
   String get managerStaff => 'スタッフ';
@@ -12299,6 +12366,16 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'あなたのデータベースで追加されたもの。一部のホームゲームを開催しますが、本大会・開催地立候補・スタジアム収入は上のナショナルセットから算出されます。';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return '未確定の予算ですでに$amountを使っています。工事の資金を空けるには配分を減らしてください。';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return '建設費と維持費はサイクルごとに$step%上がります。上限は最初のサイクルの価格の$cap%増です。';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -19300,7 +19377,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'マルチプレイ: 1ルーム最大4人の監督が交代で進め、同時に5ルームまで参加できます。ルームの全員に無制限版が必要です。';
+      'マルチプレイ: 1ルーム最大5人の監督が交代で進め、同時に5ルームまで参加できます。ルームの全員に無制限版が必要です。';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -19519,7 +19596,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get teamSeniorLabel => 'A代表';
 
   @override
-  String get hubEventYouthSetupSub => 'U-21とU-19を誰が率いるか選ぶ';
+  String get hubEventYouthSetupSub => 'U-21、U-19、U-17を誰が率いるか選ぶ';
 
   @override
   String get tourYouthBody => '各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。';
@@ -23547,15 +23624,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get studioCardsLookBlack => 'ブラック';
 
   @override
-  String get studioCardsFace => '顔';
-
-  @override
-  String get studioCardsGenerateFace => '顔を生成';
-
-  @override
-  String get studioCardsResetFace => 'リセット';
-
-  @override
   String get studioCardsSignature => 'サイン';
 
   @override
@@ -23627,9 +23695,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'グリッド';
-
-  @override
-  String get studioCardsMoreFaces => 'もっと';
 
   @override
   String get studioSupportBlurb =>
@@ -24022,11 +24087,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'このキャリアでは夏季競技大会のサッカーがオフです。設定でオンにすると、次のサイクルから始まります。';
+  String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
 
   @override
-  String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name：4年に一度、U-23の16チームが出場し、各チーム最大$max人のオーバーエイジを登録できる。世界ランキングには反映されない。';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name：次のサイクルから始まります。';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24037,13 +24108,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get summerGamesNameSquad => 'メンバーを選ぶ';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name：メンバーを選ぶ';
+  }
+
+  @override
   String get summerGamesNotQualified => 'あなたのチームは今大会の出場権を得られなかった。';
 
   @override
   String get summerGamesNoHistory => 'まだ大会は開催されていない。';
-
-  @override
-  String get settingsCareerHeading => 'このキャリア';
 
   @override
   String get settingsGameHeading => 'ゲーム設定';
@@ -24053,13 +24126,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsBallotStatsBlurb => '各候補の横に、表彰年の試合数・得点・アシスト・完封数を表示します。';
-
-  @override
-  String get settingsSummerGamesTitle => '夏季競技大会のサッカー';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      '4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -24274,9 +24340,47 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return '1勝につき$pointsポイント。選手権への出場と勝ち上がりでさらに加算されます。';
+  String get monthlyScoring => 'ポイントの獲得方法';
+
+  @override
+  String monthlyEach(int points) {
+    return '1回につき$points';
   }
+
+  @override
+  String get monthlyUpsets => '格上からの勝利';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return '世界ランキングが$places位以上高い相手なら、1勝につきさらに$points';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'グループ首位';
+
+  @override
+  String get monthlyCups => 'カップ戦';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup：決勝トーナメント進出$knockouts、決勝進出$runnerUp、優勝$title。地域カップ：優勝$regional。';
+  }
+
+  @override
+  String get monthlyPlayoff => 'プレーオフ';
+
+  @override
+  String get monthlyBestCounts =>
+      '選手権とカップ戦は、それぞれ最高成績の1回だけが対象です。試合とグループは常に加算されます。';
+
+  @override
+  String get monthlySumCounts => '全サイクルのすべての成績が加算されます。';
 
   @override
   String get monthlyOffline => 'オフラインでもプレイ可能';
@@ -24313,7 +24417,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get multiplayerEveryone => 'ルームの全員に無制限版が必要です。';
 
   @override
-  String get multiplayerPlayers => '1ルーム最大4人';
+  String get multiplayerPlayers => '1ルーム最大5人';
 
   @override
   String get multiplayerPlayersNote => '交代で進め、直接対決はライブで';
@@ -24991,6 +25095,269 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'このコードは使えません。確認してもう一度お試しください。';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => '大陸U-17選手権';
+
+  @override
+  String get compWorldU17 => 'U-17世界選手権';
+
+  @override
+  String get scheduleYouthCompU17 => '大陸U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17世界';
+
+  @override
+  String get youthStartsNextCycle => 'このチームの選手権は次のサイクルから始まります。';
+
+  @override
+  String get matchIntroSkip => 'タップでスキップ';
+
+  @override
+  String hubEventHandOver(String name) {
+    return '$nameに番を渡す';
+  }
+
+  @override
+  String get hubEventHandOverSub => '日程は全員を待ちます';
+
+  @override
+  String get onlineMode => 'モード';
+
+  @override
+  String get onlineCareer => '共同キャリア';
+
+  @override
+  String get onlineCareerNote =>
+      'ひとつの世界で、それぞれが自分のチームを率います。交代でプレイし、チーム同士も対戦します。';
+
+  @override
+  String get onlineCareerStart => 'キャリアを始める';
+
+  @override
+  String get onlineCareerWhenReady => '全員の準備ができたらキャリアを始められます。';
+
+  @override
+  String get onlineCareerLoading => 'キャリアを読み込み中';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$playerの代わりに助手がプレイ中';
+  }
+
+  @override
+  String get onlineCareerWaitNote => '待っている間も、いろいろ見たりチームを準備したりできます。';
+
+  @override
+  String get onlineCareerNews => 'キャリアが進みました';
+
+  @override
+  String get onlineCareerLoad => '新しい内容を読み込む';
+
+  @override
+  String get onlineOnTurn => 'プレイ中';
+
+  @override
+  String get achComebacks => '逆転王';
+
+  @override
+  String get achComebacksDesc => '先行された試合で10勝する。';
+
+  @override
+  String get achLateWinner => '土壇場';
+
+  @override
+  String get achLateWinnerDesc => '90分以降のゴールで勝つ。';
+
+  @override
+  String get achTenMen => '10人で';
+
+  @override
+  String get achTenMenDesc => '自チームに退場者が出た試合に勝つ。';
+
+  @override
+  String get achGiant => 'ジャイアントキリング';
+
+  @override
+  String get achGiantDesc => 'ランキングが50以上上のチームに勝つ。';
+
+  @override
+  String get achBeatFirst => '王座陥落';
+
+  @override
+  String get achBeatFirstDesc => '世界ランキング1位に勝つ。';
+
+  @override
+  String get achWcKnockout => 'グループ突破';
+
+  @override
+  String get achWcKnockoutDesc => '世界選手権の決勝トーナメントに進む。';
+
+  @override
+  String get achWcQuarter => 'ベスト8';
+
+  @override
+  String get achWcQuarterDesc => '世界選手権の準々決勝に進む。';
+
+  @override
+  String get achWcMedal => '世界のメダリスト';
+
+  @override
+  String get achWcMedalDesc => '世界選手権で3位以内に入る。';
+
+  @override
+  String get achContMedal => '大陸のメダリスト';
+
+  @override
+  String get achContMedalDesc => '大陸選手権でメダルを獲得する。';
+
+  @override
+  String get achHost => '開催国';
+
+  @override
+  String get achHostDesc => '世界選手権か大陸選手権を開催する。';
+
+  @override
+  String get achClimb25 => '上昇中';
+
+  @override
+  String achClimbDesc(int count) {
+    return '一つの代表で世界ランキングを$count位上げる。';
+  }
+
+  @override
+  String get achClimb50 => '急上昇';
+
+  @override
+  String get achRankFirst => '世界の頂点';
+
+  @override
+  String get achRankFirstDesc => '世界ランキング1位になる。';
+
+  @override
+  String get achYouthDebut => '生え抜き';
+
+  @override
+  String get achYouthDebutDesc => 'ユース代表の出身者をA代表でデビューさせる。';
+
+  @override
+  String get achYouthEleven => 'ユース育ちの11人';
+
+  @override
+  String get achYouthElevenDesc => 'ユース代表の出身者11人をA代表で起用する。';
+
+  @override
+  String get achYouthPillar => 'ここで育った';
+
+  @override
+  String get achYouthPillarDesc => 'ユース代表の出身者がA代表で50試合に出場する。';
+
+  @override
+  String get achGoldenGeneration => '黄金世代';
+
+  @override
+  String get achGoldenGenerationDesc => 'U-17、U-19、U-21で大陸タイトルを獲得する。';
+
+  @override
+  String get achGoldenBallDesc => '自チームの選手が世界選手権か大陸選手権の最優秀選手に選ばれる。';
+
+  @override
+  String get achPlayerOfYearDesc => '自チームの選手が世界年間最優秀選手に選ばれる。';
+
+  @override
+  String get achCaps100 => '100試合';
+
+  @override
+  String get achCaps100Desc => '自チームの選手が代表100試合に出場する。';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age選手権出場';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age大陸王者';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age世界選手権出場';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age世界王者';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return '出場権を獲得：$competition。';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return '優勝：$competition。';
+  }
+
+  @override
+  String get achCatMilestones => '節目';
+
+  @override
+  String get achNearest => 'あと少し';
+
+  @override
+  String get achLatest => '最新';
+
+  @override
+  String get achCategories => 'カテゴリー';
+
+  @override
+  String achCanWin(String nation) {
+    return '今獲得できる：$nation';
+  }
+
+  @override
+  String get achOtherContinents => '他の大陸';
+
+  @override
+  String get achRegionalCups => '地域カップ';
+
+  @override
+  String get achOtherTeam => '他の代表';
+
+  @override
+  String get achNotYet => '未獲得';
+
+  @override
+  String achToGo(String count) {
+    return 'あと$count';
+  }
+
+  @override
+  String get achBonusNote => '列の最後まで進むと、5,000勝や10,000試合などの次の段階が開く。合計には含まれない。';
+
+  @override
+  String get achGraduates => 'ユース出身者';
+
+  @override
+  String get achWholeCareer => 'キャリア通算';
+
+  @override
+  String get achStepChampionship => '選手権';
+
+  @override
+  String get achStepTitle => 'タイトル';
+
+  @override
+  String get achStepWorlds => '世界選手権';
+
+  @override
+  String get achStepMedal => 'メダル';
 
   @override
   String get settingsFullscreenTitle => 'フルスクリーン';

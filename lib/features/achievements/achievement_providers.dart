@@ -7,9 +7,11 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/domain/services/achievements/achievements.dart';
 import 'package:fnm/domain/services/achievements/board_satisfaction.dart';
+import 'package:fnm/domain/services/achievements/youth_feats.dart';
 import 'package:fnm/domain/services/competition/continental_biennial.dart';
 import 'package:fnm/domain/services/competition/continental_cups.dart';
 import 'package:fnm/domain/services/competition/finals_participation.dart';
@@ -18,6 +20,9 @@ import 'package:fnm/domain/services/competition/regional_cups.dart';
 import 'package:fnm/domain/services/competition/tournament_stars.dart';
 import 'package:fnm/domain/services/manager/stints.dart';
 import 'package:fnm/domain/services/press/historic_moment.dart';
+import 'package:fnm/domain/services/youth/youth_calendar.dart';
+import 'package:fnm/domain/services/youth/youth_competitions.dart';
+import 'package:fnm/features/achievements/achievement_facts.dart';
 import 'package:fnm/features/federation/stadiums2_providers.dart'
     show stadiumBoardTermProvider;
 import 'package:fnm/features/awards/award_providers.dart'
@@ -30,6 +35,9 @@ import 'package:fnm/features/historic/historic_moment_providers.dart'
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
+import 'package:fnm/features/squad/youth_history_providers.dart'
+    show youthGraduatesCapped;
+import 'package:fnm/features/squad/youth_identity.dart' show teamLevelLabel;
 import 'package:fnm/features/stats/stats_providers.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -79,6 +87,9 @@ Future<bool> _isSecondEdition(
   if (id.startsWith('cleansheets_')) {
     final t = int.tryParse(id.substring(12)) ?? 0;
     return (title: l.achCleanSheets(t), description: l.achCleanSheetsDesc(t));
+  }
+  for (final f in YouthFeats.all) {
+    if (f.id == id) return _youthFeatText(l, f);
   }
   return switch (id) {
     'streak_win_5' => (
@@ -156,21 +167,137 @@ Future<bool> _isSecondEdition(
       title: l.achDemolition,
       description: l.achDemolitionDesc,
     ),
+    'feat_comebacks' => (
+      title: l.achComebacks,
+      description: l.achComebacksDesc,
+    ),
+    'feat_late_winner' => (
+      title: l.achLateWinner,
+      description: l.achLateWinnerDesc,
+    ),
+    'feat_ten_men' => (title: l.achTenMen, description: l.achTenMenDesc),
+    'feat_giant' => (title: l.achGiant, description: l.achGiantDesc),
+    'feat_beat_first' => (
+      title: l.achBeatFirst,
+      description: l.achBeatFirstDesc,
+    ),
+    'wc_knockout' => (title: l.achWcKnockout, description: l.achWcKnockoutDesc),
+    'wc_quarter' => (title: l.achWcQuarter, description: l.achWcQuarterDesc),
+    'wc_medal' => (title: l.achWcMedal, description: l.achWcMedalDesc),
+    'cont_medal' => (title: l.achContMedal, description: l.achContMedalDesc),
+    'host_finals' => (title: l.achHost, description: l.achHostDesc),
+    'rank_climb_25' => (
+      title: l.achClimb25,
+      description: l.achClimbDesc(25),
+    ),
+    'rank_climb_50' => (
+      title: l.achClimb50,
+      description: l.achClimbDesc(50),
+    ),
+    'rank_first' => (title: l.achRankFirst, description: l.achRankFirstDesc),
+    'youth_debut' => (title: l.achYouthDebut, description: l.achYouthDebutDesc),
+    'youth_eleven' => (
+      title: l.achYouthEleven,
+      description: l.achYouthElevenDesc,
+    ),
+    'youth_pillar' => (
+      title: l.achYouthPillar,
+      description: l.achYouthPillarDesc,
+    ),
+    'youth_golden_generation' => (
+      title: l.achGoldenGeneration,
+      description: l.achGoldenGenerationDesc,
+    ),
+    'player_golden_ball' => (
+      title: l.awardGoldenBall,
+      description: l.achGoldenBallDesc,
+    ),
+    'player_of_year' => (
+      title: l.awardPlayerOfYear,
+      description: l.achPlayerOfYearDesc,
+    ),
+    'player_100_caps' => (title: l.achCaps100, description: l.achCaps100Desc),
+    'title_panarab' => (
+      title: l.compPanArabCup,
+      description: l.achWinCompetition(l.compPanArabCup),
+    ),
+    'title_southasia' => (
+      title: l.compSouthAsiaCup,
+      description: l.achWinCompetition(l.compSouthAsiaCup),
+    ),
+    'title_eastasia' => (
+      title: l.compEastAsiaCup,
+      description: l.achWinCompetition(l.compEastAsiaCup),
+    ),
+    'title_centralasia' => (
+      title: l.compCentralAsiaCup,
+      description: l.achWinCompetition(l.compCentralAsiaCup),
+    ),
     _ => (title: def.title, description: def.description),
+  };
+}
+
+({String title, String description}) _youthFeatText(
+  AppLocalizations l,
+  YouthFeat f,
+) {
+  final games = f.kind == YouthCompKind.summerGames;
+  final competition = switch (f.kind) {
+    YouthCompKind.u17 => l.compYouthU17,
+    YouthCompKind.u19 => l.compYouthU19,
+    YouthCompKind.u21 => l.compYouthU21,
+    YouthCompKind.worldU17 => l.compWorldU17,
+    YouthCompKind.worldU20 => l.compWorldU20,
+    YouthCompKind.summerGames => l.compSummerGames,
+  };
+  final world =
+      f.kind == YouthCompKind.worldU17 || f.kind == YouthCompKind.worldU20;
+  // The U-19 side plays the World U-20, which is what it is called.
+  final age = f.kind == YouthCompKind.worldU20
+      ? 'U-20'
+      : teamLevelLabel(l, f.kind.level);
+  return switch (f.step) {
+    YouthFeatStep.medal => (
+      title: '${l.compSummerGames}: ${l.achStepMedal}',
+      description: '${l.achStepMedal}: ${l.compSummerGames}.',
+    ),
+    YouthFeatStep.reached => (
+      title: games
+          ? l.compSummerGames
+          : world
+          ? l.achYouthAtWorlds(age)
+          : l.achYouthAtContinental(age),
+      description: l.achReachCompetition(competition),
+    ),
+    YouthFeatStep.title => (
+      title: games
+          ? '${l.compSummerGames}: ${l.achTierGold}'
+          : world
+          ? l.achYouthWorldChampions(age)
+          : l.achYouthContinentalChampions(age),
+      description: l.achWinCompetition(competition),
+    ),
   };
 }
 
 /// The localised heading for an achievement [c]ategory.
 String achievementCategoryLabel(AppLocalizations l, AchievementCategory c) =>
     switch (c) {
-      AchievementCategory.wins => l.achCatWins,
-      AchievementCategory.goals => l.achCatGoals,
+      AchievementCategory.milestones => l.achCatMilestones,
       AchievementCategory.matches => l.achCatMatches,
-      AchievementCategory.streaks => l.achCatStreaks,
-      AchievementCategory.qualifications => l.achCatQualifications,
-      AchievementCategory.titles => l.achCatTitles,
-      AchievementCategory.misc => l.achCatMisc,
-      AchievementCategory.mega => l.achCatMega,
+      AchievementCategory.tournaments => l.hubReviewTournaments,
+      AchievementCategory.youth => l.youthTitle,
+      AchievementCategory.cups => l.monthlyCups,
+      AchievementCategory.players => l.hubReviewPlayers,
+    };
+
+/// The localised heading of a [ladder]'s card.
+String achievementLadderLabel(AppLocalizations l, AchievementLadder ladder) =>
+    switch (ladder) {
+      AchievementLadder.wins => l.achCatWins,
+      AchievementLadder.matches => l.achCatMatches,
+      AchievementLadder.goals => l.achCatGoals,
+      AchievementLadder.cleanSheets => l.careerStatsCleanSheets,
     };
 
 /// The localised rarity label for an achievement [t]ier.
@@ -538,10 +665,10 @@ class AchievementService {
     // An older save's wrong unlocks (counted from a new nation's past before
     // the tenure fix) are kept: the owner chose not to take them back.
     // [repairTenureUnlocks] stays available but is not run.
-    final stats = await computeStats(careerId);
+    final stored = await comp.earnedAchievements(careerId);
+    final stats = await computeStats(careerId, have: stored);
     if (stats == null) return const [];
     final earned = AchievementCatalog.earnedIds(stats);
-    final stored = await comp.earnedAchievements(careerId);
     final fresh = earned.difference(stored);
     if (fresh.isEmpty) return const [];
 
@@ -617,7 +744,15 @@ class AchievementService {
 
   /// Builds the achievement stat snapshot for [careerId], or null if the save
   /// is gone.
-  Future<AchievementStats?> computeStats(int careerId) async {
+  ///
+  /// This runs after every match and step, so what only settles
+  /// achievements already in [have] is not read again and stays at its
+  /// default: an unlock is sticky, and its row says so.
+  Future<AchievementStats?> computeStats(
+    int careerId, {
+    Set<String> have = const {},
+  }) async {
+    bool open(Iterable<String> ids) => ids.any((id) => !have.contains(id));
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return null;
     final nationId = career.nationId;
@@ -720,7 +855,7 @@ class AchievementService {
       CompetitionKind.continentalFinals,
       confederation: playerConfederation,
     );
-    final goldenBoot =
+    var goldenBoot =
         (wcDecided &&
             wcScorers.isNotEmpty &&
             wcScorers.first.nationId == nationId) ||
@@ -728,7 +863,118 @@ class AchievementService {
             contScorers.isNotEmpty &&
             contScorers.first.nationId == nationId);
 
-    final allStar = await _playerInWorldAllStars(careerId, nationId, fixtures);
+    var allStar = await _playerInWorldAllStars(careerId, nationId, fixtures);
+
+    // The stored awards hold every tournament the save has finished, so a
+    // Golden Boot or an All-Star of years ago counts, and so does one won
+    // with a nation he has since left.
+    final managed = {nationId, ...stints.values};
+    final continental = {
+      for (final c in ContinentalCups.byConfederation.values) c.name,
+    };
+    var playersOfYear = 0;
+    var goldenBalls = 0;
+    if (open(const {
+      'mega_goldenboot',
+      'mega_allstar',
+      'player_golden_ball',
+      'player_of_year',
+    })) {
+      final waiting = await pendingCeremonyYears(comp, career);
+      for (final a in await comp.playerHonoursOf(
+        careerId,
+        managed,
+        achievementAwards,
+      )) {
+        if (!CareerService.isOwnHonourYear(a.year)) continue;
+        final yearly = a.kind == AwardKind.playerOfYear;
+        final led = yearly
+            ? managedNationOn(stints, DateTime(a.year, 12, 31), nationId)
+            : Stints.nationAt(
+                stints,
+                CareerService.honourCycle(a.competition, a.year),
+                nationId,
+              );
+        if (a.nationId != led) continue;
+        final world = a.competition == worldCupHonourName;
+        final major = world || continental.contains(a.competition);
+        switch (a.kind) {
+          // A gala still to be watched keeps its winner.
+          case AwardKind.playerOfYear when !waiting.contains(a.year):
+            playersOfYear++;
+          case AwardKind.goldenBall when major:
+            goldenBalls++;
+          case AwardKind.goldenBoot when major:
+            goldenBoot = true;
+          case AwardKind.teamOfTournament when world:
+            allStar = true;
+          case _:
+            break;
+        }
+      }
+    }
+
+    // World Championship goals of a career, not of one edition. A manager who
+    // has moved keeps the current edition's count alone: the tally does not
+    // say which goals were scored under him.
+    if (managed.length == 1 && open(const {'wc_marksman'})) {
+      for (final s in await comp.allTimeTopScorers(
+        careerId,
+        kind: CompetitionKind.worldCupFinals,
+        limit: 500,
+      )) {
+        if (s.nationId == nationId && s.goals > wcMarksmanGoals) {
+          wcMarksmanGoals = s.goals;
+        }
+      }
+    }
+
+    final medals = medalsOf(
+      honours,
+      (h) => Stints.nationAt(stints, _titleCycle(h, led), nationId),
+    );
+    final scalps = scalpsOf(mine);
+    final climb = climbOf(
+      await _ref.read(rankingReleaseRepositoryProvider).all(careerId),
+    );
+
+    var lateWinners = 0;
+    if (open(const {'feat_late_winner'})) {
+      final goals = await comp.goalTimeline(careerId, forNations: managed);
+      for (final (:fixture, nationId: side) in mine) {
+        if (fixture.hasResult &&
+            !fixture.wentToShootout &&
+            wonLate(goals[fixture.id], side)) {
+          lateWinners++;
+        }
+      }
+    }
+    var shortHandedWins = 0;
+    if (open(const {'feat_ten_men'})) {
+      final won = {
+        for (final (:fixture, nationId: side) in mine)
+          if (fixture.hasResult &&
+              (fixture.homeNationId == side
+                  ? fixture.homeScore! > fixture.awayScore!
+                  : fixture.awayScore! > fixture.homeScore!))
+            fixture.id: side,
+      };
+      shortHandedWins = {
+        for (final l in await comp.careerPlayerLines(careerId, managed))
+          if (l.reds > 0 && won[l.fixtureId] == l.nationId) l.fixtureId,
+      }.length;
+    }
+
+    var mostCaps = 0;
+    for (final n in managed) {
+      final top = await comp.nationTopAppearances(careerId, n, limit: 1);
+      if (top.isNotEmpty && top.first.games > mostCaps) {
+        mostCaps = top.first.games;
+      }
+    }
+    final youth = await _youth(careerId, managed, stints, nationId, {
+      for (final n in nations.values) n.id: n.confederation,
+    });
     final satisfaction = await _ref.read(satisfactionProvider(careerId).future);
 
     // The deeper record aggregates (streaks, clean sheets, player feats) come
@@ -760,6 +1006,59 @@ class AchievementService {
       bestPlayerRating: cs.bestPlayerRating,
       fairytaleTitles: await _fairytaleTitles(comp, careerId),
       managerOfYearWins: await _managerOfYearWins(comp, careerId),
+      worldCupRun: worldCupRunOf([for (final m in mine) m.fixture]),
+      worldCupMedal: medals.worldMedal,
+      continentalMedal: medals.continentalMedal,
+      hostedFinals: medals.hosted,
+      biggestClimb: climb.climb,
+      worldNumberOne: climb.first,
+      biggestScalp: scalps.gap,
+      beatWorldNumberOne: scalps.first,
+      comebackWins: cs.comebackWins,
+      lateWinners: lateWinners,
+      shortHandedWins: shortHandedWins,
+      playersOfYear: playersOfYear,
+      goldenBalls: goldenBalls,
+      mostCaps: mostCaps,
+      youthFeats: youth.feats,
+      youthGraduates: youth.graduates,
+      graduateMostCaps: youth.mostCaps,
+    );
+  }
+
+  /// What the youth sides of the nations he has [managed] did while he ran
+  /// them (see [YouthFeats]), and how far their graduates have come.
+  Future<({Set<String> feats, int graduates, int mostCaps})> _youth(
+    int careerId,
+    Set<int> managed,
+    Map<int, int> stints,
+    int nationId,
+    Map<int, Confederation> confederations,
+  ) async {
+    final repo = _ref.read(youthCompetitionRepositoryProvider);
+    final matches = <YouthMatch>[];
+    var graduates = 0;
+    var mostCaps = 0;
+    for (final n in managed) {
+      for (final level in TeamLevel.values) {
+        if (level == TeamLevel.senior) continue;
+        matches.addAll(
+          await repo.fixturesForTeam(careerId, TeamId.of(n, level)),
+        );
+      }
+      for (final g in (await youthGraduatesCapped(_ref, careerId, n)).values) {
+        graduates++;
+        if (g.caps > mostCaps) mostCaps = g.caps;
+      }
+    }
+    return (
+      feats: YouthFeats.of(
+        matches,
+        ledOn: (day) => managedNationOn(stints, day, nationId),
+        confederationOf: (n) => confederations[n],
+      ),
+      graduates: graduates,
+      mostCaps: mostCaps,
     );
   }
 
@@ -883,45 +1182,106 @@ class AchievementService {
 final Provider<AchievementService> achievementServiceProvider =
     Provider<AchievementService>(AchievementService.new);
 
-/// One row on the achievements screen: the definition, whether it's unlocked,
-/// and its progress (for tally achievements).
+/// One row on the achievements screen: the definition, whether it's unlocked
+/// and in which year, and its progress (for tally achievements).
 typedef AchievementView = ({
   AchievementDef def,
   bool earned,
+  int? year,
   int? current,
   int? target,
 });
 
-/// The full achievements list for the screen, grouped by category, reconciling
-/// (and persisting) any newly-earned achievements when opened. Earned status is
-/// the sticky union of stored unlocks and what the current stats satisfy.
+/// The achievements screen: every achievement in the catalogue's order, and
+/// the trophies his present nation can lift.
+typedef AchievementsPage = ({
+  List<AchievementView> views,
+  Set<String> winnable,
+  String nationName,
+});
+
+/// The full achievements list for the screen, reconciling (and persisting)
+/// any newly-earned achievements when opened. Earned status is the sticky
+/// union of stored unlocks and what the current stats satisfy.
+final AutoDisposeFutureProviderFamily<AchievementsPage, int>
+achievementsPageProvider = FutureProvider.autoDispose
+    .family<AchievementsPage, int>((ref, careerId) async {
+      final service = ref.watch(achievementServiceProvider);
+      final comp = ref.watch(competitionRepositoryProvider);
+      await service.checkAndRecord(careerId); // reconcile + persist
+      final years = await comp.achievementYears(careerId);
+      final stats = await service.computeStats(
+        careerId,
+        have: years.keys.toSet(),
+      );
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      final nation =
+          (await ref.watch(nationRepositoryProvider).forCareer(careerId))
+              .where((n) => n.id == career?.nationId)
+              .firstOrNull;
+      return (
+        views: [
+          for (final a in AchievementCatalog.all)
+            () {
+              final earned =
+                  years.containsKey(a.id) ||
+                  (stats != null && a.isEarned(stats));
+              final p = stats == null ? null : a.progressOf?.call(stats);
+              return (
+                def: a,
+                earned: earned,
+                year: years[a.id],
+                current: p?.$1,
+                target: p?.$2,
+              );
+            }(),
+        ],
+        winnable: nation == null
+            ? const <String>{}
+            : winnableCups(nation.confederation, nation.code),
+        nationName: nation?.name ?? '',
+      );
+    });
+
+/// [achievementsPageProvider]'s achievements alone.
 final AutoDisposeFutureProviderFamily<List<AchievementView>, int>
 achievementsViewProvider = FutureProvider.autoDispose
-    .family<List<AchievementView>, int>((
-      ref,
-      careerId,
-    ) async {
-      final service = ref.watch(achievementServiceProvider);
-      await service.checkAndRecord(careerId); // reconcile + persist
-      final stats = await service.computeStats(careerId);
-      final stored = await ref
-          .watch(competitionRepositoryProvider)
-          .earnedAchievements(careerId);
-      return [
-        for (final a in AchievementCatalog.all)
-          () {
-            final earned =
-                stored.contains(a.id) || (stats != null && a.isEarned(stats));
-            final p = stats == null ? null : a.progressOf?.call(stats);
-            return (
-              def: a,
-              earned: earned,
-              current: p?.$1,
-              target: p?.$2,
-            );
-          }(),
-      ];
-    });
+    .family<List<AchievementView>, int>(
+      (ref, careerId) async =>
+          (await ref.watch(achievementsPageProvider(careerId).future)).views,
+    );
+
+/// The cup achievements a nation of [confederation] with [code] can earn.
+Set<String> winnableCups(Confederation confederation, String code) => {
+  for (final c in achievementCups.entries)
+    if (c.value == ContinentalCups.byConfederation[confederation]?.name ||
+        c.key == 'title_finalissima' ||
+        c.key == 'title_nations_league' &&
+            NationsCups.forConfederation(confederation) != null ||
+        (RegionalCups.byName(c.value)?.memberCodes.contains(code) ?? false))
+      c.key,
+};
+
+/// The competition whose trophy each cup achievement shows, by stored name.
+final Map<String, String> achievementCups = {
+  'title_euro': ContinentalCups.byConfederation[Confederation.europe]!.name,
+  'title_copa':
+      ContinentalCups.byConfederation[Confederation.southAmerica]!.name,
+  'title_afcon': ContinentalCups.byConfederation[Confederation.africa]!.name,
+  'title_asia': ContinentalCups.byConfederation[Confederation.asia]!.name,
+  'title_concacaf':
+      ContinentalCups.byConfederation[Confederation.northAmerica]!.name,
+  'title_ofc': ContinentalCups.byConfederation[Confederation.oceania]!.name,
+  'title_nations_league': 'Nations Cup',
+  'title_finalissima': 'Continental Clash',
+  'title_gulf': RegionalCups.gulf.name,
+  'title_sea': RegionalCups.southeastAsia.name,
+  'title_southern': RegionalCups.southernAfrica.name,
+  'title_panarab': RegionalCups.panArab.name,
+  'title_southasia': RegionalCups.southAsia.name,
+  'title_eastasia': RegionalCups.eastAsia.name,
+  'title_centralasia': RegionalCups.centralAsia.name,
+};
 
 /// Achievements the season unlocked while stepping the world, waiting for the
 /// hub to show them.

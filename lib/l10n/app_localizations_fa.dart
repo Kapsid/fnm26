@@ -2944,22 +2944,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get achCatMatches => 'بازی‌ها';
 
   @override
-  String get achCatQualifications => 'صعودها';
-
-  @override
-  String get achCatTitles => 'عنوان‌ها';
-
-  @override
-  String get achCatMisc => 'متفرقه';
-
-  @override
-  String get achCatMega => 'بزرگ';
-
-  @override
   String get achCatGoals => 'گل‌ها';
-
-  @override
-  String get achCatStreaks => 'روندها';
 
   @override
   String get achTierBronze => 'برنز';
@@ -3022,7 +3007,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get achStreakWin5Desc => 'پنج بازی پیاپی ببرید.';
 
   @override
-  String get achStreakWin10 => 'در اوج';
+  String get achStreakWin10 => 'ده برد پیاپی';
 
   @override
   String get achStreakWin10Desc => 'ده بازی پیاپی ببرید.';
@@ -3040,7 +3025,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get achUnbeaten15Desc => 'پانزده بازی بدون شکست بمانید.';
 
   @override
-  String get achUnbeaten30 => 'دست‌نیافتنی';
+  String get achUnbeaten30 => 'سی بازی بدون شکست';
 
   @override
   String get achUnbeaten30Desc => 'سی بازی بدون شکست بمانید.';
@@ -3465,7 +3450,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'یکی از بازیکنانتان در مرحله نهایی قهرمانی جهان دست‌کم 6 گل بزند.';
 
   @override
-  String get achSweep => 'جاروی کامل';
+  String get achSweep => 'دوگانه جهانی';
 
   @override
   String get achSweepDesc =>
@@ -6848,6 +6833,12 @@ class AppLocalizationsFa extends AppLocalizations {
   String get objectiveReachSemis => 'رسیدن به نیمه‌نهایی';
 
   @override
+  String get objectiveTopThree => 'قرار گرفتن در میان سه تیم برتر';
+
+  @override
+  String get objectiveTopTwo => 'قرار گرفتن در میان دو تیم برتر';
+
+  @override
   String get objectiveReachQuarters => 'رسیدن به یک‌چهارم نهایی';
 
   @override
@@ -9174,6 +9165,84 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'هر امتیاز در هر دوره 2% پول بیشتر از فدراسیون می‌گیرد.';
+
+  @override
+  String get managerSkillScouting => 'استعدادیابی';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'هر امتیاز خطای ارزیابی بازیکن جوان را 4% کم می‌کند. از 15 به بالا، گزارش حریفان جزئیات بیشتری دارد.';
+
+  @override
+  String get managerSkillDiplomacy => 'دیپلماسی';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'هر امتیاز شانس درخواست‌های میزبانی شما را 1% بیشتر می‌کند. هر 5 امتیاز هیئت‌مدیره را کمی صبورتر می‌کند.';
+
+  @override
+  String get managerSkillMotivation => 'انگیزه‌بخشی';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'هر امتیاز اثر یک دورهٔ بد بر روحیه را 2% کم می‌کند.';
+
+  @override
+  String get legacyTitle => 'میراث مربی';
+
+  @override
+  String legacyLevel(int level) {
+    return 'سطح $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'امتیازهای اضافه را در یک ورزشگاه خرج کنید. آنچه می‌سازید در بازی دوبعدی آنجا دیده می‌شود و حتی با تغییر شغل باقی می‌ماند. روی نتایج اثری ندارد.';
+
+  @override
+  String get legacyChange => 'تغییر';
+
+  @override
+  String get legacyAddPoint => 'افزودن امتیاز';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'بعدی: $step. امتیاز لازم: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'اینجا همه‌چیز ساخته شده است. ورزشگاه دیگری انتخاب کنید.';
+
+  @override
+  String get legacyPickGround => 'انتخاب ورزشگاه';
+
+  @override
+  String get legacyStepBanner => 'بنر روی سکوها';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'مجسمهٔ $number';
+  }
+
+  @override
+  String get legacyStepStand => 'جایگاهی به نام شما';
+
+  @override
+  String get legacyStepChoreo => 'طرح موزاییکی به افتخار شما';
+
+  @override
+  String get legacyStepStadium => 'ورزشگاهی به نام شما';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'جایگاه $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'ورزشگاه $name';
+  }
 
   @override
   String get managerStaff => 'کادر شما';
@@ -12752,6 +12821,16 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'در پایگاه داده شما اضافه شده‌اند. میزبان برخی بازی‌های خانگی هستند؛ مرحله نهایی، پیشنهادهای میزبانی و درآمد ورزشگاه از مجموعه ملی بالا می‌آید.';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'بودجه تأییدنشده شما هم‌اکنون $amount را در نظر گرفته است. برای آزاد کردن پول ساخت‌وساز آن را کم کنید.';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'هزینه‌های ساخت و نگهداری در هر دوره $step% افزایش می‌یابد، حداکثر تا $cap% بالاتر از قیمت‌های دوره اول.';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -19996,7 +20075,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'چندنفره: تا ۴ مربی در یک اتاق که نوبتی بازی می‌کنند، در حداکثر ۵ اتاق هم‌زمان. همه افراد اتاق به نسخه نامحدود نیاز دارند.';
+      'چندنفره: تا ۵ مربی در یک اتاق که نوبتی بازی می‌کنند، در حداکثر ۵ اتاق هم‌زمان. همه افراد اتاق به نسخه نامحدود نیاز دارند.';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20231,7 +20310,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'انتخاب کنید چه کسی تیم‌های امید و جوانان را هدایت کند';
+      'انتخاب کنید چه کسی تیم‌های امید، جوانان و نوجوانان را هدایت کند';
 
   @override
   String get tourYouthBody =>
@@ -24360,15 +24439,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioCardsLookBlack => 'مشکی';
 
   @override
-  String get studioCardsFace => 'چهره';
-
-  @override
-  String get studioCardsGenerateFace => 'چهرهٔ تازه';
-
-  @override
-  String get studioCardsResetFace => 'بازنشانی';
-
-  @override
   String get studioCardsSignature => 'امضا';
 
   @override
@@ -24440,9 +24510,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'شبکه';
-
-  @override
-  String get studioCardsMoreFaces => 'بیشتر';
 
   @override
   String get studioSupportBlurb =>
@@ -24842,12 +24909,18 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'فوتبال بازی‌های تابستانی در این دوران مربیگری خاموش است. آن را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'فوتبال بازی‌های تابستانی از دوره بعد شروع می‌شود.';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: هر چهار سال، ۱۶ تیم زیر ۲۳ سال که هر کدام حداکثر $max بازیکن بزرگسال دارند. در رده‌بندی جهانی حساب نمی‌شود.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: از دوره بعد شروع می‌شود.';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24858,13 +24931,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get summerGamesNameSquad => 'اعلام فهرست';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: اعلام فهرست';
+  }
+
+  @override
   String get summerGamesNotQualified => 'تیم تو به این دوره راه پیدا نکرد.';
 
   @override
   String get summerGamesNoHistory => 'هنوز هیچ دوره‌ای برگزار نشده است.';
-
-  @override
-  String get settingsCareerHeading => 'این دوران مربیگری';
 
   @override
   String get settingsGameHeading => 'تنظیمات بازی';
@@ -24875,13 +24950,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'بازی‌ها، گل‌ها، پاس گل‌ها و کلین‌شیت‌های سال جایزه کنار هر نامزد.';
-
-  @override
-  String get settingsSummerGamesTitle => 'فوتبال بازی‌های تابستانی';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود.';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25100,9 +25168,47 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'هر برد $points امتیاز دارد. رسیدن به یک قهرمانی و پیشروی در آن امتیاز بیشتری می‌دهد.';
+  String get monthlyScoring => 'امتیازها از کجا می‌آیند';
+
+  @override
+  String monthlyEach(int points) {
+    return 'هر کدام $points';
   }
+
+  @override
+  String get monthlyUpsets => 'برد برابر تیم‌های قوی‌تر';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'هر کدام $points امتیاز اضافه، اگر حریف دست‌کم $places پله بالاتر در رده‌بندی باشد';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'صدرنشینی در گروه';
+
+  @override
+  String get monthlyCups => 'جام‌ها';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: $knockouts برای مرحله حذفی، $runnerUp برای فینال، $title برای قهرمانی. جام منطقه‌ای: $regional برای قهرمانی.';
+  }
+
+  @override
+  String get monthlyPlayoff => 'پلی‌آف';
+
+  @override
+  String get monthlyBestCounts =>
+      'هر مسابقه قهرمانی و هر جام یک بار و با بهترین نتیجه حساب می‌شود. بازی‌ها و گروه‌ها همیشه جمع می‌شوند.';
+
+  @override
+  String get monthlySumCounts => 'هر چه در هر دوره به دست بیاورید جمع می‌شود.';
 
   @override
   String get monthlyOffline => 'آفلاین هم قابل بازی است';
@@ -25142,7 +25248,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر بازیکن در اتاق به نسخه نامحدود نیاز دارد.';
 
   @override
-  String get multiplayerPlayers => 'تا ۴ بازیکن در یک اتاق';
+  String get multiplayerPlayers => 'تا ۵ بازیکن در یک اتاق';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25841,6 +25947,279 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'این کد کار نمی‌کند. آن را بررسی و دوباره تلاش کنید.';
+
+  @override
+  String get teamU17Label => 'نوجوانان';
+
+  @override
+  String get compYouthU17 => 'قهرمانی نوجوانان قاره';
+
+  @override
+  String get compWorldU17 => 'قهرمانی نوجوانان جهان';
+
+  @override
+  String get scheduleYouthCompU17 => 'نوجوانان قاره';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'نوجوانان جهان';
+
+  @override
+  String get youthStartsNextCycle =>
+      'مسابقات قهرمانی این تیم از دورهٔ بعدی شما آغاز می‌شود.';
+
+  @override
+  String get matchIntroSkip => 'برای رد کردن ضربه بزنید';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'واگذاری نوبت به $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'تقویم منتظر همه است';
+
+  @override
+  String get onlineMode => 'حالت بازی';
+
+  @override
+  String get onlineCareer => 'دوران مشترک';
+
+  @override
+  String get onlineCareerNote =>
+      'یک دنیا، و هر کدام با تیم خودتان. نوبتی بازی می‌کنید و تیم‌هایتان به هم می‌رسند.';
+
+  @override
+  String get onlineCareerStart => 'شروع دوران';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'دوران وقتی شروع می‌شود که همه آماده باشند.';
+
+  @override
+  String get onlineCareerLoading => 'در حال بارگیری دوران';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'دستیار به جای $player بازی می‌کند';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'در این میان می‌توانید همه چیز را ببینید و تیم خود را آماده کنید.';
+
+  @override
+  String get onlineCareerNews => 'دوران جلو رفته است';
+
+  @override
+  String get onlineCareerLoad => 'بارگیری تازه‌ها';
+
+  @override
+  String get onlineOnTurn => 'نوبت اوست';
+
+  @override
+  String get achComebacks => 'سلطان بازگشت';
+
+  @override
+  String get achComebacksDesc => 'ده بازی را پس از عقب افتادن ببرید.';
+
+  @override
+  String get achLateWinner => 'در واپسین لحظه';
+
+  @override
+  String get achLateWinnerDesc => 'با گل دقیقه 90 یا پس از آن ببرید.';
+
+  @override
+  String get achTenMen => 'ده‌نفره';
+
+  @override
+  String get achTenMenDesc =>
+      'بازی‌ای را ببرید که بازیکن شما در آن اخراج شده است.';
+
+  @override
+  String get achGiant => 'غول‌کش';
+
+  @override
+  String get achGiantDesc => 'تیمی را ببرید که دست‌کم 50 پله بالاتر از شماست.';
+
+  @override
+  String get achBeatFirst => 'سقوط پادشاه';
+
+  @override
+  String get achBeatFirstDesc => 'تیم نخست جهان را ببرید.';
+
+  @override
+  String get achWcKnockout => 'عبور از گروه';
+
+  @override
+  String get achWcKnockoutDesc => 'به مرحله حذفی قهرمانی جهان برسید.';
+
+  @override
+  String get achWcQuarter => 'میان هشت تیم';
+
+  @override
+  String get achWcQuarterDesc => 'به یک‌چهارم نهایی قهرمانی جهان برسید.';
+
+  @override
+  String get achWcMedal => 'مدال جهانی';
+
+  @override
+  String get achWcMedalDesc => 'در قهرمانی جهان میان سه تیم نخست باشید.';
+
+  @override
+  String get achContMedal => 'مدال قاره‌ای';
+
+  @override
+  String get achContMedalDesc => 'در قهرمانی قاره‌تان مدال بگیرید.';
+
+  @override
+  String get achHost => 'میزبان';
+
+  @override
+  String get achHostDesc => 'میزبان قهرمانی جهان یا قاره شوید.';
+
+  @override
+  String get achClimb25 => 'رو به بالا';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'با یک تیم $count پله در رده‌بندی جهانی بالا بروید.';
+  }
+
+  @override
+  String get achClimb50 => 'صعود برق‌آسا';
+
+  @override
+  String get achRankFirst => 'بام جهان';
+
+  @override
+  String get achRankFirstDesc => 'صدرنشین رده‌بندی جهانی شوید.';
+
+  @override
+  String get achYouthDebut => 'پرورش‌یافته خودمان';
+
+  @override
+  String get achYouthDebutDesc =>
+      'به بازیکنی از تیم‌های پایه‌تان نخستین بازی بزرگسالان را بدهید.';
+
+  @override
+  String get achYouthEleven => 'یازده پرورش‌یافته';
+
+  @override
+  String get achYouthElevenDesc =>
+      'یازده بازیکن از تیم‌های پایه‌تان را در تیم بزرگسالان به میدان بفرستید.';
+
+  @override
+  String get achYouthPillar => 'بزرگ‌شده همین‌جا';
+
+  @override
+  String get achYouthPillarDesc =>
+      'بازیکنی از تیم‌های پایه‌تان به 50 بازی در تیم بزرگسالان برسد.';
+
+  @override
+  String get achGoldenGeneration => 'نسل طلایی';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'با تیم‌های نوجوانان، جوانان و امید قهرمان قاره شوید.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'بازیکن شما بهترین بازیکن قهرمانی جهان یا قاره شود.';
+
+  @override
+  String get achPlayerOfYearDesc => 'بازیکن شما بهترین بازیکن سال جهان شود.';
+
+  @override
+  String get achCaps100 => 'صد بازی';
+
+  @override
+  String get achCaps100Desc => 'بازیکن شما به 100 بازی ملی برسد.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'در قهرمانی $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'قهرمان قاره $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'در قهرمانی جهان $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'قهرمان جهان $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'صعود کنید: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'قهرمان شوید: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'نقطه‌های عطف';
+
+  @override
+  String get achNearest => 'در دسترس';
+
+  @override
+  String get achLatest => 'تازه‌ترین';
+
+  @override
+  String get achCategories => 'دسته‌ها';
+
+  @override
+  String achCanWin(String nation) {
+    return 'اکنون می‌توانید ببرید: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'قاره‌های دیگر';
+
+  @override
+  String get achRegionalCups => 'جام‌های منطقه‌ای';
+
+  @override
+  String get achOtherTeam => 'تیم دیگر';
+
+  @override
+  String get achNotYet => 'هنوز نه';
+
+  @override
+  String achToGo(String count) {
+    return '$count مانده';
+  }
+
+  @override
+  String get achBonusNote =>
+      'در پایان هر ردیف پله‌های تازه باز می‌شود: 5,000 برد، 10,000 بازی و بیشتر. این‌ها در مجموع شمرده نمی‌شوند.';
+
+  @override
+  String get achGraduates => 'پرورش‌یافتگان';
+
+  @override
+  String get achWholeCareer => 'در کل دوران';
+
+  @override
+  String get achStepChampionship => 'مسابقات';
+
+  @override
+  String get achStepTitle => 'قهرمانی';
+
+  @override
+  String get achStepWorlds => 'مسابقات جهانی';
+
+  @override
+  String get achStepMedal => 'مدال';
 
   @override
   String get settingsFullscreenTitle => 'تمام‌صفحه';

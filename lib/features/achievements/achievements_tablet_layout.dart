@@ -20,14 +20,14 @@ class _AchievementsTabletLayout extends ConsumerStatefulWidget {
 
 class _AchievementsTabletLayoutState
     extends ConsumerState<_AchievementsTabletLayout> {
-  /// The category open on the right; the first one until the manager picks.
+  /// The category open on the right; null is the overview.
   AchievementCategory? _picked;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final careerId = widget.careerId;
-    final viewAsync = ref.watch(achievementsViewProvider(careerId));
+    final pageAsync = ref.watch(achievementsPageProvider(careerId));
     return TabletPage(
       scaffoldKey: AchievementsScreen.tabletLayoutKey,
       title: l.sideAchievements,
@@ -43,40 +43,43 @@ class _AchievementsTabletLayoutState
           side: const BorderSide(color: AppColors.outlineVariant),
         ),
       ),
-      child: viewAsync.when(
+      child: pageAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) =>
             Center(child: Text(l.achievementsCouldNotLoad(e.toString()))),
-        data: (views) {
-          final grouped = _byCategory(views);
-          final categories = [
-            for (final c in AchievementCategory.values)
-              if (grouped.containsKey(c)) c,
-          ];
-          if (categories.isEmpty) return const SizedBox.shrink();
-          final picked = categories.contains(_picked)
-              ? _picked!
-              : categories.first;
-          final earned = views.where((v) => v.earned).length;
+        data: (page) {
+          final l = AppLocalizations.of(context);
+          final all = _tally(page.views);
           return Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
                 width: 280,
                 child: Panel(
-                  title: l.achievementsUnlockedCount(earned, views.length),
+                  title: l.achievementsUnlockedCount(all.earned, all.total),
                   expand: true,
                   padding: EdgeInsets.zero,
                   child: ListView(
                     children: [
-                      for (final c in categories)
+                      for (final c in <AchievementCategory?>[
+                        null,
+                        ...AchievementCategory.values,
+                      ])
                         TabletListRow(
-                          key: ValueKey('achievements.category.${c.name}'),
-                          label: achievementCategoryLabel(l, c),
-                          trailing:
-                              '${grouped[c]!.where((v) => v.earned).length}'
-                              '/${grouped[c]!.length}',
-                          selected: c == picked,
+                          key: ValueKey(
+                            'achievements.category.${c?.name ?? 'all'}',
+                          ),
+                          label: c == null
+                              ? l.tourSharedOverview
+                              : achievementCategoryLabel(l, c),
+                          trailing: switch (_tally(
+                            page.views.where(
+                              (v) => c == null || v.def.category == c,
+                            ),
+                          )) {
+                            (:final earned, :final total) => '$earned/$total',
+                          },
+                          selected: c == _picked,
                           onTap: () => setState(() => _picked = c),
                         ),
                     ],
@@ -86,22 +89,16 @@ class _AchievementsTabletLayoutState
               const SizedBox(width: AppSpacing.md),
               Expanded(
                 child: Panel(
-                  title: achievementCategoryLabel(l, picked),
+                  title: _picked == null
+                      ? l.tourSharedOverview
+                      : achievementCategoryLabel(l, _picked!),
                   expand: true,
                   padding: EdgeInsets.zero,
                   child: SingleChildScrollView(
                     // A new category starts at its top.
-                    key: ValueKey(picked),
+                    key: ValueKey(_picked),
                     padding: const EdgeInsets.all(12),
-                    child: ColumnFlow(
-                      minTileWidth: 300,
-                      maxColumns: 2,
-                      gap: AppSpacing.sm,
-                      children: [
-                        for (final v in grouped[picked]!)
-                          _AchievementCard(view: v),
-                      ],
-                    ),
+                    child: _tabletBody(l, page),
                   ),
                 ),
               ),
@@ -109,6 +106,35 @@ class _AchievementsTabletLayoutState
           );
         },
       ),
+    );
+  }
+
+  Widget _tabletBody(AppLocalizations l, AchievementsPage page) {
+    final blocks = _pageOf(
+      l,
+      page,
+      _picked,
+      onPick: (c) => setState(() => _picked = c),
+    );
+    // Cards of one kind flow in two columns; a page with headings keeps its
+    // order down one.
+    if (_picked != null && !blocks.any((b) => b is _Heading)) {
+      return ColumnFlow(
+        minTileWidth: 300,
+        maxColumns: 2,
+        gap: AppSpacing.sm,
+        children: blocks,
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final b in blocks)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: b,
+          ),
+      ],
     );
   }
 }

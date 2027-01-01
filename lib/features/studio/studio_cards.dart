@@ -16,6 +16,8 @@ import 'package:fnm/domain/services/player/player_traits.dart';
 import 'package:fnm/features/awards/award_name.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/looks/nation_dress.dart';
+import 'package:fnm/shared/looks/player_face.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// The Studio's Cards tab: legend cards of the manager's players, drawn from
@@ -329,6 +331,7 @@ class LegendCardData {
     this.mostCapped = false,
     this.trophies = const [],
     this.career,
+    this.portrait,
   });
 
   final int careerId;
@@ -362,6 +365,14 @@ class LegendCardData {
 
   /// The save the card comes from, or null where it is not known.
   final CardCareer? career;
+
+  /// His face today ([playerFaceOf]); null where only his id is known.
+  final PlayerFace? portrait;
+
+  /// The face the card draws.
+  PlayerFace get face =>
+      portrait ??
+      PlayerFace.of(playerId, origin: originCodeOf(playerId, nation.id));
 
   /// Whether he holds a record the back of his card lists.
   bool get hasRecord => recordScorer || mostCapped || caps >= kCenturyOfCaps;
@@ -442,6 +453,7 @@ LegendCardData legendCardFrom({
   bool mostCapped = false,
   List<PlayerAward> awards = const [],
   CardCareer? career,
+  PlayerFace? portrait,
 }) {
   final won = titlesInSpan(honours, nation.id, fromYear, toYear);
   final ribbons = cardRibbonsFor(
@@ -471,6 +483,7 @@ LegendCardData legendCardFrom({
         : ribbons,
     trophies: cardTrophiesFor(titlesWon: won, awards: awards),
     career: career,
+    portrait: portrait,
   );
 }
 
@@ -604,13 +617,9 @@ class CardEditionRef {
   int get hashCode => Object.hash(competitionId, year);
 }
 
-/// One card in the album: whose, in which look, with which ribbon and which
-/// face, laid out how. The rest is read from the save each time it is
-/// drawn. [name] is
-/// only a label for a card whose save is gone.
-///
-/// [face] is the variant of his generated face (0: the one he is first
-/// drawn with; see `LegendFace`).
+/// One card in the album: whose, in which look and with which ribbon, laid
+/// out how. The rest, his face included, is read from the save each time it
+/// is drawn. [name] is only a label for a card whose save is gone.
 @immutable
 class SavedCard {
   const SavedCard({
@@ -619,7 +628,6 @@ class SavedCard {
     required this.look,
     required this.ribbon,
     this.layout = CardLayout.collector,
-    this.face = 0,
     this.signature = CardSignature.none,
     this.name = '',
     this.edition,
@@ -637,7 +645,6 @@ class SavedCard {
   /// Whether it is a tournament edition card.
   bool get isTournament => edition != null;
   final CardLayout layout;
-  final int face;
 
   /// Where his signature is, or [CardSignature.none].
   final CardSignature signature;
@@ -650,14 +657,13 @@ class SavedCard {
       other.look == look &&
       other.ribbon == ribbon &&
       other.layout == layout &&
-      other.face == face &&
       other.signature == signature &&
       other.edition == edition;
 
   /// The look is stored under `f`, where the old frames were, so an old
   /// album reads back ([CardLook.fromStored]); the layout under `a` and the
-  /// face under `v` and the signature under `g`, each left out for the
-  /// first. A tournament edition card's tournament is under `t` (an app
+  /// signature under `g`, each left out for the first. (`v` was the seed of a
+  /// made-up face, no longer read.) A tournament edition card's tournament is under `t` (an app
   /// from before them reads it as his legend card).
   Map<String, Object?> toJson() => {
     's': careerId,
@@ -665,14 +671,12 @@ class SavedCard {
     'f': look.name,
     'r': ribbon.toJson(),
     if (layout != CardLayout.collector) 'a': layout.name,
-    if (face != 0) 'v': face,
     if (signature != CardSignature.none) 'g': signature.name,
     if (name.isNotEmpty) 'n': name,
     if (edition case final e?) 't': e.toJson(),
   };
 
-  /// Tolerant: an unknown or missing look reads as black, an unreadable
-  /// face as the first. Only a card without its save, player or ribbon is
+  /// Tolerant: an unknown or missing look reads as black. Only a card without its save, player or ribbon is
   /// dropped.
   static SavedCard? fromJson(Object? json) {
     if (json is! Map) return null;
@@ -680,7 +684,6 @@ class SavedCard {
     final p = json['p'];
     final ribbon = CardRibbon.fromJson(json['r']);
     final n = json['n'];
-    final v = json['v'];
     if (s is! int || p is! int || ribbon == null) return null;
     return SavedCard(
       careerId: s,
@@ -688,7 +691,6 @@ class SavedCard {
       look: CardLook.fromStored(json['f']),
       ribbon: ribbon,
       layout: CardLayout.fromStored(json['a']),
-      face: v is int && v >= 0 ? v : 0,
       signature: CardSignature.fromStored(json['g']),
       name: n is String ? n : '',
       edition: CardEditionRef.fromJson(json['t']),

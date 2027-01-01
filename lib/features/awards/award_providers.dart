@@ -1292,7 +1292,8 @@ class AwardService {
   /// The young award's top three (see [YoungPlayerOfYear]): [senior] (the
   /// young senior vote) joined by every boy of the youth championships
   /// decided in [year] (U-19, U-21, World U-20), the four best sides'
-  /// squads and the manager's own, each with his youth year.
+  /// squads and the manager's own, each with his youth year. The U-17's
+  /// championships are left out: too young for the vote.
   Future<List<PotyEntry>> _youngVote(
     Career career,
     int year, {
@@ -1306,7 +1307,10 @@ class AwardService {
             in await _ref
                 .read(youthCompetitionRepositoryProvider)
                 .fixtures(career.id))
-          if (f.edition.year == year && f.played) f,
+          if (f.edition.year == year &&
+              f.played &&
+              f.edition.kind.level != TeamLevel.u17)
+            f,
       ];
     } on Object catch (e, st) {
       AppLog.error('awards:youth $year', e, st);

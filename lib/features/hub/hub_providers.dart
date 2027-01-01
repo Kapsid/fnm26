@@ -12,6 +12,7 @@ import 'package:fnm/core/rng/seeded_rng.dart';
 import 'package:fnm/core/sim_activity.dart';
 import 'package:fnm/core/util/message_text.dart';
 import 'package:fnm/core/util/text_variety.dart';
+import 'package:fnm/data/online/shared_seats.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/data/repositories/drift_absence_repository.dart';
 import 'package:fnm/domain/entities/career.dart';
@@ -88,6 +89,7 @@ import 'package:fnm/domain/services/match/role_tilt.dart';
 import 'package:fnm/domain/services/match/same_day_results.dart';
 import 'package:fnm/domain/services/match/venue.dart';
 import 'package:fnm/domain/services/nation/nation_identity.dart';
+import 'package:fnm/domain/services/online/shared_career.dart';
 import 'package:fnm/domain/services/player/discipline.dart';
 import 'package:fnm/domain/services/player/growth_era.dart';
 import 'package:fnm/domain/services/player/learned_positions.dart';
@@ -143,6 +145,7 @@ import 'package:fnm/features/hub/hub_event.dart'
         worldCupQualDrawKind;
 import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/hub/progress_providers.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
 import 'package:fnm/features/match/live_match_season.dart' show LiveMatchSeason;
@@ -186,6 +189,7 @@ import 'package:fnm/features/stats/stats_providers.dart'
     show careerStatsProvider, teamOverallHistoryProvider, teamStatsProvider;
 import 'package:fnm/features/tactics/absence_providers.dart';
 import 'package:fnm/features/tactics/condition_providers.dart';
+import 'package:fnm/features/tactics/familiarity_providers.dart';
 import 'package:fnm/features/tactics/nation_squad_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/features/tournaments/continental_clash_providers.dart';
@@ -1305,7 +1309,12 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _serveYouthInjuries(int careerId, int nationId) async {
     if (!_carryYouthInjuries) return;
     final db = _ref.read(appDatabaseProvider);
-    for (final level in [TeamLevel.u21, TeamLevel.u19, TeamLevel.u23]) {
+    for (final level in [
+      TeamLevel.u21,
+      TeamLevel.u19,
+      TeamLevel.u23,
+      TeamLevel.u17,
+    ]) {
       await DriftAbsenceRepository(
         db,
         team: TeamId.of(nationId, level),
@@ -1320,6 +1329,18 @@ class SeasonService implements LiveMatchSeason {
   /// start of every operation (see [_exclusive]).
   _ManagerSetup? _managerSetup;
   int? _managerSetupCareer;
+
+  /// The same of the other managers of this career (see [SharedWorld]), by
+  /// nation: read and dropped together with [_managerSetup].
+  final Map<int, _ManagerSetup> _rivalSetups = {};
+
+  /// What the manager of [nationId] has picked, whoever of this career's
+  /// managers he is; null for a nation nobody here leads.
+  Future<_ManagerSetup?> _setupOf(int careerId, int nationId) async {
+    final own = await _ensureManagerSetup(careerId);
+    if (own == null || own.nationId == nationId) return own;
+    return _rivalSetups[nationId];
+  }
 
   /// Loads (once per operation) what the manager has actually picked.
   ///
@@ -1336,6 +1357,22 @@ class SeasonService implements LiveMatchSeason {
     if (_managerSetupCareer == careerId && _managerSetup != null) {
       return _managerSetup;
     }
+    _rivalSetups.clear();
+    _managerSetup = await _readSetup(careerId);
+    if (_managerSetup == null) return null;
+    final shared = _ref.read(sharedWorldProvider);
+    if (shared != null) {
+      for (final s in await shared.rivals()) {
+        final his = await _readSetup(SharedCareer.seatId(careerId, s.seat));
+        if (his != null) _rivalSetups[s.nation] = his;
+      }
+    }
+    _managerSetupCareer = careerId;
+    return _managerSetup;
+  }
+
+  /// What the manager whose own things are filed under [careerId] has picked.
+  Future<_ManagerSetup?> _readSetup(int careerId) async {
     final career = await _careers.byId(careerId);
     if (career == null) return null;
     final tactic = await _ref
@@ -1345,7 +1382,7 @@ class SeasonService implements LiveMatchSeason {
         .read(tacticFamiliarityRepositoryProvider)
         .forCareer(careerId);
     final shape = drilling[tactic?.formation ?? Formation.f433];
-    _managerSetup = (
+    return (
       nationId: career.nationId,
       callUps: await _ref.read(squadRepositoryProvider).callUps(careerId),
       tactic: tactic,
@@ -1354,8 +1391,6 @@ class SeasonService implements LiveMatchSeason {
       rngSeed: career.rngSeed,
       scout: career.staffScout,
     );
-    _managerSetupCareer = careerId;
-    return _managerSetup;
   }
 
   /// Writes the operation's suspensions and injuries back, and tells the
@@ -1954,6 +1989,21 @@ class SeasonService implements LiveMatchSeason {
       playerRank: playerRank,
       leaderNationId: leader,
     );
+    // The other managers of this career (see [SharedWorld]) get theirs the
+    // same day, filed with what is theirs.
+    final shared = _ref.read(sharedWorldProvider);
+    for (final s in await shared?.rivals() ?? const <CareerSeat>[]) {
+      final rank = positions[s.nation];
+      if (rank == null) continue;
+      await releases.add(
+        careerId: SharedCareer.seatId(careerId, s.seat),
+        publishedOn: now,
+        cycle: career.cyclePointer,
+        nationId: s.nation,
+        playerRank: rank,
+        leaderNationId: leader,
+      );
+    }
   }
 
   /// Whether any finals tournament is currently live — the World Cup finals
@@ -2232,7 +2282,10 @@ class SeasonService implements LiveMatchSeason {
     // his side exactly as playing it would have. Recorded after the result,
     // so this match was countered from the drilling before it, as a played
     // one is. Background fixtures (neither side his) record nothing.
-    if (play.managers) await _recordDrilling(f.careerId);
+    if (play.managers) {
+      await _recordDrilling(f.careerId);
+      await _recordRivalDrilling(f.careerId, career.nationId, f);
+    }
     // A finals just ended in the background: its veterans announce it now,
     // dated on the final, rather than at the next advance after a few more
     // AI fixtures had fielded them (which made the world depend on how the
@@ -2632,7 +2685,7 @@ class SeasonService implements LiveMatchSeason {
       }
       if (pending.isEmpty) return;
       final before = [
-        for (final f in await _comp.unplayedDueBy(
+        for (final f in await _unplayedDueBy(
           careerId,
           day,
           excludeNationId: career.nationId,
@@ -2725,8 +2778,27 @@ class SeasonService implements LiveMatchSeason {
           plan.formation,
           planKey: TeamChemistry.planKey(plan.instructions),
         );
+    // The bar under the shape and the strength panel read it through a
+    // cached provider. A panel closed while it was still loading leaves that
+    // provider held, so without this the squad screen went on showing the
+    // drilling as first read, "unplayed" after a whole cycle of the shape,
+    // until the app was started again.
+    _ref.invalidate(shapeDrillingProvider);
     _managerSetup = null;
     _managerSetupCareer = null;
+  }
+
+  /// The same for the other managers of this career (see [SharedWorld]) whose
+  /// side played [f]: the plan they had saved is the one it was played with.
+  Future<void> _recordRivalDrilling(int careerId, int own, Fixture f) async {
+    final shared = _ref.read(sharedWorldProvider);
+    if (shared == null) return;
+    for (final id in [f.homeNationId, f.awayNationId]) {
+      if (id == own) continue;
+      if (await shared.seatIdOf(id) case final seat?) {
+        await _recordDrilling(seat);
+      }
+    }
   }
 
   /// The plan on the manager's team sheet (the stored tactic), the 4-3-3 with
@@ -2925,7 +2997,7 @@ class SeasonService implements LiveMatchSeason {
     bool friendly = false,
     int? competitionId,
   }) async {
-    final setup = await _ensureManagerSetup(careerId);
+    final setup = await _setupOf(careerId, nationId);
     if (setup == null || setup.nationId != nationId) return null;
     double avg(List<Player> ps) =>
         ps.isEmpty ? 0 : ps.fold<int>(0, (s, p) => s + p.overall) / ps.length;
@@ -3066,7 +3138,7 @@ class SeasonService implements LiveMatchSeason {
     bool friendly = false,
     int? competitionId,
   }) async {
-    final setup = await _ensureManagerSetup(careerId);
+    final setup = await _setupOf(careerId, nationId);
     if (setup == null || setup.nationId != nationId) return const [];
     final pool = await _pool(nationId, minAge: PlayerLifecycle.callUpMinAge);
     final absences = await _absencesFor(careerId, nationId);
@@ -3109,7 +3181,7 @@ class SeasonService implements LiveMatchSeason {
       competitionId: competitionId,
     );
     if (squad.isEmpty) return null;
-    final setup = _managerSetup!;
+    final setup = (await _setupOf(careerId, nationId))!;
     final shape = setup.tactic?.formation ?? Formation.f433;
     final byId = {for (final p in squad) p.id: p};
     final lineup = setup.tactic?.lineup ?? const <int?>[];
@@ -3367,13 +3439,41 @@ class SeasonService implements LiveMatchSeason {
     ];
   }
 
+  /// What the world has to play by [upTo]. In a career led by several
+  /// managers (see [SharedWorld]) the others' matches are theirs to play, and
+  /// are never among them.
+  Future<List<Fixture>> _unplayedDueBy(
+    int careerId,
+    DateTime upTo, {
+    int? excludeNationId,
+  }) async {
+    final due = await _comp.unplayedDueBy(
+      careerId,
+      upTo,
+      excludeNationId: excludeNationId,
+    );
+    final shared = _ref.read(sharedWorldProvider);
+    if (shared == null) return due;
+    final rivals = await shared.rivalNations();
+    final own = (await _careers.byId(careerId))?.nationId ?? 0;
+    return [
+      for (final f in due)
+        if (!SharedWorld.isRivals(f, rivals, own)) f,
+    ];
+  }
+
+  /// The day the clock has to stop on for another manager of this career
+  /// (see [SharedWorld.hold]); null in a career of one's own.
+  Future<DateTime?> _rivalHold() async =>
+      _ref.read(sharedWorldProvider)?.hold();
+
   Future<void> _simDue(
     int careerId,
     DateTime upTo,
     int rngSeed, {
     int? excludeNationId,
   }) async {
-    final due = await _comp.unplayedDueBy(
+    final due = await _unplayedDueBy(
       careerId,
       upTo,
       excludeNationId: excludeNationId,
@@ -3424,7 +3524,7 @@ class SeasonService implements LiveMatchSeason {
           excludeNationId: excludeNationId,
         );
         await _progress(careerId);
-        final remaining = await _comp.unplayedDueBy(
+        final remaining = await _unplayedDueBy(
           careerId,
           upTo,
           excludeNationId: excludeNationId,
@@ -3577,6 +3677,16 @@ class SeasonService implements LiveMatchSeason {
             .nextManagerStop(career, target);
         if (youth != null && (stop == null || youth.date.isBefore(stop))) {
           stop = youth.date;
+        }
+        // Another manager of this career has to be asked before the clock
+        // goes on: it stops on his day, and stays there.
+        if (await _rivalHold() case final hold?) {
+          if (hold.isBefore(target) && !hold.isAfter(career.inGameDate)) {
+            return true;
+          }
+          if (hold.isBefore(target) && (stop == null || hold.isBefore(stop))) {
+            stop = hold;
+          }
         }
         if (stop == null) return false;
         await _careers.updateInGameDate(careerId, stop);
@@ -3950,6 +4060,10 @@ class SeasonService implements LiveMatchSeason {
       );
       if (earliest == null) break; // cycle complete
       if (await stopForVote(earliest)) break;
+      // The day is another manager's: his match is not the world's to play.
+      if (await _ref.read(sharedWorldProvider)?.held() ?? false) {
+        break;
+      }
       await _careers.updateInGameDate(careerId, earliest);
       // He has no fixture of his own to play (`next` is null), so holding
       // his back changes nothing the world plays; it only keeps a tie of his
@@ -4077,6 +4191,9 @@ class SeasonService implements LiveMatchSeason {
       var to = world == null || world.isAfter(stop) ? stop : world;
       final vote = stepStopBefore(clock, to, from: start);
       if (vote != null) to = vote;
+      final hold = await _rivalHold();
+      if (hold != null && !hold.isAfter(clock)) return;
+      if (hold != null && hold.isBefore(to)) to = hold;
       await _careers.updateInGameDate(careerId, to);
       await _catchUp(
         careerId,
@@ -4195,6 +4312,11 @@ class SeasonService implements LiveMatchSeason {
         career.inGameDate,
       );
       if (earliest == null) break;
+      final hold = await _rivalHold();
+      if (hold != null &&
+          (hold.isBefore(earliest) || !hold.isAfter(career.inGameDate))) {
+        break;
+      }
       await _careers.updateInGameDate(careerId, earliest);
       await _catchUp(careerId, earliest, career.rngSeed);
     }
@@ -4306,6 +4428,7 @@ class SeasonService implements LiveMatchSeason {
           ? result.homePlan
           : result.awayPlan,
     );
+    await _recordRivalDrilling(careerId, career.nationId, fixture);
 
     var hs = result.homeScore;
     var as = result.awayScore;
@@ -4933,6 +5056,8 @@ class SeasonService implements LiveMatchSeason {
   /// campaign longer than one cycle needs Pro to be started at all, and to
   /// roll on, so a Pro run whose purchase was refunded is blocked.
   Future<bool> trialBlocksNextCycle(int careerId) async {
+    // A shared career is for FNM Unlimited from its first day.
+    if (_ref.read(sharedWorldProvider) != null) return false;
     final career = await _careers.byId(careerId);
     if (career == null) return false;
     final campaign = await _unmovedCampaign(careerId);

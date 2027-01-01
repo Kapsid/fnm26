@@ -4251,28 +4251,8 @@
   "@achCatMatches": {
     "description": "Achievement category heading."
   },
-  "achCatQualifications": "Qualifications",
-  "@achCatQualifications": {
-    "description": "Achievement category heading."
-  },
-  "achCatTitles": "Titles",
-  "@achCatTitles": {
-    "description": "Achievement category heading."
-  },
-  "achCatMisc": "Misc",
-  "@achCatMisc": {
-    "description": "Achievement category heading."
-  },
-  "achCatMega": "Mega",
-  "@achCatMega": {
-    "description": "Achievement category heading."
-  },
   "achCatGoals": "Goals",
   "@achCatGoals": {
-    "description": "Achievement category heading."
-  },
-  "achCatStreaks": "Streaks",
-  "@achCatStreaks": {
     "description": "Achievement category heading."
   },
   "achTierBronze": "Bronze",
@@ -4335,7 +4315,7 @@
   "@achStreakWin5Desc": {
     "description": "Achievement description."
   },
-  "achStreakWin10": "On a Roll",
+  "achStreakWin10": "Ten Straight",
   "@achStreakWin10": {
     "description": "Achievement title."
   },
@@ -4359,7 +4339,7 @@
   "@achUnbeaten15Desc": {
     "description": "Achievement description."
   },
-  "achUnbeaten30": "Untouchable",
+  "achUnbeaten30": "Thirty Unbeaten",
   "@achUnbeaten30": {
     "description": "Achievement title."
   },
@@ -4684,7 +4664,7 @@
   "@achMarksmanDesc": {
     "description": "Achievement description."
   },
-  "achSweep": "Clean Sweep",
+  "achSweep": "World Double",
   "@achSweep": {
     "description": "Achievement title."
   },
@@ -10955,6 +10935,14 @@
   "@objectiveReachSemis": {
     "description": "Shared label: objectiveReachSemis"
   },
+  "objectiveTopThree": "Finish in the top three",
+  "@objectiveTopThree": {
+    "description": "The board's demand at a regional cup decided by a table or a third-place match rather than semi-finals: finish third or better."
+  },
+  "objectiveTopTwo": "Finish in the top two",
+  "@objectiveTopTwo": {
+    "description": "The board's demand at a regional cup decided by a single table, with no final: finish second or better."
+  },
   "objectiveReachQuarters": "Reach the quarter-finals",
   "@objectiveReachQuarters": {
     "description": "Shared label: objectiveReachQuarters"
@@ -14414,6 +14402,118 @@
   "managerSkillNegotiationBlurb": "Each point is 2% more money out of the federation, every cycle.",
   "@managerSkillNegotiationBlurb": {
     "description": "Manager skill effect."
+  },
+  "managerSkillScouting": "Scouting",
+  "@managerSkillScouting": {
+    "description": "Manager skill name."
+  },
+  "managerSkillScoutingBlurb": "Each point closes 4% of the gap between how you read a young player and what he can become. From 15, reports on opponents say more.",
+  "@managerSkillScoutingBlurb": {
+    "description": "Manager skill effect."
+  },
+  "managerSkillDiplomacy": "Diplomacy",
+  "@managerSkillDiplomacy": {
+    "description": "Manager skill name."
+  },
+  "managerSkillDiplomacyBlurb": "Each point makes your bids to host a tournament 1% more likely to win. Every 5 points make the board a little more patient.",
+  "@managerSkillDiplomacyBlurb": {
+    "description": "Manager skill effect."
+  },
+  "managerSkillMotivation": "Motivation",
+  "@managerSkillMotivation": {
+    "description": "Manager skill name."
+  },
+  "managerSkillMotivationBlurb": "Each point takes 2% off what a bad run does to morale.",
+  "@managerSkillMotivationBlurb": {
+    "description": "Manager skill effect."
+  },
+  "legacyTitle": "Coach's legacy",
+  "@legacyTitle": {
+    "description": "Manager screen: heading of the coach's legacy card, where spare skill points build things at a stadium."
+  },
+  "legacyLevel": "Level {level}",
+  "@legacyLevel": {
+    "description": "The level of the coach's legacy.",
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyIntro": "Put spare points into a stadium. What you build shows in the 2D match there and stays when you change jobs. It has no effect on results.",
+  "@legacyIntro": {
+    "description": "Under the legacy heading: what it is."
+  },
+  "legacyChange": "Change",
+  "@legacyChange": {
+    "description": "Button: choose another stadium for the legacy."
+  },
+  "legacyAddPoint": "Add a point",
+  "@legacyAddPoint": {
+    "description": "Button: put one skill point into the legacy."
+  },
+  "legacyNext": "Next: {step}. Points needed: {count}",
+  "@legacyNext": {
+    "description": "What the next level adds and how many points it still takes. step is one of the legacyStep texts.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyGroundFull": "Everything is built here. Choose another stadium.",
+  "@legacyGroundFull": {
+    "description": "Shown when every level at this stadium is reached."
+  },
+  "legacyPickGround": "Choose a stadium",
+  "@legacyPickGround": {
+    "description": "Title of the stadium list."
+  },
+  "legacyStepBanner": "Banner in the stands",
+  "@legacyStepBanner": {
+    "description": "Legacy level: a fans' banner with the manager's name."
+  },
+  "legacyStepStatue": "Statue {number}",
+  "@legacyStepStatue": {
+    "description": "Legacy level: a statue of the manager, the first to the fourth.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "legacyStepStand": "Stand with your name",
+  "@legacyStepStand": {
+    "description": "Legacy level: a stand named after the manager."
+  },
+  "legacyStepChoreo": "Choreography in your honour",
+  "@legacyStepChoreo": {
+    "description": "Legacy level: a fans' choreography for the manager."
+  },
+  "legacyStepStadium": "Stadium with your name",
+  "@legacyStepStadium": {
+    "description": "Legacy level: the stadium named after the manager."
+  },
+  "legacyStandSign": "{name} Stand",
+  "@legacyStandSign": {
+    "description": "The sign on the stand in the 2D match, shown in capitals. The name is never inflected.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "legacyStadiumSign": "{name} Stadium",
+  "@legacyStadiumSign": {
+    "description": "The sign over the roof in the 2D match, shown in capitals. The name is never inflected.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "managerStaff": "YOUR STAFF",
   "@managerStaff": {
@@ -19615,6 +19715,27 @@
   "stadiumsOtherGroundsBody": "Added in your database. They host some home games; finals, host bids and stadium income come from the national set above.",
   "@stadiumsOtherGroundsBody": {
     "description": "National stadiums screen: what the added grounds are for. Keep the meaning: they host some home games; finals, host bids and income use the national set."
+  },
+  "stadiumsBudgetSetAside": "Your unconfirmed budget already uses {amount}. Lower it to free money for works.",
+  "@stadiumsBudgetSetAside": {
+    "description": "Stadium screens, under the free funds: the budget being split but not confirmed yet already holds amount, so works can only use the rest.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stadiumsCostRise": "Building and upkeep costs rise by {step}% every cycle, up to {cap}% above first-cycle prices.",
+  "@stadiumsCostRise": {
+    "description": "Stadium build card and rebuild screen: why works cost more in later cycles. step is the rise per cycle, cap the most it reaches, both whole percents.",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "cap": {
+        "type": "int"
+      }
+    }
   },
   "stadiumsBuildBody": "Quite expensive: a new ground in the city you choose, open from the start of the next cycle.",
   "@stadiumsBuildBody": {
@@ -30809,7 +30930,7 @@
   "@paywallBenefitCareer": {
     "description": "Paywall benefit line, shown where no save is in hand (settings, Classic Cups, campaigns): careers go on past the one free four-year cycle. A sentence, not a label."
   },
-  "paywallBenefitMultiplayer": "Multiplayer: up to 4 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.",
+  "paywallBenefitMultiplayer": "Multiplayer: up to 5 managers in a room, taking turns, in up to 5 rooms at once. Everyone in the room needs Unlimited.",
   "@paywallBenefitMultiplayer": {
     "description": "Paywall benefit line: online rooms with other managers. Same limits and same product name as multiplayerPlayers, multiplayerRooms and multiplayerEveryone. A sentence, not a label."
   },
@@ -31130,9 +31251,9 @@
   "@teamSeniorLabel": {
     "description": "Team switcher segment: the senior national side (beside U-21 and U-19). Short."
   },
-  "hubEventYouthSetupSub": "Choose who runs the U-21 and U-19 sides",
+  "hubEventYouthSetupSub": "Choose who runs the U-21, U-19 and U-17 sides",
   "@hubEventYouthSetupSub": {
-    "description": "Hub event subtitle: choose who runs the two youth sides."
+    "description": "Hub event subtitle: choose who runs the youth sides."
   },
   "tourYouthBody": "Let the federation's coach run each youth side, or run it yourself. You can change it at any time.",
   "@tourYouthBody": {
@@ -37733,18 +37854,6 @@
   "@studioCardsLookBlack": {
     "description": "Legend card look: the app's flat black with silver type. One short word (the colour)."
   },
-  "studioCardsFace": "Face",
-  "@studioCardsFace": {
-    "description": "Legend card editor heading: the player's generated (made-up, drawn) face on the card."
-  },
-  "studioCardsGenerateFace": "Generate face",
-  "@studioCardsGenerateFace": {
-    "description": "Legend card editor button: draw the player a new made-up face. Short; shown in capitals."
-  },
-  "studioCardsResetFace": "Reset",
-  "@studioCardsResetFace": {
-    "description": "Legend card editor button: back to the player's first generated face. One short word; shown in capitals."
-  },
   "studioCardsSignature": "Signature",
   "@studioCardsSignature": {
     "description": "Legend card editor heading: where the player's signature (his name in handwriting, generated) sits on the card's portrait."
@@ -37840,10 +37949,6 @@
   "studioCardsViewGrid": "Grid",
   "@studioCardsViewGrid": {
     "description": "Album toggle (tooltip): show every card small, in a grid. One short word."
-  },
-  "studioCardsMoreFaces": "More",
-  "@studioCardsMoreFaces": {
-    "description": "Legend card editor link under the grid of faces to pick from: show twelve other faces. One short word; shown in capitals."
   },
   "studioSupportBlurb": "Want to support the game beyond Unlimited? This is a symbolic studio: it changes nothing in the game, it only adds visuals.",
   "@studioSupportBlurb": {
@@ -38491,13 +38596,30 @@
       }
     }
   },
-  "summerGamesOffNote": "Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.",
-  "@summerGamesOffNote": {
-    "description": "Summer Games page: the career has the setting off."
-  },
   "summerGamesNextCycleNote": "Summer Games football starts from the next cycle.",
   "@summerGamesNextCycleNote": {
     "description": "Summer Games page: the setting is on but the current cycle has no tournament."
+  },
+  "summerGamesAboutNamed": "{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.",
+  "@summerGamesAboutNamed": {
+    "description": "Summer Games page: the tournament under the name the player gave it in the database editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesNextCycleNoteNamed": "{name}: starts from the next cycle.",
+  "@summerGamesNextCycleNoteNamed": {
+    "description": "Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "summerGamesQualifyingNote": "The host and the best sides of the {year} continental U-21 championships qualify.",
   "@summerGamesQualifyingNote": {
@@ -38512,6 +38634,15 @@
   "@summerGamesNameSquad": {
     "description": "Summer Games page: button to the call-up screen."
   },
+  "summerGamesNameSquadNamed": "{name}: Name your squad",
+  "@summerGamesNameSquadNamed": {
+    "description": "Hub button: name the squad for the tournament, renamed in the editor to {name}.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "summerGamesNotQualified": "Your side did not qualify for this edition.",
   "@summerGamesNotQualified": {
     "description": "Summer Games page: the manager's side is not in this edition."
@@ -38519,10 +38650,6 @@
   "summerGamesNoHistory": "No edition has been played yet.",
   "@summerGamesNoHistory": {
     "description": "Summer Games page: no edition played yet."
-  },
-  "settingsCareerHeading": "This career",
-  "@settingsCareerHeading": {
-    "description": "Settings: heading over the open career's own settings."
   },
   "settingsGameHeading": "Game settings",
   "@settingsGameHeading": {
@@ -38535,14 +38662,6 @@
   "settingsBallotStatsBlurb": "Caps, goals, assists and clean sheets of the award year beside each nominee.",
   "@settingsBallotStatsBlurb": {
     "description": "Settings, game settings: the line under the award ballot stats switch."
-  },
-  "settingsSummerGamesTitle": "Summer Games football",
-  "@settingsSummerGamesTitle": {
-    "description": "Settings: switch for the Summer Games football tournament."
-  },
-  "settingsSummerGamesBlurb": "An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.",
-  "@settingsSummerGamesBlurb": {
-    "description": "Settings: what the Summer Games switch does."
   },
   "matchAggregateShort": "AGG {home}–{away}",
   "@matchAggregateShort": {
@@ -38890,14 +39009,75 @@
       }
     }
   },
-  "monthlyHaulPoints": "A win is worth {points} points. Reaching a championship and going far in it adds more.",
-  "@monthlyHaulPoints": {
-    "description": "Monthly challenge: how the long run of cycles earns points.",
+  "monthlyScoring": "How you earn points",
+  "@monthlyScoring": {
+    "description": "Monthly challenge: heading over the table of what points are earned for."
+  },
+  "monthlyEach": "{points} each",
+  "@monthlyEach": {
+    "description": "Monthly challenge: under \"Wins\", \"Draws\" or \"Groups won\": points for each one.",
     "placeholders": {
       "points": {
         "type": "int"
       }
     }
+  },
+  "monthlyUpsets": "Wins over stronger teams",
+  "@monthlyUpsets": {
+    "description": "Monthly challenge: points row, wins against teams ranked much higher."
+  },
+  "monthlyUpsetsNote": "{points} extra each, {places} or more places higher in the ranking",
+  "@monthlyUpsetsNote": {
+    "description": "Monthly challenge: under \"Wins over stronger teams\". Extra points a win, and how many places higher the opponent must be.",
+    "placeholders": {
+      "points": {
+        "type": "int"
+      },
+      "places": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyGroupsWon": "Groups won",
+  "@monthlyGroupsWon": {
+    "description": "Monthly challenge: points row, groups finished top of."
+  },
+  "monthlyCups": "Cups",
+  "@monthlyCups": {
+    "description": "Monthly challenge: points row, Nations Cups and regional cups together."
+  },
+  "monthlyCupsNote": "{cup}: {knockouts} for the knockouts, {runnerUp} for the final, {title} for the title. Regional cup: {regional} for the title.",
+  "@monthlyCupsNote": {
+    "description": "Monthly challenge: under \"Cups\". {cup} is the Nations Cup; the rest are points.",
+    "placeholders": {
+      "cup": {
+        "type": "String"
+      },
+      "knockouts": {
+        "type": "int"
+      },
+      "runnerUp": {
+        "type": "int"
+      },
+      "title": {
+        "type": "int"
+      },
+      "regional": {
+        "type": "int"
+      }
+    }
+  },
+  "monthlyPlayoff": "Play-off",
+  "@monthlyPlayoff": {
+    "description": "Monthly challenge: stage in the points table, a play-off for a place at the finals. Sentence case."
+  },
+  "monthlyBestCounts": "The championships and cups count once each, by your best result. Matches and groups always add up.",
+  "@monthlyBestCounts": {
+    "description": "Monthly challenge, Double Crown: how the points add up."
+  },
+  "monthlySumCounts": "Everything you do in every cycle adds up.",
+  "@monthlySumCounts": {
+    "description": "Monthly challenge over many cycles: how the points add up."
   },
   "monthlyOffline": "Can be played offline",
   "@monthlyOffline": {
@@ -38940,7 +39120,7 @@
   "@multiplayerEveryone": {
     "description": "Multiplayer lock: who needs the purchase. Unlimited is the product's name."
   },
-  "multiplayerPlayers": "Up to 4 players in a room",
+  "multiplayerPlayers": "Up to 5 players in a room",
   "@multiplayerPlayers": {
     "description": "Multiplayer lock: first thing it offers."
   },
@@ -39877,6 +40057,381 @@
   "onlineBackupWrong": "This code does not work. Check it and try again.",
   "@onlineBackupWrong": {
     "description": "Error under the field for the backup code."
+  },
+  "teamU17Label": "U-17",
+  "@teamU17Label": {
+    "description": "Short label of the national under-17 side."
+  },
+  "compYouthU17": "Continental U-17 Championship",
+  "@compYouthU17": {
+    "description": "Competition name: the confederation's under-17 championship. Generic; no trademark."
+  },
+  "compWorldU17": "World U-17 Championship",
+  "@compWorldU17": {
+    "description": "Competition name: the world under-17 championship. Generic; no trademark."
+  },
+  "scheduleYouthCompU17": "Continental U-17",
+  "@scheduleYouthCompU17": {
+    "description": "Schedule row, short competition label of the continental under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals."
+  },
+  "scheduleYouthCompWorldU17": "World U-17",
+  "@scheduleYouthCompWorldU17": {
+    "description": "Schedule row, short competition label of the world under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals."
+  },
+  "youthStartsNextCycle": "This side's championships start with your next cycle.",
+  "@youthStartsNextCycle": {
+    "description": "A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle."
+  },
+  "matchIntroSkip": "Tap to skip",
+  "@matchIntroSkip": {
+    "description": "On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it."
+  },
+  "hubEventHandOver": "Hand the turn to {name}",
+  "@hubEventHandOver": {
+    "description": "Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubEventHandOverSub": "The calendar waits for everyone",
+  "@hubEventHandOverSub": {
+    "description": "Under the button that hands the turn to another manager in an online career."
+  },
+  "onlineMode": "Mode",
+  "@onlineMode": {
+    "description": "Heading when making an online room: what the room plays, a shared career or a Classic Cup."
+  },
+  "onlineCareer": "Shared career",
+  "@onlineCareer": {
+    "description": "Online room mode: 2 to 5 managers in one career."
+  },
+  "onlineCareerNote": "One world, each of you with your own team. You take turns in it, and your teams meet.",
+  "@onlineCareerNote": {
+    "description": "Under the choice of the mode Shared career."
+  },
+  "onlineCareerStart": "Start the career",
+  "@onlineCareerStart": {
+    "description": "Button of the host in the lobby."
+  },
+  "onlineCareerWhenReady": "The career can start once everyone is ready.",
+  "@onlineCareerWhenReady": {
+    "description": "Lobby of a shared career."
+  },
+  "onlineCareerLoading": "Loading the career",
+  "@onlineCareerLoading": {
+    "description": "Shown while the shared career is fetched from the server."
+  },
+  "onlineCareerAssistant": "The assistant is playing for {player}",
+  "@onlineCareerAssistant": {
+    "description": "Shown while the assistant plays the turn of a manager whose time has run out.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineCareerWaitNote": "You can look around and set up your team in the meantime.",
+  "@onlineCareerWaitNote": {
+    "description": "Under the button that says which manager is on turn."
+  },
+  "onlineCareerNews": "The career has moved on",
+  "@onlineCareerNews": {
+    "description": "Shared career: others have played since it was loaded; tap to load."
+  },
+  "onlineCareerLoad": "Load the news",
+  "@onlineCareerLoad": {
+    "description": "Button: loads what the others have played."
+  },
+  "onlineOnTurn": "on turn",
+  "@onlineOnTurn": {
+    "description": "Beside a manager's team in the room's list, lower case: it is their turn."
+  },
+  "achComebacks": "Comeback Kings",
+  "@achComebacks": {
+    "description": "Achievements screen."
+  },
+  "achComebacksDesc": "Win ten matches after being behind.",
+  "@achComebacksDesc": {
+    "description": "Achievements screen."
+  },
+  "achLateWinner": "At the Death",
+  "@achLateWinner": {
+    "description": "Achievements screen."
+  },
+  "achLateWinnerDesc": "Win with a goal in the 90th minute or later.",
+  "@achLateWinnerDesc": {
+    "description": "Achievements screen."
+  },
+  "achTenMen": "Ten Men",
+  "@achTenMen": {
+    "description": "Achievements screen."
+  },
+  "achTenMenDesc": "Win a match with a player of yours sent off.",
+  "@achTenMenDesc": {
+    "description": "Achievements screen."
+  },
+  "achGiant": "Giant Killers",
+  "@achGiant": {
+    "description": "Achievements screen."
+  },
+  "achGiantDesc": "Beat a side ranked at least 50 places above yours.",
+  "@achGiantDesc": {
+    "description": "Achievements screen."
+  },
+  "achBeatFirst": "Dethroned",
+  "@achBeatFirst": {
+    "description": "Achievements screen."
+  },
+  "achBeatFirstDesc": "Beat the world number one.",
+  "@achBeatFirstDesc": {
+    "description": "Achievements screen."
+  },
+  "achWcKnockout": "Out of the Group",
+  "@achWcKnockout": {
+    "description": "Achievements screen."
+  },
+  "achWcKnockoutDesc": "Reach the knockout rounds of the World Championship.",
+  "@achWcKnockoutDesc": {
+    "description": "Achievements screen."
+  },
+  "achWcQuarter": "Last Eight",
+  "@achWcQuarter": {
+    "description": "Achievements screen."
+  },
+  "achWcQuarterDesc": "Reach the quarter-finals of the World Championship.",
+  "@achWcQuarterDesc": {
+    "description": "Achievements screen."
+  },
+  "achWcMedal": "World Medallists",
+  "@achWcMedal": {
+    "description": "Achievements screen."
+  },
+  "achWcMedalDesc": "Finish in the top three of the World Championship.",
+  "@achWcMedalDesc": {
+    "description": "Achievements screen."
+  },
+  "achContMedal": "Continental Medallists",
+  "@achContMedal": {
+    "description": "Achievements screen."
+  },
+  "achContMedalDesc": "Win a medal at your continental championship.",
+  "@achContMedalDesc": {
+    "description": "Achievements screen."
+  },
+  "achHost": "Hosts",
+  "@achHost": {
+    "description": "Achievements screen."
+  },
+  "achHostDesc": "Host a World or continental championship.",
+  "@achHostDesc": {
+    "description": "Achievements screen."
+  },
+  "achClimb25": "On the Rise",
+  "@achClimb25": {
+    "description": "Achievements screen."
+  },
+  "achClimbDesc": "Climb {count} places in the world ranking with one nation.",
+  "@achClimbDesc": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "achClimb50": "Meteoric Rise",
+  "@achClimb50": {
+    "description": "Achievements screen."
+  },
+  "achRankFirst": "Top of the World",
+  "@achRankFirst": {
+    "description": "Achievements screen."
+  },
+  "achRankFirstDesc": "Lead the world ranking.",
+  "@achRankFirstDesc": {
+    "description": "Achievements screen."
+  },
+  "achYouthDebut": "Home Grown",
+  "@achYouthDebut": {
+    "description": "Achievements screen."
+  },
+  "achYouthDebutDesc": "Give a graduate of your youth teams a senior debut.",
+  "@achYouthDebutDesc": {
+    "description": "Achievements screen."
+  },
+  "achYouthEleven": "Academy Eleven",
+  "@achYouthEleven": {
+    "description": "Achievements screen."
+  },
+  "achYouthElevenDesc": "Give eleven graduates of your youth teams a senior cap.",
+  "@achYouthElevenDesc": {
+    "description": "Achievements screen."
+  },
+  "achYouthPillar": "Raised Here",
+  "@achYouthPillar": {
+    "description": "Achievements screen."
+  },
+  "achYouthPillarDesc": "Have a graduate of your youth teams reach 50 senior caps.",
+  "@achYouthPillarDesc": {
+    "description": "Achievements screen."
+  },
+  "achGoldenGeneration": "Golden Generation",
+  "@achGoldenGeneration": {
+    "description": "Achievements screen."
+  },
+  "achGoldenGenerationDesc": "Win the continental title with the U-17, the U-19 and the U-21.",
+  "@achGoldenGenerationDesc": {
+    "description": "Achievements screen."
+  },
+  "achGoldenBallDesc": "Have a player named best of a World or continental championship.",
+  "@achGoldenBallDesc": {
+    "description": "Achievements screen."
+  },
+  "achPlayerOfYearDesc": "Have a player named World Player of the Year.",
+  "@achPlayerOfYearDesc": {
+    "description": "Achievements screen."
+  },
+  "achCaps100": "Centurion",
+  "@achCaps100": {
+    "description": "Achievements screen."
+  },
+  "achCaps100Desc": "Have a player reach 100 caps.",
+  "@achCaps100Desc": {
+    "description": "Achievements screen."
+  },
+  "achYouthAtContinental": "At the {age} Championship",
+  "@achYouthAtContinental": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achYouthContinentalChampions": "{age} Continental Champions",
+  "@achYouthContinentalChampions": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achYouthAtWorlds": "At the {age} World Championship",
+  "@achYouthAtWorlds": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achYouthWorldChampions": "{age} World Champions",
+  "@achYouthWorldChampions": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "achReachCompetition": "Qualify: {competition}.",
+  "@achReachCompetition": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "achWinCompetition": "Win: {competition}.",
+  "@achWinCompetition": {
+    "description": "Achievements screen.",
+    "placeholders": {
+      "competition": {
+        "type": "String"
+      }
+    }
+  },
+  "achCatMilestones": "Milestones",
+  "@achCatMilestones": {
+    "description": "Achievements screen."
+  },
+  "achNearest": "Within reach",
+  "@achNearest": {
+    "description": "Achievements screen."
+  },
+  "achLatest": "Latest",
+  "@achLatest": {
+    "description": "Achievements screen."
+  },
+  "achCategories": "Categories",
+  "@achCategories": {
+    "description": "Achievements screen."
+  },
+  "achCanWin": "Yours to win now: {nation}",
+  "@achCanWin": {
+    "description": "Heading over the trophies the present nation can win; {nation} is its name.",
+    "placeholders": {
+      "nation": {
+        "type": "String"
+      }
+    }
+  },
+  "achOtherContinents": "Other continents",
+  "@achOtherContinents": {
+    "description": "Achievements screen."
+  },
+  "achRegionalCups": "Regional cups",
+  "@achRegionalCups": {
+    "description": "Achievements screen."
+  },
+  "achOtherTeam": "Other nations",
+  "@achOtherTeam": {
+    "description": "Under a trophy the present nation cannot win."
+  },
+  "achNotYet": "Not yet",
+  "@achNotYet": {
+    "description": "Under a trophy the present nation can win but has not."
+  },
+  "achToGo": "{count} to go",
+  "@achToGo": {
+    "description": "How much a counter lacks to its next milestone.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "achBonusNote": "Reach the end of a row and further steps open up: 5,000 wins, 10,000 matches and beyond. They do not count toward the total.",
+  "@achBonusNote": {
+    "description": "Achievements screen."
+  },
+  "achGraduates": "Graduates",
+  "@achGraduates": {
+    "description": "Achievements screen."
+  },
+  "achWholeCareer": "Across the career",
+  "@achWholeCareer": {
+    "description": "Achievements screen."
+  },
+  "achStepChampionship": "Championship",
+  "@achStepChampionship": {
+    "description": "Short label of a step: the youth side qualified for its continental championship."
+  },
+  "achStepTitle": "Title",
+  "@achStepTitle": {
+    "description": "Short label of a step: the youth side won its continental championship."
+  },
+  "achStepWorlds": "World finals",
+  "@achStepWorlds": {
+    "description": "Short label of a step: the youth side qualified for the world championship."
+  },
+  "achStepMedal": "Medal",
+  "@achStepMedal": {
+    "description": "Short label of a step: a medal at the Summer Games."
   },
   "settingsFullscreenTitle": "Fullscreen",
   "@settingsFullscreenTitle": {

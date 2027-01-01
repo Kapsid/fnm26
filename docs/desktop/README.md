@@ -33,8 +33,6 @@ desktopu si ho zapne přes `AppLook.debugDesktop = true`.
 - **Bez mobilních prvků**: šipky u řádků (`RowChevron`) a přepínače
   (`lookSwitchTile` je zaškrtávací políčko) se na desktopu nekreslí, nabídky
   sponzorů jsou tabulka, zprávy nevyskakují a čekají v poště.
-- **Tváře hráčů**: v tabulkách (`DataGrid`, nižší řádky než na tabletu)
-  stojí pozice vedle tváře, jinde pod ní (`PlayerPosTile`).
 - **Výzvy a multiplayer**: v hlavním menu jsou pod Klasickými poháry, jejich
   stránky mají obsah široký nejvýš 760 bodů (`MonthlyPage.maxWidth`). Bez
   `--dart-define=FNM_ONLINE_URL` multiplayer hlásí, že není dostupný.

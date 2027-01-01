@@ -109,6 +109,7 @@ scoutReportProvider = FutureProvider.autoDispose
 
       return OpponentScouting.build(
         scout: career.staffScout,
+        eye: career.skillScouting,
         worldRank: worldRank,
         recentSetups: recentSetups,
         fallbackSetups: AiTactics.typicalSetups(

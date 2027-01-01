@@ -29,7 +29,7 @@ import 'package:go_router/go_router.dart';
 
 /// A legend card of one player in one save, made from wherever he is shown
 /// (his page): the live card, turning to its back, his trophies, the
-/// ribbon, the look and the face, the album it goes into, and Share for the
+/// ribbon and the look, the album it goes into, and Share for the
 /// card (front, back or both) and for the whole album.
 ///
 /// Gated by the cards pack exactly as the Studio's Cards tab is: without it
@@ -42,7 +42,6 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
     required this.playerId,
     this.initialLook = CardLook.black,
     this.initialRibbon,
-    this.initialFace = 0,
     this.initialLayout = CardLayout.collector,
     this.initialSignature = CardSignature.none,
     this.onOpenSupport,
@@ -53,7 +52,6 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
   final int playerId;
   final CardLook initialLook;
   final CardRibbon? initialRibbon;
-  final int initialFace;
   final CardLayout initialLayout;
   final CardSignature initialSignature;
 
@@ -76,7 +74,6 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
     required int playerId,
     CardLook look = CardLook.black,
     CardRibbon? ribbon,
-    int face = 0,
     CardLayout layout = CardLayout.collector,
     CardSignature signature = CardSignature.none,
     VoidCallback? onOpenSupport,
@@ -87,7 +84,6 @@ class LegendCardEditorScreen extends ConsumerStatefulWidget {
         playerId: playerId,
         initialLook: look,
         initialRibbon: ribbon,
-        initialFace: face,
         initialLayout: layout,
         initialSignature: signature,
         onOpenSupport: onOpenSupport,
@@ -104,7 +100,6 @@ class _LegendCardEditorScreenState
     extends ConsumerState<LegendCardEditorScreen> {
   late CardLook _look = widget.initialLook;
   late CardRibbon? _ribbon = widget.initialRibbon;
-  late int _face = widget.initialFace;
   late CardLayout _layout = widget.initialLayout;
   late CardSignature _signature = widget.initialSignature;
   bool _full = false;
@@ -210,7 +205,6 @@ class _LegendCardEditorScreenState
       playerId: data.playerId,
       look: look,
       ribbon: ribbon,
-      face: _face,
       layout: _layout,
       signature: _signature,
       name: data.name,
@@ -223,7 +217,6 @@ class _LegendCardEditorScreenState
       ribbon: ribbon,
       number: number,
       kit: cardKit(data, worn),
-      face: _face,
       layout: _layout,
       signature: _signature,
     );
@@ -295,14 +288,6 @@ class _LegendCardEditorScreenState
                   CardLayoutRow(
                     selected: _layout,
                     onPick: (f) => gated(() => setState(() => _layout = f)),
-                  ),
-                  _heading(l.studioCardsFace),
-                  CardFacePicker(
-                    kit: cardKit(data, worn),
-                    selected: _face,
-                    enabled: perks.legendCards,
-                    onLocked: _openSupport,
-                    onPick: (seed) => setState(() => _face = seed),
                   ),
                   _heading(l.studioCardsSignature),
                   CardSignatureRow(
@@ -553,7 +538,6 @@ Future<void> shareSavedCard(
         look: look,
         number: number,
         kit: tournamentCardKit(t, worn),
-        face: card.face,
         signature: card.signature,
       ),
       back: TournamentCardBack(data: t, look: look, number: number),
@@ -580,7 +564,6 @@ Future<void> shareSavedCard(
       ribbon: data.ribbonFor(card.ribbon),
       number: number,
       kit: cardKit(data, worn),
-      face: card.face,
       layout: card.layout,
       signature: card.signature,
     ),
@@ -595,7 +578,7 @@ Future<void> shareSavedCard(
 }
 
 /// Shares the whole album as one image: the front of every card whose save
-/// is still there, in its look, ribbon and face, on a grid (see
+/// is still there, in its look and ribbon, on a grid (see
 /// [LegendCollectionShareCard]). A card whose save is gone is left out.
 ///
 /// [origin] is the tapped button's rect, taken before any await.
@@ -619,7 +602,6 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
           look: cardLookWorn(c.look, perks),
           number: i + 1,
           kit: tournamentCardKit(t, worn),
-          face: c.face,
           signature: c.signature,
         ),
       );
@@ -654,7 +636,6 @@ Future<void> shareLegendAlbum(BuildContext context, {Rect? origin}) async {
         ribbon: data.ribbonFor(c.ribbon),
         number: i + 1,
         kit: cardKit(data, worn),
-        face: c.face,
         layout: c.layout,
         signature: c.signature,
       ),

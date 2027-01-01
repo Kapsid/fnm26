@@ -2890,22 +2890,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get achCatMatches => 'मैच';
 
   @override
-  String get achCatQualifications => 'क्वालिफ़िकेशन';
-
-  @override
-  String get achCatTitles => 'ख़िताब';
-
-  @override
-  String get achCatMisc => 'विविध';
-
-  @override
-  String get achCatMega => 'मेगा';
-
-  @override
   String get achCatGoals => 'गोल';
-
-  @override
-  String get achCatStreaks => 'सिलसिले';
 
   @override
   String get achTierBronze => 'कांस्य';
@@ -2968,7 +2953,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get achStreakWin5Desc => 'लगातार पाँच मैच जीतें।';
 
   @override
-  String get achStreakWin10 => 'लय में';
+  String get achStreakWin10 => 'लगातार दस';
 
   @override
   String get achStreakWin10Desc => 'लगातार दस मैच जीतें।';
@@ -2986,7 +2971,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get achUnbeaten15Desc => 'पंद्रह मैच अजेय रहें।';
 
   @override
-  String get achUnbeaten30 => 'अभेद्य';
+  String get achUnbeaten30 => 'तीस मैच अजेय';
 
   @override
   String get achUnbeaten30Desc => 'तीस मैच अजेय रहें।';
@@ -3413,7 +3398,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'अपने स्क्वॉड के किसी खिलाड़ी से विश्व चैंपियनशिप फ़ाइनल्स में 6+ गोल करवाएँ।';
 
   @override
-  String get achSweep => 'क्लीन स्वीप';
+  String get achSweep => 'विश्व डबल';
 
   @override
   String get achSweepDesc =>
@@ -6793,6 +6778,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get objectiveReachSemis => 'सेमीफ़ाइनल में पहुँचें';
 
   @override
+  String get objectiveTopThree => 'टॉप 3 में रहें';
+
+  @override
+  String get objectiveTopTwo => 'टॉप 2 में रहें';
+
+  @override
   String get objectiveReachQuarters => 'क्वार्टरफ़ाइनल में पहुँचें';
 
   @override
@@ -9084,6 +9075,84 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get managerSkillNegotiationBlurb =>
       'हर पॉइंट से फ़ेडरेशन से हर चक्र 2% ज़्यादा पैसा मिलता है।';
+
+  @override
+  String get managerSkillScouting => 'स्काउटिंग';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'हर पॉइंट युवा खिलाड़ी को आंकने की ग़लती 4% घटाता है। 15 से विरोधियों की रिपोर्ट ज़्यादा बताती है।';
+
+  @override
+  String get managerSkillDiplomacy => 'कूटनीति';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'हर पॉइंट टूर्नामेंट की मेज़बानी की आपकी दावेदारी की संभावना 1% बढ़ाता है। हर 5 पॉइंट पर बोर्ड थोड़ा ज़्यादा धैर्य रखता है।';
+
+  @override
+  String get managerSkillMotivation => 'प्रेरणा';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'हर पॉइंट ख़राब दौर का मनोबल पर असर 2% घटाता है।';
+
+  @override
+  String get legacyTitle => 'कोच की विरासत';
+
+  @override
+  String legacyLevel(int level) {
+    return 'लेवल $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'बचे हुए पॉइंट किसी स्टेडियम में लगाएं। जो आप बनाते हैं वह वहां 2D मैच में दिखता है और नौकरी बदलने पर भी रहता है। नतीजों पर इसका असर नहीं होता।';
+
+  @override
+  String get legacyChange => 'बदलें';
+
+  @override
+  String get legacyAddPoint => 'पॉइंट जोड़ें';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'अगला: $step। बाकी पॉइंट: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'यहां सब कुछ बन चुका है। दूसरा स्टेडियम चुनें।';
+
+  @override
+  String get legacyPickGround => 'स्टेडियम चुनें';
+
+  @override
+  String get legacyStepBanner => 'स्टैंड में बैनर';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'मूर्ति $number';
+  }
+
+  @override
+  String get legacyStepStand => 'आपके नाम का स्टैंड';
+
+  @override
+  String get legacyStepChoreo => 'आपके सम्मान में कोरियोग्राफ़ी';
+
+  @override
+  String get legacyStepStadium => 'आपके नाम का स्टेडियम';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name स्टैंड';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name स्टेडियम';
+  }
 
   @override
   String get managerStaff => 'आपका स्टाफ़';
@@ -12685,6 +12754,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get stadiumsOtherGroundsBody =>
       'आपके डेटाबेस में जोड़े गए। ये कुछ घरेलू मैचों की मेज़बानी करते हैं; फ़ाइनल, मेज़बानी बोलियाँ और स्टेडियम आय ऊपर दिए राष्ट्रीय सेट से आती हैं।';
+
+  @override
+  String stadiumsBudgetSetAside(String amount) {
+    return 'आपके अपुष्ट बजट में $amount पहले ही लग चुके हैं। निर्माण के लिए पैसा बचाने को इसे घटाएँ।';
+  }
+
+  @override
+  String stadiumsCostRise(int step, int cap) {
+    return 'निर्माण और रखरखाव की लागत हर चक्र में $step% बढ़ती है, पहले चक्र की कीमतों से अधिकतम $cap% ऊपर तक।';
+  }
 
   @override
   String get stadiumsBuildBody =>
@@ -19918,7 +19997,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallBenefitMultiplayer =>
-      'मल्टीप्लेयर: एक कमरे में 4 तक मैनेजर, बारी-बारी से, और एक साथ 5 तक कमरे। कमरे में हर किसी को अनलिमिटेड चाहिए।';
+      'मल्टीप्लेयर: एक कमरे में 5 तक मैनेजर, बारी-बारी से, और एक साथ 5 तक कमरे। कमरे में हर किसी को अनलिमिटेड चाहिए।';
 
   @override
   String get paywallBenefitCampaigns =>
@@ -20155,7 +20234,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'चुनें कि अंडर-21 और अंडर-19 टीमें कौन चलाएगा';
+      'चुनें कि अंडर-21, अंडर-19 और अंडर-17 टीमें कौन चलाएगा';
 
   @override
   String get tourYouthBody =>
@@ -24290,15 +24369,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioCardsLookBlack => 'काला';
 
   @override
-  String get studioCardsFace => 'चेहरा';
-
-  @override
-  String get studioCardsGenerateFace => 'नया चेहरा';
-
-  @override
-  String get studioCardsResetFace => 'रीसेट';
-
-  @override
   String get studioCardsSignature => 'हस्ताक्षर';
 
   @override
@@ -24370,9 +24440,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'ग्रिड';
-
-  @override
-  String get studioCardsMoreFaces => 'और';
 
   @override
   String get studioSupportBlurb =>
@@ -24771,12 +24838,18 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'इस करियर में ग्रीष्मकालीन खेलों का फ़ुटबॉल बंद है। इसे सेटिंग्स में चालू करें: यह अगले चक्र से शुरू होगा।';
-
-  @override
   String get summerGamesNextCycleNote =>
       'ग्रीष्मकालीन खेलों का फ़ुटबॉल अगले चक्र से शुरू होगा।';
+
+  @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: हर चार साल में 16 U-23 टीमें, हर टीम में अधिकतम $max अधिक उम्र वाले खिलाड़ी। यह विश्व रैंकिंग में नहीं गिना जाता।';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: अगले चक्र से शुरू होगा।';
+  }
 
   @override
   String summerGamesQualifyingNote(String year) {
@@ -24787,14 +24860,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get summerGamesNameSquad => 'टीम चुनें';
 
   @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: टीम चुनें';
+  }
+
+  @override
   String get summerGamesNotQualified =>
       'आपकी टीम इस संस्करण के लिए क्वालिफ़ाई नहीं कर पाई।';
 
   @override
   String get summerGamesNoHistory => 'अभी तक कोई संस्करण नहीं खेला गया।';
-
-  @override
-  String get settingsCareerHeading => 'यह करियर';
 
   @override
   String get settingsGameHeading => 'गेम सेटिंग्स';
@@ -24805,13 +24880,6 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'हर नामांकित के साथ पुरस्कार वर्ष के मैच, गोल, असिस्ट और क्लीन शीट।';
-
-  @override
-  String get settingsSummerGamesTitle => 'ग्रीष्मकालीन खेलों का फ़ुटबॉल';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'हर चार साल में होने वाला U-23 टूर्नामेंट, विश्व चैंपियनशिप के दो साल बाद। बदलाव अगले चक्र से लागू होता है।';
 
   @override
   String matchAggregateShort(int home, int away) {
@@ -25031,9 +25099,48 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String monthlyHaulPoints(int points) {
-    return 'हर जीत के $points अंक हैं। चैंपियनशिप में पहुँचने और आगे बढ़ने पर और अंक मिलते हैं।';
+  String get monthlyScoring => 'अंक कैसे मिलते हैं';
+
+  @override
+  String monthlyEach(int points) {
+    return 'हर एक के $points';
   }
+
+  @override
+  String get monthlyUpsets => 'मज़बूत टीमों पर जीत';
+
+  @override
+  String monthlyUpsetsNote(int points, int places) {
+    return 'हर जीत के $points अतिरिक्त, जब विरोधी रैंकिंग में कम से कम $places स्थान ऊपर हो';
+  }
+
+  @override
+  String get monthlyGroupsWon => 'जीते गए ग्रुप';
+
+  @override
+  String get monthlyCups => 'कप';
+
+  @override
+  String monthlyCupsNote(
+    String cup,
+    int knockouts,
+    int runnerUp,
+    int title,
+    int regional,
+  ) {
+    return '$cup: नॉकआउट के $knockouts, फ़ाइनल के $runnerUp, ख़िताब के $title। क्षेत्रीय कप: ख़िताब के $regional।';
+  }
+
+  @override
+  String get monthlyPlayoff => 'प्ले-ऑफ़';
+
+  @override
+  String get monthlyBestCounts =>
+      'हर चैंपियनशिप और कप एक बार, सबसे अच्छे नतीजे से गिना जाता है। मैच और ग्रुप हमेशा जुड़ते हैं।';
+
+  @override
+  String get monthlySumCounts =>
+      'हर चक्र में आप जो भी हासिल करें, सब जुड़ता है।';
 
   @override
   String get monthlyOffline => 'ऑफ़लाइन भी खेल सकते हैं';
@@ -25071,7 +25178,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को अनलिमिटेड चाहिए।';
 
   @override
-  String get multiplayerPlayers => 'एक कमरे में 4 तक खिलाड़ी';
+  String get multiplayerPlayers => 'एक कमरे में 5 तक खिलाड़ी';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25775,6 +25882,281 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'यह कोड काम नहीं करता। इसे जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'महाद्वीपीय U-17 चैंपियनशिप';
+
+  @override
+  String get compWorldU17 => 'विश्व U-17 चैंपियनशिप';
+
+  @override
+  String get scheduleYouthCompU17 => 'महाद्वीपीय U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'विश्व U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।';
+
+  @override
+  String get matchIntroSkip => 'छोड़ने के लिए टैप करें';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'बारी $name को दें';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'कैलेंडर सबका इंतज़ार करता है';
+
+  @override
+  String get onlineMode => 'मोड';
+
+  @override
+  String get onlineCareer => 'साझा करियर';
+
+  @override
+  String get onlineCareerNote =>
+      'एक दुनिया, और हर एक की अपनी टीम। आप बारी-बारी से खेलते हैं और आपकी टीमें आपस में भिड़ती हैं।';
+
+  @override
+  String get onlineCareerStart => 'करियर शुरू करें';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'सबके तैयार होने पर करियर शुरू हो सकता है।';
+
+  @override
+  String get onlineCareerLoading => 'करियर लोड हो रहा है';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player की जगह सहायक खेल रहा है';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'इस बीच आप सब कुछ देख सकते हैं और अपनी टीम तैयार कर सकते हैं।';
+
+  @override
+  String get onlineCareerNews => 'करियर आगे बढ़ चुका है';
+
+  @override
+  String get onlineCareerLoad => 'नया लोड करें';
+
+  @override
+  String get onlineOnTurn => 'की बारी';
+
+  @override
+  String get achComebacks => 'वापसी के बादशाह';
+
+  @override
+  String get achComebacksDesc => 'पिछड़ने के बाद दस मैच जीतें।';
+
+  @override
+  String get achLateWinner => 'आख़िरी पल में';
+
+  @override
+  String get achLateWinnerDesc => '90वें मिनट या उसके बाद के गोल से जीतें।';
+
+  @override
+  String get achTenMen => 'दस खिलाड़ी';
+
+  @override
+  String get achTenMenDesc =>
+      'ऐसा मैच जीतें जिसमें आपका खिलाड़ी बाहर भेजा गया हो।';
+
+  @override
+  String get achGiant => 'दिग्गजों को हराने वाले';
+
+  @override
+  String get achGiantDesc => 'अपने से कम से कम 50 स्थान ऊपर की टीम को हराएँ।';
+
+  @override
+  String get achBeatFirst => 'गद्दी से उतारा';
+
+  @override
+  String get achBeatFirstDesc => 'दुनिया की नंबर एक टीम को हराएँ।';
+
+  @override
+  String get achWcKnockout => 'ग्रुप से आगे';
+
+  @override
+  String get achWcKnockoutDesc => 'विश्व चैंपियनशिप के नॉकआउट दौर में पहुँचें।';
+
+  @override
+  String get achWcQuarter => 'आख़िरी आठ';
+
+  @override
+  String get achWcQuarterDesc =>
+      'विश्व चैंपियनशिप के क्वार्टर फ़ाइनल में पहुँचें।';
+
+  @override
+  String get achWcMedal => 'विश्व पदक';
+
+  @override
+  String get achWcMedalDesc => 'विश्व चैंपियनशिप में शीर्ष तीन में रहें।';
+
+  @override
+  String get achContMedal => 'महाद्वीपीय पदक';
+
+  @override
+  String get achContMedalDesc => 'अपनी महाद्वीपीय चैंपियनशिप में पदक जीतें।';
+
+  @override
+  String get achHost => 'मेज़बान';
+
+  @override
+  String get achHostDesc => 'विश्व या महाद्वीपीय चैंपियनशिप की मेज़बानी करें।';
+
+  @override
+  String get achClimb25 => 'ऊपर की ओर';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'एक ही देश के साथ विश्व रैंकिंग में $count स्थान ऊपर चढ़ें।';
+  }
+
+  @override
+  String get achClimb50 => 'तूफ़ानी चढ़ाई';
+
+  @override
+  String get achRankFirst => 'दुनिया के शिखर पर';
+
+  @override
+  String get achRankFirstDesc => 'विश्व रैंकिंग में पहले स्थान पर पहुँचें।';
+
+  @override
+  String get achYouthDebut => 'अपनी पौध';
+
+  @override
+  String get achYouthDebutDesc =>
+      'अपनी युवा टीमों के खिलाड़ी को सीनियर टीम में पहला मैच दें।';
+
+  @override
+  String get achYouthEleven => 'युवा एकादश';
+
+  @override
+  String get achYouthElevenDesc =>
+      'अपनी युवा टीमों के ग्यारह खिलाड़ियों को सीनियर टीम में खिलाएँ।';
+
+  @override
+  String get achYouthPillar => 'यहीं पला-बढ़ा';
+
+  @override
+  String get achYouthPillarDesc =>
+      'आपकी युवा टीमों का कोई खिलाड़ी सीनियर टीम के लिए 50 मैच खेले।';
+
+  @override
+  String get achGoldenGeneration => 'स्वर्णिम पीढ़ी';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'U-17, U-19 और U-21 के साथ महाद्वीपीय ख़िताब जीतें।';
+
+  @override
+  String get achGoldenBallDesc =>
+      'आपका खिलाड़ी विश्व या महाद्वीपीय चैंपियनशिप का सर्वश्रेष्ठ चुना जाए।';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'आपका खिलाड़ी साल का विश्व खिलाड़ी चुना जाए।';
+
+  @override
+  String get achCaps100 => 'शतक';
+
+  @override
+  String get achCaps100Desc => 'आपका खिलाड़ी 100 अंतरराष्ट्रीय मैच खेले।';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age चैंपियनशिप में';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age महाद्वीपीय चैंपियन';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age विश्व चैंपियनशिप में';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age विश्व चैंपियन';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'क्वालिफ़ाई करें: $competition।';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'जीतें: $competition।';
+  }
+
+  @override
+  String get achCatMilestones => 'पड़ाव';
+
+  @override
+  String get achNearest => 'पहुँच के क़रीब';
+
+  @override
+  String get achLatest => 'नवीनतम';
+
+  @override
+  String get achCategories => 'श्रेणियाँ';
+
+  @override
+  String achCanWin(String nation) {
+    return 'अभी जीत सकते हैं: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'अन्य महाद्वीप';
+
+  @override
+  String get achRegionalCups => 'क्षेत्रीय कप';
+
+  @override
+  String get achOtherTeam => 'दूसरा देश';
+
+  @override
+  String get achNotYet => 'अभी नहीं';
+
+  @override
+  String achToGo(String count) {
+    return '$count बाकी';
+  }
+
+  @override
+  String get achBonusNote =>
+      'क़तार के अंत में नए चरण खुलते हैं: 5,000 जीत, 10,000 मैच और उससे आगे। ये कुल में नहीं गिने जाते।';
+
+  @override
+  String get achGraduates => 'युवा टीमों से निकले';
+
+  @override
+  String get achWholeCareer => 'पूरे करियर में';
+
+  @override
+  String get achStepChampionship => 'चैंपियनशिप';
+
+  @override
+  String get achStepTitle => 'ख़िताब';
+
+  @override
+  String get achStepWorlds => 'विश्व मंच';
+
+  @override
+  String get achStepMedal => 'पदक';
 
   @override
   String get settingsFullscreenTitle => 'फ़ुलस्क्रीन';

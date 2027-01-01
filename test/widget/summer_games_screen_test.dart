@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart' show Scrollable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/data/data_providers.dart';
+import 'package:fnm/domain/services/world_pack/active_world.dart';
+import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/domain/services/youth/summer_games.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/settings/settings_screen.dart';
@@ -18,6 +20,7 @@ import 'package:fnm/features/tournaments/tournament_history.dart';
 import 'package:fnm/features/tournaments/tournament_holders_row.dart';
 import 'package:fnm/features/tournaments/tournament_stats.dart';
 import 'package:fnm/features/tournaments/tournament_summary.dart';
+import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations_en.dart';
 
 import '../helpers/seeded_save.dart';
@@ -29,14 +32,13 @@ Future<void> _open(WidgetTester tester, SummerGamesTab t) async {
   await settle(tester);
 }
 
-/// The Summer Games' page and the career's setting (1.2.3): an older save
-/// has it on from its next cycle, never the one under way, and says so;
-/// Settings opened from the career turns it off and on again.
+/// The Summer Games' page (1.2.3): an older save plays them from its next
+/// cycle, never the one under way, and says so; no setting turns them off.
 void main() {
   final enL = AppLocalizationsEn();
 
-  testWidgets('an older save: on from the next cycle, said on the page; '
-      'turned off and on in Settings', (tester) async {
+  testWidgets('an older save: on from the next cycle, said on the page, '
+      'with no switch in Settings', (tester) async {
     final save = await seedSave(tester);
     final id = save.careerId;
     await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
@@ -47,35 +49,12 @@ void main() {
     expect(find.text('2024'), findsOneWidget);
     expect(find.byType(TournamentHoldersRow), findsOneWidget);
     await _open(tester, SummerGamesTab.summary);
-    expect(find.byKey(SummerGamesScreen.offNoteKey), findsNothing);
     expect(find.text(enL.summerGamesNextCycleNote), findsOneWidget);
 
+    // Nothing in Settings turns them off.
     await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
-    expect(find.byKey(CareerSettingsCard.summerGamesKey), findsOneWidget);
-    await tester.tap(find.byKey(CareerSettingsCard.summerGamesKey));
-    await settle(tester);
-    final comp = save.container.read(competitionRepositoryProvider);
-    await tester.runAsync(() async {
-      expect(await comp.hasWatchedDraw(id, 0, SummerGames.offKind), isTrue);
-    });
-    await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
-    await _open(tester, SummerGamesTab.summary);
-    expect(find.byKey(SummerGamesScreen.offNoteKey), findsOneWidget);
-
-    await pumpRoute(tester, save, '${Routes.settings}?careerId=$id');
-    await tester.tap(find.byKey(CareerSettingsCard.summerGamesKey));
-    await settle(tester);
-    await tester.runAsync(() async {
-      expect(await comp.hasWatchedDraw(id, 0, SummerGames.offKind), isFalse);
-      expect(await comp.hasWatchedDraw(id, 0, SummerGames.settingKind), isTrue);
-      // The cycle under way is left as it was.
-      expect(await comp.hasWatchedDraw(id, 0, SummerGames.kind), isFalse);
-    });
-
-    await pumpRoute(tester, save, '${Routes.summerGames}?careerId=$id');
-    await _open(tester, SummerGamesTab.summary);
-    expect(find.byKey(SummerGamesScreen.offNoteKey), findsNothing);
-    expect(find.text(enL.summerGamesNextCycleNote), findsOneWidget);
+    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.textContaining(enL.compSummerGames), findsNothing);
   });
 
   testWidgets('the tile opens the page before the first edition', (
@@ -97,6 +76,46 @@ void main() {
     expect(find.text(enL.tourSharedComingSoon), findsNothing);
     expect(find.byType(SummerGamesScreen), findsOneWidget);
     expect(find.byType(TournamentHistory), findsOneWidget);
+  });
+
+  testWidgets("a world that renamed them: its name on the tile and "
+      'the page', (tester) async {
+    addTearDown(() => ActiveWorld.current = ActiveWorld.none);
+    const name = 'Olympia';
+    final save = await seedSave(tester);
+    final id = save.careerId;
+    await tester.runAsync(() async {
+      final packs = save.container.read(worldPackRepositoryProvider);
+      final pack = await packs.insert(
+        const WorldPack(
+          uuid: 'games',
+          name: 'Games',
+          author: '',
+          formatVersion: kPackFormatVersion,
+          madeWithVersion: '1.3.0',
+          competitions: {SummerGames.name: name},
+        ),
+        const {},
+      );
+      await packs.copyToCareer(pack, id);
+      await save.container.read(activeWorldSyncProvider).prime();
+    });
+    await pumpRoute(tester, save, '${Routes.tournaments}?careerId=$id');
+    final tile = find.text(name);
+    await tester.scrollUntilVisible(
+      tile,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(tile);
+    await settle(tester);
+    await tester.tap(tile);
+    await settle(tester);
+    expect(find.byType(SummerGamesScreen), findsOneWidget);
+    expect(find.textContaining(name.toUpperCase()), findsWidgets);
+    await _open(tester, SummerGamesTab.summary);
+    expect(find.text(enL.summerGamesNextCycleNoteNamed(name)), findsOneWidget);
+    expect(find.textContaining(enL.compSummerGames), findsNothing);
   });
 
   testWidgets('a played edition: every tab, laid out as the other '
@@ -138,11 +157,5 @@ void main() {
       };
       expect(find.byType(type), findsWidgets, reason: t.name);
     }
-  });
-
-  testWidgets('Settings outside a career has no career card', (tester) async {
-    final save = await seedSave(tester);
-    await pumpRoute(tester, save, Routes.settings);
-    expect(find.byKey(CareerSettingsCard.summerGamesKey), findsNothing);
   });
 }

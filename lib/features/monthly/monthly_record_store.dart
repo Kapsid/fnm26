@@ -19,6 +19,7 @@ class MonthlyRecord {
     required this.played,
     required this.cycle,
     required this.finished,
+    this.parts = const {},
   });
 
   /// A run just started: nothing earned yet.
@@ -27,7 +28,8 @@ class MonthlyRecord {
       wins = 0,
       played = 0,
       cycle = 0,
-      finished = false;
+      finished = false,
+      parts = const {};
 
   final MonthlyChallenge challenge;
   final int score;
@@ -42,6 +44,9 @@ class MonthlyRecord {
   /// Whether the challenge was completed.
   final bool finished;
 
+  /// What the score is made of. Empty for a result kept before it was.
+  final Map<MonthlyPart, int> parts;
+
   /// Whether this result stands above [other]: more points, then fewer
   /// matches for a double crown (it is a race). A long haul's equal score is
   /// taken when it is newer, so its cycle and matches keep up with the run.
@@ -53,12 +58,19 @@ class MonthlyRecord {
     return played < other.played;
   }
 
-  Map<String, Object> _toJson() => {
+  /// What the leaderboard is sent.
+  Map<String, Object> _toOnline() => {
     'score': score,
     'wins': wins,
     'played': played,
     'cycle': cycle,
     'finished': finished,
+  };
+
+  Map<String, Object> _toJson() => {
+    ..._toOnline(),
+    if (parts.isNotEmpty)
+      'parts': {for (final e in parts.entries) e.key.name: e.value},
   };
 
   static MonthlyRecord? _fromJson(MonthlyChallenge challenge, String raw) {
@@ -71,6 +83,10 @@ class MonthlyRecord {
         played: j['played'] as int,
         cycle: j['cycle'] as int,
         finished: j['finished'] as bool,
+        parts: {
+          for (final e in ((j['parts'] as Map<String, dynamic>?) ?? {}).entries)
+            ?MonthlyPart.values.asNameMap()[e.key]: e.value as int,
+        },
       );
       // A broken entry is no entry, whatever broke it.
       // ignore: avoid_catches_without_on_clauses
@@ -127,7 +143,9 @@ class MonthlyRecordStore {
     final raw = prefs.getString('$_prefix${challenge.id}');
     final kept = raw == null ? null : MonthlyRecord._fromJson(challenge, raw);
     if (kept == null || kept.score == 0) return;
-    await _ref.read(monthlyUploaderProvider).send(challenge.id, kept._toJson());
+    await _ref
+        .read(monthlyUploaderProvider)
+        .send(challenge.id, kept._toOnline());
   }
 }
 
