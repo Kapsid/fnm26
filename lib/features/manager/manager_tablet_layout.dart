@@ -36,9 +36,16 @@ class _ManagerTabletLayout extends ConsumerWidget {
                   Expanded(
                     flex: 7,
                     child: SingleChildScrollView(
-                      child: KeyedSubtree(
-                        key: ManagerScreen.skillsKey,
-                        child: _SkillsCard(careerId: careerId, view: view),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          KeyedSubtree(
+                            key: ManagerScreen.skillsKey,
+                            child: _SkillsCard(careerId: careerId, view: view),
+                          ),
+                          const SizedBox(height: AppSpacing.md),
+                          _LegacyCard(careerId: careerId, view: view),
+                        ],
                       ),
                     ),
                   ),

@@ -31,6 +31,7 @@ import 'package:fnm/features/classic/scenes/classic_scene.dart';
 import 'package:fnm/features/federation/national_stadium_providers.dart'
     show groundWorksProvider;
 import 'package:fnm/features/hub/hub_providers.dart' show hubDataProvider;
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/match/broadcast_look.dart'
     show BroadcastBugStyle, RetroFilterLevel;
 import 'package:fnm/features/match/live_group_table.dart';
@@ -411,6 +412,9 @@ List<Override> classicMatchOverrides({
   // A career's own state, read or written by the screen through its id.
   hubDataProvider.overrideWith((ref, careerId) async => null),
   groundWorksProvider.overrideWith((ref, key) async => GroundWorks.none),
+  groundLegacyProvider.overrideWith(
+    (ref, key) async => (level: 0, managerName: ''),
+  ),
   matchCareerSponsorProvider.overrideWith((ref, careerId) async => null),
   firstMatchViewAskProvider.overrideWith((ref, careerId) async => false),
   achievementServiceProvider.overrideWith(_ClassicAchievements.new),

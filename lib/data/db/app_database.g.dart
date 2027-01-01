@@ -1262,6 +1262,42 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
     requiredDuringInsert: false,
     defaultValue: const Constant(ManagerSkills.starting),
   );
+  static const VerificationMeta _skillScoutingMeta = const VerificationMeta(
+    'skillScouting',
+  );
+  @override
+  late final GeneratedColumn<int> skillScouting = GeneratedColumn<int>(
+    'skill_scouting',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(ManagerSkills.starting),
+  );
+  static const VerificationMeta _skillDiplomacyMeta = const VerificationMeta(
+    'skillDiplomacy',
+  );
+  @override
+  late final GeneratedColumn<int> skillDiplomacy = GeneratedColumn<int>(
+    'skill_diplomacy',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(ManagerSkills.starting),
+  );
+  static const VerificationMeta _skillMotivationMeta = const VerificationMeta(
+    'skillMotivation',
+  );
+  @override
+  late final GeneratedColumn<int> skillMotivation = GeneratedColumn<int>(
+    'skill_motivation',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(ManagerSkills.starting),
+  );
   static const VerificationMeta _staffAssistantMeta = const VerificationMeta(
     'staffAssistant',
   );
@@ -1400,6 +1436,9 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
     skillTactical,
     skillYouthDevelopment,
     skillNegotiation,
+    skillScouting,
+    skillDiplomacy,
+    skillMotivation,
     staffAssistant,
     staffScout,
     staffFitnessCoach,
@@ -1554,6 +1593,33 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
         skillNegotiation.isAcceptableOrUnknown(
           data['skill_negotiation']!,
           _skillNegotiationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('skill_scouting')) {
+      context.handle(
+        _skillScoutingMeta,
+        skillScouting.isAcceptableOrUnknown(
+          data['skill_scouting']!,
+          _skillScoutingMeta,
+        ),
+      );
+    }
+    if (data.containsKey('skill_diplomacy')) {
+      context.handle(
+        _skillDiplomacyMeta,
+        skillDiplomacy.isAcceptableOrUnknown(
+          data['skill_diplomacy']!,
+          _skillDiplomacyMeta,
+        ),
+      );
+    }
+    if (data.containsKey('skill_motivation')) {
+      context.handle(
+        _skillMotivationMeta,
+        skillMotivation.isAcceptableOrUnknown(
+          data['skill_motivation']!,
+          _skillMotivationMeta,
         ),
       );
     }
@@ -1726,6 +1792,18 @@ class $CareersTable extends Careers with TableInfo<$CareersTable, CareerRow> {
         DriftSqlType.int,
         data['${effectivePrefix}skill_negotiation'],
       )!,
+      skillScouting: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}skill_scouting'],
+      )!,
+      skillDiplomacy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}skill_diplomacy'],
+      )!,
+      skillMotivation: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}skill_motivation'],
+      )!,
       staffAssistant: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}staff_assistant'],
@@ -1826,6 +1904,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
   final int skillTactical;
   final int skillYouthDevelopment;
   final int skillNegotiation;
+  final int skillScouting;
+  final int skillDiplomacy;
+  final int skillMotivation;
 
   /// The people he has hired, as [StaffTier] indices. Zero is nobody, which
   /// costs nothing and does nothing.
@@ -1894,6 +1975,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     required this.skillTactical,
     required this.skillYouthDevelopment,
     required this.skillNegotiation,
+    required this.skillScouting,
+    required this.skillDiplomacy,
+    required this.skillMotivation,
     required this.staffAssistant,
     required this.staffScout,
     required this.staffFitnessCoach,
@@ -1931,6 +2015,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     map['skill_tactical'] = Variable<int>(skillTactical);
     map['skill_youth_development'] = Variable<int>(skillYouthDevelopment);
     map['skill_negotiation'] = Variable<int>(skillNegotiation);
+    map['skill_scouting'] = Variable<int>(skillScouting);
+    map['skill_diplomacy'] = Variable<int>(skillDiplomacy);
+    map['skill_motivation'] = Variable<int>(skillMotivation);
     map['staff_assistant'] = Variable<int>(staffAssistant);
     map['staff_scout'] = Variable<int>(staffScout);
     map['staff_fitness_coach'] = Variable<int>(staffFitnessCoach);
@@ -1985,6 +2072,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
       skillTactical: Value(skillTactical),
       skillYouthDevelopment: Value(skillYouthDevelopment),
       skillNegotiation: Value(skillNegotiation),
+      skillScouting: Value(skillScouting),
+      skillDiplomacy: Value(skillDiplomacy),
+      skillMotivation: Value(skillMotivation),
       staffAssistant: Value(staffAssistant),
       staffScout: Value(staffScout),
       staffFitnessCoach: Value(staffFitnessCoach),
@@ -2039,6 +2129,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
         json['skillYouthDevelopment'],
       ),
       skillNegotiation: serializer.fromJson<int>(json['skillNegotiation']),
+      skillScouting: serializer.fromJson<int>(json['skillScouting']),
+      skillDiplomacy: serializer.fromJson<int>(json['skillDiplomacy']),
+      skillMotivation: serializer.fromJson<int>(json['skillMotivation']),
       staffAssistant: serializer.fromJson<int>(json['staffAssistant']),
       staffScout: serializer.fromJson<int>(json['staffScout']),
       staffFitnessCoach: serializer.fromJson<int>(json['staffFitnessCoach']),
@@ -2080,6 +2173,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
       'skillTactical': serializer.toJson<int>(skillTactical),
       'skillYouthDevelopment': serializer.toJson<int>(skillYouthDevelopment),
       'skillNegotiation': serializer.toJson<int>(skillNegotiation),
+      'skillScouting': serializer.toJson<int>(skillScouting),
+      'skillDiplomacy': serializer.toJson<int>(skillDiplomacy),
+      'skillMotivation': serializer.toJson<int>(skillMotivation),
       'staffAssistant': serializer.toJson<int>(staffAssistant),
       'staffScout': serializer.toJson<int>(staffScout),
       'staffFitnessCoach': serializer.toJson<int>(staffFitnessCoach),
@@ -2111,6 +2207,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     int? skillTactical,
     int? skillYouthDevelopment,
     int? skillNegotiation,
+    int? skillScouting,
+    int? skillDiplomacy,
+    int? skillMotivation,
     int? staffAssistant,
     int? staffScout,
     int? staffFitnessCoach,
@@ -2141,6 +2240,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     skillTactical: skillTactical ?? this.skillTactical,
     skillYouthDevelopment: skillYouthDevelopment ?? this.skillYouthDevelopment,
     skillNegotiation: skillNegotiation ?? this.skillNegotiation,
+    skillScouting: skillScouting ?? this.skillScouting,
+    skillDiplomacy: skillDiplomacy ?? this.skillDiplomacy,
+    skillMotivation: skillMotivation ?? this.skillMotivation,
     staffAssistant: staffAssistant ?? this.staffAssistant,
     staffScout: staffScout ?? this.staffScout,
     staffFitnessCoach: staffFitnessCoach ?? this.staffFitnessCoach,
@@ -2205,6 +2307,15 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
       skillNegotiation: data.skillNegotiation.present
           ? data.skillNegotiation.value
           : this.skillNegotiation,
+      skillScouting: data.skillScouting.present
+          ? data.skillScouting.value
+          : this.skillScouting,
+      skillDiplomacy: data.skillDiplomacy.present
+          ? data.skillDiplomacy.value
+          : this.skillDiplomacy,
+      skillMotivation: data.skillMotivation.present
+          ? data.skillMotivation.value
+          : this.skillMotivation,
       staffAssistant: data.staffAssistant.present
           ? data.staffAssistant.value
           : this.staffAssistant,
@@ -2260,6 +2371,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
           ..write('skillTactical: $skillTactical, ')
           ..write('skillYouthDevelopment: $skillYouthDevelopment, ')
           ..write('skillNegotiation: $skillNegotiation, ')
+          ..write('skillScouting: $skillScouting, ')
+          ..write('skillDiplomacy: $skillDiplomacy, ')
+          ..write('skillMotivation: $skillMotivation, ')
           ..write('staffAssistant: $staffAssistant, ')
           ..write('staffScout: $staffScout, ')
           ..write('staffFitnessCoach: $staffFitnessCoach, ')
@@ -2293,6 +2407,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
     skillTactical,
     skillYouthDevelopment,
     skillNegotiation,
+    skillScouting,
+    skillDiplomacy,
+    skillMotivation,
     staffAssistant,
     staffScout,
     staffFitnessCoach,
@@ -2325,6 +2442,9 @@ class CareerRow extends DataClass implements Insertable<CareerRow> {
           other.skillTactical == this.skillTactical &&
           other.skillYouthDevelopment == this.skillYouthDevelopment &&
           other.skillNegotiation == this.skillNegotiation &&
+          other.skillScouting == this.skillScouting &&
+          other.skillDiplomacy == this.skillDiplomacy &&
+          other.skillMotivation == this.skillMotivation &&
           other.staffAssistant == this.staffAssistant &&
           other.staffScout == this.staffScout &&
           other.staffFitnessCoach == this.staffFitnessCoach &&
@@ -2355,6 +2475,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
   final Value<int> skillTactical;
   final Value<int> skillYouthDevelopment;
   final Value<int> skillNegotiation;
+  final Value<int> skillScouting;
+  final Value<int> skillDiplomacy;
+  final Value<int> skillMotivation;
   final Value<int> staffAssistant;
   final Value<int> staffScout;
   final Value<int> staffFitnessCoach;
@@ -2383,6 +2506,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     this.skillTactical = const Value.absent(),
     this.skillYouthDevelopment = const Value.absent(),
     this.skillNegotiation = const Value.absent(),
+    this.skillScouting = const Value.absent(),
+    this.skillDiplomacy = const Value.absent(),
+    this.skillMotivation = const Value.absent(),
     this.staffAssistant = const Value.absent(),
     this.staffScout = const Value.absent(),
     this.staffFitnessCoach = const Value.absent(),
@@ -2412,6 +2538,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     this.skillTactical = const Value.absent(),
     this.skillYouthDevelopment = const Value.absent(),
     this.skillNegotiation = const Value.absent(),
+    this.skillScouting = const Value.absent(),
+    this.skillDiplomacy = const Value.absent(),
+    this.skillMotivation = const Value.absent(),
     this.staffAssistant = const Value.absent(),
     this.staffScout = const Value.absent(),
     this.staffFitnessCoach = const Value.absent(),
@@ -2445,6 +2574,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     Expression<int>? skillTactical,
     Expression<int>? skillYouthDevelopment,
     Expression<int>? skillNegotiation,
+    Expression<int>? skillScouting,
+    Expression<int>? skillDiplomacy,
+    Expression<int>? skillMotivation,
     Expression<int>? staffAssistant,
     Expression<int>? staffScout,
     Expression<int>? staffFitnessCoach,
@@ -2476,6 +2608,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
       if (skillYouthDevelopment != null)
         'skill_youth_development': skillYouthDevelopment,
       if (skillNegotiation != null) 'skill_negotiation': skillNegotiation,
+      if (skillScouting != null) 'skill_scouting': skillScouting,
+      if (skillDiplomacy != null) 'skill_diplomacy': skillDiplomacy,
+      if (skillMotivation != null) 'skill_motivation': skillMotivation,
       if (staffAssistant != null) 'staff_assistant': staffAssistant,
       if (staffScout != null) 'staff_scout': staffScout,
       if (staffFitnessCoach != null) 'staff_fitness_coach': staffFitnessCoach,
@@ -2511,6 +2646,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     Value<int>? skillTactical,
     Value<int>? skillYouthDevelopment,
     Value<int>? skillNegotiation,
+    Value<int>? skillScouting,
+    Value<int>? skillDiplomacy,
+    Value<int>? skillMotivation,
     Value<int>? staffAssistant,
     Value<int>? staffScout,
     Value<int>? staffFitnessCoach,
@@ -2541,6 +2679,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
       skillYouthDevelopment:
           skillYouthDevelopment ?? this.skillYouthDevelopment,
       skillNegotiation: skillNegotiation ?? this.skillNegotiation,
+      skillScouting: skillScouting ?? this.skillScouting,
+      skillDiplomacy: skillDiplomacy ?? this.skillDiplomacy,
+      skillMotivation: skillMotivation ?? this.skillMotivation,
       staffAssistant: staffAssistant ?? this.staffAssistant,
       staffScout: staffScout ?? this.staffScout,
       staffFitnessCoach: staffFitnessCoach ?? this.staffFitnessCoach,
@@ -2608,6 +2749,15 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
     if (skillNegotiation.present) {
       map['skill_negotiation'] = Variable<int>(skillNegotiation.value);
     }
+    if (skillScouting.present) {
+      map['skill_scouting'] = Variable<int>(skillScouting.value);
+    }
+    if (skillDiplomacy.present) {
+      map['skill_diplomacy'] = Variable<int>(skillDiplomacy.value);
+    }
+    if (skillMotivation.present) {
+      map['skill_motivation'] = Variable<int>(skillMotivation.value);
+    }
     if (staffAssistant.present) {
       map['staff_assistant'] = Variable<int>(staffAssistant.value);
     }
@@ -2667,6 +2817,9 @@ class CareersCompanion extends UpdateCompanion<CareerRow> {
           ..write('skillTactical: $skillTactical, ')
           ..write('skillYouthDevelopment: $skillYouthDevelopment, ')
           ..write('skillNegotiation: $skillNegotiation, ')
+          ..write('skillScouting: $skillScouting, ')
+          ..write('skillDiplomacy: $skillDiplomacy, ')
+          ..write('skillMotivation: $skillMotivation, ')
           ..write('staffAssistant: $staffAssistant, ')
           ..write('staffScout: $staffScout, ')
           ..write('staffFitnessCoach: $staffFitnessCoach, ')
@@ -29814,6 +29967,9 @@ typedef $$CareersTableCreateCompanionBuilder =
       Value<int> skillTactical,
       Value<int> skillYouthDevelopment,
       Value<int> skillNegotiation,
+      Value<int> skillScouting,
+      Value<int> skillDiplomacy,
+      Value<int> skillMotivation,
       Value<int> staffAssistant,
       Value<int> staffScout,
       Value<int> staffFitnessCoach,
@@ -29844,6 +30000,9 @@ typedef $$CareersTableUpdateCompanionBuilder =
       Value<int> skillTactical,
       Value<int> skillYouthDevelopment,
       Value<int> skillNegotiation,
+      Value<int> skillScouting,
+      Value<int> skillDiplomacy,
+      Value<int> skillMotivation,
       Value<int> staffAssistant,
       Value<int> staffScout,
       Value<int> staffFitnessCoach,
@@ -30881,6 +31040,21 @@ class $$CareersTableFilterComposer
 
   ColumnFilters<int> get skillNegotiation => $composableBuilder(
     column: $table.skillNegotiation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get skillScouting => $composableBuilder(
+    column: $table.skillScouting,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get skillDiplomacy => $composableBuilder(
+    column: $table.skillDiplomacy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get skillMotivation => $composableBuilder(
+    column: $table.skillMotivation,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -32249,6 +32423,21 @@ class $$CareersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get skillScouting => $composableBuilder(
+    column: $table.skillScouting,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get skillDiplomacy => $composableBuilder(
+    column: $table.skillDiplomacy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get skillMotivation => $composableBuilder(
+    column: $table.skillMotivation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get staffAssistant => $composableBuilder(
     column: $table.staffAssistant,
     builder: (column) => ColumnOrderings(column),
@@ -32399,6 +32588,21 @@ class $$CareersTableAnnotationComposer
 
   GeneratedColumn<int> get skillNegotiation => $composableBuilder(
     column: $table.skillNegotiation,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get skillScouting => $composableBuilder(
+    column: $table.skillScouting,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get skillDiplomacy => $composableBuilder(
+    column: $table.skillDiplomacy,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get skillMotivation => $composableBuilder(
+    column: $table.skillMotivation,
     builder: (column) => column,
   );
 
@@ -33782,6 +33986,9 @@ class $$CareersTableTableManager
                 Value<int> skillTactical = const Value.absent(),
                 Value<int> skillYouthDevelopment = const Value.absent(),
                 Value<int> skillNegotiation = const Value.absent(),
+                Value<int> skillScouting = const Value.absent(),
+                Value<int> skillDiplomacy = const Value.absent(),
+                Value<int> skillMotivation = const Value.absent(),
                 Value<int> staffAssistant = const Value.absent(),
                 Value<int> staffScout = const Value.absent(),
                 Value<int> staffFitnessCoach = const Value.absent(),
@@ -33810,6 +34017,9 @@ class $$CareersTableTableManager
                 skillTactical: skillTactical,
                 skillYouthDevelopment: skillYouthDevelopment,
                 skillNegotiation: skillNegotiation,
+                skillScouting: skillScouting,
+                skillDiplomacy: skillDiplomacy,
+                skillMotivation: skillMotivation,
                 staffAssistant: staffAssistant,
                 staffScout: staffScout,
                 staffFitnessCoach: staffFitnessCoach,
@@ -33840,6 +34050,9 @@ class $$CareersTableTableManager
                 Value<int> skillTactical = const Value.absent(),
                 Value<int> skillYouthDevelopment = const Value.absent(),
                 Value<int> skillNegotiation = const Value.absent(),
+                Value<int> skillScouting = const Value.absent(),
+                Value<int> skillDiplomacy = const Value.absent(),
+                Value<int> skillMotivation = const Value.absent(),
                 Value<int> staffAssistant = const Value.absent(),
                 Value<int> staffScout = const Value.absent(),
                 Value<int> staffFitnessCoach = const Value.absent(),
@@ -33868,6 +34081,9 @@ class $$CareersTableTableManager
                 skillTactical: skillTactical,
                 skillYouthDevelopment: skillYouthDevelopment,
                 skillNegotiation: skillNegotiation,
+                skillScouting: skillScouting,
+                skillDiplomacy: skillDiplomacy,
+                skillMotivation: skillMotivation,
                 staffAssistant: staffAssistant,
                 staffScout: staffScout,
                 staffFitnessCoach: staffFitnessCoach,

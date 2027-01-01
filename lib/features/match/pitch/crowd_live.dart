@@ -8,6 +8,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
+import 'package:fnm/features/match/pitch/board_names.dart';
 import 'package:fnm/features/match/pitch/stadium_painter.dart';
 
 /// The fans' live moments in the stands, drawn over the baked crowd on the
@@ -69,6 +70,36 @@ abstract final class CrowdMoments {
         final y = size.height * j / rows;
         canvas.drawLine(Offset(0, y), Offset(size.width, y), seam);
       }
+    });
+  }
+
+  /// The coach's [name] on a pale band across the giant flag in [q], as
+  /// long as the flag is up.
+  static void nameOnFlag(
+    Canvas canvas,
+    List<Offset> q,
+    String name,
+    double opacity,
+    BoardNames names,
+  ) {
+    if (opacity <= 0.01) return;
+    _inQuad(canvas, q, (size) {
+      final band = Rect.fromLTRB(
+        size.width * 0.12,
+        size.height * 0.24,
+        size.width * 0.88,
+        size.height * 0.76,
+      );
+      canvas.drawRect(
+        band,
+        Paint()..color = const Color(0xFFF3F1EA).withValues(alpha: opacity),
+      );
+      names.paint(
+        canvas,
+        [band.bottomLeft, band.bottomRight, band.topRight, band.topLeft],
+        name,
+        colour: const Color(0xFF14181C).withValues(alpha: opacity),
+      );
     });
   }
 

@@ -37,6 +37,7 @@ import 'package:fnm/domain/services/competition/friendly_tournaments.dart';
 import 'package:fnm/domain/services/competition/nations_cup.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart' show Sponsor;
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/match/attendance.dart';
 import 'package:fnm/domain/services/match/card_status.dart';
 import 'package:fnm/domain/services/match/golden_goal.dart';
@@ -68,6 +69,7 @@ import 'package:fnm/features/federation/national_stadium_providers.dart'
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show sponsorRoundProvider;
 import 'package:fnm/features/hub/hub_providers.dart';
+import 'package:fnm/features/manager/legacy_providers.dart';
 import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/features/match/full_time_tabs.dart';
 import 'package:fnm/features/match/ground_card.dart';
@@ -1683,6 +1685,25 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     MatchPreview preview,
   ) => groundWorksProvider((careerId: widget.careerId, ground: preview.ground));
 
+  AutoDisposeFutureProvider<({int level, String managerName})> _groundLegacyOf(
+    MatchPreview preview,
+  ) =>
+      groundLegacyProvider((careerId: widget.careerId, ground: preview.ground));
+
+  /// What the manager's legacy has put at [preview]'s ground, in the
+  /// player's language (cosmetic only).
+  GroundLegacy _legacyOf(MatchPreview preview) {
+    final had = ref.read(_groundLegacyOf(preview)).valueOrNull;
+    if (had == null || had.level == 0) return GroundLegacy.none;
+    final l = AppLocalizations.of(context);
+    return GroundLegacy.of(
+      level: had.level,
+      managerName: had.managerName,
+      standSign: l.legacyStandSign,
+      stadiumSign: l.legacyStadiumSign,
+    );
+  }
+
   /// The brands on the ground's boards, as printed: the federation's own
   /// sponsor at its own ground, then the ground's pick of the game's
   /// fictional brands, never one the world deletes (cosmetic only).
@@ -1752,6 +1773,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
       // was up (cosmetic only: a ground still loading looks as it was).
       works: ref.read(_groundWorksOf(preview)).valueOrNull ?? GroundWorks.none,
       sponsors: _boardSponsors(preview),
+      legacy: _legacyOf(preview),
       ownKit: _ownKit(preview),
     );
     if (_pc.names.isEmpty) _pc.names = pitchNamesForPreview(preview);
@@ -2878,6 +2900,7 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
               // Loaded ahead of kick-off for the Pitch view's ground.
               ref
                 ..watch(_groundWorksOf(preview))
+                ..watch(_groundLegacyOf(preview))
                 ..watch(matchCareerSponsorProvider(widget.careerId));
               _ensureLiveSetup(preview);
               final r = _result!;

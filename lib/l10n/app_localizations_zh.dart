@@ -8915,6 +8915,80 @@ class AppLocalizationsZh extends AppLocalizations {
   String get managerSkillNegotiationBlurb => '每一点让你每个周期从足协多拿2%的资金。';
 
   @override
+  String get managerSkillScouting => '球探';
+
+  @override
+  String get managerSkillScoutingBlurb => '每一点让你对年轻球员的判断误差减少4%。达到15后，对手报告会更详细。';
+
+  @override
+  String get managerSkillDiplomacy => '外交';
+
+  @override
+  String get managerSkillDiplomacyBlurb => '每一点让你申办赛事的成功率提高1%。每5点让管理层更有耐心一些。';
+
+  @override
+  String get managerSkillMotivation => '激励';
+
+  @override
+  String get managerSkillMotivationBlurb => '每一点让糟糕战绩对士气的影响减轻2%。';
+
+  @override
+  String get legacyTitle => '教练传承';
+
+  @override
+  String legacyLevel(int level) {
+    return '等级$level';
+  }
+
+  @override
+  String get legacyIntro =>
+      '把多余的点数投入一座球场。你建造的一切会出现在那里的2D比赛中，即使换了工作也会保留。不影响比赛结果。';
+
+  @override
+  String get legacyChange => '更换';
+
+  @override
+  String get legacyAddPoint => '投入一点';
+
+  @override
+  String legacyNext(String step, int count) {
+    return '下一项：$step。还需点数：$count';
+  }
+
+  @override
+  String get legacyGroundFull => '这里已全部建成。请选择另一座球场。';
+
+  @override
+  String get legacyPickGround => '选择球场';
+
+  @override
+  String get legacyStepBanner => '看台横幅';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '雕像$number';
+  }
+
+  @override
+  String get legacyStepStand => '以你命名的看台';
+
+  @override
+  String get legacyStepChoreo => '向你致敬的看台表演';
+
+  @override
+  String get legacyStepStadium => '以你命名的球场';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name看台';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name球场';
+  }
+
+  @override
   String get managerStaff => '你的教练组';
 
   @override

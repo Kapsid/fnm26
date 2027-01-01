@@ -9213,6 +9213,83 @@ class AppLocalizationsEl extends AppLocalizations {
       'Κάθε πόντος είναι 2% περισσότερα χρήματα από την ομοσπονδία, σε κάθε κύκλο.';
 
   @override
+  String get managerSkillScouting => 'Ανίχνευση ταλέντων';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Κάθε πόντος μειώνει κατά 4% το λάθος στην εκτίμηση ενός νεαρού παίκτη. Από το 15, οι αναφορές για τους αντιπάλους λένε περισσότερα.';
+
+  @override
+  String get managerSkillDiplomacy => 'Διπλωματία';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Κάθε πόντος αυξάνει κατά 1% τις πιθανότητες των υποψηφιοτήτων σου για διοργάνωση τουρνουά. Κάθε 5 πόντους η διοίκηση γίνεται λίγο πιο υπομονετική.';
+
+  @override
+  String get managerSkillMotivation => 'Παρακίνηση';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Κάθε πόντος μειώνει κατά 2% την επίδραση ενός κακού σερί στο ηθικό.';
+
+  @override
+  String get legacyTitle => 'Κληρονομιά του προπονητή';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Επίπεδο $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Βάλε τους πόντους που περισσεύουν σε ένα γήπεδο. Ό,τι χτίζεις φαίνεται εκεί στον αγώνα 2D και μένει ακόμη κι αν αλλάξεις δουλειά. Δεν επηρεάζει τα αποτελέσματα.';
+
+  @override
+  String get legacyChange => 'Αλλαγή';
+
+  @override
+  String get legacyAddPoint => 'Προσθήκη πόντου';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Επόμενο: $step. Πόντοι που λείπουν: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Εδώ έχουν χτιστεί όλα. Επίλεξε άλλο γήπεδο.';
+
+  @override
+  String get legacyPickGround => 'Επίλεξε γήπεδο';
+
+  @override
+  String get legacyStepBanner => 'Πανό στην εξέδρα';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Άγαλμα $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Εξέδρα με το όνομά σου';
+
+  @override
+  String get legacyStepChoreo => 'Κορεό προς τιμήν σου';
+
+  @override
+  String get legacyStepStadium => 'Γήπεδο με το όνομά σου';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Εξέδρα $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Στάδιο $name';
+  }
+
+  @override
   String get managerStaff => 'ΤΟ ΕΠΙΤΕΛΕΙΟ ΣΟΥ';
 
   @override

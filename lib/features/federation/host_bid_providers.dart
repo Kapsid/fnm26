@@ -96,6 +96,7 @@ class HostBidOffer {
     required this.freeFunds,
     this.partners = const [],
     this.soloAllowed = true,
+    this.persuasion = 1,
   });
 
   final int careerId;
@@ -142,17 +143,23 @@ class HostBidOffer {
   /// then a partner must be chosen.
   final bool soloAllowed;
 
+  /// What the manager's diplomacy multiplies the chance by.
+  final double persuasion;
+
   /// The quote of a bid of [levels], alone or (with [partner]) jointly.
   HostBidQuote quote(int levels, {HostBidPartnerOption? partner}) =>
-      partner == null
-      ? HostBidOdds.quote(size: size, today: today, levels: levels)
-      : HostBidOdds.jointQuote(
-          size: partner.size,
-          today: today,
-          levels: levels,
-          partnerRank: partner.nation.ranking,
-          neighbour: partner.neighbour,
-        );
+      HostBidOdds.persuaded(
+        partner == null
+            ? HostBidOdds.quote(size: size, today: today, levels: levels)
+            : HostBidOdds.jointQuote(
+                size: partner.size,
+                today: today,
+                levels: levels,
+                partnerRank: partner.nation.ranking,
+                neighbour: partner.neighbour,
+              ),
+        persuasion,
+      );
 
   /// The grant a won bid of [levels] pays, alone or jointly.
   int bonus(int levels, {HostBidPartnerOption? partner}) => partner == null
@@ -831,6 +838,9 @@ hostBidStatusProvider = FutureProvider.autoDispose
                   freeFunds: funds,
                   partners: partners,
                   soloAllowed: estateOk,
+                  persuasion: ManagerSkills.bidPersuasion(
+                    career.skillDiplomacy,
+                  ),
                 )
               : null,
         );

@@ -117,6 +117,12 @@ class Careers extends Table {
       integer().withDefault(const Constant(ManagerSkills.starting))();
   IntColumn get skillNegotiation =>
       integer().withDefault(const Constant(ManagerSkills.starting))();
+  IntColumn get skillScouting =>
+      integer().withDefault(const Constant(ManagerSkills.starting))();
+  IntColumn get skillDiplomacy =>
+      integer().withDefault(const Constant(ManagerSkills.starting))();
+  IntColumn get skillMotivation =>
+      integer().withDefault(const Constant(ManagerSkills.starting))();
 
   /// The people he has hired, as [StaffTier] indices. Zero is nobody, which
   /// costs nothing and does nothing.

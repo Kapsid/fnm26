@@ -12,6 +12,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/util/text_variety.dart';
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/match/pitch/pitch_geometry.dart';
 import 'package:fnm/domain/services/match/stadium/backdrop.dart';
 import 'package:fnm/domain/services/match/stadium/crowd_culture.dart';
@@ -33,6 +34,7 @@ import 'package:fnm/features/match/pitch/stadium_looks.dart' show TokenShadows;
 
 part 'stadium_anchors.dart';
 part 'stadium_features.dart';
+part 'stadium_legacy.dart';
 part 'stadium_settings.dart';
 
 /// The ground the Pitch view plays in, drawn once per look: the sky and the
@@ -63,6 +65,7 @@ class StadiumPainter extends CustomPainter {
     this.light = PitchLight.day,
     this.dressing = MatchDressing.none,
     this.sponsors = const [],
+    this.legacy = GroundLegacy.none,
     this.standShadow = true,
     this.goals = true,
   }) : look = SceneLook.at(light);
@@ -81,6 +84,9 @@ class StadiumPainter extends CustomPainter {
   /// boards and a few on the stands carry them. Empty leaves the boards
   /// blank.
   final List<String> sponsors;
+
+  /// What the coach's legacy has put at the ground (his statues, his name).
+  final GroundLegacy legacy;
 
   /// Whether the far stand's shadow is drawn on the grass. The Pitch view
   /// bakes its looks without it and lays it over them itself
@@ -218,11 +224,14 @@ class StadiumPainter extends CustomPainter {
     _crane(canvas);
     _towerMasts(canvas);
     ungrade();
+    _gradedStatues(canvas, size);
     grade(
       Color.lerp(const Color(0xFFFFFFFF), look.grade, 1 - 0.5 * look.flood)!,
     );
     _standTiers(canvas);
     _standBoards(canvas);
+    _legacyStandSign(canvas);
+    _legacyBanner(canvas);
     ungrade();
     grade(look.grade);
     _standRoofs(canvas);
@@ -264,6 +273,7 @@ class StadiumPainter extends CustomPainter {
     _lamps(canvas);
     _flags(canvas);
     _roofEdgeLight(canvas);
+    _legacyStadiumSign(canvas);
     _windowGlow(canvas);
     _heatHaze(canvas, size, horizon);
     _nearShade(canvas, size);
@@ -380,6 +390,7 @@ class StadiumPainter extends CustomPainter {
       old.light != light ||
       old.dressing != dressing ||
       !listEquals(old.sponsors, sponsors) ||
+      old.legacy != legacy ||
       old.projection.viewport != projection.viewport ||
       old.projection.cam != projection.cam ||
       old.projection.tilt != projection.tilt;
@@ -1226,6 +1237,8 @@ class StadiumPainter extends CustomPainter {
     var k = 0;
     for (final u in const [0.16, 0.5, 0.84]) {
       const half = 0.05;
+      // The middle one gives way to the coach's name on the stand.
+      if (u == 0.5 && legacy.has(LegacyStep.standName)) continue;
       final q = [
         _standPoint(s, u - half, o - 0.05, z0),
         _standPoint(s, u + half, o - 0.05, z0),

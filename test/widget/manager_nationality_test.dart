@@ -11,6 +11,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/career/manager_history_providers.dart';
 import 'package:fnm/features/career/new_game_screen.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/manager/manager_screen.dart';
 import 'package:fnm/features/manager/nationality_picker.dart';
 import 'package:fnm/features/share/cabinet_share_card.dart';
@@ -198,6 +199,14 @@ void main() {
         overrides: [
           // See manager_rename_phone_test: nothing on the page watches morale.
           moraleProvider(kSeededCareerId).overrideWith((ref) async => 50),
+          // Nor the youth bonuses: the staff card that reads them is scrolled out
+          // of the built part of the list.
+          youthBonusByCycleProvider(
+            kSeededCareerId,
+          ).overrideWith((ref) async => const {}),
+          intakeStandingByCycleProvider(
+            kSeededCareerId,
+          ).overrideWith((ref) async => const {}),
         ],
       );
       await pumpRoute(

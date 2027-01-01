@@ -757,6 +757,16 @@ abstract final class HostBidOdds {
     return (base: base, invest: invest, total: base + invest, cap: cap);
   }
 
+  /// [q] with a manager behind the bid whose word is worth [persuasion] (1
+  /// for none, see `ManagerSkills.bidPersuasion`): every part of the chance
+  /// by as much, never above what any bid may reach.
+  static HostBidQuote persuaded(HostBidQuote q, double persuasion) {
+    final cap = max(q.cap, min(q.cap * persuasion, _capMax));
+    final base = min(q.base * persuasion, cap);
+    final total = min(q.total * persuasion, cap);
+    return (base: base, invest: total - base, total: total, cap: cap);
+  }
+
   /// How much a joint bid's partner moves the chance, either way: a strong
   /// partner adds up to [_partnerSpan] / 2, a weak one takes as much away,
   /// and a partner from outside the lead's subregion costs

@@ -178,6 +178,7 @@ youthDevelopmentViewProvider = FutureProvider.autoDispose
         age: player.age,
         caps: caps,
         scout: scout,
+        eye: career.skillScouting,
       );
       final spread = read.certain
           ? 0

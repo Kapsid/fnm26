@@ -13,6 +13,7 @@ import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/services/manager/manager_skills.dart';
 import 'package:fnm/domain/services/manager/staff.dart';
 import 'package:fnm/domain/services/player/growth_profile.dart';
 import 'package:fnm/domain/services/player/prospects.dart';
@@ -273,14 +274,14 @@ class _ProspectRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final p = prospect.player;
+    final career = ref.watch(careerByIdProvider(careerId)).valueOrNull;
     // How he develops, as the scout reads it (player growth, 1.2.0).
     final growth = GrowthProfile.read(
       p.id,
       age: p.age,
       caps: prospect.caps,
-      scout:
-          ref.watch(careerByIdProvider(careerId)).valueOrNull?.staffScout ??
-          StaffTier.none,
+      scout: career?.staffScout ?? StaffTier.none,
+      eye: career?.skillScouting ?? ManagerSkills.starting,
     );
     return AppCard(
       onTap: () => context.push(

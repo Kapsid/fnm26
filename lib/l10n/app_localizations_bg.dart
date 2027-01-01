@@ -9249,6 +9249,83 @@ class AppLocalizationsBg extends AppLocalizations {
       'Всяка точка носи 2% повече пари от федерацията във всеки цикъл.';
 
   @override
+  String get managerSkillScouting => 'Скаутинг';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Всяка точка намалява с 4% грешката в преценката за млад играч. От 15 докладите за съперниците казват повече.';
+
+  @override
+  String get managerSkillDiplomacy => 'Дипломация';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Всяка точка увеличава с 1% шанса на кандидатурите ти за домакинство на турнир. На всеки 5 точки ръководството е малко по-търпеливо.';
+
+  @override
+  String get managerSkillMotivation => 'Мотивация';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Всяка точка смекчава с 2% ефекта на лоша серия върху морала.';
+
+  @override
+  String get legacyTitle => 'Наследството на треньора';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Ниво $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Вложи останалите точки в стадион. Построеното се вижда там в 2D мача и остава, дори да смениш работата си. Не влияе на резултатите.';
+
+  @override
+  String get legacyChange => 'Смяна';
+
+  @override
+  String get legacyAddPoint => 'Добавяне на точка';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Следва: $step. Оставащи точки: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'Тук всичко е построено. Избери друг стадион.';
+
+  @override
+  String get legacyPickGround => 'Избери стадион';
+
+  @override
+  String get legacyStepBanner => 'Транспарант на трибуните';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Статуя $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Трибуна с твоето име';
+
+  @override
+  String get legacyStepChoreo => 'Хореография в твоя чест';
+
+  @override
+  String get legacyStepStadium => 'Стадион с твоето име';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Трибуна $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Стадион $name';
+  }
+
+  @override
   String get managerStaff => 'ТВОЯТ ЩАБ';
 
   @override

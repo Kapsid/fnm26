@@ -9136,6 +9136,84 @@ class AppLocalizationsFil extends AppLocalizations {
       'Bawat puntos ay 2% na mas maraming pera mula sa pederasyon, bawat cycle.';
 
   @override
+  String get managerSkillScouting => 'Scouting';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Bawat puntos ay nagbabawas ng 4% sa mali sa pagtantiya sa batang manlalaro. Mula 15, mas maraming sinasabi ang ulat sa kalaban.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomasya';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Bawat puntos ay nagdaragdag ng 1% sa tsansa ng mga bid mong mag-host ng torneo. Bawat 5 puntos, mas mahaba nang kaunti ang pasensya ng pamunuan.';
+
+  @override
+  String get managerSkillMotivation => 'Motibasyon';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Bawat puntos ay nagbabawas ng 2% sa epekto ng sunod-sunod na pagkatalo sa morale.';
+
+  @override
+  String get legacyTitle => 'Pamana ng coach';
+
+  @override
+  String legacyLevel(int level) {
+    return 'Level $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Ilagay ang sobrang puntos sa isang istadyum. Makikita roon sa 2D na laban ang itinayo mo at mananatili ito kahit lumipat ka ng trabaho. Walang epekto sa mga resulta.';
+
+  @override
+  String get legacyChange => 'Palitan';
+
+  @override
+  String get legacyAddPoint => 'Magdagdag ng puntos';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Susunod: $step. Kulang na puntos: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Kumpleto na ang lahat dito. Pumili ng ibang istadyum.';
+
+  @override
+  String get legacyPickGround => 'Pumili ng istadyum';
+
+  @override
+  String get legacyStepBanner => 'Banner sa tribuna';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'Estatwa $number';
+  }
+
+  @override
+  String get legacyStepStand => 'Tribunang may pangalan mo';
+
+  @override
+  String get legacyStepChoreo => 'Koreograpiya bilang parangal sa iyo';
+
+  @override
+  String get legacyStepStadium => 'Istadyum na may pangalan mo';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'Tribuna $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'Istadyum $name';
+  }
+
+  @override
   String get managerStaff => 'ANG STAFF MO';
 
   @override

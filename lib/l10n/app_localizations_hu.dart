@@ -9103,6 +9103,84 @@ class AppLocalizationsHu extends AppLocalizations {
       'Minden pont 2%-kal több pénzt hoz a szövetségtől, minden ciklusban.';
 
   @override
+  String get managerSkillScouting => 'Játékosmegfigyelés';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'Minden pont 4%-kal csökkenti a fiatalok megítélésének hibáját. 15-től az ellenfelekről szóló jelentések többet mondanak.';
+
+  @override
+  String get managerSkillDiplomacy => 'Diplomácia';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'Minden pont 1%-kal növeli a tornarendezési pályázataid esélyét. 5 pontonként a vezetőség kicsit türelmesebb.';
+
+  @override
+  String get managerSkillMotivation => 'Motiváció';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'Minden pont 2%-kal enyhíti egy rossz sorozat hatását a morálra.';
+
+  @override
+  String get legacyTitle => 'Az edző öröksége';
+
+  @override
+  String legacyLevel(int level) {
+    return '$level. szint';
+  }
+
+  @override
+  String get legacyIntro =>
+      'Tedd a felesleges pontokat egy stadionba. Amit építesz, ott látszik a 2D meccsen, és akkor is marad, ha munkahelyet váltasz. Az eredményekre nincs hatása.';
+
+  @override
+  String get legacyChange => 'Csere';
+
+  @override
+  String get legacyAddPoint => 'Pont hozzáadása';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'Következő: $step. Hiányzó pontok: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'Itt már minden felépült. Válassz másik stadiont.';
+
+  @override
+  String get legacyPickGround => 'Válassz stadiont';
+
+  @override
+  String get legacyStepBanner => 'Molinó a lelátón';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '$number. szobor';
+  }
+
+  @override
+  String get legacyStepStand => 'A nevedet viselő lelátó';
+
+  @override
+  String get legacyStepChoreo => 'Koreográfia a tiszteletedre';
+
+  @override
+  String get legacyStepStadium => 'A nevedet viselő stadion';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name lelátó';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name Stadion';
+  }
+
+  @override
   String get managerStaff => 'A STÁBOD';
 
   @override

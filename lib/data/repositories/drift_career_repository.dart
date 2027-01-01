@@ -223,6 +223,9 @@ class DriftCareerRepository implements CareerRepository {
       ManagerSkill.tactical => 'skill_tactical',
       ManagerSkill.youthDevelopment => 'skill_youth_development',
       ManagerSkill.negotiation => 'skill_negotiation',
+      ManagerSkill.scouting => 'skill_scouting',
+      ManagerSkill.diplomacy => 'skill_diplomacy',
+      ManagerSkill.motivation => 'skill_motivation',
     };
     await _db.customStatement(
       'UPDATE careers SET $column = MIN($column + 1, ?) WHERE id = ?',

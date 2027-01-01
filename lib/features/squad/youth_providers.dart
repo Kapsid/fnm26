@@ -97,6 +97,7 @@ youthPyramidProvider = FutureProvider.autoDispose.family<YouthPyramid, int>((
         previousPool: before,
         capsByPlayer: caps,
         scout: career.staffScout,
+        eye: career.skillScouting,
       ),
     );
   }
@@ -245,6 +246,7 @@ youthShortlistProvider = FutureProvider.autoDispose
               age: senior.age,
               caps: caps,
               scout: career.staffScout,
+              eye: career.skillScouting,
             ),
           );
           out.add((

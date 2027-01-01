@@ -8872,6 +8872,82 @@ class AppLocalizationsKo extends AppLocalizations {
       '1점마다 대회 주기마다 협회에서 받는 자금이 2% 늘어납니다.';
 
   @override
+  String get managerSkillScouting => '스카우팅';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      '1점마다 유망주를 보는 눈의 오차가 4% 줄어듭니다. 15부터는 상대 보고서가 더 자세해집니다.';
+
+  @override
+  String get managerSkillDiplomacy => '외교';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      '1점마다 대회 개최 신청의 성공 확률이 1% 높아집니다. 5점마다 이사회가 조금 더 인내합니다.';
+
+  @override
+  String get managerSkillMotivation => '동기 부여';
+
+  @override
+  String get managerSkillMotivationBlurb => '1점마다 부진이 사기에 미치는 영향이 2% 줄어듭니다.';
+
+  @override
+  String get legacyTitle => '감독의 유산';
+
+  @override
+  String legacyLevel(int level) {
+    return '레벨 $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      '남은 포인트를 경기장에 쓰세요. 지은 것은 그곳의 2D 경기에서 보이며, 직장을 옮겨도 남습니다. 결과에는 영향이 없습니다.';
+
+  @override
+  String get legacyChange => '변경';
+
+  @override
+  String get legacyAddPoint => '포인트 넣기';
+
+  @override
+  String legacyNext(String step, int count) {
+    return '다음: $step. 필요한 포인트: $count';
+  }
+
+  @override
+  String get legacyGroundFull => '여기는 모두 완성되었습니다. 다른 경기장을 고르세요.';
+
+  @override
+  String get legacyPickGround => '경기장 선택';
+
+  @override
+  String get legacyStepBanner => '관중석 현수막';
+
+  @override
+  String legacyStepStatue(int number) {
+    return '동상 $number';
+  }
+
+  @override
+  String get legacyStepStand => '당신의 이름을 딴 스탠드';
+
+  @override
+  String get legacyStepChoreo => '당신을 기리는 카드섹션';
+
+  @override
+  String get legacyStepStadium => '당신의 이름을 딴 경기장';
+
+  @override
+  String legacyStandSign(String name) {
+    return '$name 스탠드';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return '$name 스타디움';
+  }
+
+  @override
   String get managerStaff => '나의 스태프';
 
   @override

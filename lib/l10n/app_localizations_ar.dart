@@ -9389,6 +9389,83 @@ class AppLocalizationsAr extends AppLocalizations {
       'كل نقطة تعني أموالًا أكثر بنسبة 2% من الاتحاد، في كل دورة.';
 
   @override
+  String get managerSkillScouting => 'الكشافة';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'كل نقطة تقلص بنسبة 4% الخطأ في تقييم اللاعب الشاب. ابتداءً من 15 تصبح تقارير الخصوم أكثر تفصيلًا.';
+
+  @override
+  String get managerSkillDiplomacy => 'الدبلوماسية';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'كل نقطة ترفع بنسبة 1% فرص ملفاتك لاستضافة البطولات. وكل 5 نقاط تجعل الإدارة أكثر صبرًا قليلًا.';
+
+  @override
+  String get managerSkillMotivation => 'التحفيز';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'كل نقطة تخفف بنسبة 2% أثر سلسلة النتائج السيئة على المعنويات.';
+
+  @override
+  String get legacyTitle => 'إرث المدرب';
+
+  @override
+  String legacyLevel(int level) {
+    return 'المستوى $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'ضع النقاط الفائضة في ملعب. ما تبنيه يظهر هناك في المباراة ثنائية الأبعاد ويبقى حتى لو غيرت وظيفتك. لا يؤثر في النتائج.';
+
+  @override
+  String get legacyChange => 'تغيير';
+
+  @override
+  String get legacyAddPoint => 'أضف نقطة';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'التالي: $step. النقاط المتبقية: $count';
+  }
+
+  @override
+  String get legacyGroundFull => 'اكتمل كل شيء هنا. اختر ملعبًا آخر.';
+
+  @override
+  String get legacyPickGround => 'اختر ملعبًا';
+
+  @override
+  String get legacyStepBanner => 'لافتة في المدرجات';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'التمثال $number';
+  }
+
+  @override
+  String get legacyStepStand => 'مدرج يحمل اسمك';
+
+  @override
+  String get legacyStepChoreo => 'تيفو تكريمًا لك';
+
+  @override
+  String get legacyStepStadium => 'ملعب يحمل اسمك';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'مدرج $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'ملعب $name';
+  }
+
+  @override
   String get managerStaff => 'طاقمك';
 
   @override

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:fnm/domain/services/manager/coach_legacy.dart';
 import 'package:fnm/domain/services/match/stadium/daylight.dart';
 import 'package:fnm/domain/services/match/stadium/stadium_spec.dart';
 import 'package:fnm/features/match/pitch/ground_live.dart';
@@ -48,6 +49,7 @@ Future<void> stadiumShot(
     light: light,
     dressing: stadium.dressing,
     sponsors: stadium.sponsors,
+    legacy: stadium.legacy,
   );
   live
     ..projection = projection
@@ -95,4 +97,19 @@ PitchStadium withSpec(PitchStadium s, StadiumSpec spec) => PitchStadium(
   kickOff: s.kickOff,
   dressing: s.dressing,
   sponsors: s.sponsors,
+  legacy: s.legacy,
+);
+
+/// [s] with [legacy] built at it.
+PitchStadium withLegacy(PitchStadium s, GroundLegacy legacy) => PitchStadium(
+  key: Object(),
+  spec: s.spec,
+  kits: s.kits,
+  designs: s.designs,
+  latitude: s.latitude,
+  date: s.date,
+  kickOff: s.kickOff,
+  dressing: s.dressing,
+  sponsors: s.sponsors,
+  legacy: legacy,
 );

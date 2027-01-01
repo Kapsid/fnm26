@@ -9167,6 +9167,84 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر امتیاز در هر دوره 2% پول بیشتر از فدراسیون می‌گیرد.';
 
   @override
+  String get managerSkillScouting => 'استعدادیابی';
+
+  @override
+  String get managerSkillScoutingBlurb =>
+      'هر امتیاز خطای ارزیابی بازیکن جوان را 4% کم می‌کند. از 15 به بالا، گزارش حریفان جزئیات بیشتری دارد.';
+
+  @override
+  String get managerSkillDiplomacy => 'دیپلماسی';
+
+  @override
+  String get managerSkillDiplomacyBlurb =>
+      'هر امتیاز شانس درخواست‌های میزبانی شما را 1% بیشتر می‌کند. هر 5 امتیاز هیئت‌مدیره را کمی صبورتر می‌کند.';
+
+  @override
+  String get managerSkillMotivation => 'انگیزه‌بخشی';
+
+  @override
+  String get managerSkillMotivationBlurb =>
+      'هر امتیاز اثر یک دورهٔ بد بر روحیه را 2% کم می‌کند.';
+
+  @override
+  String get legacyTitle => 'میراث مربی';
+
+  @override
+  String legacyLevel(int level) {
+    return 'سطح $level';
+  }
+
+  @override
+  String get legacyIntro =>
+      'امتیازهای اضافه را در یک ورزشگاه خرج کنید. آنچه می‌سازید در بازی دوبعدی آنجا دیده می‌شود و حتی با تغییر شغل باقی می‌ماند. روی نتایج اثری ندارد.';
+
+  @override
+  String get legacyChange => 'تغییر';
+
+  @override
+  String get legacyAddPoint => 'افزودن امتیاز';
+
+  @override
+  String legacyNext(String step, int count) {
+    return 'بعدی: $step. امتیاز لازم: $count';
+  }
+
+  @override
+  String get legacyGroundFull =>
+      'اینجا همه‌چیز ساخته شده است. ورزشگاه دیگری انتخاب کنید.';
+
+  @override
+  String get legacyPickGround => 'انتخاب ورزشگاه';
+
+  @override
+  String get legacyStepBanner => 'بنر روی سکوها';
+
+  @override
+  String legacyStepStatue(int number) {
+    return 'مجسمهٔ $number';
+  }
+
+  @override
+  String get legacyStepStand => 'جایگاهی به نام شما';
+
+  @override
+  String get legacyStepChoreo => 'طرح موزاییکی به افتخار شما';
+
+  @override
+  String get legacyStepStadium => 'ورزشگاهی به نام شما';
+
+  @override
+  String legacyStandSign(String name) {
+    return 'جایگاه $name';
+  }
+
+  @override
+  String legacyStadiumSign(String name) {
+    return 'ورزشگاه $name';
+  }
+
+  @override
   String get managerStaff => 'کادر شما';
 
   @override

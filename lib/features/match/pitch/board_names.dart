@@ -8,28 +8,34 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
 
 /// The one place the baked ground draws letters: the names of the game's
-/// own fictional brands on its boards (see `GroundSponsors`). Never a real
-/// company, a ground's or a nation's name, or any other word. A name is laid
-/// out once and kept for the bake.
+/// own fictional brands on its boards (see `GroundSponsors`), and the
+/// manager's own name where his legacy puts it (see `GroundLegacy`). Never a
+/// real company, a nation's name, or any other word. A name is laid out once
+/// and kept for the bake.
 class BoardNames {
-  final Map<String, TextPainter> _laid = {};
+  final Map<(String, Color), TextPainter> _laid = {};
 
-  /// [name] in light letters across the face [q] (bottom left, bottom
+  /// [name] in letters of [colour] across the face [q] (bottom left, bottom
   /// right, top right, top left), fitted to it.
-  void paint(Canvas canvas, List<Offset> q, String name) {
+  void paint(
+    Canvas canvas,
+    List<Offset> q,
+    String name, {
+    Color colour = const Color(0xD9E6E9EC),
+  }) {
     final tl = q[3], tr = q[2], bl = q[0];
     final ux = tr - tl, uy = bl - tl;
     final w = ux.distance, h = uy.distance;
     if (w < 3 || h < 1) return;
-    final tp = _laid[name] ??= TextPainter(
+    final tp = _laid[(name, colour)] ??= TextPainter(
       text: TextSpan(
         text: name,
-        style: const TextStyle(
+        style: TextStyle(
           fontSize: 20,
           height: 1,
           fontWeight: FontWeight.w800,
           fontFamily: 'Hanken Grotesk',
-          color: Color(0xD9E6E9EC),
+          color: colour,
         ),
       ),
       textDirection: TextDirection.ltr,
