@@ -132,6 +132,18 @@ class SharedSave {
     seatsTable,
   ];
 
+  /// The columns of [table], one of [_tables].
+  Future<Set<String>> _columns(String table) async => {
+    for (final r
+        in await db
+            .customSelect(
+              'SELECT name FROM pragma_table_info(?)',
+              variables: [Variable<String>(table)],
+            )
+            .get())
+      r.read<String>('name'),
+  };
+
   /// Makes what the save keeps beside the game's own tables.
   Future<void> prepare() async {
     await db.customStatement('''
@@ -315,11 +327,21 @@ CREATE TABLE IF NOT EXISTS $seatsTable (
 
   /// Makes the save what [target] says, from [base], which it is now. [parts]
   /// brings the pieces asked for.
+  ///
+  /// [target] and its pieces were made on another manager's phone. Names
+  /// cannot be bound to a statement as values are, so a table or a column
+  /// this game does not have is a [FormatException], and nothing is changed.
   Future<void> put(
     SaveManifest target, {
     required Future<Map<String, Uint8List>> Function(Set<String>) parts,
     SaveManifest base = SaveManifest.empty,
   }) async {
+    final tables = (await _tables()).toSet();
+    for (final c in target.chunks) {
+      if (!tables.contains(c.table)) {
+        throw const FormatException('A table no shared career has');
+      }
+    }
     final had = {for (final c in base.chunks) c.key: c};
     final changed = [
       for (final c in target.chunks)
@@ -353,7 +375,11 @@ CREATE TABLE IF NOT EXISTS $seatsTable (
           _unpackJob(_whole(c.parts, got)),
           debugName: 'shared save piece',
         );
+        final known = await _columns(c.table);
         for (final (columns, rows) in read) {
+          if (!known.containsAll(columns)) {
+            throw const FormatException('A column its table does not have');
+          }
           final sql =
               'INSERT OR REPLACE INTO ${c.table} (${columns.join(', ')}) '
               'VALUES (${List.filled(columns.length, '?').join(', ')})';
