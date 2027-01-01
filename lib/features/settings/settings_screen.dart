@@ -1207,29 +1207,34 @@ final linkLauncherProvider = Provider<Future<bool> Function(Uri url)>(
       (url) => launchUrl(url, mode: LaunchMode.externalApplication),
 );
 
-/// Where managers gather: the Discord, the Instagram and the X account. Tapping
-/// opens the link in the browser or app; if the phone cannot (or it throws),
-/// the link is copied instead, as the contact card does.
+/// Opens [url] in the browser or app; if the phone cannot (or it throws), the
+/// link is copied instead, as the contact card does.
+Future<void> openLinkOrCopy(
+  BuildContext context,
+  WidgetRef ref,
+  String url,
+) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  var opened = false;
+  try {
+    opened = await ref.read(linkLauncherProvider)(Uri.parse(url));
+  } on Object {
+    opened = false;
+  }
+  if (opened) return;
+  await Clipboard.setData(ClipboardData(text: url));
+  messenger.showSnackBar(SnackBar(content: Text(l.settingsLinkCopied)));
+}
+
+/// Where managers gather: the Discord, the Instagram and the X account, each
+/// opened with [openLinkOrCopy].
 class CommunityCard extends ConsumerWidget {
   const CommunityCard({super.key});
 
   static const Key discordKey = Key('settings.discord');
   static const Key instagramKey = Key('settings.instagram');
   static const Key xKey = Key('settings.x');
-
-  Future<void> _open(BuildContext context, WidgetRef ref, String url) async {
-    final l = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
-    var opened = false;
-    try {
-      opened = await ref.read(linkLauncherProvider)(Uri.parse(url));
-    } on Object {
-      opened = false;
-    }
-    if (opened) return;
-    await Clipboard.setData(ClipboardData(text: url));
-    messenger.showSnackBar(SnackBar(content: Text(l.settingsLinkCopied)));
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -1258,7 +1263,7 @@ class CommunityCard extends ConsumerWidget {
           ),
           ListTile(
             key: discordKey,
-            onTap: () => _open(context, ref, kDiscordUrl),
+            onTap: () => openLinkOrCopy(context, ref, kDiscordUrl),
             leading: const Icon(Icons.forum_outlined, color: AppColors.primary),
             title: const Text('Discord', style: AppTypography.bodyMedium),
             subtitle: Text(l.settingsDiscordSubtitle, style: sub),
@@ -1270,7 +1275,7 @@ class CommunityCard extends ConsumerWidget {
           ),
           ListTile(
             key: instagramKey,
-            onTap: () => _open(context, ref, kInstagramUrl),
+            onTap: () => openLinkOrCopy(context, ref, kInstagramUrl),
             leading: const Icon(
               Icons.photo_camera_outlined,
               color: AppColors.primary,
@@ -1285,7 +1290,7 @@ class CommunityCard extends ConsumerWidget {
           ),
           ListTile(
             key: xKey,
-            onTap: () => _open(context, ref, kXUrl),
+            onTap: () => openLinkOrCopy(context, ref, kXUrl),
             leading: const Icon(
               Icons.alternate_email,
               color: AppColors.primary,
