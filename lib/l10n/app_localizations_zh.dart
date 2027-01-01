@@ -2848,22 +2848,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achCatMatches => '比赛';
 
   @override
-  String get achCatQualifications => '晋级';
-
-  @override
-  String get achCatTitles => '冠军';
-
-  @override
-  String get achCatMisc => '其他';
-
-  @override
-  String get achCatMega => '超级';
-
-  @override
   String get achCatGoals => '进球';
-
-  @override
-  String get achCatStreaks => '连续纪录';
 
   @override
   String get achTierBronze => '铜';
@@ -2926,7 +2911,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achStreakWin5Desc => '连胜五场。';
 
   @override
-  String get achStreakWin10 => '势如破竹';
+  String get achStreakWin10 => '十连胜';
 
   @override
   String get achStreakWin10Desc => '连胜十场。';
@@ -2944,7 +2929,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achUnbeaten15Desc => '连续十五场不败。';
 
   @override
-  String get achUnbeaten30 => '无人能挡';
+  String get achUnbeaten30 => '三十场不败';
 
   @override
   String get achUnbeaten30Desc => '连续三十场不败。';
@@ -3363,7 +3348,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get achMarksmanDesc => '阵中球员在世界锦标赛决赛圈打进6球以上。';
 
   @override
-  String get achSweep => '大满贯';
+  String get achSweep => '世界双冠王';
 
   @override
   String get achSweepDesc => '在一段生涯中同时拿下世界锦标赛和洲际冠军。';
@@ -25069,4 +25054,202 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onlineOnTurn => '正在进行';
+
+  @override
+  String get achComebacks => '逆转之王';
+
+  @override
+  String get achComebacksDesc => '在落后的情况下赢下十场比赛。';
+
+  @override
+  String get achLateWinner => '绝杀';
+
+  @override
+  String get achLateWinnerDesc => '凭借第90分钟或之后的进球取胜。';
+
+  @override
+  String get achTenMen => '十人作战';
+
+  @override
+  String get achTenMenDesc => '在己方球员被罚下的比赛中取胜。';
+
+  @override
+  String get achGiant => '巨人杀手';
+
+  @override
+  String get achGiantDesc => '击败排名至少高你50位的球队。';
+
+  @override
+  String get achBeatFirst => '拉下王座';
+
+  @override
+  String get achBeatFirstDesc => '击败世界第一。';
+
+  @override
+  String get achWcKnockout => '小组出线';
+
+  @override
+  String get achWcKnockoutDesc => '晋级世界锦标赛淘汰赛。';
+
+  @override
+  String get achWcQuarter => '八强';
+
+  @override
+  String get achWcQuarterDesc => '晋级世界锦标赛四分之一决赛。';
+
+  @override
+  String get achWcMedal => '世界奖牌';
+
+  @override
+  String get achWcMedalDesc => '在世界锦标赛中进入前三名。';
+
+  @override
+  String get achContMedal => '洲际奖牌';
+
+  @override
+  String get achContMedalDesc => '在你所在大洲的锦标赛上赢得奖牌。';
+
+  @override
+  String get achHost => '东道主';
+
+  @override
+  String get achHostDesc => '举办世界锦标赛或洲际锦标赛。';
+
+  @override
+  String get achClimb25 => '稳步上升';
+
+  @override
+  String achClimbDesc(int count) {
+    return '带领一支国家队在世界排名上升$count位。';
+  }
+
+  @override
+  String get achClimb50 => '火速蹿升';
+
+  @override
+  String get achRankFirst => '世界之巅';
+
+  @override
+  String get achRankFirstDesc => '登顶世界排名。';
+
+  @override
+  String get achYouthDebut => '自家培养';
+
+  @override
+  String get achYouthDebutDesc => '让青年队毕业的球员在成年队首次出场。';
+
+  @override
+  String get achYouthEleven => '青训十一人';
+
+  @override
+  String get achYouthElevenDesc => '让十一名青年队毕业的球员为成年队出场。';
+
+  @override
+  String get achYouthPillar => '在此成长';
+
+  @override
+  String get achYouthPillarDesc => '让一名青年队毕业的球员为成年队出场50次。';
+
+  @override
+  String get achGoldenGeneration => '黄金一代';
+
+  @override
+  String get achGoldenGenerationDesc => '率领U17、U19和U21赢得洲际冠军。';
+
+  @override
+  String get achGoldenBallDesc => '你的球员当选世界锦标赛或洲际锦标赛最佳球员。';
+
+  @override
+  String get achPlayerOfYearDesc => '你的球员当选年度世界最佳球员。';
+
+  @override
+  String get achCaps100 => '百场先生';
+
+  @override
+  String get achCaps100Desc => '你的球员为国家队出场100次。';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age锦标赛参赛';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age洲际冠军';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age世界锦标赛参赛';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age世界冠军';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return '获得参赛资格：$competition。';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return '夺冠：$competition。';
+  }
+
+  @override
+  String get achCatMilestones => '里程碑';
+
+  @override
+  String get achNearest => '触手可及';
+
+  @override
+  String get achLatest => '最新';
+
+  @override
+  String get achCategories => '类别';
+
+  @override
+  String achCanWin(String nation) {
+    return '现在可以赢得：$nation';
+  }
+
+  @override
+  String get achOtherContinents => '其他大洲';
+
+  @override
+  String get achRegionalCups => '地区杯赛';
+
+  @override
+  String get achOtherTeam => '其他球队';
+
+  @override
+  String get achNotYet => '尚未获得';
+
+  @override
+  String achToGo(String count) {
+    return '还差$count';
+  }
+
+  @override
+  String get achBonusNote => '走到一行的尽头会开启更多级别：5,000场胜利、10,000场比赛等。它们不计入总数。';
+
+  @override
+  String get achGraduates => '青训毕业生';
+
+  @override
+  String get achWholeCareer => '整个生涯';
+
+  @override
+  String get achStepChampionship => '锦标赛';
+
+  @override
+  String get achStepTitle => '冠军';
+
+  @override
+  String get achStepWorlds => '世界赛场';
+
+  @override
+  String get achStepMedal => '奖牌';
 }

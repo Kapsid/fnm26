@@ -2890,22 +2890,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get achCatMatches => 'मैच';
 
   @override
-  String get achCatQualifications => 'क्वालिफ़िकेशन';
-
-  @override
-  String get achCatTitles => 'ख़िताब';
-
-  @override
-  String get achCatMisc => 'विविध';
-
-  @override
-  String get achCatMega => 'मेगा';
-
-  @override
   String get achCatGoals => 'गोल';
-
-  @override
-  String get achCatStreaks => 'सिलसिले';
 
   @override
   String get achTierBronze => 'कांस्य';
@@ -2968,7 +2953,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get achStreakWin5Desc => 'लगातार पाँच मैच जीतें।';
 
   @override
-  String get achStreakWin10 => 'लय में';
+  String get achStreakWin10 => 'लगातार दस';
 
   @override
   String get achStreakWin10Desc => 'लगातार दस मैच जीतें।';
@@ -2986,7 +2971,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get achUnbeaten15Desc => 'पंद्रह मैच अजेय रहें।';
 
   @override
-  String get achUnbeaten30 => 'अभेद्य';
+  String get achUnbeaten30 => 'तीस मैच अजेय';
 
   @override
   String get achUnbeaten30Desc => 'तीस मैच अजेय रहें।';
@@ -3413,7 +3398,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'अपने स्क्वॉड के किसी खिलाड़ी से विश्व चैंपियनशिप फ़ाइनल्स में 6+ गोल करवाएँ।';
 
   @override
-  String get achSweep => 'क्लीन स्वीप';
+  String get achSweep => 'विश्व डबल';
 
   @override
   String get achSweepDesc =>
@@ -25887,4 +25872,211 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'की बारी';
+
+  @override
+  String get achComebacks => 'वापसी के बादशाह';
+
+  @override
+  String get achComebacksDesc => 'पिछड़ने के बाद दस मैच जीतें।';
+
+  @override
+  String get achLateWinner => 'आख़िरी पल में';
+
+  @override
+  String get achLateWinnerDesc => '90वें मिनट या उसके बाद के गोल से जीतें।';
+
+  @override
+  String get achTenMen => 'दस खिलाड़ी';
+
+  @override
+  String get achTenMenDesc =>
+      'ऐसा मैच जीतें जिसमें आपका खिलाड़ी बाहर भेजा गया हो।';
+
+  @override
+  String get achGiant => 'दिग्गजों को हराने वाले';
+
+  @override
+  String get achGiantDesc => 'अपने से कम से कम 50 स्थान ऊपर की टीम को हराएँ।';
+
+  @override
+  String get achBeatFirst => 'गद्दी से उतारा';
+
+  @override
+  String get achBeatFirstDesc => 'दुनिया की नंबर एक टीम को हराएँ।';
+
+  @override
+  String get achWcKnockout => 'ग्रुप से आगे';
+
+  @override
+  String get achWcKnockoutDesc => 'विश्व चैंपियनशिप के नॉकआउट दौर में पहुँचें।';
+
+  @override
+  String get achWcQuarter => 'आख़िरी आठ';
+
+  @override
+  String get achWcQuarterDesc =>
+      'विश्व चैंपियनशिप के क्वार्टर फ़ाइनल में पहुँचें।';
+
+  @override
+  String get achWcMedal => 'विश्व पदक';
+
+  @override
+  String get achWcMedalDesc => 'विश्व चैंपियनशिप में शीर्ष तीन में रहें।';
+
+  @override
+  String get achContMedal => 'महाद्वीपीय पदक';
+
+  @override
+  String get achContMedalDesc => 'अपनी महाद्वीपीय चैंपियनशिप में पदक जीतें।';
+
+  @override
+  String get achHost => 'मेज़बान';
+
+  @override
+  String get achHostDesc => 'विश्व या महाद्वीपीय चैंपियनशिप की मेज़बानी करें।';
+
+  @override
+  String get achClimb25 => 'ऊपर की ओर';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'एक ही देश के साथ विश्व रैंकिंग में $count स्थान ऊपर चढ़ें।';
+  }
+
+  @override
+  String get achClimb50 => 'तूफ़ानी चढ़ाई';
+
+  @override
+  String get achRankFirst => 'दुनिया के शिखर पर';
+
+  @override
+  String get achRankFirstDesc => 'विश्व रैंकिंग में पहले स्थान पर पहुँचें।';
+
+  @override
+  String get achYouthDebut => 'अपनी पौध';
+
+  @override
+  String get achYouthDebutDesc =>
+      'अपनी युवा टीमों के खिलाड़ी को सीनियर टीम में पहला मैच दें।';
+
+  @override
+  String get achYouthEleven => 'युवा एकादश';
+
+  @override
+  String get achYouthElevenDesc =>
+      'अपनी युवा टीमों के ग्यारह खिलाड़ियों को सीनियर टीम में खिलाएँ।';
+
+  @override
+  String get achYouthPillar => 'यहीं पला-बढ़ा';
+
+  @override
+  String get achYouthPillarDesc =>
+      'आपकी युवा टीमों का कोई खिलाड़ी सीनियर टीम के लिए 50 मैच खेले।';
+
+  @override
+  String get achGoldenGeneration => 'स्वर्णिम पीढ़ी';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'U-17, U-19 और U-21 के साथ महाद्वीपीय ख़िताब जीतें।';
+
+  @override
+  String get achGoldenBallDesc =>
+      'आपका खिलाड़ी विश्व या महाद्वीपीय चैंपियनशिप का सर्वश्रेष्ठ चुना जाए।';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'आपका खिलाड़ी साल का विश्व खिलाड़ी चुना जाए।';
+
+  @override
+  String get achCaps100 => 'शतक';
+
+  @override
+  String get achCaps100Desc => 'आपका खिलाड़ी 100 अंतरराष्ट्रीय मैच खेले।';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age चैंपियनशिप में';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age महाद्वीपीय चैंपियन';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age विश्व चैंपियनशिप में';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age विश्व चैंपियन';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'क्वालिफ़ाई करें: $competition।';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'जीतें: $competition।';
+  }
+
+  @override
+  String get achCatMilestones => 'पड़ाव';
+
+  @override
+  String get achNearest => 'पहुँच के क़रीब';
+
+  @override
+  String get achLatest => 'नवीनतम';
+
+  @override
+  String get achCategories => 'श्रेणियाँ';
+
+  @override
+  String achCanWin(String nation) {
+    return 'अभी जीत सकते हैं: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'अन्य महाद्वीप';
+
+  @override
+  String get achRegionalCups => 'क्षेत्रीय कप';
+
+  @override
+  String get achOtherTeam => 'दूसरा देश';
+
+  @override
+  String get achNotYet => 'अभी नहीं';
+
+  @override
+  String achToGo(String count) {
+    return '$count बाकी';
+  }
+
+  @override
+  String get achBonusNote =>
+      'क़तार के अंत में नए चरण खुलते हैं: 5,000 जीत, 10,000 मैच और उससे आगे। ये कुल में नहीं गिने जाते।';
+
+  @override
+  String get achGraduates => 'युवा टीमों से निकले';
+
+  @override
+  String get achWholeCareer => 'पूरे करियर में';
+
+  @override
+  String get achStepChampionship => 'चैंपियनशिप';
+
+  @override
+  String get achStepTitle => 'ख़िताब';
+
+  @override
+  String get achStepWorlds => 'विश्व मंच';
+
+  @override
+  String get achStepMedal => 'पदक';
 }

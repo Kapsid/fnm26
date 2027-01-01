@@ -2998,22 +2998,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get achCatMatches => 'Zápasy';
 
   @override
-  String get achCatQualifications => 'Kvalifikácie';
-
-  @override
-  String get achCatTitles => 'Tituly';
-
-  @override
-  String get achCatMisc => 'Rôzne';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Góly';
-
-  @override
-  String get achCatStreaks => 'Série';
 
   @override
   String get achTierBronze => 'Bronz';
@@ -3080,7 +3065,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get achStreakWin5Desc => 'Vyhrajte päť zápasov za sebou.';
 
   @override
-  String get achStreakWin10 => 'Vo forme';
+  String get achStreakWin10 => 'Desať v rade';
 
   @override
   String get achStreakWin10Desc => 'Vyhrajte desať zápasov za sebou.';
@@ -3098,7 +3083,7 @@ class AppLocalizationsSk extends AppLocalizations {
   String get achUnbeaten15Desc => 'Zostaňte pätnásť zápasov bez prehry.';
 
   @override
-  String get achUnbeaten30 => 'Nedotknuteľní';
+  String get achUnbeaten30 => 'Tridsať bez prehry';
 
   @override
   String get achUnbeaten30Desc => 'Zostaňte tridsať zápasov bez prehry.';
@@ -3547,7 +3532,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Nechajte hráča základného výberu nastrieľať 6+ gólov na záverečnom turnaji MS.';
 
   @override
-  String get achSweep => 'Kompletné upratovanie';
+  String get achSweep => 'Svetový double';
 
   @override
   String get achSweepDesc =>
@@ -26463,4 +26448,216 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'na ťahu';
+
+  @override
+  String get achComebacks => 'Obrat';
+
+  @override
+  String get achComebacksDesc =>
+      'Vyhrajte desať zápasov, v ktorých ste prehrávali.';
+
+  @override
+  String get achLateWinner => 'Za päť dvanásť';
+
+  @override
+  String get achLateWinnerDesc => 'Vyhrajte gólom v 90. minúte alebo neskôr.';
+
+  @override
+  String get achTenMen => 'V desiatich';
+
+  @override
+  String get achTenMenDesc => 'Vyhrajte zápas, v ktorom bol váš hráč vylúčený.';
+
+  @override
+  String get achGiant => 'Zložiť obra';
+
+  @override
+  String get achGiantDesc =>
+      'Porazte tím, ktorý je v rebríčku aspoň o 50 miest vyššie.';
+
+  @override
+  String get achBeatFirst => 'Zosadiť kráľa';
+
+  @override
+  String get achBeatFirstDesc => 'Porazte svetovú jednotku.';
+
+  @override
+  String get achWcKnockout => 'Von zo skupiny';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Postúpte do vyraďovacej fázy majstrovstiev sveta.';
+
+  @override
+  String get achWcQuarter => 'Medzi ôsmimi najlepšími';
+
+  @override
+  String get achWcQuarterDesc => 'Postúpte do štvrťfinále majstrovstiev sveta.';
+
+  @override
+  String get achWcMedal => 'Medaila z MS';
+
+  @override
+  String get achWcMedalDesc =>
+      'Skončite na majstrovstvách sveta do tretieho miesta.';
+
+  @override
+  String get achContMedal => 'Kontinentálna medaila';
+
+  @override
+  String get achContMedalDesc =>
+      'Získajte medailu na svojom kontinentálnom šampionáte.';
+
+  @override
+  String get achHost => 'Usporiadateľ';
+
+  @override
+  String get achHostDesc =>
+      'Usporiadajte majstrovstvá sveta alebo kontinentálny šampionát.';
+
+  @override
+  String get achClimb25 => 'Na vzostupe';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Posuňte sa s jedným tímom vo svetovom rebríčku o $count miest.';
+  }
+
+  @override
+  String get achClimb50 => 'Raketový vzostup';
+
+  @override
+  String get achRankFirst => 'Svetová jednotka';
+
+  @override
+  String get achRankFirstDesc => 'Buďte na čele svetového rebríčka.';
+
+  @override
+  String get achYouthDebut => 'Z mládeže do áčka';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Dajte odchovancovi svojich mládežníckych tímov prvý zápas za áčko.';
+
+  @override
+  String get achYouthEleven => 'Jedenástka z mládeže';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Dajte zápas za áčko jedenástim odchovancom svojich mládežníckych tímov.';
+
+  @override
+  String get achYouthPillar => 'Vychovaná opora';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Nech odchovanec vašich mládežníckych tímov odohrá 50 zápasov za áčko.';
+
+  @override
+  String get achGoldenGeneration => 'Zlatá generácia';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Vyhrajte kontinentálny titul s U-17, U-19 aj U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Nech je váš hráč vyhlásený za najlepšieho na majstrovstvách sveta alebo kontinentálnom šampionáte.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Nech je váš hráč vyhlásený za najlepšieho hráča sveta za rok.';
+
+  @override
+  String get achCaps100 => 'Stovka';
+
+  @override
+  String get achCaps100Desc =>
+      'Nech váš hráč odohrá 100 zápasov za reprezentáciu.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Na šampionáte $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Majstri kontinentu $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Na MS $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Majstri sveta $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Postúpte na turnaj: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Vyhrajte turnaj: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Míľniky';
+
+  @override
+  String get achNearest => 'Na dosah';
+
+  @override
+  String get achLatest => 'Naposledy získané';
+
+  @override
+  String get achCategories => 'Kategórie';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Teraz môžete vyhrať: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Ostatné kontinenty';
+
+  @override
+  String get achRegionalCups => 'Regionálne poháre';
+
+  @override
+  String get achOtherTeam => 'Iný tím';
+
+  @override
+  String get achNotYet => 'Zatiaľ nie';
+
+  @override
+  String achToGo(String count) {
+    return 'zostáva $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Kto dôjde na koniec radu, otvorí si ďalšie stupne: 5 000 výhier, 10 000 zápasov a viac. Do celkového počtu sa nezapočítavajú.';
+
+  @override
+  String get achGraduates => 'Odchovanci';
+
+  @override
+  String get achWholeCareer => 'Za celú kariéru';
+
+  @override
+  String get achStepChampionship => 'Šampionát';
+
+  @override
+  String get achStepTitle => 'Titul';
+
+  @override
+  String get achStepWorlds => 'Postup na MS';
+
+  @override
+  String get achStepMedal => 'Medaila';
 }

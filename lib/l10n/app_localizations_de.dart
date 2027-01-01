@@ -2972,22 +2972,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get achCatMatches => 'Spiele';
 
   @override
-  String get achCatQualifications => 'Qualifikationen';
-
-  @override
-  String get achCatTitles => 'Titel';
-
-  @override
-  String get achCatMisc => 'Sonstiges';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Tore';
-
-  @override
-  String get achCatStreaks => 'Serien';
 
   @override
   String get achTierBronze => 'Bronze';
@@ -3050,7 +3035,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get achStreakWin5Desc => 'Gewinnen Sie fünf Spiele in Folge.';
 
   @override
-  String get achStreakWin10 => 'Im Lauf';
+  String get achStreakWin10 => 'Zehn am Stück';
 
   @override
   String get achStreakWin10Desc => 'Gewinnen Sie zehn Spiele in Folge.';
@@ -3068,7 +3053,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get achUnbeaten15Desc => 'Bleiben Sie fünfzehn Spiele ungeschlagen.';
 
   @override
-  String get achUnbeaten30 => 'Unantastbar';
+  String get achUnbeaten30 => 'Dreißig ungeschlagen';
 
   @override
   String get achUnbeaten30Desc => 'Bleiben Sie dreißig Spiele ungeschlagen.';
@@ -3507,7 +3492,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Spieler Ihres Kaders erzielt 6+ Tore in einer WM-Endrunde.';
 
   @override
-  String get achSweep => 'Doppelschlag';
+  String get achSweep => 'Welt-Double';
 
   @override
   String get achSweepDesc =>
@@ -26173,4 +26158,217 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'am Zug';
+
+  @override
+  String get achComebacks => 'Comeback-Könige';
+
+  @override
+  String get achComebacksDesc => 'Gewinnen Sie zehn Spiele nach Rückstand.';
+
+  @override
+  String get achLateWinner => 'In letzter Minute';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Gewinnen Sie durch ein Tor in der 90. Minute oder später.';
+
+  @override
+  String get achTenMen => 'Zu zehnt';
+
+  @override
+  String get achTenMenDesc =>
+      'Gewinnen Sie ein Spiel, in dem einer Ihrer Spieler vom Platz gestellt wurde.';
+
+  @override
+  String get achGiant => 'Favoritenschreck';
+
+  @override
+  String get achGiantDesc =>
+      'Schlagen Sie ein Team, das mindestens 50 Plätze über Ihnen steht.';
+
+  @override
+  String get achBeatFirst => 'Vom Thron gestoßen';
+
+  @override
+  String get achBeatFirstDesc => 'Schlagen Sie die Nummer eins der Welt.';
+
+  @override
+  String get achWcKnockout => 'Gruppe überstanden';
+
+  @override
+  String get achWcKnockoutDesc =>
+      'Erreichen Sie die K.-o.-Runde der Weltmeisterschaft.';
+
+  @override
+  String get achWcQuarter => 'Unter den letzten acht';
+
+  @override
+  String get achWcQuarterDesc =>
+      'Erreichen Sie das Viertelfinale der Weltmeisterschaft.';
+
+  @override
+  String get achWcMedal => 'WM-Medaille';
+
+  @override
+  String get achWcMedalDesc =>
+      'Belegen Sie bei der Weltmeisterschaft einen der ersten drei Plätze.';
+
+  @override
+  String get achContMedal => 'Kontinentale Medaille';
+
+  @override
+  String get achContMedalDesc =>
+      'Gewinnen Sie eine Medaille bei Ihrer Kontinentalmeisterschaft.';
+
+  @override
+  String get achHost => 'Gastgeber';
+
+  @override
+  String get achHostDesc =>
+      'Richten Sie eine Welt- oder Kontinentalmeisterschaft aus.';
+
+  @override
+  String get achClimb25 => 'Im Aufwind';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Klettern Sie mit einer Nation $count Plätze in der Weltrangliste.';
+  }
+
+  @override
+  String get achClimb50 => 'Kometenhafter Aufstieg';
+
+  @override
+  String get achRankFirst => 'An der Weltspitze';
+
+  @override
+  String get achRankFirstDesc => 'Führen Sie die Weltrangliste an.';
+
+  @override
+  String get achYouthDebut => 'Eigengewächs';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Lassen Sie einen Absolventen Ihrer Jugendteams in der A-Elf debütieren.';
+
+  @override
+  String get achYouthEleven => 'Elf aus der Jugend';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Setzen Sie elf Absolventen Ihrer Jugendteams in der A-Elf ein.';
+
+  @override
+  String get achYouthPillar => 'Hier groß geworden';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Ein Absolvent Ihrer Jugendteams kommt auf 50 A-Länderspiele.';
+
+  @override
+  String get achGoldenGeneration => 'Goldene Generation';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Gewinnen Sie den Kontinentaltitel mit U-17, U-19 und U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Ihr Spieler wird bester Spieler einer Welt- oder Kontinentalmeisterschaft.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Ihr Spieler wird Weltfußballer des Jahres.';
+
+  @override
+  String get achCaps100 => 'Hunderter-Klub';
+
+  @override
+  String get achCaps100Desc => 'Ihr Spieler kommt auf 100 Länderspiele.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Bei der $age-Meisterschaft';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age-Kontinentalmeister';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Bei der $age-WM';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age-Weltmeister';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Qualifizieren Sie sich: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Gewinnen Sie: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Meilensteine';
+
+  @override
+  String get achNearest => 'In Reichweite';
+
+  @override
+  String get achLatest => 'Zuletzt erreicht';
+
+  @override
+  String get achCategories => 'Kategorien';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Jetzt möglich: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Andere Kontinente';
+
+  @override
+  String get achRegionalCups => 'Regionale Pokale';
+
+  @override
+  String get achOtherTeam => 'Andere Nation';
+
+  @override
+  String get achNotYet => 'Noch nicht';
+
+  @override
+  String achToGo(String count) {
+    return 'noch $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Am Ende einer Reihe öffnen sich weitere Stufen: 5.000 Siege, 10.000 Spiele und mehr. Sie zählen nicht zur Gesamtzahl.';
+
+  @override
+  String get achGraduates => 'Absolventen';
+
+  @override
+  String get achWholeCareer => 'Ganze Karriere';
+
+  @override
+  String get achStepChampionship => 'Turnier';
+
+  @override
+  String get achStepTitle => 'Titel';
+
+  @override
+  String get achStepWorlds => 'WM-Teilnahme';
+
+  @override
+  String get achStepMedal => 'Medaille';
 }

@@ -3966,6 +3966,34 @@ class DriftCompetitionRepository implements CompetitionRepository {
   }
 
   @override
+  Future<List<PlayerAward>> playerHonoursOf(
+    int careerId,
+    Set<int> nationIds,
+    Set<AwardKind> kinds,
+  ) async {
+    final rows =
+        await (_db.select(_db.playerHonours)
+              ..where(
+                (t) =>
+                    t.careerId.equals(careerId) &
+                    t.nationId.isIn(nationIds) &
+                    t.kind.isInValues(kinds),
+              )
+              ..orderBy([(t) => OrderingTerm(expression: t.year)]))
+            .get();
+    return [
+      for (final r in rows)
+        (
+          playerId: r.playerId,
+          nationId: r.nationId,
+          kind: r.kind,
+          competition: r.competition,
+          year: r.year,
+        ),
+    ];
+  }
+
+  @override
   Future<List<AwardLine>> awardLinesForYear(int careerId, int year) async {
     // Every match played anywhere in the world is rated, so a year can be
     // judged on the whole world rather than the manager's corner of it.
@@ -4309,6 +4337,14 @@ class DriftCompetitionRepository implements CompetitionRepository {
       _db.achievements,
     )..where((t) => t.careerId.equals(careerId))).get();
     return {for (final r in rows) r.achievementId};
+  }
+
+  @override
+  Future<Map<String, int>> achievementYears(int careerId) async {
+    final rows = await (_db.select(
+      _db.achievements,
+    )..where((t) => t.careerId.equals(careerId))).get();
+    return {for (final r in rows) r.achievementId: r.earnedYear};
   }
 
   @override

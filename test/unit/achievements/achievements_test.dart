@@ -161,4 +161,40 @@ void main() {
     expect(earned, isNot(contains('mega_harmony')));
     expect(earned, isNot(contains('mega_demolition')));
   });
+
+  test('the total leaves out the steps past the end of each ladder', () {
+    expect(AchievementCatalog.all.length, 100);
+    expect(AchievementCatalog.countedTotal, 89);
+    for (final a in AchievementCatalog.all.where((a) => a.bonus)) {
+      expect(a.ladder, isNotNull, reason: a.id);
+    }
+  });
+
+  test('no achievement of an older version has lost its id', () {
+    // Stored in saves: an id gone from the catalogue is an unlock lost.
+    final ids = {for (final a in AchievementCatalog.all) a.id};
+    expect(
+      ids,
+      containsAll([
+        for (final t in [1, 10, 100, 250, 500, 1000, 5000, 10000, 100000])
+          'wins_$t',
+        for (final t in [10, 50, 100, 200, 500, 1000, 2000, 5000, 10000])
+          'matches_$t',
+        'matches_50000',
+        'matches_100000',
+        for (final t in [50, 250, 1000, 5000, 25000, 100000]) 'goals_$t',
+        for (final t in [10, 50, 200, 1000]) 'cleansheets_$t',
+        ...['streak_win_5', 'streak_win_10', 'streak_win_20'],
+        ...['streak_unbeaten_15', 'streak_unbeaten_30', 'qual_wc'],
+        ...['qual_cont', 'title_wc', 'title_euro', 'title_copa'],
+        ...['title_afcon', 'title_asia', 'title_concacaf', 'title_ofc'],
+        ...['title_nations_league', 'title_finalissima', 'title_gulf'],
+        ...['title_sea', 'title_southern', 'title_fairytale', 'wc_marksman'],
+        ...['feat_hattrick', 'feat_motm_10', 'feat_motm_50', 'feat_perfect'],
+        ...['feat_shootout', 'feat_massacre', 'feat_annihilation'],
+        ...['mega_sweep', 'mega_allstar', 'mega_goldenboot'],
+        ...['mega_manager_of_year', 'mega_demolition'],
+      ]),
+    );
+  });
 }

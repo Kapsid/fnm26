@@ -2896,22 +2896,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get achCatMatches => 'Laga';
 
   @override
-  String get achCatQualifications => 'Kualifikasi';
-
-  @override
-  String get achCatTitles => 'Gelar';
-
-  @override
-  String get achCatMisc => 'Lainnya';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Gol';
-
-  @override
-  String get achCatStreaks => 'Rentetan';
 
   @override
   String get achTierBronze => 'Perunggu';
@@ -2974,7 +2959,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get achStreakWin5Desc => 'Menangi lima laga berturut-turut.';
 
   @override
-  String get achStreakWin10 => 'Sedang Menggila';
+  String get achStreakWin10 => 'Sepuluh Beruntun';
 
   @override
   String get achStreakWin10Desc => 'Menangi sepuluh laga berturut-turut.';
@@ -2992,7 +2977,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get achUnbeaten15Desc => 'Jalani lima belas laga tanpa kalah.';
 
   @override
-  String get achUnbeaten30 => 'Tak Tersentuh';
+  String get achUnbeaten30 => 'Tiga Puluh Tanpa Kalah';
 
   @override
   String get achUnbeaten30Desc => 'Jalani tiga puluh laga tanpa kalah.';
@@ -3423,7 +3408,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Buat pemain skuad mencetak 6+ gol di putaran final Kejuaraan Dunia.';
 
   @override
-  String get achSweep => 'Sapu Bersih';
+  String get achSweep => 'Gelar Ganda Dunia';
 
   @override
   String get achSweepDesc =>
@@ -25885,4 +25870,211 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'sedang giliran';
+
+  @override
+  String get achComebacks => 'Raja Comeback';
+
+  @override
+  String get achComebacksDesc => 'Menangi sepuluh laga setelah tertinggal.';
+
+  @override
+  String get achLateWinner => 'Di Ujung Laga';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Menang lewat gol di menit ke-90 atau setelahnya.';
+
+  @override
+  String get achTenMen => 'Sepuluh Orang';
+
+  @override
+  String get achTenMenDesc => 'Menangi laga saat pemainmu dikartu merah.';
+
+  @override
+  String get achGiant => 'Pembunuh Raksasa';
+
+  @override
+  String get achGiantDesc =>
+      'Kalahkan tim yang peringkatnya minimal 50 tingkat di atasmu.';
+
+  @override
+  String get achBeatFirst => 'Turun Takhta';
+
+  @override
+  String get achBeatFirstDesc => 'Kalahkan peringkat satu dunia.';
+
+  @override
+  String get achWcKnockout => 'Lolos dari Grup';
+
+  @override
+  String get achWcKnockoutDesc => 'Capai babak gugur Kejuaraan Dunia.';
+
+  @override
+  String get achWcQuarter => 'Delapan Besar';
+
+  @override
+  String get achWcQuarterDesc => 'Capai perempat final Kejuaraan Dunia.';
+
+  @override
+  String get achWcMedal => 'Medali Dunia';
+
+  @override
+  String get achWcMedalDesc => 'Finis tiga besar di Kejuaraan Dunia.';
+
+  @override
+  String get achContMedal => 'Medali Benua';
+
+  @override
+  String get achContMedalDesc => 'Raih medali di kejuaraan benuamu.';
+
+  @override
+  String get achHost => 'Tuan Rumah';
+
+  @override
+  String get achHostDesc => 'Jadi tuan rumah kejuaraan dunia atau benua.';
+
+  @override
+  String get achClimb25 => 'Menanjak';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Naik $count peringkat dunia bersama satu negara.';
+  }
+
+  @override
+  String get achClimb50 => 'Melesat';
+
+  @override
+  String get achRankFirst => 'Puncak Dunia';
+
+  @override
+  String get achRankFirstDesc => 'Pimpin peringkat dunia.';
+
+  @override
+  String get achYouthDebut => 'Binaan Sendiri';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Beri debut tim senior kepada lulusan tim mudamu.';
+
+  @override
+  String get achYouthEleven => 'Sebelas Binaan';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Mainkan sebelas lulusan tim mudamu di tim senior.';
+
+  @override
+  String get achYouthPillar => 'Dibesarkan di Sini';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Lulusan tim mudamu mencapai 50 laga tim senior.';
+
+  @override
+  String get achGoldenGeneration => 'Generasi Emas';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Menangi gelar benua bersama U-17, U-19, dan U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Pemainmu terpilih sebagai yang terbaik di kejuaraan dunia atau benua.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Pemainmu terpilih sebagai pemain terbaik dunia tahun ini.';
+
+  @override
+  String get achCaps100 => 'Seratus Laga';
+
+  @override
+  String get achCaps100Desc => 'Pemainmu mencapai 100 laga timnas.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Di Kejuaraan $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Juara Benua $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Di Kejuaraan Dunia $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Juara Dunia $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Lolos: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Menangi: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Tonggak';
+
+  @override
+  String get achNearest => 'Hampir tercapai';
+
+  @override
+  String get achLatest => 'Terbaru';
+
+  @override
+  String get achCategories => 'Kategori';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Bisa dimenangi sekarang: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Benua lain';
+
+  @override
+  String get achRegionalCups => 'Piala regional';
+
+  @override
+  String get achOtherTeam => 'Negara lain';
+
+  @override
+  String get achNotYet => 'Belum';
+
+  @override
+  String achToGo(String count) {
+    return '$count lagi';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Di ujung baris terbuka tingkat baru: 5.000 kemenangan, 10.000 laga, dan seterusnya. Tidak dihitung dalam total.';
+
+  @override
+  String get achGraduates => 'Lulusan tim muda';
+
+  @override
+  String get achWholeCareer => 'Sepanjang karier';
+
+  @override
+  String get achStepChampionship => 'Kejuaraan';
+
+  @override
+  String get achStepTitle => 'Gelar';
+
+  @override
+  String get achStepWorlds => 'Tampil di dunia';
+
+  @override
+  String get achStepMedal => 'Medali';
 }

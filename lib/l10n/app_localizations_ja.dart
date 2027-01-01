@@ -2809,22 +2809,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achCatMatches => '試合';
 
   @override
-  String get achCatQualifications => '予選突破';
-
-  @override
-  String get achCatTitles => 'タイトル';
-
-  @override
-  String get achCatMisc => 'その他';
-
-  @override
-  String get achCatMega => 'メガ';
-
-  @override
   String get achCatGoals => 'ゴール';
-
-  @override
-  String get achCatStreaks => '連続記録';
 
   @override
   String get achTierBronze => 'ブロンズ';
@@ -2887,7 +2872,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achStreakWin5Desc => '5連勝する。';
 
   @override
-  String get achStreakWin10 => '破竹の勢い';
+  String get achStreakWin10 => '10連勝';
 
   @override
   String get achStreakWin10Desc => '10連勝する。';
@@ -2905,7 +2890,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achUnbeaten15Desc => '15試合無敗を達成する。';
 
   @override
-  String get achUnbeaten30 => 'アンタッチャブル';
+  String get achUnbeaten30 => '30試合無敗';
 
   @override
   String get achUnbeaten30Desc => '30試合無敗を達成する。';
@@ -3324,7 +3309,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get achMarksmanDesc => 'メンバーの選手が世界選手権本大会で6ゴール以上を決める。';
 
   @override
-  String get achSweep => '完全制覇';
+  String get achSweep => '世界ダブル';
 
   @override
   String get achSweepDesc => '1つのキャリアで世界選手権と大陸選手権の両タイトルを手にする。';
@@ -25099,4 +25084,202 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'プレイ中';
+
+  @override
+  String get achComebacks => '逆転王';
+
+  @override
+  String get achComebacksDesc => '先行された試合で10勝する。';
+
+  @override
+  String get achLateWinner => '土壇場';
+
+  @override
+  String get achLateWinnerDesc => '90分以降のゴールで勝つ。';
+
+  @override
+  String get achTenMen => '10人で';
+
+  @override
+  String get achTenMenDesc => '自チームに退場者が出た試合に勝つ。';
+
+  @override
+  String get achGiant => 'ジャイアントキリング';
+
+  @override
+  String get achGiantDesc => 'ランキングが50以上上のチームに勝つ。';
+
+  @override
+  String get achBeatFirst => '王座陥落';
+
+  @override
+  String get achBeatFirstDesc => '世界ランキング1位に勝つ。';
+
+  @override
+  String get achWcKnockout => 'グループ突破';
+
+  @override
+  String get achWcKnockoutDesc => '世界選手権の決勝トーナメントに進む。';
+
+  @override
+  String get achWcQuarter => 'ベスト8';
+
+  @override
+  String get achWcQuarterDesc => '世界選手権の準々決勝に進む。';
+
+  @override
+  String get achWcMedal => '世界のメダリスト';
+
+  @override
+  String get achWcMedalDesc => '世界選手権で3位以内に入る。';
+
+  @override
+  String get achContMedal => '大陸のメダリスト';
+
+  @override
+  String get achContMedalDesc => '大陸選手権でメダルを獲得する。';
+
+  @override
+  String get achHost => '開催国';
+
+  @override
+  String get achHostDesc => '世界選手権か大陸選手権を開催する。';
+
+  @override
+  String get achClimb25 => '上昇中';
+
+  @override
+  String achClimbDesc(int count) {
+    return '一つの代表で世界ランキングを$count位上げる。';
+  }
+
+  @override
+  String get achClimb50 => '急上昇';
+
+  @override
+  String get achRankFirst => '世界の頂点';
+
+  @override
+  String get achRankFirstDesc => '世界ランキング1位になる。';
+
+  @override
+  String get achYouthDebut => '生え抜き';
+
+  @override
+  String get achYouthDebutDesc => 'ユース代表の出身者をA代表でデビューさせる。';
+
+  @override
+  String get achYouthEleven => 'ユース育ちの11人';
+
+  @override
+  String get achYouthElevenDesc => 'ユース代表の出身者11人をA代表で起用する。';
+
+  @override
+  String get achYouthPillar => 'ここで育った';
+
+  @override
+  String get achYouthPillarDesc => 'ユース代表の出身者がA代表で50試合に出場する。';
+
+  @override
+  String get achGoldenGeneration => '黄金世代';
+
+  @override
+  String get achGoldenGenerationDesc => 'U-17、U-19、U-21で大陸タイトルを獲得する。';
+
+  @override
+  String get achGoldenBallDesc => '自チームの選手が世界選手権か大陸選手権の最優秀選手に選ばれる。';
+
+  @override
+  String get achPlayerOfYearDesc => '自チームの選手が世界年間最優秀選手に選ばれる。';
+
+  @override
+  String get achCaps100 => '100試合';
+
+  @override
+  String get achCaps100Desc => '自チームの選手が代表100試合に出場する。';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return '$age選手権出場';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return '$age大陸王者';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return '$age世界選手権出場';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return '$age世界王者';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return '出場権を獲得：$competition。';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return '優勝：$competition。';
+  }
+
+  @override
+  String get achCatMilestones => '節目';
+
+  @override
+  String get achNearest => 'あと少し';
+
+  @override
+  String get achLatest => '最新';
+
+  @override
+  String get achCategories => 'カテゴリー';
+
+  @override
+  String achCanWin(String nation) {
+    return '今獲得できる：$nation';
+  }
+
+  @override
+  String get achOtherContinents => '他の大陸';
+
+  @override
+  String get achRegionalCups => '地域カップ';
+
+  @override
+  String get achOtherTeam => '他の代表';
+
+  @override
+  String get achNotYet => '未獲得';
+
+  @override
+  String achToGo(String count) {
+    return 'あと$count';
+  }
+
+  @override
+  String get achBonusNote => '列の最後まで進むと、5,000勝や10,000試合などの次の段階が開く。合計には含まれない。';
+
+  @override
+  String get achGraduates => 'ユース出身者';
+
+  @override
+  String get achWholeCareer => 'キャリア通算';
+
+  @override
+  String get achStepChampionship => '選手権';
+
+  @override
+  String get achStepTitle => 'タイトル';
+
+  @override
+  String get achStepWorlds => '世界選手権';
+
+  @override
+  String get achStepMedal => 'メダル';
 }

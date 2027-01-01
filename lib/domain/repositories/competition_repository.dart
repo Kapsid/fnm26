@@ -1215,6 +1215,14 @@ abstract interface class CompetitionRepository {
   /// A player's trophy cabinet, newest first.
   Future<List<PlayerAward>> playerHonours(int careerId, int playerId);
 
+  /// Every individual trophy of [kinds] won by a player of one of
+  /// [nationIds], whole save.
+  Future<List<PlayerAward>> playerHonoursOf(
+    int careerId,
+    Set<int> nationIds,
+    Set<AwardKind> kinds,
+  );
+
   /// Every individual trophy handed out for [year], all players.
   Future<List<PlayerAward>> playerHonoursForYear(int careerId, int year);
 
@@ -1282,6 +1290,9 @@ abstract interface class CompetitionRepository {
 
   /// The ids of every achievement unlocked in this save.
   Future<Set<String>> earnedAchievements(int careerId);
+
+  /// The achievements unlocked in this save, each with the year it was.
+  Future<Map<String, int>> achievementYears(int careerId);
 
   /// Marks [achievementId] earned in [year] (no-op if already recorded).
   Future<void> recordAchievement(int careerId, String achievementId, int year);

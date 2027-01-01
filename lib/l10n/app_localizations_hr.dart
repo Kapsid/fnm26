@@ -2978,22 +2978,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get achCatMatches => 'Utakmice';
 
   @override
-  String get achCatQualifications => 'Kvalifikacije';
-
-  @override
-  String get achCatTitles => 'Naslovi';
-
-  @override
-  String get achCatMisc => 'Razno';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Golovi';
-
-  @override
-  String get achCatStreaks => 'Nizovi';
 
   @override
   String get achTierBronze => 'Bronca';
@@ -3062,7 +3047,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get achStreakWin5Desc => 'Pobijedi u pet utakmica zaredom.';
 
   @override
-  String get achStreakWin10 => 'U naletu';
+  String get achStreakWin10 => 'Deset zaredom';
 
   @override
   String get achStreakWin10Desc => 'Pobijedi u deset utakmica zaredom.';
@@ -3080,7 +3065,7 @@ class AppLocalizationsHr extends AppLocalizations {
   String get achUnbeaten15Desc => 'Odigraj petnaest utakmica bez poraza.';
 
   @override
-  String get achUnbeaten30 => 'Nedodirljivi';
+  String get achUnbeaten30 => 'Trideset bez poraza';
 
   @override
   String get achUnbeaten30Desc => 'Odigraj trideset utakmica bez poraza.';
@@ -3517,7 +3502,7 @@ class AppLocalizationsHr extends AppLocalizations {
       'Neka igrač iz tvog sastava postigne 6 ili više golova u završnici Svjetskog prvenstva.';
 
   @override
-  String get achSweep => 'Čisto pometanje';
+  String get achSweep => 'Svjetska dvostruka kruna';
 
   @override
   String get achSweepDesc =>
@@ -26338,4 +26323,211 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'na potezu';
+
+  @override
+  String get achComebacks => 'Kraljevi preokreta';
+
+  @override
+  String get achComebacksDesc => 'Pobijedi u deset utakmica nakon zaostatka.';
+
+  @override
+  String get achLateWinner => 'U zadnji čas';
+
+  @override
+  String get achLateWinnerDesc => 'Pobijedi golom u 90. minuti ili kasnije.';
+
+  @override
+  String get achTenMen => 'S desetoricom';
+
+  @override
+  String get achTenMenDesc =>
+      'Pobijedi u utakmici u kojoj je tvoj igrač isključen.';
+
+  @override
+  String get achGiant => 'Rušitelj divova';
+
+  @override
+  String get achGiantDesc => 'Pobijedi momčad barem 50 mjesta iznad tvoje.';
+
+  @override
+  String get achBeatFirst => 'Svrgnuti';
+
+  @override
+  String get achBeatFirstDesc => 'Pobijedi prvu momčad svijeta.';
+
+  @override
+  String get achWcKnockout => 'Iz skupine';
+
+  @override
+  String get achWcKnockoutDesc => 'Dođi do nokaut faze Svjetskog prvenstva.';
+
+  @override
+  String get achWcQuarter => 'Među osam najboljih';
+
+  @override
+  String get achWcQuarterDesc => 'Dođi do četvrtfinala Svjetskog prvenstva.';
+
+  @override
+  String get achWcMedal => 'Svjetska medalja';
+
+  @override
+  String get achWcMedalDesc => 'Završi među prva tri na Svjetskom prvenstvu.';
+
+  @override
+  String get achContMedal => 'Kontinentalna medalja';
+
+  @override
+  String get achContMedalDesc =>
+      'Osvoji medalju na svom kontinentalnom prvenstvu.';
+
+  @override
+  String get achHost => 'Domaćin';
+
+  @override
+  String get achHostDesc => 'Ugosti svjetsko ili kontinentalno prvenstvo.';
+
+  @override
+  String get achClimb25 => 'U usponu';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Popni se za $count mjesta na svjetskoj ljestvici s jednom reprezentacijom.';
+  }
+
+  @override
+  String get achClimb50 => 'Munjevit uspon';
+
+  @override
+  String get achRankFirst => 'Na vrhu svijeta';
+
+  @override
+  String get achRankFirstDesc => 'Budi prvi na svjetskoj ljestvici.';
+
+  @override
+  String get achYouthDebut => 'Domaći uzgoj';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Daj debi u A momčadi igraču iz svojih mlađih selekcija.';
+
+  @override
+  String get achYouthEleven => 'Jedanaest iz mladih';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Daj nastup u A momčadi jedanaestorici igrača iz svojih mlađih selekcija.';
+
+  @override
+  String get achYouthPillar => 'Odrastao ovdje';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Igrač iz tvojih mlađih selekcija skupi 50 nastupa za A momčad.';
+
+  @override
+  String get achGoldenGeneration => 'Zlatna generacija';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Osvoji kontinentalni naslov s U-17, U-19 i U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Tvoj igrač bude najbolji na svjetskom ili kontinentalnom prvenstvu.';
+
+  @override
+  String get achPlayerOfYearDesc => 'Tvoj igrač bude svjetski igrač godine.';
+
+  @override
+  String get achCaps100 => 'Stotka';
+
+  @override
+  String get achCaps100Desc =>
+      'Tvoj igrač skupi 100 nastupa za reprezentaciju.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Na prvenstvu $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Kontinentalni prvaci $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Na Svjetskom prvenstvu $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Svjetski prvaci $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Kvalificiraj se: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Osvoji: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Prekretnice';
+
+  @override
+  String get achNearest => 'Na dohvat ruke';
+
+  @override
+  String get achLatest => 'Posljednja';
+
+  @override
+  String get achCategories => 'Kategorije';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Sada možeš osvojiti: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Drugi kontinenti';
+
+  @override
+  String get achRegionalCups => 'Regionalni kupovi';
+
+  @override
+  String get achOtherTeam => 'Druga momčad';
+
+  @override
+  String get achNotYet => 'Još ne';
+
+  @override
+  String achToGo(String count) {
+    return 'još $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Na kraju niza otvaraju se nove stepenice: 5000 pobjeda, 10 000 utakmica i više. Ne ulaze u ukupan zbroj.';
+
+  @override
+  String get achGraduates => 'Igrači iz mladih';
+
+  @override
+  String get achWholeCareer => 'Cijela karijera';
+
+  @override
+  String get achStepChampionship => 'Prvenstvo';
+
+  @override
+  String get achStepTitle => 'Naslov';
+
+  @override
+  String get achStepWorlds => 'Odlazak na SP';
+
+  @override
+  String get achStepMedal => 'Medalja';
 }

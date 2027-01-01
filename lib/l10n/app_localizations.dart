@@ -4998,38 +4998,8 @@ abstract class AppLocalizations {
   /// Achievement category heading.
   ///
   /// In en, this message translates to:
-  /// **'Qualifications'**
-  String get achCatQualifications;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Titles'**
-  String get achCatTitles;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Misc'**
-  String get achCatMisc;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Mega'**
-  String get achCatMega;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
   /// **'Goals'**
   String get achCatGoals;
-
-  /// Achievement category heading.
-  ///
-  /// In en, this message translates to:
-  /// **'Streaks'**
-  String get achCatStreaks;
 
   /// Achievement rarity tier.
   ///
@@ -5094,7 +5064,7 @@ abstract class AppLocalizations {
   /// Achievement title.
   ///
   /// In en, this message translates to:
-  /// **'On a Roll'**
+  /// **'Ten Straight'**
   String get achStreakWin10;
 
   /// Achievement description.
@@ -5130,7 +5100,7 @@ abstract class AppLocalizations {
   /// Achievement title.
   ///
   /// In en, this message translates to:
-  /// **'Untouchable'**
+  /// **'Thirty Unbeaten'**
   String get achUnbeaten30;
 
   /// Achievement description.
@@ -5886,7 +5856,7 @@ abstract class AppLocalizations {
   /// Achievement title.
   ///
   /// In en, this message translates to:
-  /// **'Clean Sweep'**
+  /// **'World Double'**
   String get achSweep;
 
   /// Achievement description.
@@ -39896,6 +39866,366 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'on turn'**
   String get onlineOnTurn;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Comeback Kings'**
+  String get achComebacks;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win ten matches after being behind.'**
+  String get achComebacksDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At the Death'**
+  String get achLateWinner;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win with a goal in the 90th minute or later.'**
+  String get achLateWinnerDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ten Men'**
+  String get achTenMen;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a match with a player of yours sent off.'**
+  String get achTenMenDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Giant Killers'**
+  String get achGiant;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat a side ranked at least 50 places above yours.'**
+  String get achGiantDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Dethroned'**
+  String get achBeatFirst;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Beat the world number one.'**
+  String get achBeatFirstDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of the Group'**
+  String get achWcKnockout;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the knockout rounds of the World Championship.'**
+  String get achWcKnockoutDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Eight'**
+  String get achWcQuarter;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the quarter-finals of the World Championship.'**
+  String get achWcQuarterDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'World Medallists'**
+  String get achWcMedal;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish in the top three of the World Championship.'**
+  String get achWcMedalDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental Medallists'**
+  String get achContMedal;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win a medal at your continental championship.'**
+  String get achContMedalDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts'**
+  String get achHost;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Host a World or continental championship.'**
+  String get achHostDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Rise'**
+  String get achClimb25;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Climb {count} places in the world ranking with one nation.'**
+  String achClimbDesc(int count);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Meteoric Rise'**
+  String get achClimb50;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Top of the World'**
+  String get achRankFirst;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead the world ranking.'**
+  String get achRankFirstDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Home Grown'**
+  String get achYouthDebut;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Give a graduate of your youth teams a senior debut.'**
+  String get achYouthDebutDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Academy Eleven'**
+  String get achYouthEleven;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Give eleven graduates of your youth teams a senior cap.'**
+  String get achYouthElevenDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Raised Here'**
+  String get achYouthPillar;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a graduate of your youth teams reach 50 senior caps.'**
+  String get achYouthPillarDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Generation'**
+  String get achGoldenGeneration;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win the continental title with the U-17, the U-19 and the U-21.'**
+  String get achGoldenGenerationDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a player named best of a World or continental championship.'**
+  String get achGoldenBallDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a player named World Player of the Year.'**
+  String get achPlayerOfYearDesc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Centurion'**
+  String get achCaps100;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a player reach 100 caps.'**
+  String get achCaps100Desc;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At the {age} Championship'**
+  String achYouthAtContinental(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} Continental Champions'**
+  String achYouthContinentalChampions(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At the {age} World Championship'**
+  String achYouthAtWorlds(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} World Champions'**
+  String achYouthWorldChampions(String age);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Qualify: {competition}.'**
+  String achReachCompetition(String competition);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Win: {competition}.'**
+  String achWinCompetition(String competition);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestones'**
+  String get achCatMilestones;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Within reach'**
+  String get achNearest;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest'**
+  String get achLatest;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get achCategories;
+
+  /// Heading over the trophies the present nation can win; {nation} is its name.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours to win now: {nation}'**
+  String achCanWin(String nation);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Other continents'**
+  String get achOtherContinents;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Regional cups'**
+  String get achRegionalCups;
+
+  /// Under a trophy the present nation cannot win.
+  ///
+  /// In en, this message translates to:
+  /// **'Other nations'**
+  String get achOtherTeam;
+
+  /// Under a trophy the present nation can win but has not.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get achNotYet;
+
+  /// How much a counter lacks to its next milestone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go'**
+  String achToGo(String count);
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach the end of a row and further steps open up: 5,000 wins, 10,000 matches and beyond. They do not count toward the total.'**
+  String get achBonusNote;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduates'**
+  String get achGraduates;
+
+  /// Achievements screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Across the career'**
+  String get achWholeCareer;
+
+  /// Short label of a step: the youth side qualified for its continental championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Championship'**
+  String get achStepChampionship;
+
+  /// Short label of a step: the youth side won its continental championship.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get achStepTitle;
+
+  /// Short label of a step: the youth side qualified for the world championship.
+  ///
+  /// In en, this message translates to:
+  /// **'World finals'**
+  String get achStepWorlds;
+
+  /// Short label of a step: a medal at the Summer Games.
+  ///
+  /// In en, this message translates to:
+  /// **'Medal'**
+  String get achStepMedal;
 }
 
 class _AppLocalizationsDelegate

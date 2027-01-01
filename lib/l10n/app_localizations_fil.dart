@@ -2911,22 +2911,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get achCatMatches => 'Mga Laro';
 
   @override
-  String get achCatQualifications => 'Mga Kwalipikasyon';
-
-  @override
-  String get achCatTitles => 'Mga Titulo';
-
-  @override
-  String get achCatMisc => 'Iba pa';
-
-  @override
-  String get achCatMega => 'Mega';
-
-  @override
   String get achCatGoals => 'Mga Goal';
-
-  @override
-  String get achCatStreaks => 'Mga Sunod-sunod';
 
   @override
   String get achTierBronze => 'Tanso';
@@ -2989,7 +2974,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get achStreakWin5Desc => 'Manalo ng limang sunod na laro.';
 
   @override
-  String get achStreakWin10 => 'Sunod-sunod ang Swerte';
+  String get achStreakWin10 => 'Sampung Sunod';
 
   @override
   String get achStreakWin10Desc => 'Manalo ng sampung sunod na laro.';
@@ -3008,7 +2993,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Umabot ng labinlimang laro nang walang talo.';
 
   @override
-  String get achUnbeaten30 => 'Hindi Magalaw';
+  String get achUnbeaten30 => 'Tatlumpung Walang Talo';
 
   @override
   String get achUnbeaten30Desc => 'Umabot ng tatlumpung laro nang walang talo.';
@@ -3444,7 +3429,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Magkaroon ng manlalaro ng squad na makaiskor ng 6+ goal sa finals ng Kampeonato ng Mundo.';
 
   @override
-  String get achSweep => 'Walis-Tiyak';
+  String get achSweep => 'Dobleng Korona';
 
   @override
   String get achSweepDesc =>
@@ -26043,4 +26028,215 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'siya na';
+
+  @override
+  String get achComebacks => 'Hari ng Pagbangon';
+
+  @override
+  String get achComebacksDesc => 'Manalo ng sampung laro matapos maiwan.';
+
+  @override
+  String get achLateWinner => 'Sa Huling Sandali';
+
+  @override
+  String get achLateWinnerDesc =>
+      'Manalo sa gol sa ika-90 minuto o mas huli pa.';
+
+  @override
+  String get achTenMen => 'Sampu na Lang';
+
+  @override
+  String get achTenMenDesc => 'Manalo sa larong may pinalabas kang manlalaro.';
+
+  @override
+  String get achGiant => 'Pamatay-Higante';
+
+  @override
+  String get achGiantDesc =>
+      'Talunin ang koponang 50 puwesto o higit pa ang taas sa iyo.';
+
+  @override
+  String get achBeatFirst => 'Inalis sa Trono';
+
+  @override
+  String get achBeatFirstDesc => 'Talunin ang numero uno sa mundo.';
+
+  @override
+  String get achWcKnockout => 'Labas sa Grupo';
+
+  @override
+  String get achWcKnockoutDesc => 'Umabot sa knockout ng Kampeonato ng Mundo.';
+
+  @override
+  String get achWcQuarter => 'Huling Walo';
+
+  @override
+  String get achWcQuarterDesc =>
+      'Umabot sa quarter-final ng Kampeonato ng Mundo.';
+
+  @override
+  String get achWcMedal => 'Medalya ng Mundo';
+
+  @override
+  String get achWcMedalDesc =>
+      'Magtapos sa unang tatlo sa Kampeonato ng Mundo.';
+
+  @override
+  String get achContMedal => 'Medalya ng Kontinente';
+
+  @override
+  String get achContMedalDesc =>
+      'Manalo ng medalya sa kampeonato ng kontinente mo.';
+
+  @override
+  String get achHost => 'Punong-abala';
+
+  @override
+  String get achHostDesc => 'Mag-host ng kampeonato ng mundo o kontinente.';
+
+  @override
+  String get achClimb25 => 'Paakyat';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'Umakyat ng $count puwesto sa ranking ng mundo gamit ang isang bansa.';
+  }
+
+  @override
+  String get achClimb50 => 'Mabilis na Pag-akyat';
+
+  @override
+  String get achRankFirst => 'Tuktok ng Mundo';
+
+  @override
+  String get achRankFirstDesc => 'Manguna sa ranking ng mundo.';
+
+  @override
+  String get achYouthDebut => 'Sariling Hubog';
+
+  @override
+  String get achYouthDebutDesc =>
+      'Bigyan ng unang laro sa senior ang galing sa youth teams mo.';
+
+  @override
+  String get achYouthEleven => 'Labing-isang Hubog';
+
+  @override
+  String get achYouthElevenDesc =>
+      'Paglaruin sa senior ang labing-isang galing sa youth teams mo.';
+
+  @override
+  String get achYouthPillar => 'Dito Lumaki';
+
+  @override
+  String get achYouthPillarDesc =>
+      'Umabot sa 50 laro sa senior ang isang galing sa youth teams mo.';
+
+  @override
+  String get achGoldenGeneration => 'Ginintuang Henerasyon';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'Manalo ng titulo ng kontinente kasama ang U-17, U-19 at U-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'Mapiling pinakamahusay ang manlalaro mo sa kampeonato ng mundo o kontinente.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'Mapiling manlalaro ng taon sa mundo ang manlalaro mo.';
+
+  @override
+  String get achCaps100 => 'Sandaang Laro';
+
+  @override
+  String get achCaps100Desc =>
+      'Umabot sa 100 laro sa pambansang koponan ang manlalaro mo.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'Sa Kampeonato ng $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'Kampeon ng Kontinente $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'Sa Kampeonato ng Mundo $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'Kampeon ng Mundo $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'Makapasok: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'Manalo: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'Mga Yugto';
+
+  @override
+  String get achNearest => 'Abot-kamay';
+
+  @override
+  String get achLatest => 'Pinakabago';
+
+  @override
+  String get achCategories => 'Mga kategorya';
+
+  @override
+  String achCanWin(String nation) {
+    return 'Puwedeng mapanalunan ngayon: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'Ibang kontinente';
+
+  @override
+  String get achRegionalCups => 'Mga rehiyonal na kopa';
+
+  @override
+  String get achOtherTeam => 'Ibang bansa';
+
+  @override
+  String get achNotYet => 'Hindi pa';
+
+  @override
+  String achToGo(String count) {
+    return '$count na lang';
+  }
+
+  @override
+  String get achBonusNote =>
+      'Sa dulo ng hanay, may bubukas pang hakbang: 5,000 panalo, 10,000 laro at higit pa. Hindi kasama sa kabuuan.';
+
+  @override
+  String get achGraduates => 'Mga galing sa youth';
+
+  @override
+  String get achWholeCareer => 'Buong karera';
+
+  @override
+  String get achStepChampionship => 'Torneo';
+
+  @override
+  String get achStepTitle => 'Titulo';
+
+  @override
+  String get achStepWorlds => 'Torneo ng mundo';
+
+  @override
+  String get achStepMedal => 'Medalya';
 }

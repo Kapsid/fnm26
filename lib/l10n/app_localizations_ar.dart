@@ -3000,22 +3000,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achCatMatches => 'المباريات';
 
   @override
-  String get achCatQualifications => 'التأهلات';
-
-  @override
-  String get achCatTitles => 'الألقاب';
-
-  @override
-  String get achCatMisc => 'متنوعة';
-
-  @override
-  String get achCatMega => 'الكبرى';
-
-  @override
   String get achCatGoals => 'الأهداف';
-
-  @override
-  String get achCatStreaks => 'السلاسل';
 
   @override
   String get achTierBronze => 'برونزي';
@@ -3096,7 +3081,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achStreakWin5Desc => 'افز بخمس مباريات متتالية.';
 
   @override
-  String get achStreakWin10 => 'في أوج العطاء';
+  String get achStreakWin10 => 'عشرة متتالية';
 
   @override
   String get achStreakWin10Desc => 'افز بعشر مباريات متتالية.';
@@ -3114,7 +3099,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get achUnbeaten15Desc => 'العب خمس عشرة مباراة دون هزيمة.';
 
   @override
-  String get achUnbeaten30 => 'لا يُمس';
+  String get achUnbeaten30 => 'ثلاثون بلا هزيمة';
 
   @override
   String get achUnbeaten30Desc => 'العب ثلاثين مباراة دون هزيمة.';
@@ -3556,7 +3541,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'اجعل لاعبًا من قائمتك يسجل 6 أهداف أو أكثر في نهائيات بطولة العالم.';
 
   @override
-  String get achSweep => 'اكتساح شامل';
+  String get achSweep => 'الثنائية العالمية';
 
   @override
   String get achSweepDesc =>
@@ -26325,4 +26310,209 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'عليه الدور';
+
+  @override
+  String get achComebacks => 'ملوك العودة';
+
+  @override
+  String get achComebacksDesc => 'افز بعشر مباريات بعد أن كنت متأخرًا.';
+
+  @override
+  String get achLateWinner => 'في اللحظة الأخيرة';
+
+  @override
+  String get achLateWinnerDesc => 'افز بهدف في الدقيقة 90 أو بعدها.';
+
+  @override
+  String get achTenMen => 'بعشرة لاعبين';
+
+  @override
+  String get achTenMenDesc => 'افز بمباراة طُرد فيها أحد لاعبيك.';
+
+  @override
+  String get achGiant => 'قاهر العمالقة';
+
+  @override
+  String get achGiantDesc => 'اهزم منتخبًا يتقدم عليك بخمسين مركزًا على الأقل.';
+
+  @override
+  String get achBeatFirst => 'إسقاط الملك';
+
+  @override
+  String get achBeatFirstDesc => 'اهزم المصنف الأول عالميًا.';
+
+  @override
+  String get achWcKnockout => 'تجاوز المجموعة';
+
+  @override
+  String get achWcKnockoutDesc => 'ابلغ الأدوار الإقصائية لبطولة العالم.';
+
+  @override
+  String get achWcQuarter => 'بين الثمانية';
+
+  @override
+  String get achWcQuarterDesc => 'ابلغ ربع نهائي بطولة العالم.';
+
+  @override
+  String get achWcMedal => 'ميدالية عالمية';
+
+  @override
+  String get achWcMedalDesc => 'أنهِ بطولة العالم ضمن الثلاثة الأوائل.';
+
+  @override
+  String get achContMedal => 'ميدالية قارية';
+
+  @override
+  String get achContMedalDesc => 'أحرز ميدالية في بطولتك القارية.';
+
+  @override
+  String get achHost => 'البلد المضيف';
+
+  @override
+  String get achHostDesc => 'استضف بطولة عالم أو بطولة قارية.';
+
+  @override
+  String get achClimb25 => 'في صعود';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'اصعد $count مركزًا في التصنيف العالمي مع منتخب واحد.';
+  }
+
+  @override
+  String get achClimb50 => 'صعود صاروخي';
+
+  @override
+  String get achRankFirst => 'قمة العالم';
+
+  @override
+  String get achRankFirstDesc => 'تصدّر التصنيف العالمي.';
+
+  @override
+  String get achYouthDebut => 'ابن الدار';
+
+  @override
+  String get achYouthDebutDesc =>
+      'امنح خريجًا من منتخباتك للشباب أول مباراة مع المنتخب الأول.';
+
+  @override
+  String get achYouthEleven => 'أحد عشر خريجًا';
+
+  @override
+  String get achYouthElevenDesc =>
+      'أشرك أحد عشر خريجًا من منتخباتك للشباب مع المنتخب الأول.';
+
+  @override
+  String get achYouthPillar => 'نشأ هنا';
+
+  @override
+  String get achYouthPillarDesc =>
+      'أن يبلغ خريج من منتخباتك للشباب 50 مباراة مع المنتخب الأول.';
+
+  @override
+  String get achGoldenGeneration => 'الجيل الذهبي';
+
+  @override
+  String get achGoldenGenerationDesc =>
+      'أحرز اللقب القاري مع U-17 وU-19 وU-21.';
+
+  @override
+  String get achGoldenBallDesc =>
+      'أن يُختار لاعبك الأفضل في بطولة عالم أو بطولة قارية.';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'أن يُختار لاعبك أفضل لاعب في العالم لهذا العام.';
+
+  @override
+  String get achCaps100 => 'نادي المئة';
+
+  @override
+  String get achCaps100Desc => 'أن يبلغ لاعبك 100 مباراة دولية.';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'في بطولة $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'أبطال القارة $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'في بطولة العالم $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'أبطال العالم $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'تأهّل: $competition.';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'افز: $competition.';
+  }
+
+  @override
+  String get achCatMilestones => 'محطات';
+
+  @override
+  String get achNearest => 'في المتناول';
+
+  @override
+  String get achLatest => 'الأحدث';
+
+  @override
+  String get achCategories => 'الفئات';
+
+  @override
+  String achCanWin(String nation) {
+    return 'يمكنك الفوز بها الآن: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'قارات أخرى';
+
+  @override
+  String get achRegionalCups => 'كؤوس إقليمية';
+
+  @override
+  String get achOtherTeam => 'منتخب آخر';
+
+  @override
+  String get achNotYet => 'ليس بعد';
+
+  @override
+  String achToGo(String count) {
+    return 'متبقٍ $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'عند نهاية الصف تُفتح درجات أخرى: 5,000 فوز و10,000 مباراة وأكثر. لا تدخل في المجموع.';
+
+  @override
+  String get achGraduates => 'خريجو الشباب';
+
+  @override
+  String get achWholeCareer => 'طوال المسيرة';
+
+  @override
+  String get achStepChampionship => 'البطولة';
+
+  @override
+  String get achStepTitle => 'اللقب';
+
+  @override
+  String get achStepWorlds => 'بطولة العالم';
+
+  @override
+  String get achStepMedal => 'ميدالية';
 }

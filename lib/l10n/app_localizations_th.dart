@@ -2861,22 +2861,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get achCatMatches => 'จำนวนนัด';
 
   @override
-  String get achCatQualifications => 'การผ่านเข้ารอบ';
-
-  @override
-  String get achCatTitles => 'แชมป์';
-
-  @override
-  String get achCatMisc => 'อื่นๆ';
-
-  @override
-  String get achCatMega => 'สุดยอด';
-
-  @override
   String get achCatGoals => 'ประตู';
-
-  @override
-  String get achCatStreaks => 'สถิติต่อเนื่อง';
 
   @override
   String get achTierBronze => 'ทองแดง';
@@ -2939,7 +2924,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get achStreakWin5Desc => 'ชนะติดต่อกัน 5 นัด';
 
   @override
-  String get achStreakWin10 => 'ฟอร์มร้อนแรง';
+  String get achStreakWin10 => 'สิบนัดติด';
 
   @override
   String get achStreakWin10Desc => 'ชนะติดต่อกัน 10 นัด';
@@ -2957,7 +2942,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get achUnbeaten15Desc => 'ไม่แพ้ติดต่อกัน 15 นัด';
 
   @override
-  String get achUnbeaten30 => 'ไร้เทียมทาน';
+  String get achUnbeaten30 => 'สามสิบนัดไร้พ่าย';
 
   @override
   String get achUnbeaten30Desc => 'ไม่แพ้ติดต่อกัน 30 นัด';
@@ -3381,7 +3366,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'มีผู้เล่นในทีมยิง 6 ประตูขึ้นไปในรอบสุดท้ายชิงแชมป์โลก';
 
   @override
-  String get achSweep => 'กวาดเรียบ';
+  String get achSweep => 'ดับเบิลแชมป์โลก';
 
   @override
   String get achSweepDesc => 'ครองแชมป์โลกและแชมป์ทวีปในอาชีพเดียว';
@@ -25585,4 +25570,208 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onlineOnTurn => 'ถึงตาแล้ว';
+
+  @override
+  String get achComebacks => 'ราชาพลิกเกม';
+
+  @override
+  String get achComebacksDesc => 'ชนะ 10 นัดหลังตามหลังมาก่อน';
+
+  @override
+  String get achLateWinner => 'นาทีสุดท้าย';
+
+  @override
+  String get achLateWinnerDesc => 'ชนะด้วยประตูในนาทีที่ 90 หรือหลังจากนั้น';
+
+  @override
+  String get achTenMen => 'สิบคน';
+
+  @override
+  String get achTenMenDesc => 'ชนะในนัดที่นักเตะของคุณโดนไล่ออก';
+
+  @override
+  String get achGiant => 'ผู้ล้มยักษ์';
+
+  @override
+  String get achGiantDesc => 'ชนะทีมที่อันดับสูงกว่าคุณอย่างน้อย 50 อันดับ';
+
+  @override
+  String get achBeatFirst => 'โค่นบัลลังก์';
+
+  @override
+  String get achBeatFirstDesc => 'ชนะทีมอันดับหนึ่งของโลก';
+
+  @override
+  String get achWcKnockout => 'ผ่านรอบแบ่งกลุ่ม';
+
+  @override
+  String get achWcKnockoutDesc => 'เข้าถึงรอบน็อกเอาต์ชิงแชมป์โลก';
+
+  @override
+  String get achWcQuarter => 'แปดทีมสุดท้าย';
+
+  @override
+  String get achWcQuarterDesc => 'เข้าถึงรอบก่อนรองชนะเลิศชิงแชมป์โลก';
+
+  @override
+  String get achWcMedal => 'เหรียญระดับโลก';
+
+  @override
+  String get achWcMedalDesc => 'จบในสามอันดับแรกของชิงแชมป์โลก';
+
+  @override
+  String get achContMedal => 'เหรียญระดับทวีป';
+
+  @override
+  String get achContMedalDesc => 'คว้าเหรียญในชิงแชมป์ทวีปของคุณ';
+
+  @override
+  String get achHost => 'เจ้าภาพ';
+
+  @override
+  String get achHostDesc => 'เป็นเจ้าภาพชิงแชมป์โลกหรือชิงแชมป์ทวีป';
+
+  @override
+  String get achClimb25 => 'กำลังไต่ขึ้น';
+
+  @override
+  String achClimbDesc(int count) {
+    return 'ไต่อันดับโลกขึ้น $count อันดับกับชาติเดียว';
+  }
+
+  @override
+  String get achClimb50 => 'พุ่งทะยาน';
+
+  @override
+  String get achRankFirst => 'จุดสูงสุดของโลก';
+
+  @override
+  String get achRankFirstDesc => 'ขึ้นเป็นที่หนึ่งของอันดับโลก';
+
+  @override
+  String get achYouthDebut => 'ปั้นเอง';
+
+  @override
+  String get achYouthDebutDesc =>
+      'ให้นักเตะจากทีมเยาวชนของคุณลงเล่นทีมชุดใหญ่นัดแรก';
+
+  @override
+  String get achYouthEleven => 'สิบเอ็ดคนจากเยาวชน';
+
+  @override
+  String get achYouthElevenDesc =>
+      'ให้นักเตะจากทีมเยาวชนของคุณ 11 คนลงเล่นทีมชุดใหญ่';
+
+  @override
+  String get achYouthPillar => 'เติบโตที่นี่';
+
+  @override
+  String get achYouthPillarDesc =>
+      'นักเตะจากทีมเยาวชนของคุณลงเล่นทีมชุดใหญ่ครบ 50 นัด';
+
+  @override
+  String get achGoldenGeneration => 'ยุคทอง';
+
+  @override
+  String get achGoldenGenerationDesc => 'คว้าแชมป์ทวีปกับ U-17, U-19 และ U-21';
+
+  @override
+  String get achGoldenBallDesc =>
+      'นักเตะของคุณได้รับเลือกเป็นคนที่ดีที่สุดในชิงแชมป์โลกหรือชิงแชมป์ทวีป';
+
+  @override
+  String get achPlayerOfYearDesc =>
+      'นักเตะของคุณได้รับเลือกเป็นนักเตะยอดเยี่ยมของโลกประจำปี';
+
+  @override
+  String get achCaps100 => 'ร้อยนัด';
+
+  @override
+  String get achCaps100Desc => 'นักเตะของคุณติดทีมชาติครบ 100 นัด';
+
+  @override
+  String achYouthAtContinental(String age) {
+    return 'ในชิงแชมป์ $age';
+  }
+
+  @override
+  String achYouthContinentalChampions(String age) {
+    return 'แชมป์ทวีป $age';
+  }
+
+  @override
+  String achYouthAtWorlds(String age) {
+    return 'ในชิงแชมป์โลก $age';
+  }
+
+  @override
+  String achYouthWorldChampions(String age) {
+    return 'แชมป์โลก $age';
+  }
+
+  @override
+  String achReachCompetition(String competition) {
+    return 'ผ่านการคัดเลือก: $competition';
+  }
+
+  @override
+  String achWinCompetition(String competition) {
+    return 'คว้าแชมป์: $competition';
+  }
+
+  @override
+  String get achCatMilestones => 'หลักไมล์';
+
+  @override
+  String get achNearest => 'ใกล้ถึงแล้ว';
+
+  @override
+  String get achLatest => 'ล่าสุด';
+
+  @override
+  String get achCategories => 'หมวดหมู่';
+
+  @override
+  String achCanWin(String nation) {
+    return 'คว้าได้ตอนนี้: $nation';
+  }
+
+  @override
+  String get achOtherContinents => 'ทวีปอื่น';
+
+  @override
+  String get achRegionalCups => 'ถ้วยภูมิภาค';
+
+  @override
+  String get achOtherTeam => 'ชาติอื่น';
+
+  @override
+  String get achNotYet => 'ยังไม่ได้';
+
+  @override
+  String achToGo(String count) {
+    return 'เหลืออีก $count';
+  }
+
+  @override
+  String get achBonusNote =>
+      'เมื่อถึงปลายแถวจะเปิดขั้นต่อไป: ชนะ 5,000 นัด ลงเล่น 10,000 นัดและมากกว่านั้น โดยไม่นับในยอดรวม';
+
+  @override
+  String get achGraduates => 'นักเตะจากเยาวชน';
+
+  @override
+  String get achWholeCareer => 'ตลอดอาชีพ';
+
+  @override
+  String get achStepChampionship => 'ทัวร์นาเมนต์';
+
+  @override
+  String get achStepTitle => 'แชมป์';
+
+  @override
+  String get achStepWorlds => 'ไปชิงแชมป์โลก';
+
+  @override
+  String get achStepMedal => 'เหรียญ';
 }
