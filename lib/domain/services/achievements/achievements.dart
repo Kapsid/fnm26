@@ -507,14 +507,6 @@ abstract final class AchievementCatalog {
       tier: AchievementTier.gold,
     ),
     AchievementDef(
-      id: 'title_wc',
-      category: AchievementCategory.tournaments,
-      title: 'World Champions',
-      description: 'Win the World Championship.',
-      isEarned: (s) => s.titlesWon.contains(worldCupHonourName),
-      tier: AchievementTier.platinum,
-    ),
-    AchievementDef(
       id: 'qual_cont',
       category: AchievementCategory.tournaments,
       title: 'Continental Qualifier',
@@ -630,6 +622,14 @@ abstract final class AchievementCatalog {
       progressOf: (s) => (YouthFeats.continentalTitles(s.youthFeats), 3),
     ),
     // ---- Cups ----
+    AchievementDef(
+      id: 'title_wc',
+      category: AchievementCategory.cups,
+      title: 'World Champions',
+      description: 'Win the World Championship.',
+      isEarned: (s) => s.titlesWon.contains(worldCupHonourName),
+      tier: AchievementTier.platinum,
+    ),
     for (final c in _continentalTitles)
       AchievementDef(
         id: c.$1,
