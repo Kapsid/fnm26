@@ -24391,15 +24391,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get studioCardsLookBlack => 'Sort';
 
   @override
-  String get studioCardsFace => 'Ansigt';
-
-  @override
-  String get studioCardsGenerateFace => 'Nyt ansigt';
-
-  @override
-  String get studioCardsResetFace => 'Nulstil';
-
-  @override
   String get studioCardsSignature => 'Underskrift';
 
   @override
@@ -24471,9 +24462,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Gitter';
-
-  @override
-  String get studioCardsMoreFaces => 'Flere';
 
   @override
   String get studioSupportBlurb =>

@@ -24290,15 +24290,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get studioCardsLookBlack => 'काला';
 
   @override
-  String get studioCardsFace => 'चेहरा';
-
-  @override
-  String get studioCardsGenerateFace => 'नया चेहरा';
-
-  @override
-  String get studioCardsResetFace => 'रीसेट';
-
-  @override
   String get studioCardsSignature => 'हस्ताक्षर';
 
   @override
@@ -24370,9 +24361,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'ग्रिड';
-
-  @override
-  String get studioCardsMoreFaces => 'और';
 
   @override
   String get studioSupportBlurb =>

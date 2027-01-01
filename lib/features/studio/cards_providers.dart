@@ -20,6 +20,7 @@ import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/player/growth_history.dart';
 import 'package:fnm/features/records/legends_providers.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 
 /// Where the Cards tab reads its players from: the save the manager played
 /// last, and in it his nation's men, capped or not.
@@ -302,6 +303,7 @@ legendCardDataProvider = FutureProvider.autoDispose
         honours: honours,
         awards: awards,
         career: cardCareerOf(career, nations),
+        portrait: playerFaceOf(player),
         fromYear: span.from,
         toYear: span.to,
         trait: bestTrait(PlayerTraits.of(player, saveSeed: career.rngSeed)),

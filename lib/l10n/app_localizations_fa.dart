@@ -24360,15 +24360,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get studioCardsLookBlack => 'مشکی';
 
   @override
-  String get studioCardsFace => 'چهره';
-
-  @override
-  String get studioCardsGenerateFace => 'چهرهٔ تازه';
-
-  @override
-  String get studioCardsResetFace => 'بازنشانی';
-
-  @override
   String get studioCardsSignature => 'امضا';
 
   @override
@@ -24440,9 +24431,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'شبکه';
-
-  @override
-  String get studioCardsMoreFaces => 'بیشتر';
 
   @override
   String get studioSupportBlurb =>

@@ -17,7 +17,6 @@ import 'package:fnm/domain/services/entitlement/supporter.dart';
 import 'package:fnm/features/studio/cards_providers.dart';
 import 'package:fnm/features/studio/legend_card.dart';
 import 'package:fnm/features/studio/legend_card_editor.dart';
-import 'package:fnm/features/studio/legend_face.dart';
 import 'package:fnm/features/studio/studio_cards.dart';
 import 'package:fnm/features/studio/studio_kits.dart';
 import 'package:fnm/features/studio/studio_manager.dart';
@@ -37,7 +36,7 @@ String cardLookName(AppLocalizations l, CardLook look) => switch (look) {
 };
 
 /// The Studio's Cards tab: a legend card of any of the manager's players,
-/// its look, ribbon and face chosen, turning in the hand to its back; the
+/// its look and ribbon chosen, turning in the hand to its back; the
 /// album of saved cards (a gallery, or a grid); and Share.
 ///
 /// What the owned packs do not cover is shown faded with the ticket's tag,
@@ -60,10 +59,6 @@ class StudioCardsTab extends ConsumerStatefulWidget {
   static const Key albumGalleryKey = Key('studio.cards.albumGallery');
   static const Key albumViewToggleKey = Key('studio.cards.albumViewToggle');
   static const Key galleryIndexKey = Key('studio.cards.galleryIndex');
-  static const Key faceGenerateKey = Key('studio.cards.faceGenerate');
-  static const Key faceResetKey = Key('studio.cards.faceReset');
-  static const Key faceMoreKey = Key('studio.cards.faceMore');
-  static Key facePickKey(int i) => Key('studio.cards.facePick.$i');
   static Key layoutKey(CardLayout f) => Key('studio.cards.layout.${f.name}');
   static Key signatureKey(CardSignature g) =>
       Key('studio.cards.signature.${g.name}');
@@ -99,7 +94,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
   int? _playerId;
   CardLook _look = CardLook.black;
   CardRibbon? _ribbon;
-  int _face = 0;
   CardLayout _layout = CardLayout.collector;
   CardSignature _signature = CardSignature.none;
   bool _album = false;
@@ -119,7 +113,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
   void _pick(int playerId) => setState(() {
     _playerId = playerId;
     _ribbon = null;
-    _face = 0;
     _signature = CardSignature.none;
     _full = false;
     _query.clear();
@@ -136,7 +129,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
           playerId: c.playerId,
           competitionId: e.competitionId,
           look: c.look,
-          face: c.face,
           signature: c.signature,
           onOpenSupport: _supportFromPage,
         ),
@@ -154,7 +146,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
           playerId: c.playerId,
           look: c.look,
           ribbon: c.ribbon,
-          face: c.face,
           layout: c.layout,
           signature: c.signature,
           onOpenSupport: () {
@@ -169,7 +160,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
       _playerId = c.playerId;
       _look = c.look;
       _ribbon = c.ribbon;
-      _face = c.face;
       _layout = c.layout;
       _signature = c.signature;
       _album = false;
@@ -253,7 +243,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             playerId: data.playerId,
             look: look,
             ribbon: ribbon,
-            face: _face,
             layout: _layout,
             signature: _signature,
             name: data.name,
@@ -268,7 +257,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
             ribbon: ribbon,
             number: number,
             kit: cardKit(data, worn),
-            face: _face,
             layout: _layout,
             signature: _signature,
           );
@@ -373,16 +361,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
                     ? setState(() => _layout = f)
                     : widget.onOpenSupport(),
               ),
-              if (data != null) ...[
-                _heading(l.studioCardsFace),
-                CardFacePicker(
-                  kit: cardKit(data, worn),
-                  selected: _face,
-                  enabled: perks.legendCards,
-                  onLocked: widget.onOpenSupport,
-                  onPick: (seed) => setState(() => _face = seed),
-                ),
-              ],
               _heading(l.studioCardsSignature),
               CardSignatureRow(
                 selected: _signature,
@@ -840,7 +818,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
         look: look,
         number: number,
         kit: tournamentCardKit(t, worn),
-        face: card.face,
         signature: card.signature,
       ),
       back: TournamentCardBack(data: t, look: look, number: number),
@@ -864,7 +841,6 @@ class _StudioCardsTabState extends ConsumerState<StudioCardsTab> {
       ribbon: data.ribbonFor(card.ribbon),
       number: number,
       kit: cardKit(data, worn),
-      face: card.face,
       layout: card.layout,
       signature: card.signature,
     ),
@@ -1903,9 +1879,6 @@ class _LookSwatch extends StatelessWidget {
   }
 }
 
-/// A fresh face seed: never 0 (which stands for the player's own).
-int newFaceSeed(math.Random random) => 1 + random.nextInt(0x3ffffffe);
-
 /// The two layouts, as chips: "A · COLLECTOR", "C · PASS".
 class CardLayoutRow extends StatelessWidget {
   const CardLayoutRow({
@@ -1974,176 +1947,6 @@ class CardSignatureRow extends StatelessWidget {
             selected: g == selected,
             onTap: () => onPick(g),
           ),
-      ],
-    );
-  }
-}
-
-/// The face: Generate face (a new one) and Reset (his own), and a grid of
-/// twelve more to pick from, More drawing twelve others.
-class CardFacePicker extends StatefulWidget {
-  const CardFacePicker({
-    required this.kit,
-    required this.selected,
-    required this.onPick,
-    required this.enabled,
-    required this.onLocked,
-    this.random,
-    super.key,
-  });
-
-  /// The shirt the thumbnails wear.
-  final KitDesign kit;
-
-  /// The chosen seed; 0 for his own.
-  final int selected;
-  final ValueChanged<int> onPick;
-
-  /// False without the cards pack: every tap calls [onLocked].
-  final bool enabled;
-  final VoidCallback onLocked;
-
-  /// The seeds' source (a test's own, for repeatable seeds).
-  final math.Random? random;
-
-  /// How many faces the grid offers.
-  static const int choices = 12;
-
-  @override
-  State<CardFacePicker> createState() => _CardFacePickerState();
-}
-
-class _CardFacePickerState extends State<CardFacePicker> {
-  late final math.Random _random = widget.random ?? math.Random();
-  late List<int> _seeds = _draw();
-
-  List<int> _draw() => [
-    for (var i = 0; i < CardFacePicker.choices; i++) newFaceSeed(_random),
-  ];
-
-  void _gated(VoidCallback f) => widget.enabled ? f() : widget.onLocked();
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final mono = AppTypography.labelSmall.copyWith(
-      fontSize: 11,
-      letterSpacing: 0.9,
-    );
-    Widget button(
-      Key key,
-      String label,
-      VoidCallback? onTap, {
-      bool fill = false,
-    }) => Semantics(
-      button: true,
-      enabled: onTap != null,
-      child: Opacity(
-        opacity: onTap == null ? 0.4 : 1,
-        child: InkWell(
-          key: key,
-          onTap: onTap,
-          child: Container(
-            height: AppSpacing.minHitArea,
-            alignment: Alignment.center,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              color: fill ? AppColors.ySilver : null,
-              border: Border.all(
-                color: fill ? AppColors.ySilver : AppColors.ySilverMuted,
-              ),
-            ),
-            child: Text(
-              label.toUpperCase(),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: mono.copyWith(
-                color: fill
-                    ? AppColors.surfaceContainerLow
-                    : AppColors.onSurface,
-                fontWeight: fill ? FontWeight.w700 : null,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Row(
-          children: [
-            Expanded(
-              flex: 2,
-              child: button(
-                StudioCardsTab.faceGenerateKey,
-                l.studioCardsGenerateFace,
-                () => _gated(() => widget.onPick(newFaceSeed(_random))),
-                fill: true,
-              ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: button(
-                StudioCardsTab.faceResetKey,
-                l.studioCardsResetFace,
-                widget.selected == 0
-                    ? null
-                    : () => _gated(() => widget.onPick(0)),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
-        LayoutBuilder(
-          builder: (context, box) {
-            const across = 6;
-            const gap = 6.0;
-            final w = (box.maxWidth - gap * (across - 1)) / across;
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (var i = 0; i < _seeds.length; i++)
-                  Semantics(
-                    button: true,
-                    selected: _seeds[i] == widget.selected,
-                    child: InkWell(
-                      key: StudioCardsTab.facePickKey(i),
-                      onTap: () => _gated(() => widget.onPick(_seeds[i])),
-                      child: Container(
-                        width: w,
-                        height: w * 1.2,
-                        foregroundDecoration: BoxDecoration(
-                          border: Border.all(
-                            color: _seeds[i] == widget.selected
-                                ? AppColors.ySilver
-                                : AppColors.outlineVariant,
-                            width: _seeds[i] == widget.selected ? 2 : 1,
-                          ),
-                        ),
-                        child: RepaintBoundary(
-                          child: LegendFace(
-                            spec: FaceSpec.of(_seeds[i]),
-                            kit: widget.kit,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 8),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: CardTextLink(
-            key: StudioCardsTab.faceMoreKey,
-            label: l.studioCardsMoreFaces,
-            onTap: () => _gated(() => setState(() => _seeds = _draw())),
-          ),
-        ),
       ],
     );
   }

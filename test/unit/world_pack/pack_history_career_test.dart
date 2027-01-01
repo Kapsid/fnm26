@@ -4,8 +4,10 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/player/current_player.dart';
 import 'package:fnm/features/studio/cards_providers.dart';
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
+import 'package:fnm/shared/looks/player_portrait.dart';
 
 import '../../helpers/test_database.dart';
 import '../greenland/greenland_fixtures.dart';
@@ -117,6 +119,15 @@ void main() {
     );
     expect(card, isNotNull);
     expect((card!.caps, card.goals), (98, 40));
+    // And it wears the face his page shows, as old as he is today.
+    final save = (await c.read(careerRepositoryProvider).byId(career))!;
+    final today = await resolveCurrentPlayer(
+      c.read(playerRepositoryProvider),
+      save,
+      star.id,
+      (youthBonusByCycle: const {}, careerStartsByPlayer: const {}),
+    );
+    expect(card.portrait, playerFaceOf(today!));
 
     // And he goes on from there: two more games are his 100th cap.
     await comp.recordAppearances(career, _albania, [star.id]);

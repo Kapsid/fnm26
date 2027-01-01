@@ -24842,15 +24842,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get studioCardsLookBlack => 'Čierna';
 
   @override
-  String get studioCardsFace => 'Tvár';
-
-  @override
-  String get studioCardsGenerateFace => 'Vygenerovať tvár';
-
-  @override
-  String get studioCardsResetFace => 'Obnoviť';
-
-  @override
   String get studioCardsSignature => 'Podpis';
 
   @override
@@ -24922,9 +24913,6 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Mriežka';
-
-  @override
-  String get studioCardsMoreFaces => 'Ďalšie';
 
   @override
   String get studioSupportBlurb =>

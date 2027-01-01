@@ -24840,15 +24840,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get studioCardsLookBlack => 'Negru';
 
   @override
-  String get studioCardsFace => 'Chip';
-
-  @override
-  String get studioCardsGenerateFace => 'Generează chip';
-
-  @override
-  String get studioCardsResetFace => 'Resetează';
-
-  @override
   String get studioCardsSignature => 'Semnătură';
 
   @override
@@ -24920,9 +24911,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get studioCardsViewGrid => 'Grilă';
-
-  @override
-  String get studioCardsMoreFaces => 'Mai multe';
 
   @override
   String get studioSupportBlurb =>

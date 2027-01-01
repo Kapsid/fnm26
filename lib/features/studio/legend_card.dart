@@ -30,7 +30,7 @@ export 'package:fnm/features/studio/legend_card_style.dart'
 /// unit ([cq]), every colour from [CardLookStyle]: a restyle is made in
 /// `legend_card_style.dart`.
 ///
-/// The FRONT ([LegendCard]): his generated face in his nation's kit, the
+/// The FRONT ([LegendCard]): his face in his nation's kit, the
 /// overall, position, flag and ribbon; his name; caps, goals, titles and
 /// years; the nation, his best trait and the card's number.
 ///
@@ -264,7 +264,6 @@ class LegendCard extends StatelessWidget {
     required this.ribbon,
     required this.number,
     required this.kit,
-    this.face = 0,
     this.layout = CardLayout.collector,
     this.signature = CardSignature.none,
     super.key,
@@ -287,15 +286,10 @@ class LegendCard extends StatelessWidget {
   final int number;
   final KitDesign kit;
 
-  /// The chosen face's seed; 0 for the player's own ([faceSeedFor]).
-  final int face;
   final CardLayout layout;
 
   /// Where his signature crosses the portrait, or none.
   final CardSignature signature;
-
-  /// The seed the face is drawn from.
-  int get faceSeed => faceSeedFor(data.playerId, face);
 
   @override
   Widget build(BuildContext context) {
@@ -309,7 +303,7 @@ class LegendCard extends StatelessWidget {
     final small = st.mono(cq(3.1), colour: st.muted, weight: FontWeight.w400);
     final portrait = LegendFace(
       key: faceKey,
-      spec: FaceSpec.of(faceSeed),
+      face: data.face,
       kit: kit,
     );
     final ribbonStrip = _Ribbon(cardRibbonText(l, ribbon), look);

@@ -175,7 +175,7 @@ class _CallUpTabletLayout extends StatelessWidget {
             label: l.squadDevPosition.capsIn(l.localeName),
             width: 48,
             sortKey: (p) => p.position.index,
-            cell: (p) => PlayerPosTile(p, width: PlayerPosTile.gridWidth),
+            cell: (p) => TacticalChip(p.position.label),
           ),
           GridColumn<Player>(
             id: 'name',
@@ -348,10 +348,7 @@ class _CallUpTabletLayout extends StatelessWidget {
                       ListTile(
                         dense: true,
                         visualDensity: VisualDensity.compact,
-                        leading: PlayerPosTile(
-                          p,
-                          width: PlayerPosTile.gridWidth,
-                        ),
+                        leading: TacticalChip(p.position.label),
                         title: Text(
                           p.name,
                           maxLines: 1,

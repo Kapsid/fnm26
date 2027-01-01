@@ -272,7 +272,6 @@ class TournamentCard extends StatelessWidget {
     required this.look,
     required this.number,
     required this.kit,
-    this.face = 0,
     this.signature = CardSignature.none,
     super.key,
   });
@@ -293,11 +292,7 @@ class TournamentCard extends StatelessWidget {
   final int number;
   final KitDesign kit;
 
-  /// The chosen face's seed; 0 for his own.
-  final int face;
   final CardSignature signature;
-
-  int get faceSeed => faceSeedFor(data.playerId, face);
 
   @override
   Widget build(BuildContext context) {
@@ -438,7 +433,7 @@ class TournamentCard extends StatelessWidget {
                   children: [
                     LegendFace(
                       key: faceKey,
-                      spec: FaceSpec.of(faceSeed),
+                      face: data.face,
                       kit: kit,
                     ),
                     ?signed,
