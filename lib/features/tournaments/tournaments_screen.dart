@@ -570,7 +570,7 @@ class TournamentsScreen extends ConsumerWidget {
     int careerId,
     SummerGamesView? v,
   ) {
-    if (v == null || (!v.setting && !v.played)) return null;
+    if (v == null || (!v.plays && !v.played)) return null;
     final latest = v.honours.firstOrNull;
     final edition = [
       for (final f in v.fixtures)

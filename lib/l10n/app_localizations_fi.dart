@@ -24940,21 +24940,12 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Kesäkisojen jalkapallo on tässä urassa pois päältä. Kytke se päälle asetuksista: se alkaa seuraavasta syklistä.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Kesäkisojen jalkapallo alkaa seuraavasta syklistä.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: joka neljäs vuosi 16 U23-joukkuetta, kussakin enintään $max yli-ikäistä pelaajaa. Se ei vaikuta maailmanrankingiin.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: pois päältä tässä urassa. Kytke turnaus päälle asetuksista: se alkaa seuraavasta syklistä.';
   }
 
   @override
@@ -24983,9 +24974,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get summerGamesNoHistory => 'Yhtään turnausta ei ole vielä pelattu.';
 
   @override
-  String get settingsCareerHeading => 'Tämä ura';
-
-  @override
   String get settingsGameHeading => 'Peliasetukset';
 
   @override
@@ -24994,13 +24982,6 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Ottelut, maalit, syötöt ja nollapelit palkintovuodelta jokaisen ehdokkaan kohdalla.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Kesäkisojen jalkapallo';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'U23-turnaus joka neljäs vuosi, kaksi vuotta maailmanmestaruuskilpailujen jälkeen. Muutos tulee voimaan seuraavasta syklistä.';
 
   @override
   String matchAggregateShort(int home, int away) {

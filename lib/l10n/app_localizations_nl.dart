@@ -24975,21 +24975,12 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Voetbal op de Zomerspelen staat uit in deze carrière. Zet het aan bij Instellingen: het begint vanaf de volgende cyclus.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Voetbal op de Zomerspelen begint vanaf de volgende cyclus.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: elke vier jaar 16 U-23-teams met elk maximaal $max dispensatiespelers. Het telt niet mee voor de wereldranglijst.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: uit in deze carrière. Zet het toernooi aan bij Instellingen: het begint vanaf de volgende cyclus.';
   }
 
   @override
@@ -25018,9 +25009,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get summerGamesNoHistory => 'Er is nog geen editie gespeeld.';
 
   @override
-  String get settingsCareerHeading => 'Deze carrière';
-
-  @override
   String get settingsGameHeading => 'Spelinstellingen';
 
   @override
@@ -25030,13 +25018,6 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Interlands, goals, assists en clean sheets van het prijsjaar bij elke genomineerde.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Voetbal op de Zomerspelen';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Een U-23-toernooi elke vier jaar, twee jaar na het WK. Een wijziging geldt vanaf de volgende cyclus.';
 
   @override
   String matchAggregateShort(int home, int away) {

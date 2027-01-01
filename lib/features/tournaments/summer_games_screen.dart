@@ -44,7 +44,6 @@ class SummerGamesScreen extends ConsumerWidget {
   final int careerId;
 
   static const Key squadButtonKey = Key('summerGames.squad');
-  static const Key offNoteKey = Key('summerGames.offNote');
   static const Key nextCycleNoteKey = Key('summerGames.nextCycleNote');
   static const Key tabletLayoutKey = Key('summerGames.tabletLayout');
 
@@ -309,8 +308,8 @@ class _Body extends ConsumerWidget {
     );
   }
 
-  /// The summary's own cards: what the tournament is, whether the career
-  /// plays it, and the manager's squad.
+  /// The summary's own cards: what the tournament is, whether this
+  /// cycle plays it, and the manager's squad.
   List<Widget> _notes(
     BuildContext context,
     AppLocalizations l,
@@ -322,12 +321,7 @@ class _Body extends ConsumerWidget {
       QualifyingNoteCard(
         text: SummerGamesCopy.about(l, SummerGames.maxOverAge),
       ),
-      if (!v.setting)
-        QualifyingNoteCard(
-          key: SummerGamesScreen.offNoteKey,
-          text: SummerGamesCopy.offNote(l),
-        )
-      else if (!v.on)
+      if (!v.on)
         QualifyingNoteCard(
           key: SummerGamesScreen.nextCycleNoteKey,
           text: SummerGamesCopy.nextCycleNote(l),
@@ -356,11 +350,7 @@ class _Body extends ConsumerWidget {
   ) {
     final v = page.view;
     if (!v.on) {
-      return TournamentSoon(
-        message: v.setting
-            ? SummerGamesCopy.nextCycleNote(l)
-            : SummerGamesCopy.offNote(l),
-      );
+      return TournamentSoon(message: SummerGamesCopy.nextCycleNote(l));
     }
     final me = TeamId.nationOf(v.myTeam);
     final playoff = [

@@ -25153,21 +25153,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Футбол на Летних играх в этой карьере выключен. Включите его в настройках: он начнётся со следующего цикла.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Футбол на Летних играх начнётся со следующего цикла.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: раз в четыре года, 16 команд U-23, у каждой не более $max старших игроков. В мировой рейтинг не идёт.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: выключено в этой карьере. Включите турнир в настройках: он начнётся со следующего цикла.';
   }
 
   @override
@@ -25196,9 +25187,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get summerGamesNoHistory => 'Ни один турнир ещё не сыгран.';
 
   @override
-  String get settingsCareerHeading => 'Эта карьера';
-
-  @override
   String get settingsGameHeading => 'Настройки игры';
 
   @override
@@ -25208,13 +25196,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Матчи, голы, передачи и сухие матчи за год награды рядом с каждым номинантом.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Футбол на Летних играх';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Турнир U-23 раз в четыре года, через два года после чемпионата мира. Изменение действует со следующего цикла.';
 
   @override
   String matchAggregateShort(int home, int away) {

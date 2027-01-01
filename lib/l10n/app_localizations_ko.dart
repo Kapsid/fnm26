@@ -24081,20 +24081,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      '이 커리어에서는 하계 경기대회 축구가 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
-
-  @override
   String get summerGamesNextCycleNote => '하계 경기대회 축구는 다음 사이클부터 시작합니다.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: 4년마다 U-23 16개 팀이 팀당 최대 $max명의 와일드카드와 함께 출전한다. 세계 랭킹에는 반영되지 않는다.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: 이 커리어에서는 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
   }
 
   @override
@@ -24122,9 +24113,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get summerGamesNoHistory => '아직 열린 대회가 없다.';
 
   @override
-  String get settingsCareerHeading => '이 커리어';
-
-  @override
   String get settingsGameHeading => '게임 설정';
 
   @override
@@ -24133,13 +24121,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       '후보마다 시상 연도의 경기 수, 골, 도움, 클린시트를 표시합니다.';
-
-  @override
-  String get settingsSummerGamesTitle => '하계 경기대회 축구';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      '4년마다, 세계 선수권 2년 뒤에 열리는 U-23 대회. 변경은 다음 사이클부터 적용됩니다.';
 
   @override
   String matchAggregateShort(int home, int away) {

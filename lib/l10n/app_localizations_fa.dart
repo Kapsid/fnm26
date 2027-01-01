@@ -24830,21 +24830,12 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'فوتبال بازی‌های تابستانی در این دوران مربیگری خاموش است. آن را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'فوتبال بازی‌های تابستانی از دوره بعد شروع می‌شود.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: هر چهار سال، ۱۶ تیم زیر ۲۳ سال که هر کدام حداکثر $max بازیکن بزرگسال دارند. در رده‌بندی جهانی حساب نمی‌شود.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: در این دوران مربیگری خاموش است. مسابقات را در تنظیمات روشن کن: از دوره بعد شروع می‌شود.';
   }
 
   @override
@@ -24872,9 +24863,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get summerGamesNoHistory => 'هنوز هیچ دوره‌ای برگزار نشده است.';
 
   @override
-  String get settingsCareerHeading => 'این دوران مربیگری';
-
-  @override
   String get settingsGameHeading => 'تنظیمات بازی';
 
   @override
@@ -24883,13 +24871,6 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'بازی‌ها، گل‌ها، پاس گل‌ها و کلین‌شیت‌های سال جایزه کنار هر نامزد.';
-
-  @override
-  String get settingsSummerGamesTitle => 'فوتبال بازی‌های تابستانی';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'مسابقاتی زیر ۲۳ سال هر چهار سال، دو سال پس از قهرمانی جهان. تغییر از دوره بعد اعمال می‌شود.';
 
   @override
   String matchAggregateShort(int home, int away) {

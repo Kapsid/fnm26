@@ -25313,21 +25313,12 @@ class AppLocalizationsSk extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Futbal na Letných hrách je v tejto kariére vypnutý. Zapni ho v Nastaveniach: začne od budúceho cyklu.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Futbal na Letných hrách začne od budúceho cyklu.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: každé štyri roky 16 tímov do 23 rokov, každý s najviac $max staršími hráčmi. Do svetového rebríčka sa nezapočítava.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: v tejto kariére vypnuté. Zapni si turnaj v Nastaveniach: začne od budúceho cyklu.';
   }
 
   @override
@@ -25356,9 +25347,6 @@ class AppLocalizationsSk extends AppLocalizations {
   String get summerGamesNoHistory => 'Zatiaľ sa nehral žiadny ročník.';
 
   @override
-  String get settingsCareerHeading => 'Táto kariéra';
-
-  @override
   String get settingsGameHeading => 'Nastavenia hry';
 
   @override
@@ -25368,13 +25356,6 @@ class AppLocalizationsSk extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Zápasy, góly, asistencie a čisté kontá za rok ocenenia pri každom nominovanom.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Futbal na Letných hrách';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Turnaj do 23 rokov každé štyri roky, dva roky po majstrovstvách sveta. Zmena platí od budúceho cyklu.';
 
   @override
   String matchAggregateShort(int home, int away) {

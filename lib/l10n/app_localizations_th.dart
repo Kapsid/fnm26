@@ -24472,21 +24472,12 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'ฟุตบอลมหกรรมกีฬาฤดูร้อนปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
-
-  @override
   String get summerGamesNextCycleNote =>
       'ฟุตบอลมหกรรมกีฬาฤดูร้อนจะเริ่มตั้งแต่รอบถัดไป';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: ทุกสี่ปี ทีม U-23 สิบหกทีม แต่ละทีมมีนักเตะอายุเกินได้ไม่เกิน $max คน ไม่นับรวมในอันดับโลก';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: ปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
   }
 
   @override
@@ -24514,9 +24505,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get summerGamesNoHistory => 'ยังไม่มีการแข่งขันครั้งใด';
 
   @override
-  String get settingsCareerHeading => 'อาชีพนี้';
-
-  @override
   String get settingsGameHeading => 'การตั้งค่าเกม';
 
   @override
@@ -24525,13 +24513,6 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'จำนวนนัด ประตู แอสซิสต์ และคลีนชีตของปีที่มอบรางวัล ข้างผู้เข้าชิงแต่ละคน';
-
-  @override
-  String get settingsSummerGamesTitle => 'ฟุตบอลมหกรรมกีฬาฤดูร้อน';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'การแข่งขัน U-23 ทุกสี่ปี สองปีหลังชิงแชมป์โลก การเปลี่ยนแปลงมีผลตั้งแต่รอบถัดไป';
 
   @override
   String matchAggregateShort(int home, int away) {

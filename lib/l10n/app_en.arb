@@ -38475,10 +38475,6 @@
       }
     }
   },
-  "summerGamesOffNote": "Summer Games football is off in this career. Turn it on in Settings: it starts from the next cycle.",
-  "@summerGamesOffNote": {
-    "description": "Summer Games page: the career has the setting off."
-  },
   "summerGamesNextCycleNote": "Summer Games football starts from the next cycle.",
   "@summerGamesNextCycleNote": {
     "description": "Summer Games page: the setting is on but the current cycle has no tournament."
@@ -38492,15 +38488,6 @@
       },
       "max": {
         "type": "int"
-      }
-    }
-  },
-  "summerGamesOffNoteNamed": "{name}: off in this career. Turn it on in Settings: it starts from the next cycle.",
-  "@summerGamesOffNoteNamed": {
-    "description": "Summer Games page: the career has the setting off, the tournament renamed in the editor.",
-    "placeholders": {
-      "name": {
-        "type": "String"
       }
     }
   },
@@ -38543,10 +38530,6 @@
   "@summerGamesNoHistory": {
     "description": "Summer Games page: no edition played yet."
   },
-  "settingsCareerHeading": "This career",
-  "@settingsCareerHeading": {
-    "description": "Settings: heading over the open career's own settings."
-  },
   "settingsGameHeading": "Game settings",
   "@settingsGameHeading": {
     "description": "Settings: heading over the game settings subsection (how the game presents things, on this device)."
@@ -38558,14 +38541,6 @@
   "settingsBallotStatsBlurb": "Caps, goals, assists and clean sheets of the award year beside each nominee.",
   "@settingsBallotStatsBlurb": {
     "description": "Settings, game settings: the line under the award ballot stats switch."
-  },
-  "settingsSummerGamesTitle": "Summer Games football",
-  "@settingsSummerGamesTitle": {
-    "description": "Settings: switch for the Summer Games football tournament."
-  },
-  "settingsSummerGamesBlurb": "An under-23 tournament every four years, two years after the World Championship. A change takes effect from the next cycle.",
-  "@settingsSummerGamesBlurb": {
-    "description": "Settings: what the Summer Games switch does."
   },
   "matchAggregateShort": "AGG {home}–{away}",
   "@matchAggregateShort": {

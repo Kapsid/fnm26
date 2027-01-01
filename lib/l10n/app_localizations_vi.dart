@@ -24701,21 +24701,12 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Bóng đá Đại hội Thể thao Mùa hè đang tắt trong sự nghiệp này. Bật trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Bóng đá Đại hội Thể thao Mùa hè bắt đầu từ chu kỳ tiếp theo.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: bốn năm một lần, 16 đội U-23, mỗi đội tối đa $max cầu thủ quá tuổi. Không tính vào bảng xếp hạng thế giới.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: đang tắt trong sự nghiệp này. Bật giải đấu trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
   }
 
   @override
@@ -24743,9 +24734,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get summerGamesNoHistory => 'Chưa có kỳ nào được tổ chức.';
 
   @override
-  String get settingsCareerHeading => 'Sự nghiệp này';
-
-  @override
   String get settingsGameHeading => 'Cài đặt trò chơi';
 
   @override
@@ -24755,13 +24743,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Số trận, bàn thắng, kiến tạo và trận giữ sạch lưới của năm trao giải bên cạnh mỗi ứng viên.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Bóng đá Đại hội Thể thao Mùa hè';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Giải U-23 bốn năm một lần, hai năm sau Giải vô địch thế giới. Thay đổi có hiệu lực từ chu kỳ tiếp theo.';
 
   @override
   String matchAggregateShort(int home, int away) {

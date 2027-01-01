@@ -742,9 +742,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
     GoRoute(
       path: Routes.settings,
-      builder: (context, state) => SettingsScreen(
-        careerId: int.tryParse(state.uri.queryParameters['careerId'] ?? ''),
-      ),
+      builder: (context, state) => const SettingsScreen(),
     ),
     GoRoute(
       path: Routes.studio,

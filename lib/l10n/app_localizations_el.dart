@@ -24992,21 +24992,12 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Το ποδόσφαιρο των Θερινών Αγώνων είναι απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησέ το στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Το ποδόσφαιρο των Θερινών Αγώνων ξεκινά από τον επόμενο κύκλο.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: κάθε τέσσερα χρόνια, 16 ομάδες U-23 με έως $max μεγαλύτερους παίκτες η καθεμία. Δεν μετράει στην παγκόσμια κατάταξη.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησε το τουρνουά στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
   }
 
   @override
@@ -25036,9 +25027,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν έχει διεξαχθεί ακόμη καμία διοργάνωση.';
 
   @override
-  String get settingsCareerHeading => 'Αυτή η καριέρα';
-
-  @override
   String get settingsGameHeading => 'Ρυθμίσεις παιχνιδιού';
 
   @override
@@ -25048,13 +25036,6 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Συμμετοχές, γκολ, ασίστ και ανέπαφη εστία της χρονιάς του βραβείου δίπλα σε κάθε υποψήφιο.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Ποδόσφαιρο Θερινών Αγώνων';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Ένα τουρνουά U-23 κάθε τέσσερα χρόνια, δύο χρόνια μετά το Παγκόσμιο Πρωτάθλημα. Η αλλαγή ισχύει από τον επόμενο κύκλο.';
 
   @override
   String matchAggregateShort(int home, int away) {

@@ -25208,21 +25208,12 @@ class AppLocalizationsHr extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Nogomet na Ljetnim igrama isključen je u ovoj karijeri. Uključi ga u Postavkama: počinje od sljedećeg ciklusa.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Nogomet na Ljetnim igrama počinje od sljedećeg ciklusa.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: svake četiri godine 16 momčadi do 23 godine, svaka s najviše $max starija igrača. Ne računa se za svjetsku ljestvicu.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: isključeno u ovoj karijeri. Uključi turnir u Postavkama: počinje od sljedećeg ciklusa.';
   }
 
   @override
@@ -25251,9 +25242,6 @@ class AppLocalizationsHr extends AppLocalizations {
   String get summerGamesNoHistory => 'Još nije odigrano nijedno izdanje.';
 
   @override
-  String get settingsCareerHeading => 'Ova karijera';
-
-  @override
   String get settingsGameHeading => 'Postavke igre';
 
   @override
@@ -25263,13 +25251,6 @@ class AppLocalizationsHr extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Nastupi, golovi, asistencije i čiste mreže iz godine nagrade uz svakog nominiranog.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Nogomet na Ljetnim igrama';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Turnir do 23 godine svake četiri godine, dvije godine nakon Svjetskog prvenstva. Promjena vrijedi od sljedećeg ciklusa.';
 
   @override
   String matchAggregateShort(int home, int away) {

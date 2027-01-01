@@ -25312,21 +25312,12 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Fotbalul la Jocurile de Vară este oprit în această carieră. Pornește-l din Setări: începe din ciclul următor.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Fotbalul la Jocurile de Vară începe din ciclul următor.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: la fiecare patru ani, 16 echipe U-23 cu cel mult $max jucători peste limita de vârstă fiecare. Nu contează pentru clasamentul mondial.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: oprit în această carieră. Pornește turneul din Setări: începe din ciclul următor.';
   }
 
   @override
@@ -25355,9 +25346,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get summerGamesNoHistory => 'Încă nu s-a disputat nicio ediție.';
 
   @override
-  String get settingsCareerHeading => 'Această carieră';
-
-  @override
   String get settingsGameHeading => 'Setări joc';
 
   @override
@@ -25367,13 +25355,6 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Selecții, goluri, pase decisive și meciuri fără gol primit din anul premiului lângă fiecare nominalizat.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Fotbal la Jocurile de Vară';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Un turneu U-23 la fiecare patru ani, la doi ani după Campionatul Mondial. Schimbarea se aplică din ciclul următor.';
 
   @override
   String matchAggregateShort(int home, int away) {

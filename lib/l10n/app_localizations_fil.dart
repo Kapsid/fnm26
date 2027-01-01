@@ -24908,21 +24908,12 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Naka-off ang football ng Palarong Pantag-init sa career na ito. I-on ito sa Settings: magsisimula ito sa susunod na cycle.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Magsisimula ang football ng Palarong Pantag-init sa susunod na cycle.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: tuwing apat na taon, 16 na koponang U-23 na may hanggang $max na manlalarong lampas sa edad bawat isa. Hindi ito binibilang sa world ranking.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: naka-off sa career na ito. I-on ang paligsahan sa Settings: magsisimula ito sa susunod na cycle.';
   }
 
   @override
@@ -24951,9 +24942,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get summerGamesNoHistory => 'Wala pang edisyong nalaro.';
 
   @override
-  String get settingsCareerHeading => 'Ang career na ito';
-
-  @override
   String get settingsGameHeading => 'Mga setting ng laro';
 
   @override
@@ -24963,13 +24951,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Mga laro, gol, assist at clean sheet ng taon ng parangal sa tabi ng bawat nominado.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Football ng Palarong Pantag-init';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Paligsahang U-23 tuwing apat na taon, dalawang taon pagkatapos ng World Championship. Ang pagbabago ay may bisa simula sa susunod na cycle.';
 
   @override
   String matchAggregateShort(int home, int away) {

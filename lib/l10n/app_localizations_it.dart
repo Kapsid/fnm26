@@ -24976,21 +24976,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Il calcio dei Giochi estivi è disattivato in questa carriera. Attivalo nelle Impostazioni: partirà dal prossimo ciclo.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Il calcio dei Giochi estivi parte dal prossimo ciclo.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: ogni quattro anni, 16 nazionali U-23 con al massimo $max fuori quota ciascuna. Non conta per il ranking mondiale.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: disattivato in questa carriera. Attiva il torneo nelle Impostazioni: partirà dal prossimo ciclo.';
   }
 
   @override
@@ -25019,9 +25010,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get summerGamesNoHistory => 'Nessuna edizione ancora disputata.';
 
   @override
-  String get settingsCareerHeading => 'Questa carriera';
-
-  @override
   String get settingsGameHeading => 'Impostazioni di gioco';
 
   @override
@@ -25031,13 +25019,6 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Presenze, gol, assist e porte inviolate dell\'anno del premio accanto a ogni candidato.';
-
-  @override
-  String get settingsSummerGamesTitle => 'Calcio ai Giochi estivi';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Un torneo U-23 ogni quattro anni, due anni dopo il Campionato del mondo. La modifica vale dal prossimo ciclo.';
 
   @override
   String matchAggregateShort(int home, int away) {

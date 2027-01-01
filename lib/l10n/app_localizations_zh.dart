@@ -23989,19 +23989,11 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote => '本生涯已关闭夏季运动会足球。可在设置中开启：将从下一周期开始。';
-
-  @override
   String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name：每四年一届，16支U23球队参赛，每队最多$max名超龄球员。不计入世界排名。';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name：本生涯已关闭。可在设置中开启：将从下一周期开始。';
   }
 
   @override
@@ -24029,9 +24021,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get summerGamesNoHistory => '尚未举办过任何一届。';
 
   @override
-  String get settingsCareerHeading => '本生涯';
-
-  @override
   String get settingsGameHeading => '游戏设置';
 
   @override
@@ -24039,12 +24028,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsBallotStatsBlurb => '在每位候选人旁显示评奖年度的出场、进球、助攻和零封。';
-
-  @override
-  String get settingsSummerGamesTitle => '夏季运动会足球';
-
-  @override
-  String get settingsSummerGamesBlurb => '每四年一届的U23赛事，在世界锦标赛两年后举行。更改从下一周期起生效。';
 
   @override
   String matchAggregateShort(int home, int away) {

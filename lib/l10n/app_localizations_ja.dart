@@ -24010,20 +24010,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'このキャリアでは夏季競技大会のサッカーがオフです。設定でオンにすると、次のサイクルから始まります。';
-
-  @override
   String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name：4年に一度、U-23の16チームが出場し、各チーム最大$max人のオーバーエイジを登録できる。世界ランキングには反映されない。';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name：このキャリアではオフです。設定でオンにすると、次のサイクルから始まります。';
   }
 
   @override
@@ -24051,9 +24042,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get summerGamesNoHistory => 'まだ大会は開催されていない。';
 
   @override
-  String get settingsCareerHeading => 'このキャリア';
-
-  @override
   String get settingsGameHeading => 'ゲーム設定';
 
   @override
@@ -24061,13 +24049,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsBallotStatsBlurb => '各候補の横に、表彰年の試合数・得点・アシスト・完封数を表示します。';
-
-  @override
-  String get settingsSummerGamesTitle => '夏季競技大会のサッカー';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      '4年に一度、世界選手権の2年後に行われるU-23の大会。変更は次のサイクルから反映されます。';
 
   @override
   String matchAggregateShort(int home, int away) {

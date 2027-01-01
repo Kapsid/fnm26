@@ -24757,21 +24757,12 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get summerGamesOffNote =>
-      'Sepak bola Pesta Olahraga Musim Panas nonaktif di karier ini. Aktifkan di Pengaturan: dimulai pada siklus berikutnya.';
-
-  @override
   String get summerGamesNextCycleNote =>
       'Sepak bola Pesta Olahraga Musim Panas dimulai pada siklus berikutnya.';
 
   @override
   String summerGamesAboutNamed(String name, int max) {
     return '$name: setiap empat tahun, 16 tim U-23 dengan paling banyak $max pemain senior per tim. Tidak dihitung untuk peringkat dunia.';
-  }
-
-  @override
-  String summerGamesOffNoteNamed(String name) {
-    return '$name: nonaktif di karier ini. Aktifkan turnamen ini di Pengaturan: dimulai pada siklus berikutnya.';
   }
 
   @override
@@ -24799,9 +24790,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get summerGamesNoHistory => 'Belum ada edisi yang dimainkan.';
 
   @override
-  String get settingsCareerHeading => 'Karier ini';
-
-  @override
   String get settingsGameHeading => 'Pengaturan game';
 
   @override
@@ -24811,14 +24799,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get settingsBallotStatsBlurb =>
       'Laga, gol, assist, dan clean sheet tahun penghargaan di samping setiap nomine.';
-
-  @override
-  String get settingsSummerGamesTitle =>
-      'Sepak bola Pesta Olahraga Musim Panas';
-
-  @override
-  String get settingsSummerGamesBlurb =>
-      'Turnamen U-23 setiap empat tahun, dua tahun setelah Kejuaraan Dunia. Perubahan berlaku mulai siklus berikutnya.';
 
   @override
   String matchAggregateShort(int home, int away) {
