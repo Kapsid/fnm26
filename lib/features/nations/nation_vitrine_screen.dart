@@ -937,8 +937,8 @@ class _CollapsedBar extends StatelessWidget {
 
 /// One W/D/L result as a small pip, told apart as on the match preview: a win
 /// is filled, a draw outlined, a defeat only a dim letter.
-class _FormPip extends StatelessWidget {
-  const _FormPip(this.outcome);
+class FormPip extends StatelessWidget {
+  const FormPip(this.outcome, {super.key});
 
   final String outcome;
 

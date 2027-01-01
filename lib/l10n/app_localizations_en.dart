@@ -26094,7 +26094,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onlineCareerLoad => 'Load the news';
 
   @override
-  String get onlineOnTurn => 'on turn';
+  String get onlineOnTurn => 'On turn';
 
   @override
   String get achComebacks => 'Comeback Kings';
@@ -26306,4 +26306,58 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medal';
+
+  @override
+  String get onlinePickTeamFirst => 'Pick a team first';
+
+  @override
+  String get onlineMayPlay => 'Can play now';
+
+  @override
+  String get onlinePlayedWaits => 'Played, waiting for the others';
+
+  @override
+  String get onlineWaitsTurn => 'Waiting for their turn';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$player is on turn, you can play too';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Played. Waiting for $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Your match is played. It counts in the career once your turn comes.';
+
+  @override
+  String get onlineCareerRecord => 'Record in the career';
+
+  @override
+  String get onlineTeamPage => 'Team page';
+
+  @override
+  String get onlineSaveClose => 'Save and close for everyone';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'The career will be saved and nobody can play until you open it again. Turn time stops in the meantime.';
+
+  @override
+  String get onlineClosed => 'Saved and closed';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player has saved and closed the career. It goes on once it is opened again.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'You have saved and closed the career. The others wait until you open it again.';
+
+  @override
+  String get onlineOpenAgain => 'Open for everyone';
 }

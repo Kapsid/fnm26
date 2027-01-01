@@ -177,6 +177,10 @@ export async function game(env: Env, me: Player, id: string) {
   return g;
 }
 
+export async function aheads(env: Env, me: Player, id: string) {
+  return ok(await stub(env, id).aheads(me.id));
+}
+
 /** Pieces of a shared career, by their names with commas between them. */
 export async function parts(env: Env, me: Player, id: string, names: string) {
   const all = names.split(",").filter((n) => n !== "");

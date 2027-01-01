@@ -865,7 +865,7 @@ class _ResultRow extends StatelessWidget {
       careerId: careerId,
       opponent: d.nations[c.opponentId],
       opponentId: c.opponentId,
-      lead: _FormPip(c.outcome),
+      lead: FormPip(c.outcome),
       detail: _MatchDetail(
         d: d,
         f: f,

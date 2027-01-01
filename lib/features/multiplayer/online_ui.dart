@@ -144,7 +144,7 @@ class OnlineRow extends StatelessWidget {
   final String title;
   final String? note;
 
-  /// A nation's code, for the disc in front.
+  /// A nation's code, for the disc in front; empty while there is no nation.
   final String? flag;
   final Widget? trailing;
   final VoidCallback? onTap;
@@ -165,7 +165,7 @@ class OnlineRow extends StatelessWidget {
           child: Row(
             children: [
               if (flag case final code?) ...[
-                FlagDisc(code, size: 36),
+                if (code.isEmpty) const _NoFlag() else FlagDisc(code, size: 36),
                 const SizedBox(width: 12),
               ],
               Expanded(
@@ -200,6 +200,24 @@ class OnlineRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The disc of a team that has not been picked yet.
+class _NoFlag extends StatelessWidget {
+  const _NoFlag();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 36,
+    height: 36,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: AppColors.surfaceContainerHigh,
+      border: Border.all(color: AppColors.outline, width: 2),
+    ),
+    child: Text('?', style: AppTypography.titleMedium.copyWith(height: 1)),
+  );
 }
 
 /// [OnlineRow]s on one panel with a hairline between them.
@@ -578,8 +596,8 @@ class _OnlineCountdownState extends State<OnlineCountdown> {
   }
 }
 
-/// The silver bar over a room's game: the one on turn, [text] and how long
-/// they have.
+/// The thin silver bar over a room's game: the one on turn, [text] and how
+/// long they have.
 class OnlineTurnBar extends StatelessWidget {
   const OnlineTurnBar({
     required this.room,
@@ -591,6 +609,11 @@ class OnlineTurnBar extends StatelessWidget {
   final OnlineRoom room;
   final String text;
   final VoidCallback onTap;
+
+  static final TextStyle _ink = AppTypography.plainSmall.copyWith(
+    fontWeight: FontWeight.w700,
+    color: SilverPlate.ink,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -604,51 +627,35 @@ class OnlineTurnBar extends StatelessWidget {
           child: SafeArea(
             bottom: false,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 56),
+              constraints: const BoxConstraints(minHeight: 34),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: AppSpacing.marginMobile,
-                  vertical: AppSpacing.sm,
+                  vertical: 4,
                 ),
                 child: Row(
                   children: [
                     if (room.member(room.turn)?.flag case final code?) ...[
-                      FlagDisc(code, size: 32),
-                      const SizedBox(width: 12),
+                      FlagDisc(code, size: 20),
+                      const SizedBox(width: AppSpacing.sm),
                     ],
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            text,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.titleMedium.copyWith(
-                              fontSize: 15,
-                              color: SilverPlate.ink,
-                            ),
-                          ),
-                          Text(
-                            room.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: AppTypography.plainSmall.copyWith(
-                              color: SilverPlate.softInk,
-                            ),
-                          ),
-                        ],
+                      child: Text(
+                        text,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: _ink,
                       ),
                     ),
                     if (left != null && !room.expired)
                       OnlineCountdown(
                         left: left,
-                        builder: SilverPlateChip.new,
+                        builder: (text) => Text(text, style: _ink),
                       ),
-                    const SizedBox(width: 4),
+                    const SizedBox(width: 2),
                     const Icon(
                       Icons.chevron_right_rounded,
+                      size: 18,
                       color: SilverPlate.softInk,
                     ),
                   ],

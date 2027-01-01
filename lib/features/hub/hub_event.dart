@@ -383,6 +383,11 @@ final AutoDisposeFutureProviderFamily<HubEvent, int> nextEventProvider =
       careerId,
     ) async {
       if (ref.watch(sharedWaitProvider) case final wait?) {
+        final since = ref.watch(sharedAheadProvider);
+        if (since != null) {
+          final event = await _ownNextEvent(ref, careerId);
+          if (await _mayAhead(ref, careerId, event, since)) return event;
+        }
         final l = ref.watch(appLocalizationsProvider);
         return HubEvent(
           kind: HubEventKind.waiting,
@@ -392,7 +397,11 @@ final AutoDisposeFutureProviderFamily<HubEvent, int> nextEventProvider =
           icon: wait.news
               ? Icons.download_rounded
               : Icons.hourglass_empty_rounded,
-          subtitle: wait.news ? l.onlineCareerNews : l.onlineCareerWaitNote,
+          subtitle: wait.news
+              ? l.onlineCareerNews
+              : since == null
+              ? l.onlineCareerPlayedNote
+              : l.onlineCareerWaitNote,
         );
       }
       final event = await _ownNextEvent(ref, careerId);
@@ -400,6 +409,56 @@ final AutoDisposeFutureProviderFamily<HubEvent, int> nextEventProvider =
       if (shared == null) return event;
       return await _rivalsEvent(ref, shared, event) ?? event;
     });
+
+/// Whether [event] may be done while another manager is on turn. [since] is
+/// the day the career stands on in truth: what lies after it is his own guess
+/// at it, good enough for his own match and no ground for a ceremony.
+Future<bool> _mayAhead(
+  Ref ref,
+  int careerId,
+  HubEvent event,
+  DateTime since,
+) async {
+  final shared = ref.watch(sharedWorldProvider);
+  final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+  final me = (await shared?.seats.all())?.where((s) => s.active).firstOrNull;
+  if (shared == null || career == null || me == null) return false;
+  switch (event.kind) {
+    case HubEventKind.match:
+      return event.youthLevel == null &&
+          ((await shared.aheadOf(me))?.own ?? false);
+    case HubEventKind.advance:
+      return await shared.aheadOf(me) != null;
+    case HubEventKind.friendlies:
+      // A tournament of his own is the world's: it is for his turn.
+      final plan = await ref.watch(friendliesPlanProvider(careerId).future);
+      final cups = await ref.watch(
+        friendlyTournamentsProvider(careerId).future,
+      );
+      return plan == null || cups?.pendingIn(plan.windows) == null;
+    case HubEventKind.callUp ||
+        HubEventKind.budget ||
+        HubEventKind.ticketPricing ||
+        HubEventKind.warmUpOffer ||
+        HubEventKind.press ||
+        HubEventKind.grievance ||
+        HubEventKind.scandal ||
+        HubEventKind.managerSkills ||
+        HubEventKind.youthSetup ||
+        HubEventKind.sponsor ||
+        HubEventKind.trainingCamp:
+      return true;
+    case HubEventKind.draw ||
+        HubEventKind.tournamentKickoff ||
+        HubEventKind.awardsCeremony ||
+        HubEventKind.cupInvitation ||
+        HubEventKind.naturalization ||
+        HubEventKind.naturalizationScout:
+      return !career.inGameDate.isAfter(since);
+    case _:
+      return false;
+  }
+}
 
 /// What stands in front of the manager instead of [event] in a career he
 /// shares with others (see [SharedWorld]): handing the turn over, once the

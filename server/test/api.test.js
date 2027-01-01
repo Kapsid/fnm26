@@ -535,3 +535,63 @@ for (const limit of [180, 300, 900, 1800, 3600, 14400, 86400]) {
     }
   });
 }
+
+/** A shared career under way between [players], the first of them on turn. */
+async function sharing(players, extra = {}) {
+  const room = await good(players[0], "POST", "rooms", { ...settings, mode: "career", size: 5, limit: 180, career: 1, ...extra });
+  const at = `rooms/${room.id}`;
+  for (const p of players.slice(1)) await good(p, "POST", "join", { code: room.code, engine: 1, career: 1 });
+  for (const [i, p] of players.entries()) {
+    await good(p, "POST", `${at}/team`, { nation: 10 + i });
+    await good(p, "POST", `${at}/ready`, { ready: true });
+  }
+  const seats = Object.fromEntries(players.map((p, i) => [p.id, 10 + i]));
+  return { at, now: await good(players[0], "POST", `${at}/start`, { state: "s1", parts: [], next: players[0].id, seats }) };
+}
+
+test("a match played ahead of its turn is kept, and filed by whoever brings the turn", async () => {
+  const [a, b, c, d] = [await player(), await player(), await player(), await player()];
+  const { at } = await sharing([a, b, c]);
+  const seen = { fixture: 8, opponent: 99, goalsFor: 2, goalsAgainst: 1 };
+  await refused("bad_request", b, "POST", `${at}/ahead`, { id: "?", data: "x", match: seen });
+  await refused("not_member", d, "POST", `${at}/ahead`, { id: "b1", data: "x", match: seen });
+  await good(b, "POST", `${at}/ahead`, { id: "b1", data: "squad", match: null });
+  let now = await good(b, "POST", `${at}/ahead`, { id: "b2", data: "match", match: seen });
+  assert.deepEqual([now.version, now.turn.player, now.ahead[b.id]], [1, a.id, { id: "b2", match: seen }]);
+  await good(c, "POST", `${at}/ahead`, { id: "c1", data: "theirs", match: null });
+  assert.deepEqual((await good(a, "GET", `${at}/ahead`)).ahead, {
+    [b.id]: { id: "b2", data: "match" }, [c.id]: { id: "c1", data: "theirs" },
+  });
+  // A's turn brings B's match along, and the turn goes past B. What C has
+  // sent anew in the meantime stays.
+  const turn = { version: 1, state: "s2", parts: [], next: c.id };
+  now = await good(a, "POST", `${at}/career`, {
+    ...turn, used: { [b.id]: "b2", [c.id]: "c0" },
+    matches: [{ fixture: 7, opponent: 50, outcome: 1 }, { ...seen, outcome: 1, player: b.id }],
+  });
+  assert.deepEqual(now.log.map((t) => [t.player, t.by]), [[a.id, "player"], [b.id, "player"]]);
+  assert.deepEqual([now.turn.player, Object.keys(now.ahead)], [c.id, [c.id]]);
+  // A turn that has been played ahead is anybody's to file, as its manager's.
+  await refused("not_your_turn", a, "POST", `${at}/career`, { ...turn, version: 2, matches: [] });
+  await good(c, "POST", `${at}/ahead`, { id: "c2", data: "x", match: { ...seen, fixture: 9 } });
+  now = await good(a, "POST", `${at}/career`, {
+    ...turn, version: 2, next: a.id, used: { [c.id]: "c2" }, matches: [{ ...seen, fixture: 9, outcome: 1 }],
+  });
+  assert.deepEqual([now.log[2].player, now.log[2].by, now.ahead], [c.id, "player", {}]);
+});
+
+test("the host saves a career and closes it for everybody", async () => {
+  const [a, b] = [await player(), await player()];
+  const { at } = await sharing([a, b]);
+  await refused("host_only", b, "POST", `${at}/pause`, { on: true });
+  let now = await good(a, "POST", `${at}/pause`, { on: true });
+  assert.deepEqual([now.settings.paused, now.turn.deadline, now.turn.expired], [true, null, false]);
+  assert.equal((await good(b, "GET", "rooms")).rooms[0].settings.paused, true);
+  // A match that was being played then is still handed in, and no time runs.
+  now = await good(a, "POST", `${at}/career`, { version: 1, state: "s2", parts: [], next: b.id, matches: [{ fixture: 7 }] });
+  assert.deepEqual([now.version, now.turn.player, now.turn.deadline], [2, b.id, null]);
+  now = await good(a, "POST", `${at}/pause`, { on: false });
+  assert.equal(now.settings.paused, undefined);
+  const left = now.turn.deadline - now.now;
+  assert.ok(left > 170_000 && left <= 180_000, `${left}`);
+});

@@ -6672,5 +6672,20 @@
   "achStepChampionship": "البطولة",
   "achStepTitle": "اللقب",
   "achStepWorlds": "بطولة العالم",
-  "achStepMedal": "ميدالية"
+  "achStepMedal": "ميدالية",
+  "onlinePickTeamFirst": "اختر منتخبًا أولًا",
+  "onlineMayPlay": "يمكنه اللعب الآن",
+  "onlinePlayedWaits": "لعب وينتظر الآخرين",
+  "onlineWaitsTurn": "ينتظر دوره",
+  "onlineBothPlay": "الدور على {player}، ويمكنك اللعب أيضًا",
+  "onlinePlayedWaitsFor": "لعبت مباراتك. في انتظار {player}",
+  "onlineCareerPlayedNote": "لُعبت مباراتك. ستُحتسب في المسيرة عندما يحين دورك.",
+  "onlineCareerRecord": "السجل في المسيرة",
+  "onlineTeamPage": "صفحة المنتخب",
+  "onlineSaveClose": "حفظ وإغلاق للجميع",
+  "onlineSaveCloseBody": "ستُحفظ المسيرة ولن يتمكن أحد من اللعب حتى تفتحها من جديد. يتوقف وقت الدور خلال ذلك.",
+  "onlineClosed": "محفوظة ومغلقة",
+  "onlineClosedBy": "حفظ {player} المسيرة وأغلقها. ستُستأنف عند فتحها من جديد.",
+  "onlineClosedMine": "لقد حفظت المسيرة وأغلقتها. ينتظر الآخرون حتى تفتحها من جديد.",
+  "onlineOpenAgain": "فتح للجميع"
 }

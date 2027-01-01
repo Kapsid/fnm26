@@ -15,7 +15,13 @@ class _NationSelectTabletLayout extends ConsumerStatefulWidget {
   const _NationSelectTabletLayout({
     required this.previewId,
     required this.onPreview,
+    this.room,
+    this.onRandom,
   });
+
+  /// As [NationSelectScreen.room], and its draw by lot.
+  final RoomPick? room;
+  final ValueChanged<List<Nation>>? onRandom;
 
   /// The nation the manager last tapped, or null before the first tap.
   final int? previewId;
@@ -50,11 +56,14 @@ class _NationSelectTabletLayoutState
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     // The world chosen on the chip: its names, ranks and squads.
-    final world = ref.watch(newGameWorldProvider);
-    final nationsAsync = ref.watch(newGameNationsProvider(world));
-    final strengths =
+    final room = widget.room;
+    final world = room == null ? ref.watch(newGameWorldProvider) : null;
+    final all = ref.watch(newGameNationsProvider(world));
+    final nationsAsync = room == null ? all : all.whenData(room._of);
+    final rated =
         ref.watch(newGameStrengthsProvider(world)).valueOrNull ??
         const <int, NationStrength>{};
+    final strengths = room?._rated(rated) ?? rated;
     final selectedConf = ref.watch(selectedConfederationProvider);
     final query = ref.watch(nationSearchProvider).trim().toLowerCase();
     return Scaffold(
@@ -67,8 +76,18 @@ class _NationSelectTabletLayoutState
               search: _search,
               onSearch: (v) =>
                   ref.read(nationSearchProvider.notifier).state = v,
-              onRandom: () => _startRandom(context, nationsAsync.valueOrNull),
-              onBottom: () => context.go(Routes.startFromBottom),
+              onRandom: () {
+                final nations = nationsAsync.valueOrNull;
+                if (widget.onRandom case final random?) {
+                  random(nations ?? const []);
+                } else {
+                  _startRandom(context, nations);
+                }
+              },
+              onBottom: room == null
+                  ? () => context.go(Routes.startFromBottom)
+                  : null,
+              onBack: room?.onBack,
             ),
             Expanded(
               child: nationsAsync.when(
@@ -83,11 +102,13 @@ class _NationSelectTabletLayoutState
                   final shown = _filterNations(nations, selectedConf, query);
                   // The pick while it is on show, else the first tile: the
                   // pane is never empty while there are tiles.
+                  final free = [
+                    for (final n in shown)
+                      if (!(room?.taken.containsKey(n.id) ?? false)) n,
+                  ];
                   final previewed =
-                      shown
-                          .where((n) => n.id == widget.previewId)
-                          .firstOrNull ??
-                      shown.firstOrNull;
+                      free.where((n) => n.id == widget.previewId).firstOrNull ??
+                      free.firstOrNull;
                   return Row(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -144,6 +165,7 @@ class _NationSelectTabletLayoutState
                                           key: NationSelectScreen.tileKey(n.id),
                                           nation: n,
                                           strength: strengths[n.id],
+                                          takenBy: room?.taken[n.id],
                                           selected: n.id == previewed?.id,
                                           onTap: () => widget.onPreview(n.id),
                                         );
@@ -164,7 +186,7 @@ class _NationSelectTabletLayoutState
                           color: AppColors.surfaceContainerLow,
                           child: previewed == null
                               ? MasterDetailPlaceholder(text: l.nationsNoMatch)
-                              : _PreviewPane(nation: previewed),
+                              : _PreviewPane(nation: previewed, room: room),
                         ),
                       ),
                     ],
@@ -195,12 +217,16 @@ class _TabletTopBar extends StatelessWidget {
     required this.onSearch,
     required this.onRandom,
     required this.onBottom,
+    this.onBack,
   });
 
   final TextEditingController search;
   final ValueChanged<String> onSearch;
   final VoidCallback onRandom;
-  final VoidCallback onBottom;
+
+  /// Null for a room's team, which is picked in the room's own world.
+  final VoidCallback? onBottom;
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -232,9 +258,11 @@ class _TabletTopBar extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  onTap: () => context.canPop()
-                      ? context.pop()
-                      : context.go(Routes.home),
+                  onTap:
+                      onBack ??
+                      () => context.canPop()
+                          ? context.pop()
+                          : context.go(Routes.home),
                   child: const Icon(
                     Icons.arrow_back,
                     size: 18,
@@ -259,9 +287,11 @@ class _TabletTopBar extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 12),
-          // The world the career will start in (Default or a database).
-          const Flexible(child: WorldChip()),
+          if (onBottom != null) ...[
+            const SizedBox(width: 12),
+            // The world the career will start in (Default or a database).
+            const Flexible(child: WorldChip()),
+          ],
           const SizedBox(width: 12),
           SizedBox(
             width: 260,
@@ -295,12 +325,14 @@ class _TabletTopBar extends StatelessWidget {
             label: l.nationsRandomTeam,
             onTap: onRandom,
           ),
-          const SizedBox(width: 12),
-          _BarModeButton(
-            icon: Icons.trending_down_rounded,
-            label: l.nationsFromTheBottom,
-            onTap: onBottom,
-          ),
+          if (onBottom case final bottom?) ...[
+            const SizedBox(width: 12),
+            _BarModeButton(
+              icon: Icons.trending_down_rounded,
+              label: l.nationsFromTheBottom,
+              onTap: bottom,
+            ),
+          ],
         ],
       ),
     );
@@ -467,6 +499,7 @@ class _NationTile extends StatelessWidget {
     required this.strength,
     required this.selected,
     required this.onTap,
+    this.takenBy,
     super.key,
   });
 
@@ -475,11 +508,22 @@ class _NationTile extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
+  /// The other manager of the room who has it: it cannot be picked.
+  final String? takenBy;
+
   @override
   Widget build(BuildContext context) {
+    final tile = _tile(context);
+    return takenBy == null
+        ? tile
+        : IgnorePointer(child: Opacity(opacity: 0.5, child: tile));
+  }
+
+  Widget _tile(BuildContext context) {
     final s = strength;
     return Semantics(
       button: true,
+      enabled: takenBy == null,
       selected: selected,
       child: Material(
         color: Colors.transparent,
@@ -546,7 +590,18 @@ class _NationTile extends StatelessWidget {
                             height: 1.2,
                           ),
                         ),
-                        if (s != null) ...[
+                        if (takenBy case final by?) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            by,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppTypography.bodySmall.copyWith(
+                              fontSize: 11,
+                              color: AppColors.onSurface,
+                            ),
+                          ),
+                        ] else if (s != null) ...[
                           const SizedBox(height: 2),
                           _OverallLine(overall: s.overall),
                         ],
@@ -684,9 +739,10 @@ class _ShownCount extends StatelessWidget {
 
 /// The previewed nation and the one button that takes its job.
 class _PreviewPane extends StatelessWidget {
-  const _PreviewPane({required this.nation});
+  const _PreviewPane({required this.nation, this.room});
 
   final Nation nation;
+  final RoomPick? room;
 
   @override
   Widget build(BuildContext context) {
@@ -709,15 +765,18 @@ class _PreviewPane extends StatelessWidget {
             key: NationSelectScreen.manageKey,
             label: l.nationsManage(nation.name),
             icon: Icons.play_arrow_rounded,
-            onPressed: () =>
-                context.go('${Routes.newGame}?nationId=${nation.id}'),
+            onPressed: () => _manage(context, nation.id, room: room),
           ),
-          const SizedBox(height: AppSpacing.sm),
-          Text(
-            l.nationsManagerNext,
-            textAlign: TextAlign.center,
-            style: AppTypography.labelSmall.copyWith(color: AppColors.outline),
-          ),
+          if (room == null) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              l.nationsManagerNext,
+              textAlign: TextAlign.center,
+              style: AppTypography.labelSmall.copyWith(
+                color: AppColors.outline,
+              ),
+            ),
+          ],
         ],
       ),
     );

@@ -25994,7 +25994,7 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onlineCareerLoad => 'Újdonságok betöltése';
 
   @override
-  String get onlineOnTurn => 'most jön';
+  String get onlineOnTurn => 'Most jön';
 
   @override
   String get achComebacks => 'A fordítás királyai';
@@ -26202,4 +26202,58 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Érem';
+
+  @override
+  String get onlinePickTeamFirst => 'Előbb válassz csapatot';
+
+  @override
+  String get onlineMayPlay => 'Most játszhat';
+
+  @override
+  String get onlinePlayedWaits => 'Lejátszotta, a többiekre vár';
+
+  @override
+  String get onlineWaitsTurn => 'A sorára vár';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Most jön: $player, te is játszhatsz';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Lejátszva. Várakozás: $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'A meccsedet lejátszottad. Akkor számít bele a karrierbe, amikor te jössz.';
+
+  @override
+  String get onlineCareerRecord => 'Mérleg a karrierben';
+
+  @override
+  String get onlineTeamPage => 'A csapat oldala';
+
+  @override
+  String get onlineSaveClose => 'Mentés és bezárás mindenkinek';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'A karrier mentésre kerül, és senki sem játszhat, amíg újra meg nem nyitod. A lépésidő addig áll.';
+
+  @override
+  String get onlineClosed => 'Mentve és bezárva';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player mentette és bezárta a karriert. Akkor folytatódik, amikor újra megnyílik.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Mentetted és bezártad a karriert. A többiek arra várnak, hogy újra megnyisd.';
+
+  @override
+  String get onlineOpenAgain => 'Megnyitás mindenkinek';
 }

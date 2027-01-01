@@ -114,6 +114,7 @@ const Set<String> tabletReadyPaths = <String>{
   Routes.monthly,
   Routes.monthlyChallenge,
   Routes.careerRoom,
+  Routes.careerManager,
   ...Routes.onlineRoutes,
   ...Routes.classicRoutes,
   Routes.editor,

@@ -26028,7 +26028,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get onlineCareerLoad => 'Muatkan yang baharu';
 
   @override
-  String get onlineOnTurn => 'sedang giliran';
+  String get onlineOnTurn => 'Sedang giliran';
 
   @override
   String get achComebacks => 'Raja Kebangkitan';
@@ -26239,4 +26239,58 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Pingat';
+
+  @override
+  String get onlinePickTeamFirst => 'Pilih pasukan dahulu';
+
+  @override
+  String get onlineMayPlay => 'Boleh bermain sekarang';
+
+  @override
+  String get onlinePlayedWaits => 'Sudah bermain, menunggu yang lain';
+
+  @override
+  String get onlineWaitsTurn => 'Menunggu giliran';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Giliran $player, anda juga boleh bermain';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Sudah dimainkan. Menunggu $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Perlawanan anda sudah dimainkan. Ia dikira dalam kerjaya apabila tiba giliran anda.';
+
+  @override
+  String get onlineCareerRecord => 'Rekod dalam kerjaya';
+
+  @override
+  String get onlineTeamPage => 'Halaman pasukan';
+
+  @override
+  String get onlineSaveClose => 'Simpan dan tutup untuk semua';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Kerjaya akan disimpan dan tiada sesiapa boleh bermain sehingga anda membukanya semula. Masa giliran berhenti sementara itu.';
+
+  @override
+  String get onlineClosed => 'Disimpan dan ditutup';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player telah menyimpan dan menutup kerjaya. Ia bersambung apabila dibuka semula.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Anda telah menyimpan dan menutup kerjaya. Yang lain menunggu anda membukanya semula.';
+
+  @override
+  String get onlineOpenAgain => 'Buka untuk semua';
 }

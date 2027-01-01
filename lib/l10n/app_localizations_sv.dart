@@ -26039,7 +26039,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onlineCareerLoad => 'Ladda nytt';
 
   @override
-  String get onlineOnTurn => 'på tur';
+  String get onlineOnTurn => 'På tur';
 
   @override
   String get achComebacks => 'Comebackkungar';
@@ -26250,4 +26250,58 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medalj';
+
+  @override
+  String get onlinePickTeamFirst => 'Välj ett lag först';
+
+  @override
+  String get onlineMayPlay => 'Kan spela nu';
+
+  @override
+  String get onlinePlayedWaits => 'Har spelat, väntar på de andra';
+
+  @override
+  String get onlineWaitsTurn => 'Väntar på sin tur';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$player är på tur, du kan också spela';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Spelat. Väntar på $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Din match är spelad. Den räknas i karriären när det blir din tur.';
+
+  @override
+  String get onlineCareerRecord => 'Facit i karriären';
+
+  @override
+  String get onlineTeamPage => 'Lagets sida';
+
+  @override
+  String get onlineSaveClose => 'Spara och stäng för alla';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Karriären sparas och ingen kan spela förrän du öppnar den igen. Turens tid står stilla under tiden.';
+
+  @override
+  String get onlineClosed => 'Sparad och stängd';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player har sparat och stängt karriären. Den fortsätter när den öppnas igen.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Du har sparat och stängt karriären. De andra väntar tills du öppnar den igen.';
+
+  @override
+  String get onlineOpenAgain => 'Öppna för alla';
 }

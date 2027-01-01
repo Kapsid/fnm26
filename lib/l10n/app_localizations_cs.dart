@@ -26480,7 +26480,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onlineCareerLoad => 'Načíst novinky';
 
   @override
-  String get onlineOnTurn => 'na tahu';
+  String get onlineOnTurn => 'Na tahu';
 
   @override
   String get achComebacks => 'Obrat';
@@ -26694,4 +26694,58 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medaile';
+
+  @override
+  String get onlinePickTeamFirst => 'Nejdřív vyberte tým';
+
+  @override
+  String get onlineMayPlay => 'Může hrát';
+
+  @override
+  String get onlinePlayedWaits => 'Odehráno, čeká na ostatní';
+
+  @override
+  String get onlineWaitsTurn => 'Čeká na svůj tah';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Na tahu je $player, hrát můžete i vy';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Odehráno. Čeká se: $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Váš zápas je odehraný. Do kariéry se započítá, až na vás přijde tah.';
+
+  @override
+  String get onlineCareerRecord => 'Bilance v kariéře';
+
+  @override
+  String get onlineTeamPage => 'Stránka týmu';
+
+  @override
+  String get onlineSaveClose => 'Uložit a ukončit všem';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Kariéra se uloží a nikdo nebude moct hrát, dokud ji znovu neotevřete. Čas na tah mezitím stojí.';
+
+  @override
+  String get onlineClosed => 'Uloženo a ukončeno';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player má kariéru uloženou a ukončenou. Pokračovat se bude, až ji znovu otevře.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Kariéru jste uložili a ukončili. Ostatní čekají, až ji znovu otevřete.';
+
+  @override
+  String get onlineOpenAgain => 'Otevřít všem';
 }

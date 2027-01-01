@@ -26419,7 +26419,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get onlineCareerLoad => 'Учитај новости';
 
   @override
-  String get onlineOnTurn => 'на потезу';
+  String get onlineOnTurn => 'На потезу';
 
   @override
   String get achComebacks => 'Краљеви преокрета';
@@ -26627,4 +26627,58 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Медаља';
+
+  @override
+  String get onlinePickTeamFirst => 'Прво изабери тим';
+
+  @override
+  String get onlineMayPlay => 'Може да игра сада';
+
+  @override
+  String get onlinePlayedWaits => 'Одиграно, чека остале';
+
+  @override
+  String get onlineWaitsTurn => 'Чека свој ред';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'На потезу: $player, можеш да играш и ти';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Одиграно. Чека се $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Твоја утакмица је одиграна. У каријеру се рачуна кад дођеш на ред.';
+
+  @override
+  String get onlineCareerRecord => 'Учинак у каријери';
+
+  @override
+  String get onlineTeamPage => 'Страница тима';
+
+  @override
+  String get onlineSaveClose => 'Сачувај и затвори свима';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Каријера ће бити сачувана и нико неће моћи да игра док је поново не отвориш. Време за потез дотле стоји.';
+
+  @override
+  String get onlineClosed => 'Сачувано и затворено';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player има сачувану и затворену каријеру. Наставља се кад се поново отвори.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Каријера је сачувана и затворена. Остали чекају да је поново отвориш.';
+
+  @override
+  String get onlineOpenAgain => 'Отвори свима';
 }

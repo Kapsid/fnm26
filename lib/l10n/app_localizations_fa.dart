@@ -26220,4 +26220,58 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get achStepMedal => 'مدال';
+
+  @override
+  String get onlinePickTeamFirst => 'اول یک تیم انتخاب کنید';
+
+  @override
+  String get onlineMayPlay => 'اکنون می‌تواند بازی کند';
+
+  @override
+  String get onlinePlayedWaits => 'بازی کرده، در انتظار دیگران';
+
+  @override
+  String get onlineWaitsTurn => 'در انتظار نوبت خود';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'نوبت $player است، شما هم می‌توانید بازی کنید';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'بازی شد. در انتظار $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'بازی شما انجام شده است. وقتی نوبت شما برسد در دوران حرفه‌ای حساب می‌شود.';
+
+  @override
+  String get onlineCareerRecord => 'کارنامه در این دوران';
+
+  @override
+  String get onlineTeamPage => 'صفحه تیم';
+
+  @override
+  String get onlineSaveClose => 'ذخیره و بستن برای همه';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'دوران حرفه‌ای ذخیره می‌شود و تا وقتی دوباره آن را باز نکنید کسی نمی‌تواند بازی کند. زمان نوبت در این مدت متوقف می‌ماند.';
+
+  @override
+  String get onlineClosed => 'ذخیره و بسته شده';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player دوران حرفه‌ای را ذخیره کرده و بسته است. با باز شدن دوباره ادامه پیدا می‌کند.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'شما دوران حرفه‌ای را ذخیره کرده و بسته‌اید. دیگران منتظرند تا دوباره آن را باز کنید.';
+
+  @override
+  String get onlineOpenAgain => 'باز کردن برای همه';
 }

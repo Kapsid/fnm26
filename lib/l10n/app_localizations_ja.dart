@@ -25358,4 +25358,56 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get achStepMedal => 'メダル';
+
+  @override
+  String get onlinePickTeamFirst => '先にチームを選んでください';
+
+  @override
+  String get onlineMayPlay => '今プレイできます';
+
+  @override
+  String get onlinePlayedWaits => '試合済み、他の人を待っています';
+
+  @override
+  String get onlineWaitsTurn => '順番を待っています';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$playerの番です。あなたもプレイできます';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return '試合済み。$playerを待っています';
+  }
+
+  @override
+  String get onlineCareerPlayedNote => 'あなたの試合は終わりました。順番が来るとキャリアに反映されます。';
+
+  @override
+  String get onlineCareerRecord => 'キャリアでの成績';
+
+  @override
+  String get onlineTeamPage => 'チームのページ';
+
+  @override
+  String get onlineSaveClose => '保存して全員分を終了';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'キャリアは保存され、もう一度開くまで誰もプレイできません。その間、持ち時間は止まります。';
+
+  @override
+  String get onlineClosed => '保存して終了済み';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$playerがキャリアを保存して終了しました。再び開かれると続きから始まります。';
+  }
+
+  @override
+  String get onlineClosedMine => 'キャリアを保存して終了しました。他の人はあなたが再び開くのを待っています。';
+
+  @override
+  String get onlineOpenAgain => '全員に開く';
 }

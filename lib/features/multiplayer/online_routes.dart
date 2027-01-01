@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/domain/services/campaign/monthly_challenges.dart';
 import 'package:fnm/features/multiplayer/backup_screens.dart';
+import 'package:fnm/features/multiplayer/career_overview.dart';
 import 'package:fnm/features/multiplayer/career_room_screens.dart';
 import 'package:fnm/features/multiplayer/live_match.dart';
 import 'package:fnm/features/multiplayer/monthly_board_screen.dart';
@@ -78,6 +79,17 @@ List<GoRoute> onlineGoRoutes(DateTime Function() clock) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0,
+      ),
+    ),
+    GoRoute(
+      path: Routes.careerManager,
+      builder: (context, state) => CareerManagerScreen(
+        careerId:
+            int.tryParse(
+              state.uri.queryParameters['careerId'] ?? '',
+            ) ??
+            0,
+        player: state.uri.queryParameters['player'] ?? '',
       ),
     ),
     GoRoute(

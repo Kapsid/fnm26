@@ -76,6 +76,16 @@ final Provider<Future<String?> Function()> pushTokenProvider = Provider(
       () async => null,
 );
 
+/// Word of a room that the player has tapped on: what it was ('invite' or
+/// 'turn') and the room.
+typedef PushTap = ({String kind, String room});
+
+/// The taps, the one that opened the game among them. None before the
+/// game is built with the phones' messaging service.
+final Provider<Stream<PushTap>> pushTapsProvider = Provider(
+  (ref) => const Stream.empty(),
+);
+
 /// Has the server tell this phone of invitations and turns, in the words of
 /// the game's language. Once per start of the game, and again with a change
 /// of the language or the profile. News is no reason to fail anything.

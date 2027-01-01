@@ -98,6 +98,8 @@ async function route(request: Request, env: Env): Promise<unknown> {
       return rooms.leave(env, me, id);
     case "GET rooms/*/game":
       return rooms.game(env, me, id);
+    case "GET rooms/*/ahead":
+      return rooms.aheads(env, me, id);
     case "GET rooms/*/parts":
       return rooms.parts(env, me, id, url.searchParams.get("names") ?? "");
     case "GET rooms/*/live":

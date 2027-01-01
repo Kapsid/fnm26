@@ -6672,5 +6672,20 @@
   "achStepChampionship": "選手権",
   "achStepTitle": "タイトル",
   "achStepWorlds": "世界選手権",
-  "achStepMedal": "メダル"
+  "achStepMedal": "メダル",
+  "onlinePickTeamFirst": "先にチームを選んでください",
+  "onlineMayPlay": "今プレイできます",
+  "onlinePlayedWaits": "試合済み、他の人を待っています",
+  "onlineWaitsTurn": "順番を待っています",
+  "onlineBothPlay": "{player}の番です。あなたもプレイできます",
+  "onlinePlayedWaitsFor": "試合済み。{player}を待っています",
+  "onlineCareerPlayedNote": "あなたの試合は終わりました。順番が来るとキャリアに反映されます。",
+  "onlineCareerRecord": "キャリアでの成績",
+  "onlineTeamPage": "チームのページ",
+  "onlineSaveClose": "保存して全員分を終了",
+  "onlineSaveCloseBody": "キャリアは保存され、もう一度開くまで誰もプレイできません。その間、持ち時間は止まります。",
+  "onlineClosed": "保存して終了済み",
+  "onlineClosedBy": "{player}がキャリアを保存して終了しました。再び開かれると続きから始まります。",
+  "onlineClosedMine": "キャリアを保存して終了しました。他の人はあなたが再び開くのを待っています。",
+  "onlineOpenAgain": "全員に開く"
 }

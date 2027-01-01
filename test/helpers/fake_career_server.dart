@@ -33,6 +33,9 @@ class FakeCareerServer {
   String? turn;
   bool expired = false;
   int version = 0;
+
+  /// What was played ahead of its turn, by player, as it was sent.
+  final Map<String, JsonMap> ahead = {};
   bool down = false;
 
   /// How many matches it was told of as they were kicked off.
@@ -116,6 +119,13 @@ class FakeCareerServer {
       case 'POST rooms/r1/parts':
         parts.addAll((body['parts']! as Map).cast());
         return {};
+      case 'GET rooms/r1/ahead':
+        return {'ahead': ahead};
+      case 'POST rooms/r1/ahead':
+        ahead[me] = body;
+      case 'POST rooms/r1/pause':
+        if (members.first['id'] != me) return {'error': 'host_only'};
+        settings['paused'] = body['on'] == true;
       case 'POST rooms/r1/match':
         if (body['version'] != version) return {'error': 'stale'};
         if (turn != me) return {'error': 'not_your_turn'};
@@ -123,17 +133,26 @@ class FakeCareerServer {
       case 'POST rooms/r1/start' || 'POST rooms/r1/career':
         if (phase == 'playing') {
           if (body['version'] != version) return {'error': 'stale'};
-          if (turn != me && !expired) return {'error': 'not_your_turn'};
+          if (turn != me && !expired && ahead[turn]?['match'] == null) {
+            return {'error': 'not_your_turn'};
+          }
         }
         final names = (body['parts']! as List).cast<String>();
         if (!names.every(parts.containsKey)) return {'error': 'parts_missing'};
         parts.removeWhere((n, _) => !names.contains(n));
         for (final m in (body['matches'] as List?) ?? const []) {
+          final used = (body['used'] as Map?) ?? const {};
+          final other = (m as Map)['player'];
           log.add({
-            'player': turn,
-            'by': turn == me ? 'player' : 'assistant',
+            'player': other ?? turn,
+            'by': other != null || turn == me || used.containsKey(turn)
+                ? 'player'
+                : 'assistant',
             'match': m,
           });
+        }
+        for (final e in ((body['used'] as Map?) ?? const {}).entries) {
+          if (ahead[e.key]?['id'] == e.value) ahead.remove(e.key);
         }
         phase = 'playing';
         state = body['state']! as String;
@@ -160,6 +179,10 @@ class FakeCareerServer {
       'drawn': false,
       'members': members,
       'version': version,
+      'ahead': {
+        for (final e in ahead.entries)
+          e.key: {'id': e.value['id'], 'match': e.value['match']},
+      },
       'now': now,
       'turn': turn == null
           ? null

@@ -26032,7 +26032,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get onlineCareerLoad => 'Last inn nytt';
 
   @override
-  String get onlineOnTurn => 'har turen';
+  String get onlineOnTurn => 'Har turen';
 
   @override
   String get achComebacks => 'Comebackkonger';
@@ -26242,4 +26242,58 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medalje';
+
+  @override
+  String get onlinePickTeamFirst => 'Velg et lag først';
+
+  @override
+  String get onlineMayPlay => 'Kan spille nå';
+
+  @override
+  String get onlinePlayedWaits => 'Har spilt, venter på de andre';
+
+  @override
+  String get onlineWaitsTurn => 'Venter på sin tur';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$player har turen, du kan også spille';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Spilt. Venter på $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Kampen din er spilt. Den teller i karrieren når det blir din tur.';
+
+  @override
+  String get onlineCareerRecord => 'Statistikk i karrieren';
+
+  @override
+  String get onlineTeamPage => 'Lagets side';
+
+  @override
+  String get onlineSaveClose => 'Lagre og lukk for alle';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Karrieren lagres, og ingen kan spille før du åpner den igjen. Turens tid står stille imens.';
+
+  @override
+  String get onlineClosed => 'Lagret og lukket';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player har lagret og lukket karrieren. Den fortsetter når den åpnes igjen.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Du har lagret og lukket karrieren. De andre venter til du åpner den igjen.';
+
+  @override
+  String get onlineOpenAgain => 'Åpne for alle';
 }

@@ -25851,4 +25851,58 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get achStepMedal => 'เหรียญ';
+
+  @override
+  String get onlinePickTeamFirst => 'เลือกทีมก่อน';
+
+  @override
+  String get onlineMayPlay => 'เล่นได้ตอนนี้';
+
+  @override
+  String get onlinePlayedWaits => 'เล่นแล้ว กำลังรอคนอื่น';
+
+  @override
+  String get onlineWaitsTurn => 'กำลังรอตาของตัวเอง';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'ตาของ $player คุณก็เล่นได้เช่นกัน';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'เล่นแล้ว กำลังรอ $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'แมตช์ของคุณเล่นเสร็จแล้ว จะนับในอาชีพเมื่อถึงตาคุณ';
+
+  @override
+  String get onlineCareerRecord => 'สถิติในอาชีพ';
+
+  @override
+  String get onlineTeamPage => 'หน้าทีม';
+
+  @override
+  String get onlineSaveClose => 'บันทึกและปิดสำหรับทุกคน';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'อาชีพจะถูกบันทึก และจะไม่มีใครเล่นได้จนกว่าคุณจะเปิดอีกครั้ง ระหว่างนั้นเวลาของตาจะหยุดเดิน';
+
+  @override
+  String get onlineClosed => 'บันทึกและปิดแล้ว';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player บันทึกและปิดอาชีพแล้ว จะเล่นต่อได้เมื่อเปิดอีกครั้ง';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'คุณบันทึกและปิดอาชีพแล้ว คนอื่นกำลังรอให้คุณเปิดอีกครั้ง';
+
+  @override
+  String get onlineOpenAgain => 'เปิดสำหรับทุกคน';
 }

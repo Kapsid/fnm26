@@ -28,6 +28,7 @@ import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/online_ui.dart';
 import 'package:fnm/features/multiplayer/profile_screens.dart';
 import 'package:fnm/features/multiplayer/room_game.dart';
+import 'package:fnm/features/nations/nation_select_screen.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
@@ -84,7 +85,7 @@ class RoomsScreen extends ConsumerWidget {
       builder: (rooms) {
         final mine = [
           for (final r in rooms)
-            if (r.turn == me.id) r,
+            if (r.turn == me.id && !r.settings.paused) r,
         ];
         final over = [
           for (final r in rooms)
@@ -177,6 +178,7 @@ class RoomsScreen extends ConsumerWidget {
     final waiting = switch (r.phase) {
       RoomPhase.lobby => l.onlinePlayersOf(r.members.length, r.settings.size),
       RoomPhase.finished => null,
+      _ when r.settings.paused => l.onlineClosed,
       RoomPhase.playing when r.turn == me.id =>
         r.deadline == null
             ? null
@@ -551,7 +553,7 @@ class LobbyScreen extends ConsumerStatefulWidget {
 
   static const Key codeKey = Key('online.lobby.code');
   static const Key teamKey = Key('online.lobby.team');
-  static const Key searchKey = Key('online.lobby.search');
+  static const Key pickKey = Key('online.lobby.pick');
   static const Key inviteKey = Key('online.lobby.invite');
   static const Key drawKey = Key('online.lobby.draw');
   static const Key readyKey = Key('online.lobby.ready');
@@ -593,16 +595,29 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
     return done;
   }
 
-  /// Any nation there is, for a shared career.
+  /// Any nation there is, for a shared career: on the page a career of one's
+  /// own begins with.
   Future<void> _pickNation(OnlineRoom room) async {
     final nations = await ref.read(roomNationsProvider(room.id).future);
     if (!mounted) return;
-    final pick = await showAdaptiveSheet<int>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => SizedBox(
-        height: MediaQuery.sizeOf(context).height * 0.8,
-        child: _NationSheet(room: room, nations: nations),
+    final l = AppLocalizations.of(context);
+    final me = ref.read(onlineIdentityProvider).valueOrNull?.id;
+    final pick = await Navigator.of(context).push<int>(
+      MaterialPageRoute(
+        builder: (context) => NationSelectScreen(
+          room: RoomPick(
+            teams: {
+              for (final n in nations.values)
+                n.id: (name: n.name, overall: n.overall),
+            },
+            taken: {
+              for (final m in room.members)
+                if (m.nation case final n? when m.id != me) n: onlineName(l, m),
+            },
+            onPick: (n) => Navigator.of(context).pop(n),
+            onBack: () => Navigator.of(context).pop(),
+          ),
+        ),
       ),
     );
     if (pick != null && mounted) {
@@ -761,11 +776,19 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
                   isLoading: _busy,
                   onPressed: _busy ? null : () => _do(() => _rooms.start(room)),
                 )
+              else if (!ready && !dealt && my?.nation == null)
+                // First things first: the button leads to the team.
+                PrimaryButton(
+                  key: LobbyScreen.pickKey,
+                  label: l.onlinePickTeamFirst,
+                  icon: Icons.flag_rounded,
+                  onPressed: _busy ? null : () => _pickTeam(room),
+                )
               else
                 PrimaryButton(
                   key: LobbyScreen.readyKey,
                   label: ready ? l.onlineNotReady : l.onlineReady,
-                  onPressed: _busy || (!ready && !dealt && my?.nation == null)
+                  onPressed: _busy
                       ? null
                       : () => _do(
                           () => _rooms.setReady(room.id, ready: !ready),
@@ -891,8 +914,8 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
   }) {
     final row = OnlineRow(
       key: mine ? LobbyScreen.teamKey : null,
-      // The team they lead here; their own flag until they have one.
-      flag: team?.flag ?? m.flag,
+      // The team they lead here; nobody's until they have one.
+      flag: team?.flag ?? '',
       title: onlineName(l, m),
       note: [
         team?.name ??
@@ -924,78 +947,6 @@ class _LobbyScreenState extends ConsumerState<LobbyScreen> {
             child: row,
           )
         : row;
-  }
-}
-
-/// The nations a shared career can be played with, the strongest first, with
-/// a search: there are over two hundred.
-class _NationSheet extends StatefulWidget {
-  const _NationSheet({required this.room, required this.nations});
-
-  final OnlineRoom room;
-  final Map<int, RoomNation> nations;
-
-  @override
-  State<_NationSheet> createState() => _NationSheetState();
-}
-
-class _NationSheetState extends State<_NationSheet> {
-  String _query = '';
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final taken = {
-      for (final m in widget.room.members)
-        if (m.nation case final n?) n: m,
-    };
-    final shown = [
-      for (final n in widget.nations.values)
-        if (n.name.toLowerCase().contains(_query)) n,
-    ];
-    return Padding(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.viewInsetsOf(context).bottom,
-      ),
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: TextField(
-              key: LobbyScreen.searchKey,
-              onChanged: (v) => setState(() => _query = v.trim().toLowerCase()),
-              decoration: InputDecoration(
-                hintText: l.nationsSearchHint,
-                prefixIcon: const Icon(Icons.search_rounded),
-                border: const OutlineInputBorder(borderRadius: AppRadii.lgAll),
-              ),
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-              itemCount: shown.length,
-              itemBuilder: (context, i) {
-                final n = shown[i];
-                final by = taken[n.id];
-                return OnlineRow(
-                  key: Key('online.team.${n.id}'),
-                  flag: n.code,
-                  title: n.name,
-                  note: by == null ? null : onlineName(l, by),
-                  trailing: n.overall == 0
-                      ? const SizedBox()
-                      : Text('${n.overall}', style: AppTypography.titleMedium),
-                  onTap: by != null
-                      ? null
-                      : () => Navigator.of(context).pop(n.id),
-                );
-              },
-            ),
-          ),
-        ],
-      ),
-    );
   }
 }
 

@@ -26278,7 +26278,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onlineCareerLoad => 'Wczytaj nowości';
 
   @override
-  String get onlineOnTurn => 'teraz gra';
+  String get onlineOnTurn => 'Teraz gra';
 
   @override
   String get achComebacks => 'Królowie powrotów';
@@ -26491,4 +26491,58 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medal';
+
+  @override
+  String get onlinePickTeamFirst => 'Najpierw wybierz drużynę';
+
+  @override
+  String get onlineMayPlay => 'Może teraz grać';
+
+  @override
+  String get onlinePlayedWaits => 'Rozegrane, czeka na innych';
+
+  @override
+  String get onlineWaitsTurn => 'Czeka na swoją kolej';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Kolej gracza $player, ty też możesz grać';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Rozegrane. Czekamy na gracza $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Twój mecz jest rozegrany. Zaliczy się w karierze, gdy przyjdzie twoja kolej.';
+
+  @override
+  String get onlineCareerRecord => 'Bilans w karierze';
+
+  @override
+  String get onlineTeamPage => 'Strona drużyny';
+
+  @override
+  String get onlineSaveClose => 'Zapisz i zamknij dla wszystkich';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Kariera zostanie zapisana i nikt nie będzie mógł grać, dopóki nie otworzysz jej ponownie. Czas na ruch w tym czasie stoi.';
+
+  @override
+  String get onlineClosed => 'Zapisana i zamknięta';
+
+  @override
+  String onlineClosedBy(String player) {
+    return 'Kariera zapisana i zamknięta przez gracza $player. Ruszy dalej po ponownym otwarciu.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Kariera jest zapisana i zamknięta. Inni czekają, aż otworzysz ją ponownie.';
+
+  @override
+  String get onlineOpenAgain => 'Otwórz dla wszystkich';
 }

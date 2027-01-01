@@ -26509,7 +26509,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get onlineCareerLoad => 'Încărcați noutățile';
 
   @override
-  String get onlineOnTurn => 'la rând';
+  String get onlineOnTurn => 'La rând';
 
   @override
   String get achComebacks => 'Regii revenirilor';
@@ -26724,4 +26724,58 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Medalie';
+
+  @override
+  String get onlinePickTeamFirst => 'Alegeți întâi o echipă';
+
+  @override
+  String get onlineMayPlay => 'Poate juca acum';
+
+  @override
+  String get onlinePlayedWaits => 'A jucat, îi așteaptă pe ceilalți';
+
+  @override
+  String get onlineWaitsTurn => 'Își așteaptă rândul';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Este rândul lui $player, puteți juca și dvs.';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Jucat. Se așteaptă $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Meciul dvs. este jucat. Va conta în carieră când vă vine rândul.';
+
+  @override
+  String get onlineCareerRecord => 'Bilanț în carieră';
+
+  @override
+  String get onlineTeamPage => 'Pagina echipei';
+
+  @override
+  String get onlineSaveClose => 'Salvare și închidere pentru toți';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Cariera va fi salvată și nimeni nu va putea juca până când nu o deschideți din nou. Între timp, timpul rândului stă pe loc.';
+
+  @override
+  String get onlineClosed => 'Salvată și închisă';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player a salvat și a închis cariera. Va continua când va fi deschisă din nou.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Ați salvat și ați închis cariera. Ceilalți așteaptă să o deschideți din nou.';
+
+  @override
+  String get onlineOpenAgain => 'Deschideți pentru toți';
 }

@@ -24,6 +24,12 @@ typedef SharedWait = ({String? player, bool news});
 
 final Provider<SharedWait?> sharedWaitProvider = Provider((_) => null);
 
+/// Whether the career on screen may be played on ahead of the player's turn:
+/// their own squad and next match, while the others play theirs. Holds the
+/// day the career stands on in truth; null on their own turn, and when they
+/// have played ahead as far as they may.
+final Provider<DateTime?> sharedAheadProvider = Provider((_) => null);
+
 /// What the hub's button does when the calendar waits for somebody: hands
 /// the turn of the shared career on, or fetches what the others have played.
 /// Null for a career of one's own.
@@ -38,6 +44,10 @@ class SharedWorld {
 
   final Ref _ref;
   final int careerId;
+
+  /// How far from another manager's next match, at the most, one may be
+  /// played ahead of it: they are of one round.
+  static const Duration round = Duration(days: 4);
 
   SharedSeats get seats =>
       SharedSeats(_ref.read(appDatabaseProvider), careerId);
@@ -109,6 +119,9 @@ class SharedWorld {
   /// The day the clock has to stop on for one of the rivals, or null while
   /// it is free to go.
   Future<DateTime?> hold() async {
+    // Ahead of the turn nobody is waited for: what is played is his own, and
+    // the world goes only as far as that match.
+    if (_ref.read(sharedAheadProvider) != null) return null;
     final career = await _ref.read(careerRepositoryProvider).byId(careerId);
     if (career == null) return null;
     final all = await seats.all();
@@ -141,6 +154,31 @@ class SharedWorld {
             .read(competitionRepositoryProvider)
             .unplayedDueBy(careerId, day, excludeNationId: career.nationId))
         .any((f) => !isRivals(f, nations, career.nationId));
+  }
+
+  /// The match [s] may prepare for while another manager is on turn: his
+  /// next, when none of the others is a round behind him. [own] tells whether
+  /// he may play it, too: one between two managers waits for its turn.
+  Future<({Fixture match, bool own})?> aheadOf(CareerSeat s) async {
+    final career = await _ref.read(careerRepositoryProvider).byId(careerId);
+    if (career == null || s.gone || s.closed >= career.cyclePointer) {
+      return null;
+    }
+    final comp = _ref.read(competitionRepositoryProvider);
+    final match = await comp.nextFixtureForNation(careerId, s.nation);
+    if (match == null) return null;
+    var own = true;
+    for (final o in await seats.all()) {
+      if (o.seat == s.seat || o.gone) continue;
+      final theirs = await comp.nextFixtureForNation(careerId, o.nation);
+      if (theirs != null && match.date.isAfter(theirs.date.add(round))) {
+        return null;
+      }
+      if (o.nation == match.homeNationId || o.nation == match.awayNationId) {
+        own = false;
+      }
+    }
+    return (match: match, own: own);
   }
 
   /// Who is to play when the manager on turn has done what he can. Himself

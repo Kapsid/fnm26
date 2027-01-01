@@ -25888,7 +25888,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onlineCareerLoad => 'Tải phần mới';
 
   @override
-  String get onlineOnTurn => 'đang tới lượt';
+  String get onlineOnTurn => 'Đang tới lượt';
 
   @override
   String get achComebacks => 'Vua ngược dòng';
@@ -26096,4 +26096,58 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Huy chương';
+
+  @override
+  String get onlinePickTeamFirst => 'Hãy chọn đội trước';
+
+  @override
+  String get onlineMayPlay => 'Có thể chơi ngay';
+
+  @override
+  String get onlinePlayedWaits => 'Đã đá xong, đang chờ những người khác';
+
+  @override
+  String get onlineWaitsTurn => 'Đang chờ đến lượt';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Đến lượt $player, bạn cũng có thể chơi';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Đã đá xong. Đang chờ $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Trận của bạn đã đá xong. Kết quả sẽ được tính vào sự nghiệp khi đến lượt bạn.';
+
+  @override
+  String get onlineCareerRecord => 'Thành tích trong sự nghiệp';
+
+  @override
+  String get onlineTeamPage => 'Trang đội';
+
+  @override
+  String get onlineSaveClose => 'Lưu và đóng cho tất cả';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Sự nghiệp sẽ được lưu và không ai chơi được cho đến khi bạn mở lại. Trong lúc đó, thời gian của lượt dừng lại.';
+
+  @override
+  String get onlineClosed => 'Đã lưu và đóng';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player đã lưu và đóng sự nghiệp. Sự nghiệp sẽ tiếp tục khi được mở lại.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Bạn đã lưu và đóng sự nghiệp. Những người khác đang chờ bạn mở lại.';
+
+  @override
+  String get onlineOpenAgain => 'Mở cho tất cả';
 }

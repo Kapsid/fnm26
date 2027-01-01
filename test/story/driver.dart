@@ -57,6 +57,7 @@ import 'package:fnm/features/squad/youth_competition_providers.dart';
 import 'package:fnm/features/squad/youth_pool_service.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
+import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show kMatchViewModePrefsKey;
@@ -299,6 +300,9 @@ class StoryDriver {
   int _friendlyCursor = 0;
 
   Future<void> Function(HubEvent e)? beforeEvent;
+
+  /// Where a played match goes, when not to the career's own season.
+  LiveMatchSeason? season;
 
   /// Hands the turn on in a career shared by several managers.
   Future<void> Function()? handOver;
@@ -918,9 +922,8 @@ class StoryDriver {
     await beforeMatch?.call(p);
     final salt = c.read(matchAttemptSaltProvider)();
     final result = _attemptFor(p, salt);
-    await c
-        .read(seasonServiceProvider)
-        .playPlayerMatch(
+    final LiveMatchSeason into = season ?? c.read(seasonServiceProvider);
+    await into.playPlayerMatch(
           careerId,
           p.fixture,
           result,

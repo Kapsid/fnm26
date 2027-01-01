@@ -26592,4 +26592,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get achStepMedal => 'ميدالية';
+
+  @override
+  String get onlinePickTeamFirst => 'اختر منتخبًا أولًا';
+
+  @override
+  String get onlineMayPlay => 'يمكنه اللعب الآن';
+
+  @override
+  String get onlinePlayedWaits => 'لعب وينتظر الآخرين';
+
+  @override
+  String get onlineWaitsTurn => 'ينتظر دوره';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'الدور على $player، ويمكنك اللعب أيضًا';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'لعبت مباراتك. في انتظار $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'لُعبت مباراتك. ستُحتسب في المسيرة عندما يحين دورك.';
+
+  @override
+  String get onlineCareerRecord => 'السجل في المسيرة';
+
+  @override
+  String get onlineTeamPage => 'صفحة المنتخب';
+
+  @override
+  String get onlineSaveClose => 'حفظ وإغلاق للجميع';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'ستُحفظ المسيرة ولن يتمكن أحد من اللعب حتى تفتحها من جديد. يتوقف وقت الدور خلال ذلك.';
+
+  @override
+  String get onlineClosed => 'محفوظة ومغلقة';
+
+  @override
+  String onlineClosedBy(String player) {
+    return 'حفظ $player المسيرة وأغلقها. ستُستأنف عند فتحها من جديد.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'لقد حفظت المسيرة وأغلقتها. ينتظر الآخرون حتى تفتحها من جديد.';
+
+  @override
+  String get onlineOpenAgain => 'فتح للجميع';
 }

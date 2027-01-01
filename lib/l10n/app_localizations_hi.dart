@@ -26157,4 +26157,58 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get achStepMedal => 'पदक';
+
+  @override
+  String get onlinePickTeamFirst => 'पहले टीम चुनें';
+
+  @override
+  String get onlineMayPlay => 'अभी खेल सकते हैं';
+
+  @override
+  String get onlinePlayedWaits => 'खेल चुके, बाकी का इंतज़ार';
+
+  @override
+  String get onlineWaitsTurn => 'अपनी बारी का इंतज़ार';
+
+  @override
+  String onlineBothPlay(String player) {
+    return '$player की बारी है, आप भी खेल सकते हैं';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'खेला जा चुका। $player का इंतज़ार';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'आपका मैच खेला जा चुका है। आपकी बारी आने पर यह करियर में गिना जाएगा।';
+
+  @override
+  String get onlineCareerRecord => 'करियर में रिकॉर्ड';
+
+  @override
+  String get onlineTeamPage => 'टीम का पेज';
+
+  @override
+  String get onlineSaveClose => 'सबके लिए सहेजें और बंद करें';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'करियर सहेजा जाएगा और जब तक आप इसे फिर से नहीं खोलते, कोई नहीं खेल सकेगा। तब तक बारी का समय रुका रहेगा।';
+
+  @override
+  String get onlineClosed => 'सहेजा और बंद किया गया';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player ने करियर सहेजकर बंद कर दिया है। फिर से खुलने पर यह जारी रहेगा।';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'आपने करियर सहेजकर बंद कर दिया है। बाकी लोग इसके फिर से खुलने का इंतज़ार कर रहे हैं।';
+
+  @override
+  String get onlineOpenAgain => 'सबके लिए खोलें';
 }

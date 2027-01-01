@@ -51,8 +51,28 @@ The main mode of a room: 2 to 5 managers in one world, one after another.
 - When a turn runs out, or a manager has left, the assistant plays it on the
   phone of whoever opens the room next. The server cannot play by itself.
 
+**Playing at once.** The career stays one line of turns; nobody's world ever
+has to be merged with another's. While somebody else is on turn, a manager
+goes on in a copy of their own: their squad, friendlies, budget and one match,
+when it is at most 4 days (`SharedWorld.round`) after the next match of every
+other manager. What they did goes to the server as an `AheadMove`
+(`POST rooms/<id>/ahead`), and whoever brings the career to their turn plays it
+back there (`CareerLink._through`, `SharedTurns.playAhead`). The copy itself is
+thrown away with the next state. A match between two managers, a tournament
+being watched, a youth match led by the manager and the end of a cycle wait
+for the turn.
+
+**Save and close.** The host can close the career for everybody
+(`POST rooms/<id>/pause`): the turn's clock stops, and everybody is led out to
+a page that says so until the host opens it again.
+
+**The overview** behind the thin bar (`CareerRoomScreen`) shows what each
+manager is at; a tap on one shows their results and tables
+(`career_overview.dart`).
+
 Checks: `test/story/shared_career_test.dart` (a whole cycle with three
-managers), `test/unit/online/career_link_test.dart` and
+managers), `test/story/career_ahead_test.dart` (three who play at once;
+`AHEAD_ROUNDS=60` for a whole cycle), `test/unit/online/career_link_test.dart` and
 `test/widget/monthly/career_room_test.dart` (stand-in server), and against a
 running server:
 
@@ -88,7 +108,9 @@ profiles that claimed it last.
 
 ## Notifications
 
-`server/src/push.ts` sends an invitation and a turn through Firebase. It
+`server/src/push.ts` sends an invitation and a turn through Firebase. In a
+shared career those who may play beside the one on turn are told, too, once
+until they have played. It
 sends nothing until the Worker has the secret `FIREBASE_ACCOUNT`: the whole
 JSON key of the Firebase service account (Cloudflare, Workers & Pages, the
 Worker, Settings, Variables and Secrets, type Secret).
@@ -101,11 +123,13 @@ The game side waits for Firebase's settings. What is left when they come:
 3. `pushTokenProvider` (`lib/features/multiplayer/online_providers.dart`)
    answers with the phone's address. Ask for permission when the player first
    makes or enters a room, not at the start of the game.
-4. A tap on a notification opens the room in its `data`.
+4. `pushTapsProvider`, beside it, passes on the taps: `kind` and `room` of a
+   notification's `data`, also of the one that opened the game.
 5. The privacy texts name Google (Firebase) as the one that delivers.
 
 Everything after the address (registering it, the words in the game's
-language, forgetting a phone) is written.
+language, forgetting a phone) and after a tap (opening that career or cup) is
+written.
 
 ## Before 1.3 is released
 

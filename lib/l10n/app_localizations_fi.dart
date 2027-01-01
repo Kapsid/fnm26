@@ -26130,7 +26130,7 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onlineCareerLoad => 'Lataa uudet tapahtumat';
 
   @override
-  String get onlineOnTurn => 'vuorossa';
+  String get onlineOnTurn => 'Vuorossa';
 
   @override
   String get achComebacks => 'Nousujen kuninkaat';
@@ -26338,4 +26338,58 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get achStepMedal => 'Mitali';
+
+  @override
+  String get onlinePickTeamFirst => 'Valitse ensin joukkue';
+
+  @override
+  String get onlineMayPlay => 'Voi pelata nyt';
+
+  @override
+  String get onlinePlayedWaits => 'Pelannut, odottaa muita';
+
+  @override
+  String get onlineWaitsTurn => 'Odottaa vuoroaan';
+
+  @override
+  String onlineBothPlay(String player) {
+    return 'Vuorossa $player, sinäkin voit pelata';
+  }
+
+  @override
+  String onlinePlayedWaitsFor(String player) {
+    return 'Pelattu. Odotetaan: $player';
+  }
+
+  @override
+  String get onlineCareerPlayedNote =>
+      'Ottelusi on pelattu. Se lasketaan uraan, kun vuorosi tulee.';
+
+  @override
+  String get onlineCareerRecord => 'Tilasto uralla';
+
+  @override
+  String get onlineTeamPage => 'Joukkueen sivu';
+
+  @override
+  String get onlineSaveClose => 'Tallenna ja sulje kaikilta';
+
+  @override
+  String get onlineSaveCloseBody =>
+      'Ura tallennetaan, eikä kukaan voi pelata ennen kuin avaat sen uudelleen. Vuoron aika on sillä välin pysähdyksissä.';
+
+  @override
+  String get onlineClosed => 'Tallennettu ja suljettu';
+
+  @override
+  String onlineClosedBy(String player) {
+    return '$player on tallentanut ja sulkenut uran. Se jatkuu, kun se avataan uudelleen.';
+  }
+
+  @override
+  String get onlineClosedMine =>
+      'Olet tallentanut ja sulkenut uran. Muut odottavat, että avaat sen uudelleen.';
+
+  @override
+  String get onlineOpenAgain => 'Avaa kaikille';
 }

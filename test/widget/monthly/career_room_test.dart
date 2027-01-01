@@ -10,6 +10,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fnm/core/config/feature_flags.dart';
@@ -21,19 +22,29 @@ import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show kMatchViewModePrefsKey;
 import 'package:fnm/features/multiplayer/career_link.dart';
+import 'package:fnm/features/multiplayer/career_overview.dart';
 import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/multiplayer/career_room_screens.dart';
 import 'package:fnm/features/multiplayer/online_providers.dart';
 import 'package:fnm/features/multiplayer/rooms_screens.dart';
+import 'package:fnm/features/nations/nation_select_screen.dart';
+import 'package:fnm/features/nations/nation_vitrine_screen.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
+import 'package:fnm/features/world_pack/world_choice.dart';
+import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../helpers/fake_career_server.dart';
 import '../../helpers/fake_store.dart';
-import '../../helpers/seeded_save.dart' show enL, kPhoneSize;
+import '../../helpers/seeded_save.dart' show kPhoneSize;
 import '../../helpers/test_database.dart';
 import '../../story/driver.dart';
+
+/// The language of the run: another one is for the pictures.
+final String _language = Platform.environment['FNM_LANGUAGE'] ?? 'en';
+final AppLocalizations words = lookupAppLocalizations(Locale(_language));
+final String _ours = _language == 'cs' ? 'Anglie' : 'England';
 
 /// A shared career from the making of its room to its leaving, in the whole
 /// app, with the other manager on a device of their own.
@@ -74,12 +85,22 @@ void main() {
   }
 
   testWidgets('a shared career from its room to its end', (tester) async {
+    if (Platform.environment['FNM_SHOTS'] != null) {
+      final icons = File(
+        '${Platform.environment['FLUTTER_ROOT']}/bin/cache/artifacts/'
+        'material_fonts/MaterialIcons-Regular.otf',
+      ).readAsBytesSync();
+      await (FontLoader('MaterialIcons')
+            ..addFont(Future.value(ByteData.sublistView(icons))))
+          .load();
+    }
     final server = FakeCareerServer({'me': 'Marta K.', 'bo': 'Bohouš'});
     final own = storyDb();
     SharedPreferences.setMockInitialValues({
       OnlineIdentityNotifier.prefsKey: 'me.me',
       kMatchViewModePrefsKey: 'timeline',
       kTourOfferedKey: true,
+      'settings.locale': _language,
     });
     // The room's file outlives the app over it.
     final folder = Directory.systemTemp.createTempSync('career_room');
@@ -91,9 +112,13 @@ void main() {
       if (file.existsSync()) file.deleteSync();
     };
     final theirs = createTestDatabase();
+    final taps = StreamController<PushTap>.broadcast();
+    addTearDown(taps.close);
 
     tester.view.physicalSize = kPhoneSize;
     tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.localesTestValue = [Locale(_language)];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     addTearDown(tester.view.reset);
     CareerRoomDoor.leave(Routes.roomNew);
     await tester.pumpWidget(
@@ -103,6 +128,7 @@ void main() {
           overrides: [
             ...storyOverrides(),
             appDatabaseProvider.overrideWithValue(own),
+            pushTapsProvider.overrideWithValue(taps.stream),
             onlineUrlProvider.overrideWithValue('http://server.test'),
             onlineClientProvider.overrideWithValue(server.client),
             entitlementServiceProvider.overrideWith(
@@ -133,18 +159,18 @@ void main() {
     // The career is what a new room plays, for up to five.
     final create = find.byKey(NewRoomScreen.createKey);
     await until(tester, () => sees(create));
-    expect(find.text(enL.onlineCareerNote), findsOneWidget);
+    expect(find.text(words.onlineCareerNote), findsOneWidget);
     // Nobody is asked for how many, and a turn may be short.
-    expect(find.text(enL.hubReviewPlayers), findsNothing);
+    expect(find.text(words.hubReviewPlayers), findsNothing);
     for (final m in [1, 3, 5, 15, 30]) {
-      expect(find.text(enL.onlineMinutesShort(m)), findsOneWidget);
+      expect(find.text(words.onlineMinutesShort(m)), findsOneWidget);
     }
     for (final h in [1, 4, 24]) {
-      expect(find.text(enL.onlineHoursShort(h)), findsOneWidget);
+      expect(find.text(words.onlineHoursShort(h)), findsOneWidget);
     }
-    expect(find.text(enL.onlineNoLimit), findsNothing);
-    await tapOn(find.text(enL.onlineMinutesShort(3)));
-    expect(find.text(enL.livePausesRule), findsNothing);
+    expect(find.text(words.onlineNoLimit), findsNothing);
+    await tapOn(find.text(words.onlineMinutesShort(3)));
+    expect(find.text(words.livePausesRule), findsNothing);
     await picture(tester, '1-new');
     await tapOn(create);
     final team = find.byKey(LobbyScreen.teamKey);
@@ -152,20 +178,33 @@ void main() {
     expect(server.settings['mode'], 'career');
     expect([server.settings['size'], server.settings['limit']], [5, 180]);
 
-    await tapOn(team);
-    final search = find.byKey(LobbyScreen.searchKey);
-    await until(tester, () => sees(search));
-    await picture(tester, '2-nations');
-    await tester.enterText(search, 'engl');
-    await tester.pump();
-    await tapOn(find.byKey(const Key('online.team.$england')));
-    await until(tester, () => server.member('me')['nation'] == england);
-    await tester.pump(const Duration(seconds: 1));
-    await until(tester, () => sees(find.textContaining('England')));
+    // No team yet: nobody's flag, and the button leads to one.
+    expect(find.text('?'), findsOneWidget);
+    expect(find.byKey(LobbyScreen.readyKey), findsNothing);
     server
       ..join('bo')
-      ..member('bo')['nation'] = 26
-      ..member('bo')['ready'] = true;
+      ..member('bo')['nation'] = 26;
+    await tester.pump(const Duration(seconds: 7));
+    await until(tester, () => sees(find.text('Bohouš')));
+    await picture(tester, '1b-lobby');
+    await tapOn(find.byKey(LobbyScreen.pickKey));
+
+    // The page a career of one's own begins with; what the other one has is
+    // not to be had.
+    final tile = find.byKey(NationSelectScreen.tileKey(england));
+    await until(tester, () => sees(find.byKey(NationSelectScreen.gridKey)));
+    expect(find.byType(WorldChip), findsNothing);
+    await tester.enterText(find.byType(TextField), _ours);
+    await until(tester, () => sees(tile));
+    await tapOn(tile);
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pump();
+    await picture(tester, '2-nations');
+    await tapOn(find.byKey(NationSelectScreen.manageKey));
+    await until(tester, () => server.member('me')['nation'] == england);
+    await tester.pump(const Duration(seconds: 1));
+    await until(tester, () => sees(find.textContaining(_ours)));
+    server.member('bo')['ready'] = true;
     await tapOn(find.byKey(LobbyScreen.readyKey));
     final start = find.byKey(LobbyScreen.startKey);
     await until(tester, () => sees(start));
@@ -177,7 +216,7 @@ void main() {
     await until(tester, () => sees(bar));
     expect(server.phase, 'playing');
     expect(server.turn, 'me');
-    expect(find.text(enL.onlineYourTurn), findsOneWidget);
+    expect(find.text(words.onlineYourTurn), findsOneWidget);
     await picture(tester, '4-mine');
 
     // The seconds run, and a match is given its time.
@@ -193,15 +232,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
     }
     app().read(routerProvider).go(hub);
-    await until(tester, () => sees(find.text(enL.onlineYourTurn)));
+    await until(tester, () => sees(find.text(words.onlineYourTurn)));
 
-    // My turn goes on, and I wait.
+    // My turn goes on, and I may play beside the other one.
     act();
     await until(tester, () => server.turn == 'bo');
-    final waiting = find.text(enL.liveWaiting('Bohouš'));
+    final waiting = find.text(words.onlineBothPlay('Bohouš'));
     await until(tester, () => sees(waiting));
-    expect(find.text(enL.onlinePlaying('Bohouš')), findsOneWidget);
-    await picture(tester, '5-waiting');
+    await picture(tester, '5-both');
     final careerId = app().read(careerLinkProvider)!.careerId;
     app().read(routerProvider).go('${Routes.match}?careerId=$careerId');
     await tester.pump(const Duration(milliseconds: 300));
@@ -211,7 +249,15 @@ void main() {
     await tapOn(bar);
     final leave = find.byKey(CareerRoomScreen.leaveKey);
     await until(tester, () => sees(leave) && sees(find.text('Bohouš')));
+    await until(tester, () => sees(find.textContaining('#')));
+    expect(find.textContaining(words.onlineMayPlay), findsOneWidget);
     await picture(tester, '6-room');
+
+    // One of them, closer.
+    await tapOn(find.byKey(ManagerRow.keyOf('bo')));
+    final page = find.byKey(CareerManagerScreen.teamKey);
+    await until(tester, () => sees(page));
+    await picture(tester, '7-manager');
     app().read(routerProvider).go('${Routes.hub}?careerId=$careerId');
     await until(tester, () => sees(waiting));
 
@@ -229,10 +275,10 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await until(
       tester,
-      () => !sees(waiting) && sees(find.text(enL.onlineYourTurn)),
+      () => !sees(waiting) && sees(find.text(words.onlineYourTurn)),
     );
 
-    // Their time runs out: the assistant has to play before I go on.
+    // Their time runs out: the assistant plays once I want to go on.
     act();
     await until(tester, () => server.turn == 'bo');
     await until(tester, () => sees(waiting));
@@ -240,10 +286,42 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
     await until(
       tester,
-      () => server.turn == 'me' && sees(find.text(enL.onlineYourTurn)),
+      () => app().read(careerRoomProvider)?.room.expired ?? false,
+    );
+    act();
+    await until(
+      tester,
+      () => server.turn == 'me' && sees(find.text(words.onlineYourTurn)),
     );
     expect(server.log, isNotEmpty);
     expect(server.log.last['by'], 'assistant');
+
+    // The one who has played has a table and a result to look at.
+    await tapOn(bar);
+    await until(tester, () => sees(find.byKey(ManagerRow.keyOf('bo'))));
+    await picture(tester, '9-room-later');
+    await tapOn(find.byKey(ManagerRow.keyOf('bo')));
+    await until(tester, () => sees(find.byKey(CareerManagerScreen.tablesKey)));
+    expect(find.byType(FormPip), findsWidgets);
+    await picture(tester, '10-manager-later');
+    app().read(routerProvider).go('${Routes.hub}?careerId=$careerId');
+
+    // I save and close it for everybody, and open it again.
+    await until(tester, () => sees(bar));
+    await tapOn(bar);
+    final close = find.byKey(CareerRoomScreen.closeKey);
+    await until(tester, () => sees(close));
+    await tapOn(close);
+    await tapOn(find.text(words.onlineSaveClose).last);
+    await until(tester, () => CareerRoomDoor.where.value.room == null);
+    expect(server.settings['paused'], isTrue);
+    CareerRoomDoor.enter('r1');
+    final resume = find.byKey(CareerRoomGate.resumeKey);
+    await until(tester, () => sees(resume));
+    await picture(tester, '8-closed');
+    await tapOn(resume);
+    await until(tester, () => sees(bar));
+    expect(server.settings['paused'], isNot(true));
 
     // No connection: the page says so and lets one out, to my own saves.
     server.down = true;
@@ -251,7 +329,7 @@ void main() {
     final retry = find.byKey(CareerRoomGate.retryKey);
     await tester.pump();
     await until(tester, () => sees(retry));
-    expect(find.text(enL.onlineOfflineNote), findsOneWidget);
+    expect(find.text(words.onlineOfflineNote), findsOneWidget);
     server.down = false;
     await tapOn(retry);
     await until(tester, () => sees(bar));
@@ -265,6 +343,18 @@ void main() {
     );
     expect(app().read(appDatabaseProvider), same(own));
     expect(app().read(careerLinkProvider), isNull);
+
+    // Word of my turn, tapped, leads into that career.
+    taps.add((kind: 'turn', room: 'r1'));
+    await until(tester, () => CareerRoomDoor.where.value.room == 'r1');
+    await until(tester, () => sees(bar));
+    CareerRoomDoor.leave(Routes.home);
+    await until(
+      tester,
+      () =>
+          sees(find.byType(CareerRoomFrame)) &&
+          app().read(careerLinkProvider) == null,
+    );
 
     await tester.runAsync(app().read(playTimeTrackerProvider).stop);
     await tester.pumpWidget(const SizedBox());

@@ -12,8 +12,15 @@ import 'package:fnm/data/db/app_database.dart';
 import 'package:fnm/data/db/connection.dart';
 import 'package:fnm/data/online/online_api.dart';
 import 'package:fnm/data/online/online_models.dart';
+import 'package:fnm/domain/entities/fixture.dart';
+import 'package:fnm/domain/services/competition/finals.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
+import 'package:fnm/domain/services/match/same_day_results.dart';
+import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_event_button.dart';
+import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/shared_world.dart';
+import 'package:fnm/features/match/live_match_season.dart';
 import 'package:fnm/features/multiplayer/career_link.dart';
 
 /// Opens the database a room's shared career is kept in. A test puts one in
@@ -60,7 +67,11 @@ final Provider<OnlineRoom?> careerRoomOpenedProvider = Provider((ref) => null);
 /// A room's shared career as this device has it.
 @immutable
 class CareerRoomState {
-  const CareerRoomState(this.room, {required this.held});
+  const CareerRoomState(
+    this.room, {
+    required this.held,
+    this.sealed = false,
+  });
 
   /// The room as it was seen last.
   final OnlineRoom room;
@@ -68,15 +79,36 @@ class CareerRoomState {
   /// The number of the state this device has.
   final int held;
 
+  /// Whether I have played my match ahead of my turn: now it is for the
+  /// others.
+  final bool sealed;
+
+  CareerRoomState _with({OnlineRoom? room, int? held, bool? sealed}) =>
+      CareerRoomState(
+        room ?? this.room,
+        held: held ?? this.held,
+        sealed: sealed ?? this.sealed,
+      );
+
   OnlinePlayer? get onTurn => room.member(room.turn);
 
   /// Whether there is something here to fetch: the others have played, or
-  /// somebody's time is up and the assistant has to.
+  /// somebody's time is up and the assistant has to, or the one on turn has
+  /// played it ahead and it is to be filed.
   bool newsFor(String me) =>
-      held != room.version || (room.expired && room.turn != me);
+      held != room.version ||
+      (room.expired && room.turn != me) ||
+      room.playedAhead ||
+      (sealed && room.turn == me);
 
   /// Whether the career is [me]'s to play now.
-  bool playableBy(String me) => room.turn == me && held == room.version;
+  bool playableBy(String me) =>
+      room.turn == me && held == room.version && !sealed;
+
+  /// Whether [me] may go on beside the one who is on turn, as far as their
+  /// own next match.
+  bool aheadFor(String me) =>
+      room.turn != me && !sealed && !room.settings.paused;
 }
 
 /// Follows the room while its career is open, and passes my turn on.
@@ -95,7 +127,11 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
       _gone = true;
       _poll?.cancel();
     });
-    return CareerRoomState(room, held: room.version);
+    return CareerRoomState(
+      room,
+      held: room.version,
+      sealed: link.here.sealed,
+    );
   }
 
   CareerLink get _link => ref.read(careerLinkProvider)!;
@@ -108,7 +144,9 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
       final room = await _link.look();
       if (_gone || _sending != null || !identical(state, before)) return;
       if (room.turn == _link.me) await _link.noteGone(room);
-      if (!_gone) state = CareerRoomState(room, held: before.held);
+      if (!_gone) state = before._with(room: room);
+      // It did not get through when it was played.
+      if (before.sealed && room.ahead[_link.me] == null) await sendAhead();
     } on OnlineException catch (e) {
       // I am out of the room, or it is no more.
       if (e.code == 'no_room' || e.code == 'not_member') CareerRoomDoor.leave();
@@ -143,11 +181,51 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
     try {
       final room = await _link.kickOff(now.room);
       if (!_gone && identical(state, now)) {
-        state = CareerRoomState(room, held: now.held);
+        state = now._with(room: room);
       }
     } on OnlineException {
       // Somebody was quicker, or no connection: the next look tells.
     }
+  }
+
+  /// Plays my match ahead of my turn: [file] files it here.
+  Future<void> playAhead(
+    Fixture fixture,
+    MatchResult result,
+    KnockoutOutcome? knockout,
+    Future<void> Function() file,
+  ) async {
+    await _link.playAhead(fixture, result, knockout, file);
+    if (_gone) return;
+    state = state?._with(sealed: true);
+    await sendAhead();
+  }
+
+  /// Tells the room what I have done ahead of my turn, without a word. What
+  /// does not get through goes with a later look.
+  Future<void> sendAhead() async {
+    final now = state;
+    if (now == null || _sending != null || now.room.turn == _link.me) return;
+    final sent = _link.sendAhead(now.room);
+    _sending = sent.then((_) {}, onError: (_) {});
+    try {
+      final room = await sent;
+      if (room != null && !_gone) state = state?._with(room: room);
+    } on OnlineException {
+      // The next look tries again.
+    } on Object catch (e, stack) {
+      AppLog.error('career-ahead', e, stack);
+    } finally {
+      _sending = null;
+    }
+  }
+
+  /// Saves the career and closes it for everybody: it goes on when its host
+  /// opens it again. What I have played on my turn goes out first.
+  Future<void> close() async {
+    await checkpoint();
+    await _link.pause(on: true);
+    CareerRoomDoor.leave();
   }
 
   /// Sends how far I have come after a match, without a word.
@@ -170,7 +248,7 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
       try {
         final room = await link.checkpoint(now.room, onPacked: release);
         if (room != null && !_gone) {
-          state = CareerRoomState(room, held: room.version);
+          state = now._with(room: room, held: room.version);
         }
       } on OnlineException catch (e) {
         if ((e.code == 'stale' || e.code == 'not_your_turn') && !_gone) {
@@ -201,6 +279,15 @@ List<Override> careerRoomScope(CareerLink link, OnlineRoom room) => [
   sharedHandOverProvider.overrideWith(
     (ref) => ref.watch(careerRoomProvider.notifier).act,
   ),
+  sharedAheadProvider.overrideWith(
+    (ref) =>
+        ref.watch(
+          careerRoomProvider.select((now) => now?.aheadFor(link.me) ?? false),
+        )
+        ? link.here.clock
+        : null,
+  ),
+  liveMatchSeasonProvider.overrideWith(_RoomSeason.new),
   sharedWaitProvider.overrideWith((ref) {
     final now = ref.watch(careerRoomProvider);
     if (now == null || now.playableBy(link.me)) return null;
@@ -213,6 +300,49 @@ List<Override> careerRoomScope(CareerLink link, OnlineRoom room) => [
     '${Routes.hub}?careerId=${link.careerId}',
   ),
 ];
+
+/// The season of a shared career, for the match screen: what is played ahead
+/// of the turn is filed here and kept for it.
+class _RoomSeason implements LiveMatchSeason {
+  const _RoomSeason(this._ref);
+
+  final Ref _ref;
+
+  SeasonService get _season => _ref.read(seasonServiceProvider);
+
+  @override
+  Future<void> playPlayerMatch(
+    int careerId,
+    Fixture fixture,
+    MatchResult result, {
+    KnockoutOutcome? knockout,
+  }) {
+    Future<void> file() => _season.playPlayerMatch(
+      careerId,
+      fixture,
+      result,
+      knockout: knockout,
+    );
+    // By what is true now: the turn may have come in the middle of it.
+    final now = _ref.read(careerRoomProvider);
+    final link = _ref.read(careerLinkProvider);
+    return now == null || link == null || now.playableBy(link.me)
+        ? file()
+        : _ref
+              .read(careerRoomProvider.notifier)
+              .playAhead(fixture, result, knockout, file);
+  }
+
+  @override
+  Future<List<SameDayResult>> sameDayResults(int careerId, Fixture ours) =>
+      _season.sameDayResults(careerId, ours);
+
+  @override
+  Future<({List<int> members, List<Fixture> before})?> groupBefore(
+    int careerId,
+    Fixture ours,
+  ) => _season.groupBefore(careerId, ours);
+}
 
 /// The pages that belong to this device and not to a career: going to one
 /// of them is leaving the room.
@@ -250,12 +380,19 @@ String? careerRoomRedirect(Ref ref, Uri to) {
   if (const {Routes.match, Routes.youthMatch}.contains(to.path)) {
     scheduleMicrotask(() => ref.read(careerRoomProvider.notifier).kickOff());
   }
-  return const {
-            Routes.match,
-            Routes.youthMatch,
-            Routes.cycleRollover,
-          }.contains(to.path) &&
-          ref.read(sharedWaitProvider) != null
-      ? hub
-      : null;
+  if (!const {
+        Routes.match,
+        Routes.youthMatch,
+        Routes.cycleRollover,
+      }.contains(to.path) ||
+      ref.read(sharedWaitProvider) == null) {
+    return null;
+  }
+  // Ahead of the turn, only the match the hub offers.
+  final event = ref.read(nextEventProvider(link.careerId)).valueOrNull;
+  return to.path == Routes.match &&
+          event?.kind == HubEventKind.match &&
+          event?.youthLevel == null
+      ? null
+      : hub;
 }
