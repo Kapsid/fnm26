@@ -17179,6 +17179,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get pitchVarRedToYellow => 'Hủy thẻ đỏ: thẻ vàng';
 
   @override
+  String get pitchVarRedCancelled => 'Hủy thẻ vàng thứ hai';
+
+  @override
   String get pitchVarYellowToRed => 'Nâng thành thẻ đỏ';
 
   @override
@@ -17229,6 +17232,15 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Trọng tài ra xem màn hình và nâng thành thẻ đỏ!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Trọng tài ra xem màn hình và hủy thẻ vàng thứ hai. Không có thẻ đỏ!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Thật may cho $player! Thẻ vàng thứ hai bị hủy và anh được chơi tiếp.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20082,7 +20094,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get teamSeniorLabel => 'Đội tuyển';
 
   @override
-  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21 và U19';
+  String get hubEventYouthSetupSub => 'Chọn người dẫn dắt U21, U19 và U17';
 
   @override
   String get tourYouthBody =>
@@ -24709,12 +24721,32 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bóng đá Đại hội Thể thao Mùa hè bắt đầu từ chu kỳ tiếp theo.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: bốn năm một lần, 16 đội U-23, mỗi đội tối đa $max cầu thủ quá tuổi. Không tính vào bảng xếp hạng thế giới.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: đang tắt trong sự nghiệp này. Bật giải đấu trong Cài đặt: bắt đầu từ chu kỳ tiếp theo.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: bắt đầu từ chu kỳ tiếp theo.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Đội chủ nhà và các đội mạnh nhất của các giải vô địch châu lục U-21 năm $year giành vé.';
   }
 
   @override
   String get summerGamesNameSquad => 'Chọn đội hình';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Chọn đội hình';
+  }
 
   @override
   String get summerGamesNotQualified => 'Đội của bạn không giành vé dự kỳ này.';
@@ -25703,4 +25735,26 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Mã này không dùng được. Hãy kiểm tra và thử lại.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Giải vô địch U-17 châu lục';
+
+  @override
+  String get compWorldU17 => 'Giải vô địch thế giới U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'U-17 châu lục';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17 thế giới';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Các giải vô địch của đội này bắt đầu từ chu kỳ tiếp theo của bạn.';
+
+  @override
+  String get matchIntroSkip => 'Chạm để bỏ qua';
 }

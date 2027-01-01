@@ -17242,6 +17242,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get pitchVarRedToYellow => 'Kartu merah dibatalkan: kuning';
 
   @override
+  String get pitchVarRedCancelled => 'Kartu kuning kedua dibatalkan';
+
+  @override
   String get pitchVarYellowToRed => 'Kuning diganti merah';
 
   @override
@@ -17291,6 +17294,15 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Wasit melihat layar dan mengubahnya menjadi kartu merah!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Wasit melihat layar dan membatalkan kartu kuning kedua. Tidak ada kartu merah!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Lega untuk $player! Kartu kuning kedua dibatalkan dan ia terus bermain.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20147,7 +20159,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Pilih siapa yang memimpin tim U-21 dan U-19';
+      'Pilih siapa yang memimpin tim U-21, U-19, dan U-17';
 
   @override
   String get tourYouthBody =>
@@ -24765,12 +24777,32 @@ class AppLocalizationsId extends AppLocalizations {
       'Sepak bola Pesta Olahraga Musim Panas dimulai pada siklus berikutnya.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: setiap empat tahun, 16 tim U-23 dengan paling banyak $max pemain senior per tim. Tidak dihitung untuk peringkat dunia.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: nonaktif di karier ini. Aktifkan turnamen ini di Pengaturan: dimulai pada siklus berikutnya.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: dimulai pada siklus berikutnya.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Tuan rumah dan tim terbaik kejuaraan kontinental U-21 $year lolos.';
   }
 
   @override
   String get summerGamesNameSquad => 'Pilih skuad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Pilih skuad';
+  }
 
   @override
   String get summerGamesNotQualified => 'Timmu tidak lolos ke edisi ini.';
@@ -25763,4 +25795,26 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Kode ini tidak berlaku. Periksa lalu coba lagi.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kejuaraan Kontinental U-17';
+
+  @override
+  String get compWorldU17 => 'Kejuaraan Dunia U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Dunia U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Kejuaraan tim ini dimulai pada siklus Anda berikutnya.';
+
+  @override
+  String get matchIntroSkip => 'Ketuk untuk melewati';
 }

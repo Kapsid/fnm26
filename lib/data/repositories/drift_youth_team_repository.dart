@@ -32,7 +32,13 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
               (t) => t.careerId.equals(careerId) & t.teamId.equals(teamId),
             ))
             .getSingleOrNull();
-    if (row == null) return YouthTeamSetup.defaults;
+    if (row == null) {
+      // The U-17 joins careers whose manager chose who runs his youth sides
+      // before it existed: the coach has it until he says otherwise.
+      return TeamId.levelOf(teamId) == TeamLevel.u17
+          ? YouthTeamSetup.defaults.runningBy(YouthRunBy.coach)
+          : YouthTeamSetup.defaults;
+    }
     return YouthTeamSetup(
       runBy: row.runBy,
       assistantPlays: row.assistantPlays,
@@ -169,11 +175,15 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
             );
       }
     });
-    // Out of both youth sides: a released man leaves the squad the manager
+    // Out of every youth side: a released man leaves the squad the manager
     // named and the eleven he picked, or both would name a player no youth
     // pool holds any more. The senior side is not the youth sides' to change.
     final nationId = TeamId.nationOf(teamId);
-    for (final level in const [TeamLevel.u21, TeamLevel.u19]) {
+    for (final level in const [
+      TeamLevel.u21,
+      TeamLevel.u19,
+      TeamLevel.u17,
+    ]) {
       final team = TeamId.of(nationId, level);
       final squad = DriftSquadRepository(_db, team: team);
       final named = await squad.callUps(careerId);
@@ -224,7 +234,11 @@ class DriftYouthTeamRepository implements YouthTeamRepository {
   @override
   Future<void> deleteForNation(int careerId, int nationId) =>
       _db.transaction(() async {
-        for (final level in const [TeamLevel.u21, TeamLevel.u19]) {
+        for (final level in const [
+          TeamLevel.u21,
+          TeamLevel.u19,
+          TeamLevel.u17,
+        ]) {
           final team = TeamId.of(nationId, level);
           await (_db.delete(_db.youthTeams)..where(
                 (t) => t.careerId.equals(careerId) & t.teamId.equals(team),

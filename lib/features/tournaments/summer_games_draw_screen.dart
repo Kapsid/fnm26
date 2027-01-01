@@ -11,6 +11,7 @@ import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -110,7 +111,7 @@ class _SummerGamesDrawScreenState extends ConsumerState<SummerGamesDrawScreen> {
         unawaited(_markWatched());
       });
     }
-    final title = l.hubEventSummerGamesDraw;
+    final title = SummerGamesCopy.draw(l);
     final content = async.when(
       loading: () => const Center(child: CircularProgressIndicator()),
       error: (e, _) =>
@@ -121,7 +122,7 @@ class _SummerGamesDrawScreenState extends ConsumerState<SummerGamesDrawScreen> {
         }
         return FinalsDrawCeremony(
           theme: DrawTheme.world(
-            title: '${l.compSummerGames} ${view.year}',
+            title: '${summerGamesLabel(l)} ${view.year}',
             subtitle: l.tourContGroupDraw,
           ),
           groups: groups,

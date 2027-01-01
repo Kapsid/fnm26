@@ -17757,6 +17757,9 @@ class AppLocalizationsRo extends AppLocalizations {
   String get pitchVarRedToYellow => 'Roșu anulat: galben';
 
   @override
+  String get pitchVarRedCancelled => 'Al doilea galben anulat';
+
+  @override
   String get pitchVarYellowToRed => 'Galbenul devine roșu';
 
   @override
@@ -17806,6 +17809,15 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Arbitrul merge la monitor și transformă galbenul în roșu!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Arbitrul merge la monitor și anulează al doilea galben. Fără roșu!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Noroc pentru $player! Al doilea galben este anulat și rămâne pe teren.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20671,7 +20683,7 @@ class AppLocalizationsRo extends AppLocalizations {
   String get teamSeniorLabel => 'Seniori';
 
   @override
-  String get hubEventYouthSetupSub => 'Alege cine conduce U21 și U19';
+  String get hubEventYouthSetupSub => 'Alege cine conduce U21, U19 și U17';
 
   @override
   String get tourYouthBody =>
@@ -25320,12 +25332,32 @@ class AppLocalizationsRo extends AppLocalizations {
       'Fotbalul la Jocurile de Vară începe din ciclul următor.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: la fiecare patru ani, 16 echipe U-23 cu cel mult $max jucători peste limita de vârstă fiecare. Nu contează pentru clasamentul mondial.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: oprit în această carieră. Pornește turneul din Setări: începe din ciclul următor.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: începe din ciclul următor.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Se califică gazda și cele mai bune echipe ale campionatelor continentale U-21 din $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Convoacă lotul';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Convoacă lotul';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -26325,4 +26357,26 @@ class AppLocalizationsRo extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Codul nu funcționează. Verificați-l și încercați din nou.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Campionatul continental U-17';
+
+  @override
+  String get compWorldU17 => 'Campionatul mondial U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Mondial U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Campionatele acestei echipe încep cu următorul tău ciclu.';
+
+  @override
+  String get matchIntroSkip => 'Atingeți pentru a sări';
 }

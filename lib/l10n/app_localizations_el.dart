@@ -17434,6 +17434,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pitchVarRedToYellow => 'Ακυρώθηκε η κόκκινη: κίτρινη';
 
   @override
+  String get pitchVarRedCancelled => 'Ακυρώθηκε η δεύτερη κίτρινη';
+
+  @override
   String get pitchVarYellowToRed => 'Η κίτρινη έγινε κόκκινη';
 
   @override
@@ -17484,6 +17487,15 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Ο διαιτητής πηγαίνει στην οθόνη και κάνει την κίτρινη κόκκινη!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Ο διαιτητής πηγαίνει στην οθόνη και ακυρώνει τη δεύτερη κίτρινη. Δεν υπάρχει κόκκινη!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Ανακούφιση για τον $player! Η δεύτερη κίτρινη ακυρώνεται και συνεχίζει.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20351,7 +20363,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Επιλέξτε ποιος κουμαντάρει την Κ-21 και την Κ-19';
+      'Επιλέξτε ποιος κουμαντάρει την Κ-21, την Κ-19 και την Κ-17';
 
   @override
   String get tourYouthBody =>
@@ -25000,12 +25012,32 @@ class AppLocalizationsEl extends AppLocalizations {
       'Το ποδόσφαιρο των Θερινών Αγώνων ξεκινά από τον επόμενο κύκλο.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: κάθε τέσσερα χρόνια, 16 ομάδες U-23 με έως $max μεγαλύτερους παίκτες η καθεμία. Δεν μετράει στην παγκόσμια κατάταξη.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: απενεργοποιημένο σε αυτή την καριέρα. Ενεργοποίησε το τουρνουά στις Ρυθμίσεις: ξεκινά από τον επόμενο κύκλο.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: έναρξη από τον επόμενο κύκλο.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Προκρίνονται η διοργανώτρια και οι καλύτερες ομάδες των ηπειρωτικών πρωταθλημάτων U-21 του $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Δήλωσε την αποστολή';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Δήλωσε την αποστολή';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -26009,4 +26041,26 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Αυτός ο κωδικός δεν ισχύει. Ελέγξτε τον και δοκιμάστε ξανά.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Ηπειρωτικό Πρωτάθλημα U-17';
+
+  @override
+  String get compWorldU17 => 'Παγκόσμιο Πρωτάθλημα U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Ηπειρωτικό U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Παγκόσμιο U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Τα πρωταθλήματα αυτής της ομάδας αρχίζουν με τον επόμενο κύκλο σας.';
+
+  @override
+  String get matchIntroSkip => 'Πατήστε για παράλειψη';
 }

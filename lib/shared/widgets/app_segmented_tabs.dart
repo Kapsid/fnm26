@@ -314,8 +314,11 @@ class _AppSegmentedControlState extends State<AppSegmentedControl> {
     super.dispose();
   }
 
-  Widget _segment(int i) => AppTabSegment(
-    key: _segmentKeys[i],
+  /// Keyed for [_reveal] only while the strip [scrolls]: a key shared by
+  /// both layouts would move the segments' render objects across as the
+  /// width changes, which the framework's semantics can not follow.
+  Widget _segment(int i, {bool scrolls = false}) => AppTabSegment(
+    key: scrolls ? _segmentKeys[i] : null,
     tab: widget.tabs[i],
     selected: i == widget.selected,
     index: i,
@@ -376,7 +379,7 @@ class _AppSegmentedControlState extends State<AppSegmentedControl> {
               children: [
                 for (var i = 0; i < tabs.length; i++) ...[
                   if (i > 0) const SizedBox(width: AppSegmentedControl.gap),
-                  _segment(i),
+                  _segment(i, scrolls: true),
                 ],
               ],
             ),

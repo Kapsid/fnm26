@@ -16706,6 +16706,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get pitchVarRedToYellow => 'レッド取り消し：イエロー';
 
   @override
+  String get pitchVarRedCancelled => '2枚目のイエロー取り消し';
+
+  @override
   String get pitchVarYellowToRed => 'レッドカードに変更';
 
   @override
@@ -16750,6 +16753,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '主審がモニターで確認し、レッドカードに変更！';
+
+  @override
+  String get pitchComVarRedCancelled1 => '主審がモニターで確認し、2枚目のイエローを取り消し。退場はなし！';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$playerは救われた！2枚目のイエローは取り消され、プレー続行。';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -19508,7 +19519,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get teamSeniorLabel => 'A代表';
 
   @override
-  String get hubEventYouthSetupSub => 'U-21とU-19を誰が率いるか選ぶ';
+  String get hubEventYouthSetupSub => 'U-21、U-19、U-17を誰が率いるか選ぶ';
 
   @override
   String get tourYouthBody => '各ユース代表を協会の監督に任せるか、自分で率いてください。いつでも変更できます。';
@@ -24018,12 +24029,32 @@ class AppLocalizationsJa extends AppLocalizations {
   String get summerGamesNextCycleNote => '夏季競技大会のサッカーは次のサイクルから始まります。';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name：4年に一度、U-23の16チームが出場し、各チーム最大$max人のオーバーエイジを登録できる。世界ランキングには反映されない。';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name：このキャリアではオフです。設定でオンにすると、次のサイクルから始まります。';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name：次のサイクルから始まります。';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return '開催国と、$year年の大陸別U-21選手権の上位チームが出場権を得る。';
   }
 
   @override
   String get summerGamesNameSquad => 'メンバーを選ぶ';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name：メンバーを選ぶ';
+  }
 
   @override
   String get summerGamesNotQualified => 'あなたのチームは今大会の出場権を得られなかった。';
@@ -24980,4 +25011,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'このコードは使えません。確認してもう一度お試しください。';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => '大陸U-17選手権';
+
+  @override
+  String get compWorldU17 => 'U-17世界選手権';
+
+  @override
+  String get scheduleYouthCompU17 => '大陸U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17世界';
+
+  @override
+  String get youthStartsNextCycle => 'このチームの選手権は次のサイクルから始まります。';
+
+  @override
+  String get matchIntroSkip => 'タップでスキップ';
 }

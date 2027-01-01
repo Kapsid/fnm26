@@ -544,7 +544,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
           )) {
         continue;
       }
-      final side = s.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label;
+      final side = teamLevelLabel(l, s.level);
       return HubEvent(
         kind: HubEventKind.youthPoolOver,
         label: l.hubEventYouthPoolOver(side),
@@ -713,7 +713,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
           )) {
         return HubEvent(
           kind: HubEventKind.draw,
-          label: l.hubEventSummerGamesDraw,
+          label: SummerGamesCopy.draw(l),
           icon: Icons.grid_view_rounded,
           route: '${Routes.summerGamesDraw}?careerId=$careerId',
           subtitle: l.hubEventSummerGamesDrawSub('${sg.year}'),
@@ -730,7 +730,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
           )) {
         return HubEvent(
           kind: HubEventKind.callUp,
-          label: l.hubEventSummerGamesSquad,
+          label: SummerGamesCopy.nameSquad(l),
           icon: Icons.groups_rounded,
           route: teamRoute(Routes.callUps, careerId, TeamLevel.u23),
           subtitle: l.hubEventSummerGamesSquadSub(SummerGames.maxOverAge),

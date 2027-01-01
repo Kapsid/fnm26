@@ -274,6 +274,13 @@ class PitchStadiumBaker {
 
   Future<ui.Image?> flag(String code) => StadiumPainter.rasterFlag(code);
 
+  /// The flag of [code] as a giant cloth on the grass (the match intro's).
+  Future<ui.Image?> cloth(String code) => StadiumPainter.rasterFlag(
+    code,
+    size: const Size(360, 240),
+    pixelRatio: 1,
+  );
+
   Future<ui.Image> look(
     PitchStadium stadium,
     PitchProjection projection,

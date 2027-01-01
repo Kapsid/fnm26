@@ -575,6 +575,7 @@ extension SeasonRollover on SeasonService {
     final opened = await _careers.byId(careerId);
     if (opened != null) await stampYouthHand(_comp, opened);
     if (opened != null) await _stampSeniorStrength(opened);
+    if (opened != null) await _forgetRetiredAbsences(opened);
     // Its national teams are run by world managers (see worldManagersKind).
     await _comp.markDrawWatched(careerId, nextCycle, worldManagersKind);
     // Its departments share their effect with their buildings (see
@@ -1248,6 +1249,21 @@ extension SeasonRollover on SeasonService {
     return FederationFinance.centralGrantFor(
       worldRank: rank ?? 100,
       rankChangeOverCycle: 0,
+    );
+  }
+
+  /// Drops the bans, bookings and injuries of the men who have retired, so
+  /// they do not pile up over a long career (see
+  /// [DriftAbsenceRepository.forgetRetired]).
+  Future<void> _forgetRetiredAbsences(Career career) async {
+    final absences = _ref.read(absenceRepositoryProvider);
+    if (absences is! DriftAbsenceRepository) return;
+    final players = _ref.read(playerRepositoryProvider);
+    await absences.forgetRetired(
+      career.id,
+      CareerService.agingYears(career),
+      // No growth era: a career on a custom world.
+      seededToo: await players.growthEraOf(career.id) != null,
     );
   }
 

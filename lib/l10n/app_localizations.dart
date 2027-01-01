@@ -26164,6 +26164,12 @@ abstract class AppLocalizations {
   /// **'Red card overturned: yellow'**
   String get pitchVarRedToYellow;
 
+  /// Pitch view broadcast caption, also beside a man's name in the match Timeline: after the video referee's check a second yellow card, and the red it brought, is taken back; no card is shown. Keep it short.
+  ///
+  /// In en, this message translates to:
+  /// **'Second yellow cancelled'**
+  String get pitchVarRedCancelled;
+
   /// Pitch view broadcast caption: after the video referee's check the yellow card is upgraded to a straight red card.
   ///
   /// In en, this message translates to:
@@ -26235,6 +26241,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The referee goes to the screen and upgrades it to a red card!'**
   String get pitchComVarYellowToRed1;
+
+  /// Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. Variant 1 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'The referee goes to the screen and takes the second yellow back. No red card!'**
+  String get pitchComVarRedCancelled1;
+
+  /// Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. {player} is the man who stays on. Variant 2 of 2.
+  ///
+  /// In en, this message translates to:
+  /// **'Reprieve for {player}! The second yellow is cancelled and he plays on.'**
+  String pitchComVarRedCancelled2(String player);
 
   /// Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. {player} is the man sent off. Variant 2 of 2.
   ///
@@ -30748,10 +30766,10 @@ abstract class AppLocalizations {
   /// **'Senior'**
   String get teamSeniorLabel;
 
-  /// Hub event subtitle: choose who runs the two youth sides.
+  /// Hub event subtitle: choose who runs the youth sides.
   ///
   /// In en, this message translates to:
-  /// **'Choose who runs the U-21 and U-19 sides'**
+  /// **'Choose who runs the U-21, U-19 and U-17 sides'**
   String get hubEventYouthSetupSub;
 
   /// Guided tour step on the youth setup page.
@@ -38019,6 +38037,24 @@ abstract class AppLocalizations {
   /// **'Summer Games football starts from the next cycle.'**
   String get summerGamesNextCycleNote;
 
+  /// Summer Games page: the tournament under the name the player gave it in the database editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.'**
+  String summerGamesAboutNamed(String name, int max);
+
+  /// Summer Games page: the career has the setting off, the tournament renamed in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: off in this career. Turn it on in Settings: it starts from the next cycle.'**
+  String summerGamesOffNoteNamed(String name);
+
+  /// Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: starts from the next cycle.'**
+  String summerGamesNextCycleNoteNamed(String name);
+
   /// Summer Games page: how sides qualify.
   ///
   /// In en, this message translates to:
@@ -38030,6 +38066,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name your squad'**
   String get summerGamesNameSquad;
+
+  /// Hub button: name the squad for the tournament, renamed in the editor to {name}.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: Name your squad'**
+  String summerGamesNameSquadNamed(String name);
 
   /// Summer Games page: the manager's side is not in this edition.
   ///
@@ -39704,6 +39746,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This code does not work. Check it and try again.'**
   String get onlineBackupWrong;
+
+  /// Short label of the national under-17 side.
+  ///
+  /// In en, this message translates to:
+  /// **'U-17'**
+  String get teamU17Label;
+
+  /// Competition name: the confederation's under-17 championship. Generic; no trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-17 Championship'**
+  String get compYouthU17;
+
+  /// Competition name: the world under-17 championship. Generic; no trademark.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-17 Championship'**
+  String get compWorldU17;
+
+  /// Schedule row, short competition label of the continental under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'Continental U-17'**
+  String get scheduleYouthCompU17;
+
+  /// Schedule row, short competition label of the world under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals.
+  ///
+  /// In en, this message translates to:
+  /// **'World U-17'**
+  String get scheduleYouthCompWorldU17;
+
+  /// A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'This side\'s championships start with your next cycle.'**
+  String get youthStartsNextCycle;
+
+  /// On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to skip'**
+  String get matchIntroSkip;
 }
 
 class _AppLocalizationsDelegate

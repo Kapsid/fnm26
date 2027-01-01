@@ -21,6 +21,7 @@ import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/player/growth_history.dart';
+import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/features/squad/youth_team_providers.dart';
 import 'package:fnm/features/tactics/tactics_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
@@ -285,7 +286,7 @@ class YouthDevelopmentCard extends ConsumerWidget {
             for (final s in view.sides)
               Text(
                 l.youthDevSide(
-                  s.level == TeamLevel.u21 ? l.teamU21Label : l.teamU19Label,
+                  teamLevelLabel(l, s.level),
                   s.apps,
                   s.goals,
                 ),

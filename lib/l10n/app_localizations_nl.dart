@@ -17423,6 +17423,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rood ingetrokken: geel';
 
   @override
+  String get pitchVarRedCancelled => 'Tweede geel ingetrokken';
+
+  @override
   String get pitchVarYellowToRed => 'Geel wordt rood';
 
   @override
@@ -17473,6 +17476,15 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'De scheidsrechter gaat naar het scherm en maakt er alsnog rood van!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'De scheidsrechter gaat naar het scherm en trekt de tweede gele kaart in. Geen rood!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Geluk voor $player! De tweede gele kaart vervalt en hij speelt door.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20342,7 +20354,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get teamSeniorLabel => 'Senioren';
 
   @override
-  String get hubEventYouthSetupSub => 'Kies wie Jong en Onder 19 leidt';
+  String get hubEventYouthSetupSub =>
+      'Kies wie Jong, Onder 19 en Onder 17 leidt';
 
   @override
   String get tourYouthBody =>
@@ -24982,12 +24995,32 @@ class AppLocalizationsNl extends AppLocalizations {
       'Voetbal op de Zomerspelen begint vanaf de volgende cyclus.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: elke vier jaar 16 U-23-teams met elk maximaal $max dispensatiespelers. Het telt niet mee voor de wereldranglijst.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: uit in deze carrière. Zet het toernooi aan bij Instellingen: het begint vanaf de volgende cyclus.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: begint vanaf de volgende cyclus.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Het gastland en de beste teams van de continentale U-21-kampioenschappen van $year plaatsen zich.';
   }
 
   @override
   String get summerGamesNameSquad => 'Selecteer je ploeg';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Selecteer je ploeg';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -25988,4 +26021,26 @@ class AppLocalizationsNl extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Deze code werkt niet. Controleer hem en probeer het opnieuw.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Continentaal kampioenschap onder 17';
+
+  @override
+  String get compWorldU17 => 'Wereldkampioenschap onder 17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Continentaal O17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'WK O17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'De kampioenschappen van dit team beginnen met je volgende cyclus.';
+
+  @override
+  String get matchIntroSkip => 'Tik om over te slaan';
 }

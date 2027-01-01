@@ -16712,6 +16712,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get pitchVarRedToYellow => '红牌改判：黄牌';
 
   @override
+  String get pitchVarRedCancelled => '第二张黄牌取消';
+
+  @override
   String get pitchVarYellowToRed => '改判为红牌';
 
   @override
@@ -16756,6 +16759,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '裁判观看回放后改判红牌！';
+
+  @override
+  String get pitchComVarRedCancelled1 => '裁判观看回放后取消第二张黄牌。没有红牌！';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player逃过一劫！第二张黄牌取消，继续比赛。';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -19516,7 +19527,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get teamSeniorLabel => '成年队';
 
   @override
-  String get hubEventYouthSetupSub => '选择由谁执教U21和U19';
+  String get hubEventYouthSetupSub => '选择由谁执教U21、U19和U17';
 
   @override
   String get tourYouthBody => '让足协教练执教各支青年队，或者亲自执教。随时可以更改。';
@@ -23996,12 +24007,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get summerGamesNextCycleNote => '夏季运动会足球将从下一周期开始。';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name：每四年一届，16支U23球队参赛，每队最多$max名超龄球员。不计入世界排名。';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name：本生涯已关闭。可在设置中开启：将从下一周期开始。';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name：将从下一周期开始。';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return '东道主和$year年各大洲U21锦标赛的最佳球队获得参赛资格。';
   }
 
   @override
   String get summerGamesNameSquad => '选定大名单';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name：选定大名单';
+  }
 
   @override
   String get summerGamesNotQualified => '你的球队未能获得本届参赛资格。';
@@ -24950,4 +24981,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => '此代码无效。请检查后重试。';
+
+  @override
+  String get teamU17Label => 'U17';
+
+  @override
+  String get compYouthU17 => '洲U17锦标赛';
+
+  @override
+  String get compWorldU17 => 'U17世界锦标赛';
+
+  @override
+  String get scheduleYouthCompU17 => '洲U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => '世界U17';
+
+  @override
+  String get youthStartsNextCycle => '该队的锦标赛将从你的下一个周期开始。';
+
+  @override
+  String get matchIntroSkip => '点按跳过';
 }

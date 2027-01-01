@@ -17746,6 +17746,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get pitchVarRedToYellow => 'Červená zrušena: žlutá';
 
   @override
+  String get pitchVarRedCancelled => 'Druhá žlutá zrušena';
+
+  @override
   String get pitchVarYellowToRed => 'Změněno na červenou kartu';
 
   @override
@@ -17794,6 +17797,15 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Rozhodčí jde k monitoru a mění žlutou na červenou kartu!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Rozhodčí jde k monitoru a druhou žlutou ruší. Červená neplatí!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player si oddechne! Druhá žlutá neplatí a hraje dál.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20641,7 +20653,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String get teamSeniorLabel => 'A-tým';
 
   @override
-  String get hubEventYouthSetupSub => 'Zvolte, kdo povede týmy U21 a U19';
+  String get hubEventYouthSetupSub => 'Zvolte, kdo povede týmy U21, U19 a U17';
 
   @override
   String get tourYouthBody =>
@@ -25277,12 +25289,32 @@ class AppLocalizationsCs extends AppLocalizations {
       'Fotbal na Letních hrách začne od příštího cyklu.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: každé čtyři roky 16 týmů do 23 let, každý s nejvýše $max staršími hráči. Do světového žebříčku se nezapočítává.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: v této kariéře vypnuto. Zapni si turnaj v Nastavení: začne od příštího cyklu.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: začíná od příštího cyklu.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Postupuje pořadatel a nejlepší týmy kontinentálních šampionátů U-21 $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Nominuj kádr';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Nominuj kádr';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -26294,4 +26326,26 @@ class AppLocalizationsCs extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Tento kód neplatí. Zkontrolujte ho a zkuste to znovu.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentální mistrovství do 17 let';
+
+  @override
+  String get compWorldU17 => 'Mistrovství světa do 17 let';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinentální U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'MS U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Soutěže tohoto týmu začnou vaším příštím cyklem.';
+
+  @override
+  String get matchIntroSkip => 'Klepnutím přeskočíte';
 }

@@ -17477,6 +17477,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get pitchVarRedToYellow => 'Rot zurückgenommen: Gelb';
 
   @override
+  String get pitchVarRedCancelled => 'Zweite Gelbe zurückgenommen';
+
+  @override
   String get pitchVarYellowToRed => 'Rot statt Gelb';
 
   @override
@@ -17526,6 +17529,15 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Der Schiedsrichter geht an den Bildschirm und zeigt nun Rot!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Der Schiedsrichter geht an den Bildschirm und nimmt die zweite Gelbe zurück. Kein Platzverweis!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Glück für $player! Die zweite Gelbe zählt nicht, er spielt weiter.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20396,7 +20408,8 @@ class AppLocalizationsDe extends AppLocalizations {
   String get teamSeniorLabel => 'A-Team';
 
   @override
-  String get hubEventYouthSetupSub => 'Legen Sie fest, wer U21 und U19 führt';
+  String get hubEventYouthSetupSub =>
+      'Legen Sie fest, wer U21, U19 und U17 führt';
 
   @override
   String get tourYouthBody =>
@@ -25041,12 +25054,32 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fußball bei den Sommerspielen beginnt ab dem nächsten Zyklus.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: alle vier Jahre 16 U-23-Teams mit je bis zu $max älteren Spielern. Es zählt nicht für die Weltrangliste.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: in dieser Karriere aus. Schalte das Turnier in den Einstellungen ein: Es beginnt ab dem nächsten Zyklus.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: Beginn ab dem nächsten Zyklus.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Qualifiziert sind der Gastgeber und die besten Teams der kontinentalen U-21-Meisterschaften $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Kader nominieren';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Kader nominieren';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -26048,4 +26081,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Dieser Code gilt nicht. Prüfen Sie ihn und versuchen Sie es erneut.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinentale U-17-Meisterschaft';
+
+  @override
+  String get compWorldU17 => 'U-17-Weltmeisterschaft';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17-WM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Die Meisterschaften dieses Teams beginnen mit Ihrem nächsten Zyklus.';
+
+  @override
+  String get matchIntroSkip => 'Zum Überspringen tippen';
 }

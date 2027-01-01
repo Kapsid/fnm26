@@ -29,7 +29,7 @@ void main() {
   const nations = {'Spain': 50, 'Czechia': 12, 'San Marino': 45};
 
   for (final MapEntry(key: name, value: nationId) in nations.entries) {
-    testWidgets('$name: both youth squads field an XI and a bench', (
+    testWidgets('$name: every youth squad fields an XI and a bench', (
       tester,
     ) async {
       final save = await seedSave(tester, nationId: nationId);
@@ -39,7 +39,11 @@ void main() {
           currentFormationProvider(save.careerId).future,
         );
         final squads = await c.read(youthSquadsProvider(save.careerId).future);
-        expect(squads.map((s) => s.level), [TeamLevel.u21, TeamLevel.u19]);
+        expect(squads.map((s) => s.level), [
+          TeamLevel.u21,
+          TeamLevel.u19,
+          TeamLevel.u17,
+        ]);
         final seen = <int>{};
         for (final s in squads) {
           final label = '$name ${s.level.name}';
@@ -54,7 +58,15 @@ void main() {
           expect(s.shortFilled, isFalse, reason: label);
           final xi = YouthSquadSelection.xi(formation, s.players);
           expect(xi.whereType<int>().length, 11, reason: '$label: a full XI');
-          // A player is in one youth squad a window.
+          if (s.level == TeamLevel.u17) {
+            // Shares its boys with the others; nobody over age, nobody twice.
+            expect(s.players.map((p) => p.id).toSet().length, s.players.length);
+            for (final p in s.players) {
+              expect(p.age, inInclusiveRange(14, 17), reason: label);
+            }
+            continue;
+          }
+          // A player is in one of the older youth squads a window.
           for (final p in s.players) {
             expect(seen.add(p.id), isTrue, reason: '$label: ${p.id} twice');
           }

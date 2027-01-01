@@ -1305,7 +1305,12 @@ class SeasonService implements LiveMatchSeason {
   Future<void> _serveYouthInjuries(int careerId, int nationId) async {
     if (!_carryYouthInjuries) return;
     final db = _ref.read(appDatabaseProvider);
-    for (final level in [TeamLevel.u21, TeamLevel.u19, TeamLevel.u23]) {
+    for (final level in [
+      TeamLevel.u21,
+      TeamLevel.u19,
+      TeamLevel.u23,
+      TeamLevel.u17,
+    ]) {
       await DriftAbsenceRepository(
         db,
         team: TeamId.of(nationId, level),
@@ -4511,10 +4516,11 @@ class SeasonService implements LiveMatchSeason {
           yellowsBy.update(e.playerId, (v) => v + 1, ifAbsent: () => 1);
         case MatchEventType.redCard:
           redsBy.update(e.playerId, (v) => v + 1, ifAbsent: () => 1);
-        // A goal chalked off counts for nobody.
+        // A goal chalked off or a card taken back counts for nobody.
         case MatchEventType.substitution:
         case MatchEventType.injury:
         case MatchEventType.disallowedGoal:
+        case MatchEventType.cancelledCard:
           break;
       }
     }

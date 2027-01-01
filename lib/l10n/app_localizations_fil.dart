@@ -17352,6 +17352,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get pitchVarRedToYellow => 'Binawi ang pula: dilaw';
 
   @override
+  String get pitchVarRedCancelled => 'Binawi ang ikalawang dilaw';
+
+  @override
   String get pitchVarYellowToRed => 'Ginawang pulang kard';
 
   @override
@@ -17402,6 +17405,15 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Tumingin ang referee sa screen at ginawang pula ang dilaw!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Tumingin ang referee sa screen at binawi ang ikalawang dilaw. Walang pula!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Nakaligtas si $player! Binawi ang ikalawang dilaw at tuloy ang laro niya.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20269,7 +20281,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Piliin kung sino ang hahawak sa U-21 at U-19';
+      'Piliin kung sino ang hahawak sa U-21, U-19 at U-17';
 
   @override
   String get tourYouthBody =>
@@ -24916,12 +24928,32 @@ class AppLocalizationsFil extends AppLocalizations {
       'Magsisimula ang football ng Palarong Pantag-init sa susunod na cycle.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: tuwing apat na taon, 16 na koponang U-23 na may hanggang $max na manlalarong lampas sa edad bawat isa. Hindi ito binibilang sa world ranking.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: naka-off sa career na ito. I-on ang paligsahan sa Settings: magsisimula ito sa susunod na cycle.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: magsisimula sa susunod na cycle.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Pasok ang host at ang pinakamahuhusay na koponan ng mga kontinental na kampeonatong U-21 ng $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Piliin ang squad';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Piliin ang squad';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -25919,4 +25951,26 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Hindi gumagana ang code na ito. Suriin ito at subukan ulit.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Kontinental na Kampeonato U-17';
+
+  @override
+  String get compWorldU17 => 'Pandaigdigang Kampeonato U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'Kontinental U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Pandaigdig U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Magsisimula ang mga kampeonato ng koponang ito sa susunod mong siklo.';
+
+  @override
+  String get matchIntroSkip => 'I-tap para laktawan';
 }

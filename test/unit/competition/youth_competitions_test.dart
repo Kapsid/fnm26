@@ -105,7 +105,7 @@ void main() {
 
     test('the World U-20 berths add up to its finals', () {
       expect(
-        YouthFormat.worldU20Berths.values.reduce((a, b) => a + b),
+        YouthFormat.worldBerths.values.reduce((a, b) => a + b),
         YouthFormat.finalsSize(YouthCompKind.worldU20, null),
       );
     });

@@ -726,7 +726,7 @@ class UpcomingStrip extends ConsumerWidget {
       return pending != null
           ? SchedulePendingRow(
               pending: pending,
-              competition: gamesPending == null ? null : l.compSummerGames,
+              competition: gamesPending == null ? null : summerGamesLabel(l),
             )
           : _noMore(l);
     }

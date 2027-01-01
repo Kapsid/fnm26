@@ -17639,6 +17639,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pitchVarRedToYellow => 'إلغاء الحمراء: صفراء';
 
   @override
+  String get pitchVarRedCancelled => 'إلغاء الصفراء الثانية';
+
+  @override
   String get pitchVarYellowToRed => 'تحويل إلى بطاقة حمراء';
 
   @override
@@ -17688,6 +17691,15 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'الحكم يتوجه إلى الشاشة ويحوّل الصفراء إلى حمراء!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'الحكم يتوجه إلى الشاشة ويلغي الصفراء الثانية. لا بطاقة حمراء!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'نجاة لـ⁨$player⁩! أُلغيت الصفراء الثانية ويواصل اللعب.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20566,7 +20578,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get teamSeniorLabel => 'الأول';
 
   @override
-  String get hubEventYouthSetupSub => 'اختر من يدير منتخبي تحت 21 وتحت 19';
+  String get hubEventYouthSetupSub =>
+      'اختر من يدير منتخبات تحت 21 وتحت 19 وتحت 17';
 
   @override
   String get tourYouthBody =>
@@ -25201,12 +25214,32 @@ class AppLocalizationsAr extends AppLocalizations {
       'كرة القدم في الألعاب الصيفية تبدأ من الدورة التالية.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: كل أربع سنوات، 16 منتخبًا تحت 23 سنة، لكل منها ما يصل إلى $max لاعبين فوق السن. لا تُحتسب في التصنيف العالمي.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: متوقفة في هذه المسيرة. فعّل البطولة من الإعدادات: تبدأ من الدورة التالية.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: تبدأ من الدورة التالية.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'يتأهل البلد المضيف وأفضل المنتخبات في البطولات القارية تحت 21 سنة لعام $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'اختر تشكيلتك';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: اختر تشكيلتك';
+  }
 
   @override
   String get summerGamesNotQualified => 'لم يتأهل منتخبك إلى هذه النسخة.';
@@ -26201,4 +26234,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'هذا الرمز لا يعمل. تحقق منه وحاول مرة أخرى.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'البطولة القارية تحت 17 سنة';
+
+  @override
+  String get compWorldU17 => 'بطولة العالم تحت 17 سنة';
+
+  @override
+  String get scheduleYouthCompU17 => 'القارية تحت 17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'العالم تحت 17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'تبدأ بطولات هذا المنتخب مع دورتك القادمة.';
+
+  @override
+  String get matchIntroSkip => 'انقر للتخطي';
 }

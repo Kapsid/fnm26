@@ -1609,6 +1609,7 @@ class MessageService {
         for (final (level, band) in const [
           (TeamLevel.u21, YouthLevel.u21),
           (TeamLevel.u19, YouthLevel.u19),
+          (TeamLevel.u17, YouthLevel.u17),
         ]) {
           final setup = await teams.setup(
             careerId,
@@ -1633,6 +1634,7 @@ class MessageService {
         for (final (level, band) in const [
           (TeamLevel.u21, YouthLevel.u21),
           (TeamLevel.u19, YouthLevel.u19),
+          (TeamLevel.u17, YouthLevel.u17),
         ]) {
           final team = TeamId.of(career.nationId, level);
           final played = [

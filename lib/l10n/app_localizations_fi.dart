@@ -17409,6 +17409,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get pitchVarRedToYellow => 'Punainen perutaan: keltainen';
 
   @override
+  String get pitchVarRedCancelled => 'Toinen keltainen perutaan';
+
+  @override
   String get pitchVarYellowToRed => 'Keltainen muutettu punaiseksi';
 
   @override
@@ -17458,6 +17461,15 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Tuomari käy ruudulla ja muuttaa keltaisen punaiseksi!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Tuomari käy ruudulla ja peruu toisen keltaisen. Ei punaista!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Helpotus, $player! Toinen keltainen perutaan ja peli jatkuu.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20315,7 +20327,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'Valitse, kuka johtaa U21- ja U19-joukkueita';
+      'Valitse, kuka johtaa U21-, U19- ja U17-joukkueita';
 
   @override
   String get tourYouthBody =>
@@ -24948,12 +24960,32 @@ class AppLocalizationsFi extends AppLocalizations {
       'Kesäkisojen jalkapallo alkaa seuraavasta syklistä.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: joka neljäs vuosi 16 U23-joukkuetta, kussakin enintään $max yli-ikäistä pelaajaa. Se ei vaikuta maailmanrankingiin.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: pois päältä tässä urassa. Kytke turnaus päälle asetuksista: se alkaa seuraavasta syklistä.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: alkaa seuraavasta syklistä.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Isäntämaa ja vuoden $year maanosien U21-mestaruuskilpailujen parhaat joukkueet pääsevät mukaan.';
   }
 
   @override
   String get summerGamesNameSquad => 'Valitse joukkue';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Valitse joukkue';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -25944,4 +25976,26 @@ class AppLocalizationsFi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Koodi ei toimi. Tarkista se ja yritä uudelleen.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Mantereen U17-mestaruus';
+
+  @override
+  String get compWorldU17 => 'U17-maailmanmestaruus';
+
+  @override
+  String get scheduleYouthCompU17 => 'Mantereen U17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U17-MM';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Tämän joukkueen mestaruuskilpailut alkavat seuraavasta syklistäsi.';
+
+  @override
+  String get matchIntroSkip => 'Ohita napauttamalla';
 }

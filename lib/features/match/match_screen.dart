@@ -70,6 +70,8 @@ import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/match/broadcast_look.dart';
 import 'package:fnm/features/match/full_time_tabs.dart';
 import 'package:fnm/features/match/ground_card.dart';
+import 'package:fnm/features/match/intro/intro_bracket.dart';
+import 'package:fnm/features/match/intro/match_intro.dart';
 import 'package:fnm/features/match/live_duel.dart';
 import 'package:fnm/features/match/live_group_table.dart';
 import 'package:fnm/features/match/live_match_season.dart';
@@ -80,6 +82,7 @@ import 'package:fnm/features/match/match_memory.dart';
 import 'package:fnm/features/match/match_providers.dart';
 import 'package:fnm/features/match/match_team_level.dart';
 import 'package:fnm/features/match/penalty_order_sheet.dart';
+import 'package:fnm/features/match/pitch/pitch_camera.dart' show PitchZoom;
 import 'package:fnm/features/match/pitch/pitch_clock.dart';
 import 'package:fnm/features/match/pitch/pitch_commentary.dart';
 import 'package:fnm/features/match/pitch/pitch_match_view.dart';
@@ -195,9 +198,13 @@ List<TeamTalkTone> offeredTalkTones(int saveSeed, int fixtureId) {
 /// rest of the match is re-simulated from the same seed with the new XI, so
 /// the change actually affects the outcome. Commits the result on Continue.
 class MatchScreen extends ConsumerStatefulWidget {
-  const MatchScreen({required this.careerId, super.key});
+  const MatchScreen({required this.careerId, this.intro = false, super.key});
 
   final int careerId;
+
+  /// Whether a finals match watched on the pitch opens with [MatchIntro]: a
+  /// career's own matches do.
+  final bool intro;
 
   static const Key tabletLayoutKey = Key('match.tabletLayout');
 
@@ -248,6 +255,11 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   bool _playing = true;
   int _speedIdx = 0;
   bool _started = false;
+
+  /// The film before a finals match (see [MatchIntro]): up now, and already
+  /// shown to this match. The match kicks off when it is over.
+  bool _introUp = false;
+  bool _introSeen = false;
   Timer? _timer;
 
   /// Live tactical changes the manager has made (shape / XI / instructions),
@@ -1490,6 +1502,85 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
     ),
   );
 
+  /// Whether [preview]'s match, not yet kicked off, opens with the intro: a
+  /// match of a finals tournament watched on the pitch, once, and never one
+  /// picked up where it was left.
+  bool _introFits(MatchPreview preview) =>
+      widget.intro &&
+      !_introSeen &&
+      !_started &&
+      !_recalled &&
+      _duel == null &&
+      _mode == MatchViewMode.pitch &&
+      _pc.stadium != null &&
+      MatchIntroRounds.applies(preview.fixture.round) &&
+      !MediaQuery.disableAnimationsOf(context);
+
+  Widget _intro(MatchPreview preview) {
+    final l = AppLocalizations.of(context);
+    final f = preview.fixture;
+    final conf =
+        preview.cupConfederation ??
+        preview.nations[preview.playerNationId]?.confederation;
+    final key = sameDayKey(f);
+    final group = ref.watch(groupBeforeProvider(key)).valueOrNull;
+    final home = preview.nations[f.homeNationId];
+    final away = preview.nations[f.awayNationId];
+    final homeKit = _dressed(preview).byId(f.homeNationId);
+    final awayKit = _dressed(preview).byId(f.awayNationId);
+    final (homeC, awayC) = homeKit != null && awayKit != null
+        ? KitClash.barColours(homeKit, awayKit)
+        : (AppColors.primary, AppColors.secondary);
+    final order = ref.watch(liveTableOrderProvider) ?? GroupStanding.table;
+    return MatchIntro(
+      stadium: _pc.stadium!,
+      theme:
+          ref.watch(matchScoreBugThemeProvider) ??
+          ScoreBugTheme.forRound(f.round, conf) ??
+          ScoreBugTheme.all[ScoreBugThemeKind.worldChampionship]!,
+      home: (
+        id: f.homeNationId,
+        code: home?.code ?? '??',
+        name: home?.name ?? 'Unknown',
+        colour: homeC,
+      ),
+      away: (
+        id: f.awayNationId,
+        code: away?.code ?? '??',
+        name: away?.name ?? 'Unknown',
+        colour: awayC,
+      ),
+      city: preview.ground.city,
+      competition: MatchStage.category(
+        l,
+        f.round,
+        conf: conf,
+        competitionId: f.competitionId,
+      ),
+      round: f.round ?? '',
+      groupName: ref.watch(introGroupNameProvider(key)).valueOrNull,
+      code: (id) => preview.nations[id]?.code ?? '??',
+      name: (id) => preview.nations[id]?.name ?? 'Unknown',
+      table: group == null ? null : order(group.members, group.before),
+      bracket: ref
+          .watch(introBracketProvider((fixture: key, confederation: conf)))
+          .valueOrNull,
+      zoom: (ref.watch(pitchZoomProvider).valueOrNull ?? PitchZoom.x1).magFor(
+        MediaQuery.sizeOf(context),
+      ),
+      landing: () {
+        final box = _pitchViewKey.currentContext?.findRenderObject();
+        return box is RenderBox && box.hasSize
+            ? box.localToGlobal(Offset.zero) & box.size
+            : null;
+      },
+      onDone: () {
+        if (!mounted || !_introUp) return;
+        setState(() => _introUp = false);
+      },
+    );
+  }
+
   Widget _shareButton(MatchPreview preview, MatchResult r) {
     final data = matchShareData(
       context,
@@ -2702,7 +2793,23 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      _screen(context),
+      // Over all of the screen, its bar included. Read after the screen is
+      // built, which pins the preview and decides on the intro.
+      if (_introUp && _livePreview != null)
+        BlockSemantics(
+          child: Material(
+            type: MaterialType.transparency,
+            child: _intro(_livePreview!),
+          ),
+        ),
+    ],
+  );
+
+  Widget _screen(BuildContext context) {
     final l = AppLocalizations.of(context);
     final tablet = useTabletLayout(context, ref);
     // How this device watches matches: null while loading, or when the
@@ -2796,9 +2903,13 @@ class _MatchScreenState extends ConsumerState<MatchScreen>
                   !remembered.isLoading &&
                   _firstAskRead &&
                   _firstAsk;
-              if (!_started && _mode != null) {
+              if (!_introUp && _introFits(preview)) {
+                _introUp = true;
+                _introSeen = true;
+              }
+              if (!_started && _mode != null && !_introUp) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted && !_started) _begin();
+                  if (mounted && !_started && !_introUp) _begin();
                 });
               }
 

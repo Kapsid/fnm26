@@ -16751,6 +16751,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get pitchVarRedToYellow => '레드카드 취소: 옐로카드';
 
   @override
+  String get pitchVarRedCancelled => '두 번째 옐로카드 취소';
+
+  @override
   String get pitchVarYellowToRed => '레드카드로 변경';
 
   @override
@@ -16795,6 +16798,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => '주심이 모니터를 보고 레드카드로 바꿉니다!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      '주심이 모니터를 보고 두 번째 옐로카드를 취소합니다. 퇴장은 없습니다!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player 선수가 살았습니다! 두 번째 옐로카드가 취소되어 계속 뜁니다.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -19560,7 +19572,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get teamSeniorLabel => 'A대표';
 
   @override
-  String get hubEventYouthSetupSub => 'U-21과 U-19를 누가 이끌지 정하세요';
+  String get hubEventYouthSetupSub => 'U-21, U-19, U-17을 누가 이끌지 정하세요';
 
   @override
   String get tourYouthBody => '연령별 대표팀마다 협회 감독에게 맡기거나 직접 이끄세요. 언제든 바꿀 수 있습니다.';
@@ -24088,12 +24100,32 @@ class AppLocalizationsKo extends AppLocalizations {
   String get summerGamesNextCycleNote => '하계 경기대회 축구는 다음 사이클부터 시작합니다.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: 4년마다 U-23 16개 팀이 팀당 최대 $max명의 와일드카드와 함께 출전한다. 세계 랭킹에는 반영되지 않는다.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: 이 커리어에서는 꺼져 있습니다. 설정에서 켜면 다음 사이클부터 시작합니다.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: 다음 사이클부터 시작합니다.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return '개최국과 $year년 대륙별 U-21 선수권 상위 팀이 본선에 오른다.';
   }
 
   @override
   String get summerGamesNameSquad => '명단 발표';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: 명단 발표';
+  }
 
   @override
   String get summerGamesNotQualified => '당신의 팀은 이번 대회 본선에 오르지 못했다.';
@@ -25058,4 +25090,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => '사용할 수 없는 코드입니다. 확인하고 다시 시도하세요.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => '대륙 U-17 선수권';
+
+  @override
+  String get compWorldU17 => 'U-17 세계 선수권';
+
+  @override
+  String get scheduleYouthCompU17 => '대륙 U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'U-17 세계';
+
+  @override
+  String get youthStartsNextCycle => '이 팀의 선수권은 다음 주기부터 시작됩니다.';
+
+  @override
+  String get matchIntroSkip => '탭하여 건너뛰기';
 }

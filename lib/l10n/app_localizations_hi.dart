@@ -17250,6 +17250,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get pitchVarRedToYellow => 'लाल कार्ड रद्द: पीला';
 
   @override
+  String get pitchVarRedCancelled => 'दूसरा पीला कार्ड रद्द';
+
+  @override
   String get pitchVarYellowToRed => 'पीला कार्ड लाल में बदला';
 
   @override
@@ -17297,6 +17300,15 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'रेफ़री स्क्रीन पर जाते हैं और पीले को लाल कार्ड में बदल देते हैं!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'रेफ़री स्क्रीन पर जाते हैं और दूसरा पीला कार्ड रद्द करते हैं। लाल कार्ड नहीं!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player बच गए! दूसरा पीला कार्ड रद्द, वे खेलते रहेंगे।';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20143,7 +20155,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hubEventYouthSetupSub =>
-      'चुनें कि अंडर-21 और अंडर-19 टीमें कौन चलाएगा';
+      'चुनें कि अंडर-21, अंडर-19 और अंडर-17 टीमें कौन चलाएगा';
 
   @override
   String get tourYouthBody =>
@@ -24767,12 +24779,32 @@ class AppLocalizationsHi extends AppLocalizations {
       'ग्रीष्मकालीन खेलों का फ़ुटबॉल अगले चक्र से शुरू होगा।';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: हर चार साल में 16 U-23 टीमें, हर टीम में अधिकतम $max अधिक उम्र वाले खिलाड़ी। यह विश्व रैंकिंग में नहीं गिना जाता।';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: इस करियर में बंद है। टूर्नामेंट को सेटिंग्स में चालू करें: यह अगले चक्र से शुरू होगा।';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: अगले चक्र से शुरू होगा।';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'मेज़बान और $year की महाद्वीपीय U-21 चैंपियनशिप की सबसे अच्छी टीमें क्वालिफ़ाई करती हैं।';
   }
 
   @override
   String get summerGamesNameSquad => 'टीम चुनें';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: टीम चुनें';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -25763,4 +25795,26 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'यह कोड काम नहीं करता। इसे जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'महाद्वीपीय U-17 चैंपियनशिप';
+
+  @override
+  String get compWorldU17 => 'विश्व U-17 चैंपियनशिप';
+
+  @override
+  String get scheduleYouthCompU17 => 'महाद्वीपीय U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'विश्व U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।';
+
+  @override
+  String get matchIntroSkip => 'छोड़ने के लिए टैप करें';
 }

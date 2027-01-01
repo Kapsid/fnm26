@@ -11,6 +11,7 @@ import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/kit_colors.dart';
 import 'package:fnm/core/theme/nation_theme.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/match_stage.dart';
 import 'package:fnm/domain/entities/fixture.dart';
 import 'package:fnm/domain/entities/team_id.dart';
@@ -289,7 +290,7 @@ class _YouthNextChip extends StatelessWidget {
       // short name ("Continental Championship 2027") where room is short.
       // The Summer Games have no shorter one: the bar already says the day.
       shortTail: match.edition.kind == YouthCompKind.summerGames
-          ? '  ${l.compSummerGames}'
+          ? '  ${summerGamesLabel(l)}'
           : '  ${youthEditionShortLabel(l, match.edition)}, $day',
       tooltip: '$side $teams, $full, $day',
     );

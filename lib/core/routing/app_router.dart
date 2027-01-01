@@ -306,7 +306,7 @@ abstract final class Routes {
   static const youthSetup = '/youth-setup';
 
   /// A youth side's pool, to release players from. Expects `?careerId=` and
-  /// `&team=u21|u19`.
+  /// `&team=u21|u19|u17`.
   static const youthPool = '/youth-pool';
 
   /// A youth match the manager takes over, on the live match screen.
@@ -330,16 +330,16 @@ abstract final class Routes {
 
   /// The youth championships' past editions: winners, finals, the
   /// manager's sides' finishes and scorers. Expects `?careerId=`, and
-  /// `&comp=u21|u19|worldU20` to open on one competition.
+  /// `&comp=u21|u19|worldU20|u17|worldU17` to open on one competition.
   static const youthChampionshipHistory = '/youth-championship-history';
 
   /// One youth side's own hub: its next match, group, results, squad
   /// status and the coach / I run it switch. Expects `?careerId=` and
-  /// `&team=u21|u19`.
+  /// `&team=u21|u19|u17`.
   static const youthSide = '/youth-side';
 
   /// The youth championship a side is playing: every group and the
-  /// knockout rounds. Expects `?careerId=` and `&team=u21|u19`.
+  /// knockout rounds. Expects `?careerId=` and `&team=u21|u19|u17`.
   static const youthCompetition = '/youth-competition';
 
   /// The social feed.
@@ -810,7 +810,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         // which both live on the second one; landing on the lineup instead
         // left the manager to find the thing they had just been told about.
         final tab = int.tryParse(state.uri.queryParameters['tab'] ?? '') ?? 0;
-        // `?team=u21` / `u19`: a youth side's tactics (1.2.0, behind its
+        // `?team=u21` / `u19` / `u17`: a youth side's tactics (1.2.0, behind its
         // flag), in a scope of their own; the senior screen otherwise.
         return YouthTeamRoute(
           careerId: id,
@@ -862,7 +862,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               state.uri.queryParameters['careerId'] ?? '',
             ) ??
             0;
-        return MatchScreen(careerId: id);
+        return MatchScreen(careerId: id, intro: true);
       },
     ),
     GoRoute(
@@ -1046,9 +1046,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       builder: (context, state) => YouthSideHubScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
-        level: state.uri.queryParameters[teamQueryParam] == 'u19'
-            ? TeamLevel.u19
-            : TeamLevel.u21,
+        level: youthLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
       ),
     ),
     GoRoute(
@@ -1056,9 +1054,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       builder: (context, state) => YouthCompetitionScreen(
         careerId:
             int.tryParse(state.uri.queryParameters['careerId'] ?? '') ?? 0,
-        level: state.uri.queryParameters[teamQueryParam] == 'u19'
-            ? TeamLevel.u19
-            : TeamLevel.u21,
+        level: youthLevelFromQuery(state.uri.queryParameters[teamQueryParam]),
         competition: state.uri.queryParameters[youthCompetitionQueryParam],
       ),
     ),

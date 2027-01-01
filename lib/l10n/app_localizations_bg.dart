@@ -17417,6 +17417,9 @@ class AppLocalizationsBg extends AppLocalizations {
   String get pitchVarRedToYellow => 'Червеният е отменен: жълт';
 
   @override
+  String get pitchVarRedCancelled => 'Вторият жълт е отменен';
+
+  @override
   String get pitchVarYellowToRed => 'Жълтият става червен';
 
   @override
@@ -17466,6 +17469,15 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get pitchComVarYellowToRed1 =>
       'Съдията отива до монитора и превръща жълтия в червен картон!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'Съдията отива до монитора и отменя втория жълт картон. Няма червен!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return 'Облекчение за $player! Вторият жълт е отменен и той продължава.';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -20315,7 +20327,8 @@ class AppLocalizationsBg extends AppLocalizations {
   String get teamSeniorLabel => 'Мъже';
 
   @override
-  String get hubEventYouthSetupSub => 'Изберете кой води отборите U-21 и U-19';
+  String get hubEventYouthSetupSub =>
+      'Изберете кой води отборите U-21, U-19 и U-17';
 
   @override
   String get tourYouthBody =>
@@ -24945,12 +24958,32 @@ class AppLocalizationsBg extends AppLocalizations {
       'Футболът на Летните игри започва от следващия цикъл.';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: на всеки четири години, 16 отбора до 23 г. с най-много $max по-възрастни играчи всеки. Не се брои за световната ранглиста.';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: изключено в тази кариера. Включи турнира в Настройки: започва от следващия цикъл.';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: начало от следващия цикъл.';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'Класират се домакинът и най-добрите отбори от континенталните първенства до 21 г. през $year.';
   }
 
   @override
   String get summerGamesNameSquad => 'Обяви състава';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: Обяви състава';
+  }
 
   @override
   String get summerGamesNotQualified =>
@@ -25944,4 +25977,26 @@ class AppLocalizationsBg extends AppLocalizations {
   @override
   String get onlineBackupWrong =>
       'Този код не работи. Проверете го и опитайте отново.';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'Континентално първенство до 17 г.';
+
+  @override
+  String get compWorldU17 => 'Световно първенство до 17 г.';
+
+  @override
+  String get scheduleYouthCompU17 => 'Континентално до 17 г.';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'Световно до 17 г.';
+
+  @override
+  String get youthStartsNextCycle =>
+      'Първенствата на този отбор започват със следващия ви цикъл.';
+
+  @override
+  String get matchIntroSkip => 'Докоснете, за да пропуснете';
 }

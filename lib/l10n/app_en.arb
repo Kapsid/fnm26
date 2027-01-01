@@ -26748,6 +26748,10 @@
   "@pitchVarRedToYellow": {
     "description": "Pitch view broadcast caption: after the video referee's check the red card is taken back and the player gets a yellow card instead."
   },
+  "pitchVarRedCancelled": "Second yellow cancelled",
+  "@pitchVarRedCancelled": {
+    "description": "Pitch view broadcast caption, also beside a man's name in the match Timeline: after the video referee's check a second yellow card, and the red it brought, is taken back; no card is shown. Keep it short."
+  },
   "pitchVarYellowToRed": "Upgraded to red card",
   "@pitchVarYellowToRed": {
     "description": "Pitch view broadcast caption: after the video referee's check the yellow card is upgraded to a straight red card."
@@ -26820,6 +26824,19 @@
   "pitchComVarYellowToRed1": "The referee goes to the screen and upgrades it to a red card!",
   "@pitchComVarYellowToRed1": {
     "description": "Pitch view commentary line: after the VAR check the referee upgrades a yellow card to a red card. Variant 1 of 2."
+  },
+  "pitchComVarRedCancelled1": "The referee goes to the screen and takes the second yellow back. No red card!",
+  "@pitchComVarRedCancelled1": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. Variant 1 of 2."
+  },
+  "pitchComVarRedCancelled2": "Reprieve for {player}! The second yellow is cancelled and he plays on.",
+  "@pitchComVarRedCancelled2": {
+    "description": "Pitch view commentary line: after the VAR check the referee takes back a second yellow card and with it the red. {player} is the man who stays on. Variant 2 of 2.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
   },
   "pitchComVarYellowToRed2": "VAR steps in and {player} is sent off: the yellow becomes red.",
   "@pitchComVarYellowToRed2": {
@@ -31113,9 +31130,9 @@
   "@teamSeniorLabel": {
     "description": "Team switcher segment: the senior national side (beside U-21 and U-19). Short."
   },
-  "hubEventYouthSetupSub": "Choose who runs the U-21 and U-19 sides",
+  "hubEventYouthSetupSub": "Choose who runs the U-21, U-19 and U-17 sides",
   "@hubEventYouthSetupSub": {
-    "description": "Hub event subtitle: choose who runs the two youth sides."
+    "description": "Hub event subtitle: choose who runs the youth sides."
   },
   "tourYouthBody": "Let the federation's coach run each youth side, or run it yourself. You can change it at any time.",
   "@tourYouthBody": {
@@ -38482,6 +38499,36 @@
   "@summerGamesNextCycleNote": {
     "description": "Summer Games page: the setting is on but the current cycle has no tournament."
   },
+  "summerGamesAboutNamed": "{name}: every four years, 16 under-23 sides with up to {max} over-age players each. It does not count toward the world ranking.",
+  "@summerGamesAboutNamed": {
+    "description": "Summer Games page: the tournament under the name the player gave it in the database editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "summerGamesOffNoteNamed": "{name}: off in this career. Turn it on in Settings: it starts from the next cycle.",
+  "@summerGamesOffNoteNamed": {
+    "description": "Summer Games page: the career has the setting off, the tournament renamed in the editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "summerGamesNextCycleNoteNamed": "{name}: starts from the next cycle.",
+  "@summerGamesNextCycleNoteNamed": {
+    "description": "Summer Games page: the setting is on but this cycle has none, the tournament renamed in the editor.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "summerGamesQualifyingNote": "The host and the best sides of the {year} continental U-21 championships qualify.",
   "@summerGamesQualifyingNote": {
     "description": "Summer Games page: how sides qualify.",
@@ -38494,6 +38541,15 @@
   "summerGamesNameSquad": "Name your squad",
   "@summerGamesNameSquad": {
     "description": "Summer Games page: button to the call-up screen."
+  },
+  "summerGamesNameSquadNamed": "{name}: Name your squad",
+  "@summerGamesNameSquadNamed": {
+    "description": "Hub button: name the squad for the tournament, renamed in the editor to {name}.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   },
   "summerGamesNotQualified": "Your side did not qualify for this edition.",
   "@summerGamesNotQualified": {
@@ -39860,5 +39916,33 @@
   "onlineBackupWrong": "This code does not work. Check it and try again.",
   "@onlineBackupWrong": {
     "description": "Error under the field for the backup code."
+  },
+  "teamU17Label": "U-17",
+  "@teamU17Label": {
+    "description": "Short label of the national under-17 side."
+  },
+  "compYouthU17": "Continental U-17 Championship",
+  "@compYouthU17": {
+    "description": "Competition name: the confederation's under-17 championship. Generic; no trademark."
+  },
+  "compWorldU17": "World U-17 Championship",
+  "@compWorldU17": {
+    "description": "Competition name: the world under-17 championship. Generic; no trademark."
+  },
+  "scheduleYouthCompU17": "Continental U-17",
+  "@scheduleYouthCompU17": {
+    "description": "Schedule row, short competition label of the continental under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals."
+  },
+  "scheduleYouthCompWorldU17": "World U-17",
+  "@scheduleYouthCompWorldU17": {
+    "description": "Schedule row, short competition label of the world under-17 championship (the row already shows the side's U-17 badge). Very short; shown in capitals."
+  },
+  "youthStartsNextCycle": "This side's championships start with your next cycle.",
+  "@youthStartsNextCycle": {
+    "description": "A youth side's next-match card in a career begun before that side existed: it plays its first championship from the next four-year cycle."
+  },
+  "matchIntroSkip": "Tap to skip",
+  "@matchIntroSkip": {
+    "description": "On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it."
   }
 }

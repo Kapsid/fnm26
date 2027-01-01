@@ -57,13 +57,13 @@ void main() {
     );
     await confirmBudget(tester);
     expect(find.byType(YouthSetupScreen), findsOneWidget);
-    expect(find.text(enL.youthSetupRunMyself), findsNWidgets(2));
-    // The default: the federation's coach leads both sides (owner,
+    expect(find.text(enL.youthSetupRunMyself), findsNWidgets(3));
+    // The default: the federation's coach leads every side (owner,
     // 2026-12-09); the manager takes one only by choosing to.
     final groups = tester.widgetList<RadioGroup<YouthRunBy>>(
       find.byType(RadioGroup<YouthRunBy>),
     );
-    expect(groups, hasLength(2));
+    expect(groups, hasLength(3));
     expect(groups.every((g) => g.groupValue == YouthRunBy.coach), isTrue);
     await tester.tap(find.byKey(const Key('youthSetup.continue')));
     await settle(tester);

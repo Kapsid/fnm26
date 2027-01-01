@@ -17019,6 +17019,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get pitchVarRedToYellow => 'ยกเลิกใบแดง: ใบเหลือง';
 
   @override
+  String get pitchVarRedCancelled => 'ยกเลิกใบเหลืองที่สอง';
+
+  @override
   String get pitchVarYellowToRed => 'เปลี่ยนเป็นใบแดง';
 
   @override
@@ -17065,6 +17068,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get pitchComVarYellowToRed1 => 'ผู้ตัดสินไปดูจอและเปลี่ยนเป็นใบแดง!';
+
+  @override
+  String get pitchComVarRedCancelled1 =>
+      'ผู้ตัดสินไปดูจอและยกเลิกใบเหลืองที่สอง ไม่มีใบแดง!';
+
+  @override
+  String pitchComVarRedCancelled2(String player) {
+    return '$player รอดไป! ใบเหลืองที่สองถูกยกเลิกและได้เล่นต่อ';
+  }
 
   @override
   String pitchComVarYellowToRed2(String player) {
@@ -19886,7 +19898,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get teamSeniorLabel => 'ทีมชุดใหญ่';
 
   @override
-  String get hubEventYouthSetupSub => 'เลือกว่าใครจะคุมทีม U-21 และ U-19';
+  String get hubEventYouthSetupSub => 'เลือกว่าใครจะคุมทีม U-21, U-19 และ U-17';
 
   @override
   String get tourYouthBody =>
@@ -24480,12 +24492,32 @@ class AppLocalizationsTh extends AppLocalizations {
       'ฟุตบอลมหกรรมกีฬาฤดูร้อนจะเริ่มตั้งแต่รอบถัดไป';
 
   @override
+  String summerGamesAboutNamed(String name, int max) {
+    return '$name: ทุกสี่ปี ทีม U-23 สิบหกทีม แต่ละทีมมีนักเตะอายุเกินได้ไม่เกิน $max คน ไม่นับรวมในอันดับโลก';
+  }
+
+  @override
+  String summerGamesOffNoteNamed(String name) {
+    return '$name: ปิดอยู่ในอาชีพนี้ เปิดได้ในการตั้งค่า: จะเริ่มตั้งแต่รอบถัดไป';
+  }
+
+  @override
+  String summerGamesNextCycleNoteNamed(String name) {
+    return '$name: จะเริ่มตั้งแต่รอบถัดไป';
+  }
+
+  @override
   String summerGamesQualifyingNote(String year) {
     return 'เจ้าภาพและทีมที่ดีที่สุดจากการชิงแชมป์ทวีป U-21 ปี $year ได้สิทธิ์เข้าร่วม';
   }
 
   @override
   String get summerGamesNameSquad => 'เลือกนักเตะ';
+
+  @override
+  String summerGamesNameSquadNamed(String name) {
+    return '$name: เลือกนักเตะ';
+  }
 
   @override
   String get summerGamesNotQualified => 'ทีมของคุณไม่ได้สิทธิ์เข้าร่วมครั้งนี้';
@@ -25463,4 +25495,26 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onlineBackupWrong => 'รหัสนี้ใช้ไม่ได้ ตรวจสอบแล้วลองอีกครั้ง';
+
+  @override
+  String get teamU17Label => 'U-17';
+
+  @override
+  String get compYouthU17 => 'ชิงแชมป์ทวีป U-17';
+
+  @override
+  String get compWorldU17 => 'ชิงแชมป์โลก U-17';
+
+  @override
+  String get scheduleYouthCompU17 => 'ทวีป U-17';
+
+  @override
+  String get scheduleYouthCompWorldU17 => 'โลก U-17';
+
+  @override
+  String get youthStartsNextCycle =>
+      'การแข่งขันชิงแชมป์ของทีมนี้เริ่มในรอบถัดไปของคุณ';
+
+  @override
+  String get matchIntroSkip => 'แตะเพื่อข้าม';
 }

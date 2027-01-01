@@ -9,21 +9,25 @@ import '../competition/trophies.dart';
 import '../federation/sponsor_industries.dart';
 import '../federation/sponsors.dart';
 import '../press/y_feed.dart';
+import '../youth/summer_games.dart';
 import 'pack_rules.dart';
 import 'world_pack.dart';
 
 /// The stored names of the competitions a database can rename that are not
 /// a continent's own: the World Championship first, the two inter-continental
-/// ties after the continents' (the editor lists them in that order).
+/// ties and the Summer Games after the continents' (the editor lists them in
+/// that order).
 const List<String> kPackWorldCompetitions = [
   'World Championship',
   'Continental Clash',
   'Intercontinental Play-off',
+  SummerGames.name,
 ];
 
 /// Every stored competition name a database can rename, in the editor's
 /// order: the World Championship, each continental championship, each
-/// Nations Cup, then the two inter-continental ties.
+/// Nations Cup, the two inter-continental ties and the Summer Games, then the
+/// regional cups.
 List<String> get packCompetitionNames => [
   kPackWorldCompetitions.first,
   for (final cup in ContinentalCups.byConfederation.values) cup.name,
