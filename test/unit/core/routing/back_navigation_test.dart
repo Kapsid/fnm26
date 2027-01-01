@@ -152,6 +152,50 @@ void main() {
       expect(find.text('match'), findsOneWidget);
     });
 
+    testWidgets('so does one inside the shell, and a dialog over it goes '
+        'first', (tester) async {
+      var held = 0;
+      final shell = GoRouter(
+        initialLocation: Routes.tactics,
+        routes: [
+          ShellRoute(
+            builder: (_, _, child) => child,
+            routes: [
+              GoRoute(
+                path: Routes.tactics,
+                builder: (_, _) => PopScope(
+                  canPop: false,
+                  onPopInvokedWithResult: (_, _) => held++,
+                  child: const Text('tactics'),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(path: Routes.hub, builder: (_, _) => const Text('hub')),
+        ],
+      );
+      final handler = SystemBackHandler(shell)..attach();
+      addTearDown(handler.dispose);
+      await tester.pumpWidget(MaterialApp.router(routerConfig: shell));
+      await tester.pumpAndSettle();
+
+      // ignore: discarded_futures - the dialog's own future, closed by back.
+      showDialog<void>(
+        context: tester.element(find.text('tactics')),
+        builder: (_) => const Text('dialog'),
+      );
+      await tester.pumpAndSettle();
+      await handler.escape();
+      await tester.pumpAndSettle();
+      expect(find.text('dialog'), findsNothing);
+      expect(held, 0);
+
+      await handler.escape();
+      await tester.pumpAndSettle();
+      expect(held, 1);
+      expect(find.text('tactics'), findsOneWidget);
+    });
+
     testWidgets('home lets the app close', (tester) async {
       await pump(tester);
       expect(await back(tester), isFalse);

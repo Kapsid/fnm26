@@ -229,8 +229,9 @@ class SystemBackHandler {
   Future<bool> escape() => _onBack();
 
   Future<bool> _onBack() async {
-    final navigator = _router.routerDelegate.navigatorKey.currentState;
-    if (navigator != null && await navigator.maybePop()) return true;
+    // The router asks every navigator, innermost first: a screen in the shell
+    // has its PopScope on the shell's own, which the root one never sees.
+    if (await _router.routerDelegate.popRoute()) return true;
     switch (systemBackAction(_router.routerDelegate.currentConfiguration.uri)) {
       case ExitApp():
         return false;

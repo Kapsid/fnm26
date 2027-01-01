@@ -903,7 +903,7 @@ class _DossierBody extends ConsumerWidget {
               )
             else
               for (final r in form.results.reversed) ...[
-                _FormPip(result: r),
+                FormPip(result: r),
                 const SizedBox(width: 4),
               ],
             if (form != null && form.results.isNotEmpty) const Spacer(),
@@ -991,8 +991,8 @@ class _OpponentTitle extends StatelessWidget {
 }
 
 /// One W/D/L result as a small coloured pip in the form strip.
-class _FormPip extends StatelessWidget {
-  const _FormPip({required this.result});
+class FormPip extends StatelessWidget {
+  const FormPip({required this.result});
 
   /// +1 win, 0 draw, −1 loss.
   final int result;

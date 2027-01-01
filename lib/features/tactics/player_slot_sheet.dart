@@ -5,10 +5,10 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/squad_label.dart';
@@ -27,7 +27,9 @@ import 'package:fnm/features/tactics/shirt_number_picker.dart';
 import 'package:fnm/features/tactics/tactics_pitch.dart'
     show energyColor, switchedAccent;
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// Keys the player slot sheet carries, for tests.
@@ -289,6 +291,7 @@ class PlayerSlotSheet extends StatefulWidget {
     this.shirt,
     this.scrollController,
     this.panel = false,
+    this.docked = false,
     super.key,
   });
 
@@ -302,6 +305,11 @@ class PlayerSlotSheet extends StatefulWidget {
 
   /// Drawn as the tablet's side panel: no grab handle.
   final bool panel;
+
+  /// Stands open beside the desktop's pitch rather than over it: tighter, its
+  /// compass attacking right as that pitch does, and following what changes
+  /// around it (a drag, a captain named elsewhere) while it is open.
+  final bool docked;
 
   final Tactic tactic;
   final int slot;
@@ -341,6 +349,28 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
   bool _advancedOpen = false;
   late int? _shirt = _man.shirt?.number;
   late Map<int, String> _takenBy = _man.shirt?.takenBy ?? const {};
+
+  @override
+  void didUpdateWidget(PlayerSlotSheet old) {
+    super.didUpdateWidget(old);
+    if (!widget.docked) return;
+    // Only what changed outside: a pick made here is already shown, and the
+    // store answers with the same.
+    if (widget.tactic != old.tactic) _t = widget.tactic;
+    _legacy = widget.legacy;
+    _man = SlotSheetMan(
+      player: widget.player,
+      condition: widget.condition,
+      status: widget.status,
+      onProfile: widget.onProfile,
+      advanced: widget.advanced,
+      shirt: widget.shirt,
+    );
+    _toggles = [for (final t in _man.advanced) t.value];
+    _autos = [for (final t in _man.advanced) t.auto];
+    _shirt = _man.shirt?.number;
+    _takenBy = _man.shirt?.takenBy ?? const {};
+  }
 
   /// The picker, then the pick stored: a taken number swaps, its holder
   /// taking his old one.
@@ -429,9 +459,10 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
               ),
             ),
           )
-        else
+        else if (!widget.docked)
           const SizedBox(height: AppSpacing.sm),
         _Header(
+          docked: widget.docked,
           player: _player,
           position: _position,
           role: _role,
@@ -452,12 +483,14 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
         ),
         const Divider(height: 1),
         Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.marginMobile,
-            AppSpacing.md,
-            AppSpacing.marginMobile,
-            AppSpacing.lg,
-          ),
+          padding: widget.docked
+              ? const EdgeInsets.all(12)
+              : const EdgeInsetsDirectional.fromSTEB(
+                  AppSpacing.marginMobile,
+                  AppSpacing.md,
+                  AppSpacing.marginMobile,
+                  AppSpacing.lg,
+                ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -468,28 +501,31 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
                   alternatives: alternatives,
                   current: _position,
                   allowed: _t.switches.canSwitch(_t.formation, _slot),
+                  height: widget.docked ? 32 : 40,
                   onPick: (p) => unawaited(_setPost(p)),
                 ),
-                const SizedBox(height: _sectionGap),
+                SizedBox(height: _sectionGap),
               ],
               _SectionHeading(l.tacticsPlanRoleHeading),
               _RolePicker(
                 player: _player,
                 position: _position,
                 role: _role,
+                blurbs: !widget.docked,
                 onPick: _setRole,
               ),
-              const SizedBox(height: _sectionGap),
+              SizedBox(height: _sectionGap),
               _SectionHeading(l.tacticsPlanMovementHeading),
               _MovementPicker(
                 position: _position,
                 role: _role,
                 arrow: _arrow,
+                attacksRight: widget.docked,
                 onPick: _setArrow,
               ),
               if (_man.advanced.isNotEmpty) ...[
-                const SizedBox(height: _sectionGap),
-                _advancedSection(l),
+                SizedBox(height: _sectionGap),
+                if (widget.docked) _duties() else _advancedSection(l),
               ],
             ],
           ),
@@ -498,7 +534,39 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
     );
   }
 
-  static const double _sectionGap = 20;
+  double get _sectionGap => widget.docked ? 9 : 20;
+
+  void _toggle(int i) {
+    final on = !_toggles[i];
+    setState(() {
+      _toggles[i] = on;
+      _autos[i] = false;
+    });
+    _man.advanced[i].onChanged(on);
+  }
+
+  /// His duties as keys, all in view: pressed is his, and one the side would
+  /// give him anyway says so when pointed at.
+  Widget _duties() => Wrap(
+    spacing: 6,
+    runSpacing: 6,
+    children: [
+      for (var i = 0; i < _man.advanced.length; i++)
+        SteelButton(
+          key: SlotSheetKeys.toggle(_man.advanced[i].id),
+          icon: _man.advanced[i].icon,
+          label: _man.advanced[i].label,
+          height: 30,
+          finish: SteelFinish.key,
+          selected: _toggles[i],
+          padding: const EdgeInsets.symmetric(horizontal: 9),
+          tooltip: _autos[i] && !_toggles[i]
+              ? AppLocalizations.of(context).tacticsSheetAutoPick
+              : null,
+          onPressed: () => _toggle(i),
+        ),
+    ],
+  );
 
   Widget _advancedSection(AppLocalizations l) {
     return Container(
@@ -570,13 +638,7 @@ class _PlayerSlotSheetState extends State<PlayerSlotSheet> {
     final on = _toggles[i];
     return InkWell(
       key: SlotSheetKeys.toggle(t.id),
-      onTap: () {
-        setState(() {
-          _toggles[i] = !on;
-          _autos[i] = false;
-        });
-        t.onChanged(!on);
-      },
+      onTap: () => _toggle(i),
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.md,
@@ -660,7 +722,11 @@ class _Header extends StatelessWidget {
     required this.onSwap,
     required this.onProfile,
     this.shirt,
+    this.docked = false,
   });
+
+  /// See [PlayerSlotSheet.docked].
+  final bool docked;
 
   /// His shirt number, first of the line under his name.
   final Widget? shirt;
@@ -730,12 +796,14 @@ class _Header extends StatelessWidget {
         ),
     ];
     return Padding(
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpacing.marginMobile,
-        AppSpacing.sm,
-        AppSpacing.sm,
-        AppSpacing.md,
-      ),
+      padding: docked
+          ? const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 10)
+          : const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.marginMobile,
+              AppSpacing.sm,
+              AppSpacing.sm,
+              AppSpacing.md,
+            ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -841,7 +909,7 @@ class _Header extends StatelessWidget {
               const SizedBox(width: AppSpacing.xs),
             ],
           ),
-          const SizedBox(height: AppSpacing.md),
+          SizedBox(height: docked ? 8 : AppSpacing.md),
           // The three attributes, the ones his role leans on lit.
           Padding(
             padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
@@ -993,7 +1061,10 @@ class _PostPicker extends StatelessWidget {
     required this.current,
     required this.allowed,
     required this.onPick,
+    this.height = 40,
   });
+
+  final double height;
 
   final PlayerPosition base;
   final List<PlayerPosition> alternatives;
@@ -1013,7 +1084,7 @@ class _PostPicker extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Container(
-          height: 40,
+          height: height,
           padding: const EdgeInsets.all(3),
           decoration: const BoxDecoration(
             color: AppColors.surfaceContainer,
@@ -1120,7 +1191,11 @@ class _RolePicker extends StatelessWidget {
     required this.position,
     required this.role,
     required this.onPick,
+    this.blurbs = true,
   });
+
+  /// Whether a card says what its role does; without, pointing at it does.
+  final bool blurbs;
 
   final Player player;
   final PlayerPosition position;
@@ -1142,17 +1217,18 @@ class _RolePicker extends StatelessWidget {
     final best = recommendedRole(player, position);
     return LayoutBuilder(
       builder: (context, constraints) {
-        const gap = AppSpacing.sm;
+        final gap = blurbs ? AppSpacing.sm : 4.0;
         // As many across as leave each card room for a long role name at
         // the reader's text size: one column on a phone with large text.
         final scale = MediaQuery.textScalerOf(context).scale(10) / 10;
         final room = constraints.maxWidth / scale;
-        final across = room >= 520 ? 3 : (room >= 320 ? 2 : 1);
+        final across = room >= 520 ? 3 : (room >= (blurbs ? 320 : 280) ? 2 : 1);
         Widget card(PlayerRole r) => _RoleCard(
           role: r,
           selected: r == role,
           recommended: r == best,
           fit: r == PlayerRole.none ? null : r.fitOf(player.attributes),
+          blurb: blurbs,
           onTap: () => onPick(r),
         );
         // Row by row, each as tall as its tallest card, so the grid reads
@@ -1161,13 +1237,13 @@ class _RolePicker extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             for (var i = 0; i < options.length; i += across) ...[
-              if (i > 0) const SizedBox(height: gap),
+              if (i > 0) SizedBox(height: gap),
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     for (var k = 0; k < across; k++) ...[
-                      if (k > 0) const SizedBox(width: gap),
+                      if (k > 0) SizedBox(width: gap),
                       Expanded(
                         child: i + k < options.length
                             ? card(options[i + k])
@@ -1192,8 +1268,10 @@ class _RoleCard extends StatelessWidget {
     required this.recommended,
     required this.fit,
     required this.onTap,
+    this.blurb = true,
   });
 
+  final bool blurb;
   final PlayerRole role;
   final bool selected;
   final bool recommended;
@@ -1204,7 +1282,7 @@ class _RoleCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final f = fit;
-    return Semantics(
+    final card = Semantics(
       button: true,
       selected: selected,
       child: Material(
@@ -1223,7 +1301,9 @@ class _RoleCard extends StatelessWidget {
           key: SlotSheetKeys.role(role),
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 8, 9),
+            padding: blurb
+                ? const EdgeInsetsDirectional.fromSTEB(10, 8, 8, 9)
+                : const EdgeInsetsDirectional.fromSTEB(8, 4, 6, 5),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -1245,6 +1325,7 @@ class _RoleCard extends StatelessWidget {
                       child: Text(
                         playerRoleLabel(l, role),
                         style: AppTypography.bodyMedium.copyWith(
+                          fontSize: blurb ? null : 13,
                           fontWeight: FontWeight.w700,
                           height: 1.2,
                         ),
@@ -1262,16 +1343,18 @@ class _RoleCard extends StatelessWidget {
                       ),
                   ],
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  playerRoleBlurb(l, role),
-                  style: AppTypography.bodySmall.copyWith(
-                    color: AppColors.onSurfaceVariant,
-                    height: 1.25,
+                if (blurb) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    playerRoleBlurb(l, role),
+                    style: AppTypography.bodySmall.copyWith(
+                      color: AppColors.onSurfaceVariant,
+                      height: 1.25,
+                    ),
                   ),
-                ),
+                ],
                 if (f != null) ...[
-                  const SizedBox(height: 5),
+                  SizedBox(height: blurb ? 5 : 2),
                   Row(
                     key: SlotSheetKeys.roleFit(role),
                     children: [
@@ -1304,6 +1387,9 @@ class _RoleCard extends StatelessWidget {
         ),
       ),
     );
+    return blurb
+        ? card
+        : Tooltip(message: playerRoleBlurb(l, role), child: card);
   }
 }
 
@@ -1316,15 +1402,26 @@ class _MovementPicker extends StatelessWidget {
     required this.role,
     required this.arrow,
     required this.onPick,
+    this.attacksRight = false,
   });
+
+  /// Whether the pitch beside it lies on its side, the attack going right.
+  final bool attacksRight;
 
   final PlayerPosition position;
   final PlayerRole role;
   final MoveArrow arrow;
   final ValueChanged<MoveArrow> onPick;
 
-  static const double _cell = 38;
   static const double _gap = 5;
+
+  double get _cell => attacksRight ? 29 : 38;
+
+  /// The way [a] points on the screen.
+  (double, double) _pointing(MoveArrow a, int flank) {
+    final (x, y) = a.vector(flank);
+    return attacksRight ? (-y, x) : (x, y);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1350,11 +1447,15 @@ class _MovementPicker extends StatelessWidget {
     // pitch, which attacks up the screen.
     final byCell = <int, MoveArrow>{};
     for (final a in options) {
-      final (x, y) = a.vector(flank);
+      final (x, y) = _pointing(a, flank);
       final col = x < -0.3 ? 0 : (x > 0.3 ? 2 : 1);
       final row = y < -0.3 ? 0 : (y > 0.3 ? 2 : 1);
       byCell[row * 3 + col] = a;
     }
+    // The desktop's panel has no height to spare for a row with no way in it.
+    final used = {1, for (final cell in byCell.keys) cell ~/ 3};
+    final first = attacksRight ? used.reduce(math.min) : 0;
+    final rows = attacksRight ? used.reduce(math.max) - first + 1 : 3;
     return Row(
       children: [
         Expanded(
@@ -1365,7 +1466,10 @@ class _MovementPicker extends StatelessWidget {
                 key: SlotSheetKeys.runCaption,
                 children: [
                   if (!run.isNone) ...[
-                    PitchRunGlyph(run: run, flank: flank, size: 22),
+                    RotatedBox(
+                      quarterTurns: attacksRight ? 1 : 0,
+                      child: PitchRunGlyph(run: run, flank: flank, size: 22),
+                    ),
                     const SizedBox(width: 6),
                   ],
                   Flexible(
@@ -1379,14 +1483,16 @@ class _MovementPicker extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.xs),
-              Text(
-                l.tacticsSheetRunHint,
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.onSurfaceVariant,
-                  height: 1.3,
+              if (!attacksRight) ...[
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l.tacticsSheetRunHint,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.onSurfaceVariant,
+                    height: 1.3,
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
@@ -1398,13 +1504,13 @@ class _MovementPicker extends StatelessWidget {
           textDirection: TextDirection.ltr,
           child: SizedBox(
             width: _cell * 3 + _gap * 2,
-            height: _cell * 3 + _gap * 2,
+            height: _cell * rows + _gap * (rows - 1),
             child: Stack(
               children: [
-                for (var i = 0; i < 9; i++)
+                for (var i = first * 3; i < (first + rows) * 3; i++)
                   Positioned(
                     left: (i % 3) * (_cell + _gap),
-                    top: (i ~/ 3) * (_cell + _gap),
+                    top: (i ~/ 3 - first) * (_cell + _gap),
                     width: _cell,
                     height: _cell,
                     child: i == 4
@@ -1472,7 +1578,7 @@ class _MovementPicker extends StatelessWidget {
   Widget _direction(AppLocalizations l, MoveArrow a, int flank) {
     final selected = a == arrow;
     final colour = moveArrowColor(a);
-    final (x, y) = a.vector(flank);
+    final (x, y) = _pointing(a, flank);
     return Semantics(
       button: true,
       selected: selected,
@@ -1528,9 +1634,14 @@ class _EmptyCell extends StatelessWidget {
 }
 
 /// The sheet's Swap and Profile buttons: brushed silver, dark ink.
-final ButtonStyle _silverButton = FilledButton.styleFrom(
+///
+/// On the desktop's light look a filled button is a dark key, and its ink
+/// is light.
+ButtonStyle get _silverButton => FilledButton.styleFrom(
   backgroundColor: AppColors.primary,
-  foregroundColor: AppColors.silverInk,
+  foregroundColor: AppLook.desktop && AppLook.light
+      ? Steel.keyInk
+      : AppColors.silverInk,
   visualDensity: VisualDensity.compact,
   padding: const EdgeInsetsDirectional.symmetric(horizontal: 14),
   minimumSize: const Size(0, 33),

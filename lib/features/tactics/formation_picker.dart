@@ -14,6 +14,48 @@ import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
+/// Every shape in a sheet (a dialog on a tablet and on desktop), and the one
+/// picked there, or null.
+Future<Formation?> showFormationPicker(
+  BuildContext context, {
+  required Formation selected,
+  Map<Formation, double>? drilling,
+}) => showAdaptiveSheet<Formation>(
+  context: context,
+  backgroundColor: AppColors.surfaceContainerLowest,
+  isScrollControlled: true,
+  builder: (sheetContext) => DraggableScrollableSheet(
+    expand: false,
+    initialChildSize: 0.75,
+    maxChildSize: 0.95,
+    builder: (context, controller) => Padding(
+      padding: const EdgeInsets.all(AppSpacing.marginMobile),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            AppLocalizations.of(context).tacticsChooseShape,
+            style: AppTypography.labelMedium.copyWith(
+              color: AppColors.primary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Expanded(
+            child: SingleChildScrollView(
+              controller: controller,
+              child: FormationPicker(
+                selected: selected,
+                drilling: drilling,
+                onSelected: (f) => Navigator.of(sheetContext).pop(f),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+
 /// The formation control on the tactics screen: the shape you are playing,
 /// drawn small, with a tap through to the full grid.
 ///
@@ -42,40 +84,10 @@ class FormationField extends StatelessWidget {
   final Map<Formation, double>? drilling;
 
   Future<void> _open(BuildContext context) async {
-    final picked = await showAdaptiveSheet<Formation>(
-      context: context,
-      backgroundColor: AppColors.surfaceContainerLowest,
-      isScrollControlled: true,
-      builder: (sheetContext) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.75,
-        maxChildSize: 0.95,
-        builder: (context, controller) => Padding(
-          padding: const EdgeInsets.all(AppSpacing.marginMobile),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                AppLocalizations.of(context).tacticsChooseShape,
-                style: AppTypography.labelMedium.copyWith(
-                  color: AppColors.primary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.md),
-              Expanded(
-                child: SingleChildScrollView(
-                  controller: controller,
-                  child: FormationPicker(
-                    selected: selected,
-                    drilling: drilling,
-                    onSelected: (f) => Navigator.of(sheetContext).pop(f),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    final picked = await showFormationPicker(
+      context,
+      selected: selected,
+      drilling: drilling,
     );
     if (picked != null) onSelected(picked);
   }
@@ -375,10 +387,16 @@ class DrillingBar extends StatelessWidget {
 /// Words and not a percentage on purpose. The manager is being told how well
 /// his side knows the shape, not handed a number to farm to 100.
 class DrillingLabel extends StatelessWidget {
-  const DrillingLabel({required this.familiarity, this.align, super.key});
+  const DrillingLabel({
+    required this.familiarity,
+    this.align,
+    this.fontSize = 9,
+    super.key,
+  });
 
   final double? familiarity;
   final TextAlign? align;
+  final double fontSize;
 
   @override
   Widget build(BuildContext context) {
@@ -390,7 +408,7 @@ class DrillingLabel extends StatelessWidget {
       // narrowest tile in the grid is about seventy points across.
       maxLines: 2,
       style: AppTypography.labelSmall.copyWith(
-        fontSize: 9,
+        fontSize: fontSize,
         letterSpacing: 0.2,
         height: 1.2,
         color: _bandColor(band),

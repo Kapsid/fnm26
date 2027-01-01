@@ -241,6 +241,7 @@ class SteelButton extends StatefulWidget {
     this.tooltip,
     this.selected = false,
     this.padding = const EdgeInsets.symmetric(horizontal: 12),
+    this.shrinks = false,
     super.key,
   }) : assert(label != null || icon != null, 'a label or an icon');
 
@@ -255,6 +256,10 @@ class SteelButton extends StatefulWidget {
   final bool selected;
   final EdgeInsetsGeometry padding;
 
+  /// A label too long for the button is written smaller rather than cut: for
+  /// keys of one width side by side.
+  final bool shrinks;
+
   @override
   State<SteelButton> createState() => _SteelButtonState();
 }
@@ -262,6 +267,23 @@ class SteelButton extends StatefulWidget {
 class _SteelButtonState extends State<SteelButton> {
   bool _hover = false;
   bool _focus = false;
+
+  Widget _label(String label, Color ink, {required bool dark}) {
+    final text = Text(
+      label,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: AppTypography.bodySmall.copyWith(
+        color: ink,
+        fontSize: 14,
+        fontWeight: FontWeight.w700,
+        shadows: dark ? null : Steel.engraved,
+      ),
+    );
+    return widget.shrinks
+        ? FittedBox(fit: BoxFit.scaleDown, child: text)
+        : text;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -317,19 +339,7 @@ class _SteelButtonState extends State<SteelButton> {
                   if (widget.icon != null && label != null)
                     const SizedBox(width: 8),
                   if (label != null)
-                    Flexible(
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppTypography.bodySmall.copyWith(
-                          color: ink,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          shadows: dark ? null : Steel.engraved,
-                        ),
-                      ),
-                    ),
+                    Flexible(child: _label(label, ink, dark: dark)),
                 ],
               ),
             ),
