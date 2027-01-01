@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, zero{{points} نقطة} one{نقطة واحدة} two{نقطتان} few{{points} نقاط} many{{points} نقطة} other{{points} نقطة}}",
   "multiplayerTitle": "لعب جماعي",
   "multiplayerEveryone": "يحتاج كل لاعب في الغرفة إلى الإصدار غير المحدود.",
-  "multiplayerPlayers": "حتى 4 لاعبين في الغرفة",
+  "multiplayerPlayers": "حتى 5 لاعبين في الغرفة",
   "multiplayerPlayersNote": "العبوا بالتناوب وتواجهوا مباشرة",
   "multiplayerRooms": "حتى 5 غرف في الوقت نفسه",
   "multiplayerRoomsNote": "لكل غرفة وقت محدد للدور",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "القارية تحت 17",
   "scheduleYouthCompWorldU17": "العالم تحت 17",
   "youthStartsNextCycle": "تبدأ بطولات هذا المنتخب مع دورتك القادمة.",
-  "matchIntroSkip": "انقر للتخطي"
+  "matchIntroSkip": "انقر للتخطي",
+  "hubEventHandOver": "سلّم الدور إلى {name}",
+  "hubEventHandOverSub": "التقويم ينتظر الجميع",
+  "onlineMode": "نمط اللعب",
+  "onlineCareer": "مسيرة مشتركة",
+  "onlineCareerNote": "عالم واحد، ولكل منكم منتخبه. تلعبون بالتناوب، ومنتخباتكم تلتقي.",
+  "onlineCareerStart": "ابدأ المسيرة",
+  "onlineCareerWhenReady": "يمكن أن تبدأ المسيرة عندما يصبح الجميع جاهزين.",
+  "onlineCareerLoading": "جارٍ تحميل المسيرة",
+  "onlineCareerAssistant": "المساعد يلعب بدلًا من {player}",
+  "onlineCareerWaitNote": "يمكنك في هذه الأثناء التصفح وإعداد فريقك.",
+  "onlineCareerNews": "تقدمت المسيرة",
+  "onlineCareerLoad": "تحميل الجديد",
+  "onlineOnTurn": "عليه الدور"
 }

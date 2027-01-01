@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, other{{points} mata}}",
   "multiplayerTitle": "Berbilang pemain",
   "multiplayerEveryone": "Setiap pemain dalam bilik memerlukan Tanpa Had.",
-  "multiplayerPlayers": "Sehingga 4 pemain dalam satu bilik",
+  "multiplayerPlayers": "Sehingga 5 pemain dalam satu bilik",
   "multiplayerPlayersNote": "Bermain mengikut giliran dan bertemu secara langsung",
   "multiplayerRooms": "Sehingga 5 bilik serentak",
   "multiplayerRoomsNote": "Setiap satu dengan had masa giliran sendiri",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Benua B-17",
   "scheduleYouthCompWorldU17": "Dunia B-17",
   "youthStartsNextCycle": "Kejohanan pasukan ini bermula pada kitaran anda yang seterusnya.",
-  "matchIntroSkip": "Ketik untuk langkau"
+  "matchIntroSkip": "Ketik untuk langkau",
+  "hubEventHandOver": "Serah giliran kepada {name}",
+  "hubEventHandOverSub": "Kalendar menunggu semua orang",
+  "onlineMode": "Mod",
+  "onlineCareer": "Kerjaya bersama",
+  "onlineCareerNote": "Satu dunia, masing-masing dengan pasukan sendiri. Anda bermain bergilir-gilir dan pasukan anda bertemu.",
+  "onlineCareerStart": "Mulakan kerjaya",
+  "onlineCareerWhenReady": "Kerjaya boleh bermula apabila semua sudah sedia.",
+  "onlineCareerLoading": "Memuatkan kerjaya",
+  "onlineCareerAssistant": "Pembantu bermain untuk {player}",
+  "onlineCareerWaitNote": "Sementara itu anda boleh melihat-lihat dan menyediakan pasukan anda.",
+  "onlineCareerNews": "Kerjaya sudah bergerak ke depan",
+  "onlineCareerLoad": "Muatkan yang baharu",
+  "onlineOnTurn": "sedang giliran"
 }

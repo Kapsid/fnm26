@@ -25262,7 +25262,7 @@ class AppLocalizationsBg extends AppLocalizations {
       'Всеки играч в стаята трябва да има Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'До 4 играчи в стая';
+  String get multiplayerPlayers => 'До 5 играчи в стая';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25987,4 +25987,50 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Докоснете, за да пропуснете';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Предай хода на $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Календарът чака всички';
+
+  @override
+  String get onlineMode => 'Режим';
+
+  @override
+  String get onlineCareer => 'Обща кариера';
+
+  @override
+  String get onlineCareerNote =>
+      'Един свят, всеки със свой отбор. Играете на ходове и отборите ви се срещат.';
+
+  @override
+  String get onlineCareerStart => 'Започни кариерата';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Кариерата може да започне, когато всички са готови.';
+
+  @override
+  String get onlineCareerLoading => 'Кариерата се зарежда';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Асистентът играе вместо $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Междувременно можеш да разглеждаш и да подготвиш отбора си.';
+
+  @override
+  String get onlineCareerNews => 'Кариерата е продължила';
+
+  @override
+  String get onlineCareerLoad => 'Зареди новото';
+
+  @override
+  String get onlineOnTurn => 'на ред е';
 }

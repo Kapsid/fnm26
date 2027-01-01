@@ -24789,7 +24789,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get multiplayerEveryone => 'ผู้เล่นทุกคนในห้องต้องมี Unlimited';
 
   @override
-  String get multiplayerPlayers => 'สูงสุด 4 คนต่อห้อง';
+  String get multiplayerPlayers => 'สูงสุด 5 คนต่อห้อง';
 
   @override
   String get multiplayerPlayersNote => 'ผลัดกันเล่น และเจอกันเองแบบสด';
@@ -25505,4 +25505,49 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'แตะเพื่อข้าม';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'ส่งต่อตาให้ $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'ปฏิทินรอทุกคน';
+
+  @override
+  String get onlineMode => 'โหมด';
+
+  @override
+  String get onlineCareer => 'อาชีพร่วมกัน';
+
+  @override
+  String get onlineCareerNote =>
+      'โลกเดียวกัน แต่ละคนคุมทีมของตัวเอง ผลัดกันเล่น และทีมของพวกคุณจะได้พบกัน';
+
+  @override
+  String get onlineCareerStart => 'เริ่มอาชีพ';
+
+  @override
+  String get onlineCareerWhenReady => 'อาชีพเริ่มได้เมื่อทุกคนพร้อม';
+
+  @override
+  String get onlineCareerLoading => 'กำลังโหลดอาชีพ';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'ผู้ช่วยกำลังเล่นแทน $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'ระหว่างนี้คุณดูข้อมูลต่าง ๆ และเตรียมทีมได้';
+
+  @override
+  String get onlineCareerNews => 'อาชีพดำเนินไปต่อแล้ว';
+
+  @override
+  String get onlineCareerLoad => 'โหลดความคืบหน้า';
+
+  @override
+  String get onlineOnTurn => 'ถึงตาแล้ว';
 }

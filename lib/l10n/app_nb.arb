@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} poeng} other{{points} poeng}}",
   "multiplayerTitle": "Flerspiller",
   "multiplayerEveryone": "Alle spillere i et rom trenger Unlimited.",
-  "multiplayerPlayers": "Opptil 4 spillere i et rom",
+  "multiplayerPlayers": "Opptil 5 spillere i et rom",
   "multiplayerPlayersNote": "Spill etter tur, og møt hverandre direkte",
   "multiplayerRooms": "Opptil 5 rom samtidig",
   "multiplayerRoomsNote": "Hvert med sin egen tidsgrense per tur",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Kontinentalt U17",
   "scheduleYouthCompWorldU17": "U17-VM",
   "youthStartsNextCycle": "Dette lagets mesterskap starter med din neste syklus.",
-  "matchIntroSkip": "Trykk for å hoppe over"
+  "matchIntroSkip": "Trykk for å hoppe over",
+  "hubEventHandOver": "Gi turen til {name}",
+  "hubEventHandOverSub": "Kalenderen venter på alle",
+  "onlineMode": "Spilltype",
+  "onlineCareer": "Felles karriere",
+  "onlineCareerNote": "Én verden, og hver av dere har sitt eget lag. Dere spiller etter tur, og lagene deres møtes.",
+  "onlineCareerStart": "Start karrieren",
+  "onlineCareerWhenReady": "Karrieren kan starte når alle er klare.",
+  "onlineCareerLoading": "Laster inn karrieren",
+  "onlineCareerAssistant": "Assistenten spiller for {player}",
+  "onlineCareerWaitNote": "Imens kan du se deg rundt og gjøre laget ditt klart.",
+  "onlineCareerNews": "Karrieren har gått videre",
+  "onlineCareerLoad": "Last inn nytt",
+  "onlineOnTurn": "har turen"
 }

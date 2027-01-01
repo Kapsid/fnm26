@@ -25079,7 +25079,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get multiplayerEveryone => 'कमरे के हर खिलाड़ी को अनलिमिटेड चाहिए।';
 
   @override
-  String get multiplayerPlayers => 'एक कमरे में 4 तक खिलाड़ी';
+  String get multiplayerPlayers => 'एक कमरे में 5 तक खिलाड़ी';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25805,4 +25805,50 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'छोड़ने के लिए टैप करें';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'बारी $name को दें';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'कैलेंडर सबका इंतज़ार करता है';
+
+  @override
+  String get onlineMode => 'मोड';
+
+  @override
+  String get onlineCareer => 'साझा करियर';
+
+  @override
+  String get onlineCareerNote =>
+      'एक दुनिया, और हर एक की अपनी टीम। आप बारी-बारी से खेलते हैं और आपकी टीमें आपस में भिड़ती हैं।';
+
+  @override
+  String get onlineCareerStart => 'करियर शुरू करें';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'सबके तैयार होने पर करियर शुरू हो सकता है।';
+
+  @override
+  String get onlineCareerLoading => 'करियर लोड हो रहा है';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player की जगह सहायक खेल रहा है';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'इस बीच आप सब कुछ देख सकते हैं और अपनी टीम तैयार कर सकते हैं।';
+
+  @override
+  String get onlineCareerNews => 'करियर आगे बढ़ चुका है';
+
+  @override
+  String get onlineCareerLoad => 'नया लोड करें';
+
+  @override
+  String get onlineOnTurn => 'की बारी';
 }

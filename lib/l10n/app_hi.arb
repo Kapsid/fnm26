@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} अंक} other{{points} अंक}}",
   "multiplayerTitle": "मल्टीप्लेयर",
   "multiplayerEveryone": "कमरे के हर खिलाड़ी को अनलिमिटेड चाहिए।",
-  "multiplayerPlayers": "एक कमरे में 4 तक खिलाड़ी",
+  "multiplayerPlayers": "एक कमरे में 5 तक खिलाड़ी",
   "multiplayerPlayersNote": "बारी-बारी से खेलें और आपसी मैच लाइव खेलें",
   "multiplayerRooms": "एक साथ 5 तक कमरे",
   "multiplayerRoomsNote": "हर कमरे की अपनी समय सीमा",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "महाद्वीपीय U-17",
   "scheduleYouthCompWorldU17": "विश्व U-17",
   "youthStartsNextCycle": "इस टीम की चैंपियनशिप आपके अगले चक्र से शुरू होंगी।",
-  "matchIntroSkip": "छोड़ने के लिए टैप करें"
+  "matchIntroSkip": "छोड़ने के लिए टैप करें",
+  "hubEventHandOver": "बारी {name} को दें",
+  "hubEventHandOverSub": "कैलेंडर सबका इंतज़ार करता है",
+  "onlineMode": "मोड",
+  "onlineCareer": "साझा करियर",
+  "onlineCareerNote": "एक दुनिया, और हर एक की अपनी टीम। आप बारी-बारी से खेलते हैं और आपकी टीमें आपस में भिड़ती हैं।",
+  "onlineCareerStart": "करियर शुरू करें",
+  "onlineCareerWhenReady": "सबके तैयार होने पर करियर शुरू हो सकता है।",
+  "onlineCareerLoading": "करियर लोड हो रहा है",
+  "onlineCareerAssistant": "{player} की जगह सहायक खेल रहा है",
+  "onlineCareerWaitNote": "इस बीच आप सब कुछ देख सकते हैं और अपनी टीम तैयार कर सकते हैं।",
+  "onlineCareerNews": "करियर आगे बढ़ चुका है",
+  "onlineCareerLoad": "नया लोड करें",
+  "onlineOnTurn": "की बारी"
 }

@@ -45,6 +45,7 @@ import 'package:fnm/domain/services/squad/condition.dart';
 import 'package:fnm/domain/services/squad/friendly_rotation.dart';
 import 'package:fnm/domain/services/squad/shirt_numbers.dart';
 import 'package:fnm/domain/services/tactics/best_eleven.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/career_pool.dart';
 import 'package:fnm/features/federation/federation_providers.dart';
@@ -726,16 +727,52 @@ matchPreviewProvider = FutureProvider.autoDispose.family<MatchPreview?, int>((
       rngSeed: career.rngSeed,
     ),
   );
-  final oppXi = _xiFrom(oppPool, bestEleven(aiSetup.formation, oppPool));
+  // Another manager of this career (see [SharedWorld]) is on turn elsewhere:
+  // his side is the one he named, in his shape and with his instructions.
+  final rival = await ref.watch(sharedWorldProvider)?.seatIdOf(opponentId);
+  final his = rival == null
+      ? null
+      : await ref.watch(tacticsRepositoryProvider).tacticForCareer(rival);
+  final hisPool = rival == null
+      ? const <Player>[]
+      : selectable(
+          availableSquad(
+            await careerPoolOf(
+              ref,
+              career,
+              opponentId,
+              minAge: PlayerLifecycle.callUpMinAge,
+            ),
+            await ref.watch(squadRepositoryProvider).callUps(rival),
+          ),
+          absences,
+        );
+  final oppChoice = hisPool.length < 11 ? oppPool : hisPool;
+  final hisXi = his == null ? const <Player>[] : _xiFrom(oppChoice, his.lineup);
+  final oppFormation = his?.formation ?? aiSetup.formation;
+  final oppXi = hisXi.length == 11
+      ? hisXi
+      : his != null
+      ? _xiFrom(
+          oppChoice,
+          defaultEleven(oppFormation, oppChoice, slots: his.positions),
+        )
+      : _xiFrom(oppPool, bestEleven(aiSetup.formation, oppPool));
   final oppStartingIds = oppXi.map((p) => p.id).toSet();
-  final oppBench = oppPool.where((p) => !oppStartingIds.contains(p.id)).toList()
-    ..sort((a, b) => b.overall.compareTo(a.overall));
+  final oppBench =
+      oppChoice.where((p) => !oppStartingIds.contains(p.id)).toList()
+        ..sort((a, b) => b.overall.compareTo(a.overall));
   final oppTeam = MatchTeam(
     nationId: opponentId,
     xi: oppXi,
-    instructions: aiSetup.instructions,
-    formation: aiSetup.formation,
-    traitsByPlayer: traitsOf(oppPool),
+    instructions: his?.instructions ?? aiSetup.instructions,
+    formation: oppFormation,
+    fullBacks: his?.fullBacks ?? FullBackPushes.neutral,
+    switches: his?.switches ?? SlotSwitches.none,
+    slotRoles: his?.roles ?? SlotRoles.none,
+    arrows: his?.arrows ?? SlotArrows.none,
+    throwInStyle: his?.throwInStyle ?? ThrowInStyle.neutral,
+    traitsByPlayer: traitsOf(oppChoice),
   );
 
   // Plan the AI's substitutions up front on a stream tied to this fixture,

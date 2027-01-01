@@ -25358,7 +25358,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jeder Spieler in einem Raum braucht Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Bis zu 4 Spieler in einem Raum';
+  String get multiplayerPlayers => 'Bis zu 5 Spieler in einem Raum';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26091,4 +26091,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Zum Überspringen tippen';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Zug übergeben an $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Der Kalender wartet auf alle';
+
+  @override
+  String get onlineMode => 'Modus';
+
+  @override
+  String get onlineCareer => 'Gemeinsame Karriere';
+
+  @override
+  String get onlineCareerNote =>
+      'Eine Welt, und jeder hat sein eigenes Team. Sie spielen abwechselnd, und Ihre Teams treffen aufeinander.';
+
+  @override
+  String get onlineCareerStart => 'Karriere starten';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Die Karriere kann beginnen, sobald alle bereit sind.';
+
+  @override
+  String get onlineCareerLoading => 'Karriere wird geladen';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Der Co-Trainer spielt für $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Inzwischen können Sie sich umsehen und Ihr Team einstellen.';
+
+  @override
+  String get onlineCareerNews => 'Die Karriere ist weitergegangen';
+
+  @override
+  String get onlineCareerLoad => 'Neues laden';
+
+  @override
+  String get onlineOnTurn => 'am Zug';
 }

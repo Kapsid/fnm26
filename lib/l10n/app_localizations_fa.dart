@@ -25150,7 +25150,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر بازیکن در اتاق به نسخه نامحدود نیاز دارد.';
 
   @override
-  String get multiplayerPlayers => 'تا ۴ بازیکن در یک اتاق';
+  String get multiplayerPlayers => 'تا ۵ بازیکن در یک اتاق';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25871,4 +25871,50 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'برای رد کردن ضربه بزنید';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'واگذاری نوبت به $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'تقویم منتظر همه است';
+
+  @override
+  String get onlineMode => 'حالت بازی';
+
+  @override
+  String get onlineCareer => 'دوران مشترک';
+
+  @override
+  String get onlineCareerNote =>
+      'یک دنیا، و هر کدام با تیم خودتان. نوبتی بازی می‌کنید و تیم‌هایتان به هم می‌رسند.';
+
+  @override
+  String get onlineCareerStart => 'شروع دوران';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'دوران وقتی شروع می‌شود که همه آماده باشند.';
+
+  @override
+  String get onlineCareerLoading => 'در حال بارگیری دوران';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'دستیار به جای $player بازی می‌کند';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'در این میان می‌توانید همه چیز را ببینید و تیم خود را آماده کنید.';
+
+  @override
+  String get onlineCareerNews => 'دوران جلو رفته است';
+
+  @override
+  String get onlineCareerLoad => 'بارگیری تازه‌ها';
+
+  @override
+  String get onlineOnTurn => 'نوبت اوست';
 }

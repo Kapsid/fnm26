@@ -25551,7 +25551,7 @@ class AppLocalizationsSr extends AppLocalizations {
   String get multiplayerEveryone => 'Сваком играчу у соби треба Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'До 4 играча у соби';
+  String get multiplayerPlayers => 'До 5 играча у соби';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26275,4 +26275,50 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Додирните да прескочите';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Предај потез: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Календар чека све';
+
+  @override
+  String get onlineMode => 'Режим';
+
+  @override
+  String get onlineCareer => 'Заједничка каријера';
+
+  @override
+  String get onlineCareerNote =>
+      'Један свет, а свако има свој тим. Играте наизменично и ваши тимови се сусрећу.';
+
+  @override
+  String get onlineCareerStart => 'Започни каријеру';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Каријера може да почне кад сви буду спремни.';
+
+  @override
+  String get onlineCareerLoading => 'Учитавање каријере';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Помоћник игра уместо играча $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'У међувремену можеш да разгледаш и припремиш свој тим.';
+
+  @override
+  String get onlineCareerNews => 'Каријера је отишла даље';
+
+  @override
+  String get onlineCareerLoad => 'Учитај новости';
+
+  @override
+  String get onlineOnTurn => 'на потезу';
 }

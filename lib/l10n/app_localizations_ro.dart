@@ -25640,7 +25640,7 @@ class AppLocalizationsRo extends AppLocalizations {
       'Fiecare jucător dintr-o cameră are nevoie de Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Până la 4 jucători într-o cameră';
+  String get multiplayerPlayers => 'Până la 5 jucători într-o cameră';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26367,4 +26367,50 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Atingeți pentru a sări';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Predați rândul: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Calendarul îi așteaptă pe toți';
+
+  @override
+  String get onlineMode => 'Mod';
+
+  @override
+  String get onlineCareer => 'Carieră comună';
+
+  @override
+  String get onlineCareerNote =>
+      'O singură lume, fiecare cu echipa sa. Jucați pe rând, iar echipele voastre se întâlnesc.';
+
+  @override
+  String get onlineCareerStart => 'Începeți cariera';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Cariera poate începe când toți sunt gata.';
+
+  @override
+  String get onlineCareerLoading => 'Se încarcă cariera';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Secundul joacă pentru $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Între timp puteți răsfoi totul și vă puteți pregăti echipa.';
+
+  @override
+  String get onlineCareerNews => 'Cariera a mers mai departe';
+
+  @override
+  String get onlineCareerLoad => 'Încărcați noutățile';
+
+  @override
+  String get onlineOnTurn => 'la rând';
 }

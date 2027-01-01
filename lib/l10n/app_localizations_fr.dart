@@ -25395,7 +25395,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Chaque joueur d’un salon a besoin d’Illimité.';
 
   @override
-  String get multiplayerPlayers => 'Jusqu’à 4 joueurs par salon';
+  String get multiplayerPlayers => 'Jusqu’à 5 joueurs par salon';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26130,4 +26130,50 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Touchez pour passer';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Passer la main à $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Le calendrier attend tout le monde';
+
+  @override
+  String get onlineMode => 'Mode';
+
+  @override
+  String get onlineCareer => 'Carrière commune';
+
+  @override
+  String get onlineCareerNote =>
+      'Un seul monde, et chacun sa sélection. Vous jouez à tour de rôle et vos équipes se rencontrent.';
+
+  @override
+  String get onlineCareerStart => 'Lancer la carrière';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'La carrière peut commencer dès que tout le monde est prêt.';
+
+  @override
+  String get onlineCareerLoading => 'Chargement de la carrière';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'L’adjoint joue pour $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'En attendant, vous pouvez regarder autour de vous et préparer votre équipe.';
+
+  @override
+  String get onlineCareerNews => 'La carrière a avancé';
+
+  @override
+  String get onlineCareerLoad => 'Charger les nouveautés';
+
+  @override
+  String get onlineOnTurn => 'à son tour';
 }

@@ -25300,7 +25300,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Elke speler in een kamer heeft Unlimited nodig.';
 
   @override
-  String get multiplayerPlayers => 'Tot 4 spelers in een kamer';
+  String get multiplayerPlayers => 'Tot 5 spelers in een kamer';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26031,4 +26031,50 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Tik om over te slaan';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Beurt doorgeven aan $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'De kalender wacht op iedereen';
+
+  @override
+  String get onlineMode => 'Modus';
+
+  @override
+  String get onlineCareer => 'Gezamenlijke loopbaan';
+
+  @override
+  String get onlineCareerNote =>
+      'Eén wereld, en ieder heeft een eigen team. Jullie spelen om de beurt en jullie teams komen elkaar tegen.';
+
+  @override
+  String get onlineCareerStart => 'Loopbaan starten';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'De loopbaan kan beginnen zodra iedereen klaar is.';
+
+  @override
+  String get onlineCareerLoading => 'Loopbaan laden';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'De assistent speelt voor $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Intussen kun je rondkijken en je team klaarzetten.';
+
+  @override
+  String get onlineCareerNews => 'De loopbaan is verdergegaan';
+
+  @override
+  String get onlineCareerLoad => 'Nieuws laden';
+
+  @override
+  String get onlineOnTurn => 'aan de beurt';
 }

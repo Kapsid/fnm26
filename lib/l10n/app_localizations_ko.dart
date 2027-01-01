@@ -24394,7 +24394,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get multiplayerEveryone => '방에 있는 모든 플레이어에게 무제한이 필요합니다.';
 
   @override
-  String get multiplayerPlayers => '한 방에 최대 4명';
+  String get multiplayerPlayers => '한 방에 최대 5명';
 
   @override
   String get multiplayerPlayersNote => '차례대로 진행하고 맞대결은 실시간으로';
@@ -25099,4 +25099,48 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get matchIntroSkip => '탭하여 건너뛰기';
+
+  @override
+  String hubEventHandOver(String name) {
+    return '$name에게 차례 넘기기';
+  }
+
+  @override
+  String get hubEventHandOverSub => '일정은 모두를 기다립니다';
+
+  @override
+  String get onlineMode => '모드';
+
+  @override
+  String get onlineCareer => '공동 커리어';
+
+  @override
+  String get onlineCareerNote =>
+      '하나의 세계에서 각자 자기 팀을 맡습니다. 번갈아 플레이하고 서로의 팀이 맞붙습니다.';
+
+  @override
+  String get onlineCareerStart => '커리어 시작';
+
+  @override
+  String get onlineCareerWhenReady => '모두 준비되면 커리어를 시작할 수 있습니다.';
+
+  @override
+  String get onlineCareerLoading => '커리어 불러오는 중';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player 대신 코치가 플레이 중';
+  }
+
+  @override
+  String get onlineCareerWaitNote => '그동안 둘러보거나 팀을 준비할 수 있습니다.';
+
+  @override
+  String get onlineCareerNews => '커리어가 진행되었습니다';
+
+  @override
+  String get onlineCareerLoad => '새 내용 불러오기';
+
+  @override
+  String get onlineOnTurn => '진행 중';
 }

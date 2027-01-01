@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, other{{points}ポイント}}",
   "multiplayerTitle": "マルチプレイ",
   "multiplayerEveryone": "ルームの全員に無制限版が必要です。",
-  "multiplayerPlayers": "1ルーム最大4人",
+  "multiplayerPlayers": "1ルーム最大5人",
   "multiplayerPlayersNote": "交代で進め、直接対決はライブで",
   "multiplayerRooms": "同時に最大5ルーム",
   "multiplayerRoomsNote": "ルームごとに持ち時間を設定",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "大陸U-17",
   "scheduleYouthCompWorldU17": "U-17世界",
   "youthStartsNextCycle": "このチームの選手権は次のサイクルから始まります。",
-  "matchIntroSkip": "タップでスキップ"
+  "matchIntroSkip": "タップでスキップ",
+  "hubEventHandOver": "{name}に番を渡す",
+  "hubEventHandOverSub": "日程は全員を待ちます",
+  "onlineMode": "モード",
+  "onlineCareer": "共同キャリア",
+  "onlineCareerNote": "ひとつの世界で、それぞれが自分のチームを率います。交代でプレイし、チーム同士も対戦します。",
+  "onlineCareerStart": "キャリアを始める",
+  "onlineCareerWhenReady": "全員の準備ができたらキャリアを始められます。",
+  "onlineCareerLoading": "キャリアを読み込み中",
+  "onlineCareerAssistant": "{player}の代わりに助手がプレイ中",
+  "onlineCareerWaitNote": "待っている間も、いろいろ見たりチームを準備したりできます。",
+  "onlineCareerNews": "キャリアが進みました",
+  "onlineCareerLoad": "新しい内容を読み込む",
+  "onlineOnTurn": "プレイ中"
 }

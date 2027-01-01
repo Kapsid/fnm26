@@ -160,10 +160,12 @@ class RoomSettings {
     required this.randomTeams,
     this.pauses = 3,
     this.world,
+    this.career = false,
   });
 
   RoomSettings.fromJson(JsonMap j)
-    : year = j['year']! as int,
+    : career = j['mode'] == 'career',
+      year = j['year']! as int,
       size = j['size']! as int,
       limit = Duration(seconds: j['limit']! as int),
       expiry = TurnExpiry.values.byName(j['expiry']! as String),
@@ -179,7 +181,18 @@ class RoomSettings {
     Duration.zero,
   ];
 
-  /// The Classic Cup played.
+  /// The same for a shared career, which is played over weeks.
+  static const List<Duration> careerLimits = [
+    Duration(hours: 1),
+    Duration(hours: 24),
+    Duration(days: 3),
+    Duration.zero,
+  ];
+
+  /// Whether the room plays a career together; a Classic Cup otherwise.
+  final bool career;
+
+  /// The Classic Cup played, or the year the career begins in.
   final int year;
   final int size;
   final Duration limit;
@@ -193,7 +206,7 @@ class RoomSettings {
   final String? world;
 
   JsonMap toJson() => {
-    'mode': 'classic',
+    'mode': career ? 'career' : 'classic',
     'year': year,
     'size': size,
     'pauses': pauses,

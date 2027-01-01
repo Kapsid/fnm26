@@ -7,8 +7,11 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/player.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
+import 'package:fnm/domain/services/player/player_lifecycle.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/federation/federation_providers.dart';
 import 'package:fnm/features/federation/naturalization_providers.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 
 /// Every player [careerId] has naturalised: the men who no longer play for the
 /// nation they were born to, wherever they went.
@@ -95,8 +98,12 @@ Future<List<Player>> careerPoolOf(
   /// Keep players who have retired from international football: for history
   /// reads (a past tournament's team, an award), never for selection.
   bool includeIntlRetired = false,
+  int minAge = PlayerLifecycle.seniorMinAge,
 }) async {
   final years = agingYears ?? CareerService.agingYears(career);
+  // The side of another manager of this career (see [SharedWorld]): with what
+  // his academy and his game time have made of it, as he sees it himself.
+  final theirs = await ref.read(sharedWorldProvider)?.seatIdOf(nationId);
   final seeded = await ref
       .read(playerRepositoryProvider)
       .byNation(
@@ -105,6 +112,13 @@ Future<List<Player>> careerPoolOf(
         saveSeed: career.rngSeed,
         careerId: career.id,
         includeIntlRetired: includeIntlRetired,
+        minAge: minAge,
+        youthBonusByCycle: theirs == null
+            ? const {}
+            : await ref.read(youthBonusByCycleProvider(theirs).future),
+        careerStartsByPlayer: theirs == null
+            ? const {}
+            : await ref.read(careerDevBonusProvider(career.id).future),
       );
   final repo = ref.read(careerRepositoryProvider);
   final away = await naturalizedAwayIds(repo, career.id);

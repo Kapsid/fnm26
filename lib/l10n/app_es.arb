@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} punto} other{{points} puntos}}",
   "multiplayerTitle": "Multijugador",
   "multiplayerEveryone": "Cada jugador de una sala necesita Ilimitado.",
-  "multiplayerPlayers": "Hasta 4 jugadores por sala",
+  "multiplayerPlayers": "Hasta 5 jugadores por sala",
   "multiplayerPlayersNote": "Jugad por turnos y vuestros duelos en directo",
   "multiplayerRooms": "Hasta 5 salas a la vez",
   "multiplayerRoomsNote": "Cada una con su propio límite por turno",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Continental Sub-17",
   "scheduleYouthCompWorldU17": "Campeonato Mundial Sub-17",
   "youthStartsNextCycle": "Los campeonatos de este equipo empiezan en tu próximo ciclo.",
-  "matchIntroSkip": "Toca para saltar"
+  "matchIntroSkip": "Toca para saltar",
+  "hubEventHandOver": "Pasar el turno a {name}",
+  "hubEventHandOverSub": "El calendario espera a todos",
+  "onlineMode": "Modo",
+  "onlineCareer": "Carrera compartida",
+  "onlineCareerNote": "Un solo mundo y cada uno con su selección. Jugáis por turnos y vuestros equipos se enfrentan.",
+  "onlineCareerStart": "Empezar la carrera",
+  "onlineCareerWhenReady": "La carrera puede empezar cuando todos estén listos.",
+  "onlineCareerLoading": "Cargando la carrera",
+  "onlineCareerAssistant": "El ayudante juega por {player}",
+  "onlineCareerWaitNote": "Mientras tanto puedes echar un vistazo y preparar tu equipo.",
+  "onlineCareerNews": "La carrera ha avanzado",
+  "onlineCareerLoad": "Cargar novedades",
+  "onlineOnTurn": "le toca"
 }

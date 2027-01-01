@@ -25168,7 +25168,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get multiplayerEveryone => 'Alle spillere i et rom trenger Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Opptil 4 spillere i et rom';
+  String get multiplayerPlayers => 'Opptil 5 spillere i et rom';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25891,4 +25891,49 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Trykk for å hoppe over';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Gi turen til $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalenderen venter på alle';
+
+  @override
+  String get onlineMode => 'Spilltype';
+
+  @override
+  String get onlineCareer => 'Felles karriere';
+
+  @override
+  String get onlineCareerNote =>
+      'Én verden, og hver av dere har sitt eget lag. Dere spiller etter tur, og lagene deres møtes.';
+
+  @override
+  String get onlineCareerStart => 'Start karrieren';
+
+  @override
+  String get onlineCareerWhenReady => 'Karrieren kan starte når alle er klare.';
+
+  @override
+  String get onlineCareerLoading => 'Laster inn karrieren';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Assistenten spiller for $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Imens kan du se deg rundt og gjøre laget ditt klart.';
+
+  @override
+  String get onlineCareerNews => 'Karrieren har gått videre';
+
+  @override
+  String get onlineCareerLoad => 'Last inn nytt';
+
+  @override
+  String get onlineOnTurn => 'har turen';
 }

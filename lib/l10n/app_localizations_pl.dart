@@ -25411,7 +25411,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Każdy gracz w pokoju potrzebuje Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Do 4 graczy w pokoju';
+  String get multiplayerPlayers => 'Do 5 graczy w pokoju';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26135,4 +26135,50 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Dotknij, aby pominąć';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Oddaj kolejkę: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendarz czeka na wszystkich';
+
+  @override
+  String get onlineMode => 'Tryb';
+
+  @override
+  String get onlineCareer => 'Wspólna kariera';
+
+  @override
+  String get onlineCareerNote =>
+      'Jeden świat, a każdy z was ma swoją drużynę. Gracie na zmianę, a wasze drużyny się spotykają.';
+
+  @override
+  String get onlineCareerStart => 'Rozpocznij karierę';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kariera może się zacząć, gdy wszyscy będą gotowi.';
+
+  @override
+  String get onlineCareerLoading => 'Wczytywanie kariery';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Asystent gra za gracza $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'W tym czasie możesz wszystko przeglądać i przygotować swoją drużynę.';
+
+  @override
+  String get onlineCareerNews => 'Kariera poszła dalej';
+
+  @override
+  String get onlineCareerLoad => 'Wczytaj nowości';
+
+  @override
+  String get onlineOnTurn => 'teraz gra';
 }

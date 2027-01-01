@@ -25123,7 +25123,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'A szoba minden játékosának Unlimited kell.';
 
   @override
-  String get multiplayerPlayers => 'Legfeljebb 4 játékos egy szobában';
+  String get multiplayerPlayers => 'Legfeljebb 5 játékos egy szobában';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25850,4 +25850,50 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Koppintson a kihagyáshoz';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Kör átadása: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'A naptár mindenkire vár';
+
+  @override
+  String get onlineMode => 'Mód';
+
+  @override
+  String get onlineCareer => 'Közös karrier';
+
+  @override
+  String get onlineCareerNote =>
+      'Egy világ, és mindenkinek saját csapata van. Felváltva játszotok, és a csapataitok találkoznak.';
+
+  @override
+  String get onlineCareerStart => 'Karrier indítása';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'A karrier akkor indulhat, ha mindenki kész.';
+
+  @override
+  String get onlineCareerLoading => 'Karrier betöltése';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'A segéd játszik $player helyett';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Közben nézelődhetsz és beállíthatod a csapatodat.';
+
+  @override
+  String get onlineCareerNews => 'A karrier továbbhaladt';
+
+  @override
+  String get onlineCareerLoad => 'Újdonságok betöltése';
+
+  @override
+  String get onlineOnTurn => 'most jön';
 }

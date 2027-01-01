@@ -25317,7 +25317,7 @@ class AppLocalizationsEl extends AppLocalizations {
       'Κάθε παίκτης σε ένα δωμάτιο χρειάζεται το Απεριόριστο.';
 
   @override
-  String get multiplayerPlayers => 'Έως 4 παίκτες σε ένα δωμάτιο';
+  String get multiplayerPlayers => 'Έως 5 παίκτες σε ένα δωμάτιο';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26051,4 +26051,50 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Πατήστε για παράλειψη';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Δώσε τη σειρά: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Το ημερολόγιο περιμένει τους πάντες';
+
+  @override
+  String get onlineMode => 'Τύπος παιχνιδιού';
+
+  @override
+  String get onlineCareer => 'Κοινή καριέρα';
+
+  @override
+  String get onlineCareerNote =>
+      'Ένας κόσμος, και ο καθένας με τη δική του ομάδα. Παίζετε με τη σειρά και οι ομάδες σας συναντιούνται.';
+
+  @override
+  String get onlineCareerStart => 'Έναρξη καριέρας';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Η καριέρα ξεκινά μόλις είναι όλοι έτοιμοι.';
+
+  @override
+  String get onlineCareerLoading => 'Φόρτωση καριέρας';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Ο βοηθός παίζει στη θέση: $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Στο μεταξύ μπορείς να περιηγηθείς και να ετοιμάσεις την ομάδα σου.';
+
+  @override
+  String get onlineCareerNews => 'Η καριέρα προχώρησε';
+
+  @override
+  String get onlineCareerLoad => 'Φόρτωση των νέων';
+
+  @override
+  String get onlineOnTurn => 'έχει σειρά';
 }

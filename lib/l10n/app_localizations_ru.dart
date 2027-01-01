@@ -25483,7 +25483,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get multiplayerEveryone => 'Каждому игроку в комнате нужен Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'До 4 игроков в комнате';
+  String get multiplayerPlayers => 'До 5 игроков в комнате';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26208,4 +26208,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Нажмите, чтобы пропустить';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Передать ход: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Календарь ждёт всех';
+
+  @override
+  String get onlineMode => 'Режим';
+
+  @override
+  String get onlineCareer => 'Общая карьера';
+
+  @override
+  String get onlineCareerNote =>
+      'Один мир, и у каждого своя сборная. Вы ходите по очереди, и ваши команды встречаются.';
+
+  @override
+  String get onlineCareerStart => 'Начать карьеру';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Карьеру можно начать, когда все будут готовы.';
+
+  @override
+  String get onlineCareerLoading => 'Карьера загружается';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Ассистент играет за $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'А пока можно всё посмотреть и подготовить свою команду.';
+
+  @override
+  String get onlineCareerNews => 'Карьера продвинулась';
+
+  @override
+  String get onlineCareerLoad => 'Загрузить новое';
+
+  @override
+  String get onlineOnTurn => 'сейчас ходит';
 }

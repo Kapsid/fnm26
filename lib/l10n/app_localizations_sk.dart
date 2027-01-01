@@ -25659,7 +25659,7 @@ class AppLocalizationsSk extends AppLocalizations {
       'Neobmedzené FNM potrebuje každý hráč v miestnosti.';
 
   @override
-  String get multiplayerPlayers => 'Až 4 hráči v miestnosti';
+  String get multiplayerPlayers => 'Až 5 hráči v miestnosti';
 
   @override
   String get multiplayerPlayersNote => 'Hráte na ťahy a vzájomné zápasy naživo';
@@ -26381,4 +26381,50 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Klepnutím preskočíte';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Odovzdať ťah: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendár čaká na všetkých';
+
+  @override
+  String get onlineMode => 'Režim';
+
+  @override
+  String get onlineCareer => 'Spoločná kariéra';
+
+  @override
+  String get onlineCareerNote =>
+      'Jeden svet a každý z vás má svoj tím. Striedate sa v ťahoch a vaše tímy sa stretávajú.';
+
+  @override
+  String get onlineCareerStart => 'Začať kariéru';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kariéra môže začať, keď budú všetci pripravení.';
+
+  @override
+  String get onlineCareerLoading => 'Načítava sa kariéra';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Za hráča $player hrá asistent';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Medzitým si môžete všetko prezerať a pripraviť svoj tím.';
+
+  @override
+  String get onlineCareerNews => 'Kariéra sa posunula';
+
+  @override
+  String get onlineCareerLoad => 'Načítať novinky';
+
+  @override
+  String get onlineOnTurn => 'na ťahu';
 }

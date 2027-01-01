@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} punkt} few{{points} punkty} many{{points} punktów} other{{points} punktu}}",
   "multiplayerTitle": "Multiplayer",
   "multiplayerEveryone": "Każdy gracz w pokoju potrzebuje Unlimited.",
-  "multiplayerPlayers": "Do 4 graczy w pokoju",
+  "multiplayerPlayers": "Do 5 graczy w pokoju",
   "multiplayerPlayersNote": "Grajcie na tury, a mecze między sobą na żywo",
   "multiplayerRooms": "Do 5 pokoi naraz",
   "multiplayerRoomsNote": "Każdy z własnym limitem czasu na turę",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Kontynent U-17",
   "scheduleYouthCompWorldU17": "MŚ U-17",
   "youthStartsNextCycle": "Mistrzostwa tej drużyny zaczną się wraz z następnym cyklem.",
-  "matchIntroSkip": "Dotknij, aby pominąć"
+  "matchIntroSkip": "Dotknij, aby pominąć",
+  "hubEventHandOver": "Oddaj kolejkę: {name}",
+  "hubEventHandOverSub": "Kalendarz czeka na wszystkich",
+  "onlineMode": "Tryb",
+  "onlineCareer": "Wspólna kariera",
+  "onlineCareerNote": "Jeden świat, a każdy z was ma swoją drużynę. Gracie na zmianę, a wasze drużyny się spotykają.",
+  "onlineCareerStart": "Rozpocznij karierę",
+  "onlineCareerWhenReady": "Kariera może się zacząć, gdy wszyscy będą gotowi.",
+  "onlineCareerLoading": "Wczytywanie kariery",
+  "onlineCareerAssistant": "Asystent gra za gracza {player}",
+  "onlineCareerWaitNote": "W tym czasie możesz wszystko przeglądać i przygotować swoją drużynę.",
+  "onlineCareerNews": "Kariera poszła dalej",
+  "onlineCareerLoad": "Wczytaj nowości",
+  "onlineOnTurn": "teraz gra"
 }

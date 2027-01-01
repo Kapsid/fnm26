@@ -25174,7 +25174,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get multiplayerEveryone => 'Alla spelare i ett rum behöver Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Upp till 4 spelare i ett rum';
+  String get multiplayerPlayers => 'Upp till 5 spelare i ett rum';
 
   @override
   String get multiplayerPlayersNote => 'Turas om och möt varandra live';
@@ -25898,4 +25898,49 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Tryck för att hoppa över';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Lämna över turen till $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendern väntar på alla';
+
+  @override
+  String get onlineMode => 'Spelläge';
+
+  @override
+  String get onlineCareer => 'Gemensam karriär';
+
+  @override
+  String get onlineCareerNote =>
+      'En värld, och var och en har sitt eget lag. Ni turas om att spela och era lag möts.';
+
+  @override
+  String get onlineCareerStart => 'Starta karriären';
+
+  @override
+  String get onlineCareerWhenReady => 'Karriären kan starta när alla är redo.';
+
+  @override
+  String get onlineCareerLoading => 'Karriären laddas';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Assistenten spelar åt $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Under tiden kan du se dig omkring och förbereda ditt lag.';
+
+  @override
+  String get onlineCareerNews => 'Karriären har gått vidare';
+
+  @override
+  String get onlineCareerLoad => 'Ladda nytt';
+
+  @override
+  String get onlineOnTurn => 'på tur';
 }

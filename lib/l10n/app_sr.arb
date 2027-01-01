@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} бод} few{{points} бода} other{{points} бодова}}",
   "multiplayerTitle": "Игра за више играча",
   "multiplayerEveryone": "Сваком играчу у соби треба Unlimited.",
-  "multiplayerPlayers": "До 4 играча у соби",
+  "multiplayerPlayers": "До 5 играча у соби",
   "multiplayerPlayersNote": "Играјте наизменично, а међусобне утакмице уживо",
   "multiplayerRooms": "До 5 соба одједном",
   "multiplayerRoomsNote": "Свака са својим ограничењем по потезу",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Континентално U-17",
   "scheduleYouthCompWorldU17": "СП U-17",
   "youthStartsNextCycle": "Првенства овог тима почињу са вашим следећим циклусом.",
-  "matchIntroSkip": "Додирните да прескочите"
+  "matchIntroSkip": "Додирните да прескочите",
+  "hubEventHandOver": "Предај потез: {name}",
+  "hubEventHandOverSub": "Календар чека све",
+  "onlineMode": "Режим",
+  "onlineCareer": "Заједничка каријера",
+  "onlineCareerNote": "Један свет, а свако има свој тим. Играте наизменично и ваши тимови се сусрећу.",
+  "onlineCareerStart": "Започни каријеру",
+  "onlineCareerWhenReady": "Каријера може да почне кад сви буду спремни.",
+  "onlineCareerLoading": "Учитавање каријере",
+  "onlineCareerAssistant": "Помоћник игра уместо играча {player}",
+  "onlineCareerWaitNote": "У међувремену можеш да разгледаш и припремиш свој тим.",
+  "onlineCareerNews": "Каријера је отишла даље",
+  "onlineCareerLoad": "Учитај новости",
+  "onlineOnTurn": "на потезу"
 }

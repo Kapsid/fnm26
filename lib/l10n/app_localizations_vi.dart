@@ -25021,7 +25021,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi người chơi trong phòng đều cần Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Tối đa 4 người chơi trong một phòng';
+  String get multiplayerPlayers => 'Tối đa 5 người chơi trong một phòng';
 
   @override
   String get multiplayerPlayersNote => 'Chơi theo lượt và đối đầu trực tiếp';
@@ -25745,4 +25745,50 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Chạm để bỏ qua';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Chuyển lượt cho $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Lịch thi đấu đợi tất cả mọi người';
+
+  @override
+  String get onlineMode => 'Chế độ';
+
+  @override
+  String get onlineCareer => 'Sự nghiệp chung';
+
+  @override
+  String get onlineCareerNote =>
+      'Một thế giới, mỗi người một đội riêng. Các bạn chơi lần lượt và các đội sẽ gặp nhau.';
+
+  @override
+  String get onlineCareerStart => 'Bắt đầu sự nghiệp';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Sự nghiệp có thể bắt đầu khi mọi người đã sẵn sàng.';
+
+  @override
+  String get onlineCareerLoading => 'Đang tải sự nghiệp';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Trợ lý đang chơi thay $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Trong lúc chờ, bạn có thể xem mọi thứ và chuẩn bị đội của mình.';
+
+  @override
+  String get onlineCareerNews => 'Sự nghiệp đã tiến triển';
+
+  @override
+  String get onlineCareerLoad => 'Tải phần mới';
+
+  @override
+  String get onlineOnTurn => 'đang tới lượt';
 }

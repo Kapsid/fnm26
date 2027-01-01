@@ -19,6 +19,8 @@ import 'package:fnm/domain/services/entitlement/supporter_service.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/cloud/cloud_backup_providers.dart';
 import 'package:fnm/features/editor/save_failure_listener.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
+import 'package:fnm/features/multiplayer/career_room_screens.dart';
 import 'package:fnm/features/onboarding/tour_overlay.dart';
 import 'package:fnm/features/onboarding/tour_providers.dart';
 import 'package:fnm/features/settings/settings_providers.dart';
@@ -80,7 +82,10 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     unawaited(ref.read(backupSettingsProvider.notifier).ensureLoaded());
     // After a restore, automatic uploads wait until the restored saves have
     // opened and checked out.
-    unawaited(ref.read(cloudBackupServiceProvider).confirmHealthyStart());
+    // A room's shared career says nothing about them.
+    if (ref.read(careerLinkProvider) == null) {
+      unawaited(ref.read(cloudBackupServiceProvider).confirmHealthyStart());
+    }
     // Time spent with the phone in a pocket is not time spent playing, so the
     // play clock stops with the app and picks up again when it comes back.
     _lifecycle = AppLifecycleListener(
@@ -180,7 +185,11 @@ class _FnmAppState extends ConsumerState<FnmApp> {
             size: textSize,
             child: AppDateOrder(
               order: dateOrder,
-              child: TourOverlay(child: child ?? const SizedBox.shrink()),
+              child: TourOverlay(
+                child: CareerRoomFrame(
+                  child: child ?? const SizedBox.shrink(),
+                ),
+              ),
             ),
           ),
         ),

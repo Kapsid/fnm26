@@ -25079,7 +25079,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Setiap pemain di sebuah ruang memerlukan Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Hingga 4 pemain dalam satu ruang';
+  String get multiplayerPlayers => 'Hingga 5 pemain dalam satu ruang';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25805,4 +25805,49 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Ketuk untuk melewati';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Serahkan giliran ke $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalender menunggu semua orang';
+
+  @override
+  String get onlineMode => 'Mode';
+
+  @override
+  String get onlineCareer => 'Karier bersama';
+
+  @override
+  String get onlineCareerNote =>
+      'Satu dunia, masing-masing dengan timnya sendiri. Kalian bermain bergiliran dan tim kalian saling bertemu.';
+
+  @override
+  String get onlineCareerStart => 'Mulai karier';
+
+  @override
+  String get onlineCareerWhenReady => 'Karier bisa dimulai setelah semua siap.';
+
+  @override
+  String get onlineCareerLoading => 'Memuat karier';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Asisten bermain untuk $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sementara itu Anda bisa melihat-lihat dan menyiapkan tim Anda.';
+
+  @override
+  String get onlineCareerNews => 'Karier sudah berlanjut';
+
+  @override
+  String get onlineCareerLoad => 'Muat yang baru';
+
+  @override
+  String get onlineOnTurn => 'sedang giliran';
 }

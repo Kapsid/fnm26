@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} πόντος} other{{points} πόντοι}}",
   "multiplayerTitle": "Για πολλούς παίκτες",
   "multiplayerEveryone": "Κάθε παίκτης σε ένα δωμάτιο χρειάζεται το Απεριόριστο.",
-  "multiplayerPlayers": "Έως 4 παίκτες σε ένα δωμάτιο",
+  "multiplayerPlayers": "Έως 5 παίκτες σε ένα δωμάτιο",
   "multiplayerPlayersNote": "Παίξτε με τη σειρά και τα μεταξύ σας ματς ζωντανά",
   "multiplayerRooms": "Έως 5 δωμάτια ταυτόχρονα",
   "multiplayerRoomsNote": "Καθένα με δικό του όριο χρόνου",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Ηπειρωτικό U-17",
   "scheduleYouthCompWorldU17": "Παγκόσμιο U-17",
   "youthStartsNextCycle": "Τα πρωταθλήματα αυτής της ομάδας αρχίζουν με τον επόμενο κύκλο σας.",
-  "matchIntroSkip": "Πατήστε για παράλειψη"
+  "matchIntroSkip": "Πατήστε για παράλειψη",
+  "hubEventHandOver": "Δώσε τη σειρά: {name}",
+  "hubEventHandOverSub": "Το ημερολόγιο περιμένει τους πάντες",
+  "onlineMode": "Τύπος παιχνιδιού",
+  "onlineCareer": "Κοινή καριέρα",
+  "onlineCareerNote": "Ένας κόσμος, και ο καθένας με τη δική του ομάδα. Παίζετε με τη σειρά και οι ομάδες σας συναντιούνται.",
+  "onlineCareerStart": "Έναρξη καριέρας",
+  "onlineCareerWhenReady": "Η καριέρα ξεκινά μόλις είναι όλοι έτοιμοι.",
+  "onlineCareerLoading": "Φόρτωση καριέρας",
+  "onlineCareerAssistant": "Ο βοηθός παίζει στη θέση: {player}",
+  "onlineCareerWaitNote": "Στο μεταξύ μπορείς να περιηγηθείς και να ετοιμάσεις την ομάδα σου.",
+  "onlineCareerNews": "Η καριέρα προχώρησε",
+  "onlineCareerLoad": "Φόρτωση των νέων",
+  "onlineOnTurn": "έχει σειρά"
 }

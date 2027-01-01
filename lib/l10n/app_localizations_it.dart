@@ -25300,7 +25300,7 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ogni giocatore di una stanza ha bisogno di Illimitato.';
 
   @override
-  String get multiplayerPlayers => 'Fino a 4 giocatori per stanza';
+  String get multiplayerPlayers => 'Fino a 5 giocatori per stanza';
 
   @override
   String get multiplayerPlayersNote =>
@@ -26030,4 +26030,50 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Tocca per saltare';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Passa il turno a $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Il calendario aspetta tutti';
+
+  @override
+  String get onlineMode => 'Modalità';
+
+  @override
+  String get onlineCareer => 'Carriera condivisa';
+
+  @override
+  String get onlineCareerNote =>
+      'Un solo mondo, ognuno con la propria nazionale. Giocate a turno e le vostre squadre si affrontano.';
+
+  @override
+  String get onlineCareerStart => 'Inizia la carriera';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'La carriera può iniziare quando tutti sono pronti.';
+
+  @override
+  String get onlineCareerLoading => 'Caricamento della carriera';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Il vice gioca per $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Intanto puoi guardarti intorno e preparare la tua squadra.';
+
+  @override
+  String get onlineCareerNews => 'La carriera è andata avanti';
+
+  @override
+  String get onlineCareerLoad => 'Carica le novità';
+
+  @override
+  String get onlineOnTurn => 'di turno';
 }

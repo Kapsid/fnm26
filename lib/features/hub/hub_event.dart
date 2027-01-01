@@ -57,6 +57,7 @@ import 'package:fnm/features/friendlies/warm_up_providers.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/hub/youth_season_service.dart';
 import 'package:fnm/features/manager/manager_providers.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/messages/sa_cup_invite_actions.dart';
 import 'package:fnm/features/press/press_copy.dart';
 import 'package:fnm/features/press/press_providers.dart';
@@ -153,6 +154,13 @@ enum HubEventKind {
   /// Choosing the squad's base camp in the host country, before a tournament's
   /// opening ceremony.
   trainingCamp,
+
+  /// A career shared with other managers (see [SharedWorld]): the clock may
+  /// not go on without one of them, and the turn is handed over.
+  handOver,
+
+  /// A shared career while another manager is on turn.
+  waiting,
 
   /// The player's own next match (opens the match, via its preview). A
   /// youth match waiting for him today is one too ([HubEvent.youthLevel]):
@@ -369,11 +377,75 @@ Future<bool> _finalsImminent(
 /// in that competition (and only once), matches open their preview, a live
 /// tournament the player isn't in becomes a watch/skip event, and a decided
 /// World Cup becomes the cycle-rollover event.
-final AutoDisposeFutureProviderFamily<HubEvent, int>
-nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
-  ref,
-  careerId,
+final AutoDisposeFutureProviderFamily<HubEvent, int> nextEventProvider =
+    FutureProvider.autoDispose.family<HubEvent, int>((
+      ref,
+      careerId,
+    ) async {
+      if (ref.watch(sharedWaitProvider) case final wait?) {
+        final l = ref.watch(appLocalizationsProvider);
+        return HubEvent(
+          kind: HubEventKind.waiting,
+          label: wait.news
+              ? l.onlineCareerLoad
+              : l.liveWaiting(wait.player ?? l.onlineDeletedPlayer),
+          icon: wait.news
+              ? Icons.download_rounded
+              : Icons.hourglass_empty_rounded,
+          subtitle: wait.news ? l.onlineCareerNews : l.onlineCareerWaitNote,
+        );
+      }
+      final event = await _ownNextEvent(ref, careerId);
+      final shared = ref.watch(sharedWorldProvider);
+      if (shared == null) return event;
+      return await _rivalsEvent(ref, shared, event) ?? event;
+    });
+
+/// What stands in front of the manager instead of [event] in a career he
+/// shares with others (see [SharedWorld]): handing the turn over, once the
+/// clock may not go on without one of them. Null when [event] stands.
+Future<HubEvent?> _rivalsEvent(
+  Ref ref,
+  SharedWorld shared,
+  HubEvent event,
 ) async {
+  final career = await ref
+      .watch(careerRepositoryProvider)
+      .byId(shared.careerId);
+  if (career == null) return null;
+  final seats = await shared.seats.all();
+  final me = seats.where((s) => s.active).firstOrNull;
+  final others = await shared.rivals();
+  if (me == null || others.isEmpty) return null;
+  final cycle = career.cyclePointer;
+  final blocked = switch (event.kind) {
+    // His cycle is closed; it ends for good once everybody's is.
+    HubEventKind.cycleRollover =>
+      me.closed >= cycle && others.any((s) => s.closed < cycle),
+    HubEventKind.advance || HubEventKind.watchTournament => await shared.held(),
+    HubEventKind.match when event.youthLevel == null => await () async {
+      final hold = await shared.hold();
+      final next = await ref
+          .watch(competitionRepositoryProvider)
+          .nextFixtureForNation(career.id, career.nationId);
+      return hold != null && next != null && hold.isBefore(next.date);
+    }(),
+    _ => false,
+  };
+  if (!blocked) return null;
+  final next = await shared.next(exceptActive: true);
+  if (next == null) return null;
+  final l = ref.watch(appLocalizationsProvider);
+  return HubEvent(
+    kind: HubEventKind.handOver,
+    label: l.hubEventHandOver(next.name),
+    icon: Icons.swap_horiz_rounded,
+    subtitle: l.hubEventHandOverSub,
+  );
+}
+
+/// [nextEventProvider] for a manager alone in his world.
+Future<HubEvent> _ownNextEvent(Ref ref, int careerId) async {
   final l = ref.watch(appLocalizationsProvider);
   final hub = await ref.watch(hubDataProvider(careerId).future);
   if (hub == null) {
@@ -1956,7 +2028,7 @@ nextEventProvider = FutureProvider.autoDispose.family<HubEvent, int>((
     label: l.hubEventAdvanceWorld,
     icon: Icons.fast_forward_rounded,
   );
-});
+}
 
 /// [conf]'s championship as the manager reads it, naming the edition under
 /// way in career [careerId]'s [cycle] by its finals year when [conf] plays

@@ -25092,7 +25092,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Odadaki her oyuncunun Unlimited sahibi olması gerekir.';
 
   @override
-  String get multiplayerPlayers => 'Bir odada en fazla 4 oyuncu';
+  String get multiplayerPlayers => 'Bir odada en fazla 5 oyuncu';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25821,4 +25821,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Atlamak için dokun';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Sırayı devret: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Takvim herkesi bekler';
+
+  @override
+  String get onlineMode => 'Mod';
+
+  @override
+  String get onlineCareer => 'Ortak kariyer';
+
+  @override
+  String get onlineCareerNote =>
+      'Tek bir dünya ve herkesin kendi takımı var. Sırayla oynarsınız ve takımlarınız karşılaşır.';
+
+  @override
+  String get onlineCareerStart => 'Kariyeri başlat';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kariyer, herkes hazır olunca başlayabilir.';
+
+  @override
+  String get onlineCareerLoading => 'Kariyer yükleniyor';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return '$player yerine yardımcı oynuyor';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Bu arada her şeye göz atabilir ve takımını hazırlayabilirsin.';
+
+  @override
+  String get onlineCareerNews => 'Kariyer ilerledi';
+
+  @override
+  String get onlineCareerLoad => 'Yenilikleri yükle';
+
+  @override
+  String get onlineOnTurn => 'sıra onda';
 }

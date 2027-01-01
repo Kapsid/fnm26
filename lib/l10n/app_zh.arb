@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, other{{points}分}}",
   "multiplayerTitle": "多人游戏",
   "multiplayerEveryone": "房间内每位玩家都需要无限版。",
-  "multiplayerPlayers": "每个房间最多4名玩家",
+  "multiplayerPlayers": "每个房间最多5名玩家",
   "multiplayerPlayersNote": "轮流进行，彼此的比赛实时对战",
   "multiplayerRooms": "最多同时5个房间",
   "multiplayerRoomsNote": "每个房间有各自的回合时限",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "洲U17",
   "scheduleYouthCompWorldU17": "世界U17",
   "youthStartsNextCycle": "该队的锦标赛将从你的下一个周期开始。",
-  "matchIntroSkip": "点按跳过"
+  "matchIntroSkip": "点按跳过",
+  "hubEventHandOver": "把回合交给{name}",
+  "hubEventHandOverSub": "日程会等所有人",
+  "onlineMode": "模式",
+  "onlineCareer": "共同生涯",
+  "onlineCareerNote": "同一个世界，每人执教自己的球队。大家轮流进行，你们的球队也会相遇。",
+  "onlineCareerStart": "开始生涯",
+  "onlineCareerWhenReady": "所有人准备好后即可开始生涯。",
+  "onlineCareerLoading": "正在载入生涯",
+  "onlineCareerAssistant": "助教正在替{player}代打",
+  "onlineCareerWaitNote": "等待期间，你可以四处查看并准备自己的球队。",
+  "onlineCareerNews": "生涯已有新进展",
+  "onlineCareerLoad": "载入新进展",
+  "onlineOnTurn": "正在进行"
 }

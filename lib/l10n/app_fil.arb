@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} puntos} other{{points} puntos}}",
   "multiplayerTitle": "Multiplayer",
   "multiplayerEveryone": "Kailangan ng bawat manlalaro sa kuwarto ang Unlimited.",
-  "multiplayerPlayers": "Hanggang 4 na manlalaro sa isang kuwarto",
+  "multiplayerPlayers": "Hanggang 5 na manlalaro sa isang kuwarto",
   "multiplayerPlayersNote": "Maghalinhinan at magharap nang live",
   "multiplayerRooms": "Hanggang 5 kuwarto nang sabay",
   "multiplayerRoomsNote": "May sariling limitasyon sa turno ang bawat isa",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Kontinental U-17",
   "scheduleYouthCompWorldU17": "Pandaigdig U-17",
   "youthStartsNextCycle": "Magsisimula ang mga kampeonato ng koponang ito sa susunod mong siklo.",
-  "matchIntroSkip": "I-tap para laktawan"
+  "matchIntroSkip": "I-tap para laktawan",
+  "hubEventHandOver": "Ipasa ang turno kay {name}",
+  "hubEventHandOverSub": "Hinihintay ng kalendaryo ang lahat",
+  "onlineMode": "Uri ng laro",
+  "onlineCareer": "Pinagsamang karera",
+  "onlineCareerNote": "Isang mundo, at may sariling koponan ang bawat isa. Salitan kayong maglalaro at magtatagpo ang mga koponan ninyo.",
+  "onlineCareerStart": "Simulan ang karera",
+  "onlineCareerWhenReady": "Puwedeng magsimula ang karera kapag handa na ang lahat.",
+  "onlineCareerLoading": "Nilo-load ang karera",
+  "onlineCareerAssistant": "Naglalaro ang katulong para kay {player}",
+  "onlineCareerWaitNote": "Habang naghihintay, puwede kang tumingin-tingin at ihanda ang koponan mo.",
+  "onlineCareerNews": "Umusad na ang karera",
+  "onlineCareerLoad": "I-load ang bago",
+  "onlineOnTurn": "siya na"
 }

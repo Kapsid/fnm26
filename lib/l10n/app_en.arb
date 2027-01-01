@@ -38963,7 +38963,7 @@
   "@multiplayerEveryone": {
     "description": "Multiplayer lock: who needs the purchase. Unlimited is the product's name."
   },
-  "multiplayerPlayers": "Up to 4 players in a room",
+  "multiplayerPlayers": "Up to 5 players in a room",
   "@multiplayerPlayers": {
     "description": "Multiplayer lock: first thing it offers."
   },
@@ -39928,5 +39928,63 @@
   "matchIntroSkip": "Tap to skip",
   "@matchIntroSkip": {
     "description": "On the short film before a finals match (both flags on the pitch, the stadium, the table): a tap anywhere skips it."
+  },
+  "hubEventHandOver": "Hand the turn to {name}",
+  "@hubEventHandOver": {
+    "description": "Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.",
+    "placeholders": {"name": {"type": "String"}}
+  },
+  "hubEventHandOverSub": "The calendar waits for everyone",
+  "@hubEventHandOverSub": {
+    "description": "Under the button that hands the turn to another manager in an online career."
+  },
+  "onlineMode": "Mode",
+  "@onlineMode": {
+    "description": "Heading when making an online room: what the room plays, a shared career or a Classic Cup."
+  },
+  "onlineCareer": "Shared career",
+  "@onlineCareer": {
+    "description": "Online room mode: 2 to 5 managers in one career."
+  },
+  "onlineCareerNote": "One world, each of you with your own team. You take turns in it, and your teams meet.",
+  "@onlineCareerNote": {
+    "description": "Under the choice of the mode Shared career."
+  },
+  "onlineCareerStart": "Start the career",
+  "@onlineCareerStart": {
+    "description": "Button of the host in the lobby."
+  },
+  "onlineCareerWhenReady": "The career can start once everyone is ready.",
+  "@onlineCareerWhenReady": {
+    "description": "Lobby of a shared career."
+  },
+  "onlineCareerLoading": "Loading the career",
+  "@onlineCareerLoading": {
+    "description": "Shown while the shared career is fetched from the server."
+  },
+  "onlineCareerAssistant": "The assistant is playing for {player}",
+  "@onlineCareerAssistant": {
+    "description": "Shown while the assistant plays the turn of a manager whose time has run out.",
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineCareerWaitNote": "You can look around and set up your team in the meantime.",
+  "@onlineCareerWaitNote": {
+    "description": "Under the button that says which manager is on turn."
+  },
+  "onlineCareerNews": "The career has moved on",
+  "@onlineCareerNews": {
+    "description": "Shared career: others have played since it was loaded; tap to load."
+  },
+  "onlineCareerLoad": "Load the news",
+  "@onlineCareerLoad": {
+    "description": "Button: loads what the others have played."
+  },
+  "onlineOnTurn": "on turn",
+  "@onlineOnTurn": {
+    "description": "Beside a manager's team in the room's list, lower case: it is their turn."
   }
 }

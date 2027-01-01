@@ -25263,7 +25263,7 @@ class AppLocalizationsFi extends AppLocalizations {
       'Jokainen huoneen pelaaja tarvitsee Unlimitedin.';
 
   @override
-  String get multiplayerPlayers => 'Enintään 4 pelaajaa huoneessa';
+  String get multiplayerPlayers => 'Enintään 5 pelaajaa huoneessa';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25986,4 +25986,50 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Ohita napauttamalla';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Anna vuoro: $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalenteri odottaa kaikkia';
+
+  @override
+  String get onlineMode => 'Pelimuoto';
+
+  @override
+  String get onlineCareer => 'Yhteinen ura';
+
+  @override
+  String get onlineCareerNote =>
+      'Yksi maailma, ja jokaisella on oma joukkue. Pelaatte vuorotellen, ja joukkueenne kohtaavat.';
+
+  @override
+  String get onlineCareerStart => 'Aloita ura';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Ura voi alkaa, kun kaikki ovat valmiina.';
+
+  @override
+  String get onlineCareerLoading => 'Uraa ladataan';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Apuri pelaa pelaajan $player puolesta';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sillä välin voit katsella ympärillesi ja valmistella joukkuettasi.';
+
+  @override
+  String get onlineCareerNews => 'Ura on edennyt';
+
+  @override
+  String get onlineCareerLoad => 'Lataa uudet tapahtumat';
+
+  @override
+  String get onlineOnTurn => 'vuorossa';
 }

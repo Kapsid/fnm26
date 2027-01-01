@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} очко} few{{points} очка} many{{points} очков} other{{points} очка}}",
   "multiplayerTitle": "Мультиплеер",
   "multiplayerEveryone": "Каждому игроку в комнате нужен Unlimited.",
-  "multiplayerPlayers": "До 4 игроков в комнате",
+  "multiplayerPlayers": "До 5 игроков в комнате",
   "multiplayerPlayersNote": "Играйте по очереди, а матчи между собой вживую",
   "multiplayerRooms": "До 5 комнат одновременно",
   "multiplayerRoomsNote": "В каждой свой лимит на ход",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Континентальный U-17",
   "scheduleYouthCompWorldU17": "ЧМ U-17",
   "youthStartsNextCycle": "Чемпионаты этой команды начнутся со следующего цикла.",
-  "matchIntroSkip": "Нажмите, чтобы пропустить"
+  "matchIntroSkip": "Нажмите, чтобы пропустить",
+  "hubEventHandOver": "Передать ход: {name}",
+  "hubEventHandOverSub": "Календарь ждёт всех",
+  "onlineMode": "Режим",
+  "onlineCareer": "Общая карьера",
+  "onlineCareerNote": "Один мир, и у каждого своя сборная. Вы ходите по очереди, и ваши команды встречаются.",
+  "onlineCareerStart": "Начать карьеру",
+  "onlineCareerWhenReady": "Карьеру можно начать, когда все будут готовы.",
+  "onlineCareerLoading": "Карьера загружается",
+  "onlineCareerAssistant": "Ассистент играет за {player}",
+  "onlineCareerWaitNote": "А пока можно всё посмотреть и подготовить свою команду.",
+  "onlineCareerNews": "Карьера продвинулась",
+  "onlineCareerLoad": "Загрузить новое",
+  "onlineOnTurn": "сейчас ходит"
 }

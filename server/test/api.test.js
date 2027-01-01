@@ -430,3 +430,64 @@ test("a live match: kept in step, pauses, changes and the result", async () => {
   assert.equal((await good(b, "GET", "records")).players[0].lost, 1);
   await refused("stale", a, "POST", `${path}/turn`, played);
 });
+
+test("a shared career: five managers, its pieces, turns that are saved on the way", async () => {
+  const [a, b, c, d, e, f] = [await player(), await player(), await player(), await player(), await player(), await player()];
+  const career = { ...settings, mode: "career", size: 5, limit: 259200, expiry: "forfeit", career: 3 };
+  await refused("bad_request", a, "POST", "rooms", { ...career, career: undefined });
+  await refused("bad_request", a, "POST", "rooms", { ...career, limit: 300 });
+  await refused("bad_request", a, "POST", "rooms", { ...settings, size: 5 });
+  const room = await good(a, "POST", "rooms", career);
+  assert.equal(room.settings.expiry, "assistant");
+  // A game that knows nothing of shared careers is told to update.
+  await refused("update_needed", b, "POST", "join", { code: room.code, engine: 2 });
+  await refused("update_needed", b, "POST", "join", { code: room.code, engine: 2, career: 2 });
+  const all = [a, b, c, d, e];
+  for (const p of all.slice(1)) await good(p, "POST", "join", { code: room.code, engine: 2, career: 3 });
+  await refused("room_full", f, "POST", "join", { code: room.code, engine: 2, career: 3 });
+  const seats = {};
+  for (const [i, p] of all.entries()) {
+    seats[p.id] = i + 1;
+    await good(p, "POST", `rooms/${room.id}/team`, { nation: i + 1 });
+    await good(p, "POST", `rooms/${room.id}/ready`, { ready: true });
+  }
+  const at = `rooms/${room.id}`;
+  const [one, two, three] = ["1", "2", "3"].map((x) => x.repeat(32));
+  const start = { state: "s1", parts: [one, `${two}-0`], next: a.id, seats };
+  await refused("not_your_turn", b, "POST", `${at}/parts`, { parts: { [one]: "AAAA" } });
+  await good(a, "POST", `${at}/parts`, { parts: { [one]: "AAAA" } });
+  await refused("parts_missing", a, "POST", `${at}/start`, start);
+  await refused("bad_request", a, "POST", `${at}/parts`, { parts: { "../x": "AAAA" } });
+  await good(a, "POST", `${at}/parts`, { parts: { [`${two}-0`]: "BBBB" } });
+  let now = await good(a, "POST", `${at}/start`, start);
+  assert.equal(now.version, 1);
+  assert.deepEqual((await good(b, "GET", `${at}/parts?names=${one},${two}-0`)).parts, { [one]: "AAAA", [`${two}-0`]: "BBBB" });
+  await refused("not_member", f, "GET", `${at}/parts?names=${one}`);
+
+  // Saved on the way: still a's turn, and the time runs on.
+  const turn = { version: 1, state: "s2", parts: [one, three], next: a.id, matches: [] };
+  await refused("not_your_turn", b, "POST", `${at}/career`, turn);
+  await refused("parts_missing", a, "POST", `${at}/career`, turn);
+  await good(a, "POST", `${at}/parts`, { parts: { [three]: "CCCC" } });
+  const before = now.turn.deadline;
+  now = await good(a, "POST", `${at}/career`, turn);
+  assert.deepEqual([now.version, now.turn.player, now.turn.deadline], [2, a.id, before]);
+  // What the career is no longer made of is not kept.
+  await refused("stale", b, "GET", `${at}/parts?names=${two}-0`);
+  await refused("stale", a, "POST", `${at}/career`, turn);
+
+  // Handed on, with a match against the next one.
+  const match = { fixture: 9, opponent: 2, goalsFor: 2, goalsAgainst: 1, outcome: 1, final: false };
+  now = await good(a, "POST", `${at}/career`, { ...turn, version: 2, state: "s3", next: b.id, matches: [match] });
+  assert.equal(now.turn.player, b.id);
+  assert.equal(now.log.at(-1).match.goalsFor, 2);
+  assert.equal((await good(a, "GET", "records")).players.length, 1);
+  await refused("not_your_turn", c, "POST", `${at}/career`, { ...turn, version: 3, next: c.id });
+
+  // b leaves on their turn: whoever looks in lets the assistant finish it.
+  await good(b, "DELETE", at);
+  now = await good(c, "POST", `${at}/career`, { ...turn, version: 3, state: "s4", next: c.id });
+  assert.equal(now.turn.player, c.id);
+  assert.deepEqual(await good(c, "GET", `${at}/game`), { version: 4, state: "s4" });
+  await refused("not_playing", c, "POST", `${at}/turn`, { version: 4, state: "x", next: a.id, match: null });
+});

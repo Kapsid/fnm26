@@ -25231,7 +25231,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kailangan ng bawat manlalaro sa kuwarto ang Unlimited.';
 
   @override
-  String get multiplayerPlayers => 'Hanggang 4 na manlalaro sa isang kuwarto';
+  String get multiplayerPlayers => 'Hanggang 5 na manlalaro sa isang kuwarto';
 
   @override
   String get multiplayerPlayersNote => 'Maghalinhinan at magharap nang live';
@@ -25961,4 +25961,50 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'I-tap para laktawan';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Ipasa ang turno kay $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Hinihintay ng kalendaryo ang lahat';
+
+  @override
+  String get onlineMode => 'Uri ng laro';
+
+  @override
+  String get onlineCareer => 'Pinagsamang karera';
+
+  @override
+  String get onlineCareerNote =>
+      'Isang mundo, at may sariling koponan ang bawat isa. Salitan kayong maglalaro at magtatagpo ang mga koponan ninyo.';
+
+  @override
+  String get onlineCareerStart => 'Simulan ang karera';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Puwedeng magsimula ang karera kapag handa na ang lahat.';
+
+  @override
+  String get onlineCareerLoading => 'Nilo-load ang karera';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Naglalaro ang katulong para kay $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Habang naghihintay, puwede kang tumingin-tingin at ihanda ang koponan mo.';
+
+  @override
+  String get onlineCareerNews => 'Umusad na ang karera';
+
+  @override
+  String get onlineCareerLoad => 'I-load ang bago';
+
+  @override
+  String get onlineOnTurn => 'siya na';
 }

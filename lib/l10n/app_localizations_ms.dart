@@ -25154,7 +25154,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Setiap pemain dalam bilik memerlukan Tanpa Had.';
 
   @override
-  String get multiplayerPlayers => 'Sehingga 4 pemain dalam satu bilik';
+  String get multiplayerPlayers => 'Sehingga 5 pemain dalam satu bilik';
 
   @override
   String get multiplayerPlayersNote =>
@@ -25884,4 +25884,50 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get matchIntroSkip => 'Ketik untuk langkau';
+
+  @override
+  String hubEventHandOver(String name) {
+    return 'Serah giliran kepada $name';
+  }
+
+  @override
+  String get hubEventHandOverSub => 'Kalendar menunggu semua orang';
+
+  @override
+  String get onlineMode => 'Mod';
+
+  @override
+  String get onlineCareer => 'Kerjaya bersama';
+
+  @override
+  String get onlineCareerNote =>
+      'Satu dunia, masing-masing dengan pasukan sendiri. Anda bermain bergilir-gilir dan pasukan anda bertemu.';
+
+  @override
+  String get onlineCareerStart => 'Mulakan kerjaya';
+
+  @override
+  String get onlineCareerWhenReady =>
+      'Kerjaya boleh bermula apabila semua sudah sedia.';
+
+  @override
+  String get onlineCareerLoading => 'Memuatkan kerjaya';
+
+  @override
+  String onlineCareerAssistant(String player) {
+    return 'Pembantu bermain untuk $player';
+  }
+
+  @override
+  String get onlineCareerWaitNote =>
+      'Sementara itu anda boleh melihat-lihat dan menyediakan pasukan anda.';
+
+  @override
+  String get onlineCareerNews => 'Kerjaya sudah bergerak ke depan';
+
+  @override
+  String get onlineCareerLoad => 'Muatkan yang baharu';
+
+  @override
+  String get onlineOnTurn => 'sedang giliran';
 }

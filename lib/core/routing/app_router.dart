@@ -69,6 +69,7 @@ import 'package:fnm/features/messages/messages_screen.dart';
 import 'package:fnm/features/monthly/monthly_challenge_screen.dart';
 import 'package:fnm/features/monthly/monthly_list_screen.dart';
 import 'package:fnm/features/monthly/monthly_providers.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
 import 'package:fnm/features/multiplayer/online_routes.dart';
 import 'package:fnm/features/nations/nation_select_screen.dart';
 import 'package:fnm/features/nations/nation_vitrine_screen.dart';
@@ -460,6 +461,7 @@ abstract final class Routes {
   static const roomNew = '/room-new';
   static const room = '/room';
   static const roomTable = '/room-table';
+  static const careerRoom = '/career-room';
   static const roomInvites = '/room-invites';
   static const roomInvite = '/room-invite';
 
@@ -624,6 +626,10 @@ abstract final class Routes {
     editorPlayer,
   };
 }
+
+/// Where the app opens: the menu, unless it was sent somewhere as it was
+/// built anew (see `CareerRoomDoor`).
+final Provider<String> startLocationProvider = Provider((_) => Routes.home);
 
 /// Provides the app's [GoRouter]. Exposed as a provider so routing can later
 /// depend on app state (e.g. redirecting based on whether a save exists or the
@@ -1717,7 +1723,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     ),
   ];
   final router = GoRouter(
-    initialLocation: Routes.home,
+    initialLocation: ref.read(startLocationProvider),
     // A Pro-locked save opens to its gate, whichever route asked for it: the
     // saves list, the home card, a campaign's resume, a deep link.
     //
@@ -1731,6 +1737,9 @@ final routerProvider = Provider<GoRouter>((ref) {
           path: Routes.editorPack,
           queryParameters: {'id': state.uri.queryParameters['id'] ?? '0'},
         ).toString();
+      }
+      if (careerRoomRedirect(ref, state.uri) case final instead?) {
+        return instead;
       }
       final entering = enterActiveWorld(ref, state.uri);
       return entering == null

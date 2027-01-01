@@ -239,44 +239,48 @@ ProviderContainer _storyContainer(
   int salt = 0,
   List<Override> overrides = const [],
 }) {
-  final c = ProviderContainer(
+  return ProviderContainer(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
-      premiumUnlockedProvider.overrideWith((ref) => premium),
-      matchAttemptSaltProvider.overrideWithValue(() => salt),
-      seedSourceProvider.overrideWithValue(
-        InMemorySeedSource(
-          nationList: storyNations,
-          playerList: labExpandedPool ? _expandedPlayers : _players,
-          // As the app's asset source: the dormant nations are in every
-          // database, and only their own campaign's world includes each.
-          // Their 23 base players, like every other nation here
-          // (players.json unexpanded).
-          dormantNations: DormantNations.all,
-          dormantPlayers: [
-            ..._labGreenland,
-            ..._labZanzibar,
-            ...belarusSquad,
-            ..._labIsleOfMan,
-            ...czechoslovakiaSquad,
-            ...texasSquad,
-            ...vaticanSquad,
-            ...antarcticaSquad,
-            ...siberiaSquad,
-            ...associateSquads,
-            ...kiribatiSquad,
-            ...baliSquad,
-            ...monacoSquad,
-          ],
-        ),
-      ),
-      formFactorProvider.overrideWithValue(FormFactor.phone),
-      countryCitiesProvider.overrideWith((ref) async => _cities),
+      ...storyOverrides(premium: premium, salt: salt),
       ...overrides,
     ],
   );
-  return c;
 }
+
+/// What a story's game has in place of the app's own, but for the database.
+List<Override> storyOverrides({bool premium = true, int salt = 0}) => [
+  premiumUnlockedProvider.overrideWith((ref) => premium),
+  matchAttemptSaltProvider.overrideWithValue(() => salt),
+  seedSourceProvider.overrideWithValue(
+    InMemorySeedSource(
+      nationList: storyNations,
+      playerList: labExpandedPool ? _expandedPlayers : _players,
+      // As the app's asset source: the dormant nations are in every
+      // database, and only their own campaign's world includes each.
+      // Their 23 base players, like every other nation here
+      // (players.json unexpanded).
+      dormantNations: DormantNations.all,
+      dormantPlayers: [
+        ..._labGreenland,
+        ..._labZanzibar,
+        ...belarusSquad,
+        ..._labIsleOfMan,
+        ...czechoslovakiaSquad,
+        ...texasSquad,
+        ...vaticanSquad,
+        ...antarcticaSquad,
+        ...siberiaSquad,
+        ...associateSquads,
+        ...kiribatiSquad,
+        ...baliSquad,
+        ...monacoSquad,
+      ],
+    ),
+  ),
+  formFactorProvider.overrideWithValue(FormFactor.phone),
+  countryCitiesProvider.overrideWith((ref) async => _cities),
+];
 
 /// Plays a career one hub event at a time, completing each as its screen
 /// would. The hooks see each event before it is done and each match before
@@ -295,6 +299,9 @@ class StoryDriver {
   int _friendlyCursor = 0;
 
   Future<void> Function(HubEvent e)? beforeEvent;
+
+  /// Hands the turn on in a career shared by several managers.
+  Future<void> Function()? handOver;
   Future<void> Function(MatchPreview p)? beforeMatch;
   Future<void> Function(Fixture played)? afterMatch;
 
@@ -666,6 +673,10 @@ class StoryDriver {
         c.invalidate(youthPendingMatchProvider(careerId));
       case HubEventKind.match:
         await _match();
+      case HubEventKind.waiting:
+        throw StateError('not on turn');
+      case HubEventKind.handOver:
+        await handOver!();
       case HubEventKind.watchTournament:
       case HubEventKind.advance:
         await c.read(seasonServiceProvider).advance(careerId);

@@ -38466,7 +38466,7 @@ abstract class AppLocalizations {
   /// Multiplayer lock: first thing it offers.
   ///
   /// In en, this message translates to:
-  /// **'Up to 4 players in a room'**
+  /// **'Up to 5 players in a room'**
   String get multiplayerPlayers;
 
   /// Multiplayer lock: under 'Up to 4 players in a room'.
@@ -39764,6 +39764,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to skip'**
   String get matchIntroSkip;
+
+  /// Main button of the hub in an online career shared by several managers: this manager has done what he can, the turn goes to the named one.
+  ///
+  /// In en, this message translates to:
+  /// **'Hand the turn to {name}'**
+  String hubEventHandOver(String name);
+
+  /// Under the button that hands the turn to another manager in an online career.
+  ///
+  /// In en, this message translates to:
+  /// **'The calendar waits for everyone'**
+  String get hubEventHandOverSub;
+
+  /// Heading when making an online room: what the room plays, a shared career or a Classic Cup.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get onlineMode;
+
+  /// Online room mode: 2 to 5 managers in one career.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared career'**
+  String get onlineCareer;
+
+  /// Under the choice of the mode Shared career.
+  ///
+  /// In en, this message translates to:
+  /// **'One world, each of you with your own team. You take turns in it, and your teams meet.'**
+  String get onlineCareerNote;
+
+  /// Button of the host in the lobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the career'**
+  String get onlineCareerStart;
+
+  /// Lobby of a shared career.
+  ///
+  /// In en, this message translates to:
+  /// **'The career can start once everyone is ready.'**
+  String get onlineCareerWhenReady;
+
+  /// Shown while the shared career is fetched from the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the career'**
+  String get onlineCareerLoading;
+
+  /// Shown while the assistant plays the turn of a manager whose time has run out.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is playing for {player}'**
+  String onlineCareerAssistant(String player);
+
+  /// Under the button that says which manager is on turn.
+  ///
+  /// In en, this message translates to:
+  /// **'You can look around and set up your team in the meantime.'**
+  String get onlineCareerWaitNote;
+
+  /// Shared career: others have played since it was loaded; tap to load.
+  ///
+  /// In en, this message translates to:
+  /// **'The career has moved on'**
+  String get onlineCareerNews;
+
+  /// Button: loads what the others have played.
+  ///
+  /// In en, this message translates to:
+  /// **'Load the news'**
+  String get onlineCareerLoad;
+
+  /// Beside a manager's team in the room's list, lower case: it is their turn.
+  ///
+  /// In en, this message translates to:
+  /// **'on turn'**
+  String get onlineOnTurn;
 }
 
 class _AppLocalizationsDelegate

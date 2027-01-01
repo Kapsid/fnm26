@@ -6359,7 +6359,7 @@
   "monthlyPoints": "{points, plural, one{{points} point} other{{points} points}}",
   "multiplayerTitle": "Multijoueur",
   "multiplayerEveryone": "Chaque joueur d’un salon a besoin d’Illimité.",
-  "multiplayerPlayers": "Jusqu’à 4 joueurs par salon",
+  "multiplayerPlayers": "Jusqu’à 5 joueurs par salon",
   "multiplayerPlayersNote": "Jouez à tour de rôle, et vos duels en direct",
   "multiplayerRooms": "Jusqu’à 5 salons à la fois",
   "multiplayerRoomsNote": "Chacun avec sa propre limite de temps",
@@ -6575,5 +6575,18 @@
   "scheduleYouthCompU17": "Continental U-17",
   "scheduleYouthCompWorldU17": "Mondial U-17",
   "youthStartsNextCycle": "Les championnats de cette équipe commencent avec votre prochain cycle.",
-  "matchIntroSkip": "Touchez pour passer"
+  "matchIntroSkip": "Touchez pour passer",
+  "hubEventHandOver": "Passer la main à {name}",
+  "hubEventHandOverSub": "Le calendrier attend tout le monde",
+  "onlineMode": "Mode",
+  "onlineCareer": "Carrière commune",
+  "onlineCareerNote": "Un seul monde, et chacun sa sélection. Vous jouez à tour de rôle et vos équipes se rencontrent.",
+  "onlineCareerStart": "Lancer la carrière",
+  "onlineCareerWhenReady": "La carrière peut commencer dès que tout le monde est prêt.",
+  "onlineCareerLoading": "Chargement de la carrière",
+  "onlineCareerAssistant": "L’adjoint joue pour {player}",
+  "onlineCareerWaitNote": "En attendant, vous pouvez regarder autour de vous et préparer votre équipe.",
+  "onlineCareerNews": "La carrière a avancé",
+  "onlineCareerLoad": "Charger les nouveautés",
+  "onlineOnTurn": "à son tour"
 }
