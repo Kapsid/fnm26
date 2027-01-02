@@ -26556,6 +26556,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String onlineTimeUpOf(String player) {
-    return '$player : temps écoulé, l’adjoint prend le relais';
+    return '$player : temps écoulé, l’adjoint prend le relais';
   }
 }
