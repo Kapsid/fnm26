@@ -617,7 +617,7 @@ class OnlineTurnBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final left = room.timeLeft;
+    final left = room.lastCall ? room.assistantIn : room.timeLeft;
     return Material(
       color: Colors.transparent,
       child: Ink(

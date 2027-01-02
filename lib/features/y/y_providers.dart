@@ -30,8 +30,8 @@ import 'package:fnm/domain/services/competition/continental_edition_years.dart';
 import 'package:fnm/domain/services/competition/euro_playoffs.dart';
 import 'package:fnm/domain/services/competition/rounds.dart';
 import 'package:fnm/domain/services/federation/sponsors.dart';
-import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/manager/manager_nationality.dart';
+import 'package:fnm/domain/services/match/match_engine.dart';
 import 'package:fnm/domain/services/match/venue.dart' show isNeutralFinalsRound;
 import 'package:fnm/domain/services/press/expectation.dart';
 import 'package:fnm/domain/services/press/fan_mood.dart';
@@ -51,13 +51,14 @@ import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart'
     show PackYAccount;
 import 'package:fnm/domain/services/youth/youth_calendar.dart';
-import 'package:fnm/features/federation/stadiums2_providers.dart'
-    show stadiumFansShift;
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/career/career_providers.dart';
-import 'package:fnm/features/hub/hub_event.dart' show worldCupPlayoffKind;
 import 'package:fnm/features/federation/sponsor_providers.dart'
     show careerSponsorsForDisplay;
+import 'package:fnm/features/federation/stadiums2_providers.dart'
+    show stadiumFansShift;
+import 'package:fnm/features/hub/hub_event.dart' show worldCupPlayoffKind;
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/press/story_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
@@ -281,10 +282,13 @@ yManagerTiePostsProvider = FutureProvider.autoDispose.family<List<YPost>, int>((
       .firstOrNull;
   if (nation == null) return const [];
   final posts = <YPost>[];
+  final rivals =
+      await ref.read(sharedWorldProvider)?.rivalNations() ?? const <int>{};
   for (final f in marked) {
     final opponent = f.homeNationId == career.nationId
         ? f.awayNationId
         : f.homeNationId;
+    if (rivals.contains(opponent)) continue;
     final spell = await repo.inChargeOn(careerId, opponent, f.date);
     if (spell == null) continue;
     final relation = await ref.watch(

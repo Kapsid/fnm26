@@ -30,6 +30,8 @@ import 'package:fnm/domain/services/world_pack/active_world.dart';
 import 'package:fnm/features/federation/stadium_map/nation_geo.dart';
 import 'package:fnm/features/federation/stadium_map/stadium_map.dart';
 import 'package:fnm/features/match/ground_card.dart';
+import 'package:fnm/features/multiplayer/career_room.dart';
+import 'package:fnm/features/multiplayer/online_ui.dart' show onlineName;
 import 'package:fnm/features/nations/nation_detail_providers.dart';
 import 'package:fnm/features/nations/nation_now_providers.dart';
 import 'package:fnm/features/nations/nation_vitrine_providers.dart';
@@ -841,6 +843,15 @@ class _ManagerStat extends ConsumerWidget {
         key: NationVitrineScreen.managerStatKey,
         label: l.mgrRowLabel,
         value: name(d.managerName),
+      );
+    }
+    final rival = ref.watch(roomManagerProvider(d.vitrine.nation.id));
+    if (rival != null) {
+      return _StatCell(
+        key: NationVitrineScreen.managerStatKey,
+        label: l.mgrRowLabel,
+        value: name(onlineName(l, rival)),
+        onTap: () => RoomManagerRow.open(context, careerId, rival),
       );
     }
     final view = ref

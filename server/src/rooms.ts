@@ -99,8 +99,8 @@ export async function create(env: Env, me: Player, body: Json) {
   return view(env, me, id);
 }
 
-export async function view(env: Env, me: Player, id: string) {
-  return withNames(env, ok(await stub(env, id).view(me.id)));
+export async function view(env: Env, me: Player, id: string, here = false) {
+  return withNames(env, ok(await stub(env, id).view(me.id, here)));
 }
 
 const summaries = async (env: Env, where: string, ...args: unknown[]) => {

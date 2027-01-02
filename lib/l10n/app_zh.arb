@@ -6687,5 +6687,10 @@
   "onlineClosed": "已保存并关闭",
   "onlineClosedBy": "{player}已保存并关闭生涯。重新打开后将继续。",
   "onlineClosedMine": "你已保存并关闭生涯。其他人正等你重新打开。",
-  "onlineOpenAgain": "为所有人打开"
+  "onlineOpenAgain": "为所有人打开",
+  "onlineTimeUp": "时间到",
+  "onlineTimeUpNote": "助教即将替你完成本回合。收回控制权即可自己继续。",
+  "onlineTakeBack": "收回控制权",
+  "onlineAssistantPlayed": "助教已替你代打",
+  "onlineTimeUpOf": "{player}时间到，由助教接手"
 }

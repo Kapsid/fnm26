@@ -19,6 +19,7 @@ import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/hub/hub_event.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/monthly/monthly_ui.dart';
+import 'package:fnm/features/multiplayer/assistant_notice.dart';
 import 'package:fnm/features/multiplayer/career_link.dart';
 import 'package:fnm/features/multiplayer/career_overview.dart';
 import 'package:fnm/features/multiplayer/career_room.dart';
@@ -370,7 +371,9 @@ class _CareerRoomFrameState extends ConsumerState<CareerRoomFrame> {
         }),
       );
     } else if (now.newsFor(link.me)) {
+      // (What I do after the assistant has played my turn would be lost.)
       final busy =
+          !now.lost &&
           now.aheadFor(link.me) &&
           ref.read(nextEventProvider(link.careerId)).valueOrNull?.kind !=
               HubEventKind.waiting;
@@ -403,16 +406,22 @@ class _CareerRoomFrameState extends ConsumerState<CareerRoomFrame> {
         }
       });
     final bar = CareerRoomFrame._under.contains(_path);
-    return Column(
+    return Stack(
       children: [
-        if (bar) const CareerRoomBar(),
-        Expanded(
-          child: MediaQuery.removePadding(
-            context: context,
-            removeTop: bar,
-            child: widget.child,
-          ),
+        Column(
+          children: [
+            if (bar) const CareerRoomBar(),
+            Expanded(
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: bar,
+                child: widget.child,
+              ),
+            ),
+          ],
         ),
+        // Over a match, too: it is the one thing that cannot wait.
+        const Positioned.fill(child: AssistantNotice()),
       ],
     );
   }
@@ -452,6 +461,8 @@ class CareerRoomBar extends ConsumerWidget {
           ? l.onlineYourTurn
           : now.sealed
           ? l.onlinePlayedWaitsFor(other)
+          : now.room.lastCall
+          ? l.onlineTimeUpOf(other)
           : l.onlinePlaying(other),
       onTap: () => news && !able
           ? CareerRoomDoor.enter(link.id)

@@ -6687,5 +6687,10 @@
   "onlineClosed": "Naka-save at nakasara",
   "onlineClosedBy": "Sinave at isinara ni {player} ang karera. Magpapatuloy ito kapag binuksan muli.",
   "onlineClosedMine": "Sinave at isinara mo ang karera. Hinihintay ng iba na buksan mo ito muli.",
-  "onlineOpenAgain": "Buksan para sa lahat"
+  "onlineOpenAgain": "Buksan para sa lahat",
+  "onlineTimeUp": "Ubos na ang oras",
+  "onlineTimeUpNote": "Lalaruin na ng katulong ang turno mo. Bawiin ang kontrol para ikaw ang magpatuloy.",
+  "onlineTakeBack": "Bawiin ang kontrol",
+  "onlineAssistantPlayed": "Naglaro ang katulong para sa iyo",
+  "onlineTimeUpOf": "{player}: ubos na ang oras, papalit ang katulong"
 }

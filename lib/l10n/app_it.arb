@@ -6687,5 +6687,10 @@
   "onlineClosed": "Salvata e chiusa",
   "onlineClosedBy": "{player} ha salvato e chiuso la carriera. Riprenderà quando verrà riaperta.",
   "onlineClosedMine": "Hai salvato e chiuso la carriera. Gli altri aspettano che tu la riapra.",
-  "onlineOpenAgain": "Apri per tutti"
+  "onlineOpenAgain": "Apri per tutti",
+  "onlineTimeUp": "Tempo scaduto",
+  "onlineTimeUpNote": "Il vice sta per giocare il tuo turno. Riprendi il controllo per continuare tu.",
+  "onlineTakeBack": "Riprendi il controllo",
+  "onlineAssistantPlayed": "Il vice ha giocato per te",
+  "onlineTimeUpOf": "{player}: tempo scaduto, subentra il vice"
 }

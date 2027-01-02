@@ -26293,4 +26293,22 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Buka untuk semua';
+
+  @override
+  String get onlineTimeUp => 'Masa tamat';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Pembantu akan memainkan giliran anda. Ambil alih semula untuk terus bermain sendiri.';
+
+  @override
+  String get onlineTakeBack => 'Ambil alih';
+
+  @override
+  String get onlineAssistantPlayed => 'Pembantu bermain untuk anda';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player kehabisan masa, pembantu mengambil alih';
+  }
 }

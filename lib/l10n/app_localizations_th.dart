@@ -25905,4 +25905,22 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'เปิดสำหรับทุกคน';
+
+  @override
+  String get onlineTimeUp => 'หมดเวลา';
+
+  @override
+  String get onlineTimeUpNote =>
+      'ผู้ช่วยกำลังจะเล่นตาของคุณ รับช่วงคืนเพื่อเล่นต่อด้วยตัวเอง';
+
+  @override
+  String get onlineTakeBack => 'รับช่วงคืน';
+
+  @override
+  String get onlineAssistantPlayed => 'ผู้ช่วยเล่นแทนคุณแล้ว';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player หมดเวลา ผู้ช่วยจะเล่นต่อ';
+  }
 }

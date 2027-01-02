@@ -26274,4 +26274,22 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'باز کردن برای همه';
+
+  @override
+  String get onlineTimeUp => 'زمان تمام شد';
+
+  @override
+  String get onlineTimeUpNote =>
+      'دستیار به‌زودی نوبت شما را بازی می‌کند. کنترل را پس بگیرید و خودتان ادامه دهید.';
+
+  @override
+  String get onlineTakeBack => 'پس گرفتن کنترل';
+
+  @override
+  String get onlineAssistantPlayed => 'دستیار به جای شما بازی کرد';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return 'زمان $player تمام شد، دستیار ادامه می‌دهد';
+  }
 }

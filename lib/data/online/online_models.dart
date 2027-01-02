@@ -286,12 +286,16 @@ class RoomTurnPlayed {
   RoomTurnPlayed.fromJson(JsonMap j)
     : player = j['player']! as String,
       by = j['by']! as String,
+      at = (j['at'] as int?) ?? 0,
       match = (j['match'] as Map?)?.cast();
 
   final String player;
 
   /// `player`, `assistant` or `forfeit`.
   final String by;
+
+  /// When, by the server's clock.
+  final int at;
   final JsonMap? match;
 }
 
@@ -328,7 +332,9 @@ class OnlineRoom {
       version = j['version']! as int,
       turn = (j['turn'] as Map?)?['player'] as String?,
       expired = (j['turn'] as Map?)?['expired'] == true,
-      timeLeft = _timeLeft(j),
+      onTurnHere = (j['turn'] as Map?)?['here'] == true,
+      timeLeft = _timeTo(j, 'deadline'),
+      assistantIn = _timeTo(j, 'until') ?? _timeTo(j, 'deadline'),
       live = j['live'] == null ? null : RoomLive.fromJson(_map(j['live'])),
       ahead = {
         for (final e in ((j['ahead'] as Map?) ?? const {}).entries)
@@ -339,12 +345,12 @@ class OnlineRoom {
       },
       log = [for (final t in _maps(j['log'])) RoomTurnPlayed.fromJson(t)];
 
-  static Duration? _timeLeft(JsonMap j) {
-    final deadline = (j['turn'] as Map?)?['deadline'];
+  static Duration? _timeTo(JsonMap j, String when) {
+    final at = (j['turn'] as Map?)?[when];
     // By the server's clock: a phone's own may be wrong.
-    return deadline == null
+    return at == null
         ? null
-        : Duration(milliseconds: (deadline as int) - (j['now']! as int));
+        : Duration(milliseconds: (at as int) - (j['now']! as int));
   }
 
   final String id;
@@ -365,8 +371,21 @@ class OnlineRoom {
   /// Whether the turn's time has run out: anybody may have it played.
   final bool expired;
 
+  /// Whether the one on turn had the career open as their time ran out: the
+  /// assistant plays one match for them and leaves them the next.
+  final bool onTurnHere;
+
   /// What was left of the turn when the room was read, null with no limit.
   final Duration? timeLeft;
+
+  /// What was left until the assistant takes the turn: longer than
+  /// [timeLeft] when the one on turn is there and may still step in.
+  final Duration? assistantIn;
+
+  /// Whether the time is up and the one on turn may still step in.
+  bool get lastCall =>
+      !expired && timeLeft != null && timeLeft! <= Duration.zero;
+
   final List<RoomTurnPlayed> log;
   final RoomLive? live;
 

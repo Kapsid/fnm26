@@ -6687,5 +6687,10 @@
   "onlineClosed": "保存して終了済み",
   "onlineClosedBy": "{player}がキャリアを保存して終了しました。再び開かれると続きから始まります。",
   "onlineClosedMine": "キャリアを保存して終了しました。他の人はあなたが再び開くのを待っています。",
-  "onlineOpenAgain": "全員に開く"
+  "onlineOpenAgain": "全員に開く",
+  "onlineTimeUp": "時間切れ",
+  "onlineTimeUpNote": "まもなく助手があなたの番をプレイします。操作を取り戻せば、自分で続けられます。",
+  "onlineTakeBack": "操作を取り戻す",
+  "onlineAssistantPlayed": "助手が代わりにプレイしました",
+  "onlineTimeUpOf": "{player}は時間切れ、助手が引き継ぎます"
 }

@@ -26392,4 +26392,22 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Avaa kaikille';
+
+  @override
+  String get onlineTimeUp => 'Aika loppui';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Apuri pelaa pian vuorosi. Ota ohjat takaisin ja jatka itse.';
+
+  @override
+  String get onlineTakeBack => 'Ota ohjat';
+
+  @override
+  String get onlineAssistantPlayed => 'Apuri pelasi puolestasi';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: aika loppui, apuri jatkaa';
+  }
 }

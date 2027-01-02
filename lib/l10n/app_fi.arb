@@ -6687,5 +6687,10 @@
   "onlineClosed": "Tallennettu ja suljettu",
   "onlineClosedBy": "{player} on tallentanut ja sulkenut uran. Se jatkuu, kun se avataan uudelleen.",
   "onlineClosedMine": "Olet tallentanut ja sulkenut uran. Muut odottavat, että avaat sen uudelleen.",
-  "onlineOpenAgain": "Avaa kaikille"
+  "onlineOpenAgain": "Avaa kaikille",
+  "onlineTimeUp": "Aika loppui",
+  "onlineTimeUpNote": "Apuri pelaa pian vuorosi. Ota ohjat takaisin ja jatka itse.",
+  "onlineTakeBack": "Ota ohjat",
+  "onlineAssistantPlayed": "Apuri pelasi puolestasi",
+  "onlineTimeUpOf": "{player}: aika loppui, apuri jatkaa"
 }

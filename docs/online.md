@@ -90,6 +90,15 @@ takes the older "none" and three days). A match kicked off in time has
 away; a rival has 3 minutes to come to a live one. With limits up to 15
 minutes the waiting phones look every 5 seconds, otherwise every 20.
 
+When the time of a shared career's turn runs out, the assistant plays it. A
+manager who has the career open then sees it (`AssistantNotice`) and may step
+in: their game looks at the room with `?here=1`, and the server holds the
+assistant back for a minute (`STEP_IN`), once a turn. `POST rooms/<id>/back`
+gives them the limit anew, 15 minutes at the most, for as long as nobody has
+had the turn played. If they do not step in, the assistant plays one match
+and the next one is theirs again; for a manager who is away it plays all up
+to the next one's. What it has played is told on the next coming in.
+
 ## Purchases
 
 `server/src/purchases.ts` checks the store's own signature, so no key and no

@@ -6687,5 +6687,10 @@
   "onlineClosed": "Disimpan dan ditutup",
   "onlineClosedBy": "{player} telah menyimpan dan menutup karier. Karier berlanjut setelah dibuka lagi.",
   "onlineClosedMine": "Anda telah menyimpan dan menutup karier. Yang lain menunggu sampai Anda membukanya lagi.",
-  "onlineOpenAgain": "Buka untuk semua"
+  "onlineOpenAgain": "Buka untuk semua",
+  "onlineTimeUp": "Waktu habis",
+  "onlineTimeUpNote": "Asisten akan memainkan giliran Anda. Ambil alih lagi untuk terus bermain sendiri.",
+  "onlineTakeBack": "Ambil alih",
+  "onlineAssistantPlayed": "Asisten bermain untuk Anda",
+  "onlineTimeUpOf": "{player} kehabisan waktu, asisten mengambil alih"
 }

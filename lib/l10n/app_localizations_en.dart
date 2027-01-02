@@ -26360,4 +26360,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Open for everyone';
+
+  @override
+  String get onlineTimeUp => 'Time is up';
+
+  @override
+  String get onlineTimeUpNote =>
+      'The assistant is about to play your turn. Take it back to play on yourself.';
+
+  @override
+  String get onlineTakeBack => 'Take over';
+
+  @override
+  String get onlineAssistantPlayed => 'The assistant played for you';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player is out of time, the assistant takes over';
+  }
 }

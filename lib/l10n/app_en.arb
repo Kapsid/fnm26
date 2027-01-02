@@ -40468,5 +40468,17 @@
     }
   },
   "onlineClosedMine": "You have saved and closed the career. The others wait until you open it again.",
-  "onlineOpenAgain": "Open for everyone"
+  "onlineOpenAgain": "Open for everyone",
+  "onlineTimeUp": "Time is up",
+  "onlineTimeUpNote": "The assistant is about to play your turn. Take it back to play on yourself.",
+  "onlineTakeBack": "Take over",
+  "onlineAssistantPlayed": "The assistant played for you",
+  "onlineTimeUpOf": "{player} is out of time, the assistant takes over",
+  "@onlineTimeUpOf": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      }
+    }
+  }
 }

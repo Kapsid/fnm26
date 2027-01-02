@@ -26662,4 +26662,22 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Otvori svima';
+
+  @override
+  String get onlineTimeUp => 'Vrijeme je isteklo';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Pomoćnik će odigrati tvoj potez. Preuzmi vodstvo i nastavi igrati.';
+
+  @override
+  String get onlineTakeBack => 'Preuzmi vodstvo';
+
+  @override
+  String get onlineAssistantPlayed => 'Pomoćnik je igrao umjesto tebe';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: vrijeme je isteklo, preuzima pomoćnik';
+  }
 }

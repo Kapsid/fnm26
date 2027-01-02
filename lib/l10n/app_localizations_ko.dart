@@ -25490,4 +25490,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => '모두에게 열기';
+
+  @override
+  String get onlineTimeUp => '시간 종료';
+
+  @override
+  String get onlineTimeUpNote => '곧 코치가 내 차례를 대신 진행합니다. 다시 맡아서 직접 이어 가세요.';
+
+  @override
+  String get onlineTakeBack => '다시 맡기';
+
+  @override
+  String get onlineAssistantPlayed => '코치가 대신 플레이했습니다';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: 시간 종료, 코치가 이어받음';
+  }
 }

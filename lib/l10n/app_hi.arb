@@ -6687,5 +6687,10 @@
   "onlineClosed": "सहेजा और बंद किया गया",
   "onlineClosedBy": "{player} ने करियर सहेजकर बंद कर दिया है। फिर से खुलने पर यह जारी रहेगा।",
   "onlineClosedMine": "आपने करियर सहेजकर बंद कर दिया है। बाकी लोग इसके फिर से खुलने का इंतज़ार कर रहे हैं।",
-  "onlineOpenAgain": "सबके लिए खोलें"
+  "onlineOpenAgain": "सबके लिए खोलें",
+  "onlineTimeUp": "समय समाप्त",
+  "onlineTimeUpNote": "सहायक अब आपकी बारी खेलने वाला है। नियंत्रण वापस लें और खुद खेलना जारी रखें।",
+  "onlineTakeBack": "नियंत्रण वापस लें",
+  "onlineAssistantPlayed": "सहायक ने आपकी जगह खेला",
+  "onlineTimeUpOf": "{player}: समय समाप्त, अब सहायक खेलेगा"
 }

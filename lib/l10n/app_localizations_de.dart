@@ -26503,4 +26503,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Für alle öffnen';
+
+  @override
+  String get onlineTimeUp => 'Die Zeit ist um';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Gleich spielt der Co-Trainer Ihren Zug. Übernehmen Sie wieder und spielen Sie selbst weiter.';
+
+  @override
+  String get onlineTakeBack => 'Übernehmen';
+
+  @override
+  String get onlineAssistantPlayed => 'Der Co-Trainer hat für Sie gespielt';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: Zeit abgelaufen, der Co-Trainer übernimmt';
+  }
 }

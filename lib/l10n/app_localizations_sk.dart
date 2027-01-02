@@ -26791,4 +26791,22 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Otvoriť všetkým';
+
+  @override
+  String get onlineTimeUp => 'Čas vypršal';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Váš ťah odohrá asistent. Prevezmite riadenie a hrajte ďalej sami.';
+
+  @override
+  String get onlineTakeBack => 'Prevziať riadenie';
+
+  @override
+  String get onlineAssistantPlayed => 'Hral za vás asistent';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: čas vypršal, preberá asistent';
+  }
 }

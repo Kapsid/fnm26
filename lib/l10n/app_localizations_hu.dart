@@ -26256,4 +26256,22 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Megnyitás mindenkinek';
+
+  @override
+  String get onlineTimeUp => 'Lejárt az idő';
+
+  @override
+  String get onlineTimeUpNote =>
+      'A segéd hamarosan lejátssza a körödet. Vedd vissza az irányítást, és játssz tovább.';
+
+  @override
+  String get onlineTakeBack => 'Irányítás átvétele';
+
+  @override
+  String get onlineAssistantPlayed => 'A segéd játszott helyetted';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: lejárt az idő, a segéd veszi át';
+  }
 }

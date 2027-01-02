@@ -26396,4 +26396,22 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Отвори за всички';
+
+  @override
+  String get onlineTimeUp => 'Времето изтече';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Асистентът ще изиграе твоя ход. Поеми управлението и продължи сам.';
+
+  @override
+  String get onlineTakeBack => 'Поеми управлението';
+
+  @override
+  String get onlineAssistantPlayed => 'Асистентът игра вместо теб';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: времето изтече, поема асистентът';
+  }
 }

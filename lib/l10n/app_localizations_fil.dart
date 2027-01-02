@@ -26371,4 +26371,22 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Buksan para sa lahat';
+
+  @override
+  String get onlineTimeUp => 'Ubos na ang oras';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Lalaruin na ng katulong ang turno mo. Bawiin ang kontrol para ikaw ang magpatuloy.';
+
+  @override
+  String get onlineTakeBack => 'Bawiin ang kontrol';
+
+  @override
+  String get onlineAssistantPlayed => 'Naglaro ang katulong para sa iyo';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: ubos na ang oras, papalit ang katulong';
+  }
 }

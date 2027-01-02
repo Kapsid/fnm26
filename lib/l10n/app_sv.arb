@@ -6687,5 +6687,10 @@
   "onlineClosed": "Sparad och stängd",
   "onlineClosedBy": "{player} har sparat och stängt karriären. Den fortsätter när den öppnas igen.",
   "onlineClosedMine": "Du har sparat och stängt karriären. De andra väntar tills du öppnar den igen.",
-  "onlineOpenAgain": "Öppna för alla"
+  "onlineOpenAgain": "Öppna för alla",
+  "onlineTimeUp": "Tiden är ute",
+  "onlineTimeUpNote": "Assistenten spelar snart din tur. Ta över igen och spela vidare själv.",
+  "onlineTakeBack": "Ta över",
+  "onlineAssistantPlayed": "Assistenten spelade åt dig",
+  "onlineTimeUpOf": "{player}: tiden är ute, assistenten tar över"
 }

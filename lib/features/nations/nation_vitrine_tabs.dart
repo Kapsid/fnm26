@@ -1027,14 +1027,21 @@ class _ManagerSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final nationId = d.vitrine.nation.id;
-    final has = ref
-        .watch(nationManagerProvider((careerId: careerId, nationId: nationId)))
-        .valueOrNull;
+    final rival = ref.watch(roomManagerProvider(nationId));
+    final has =
+        rival ??
+        ref
+            .watch(
+              nationManagerProvider((careerId: careerId, nationId: nationId)),
+            )
+            .valueOrNull;
     if (has == null) return const SizedBox.shrink();
     final section = _section(
       l.mgrRowLabel,
       AppCard(
-        child: ManagerRow(careerId: careerId, nationId: nationId),
+        child: rival != null
+            ? RoomManagerRow(careerId: careerId, member: rival)
+            : ManagerRow(careerId: careerId, nationId: nationId),
       ),
       key: NationVitrineScreen.managerKey,
     );

@@ -6687,5 +6687,10 @@
   "onlineClosed": "Spremljeno i zatvoreno",
   "onlineClosedBy": "{player} ima spremljenu i zatvorenu karijeru. Nastavlja se kad se ponovno otvori.",
   "onlineClosedMine": "Karijera je spremljena i zatvorena. Ostali čekaju da je ponovno otvoriš.",
-  "onlineOpenAgain": "Otvori svima"
+  "onlineOpenAgain": "Otvori svima",
+  "onlineTimeUp": "Vrijeme je isteklo",
+  "onlineTimeUpNote": "Pomoćnik će odigrati tvoj potez. Preuzmi vodstvo i nastavi igrati.",
+  "onlineTakeBack": "Preuzmi vodstvo",
+  "onlineAssistantPlayed": "Pomoćnik je igrao umjesto tebe",
+  "onlineTimeUpOf": "{player}: vrijeme je isteklo, preuzima pomoćnik"
 }
