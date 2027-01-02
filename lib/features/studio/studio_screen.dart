@@ -18,6 +18,7 @@ import 'package:fnm/features/studio/press_tab.dart';
 import 'package:fnm/features/studio/support_tab.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/tablet/tablet_page.dart';
 import 'package:go_router/go_router.dart';
 
 /// The Supporter Studio's tabs, in the order they are listed. The Theme and
@@ -88,55 +89,44 @@ class _StudioScreenState extends ConsumerState<StudioScreen> {
     final l = AppLocalizations.of(context);
     final premium = ref.watch(premiumUnlockedProvider);
     if (useTabletLayout(context, ref)) {
-      return Scaffold(
-        key: StudioScreen.tabletLayoutKey,
-        backgroundColor: AppColors.surface,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TabletScreenHeader(title: l.studioTitle, onBack: _back),
-                if (premium)
-                  Expanded(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+      return TabletPage(
+        scaffoldKey: StudioScreen.tabletLayoutKey,
+        title: l.studioTitle,
+        onBack: _back,
+        child: premium
+            ? Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  SizedBox(
+                    width: 240,
+                    child: ListView(
                       children: [
-                        SizedBox(
-                          width: 240,
-                          child: ListView(
-                            children: [
-                              for (final t in studioVisibleTabs)
-                                _SideTab(
-                                  key: StudioScreen.tabKey(t),
-                                  label: studioTabLabel(l, t),
-                                  selected: t == _tab,
-                                  onTap: () => setState(() => _tab = t),
-                                ),
-                            ],
+                        for (final t in studioVisibleTabs)
+                          _SideTab(
+                            key: StudioScreen.tabKey(t),
+                            label: studioTabLabel(l, t),
+                            selected: t == _tab,
+                            onTap: () => setState(() => _tab = t),
                           ),
-                        ),
-                        const VerticalDivider(
-                          width: 1,
-                          color: AppColors.surfaceContainerHigh,
-                        ),
-                        Expanded(
-                          child: Align(
-                            alignment: Alignment.topCenter,
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 560),
-                              child: _page(),
-                            ),
-                          ),
-                        ),
                       ],
                     ),
                   ),
-              ],
-            ),
-          ),
-        ),
+                  const VerticalDivider(
+                    width: 1,
+                    color: AppColors.surfaceContainerHigh,
+                  ),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.topCenter,
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 560),
+                        child: _page(),
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : const SizedBox.shrink(),
       );
     }
     return Scaffold(

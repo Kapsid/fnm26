@@ -39,6 +39,7 @@ import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/l10n/desktop_localizations.dart';
 import 'package:fnm/shared/desktop/desktop_app_frame.dart';
+import 'package:fnm/shared/desktop/desktop_scale.dart';
 import 'package:go_router/go_router.dart';
 
 /// Root application widget: wires theming and routing together.
@@ -153,6 +154,10 @@ class _FnmAppState extends ConsumerState<FnmApp> {
     _routeListener = () => information.removeListener(onRoute);
   }
 
+  /// The desktop game's small print is lifted ([DesktopTextScaler]).
+  Widget _readable(Widget child) =>
+      _desktop ? DesktopReadableText(child: child) : child;
+
   void _watchBack(GoRouter router) {
     if (_back != null) return;
     _back = SystemBackHandler(router)..attach();
@@ -222,9 +227,11 @@ class _FnmAppState extends ConsumerState<FnmApp> {
               size: textSize,
               child: AppDateOrder(
                 order: dateOrder,
-                child: TourOverlay(
-                  child: CareerRoomFrame(
-                    child: child ?? const SizedBox.shrink(),
+                child: _readable(
+                  TourOverlay(
+                    child: CareerRoomFrame(
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 ),
               ),
@@ -236,7 +243,9 @@ class _FnmAppState extends ConsumerState<FnmApp> {
           onEscape: _back!.escape,
           onToggleFullscreen: () => unawaited(toggleFullscreen(ref.read)),
           mac: isMacDesktop,
-          child: DesktopLookSync(child: DesktopContentFrame(child: app)),
+          child: DesktopLookSync(
+            child: DesktopScale(child: DesktopContentFrame(child: app)),
+          ),
         );
       },
     );

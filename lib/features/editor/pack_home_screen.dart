@@ -26,10 +26,12 @@ import 'package:fnm/features/editor/merge/merge_flow.dart';
 import 'package:fnm/features/editor/names/name_sections.dart';
 import 'package:fnm/features/editor/pack_issue_text.dart';
 import 'package:fnm/features/editor/pack_name_dialog.dart';
+import 'package:fnm/features/editor/players/players_ui.dart';
 import 'package:fnm/features/settings/settings_screen.dart'
     show linkLauncherProvider;
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/widgets/row_chevron.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -538,7 +540,7 @@ class _ToolRow extends StatelessWidget {
             child: CircularProgressIndicator(strokeWidth: 2),
           )
         else
-          const Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
+          const RowChevron(color: AppColors.onSurfaceVariant),
       ],
     ),
   );
@@ -706,7 +708,7 @@ class _ReadyCard extends StatelessWidget {
     final ready = view.ready;
     final attention = view.attention;
     final color = ready
-        ? AppColors.positive
+        ? editorReadyColor
         : attention
         ? AppColors.error
         : AppColors.warning;
@@ -862,7 +864,7 @@ class _IssueRow extends StatelessWidget {
               child: Text(AppLocalizations.of(context).editorRemove),
             )
           else
-            const Icon(Icons.chevron_right, color: AppColors.onSurfaceVariant),
+            const RowChevron(color: AppColors.onSurfaceVariant),
         ],
       ),
     ),

@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -32,6 +33,7 @@ import 'package:fnm/features/tournaments/confed_playoffs_view.dart';
 import 'package:fnm/features/tournaments/continental_detail_providers.dart'
     show AfcEarlyRounds;
 import 'package:fnm/features/tournaments/cup_detail_providers.dart';
+import 'package:fnm/features/tournaments/desktop_group_table.dart';
 import 'package:fnm/features/tournaments/euro_playoff_draw_screen.dart';
 import 'package:fnm/features/tournaments/group_standing_row.dart';
 import 'package:fnm/features/tournaments/intercontinental_playoff_bracket.dart';
@@ -1371,6 +1373,21 @@ class _GroupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (AppLook.desktop) {
+      return DesktopGroupPanel(
+        title: l.tourCupGroupName(group.groupName),
+        standings: group.standings,
+        code: code,
+        name: name,
+        careerId: careerId,
+        playerNationId: playerNationId,
+        accent: _accent,
+        matches: [
+          for (final f in matches)
+            MatchResultRow(fixture: f, code: code, careerId: careerId),
+        ],
+      );
+    }
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1395,19 +1412,21 @@ class _GroupCard extends StatelessWidget {
     );
   }
 
+  /// Where each side is headed as things stand, nothing for "still in the
+  /// race" (owner, 1.1.2).
+  Color? _accent(int pos, GroupStanding s) =>
+      pos <= directCount || directNations.contains(s.nationId)
+      ? AppColors.positive
+      : playoffNations.contains(s.nationId)
+      ? AppColors.playoff
+      : null;
+
   Widget _row(int pos, GroupStanding s) {
-    final advancing = pos <= directCount || directNations.contains(s.nationId);
-    // Where each side is headed as things stand, nothing for "still in the
-    // race" (owner, 1.1.2).
     return GroupStandingRow(
       pos: pos,
       standing: s,
       isPlayer: s.nationId == playerNationId,
-      accent: advancing
-          ? AppColors.positive
-          : playoffNations.contains(s.nationId)
-          ? AppColors.playoff
-          : null,
+      accent: _accent(pos, s),
       code: code,
       name: name,
       careerId: careerId,

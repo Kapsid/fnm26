@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/competition_label.dart';
@@ -22,6 +23,7 @@ import 'package:fnm/features/hub/objective_providers.dart';
 import 'package:fnm/features/nations/nation_select_providers.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet_text.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
@@ -106,6 +108,9 @@ class NationPreview extends ConsumerWidget {
     // Looked up by the nation's OWN confederation, never "the" continental cup.
     final cup = ContinentalCups.byConfederation[nation.confederation];
     final continental = targets?.continental;
+    if (AppLook.desktop) {
+      return _desktop(l, strength, targets);
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -250,6 +255,123 @@ class NationPreview extends ConsumerWidget {
       ],
     );
   }
+
+  /// The same facts on the desktop: the nation on silver, then its numbers
+  /// line by line.
+  Widget _desktop(
+    AppLocalizations l,
+    NationStrength? strength,
+    ({
+      int? world,
+      int? continental,
+      bool worldGraded,
+      bool continentalGraded,
+    })?
+    targets,
+  ) {
+    final cup = ContinentalCups.byConfederation[nation.confederation];
+    final world = targets?.world;
+    final continental = targets?.continental;
+    final best = strength?.best;
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.only(top: 18, bottom: 4),
+      child: Text(text.sentenceIn(l.localeName), style: DesktopText.strong),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SilverCard(
+          rivets: false,
+          padding: const EdgeInsets.all(20),
+          child: Row(
+            children: [
+              FlagDisc(nation.code, size: 84),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      nation.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: SilverText.title,
+                    ),
+                    Text(
+                      caption ?? confederationLabel(l, nation.confederation),
+                      style: SilverText.body,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
+        Column(
+          key: factsKey,
+          children: [
+            FactLine(
+              key: rankKey,
+              l.hubWorldRankLabel,
+              '#${nation.ranking}',
+            ),
+            FactLine(
+              key: strengthKey,
+              l.nationsStrength,
+              strength == null ? '' : l.nationsStrengthOf(strength.tier),
+            ),
+            FactLine(
+              key: overallKey,
+              l.nationsSquadOverall,
+              strength == null ? '' : '${strength.overall}',
+            ),
+            SteelMeter((strength?.overall ?? 0) / 100),
+            const SizedBox(height: 6),
+            FactLine(
+              key: budgetKey,
+              l.nationsOpeningBudget,
+              formatEuros(FederationFinance.initialBudget(nation.ranking)),
+            ),
+          ],
+        ),
+        if (best != null) ...[
+          heading(l.nationsStarPlayer),
+          _BestPlayer(key: bestKey, player: best),
+        ],
+        if (targets != null) ...[
+          heading(l.nationsBoardExpects),
+          Column(
+            key: briefKey,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (world != null)
+                FactLine(
+                  l.objectiveWorldCup,
+                  objectiveDemandText(
+                    l,
+                    TournamentTier.world,
+                    world,
+                    graded: targets.worldGraded,
+                  ),
+                ),
+              if (cup != null && continental != null)
+                FactLine(
+                  competitionLabel(l, cup.name),
+                  objectiveDemandText(
+                    l,
+                    TournamentTier.continental,
+                    continental,
+                    competition: cup.name,
+                    graded: targets.continentalGraded,
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ],
+    );
+  }
 }
 
 /// One cell of the facts grid: a small label over a number.
@@ -344,7 +466,9 @@ class _BestPlayer extends StatelessWidget {
             '${player.overall}',
             style: AppTypography.headlineMedium.copyWith(
               fontFamily: AppFonts.readout,
-              color: AppColors.medalGold,
+              color: AppLook.desktop
+                  ? AppColors.onSurface
+                  : AppColors.medalGold,
             ),
           ),
         ],

@@ -48,6 +48,14 @@ abstract final class Steel {
     stops: [0, 0.5, 1],
   );
 
+  /// A big plate that content is written on: lit from above, no crease.
+  static const LinearGradient slab = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [Color(0xFFEDF1F5), Color(0xFFD2DAE2), Color(0xFFB6C0CB)],
+    stops: [0, 0.45, 1],
+  );
+
   /// [plate] under the pointer.
   static const LinearGradient plateHover = LinearGradient(
     begin: Alignment.topCenter,
@@ -180,7 +188,6 @@ class SteelHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     height: height,
-    padding: padding,
     decoration: BoxDecoration(
       gradient: Steel.header,
       border: Border(
@@ -190,7 +197,10 @@ class SteelHeader extends StatelessWidget {
     ),
     child: IconTheme.merge(
       data: IconThemeData(color: Steel.headerInk, size: 18),
-      child: child,
+      child: CustomPaint(
+        painter: const BrushedSteelPainter(),
+        child: Padding(padding: padding, child: child),
+      ),
     ),
   );
 }

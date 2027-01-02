@@ -4,112 +4,79 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 part of 'settings_screen.dart';
 
-/// The desktop game's settings: the subjects down the left, the open one's
-/// settings beside them. Every card is the phone's own.
-class _SettingsDesktopLayout extends StatefulWidget {
+/// The desktop game's settings: everything on one page, a panel to a
+/// subject, each setting a row with its control at hand.
+class _SettingsDesktopLayout extends StatelessWidget {
   const _SettingsDesktopLayout();
-
-  @override
-  State<_SettingsDesktopLayout> createState() => _SettingsDesktopLayoutState();
-}
-
-class _SettingsDesktopLayoutState extends State<_SettingsDesktopLayout> {
-  int _open = 0;
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    void leave() => context.canPop() ? context.pop() : context.go(Routes.home);
-    final subjects = <(String, List<Widget>)>[
-      (
-        l.settingsCatDisplay,
-        const [
-          FullscreenCard(),
-          DesktopLookCard(),
-          _TextSizeCard(),
-          DateFormatCard(),
-        ],
-      ),
-      (
-        l.settingsCatGame,
-        const [
-          MatchViewCard(),
-          _DrawStyleCard(),
-          GameSettingsCard(),
-          _DefaultWorldCard(),
-        ],
-      ),
-      (l.settingsLanguageTitle, const [_LanguageCard()]),
-      (l.settingsSoundHapticsTitle, const [_SoundHapticsCard()]),
-      (l.backupTitle, const [BackupsCard()]),
-      (
-        l.settingsFromDeveloperTitle,
-        const [
-          _FromDeveloperCard(),
-          _FreeScopeCard(),
-          StudioSettingsRow(),
-          _TourCard(),
-          _ContactCard(),
-          CommunityCard(),
-          _DiagnosticsCard(),
-          _AboutFooter(),
-        ],
-      ),
-    ];
-    return Scaffold(
-      key: SettingsScreen.tabletLayoutKey,
-      body: Column(
+    Widget panel(String title, List<Widget> rows) => Panel(
+      title: title,
+      padding: EdgeInsets.zero,
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          DesktopTitleBar(title: l.homeSettings, onBack: leave),
+        children: rows,
+      ),
+    );
+    Widget pair(List<Widget> left, List<Widget> right) => Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (i, side) in [left, right].indexed) ...[
+          if (i > 0) const SizedBox(width: kDesktopGap),
           Expanded(
-            child: Row(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Container(
-                  width: 260,
-                  decoration: const BoxDecoration(
-                    color: AppColors.surfaceContainerLow,
-                    border: BorderDirectional(
-                      end: BorderSide(color: AppColors.outlineVariant),
-                    ),
-                  ),
-                  child: ListView(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    children: [
-                      for (final (i, (name, _)) in subjects.indexed)
-                        TabletListRow(
-                          key: ValueKey('settings.subject.$i'),
-                          label: name,
-                          selected: i == _open,
-                          onTap: () => setState(() => _open = i),
-                        ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.topStart,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 820),
-                      child: ListView(
-                        // A new subject starts at its top.
-                        key: ValueKey(_open),
-                        padding: const EdgeInsets.all(AppSpacing.lg),
-                        children: [
-                          for (final card in subjects[_open].$2) ...[
-                            card,
-                            const SizedBox(height: AppSpacing.md),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              spacing: kDesktopGap,
+              children: side,
             ),
           ),
         ],
+      ],
+    );
+    return DesktopFrame(
+      key: SettingsScreen.tabletLayoutKey,
+      title: l.homeSettings,
+      onBack: () => context.canPop() ? context.pop() : context.go(Routes.home),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(kDesktopGap),
+        child: pair(
+          [
+            panel(l.settingsCatDisplay, const [
+              FullscreenCard(),
+              DesktopLookCard(),
+              _TextSizeCard(),
+              _LanguageCard(),
+              DateFormatCard(),
+            ]),
+            panel(l.settingsSoundHapticsTitle, const [_SoundHapticsCard()]),
+            panel(l.backupTitle.sentenceIn(l.localeName), const [
+              BackupsCard(),
+            ]),
+          ],
+          [
+            panel(l.settingsCatGame, const [
+              MatchViewCard(),
+              _DrawStyleCard(),
+              GameSettingsCard(),
+              _DefaultWorldCard(),
+              _TourCard(),
+            ]),
+            panel(l.settingsFromDeveloperTitle, const [
+              _FromDeveloperCard(),
+              _FreeScopeCard(),
+              StudioSettingsRow(),
+              _ContactCard(),
+              CommunityCard(),
+              _DiagnosticsCard(),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                child: _AboutFooter(),
+              ),
+            ]),
+          ],
+        ),
       ),
     );
   }
@@ -124,28 +91,18 @@ class DesktopLookCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final look = ref.watch(desktopLookProvider);
-    return AppCard(
-      child: Row(
-        children: [
-          const Icon(Icons.contrast, color: AppColors.primary),
-          const SizedBox(width: AppSpacing.md),
-          Expanded(
-            child: Text(l.settingsLookTitle, style: AppTypography.bodyMedium),
-          ),
-          for (final option in DesktopLook.values)
-            SteelButton(
-              key: optionKey(option),
-              label: switch (option) {
-                DesktopLook.dark => l.settingsLookDark,
-                DesktopLook.light => l.settingsLookLight,
-                DesktopLook.system => l.settingsLookSystem,
-              },
-              // On the plate finish the chosen one is pressed in, dark.
-              selected: option == look,
-              onPressed: () => unawaited(setDesktopLook(ref.read, option)),
-            ),
-        ],
+    return SettingRow(
+      title: l.settingsLookTitle,
+      control: SettingChoices(
+        values: DesktopLook.values,
+        selected: ref.watch(desktopLookProvider),
+        keyOf: optionKey,
+        labelOf: (look) => switch (look) {
+          DesktopLook.dark => l.settingsLookDark,
+          DesktopLook.light => l.settingsLookLight,
+          DesktopLook.system => l.settingsLookSystem,
+        },
+        onSelect: (look) => unawaited(setDesktopLook(ref.read, look)),
       ),
     );
   }

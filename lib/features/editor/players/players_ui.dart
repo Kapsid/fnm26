@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/club_label.dart';
 import 'package:fnm/domain/entities/enums.dart';
@@ -98,8 +99,14 @@ String clubLabel(AppLocalizations l, WorldPack pack, PackPlayer p) =>
       final club => clubName(l, pack.clubs[club] ?? club),
     };
 
+/// The colour of what is ready: green, or the steel's own on the desktop.
+Color get editorReadyColor =>
+    AppLook.desktop ? AppColors.onSurface : AppColors.positive;
+
 /// The colour an overall reads in: green for the elite, red for the weak.
-Color overallColor(int overall) => overall >= 80
+Color overallColor(int overall) => AppLook.desktop
+    ? AppColors.onSurface
+    : overall >= 80
     ? AppColors.ratingGreat
     : overall >= 70
     ? AppColors.ratingGood

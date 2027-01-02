@@ -9,12 +9,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/nation_label.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/tournaments/best_thirds.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_app_frame.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
+import 'package:fnm/shared/widgets/country_flag.dart';
+import 'package:fnm/shared/widgets/dashed_outline.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
+
+part 'desktop_draw_page.dart';
 
 /// One drawn group for the ceremony: its display name and the nations in it,
 /// ordered by pot (index 0 = pot 1, etc.).
@@ -270,6 +279,8 @@ class DrawCeremonyState extends State<DrawCeremony> {
     if (_auto) _startAuto();
   }
 
+  void _setGrain(_DrawGrain grain) => setState(() => _grain = grain);
+
   void _skip() {
     _timer?.cancel();
     setState(() {
@@ -449,6 +460,9 @@ class DrawCeremonyState extends State<DrawCeremony> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final frame = _frame();
+    if (widget.landscape && AppLook.desktop) {
+      return _DesktopDraw(state: this, frame: frame);
+    }
     if (widget.landscape) return _landscape(l, frame);
     return Column(
       children: [

@@ -7,12 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
-import 'package:fnm/core/theme/app_dimens.dart';
 import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/features/studio/kits_tab.dart';
 import 'package:fnm/features/studio/studio_screen.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
+import 'package:fnm/shared/tablet/tablet_page.dart';
 import 'package:go_router/go_router.dart';
 
 /// The kit designer as a page of the game, for everyone: opened from
@@ -43,30 +44,27 @@ class KitDesignerScreen extends ConsumerWidget {
             id == null ? Routes.settings : '${Routes.hub}?careerId=$id',
           );
     final tab = StudioKitsTab(careerId: id);
-    if (useTabletLayout(context, ref)) {
+    if (AppLook.desktop && useTabletLayout(context, ref)) {
       return Scaffold(
         key: tabletLayoutKey,
-        backgroundColor: AppColors.surface,
-        body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.md),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TabletScreenHeader(title: l.kitDesignerTitle, onBack: back),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.topCenter,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: AppLook.desktop ? 1280 : 560,
-                      ),
-                      child: tab,
-                    ),
-                  ),
-                ),
-              ],
+        body: Padding(
+          padding: const EdgeInsets.all(kDesktopGap),
+          child: tab,
+        ),
+      );
+    }
+    if (useTabletLayout(context, ref)) {
+      return TabletPage(
+        scaffoldKey: tabletLayoutKey,
+        title: l.kitDesignerTitle,
+        onBack: back,
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 560,
             ),
+            child: tab,
           ),
         ),
       );

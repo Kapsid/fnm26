@@ -5,12 +5,17 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
 import 'package:fnm/features/federation/department_effect.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel_fader.dart';
+
+part 'desktop_faders.dart';
 
 /// Formats euros compactly for the finance UI (e.g. `€4.5M`, `€250K`, `€0`).
 String formatEuros(int euros) {
@@ -154,6 +159,7 @@ class _InvestmentEditorState extends State<InvestmentEditor> {
 
   @override
   Widget build(BuildContext context) {
+    if (AppLook.desktop) return _DesktopFaders(state: this);
     final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

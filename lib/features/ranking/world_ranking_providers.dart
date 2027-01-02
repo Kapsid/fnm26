@@ -356,3 +356,59 @@ Map<int, Nation> withLiveRanking(
             _ => e.value,
           },
       };
+
+/// Where a nation stood at the start of every campaign of the save, and where
+/// it stands now: its own line in the ranking, whoever manages it.
+final AutoDisposeFutureProviderFamily<
+  List<RankHistoryPoint>,
+  ({int careerId, int nationId})
+>
+rankByCampaignProvider = FutureProvider.autoDispose
+    .family<List<RankHistoryPoint>, ({int careerId, int nationId})>((
+      ref,
+      arg,
+    ) async {
+      final career = await ref
+          .watch(careerRepositoryProvider)
+          .byId(arg.careerId);
+      final starts = await ref.watch(
+        _campaignRanksProvider(arg.careerId).future,
+      );
+      final live = await ref.watch(worldRankingProvider(arg.careerId).future);
+      if (career == null || live == null) return const [];
+      return [
+        for (final s in starts)
+          if (s.ranks[arg.nationId] case final rank?)
+            (date: s.date, rank: rank),
+        if (live.position[arg.nationId] case final now?)
+          (date: career.inGameDate, rank: now),
+      ];
+    });
+
+/// The whole table at the start of each campaign so far, oldest first.
+final AutoDisposeFutureProviderFamily<
+  List<({DateTime date, Map<int, int> ranks})>,
+  int
+>
+_campaignRanksProvider = FutureProvider.autoDispose
+    .family<List<({DateTime date, Map<int, int> ranks})>, int>((
+      ref,
+      careerId,
+    ) async {
+      final career = await ref.watch(careerRepositoryProvider).byId(careerId);
+      if (career == null) return const [];
+      final repo = ref.watch(seedRankingRepositoryProvider);
+      final out = <({DateTime date, Map<int, int> ranks})>[];
+      for (var cycle = 0; cycle <= career.cyclePointer; cycle++) {
+        var ranks = await repo.forCycle(careerId, cycle);
+        if (ranks.isEmpty && cycle == 0) {
+          final nations = await ref
+              .watch(nationRepositoryProvider)
+              .forCareer(careerId);
+          ranks = {for (final n in nations) n.id: n.ranking};
+        }
+        if (ranks.isEmpty) continue;
+        out.add((date: DateTime(2026 + 4 * cycle, 7), ranks: ranks));
+      }
+      return out;
+    });

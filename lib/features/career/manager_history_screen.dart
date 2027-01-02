@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/caps.dart';
@@ -22,10 +23,12 @@ import 'package:fnm/features/stats/stats_providers.dart';
 import 'package:fnm/features/stats/team_overall_history.dart';
 import 'package:fnm/features/world_pack/trophy_image.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'manager_history_desktop_layout.dart';
 part 'manager_history_tablet_layout.dart';
 
 /// The manager's whole journey: every cycle they've managed (nation, balance,
@@ -39,6 +42,12 @@ class ManagerHistoryScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return ManagerCareerDesktopPage(
+        key: tabletLayoutKey,
+        careerId: careerId,
+      );
+    }
     if (TabletShellScope.isActive(context)) {
       return _ManagerHistoryTabletLayout(careerId: careerId);
     }

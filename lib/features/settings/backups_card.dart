@@ -5,6 +5,11 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/setting_row.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/widgets/look_switch_tile.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -259,6 +264,109 @@ class _BackupsCardState extends ConsumerState<BackupsCard> {
       color: AppColors.onSurfaceVariant,
     );
     final last = settings.lastBackupAt;
+    if (AppLook.desktop) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 14, 18, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  last == null
+                      ? l.backupNever
+                      : l.backupLastAt(AppDate.dayMonthYearTime(context, last)),
+                  key: BackupsCard.lastBackupKey,
+                  style: DesktopText.strong,
+                ),
+                const SizedBox(height: 4),
+                Text(l.backupBlurbDesktop, style: DesktopText.muted),
+                const SizedBox(height: 14),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    Builder(
+                      builder: (button) => SteelButton(
+                        height: 42,
+                        label: l.backupExportDesktop.sentenceIn(l.localeName),
+                        onPressed: _busy
+                            ? null
+                            : () => _export(shareOriginOf(button)),
+                      ),
+                    ),
+                    SteelButton(
+                      height: 42,
+                      finish: SteelFinish.key,
+                      label: l.backupRestore.sentenceIn(l.localeName),
+                      onPressed: _busy ? null : _restoreFromFile,
+                    ),
+                    if (kind != null)
+                      SteelButton(
+                        key: BackupsCard.restoreCloudKey,
+                        height: 42,
+                        finish: SteelFinish.key,
+                        label:
+                            (kind == CloudProvider.icloud
+                                    ? l.backupRestoreICloud
+                                    : l.backupRestoreDrive)
+                                .sentenceIn(l.localeName),
+                        onPressed: _busy ? null : () => _restoreFromCloud(kind),
+                      ),
+                  ],
+                ),
+                _SafetyCopies(
+                  busy: _busy,
+                  onRestore: _restoreSafetyCopy,
+                  onShare: _shareSafetyCopy,
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  l.backupCrossPlatformHelpDesktop,
+                  key: BackupsCard.helpKey,
+                  style: DesktopText.muted,
+                ),
+              ],
+            ),
+          ),
+          if (kind != null) ...[
+            SettingRow(
+              title: kind == CloudProvider.icloud
+                  ? l.backupAutoICloudTitle
+                  : l.backupAutoDriveTitle,
+              note: l.backupAutoBlurb,
+              control: SettingSwitch(
+                key: BackupsCard.autoKey,
+                value: settings.autoEnabled,
+                onChanged: _busy ? null : (on) => _setAuto(kind, on),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              child: _CloudStatusLine(kind: kind, settings: settings),
+            ),
+            if (kind == CloudProvider.googleDrive &&
+                settings.driveEmail != null)
+              SettingRow(
+                key: BackupsCard.signOutKey,
+                title: l.backupDriveSignOut.sentenceIn(l.localeName),
+                onTap: _busy ? null : _signOut,
+              ),
+          ],
+          SettingRow(
+            title: l.backupRemindersTitle,
+            note: l.backupRemindersBlurb,
+            control: SettingSwitch(
+              key: BackupsCard.remindersKey,
+              value: settings.remindersOn,
+              onChanged: (v) =>
+                  ref.read(backupSettingsProvider.notifier).setReminders(v),
+            ),
+          ),
+        ],
+      );
+    }
     return AppCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

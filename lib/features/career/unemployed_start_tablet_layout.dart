@@ -21,71 +21,55 @@ class _UnemployedStartTabletLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Scaffold(
-      key: UnemployedStartScreen.tabletLayoutKey,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Column(
+    return TabletPage(
+      scaffoldKey: UnemployedStartScreen.tabletLayoutKey,
+      title: l.bottomStartTitle,
+      onBack: () =>
+          context.canPop() ? context.pop() : context.go(Routes.nations),
+      child: nationsAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(
+          child: Text(l.nationsCouldNotLoadNations(e.toString())),
+        ),
+        data: (nations) {
+          final offers = offersOf(nations);
+          if (offers.isEmpty) {
+            return Center(child: Text(l.nationsNoMatch));
+          }
+          return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TabletScreenHeader(
-                title: l.bottomStartTitle,
-                onBack: () => context.canPop()
-                    ? context.pop()
-                    : context.go(Routes.nations),
+              Text(
+                l.bottomStartHeading,
+                style: AppTypography.headlineLargeMobile,
               ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(
+                l.bottomStartBlurb,
+                style: AppTypography.bodySmall.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
               Expanded(
-                child: nationsAsync.when(
-                  loading: () =>
-                      const Center(child: CircularProgressIndicator()),
-                  error: (e, _) => Center(
-                    child: Text(l.nationsCouldNotLoadNations(e.toString())),
-                  ),
-                  data: (nations) {
-                    final offers = offersOf(nations);
-                    if (offers.isEmpty) {
-                      return Center(child: Text(l.nationsNoMatch));
-                    }
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Text(
-                          l.bottomStartHeading,
-                          style: AppTypography.headlineLargeMobile,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, nation) in offers.indexed) ...[
+                      if (i > 0) const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: _OfferPanel(
+                          nation: nation,
+                          total: nations.length,
                         ),
-                        const SizedBox(height: AppSpacing.sm),
-                        Text(
-                          l.bottomStartBlurb,
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.onSurfaceVariant,
-                          ),
-                        ),
-                        const SizedBox(height: AppSpacing.lg),
-                        Expanded(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (final (i, nation) in offers.indexed) ...[
-                                if (i > 0) const SizedBox(width: AppSpacing.md),
-                                Expanded(
-                                  child: _OfferPanel(
-                                    nation: nation,
-                                    total: nations.length,
-                                  ),
-                                ),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ],
-                    );
-                  },
+                      ),
+                    ],
+                  ],
                 ),
               ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }

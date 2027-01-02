@@ -5,16 +5,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/entities/team_id.dart';
 import 'package:fnm/domain/services/world_pack/pack_rules.dart';
+import 'package:fnm/domain/services/world_pack/player_build.dart';
 import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/editor/editor_providers.dart';
 import 'package:fnm/features/editor/pack_issue_text.dart';
@@ -24,10 +27,15 @@ import 'package:fnm/features/editor/players/players_ui.dart';
 import 'package:fnm/features/editor/players/squad_edits.dart';
 import 'package:fnm/features/squad/youth_identity.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_frame.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/setting_row.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'squad_desktop_layout.dart';
 part 'squad_tablet_layout.dart';
 
 /// One nation's players in a database, on two tabs.
@@ -88,6 +96,12 @@ class SquadScreen extends ConsumerStatefulWidget {
 
   /// The button on a pool row that moves the player into the squad.
   static Key promoteKey(int id) => Key('editorSquad.promote.$id');
+  static Key removeKey(int id) => Key('editorSquad.remove.$id');
+
+  /// The desktop sheet's cell [column] of player [id].
+  static Key cellKey(int id, String column) =>
+      Key('editorSquad.cell.$id.$column');
+
   static Key demoteKey(int id) => Key('editorSquad.demote.$id');
 
   /// A squad player's row in the "squad is full, who goes back" dialog.
@@ -188,6 +202,25 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
   }
 
   void _unpick() => setState(() => _picked = null);
+
+  /// Applies [change] to player [id] as the pack holds him now: one cell of
+  /// the desktop's sheet, one undo step.
+  void _editPlayer(
+    int id,
+    PackPlayer Function(PackPlayer) change, {
+    required bool pool,
+  }) {
+    _editor.update((pack) {
+      final list = shownPlayers(ref, pack, _key, pool: pool, listen: false);
+      final p = list?.where((p) => p.id == id).firstOrNull;
+      if (list == null || p == null) return pack;
+      final next = change(p);
+      if (next == p) return pack;
+      return pool
+          ? SquadEdits.poolReplace(pack, _nation, list, next)
+          : SquadEdits.replace(pack, _nation, next);
+    });
+  }
 
   /// Fill missing players: the squad's gaps filled from the nation's
   /// generated players, as one undoable edit ([SquadEdits.fillMissing]).
@@ -546,6 +579,17 @@ class _SquadScreenState extends ConsumerState<SquadScreen>
     final pool = shownPlayers(ref, pack, _key, pool: true);
     final poolView = _poolView(l, pack, pool, world);
     final undo = editor.canUndo ? editor.undo : null;
+    if (AppLook.desktop) {
+      return _SquadDesktopLayout(
+        state: this,
+        title: title,
+        view: view,
+        poolView: poolView,
+        squadCount: squad.length,
+        poolCount: pool?.length,
+        onUndo: undo,
+      );
+    }
     final tabs = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1079,7 +1123,7 @@ class _PoolBanner extends StatelessWidget {
     final color = view.issues.isNotEmpty || over
         ? AppColors.warning
         : fixed
-        ? AppColors.positive
+        ? editorReadyColor
         : AppColors.primary;
     return AppCard(
       key: fixed ? SquadScreen.poolFixedKey : SquadScreen.poolGeneratedKey,
@@ -1199,7 +1243,7 @@ class _Summary extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final counts = SquadEdits.counts(view.squad);
     final ready = view.issues.isEmpty;
-    final color = ready ? AppColors.positive : AppColors.warning;
+    final color = ready ? editorReadyColor : AppColors.warning;
     final size = view.squad.length;
     final sizeOk = size >= PackRules.squadMin && size <= PackRules.squadMax;
     return AppCard(
@@ -1337,7 +1381,7 @@ class _GroupCount extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final short = have < need;
-    final color = short ? AppColors.warning : AppColors.positive;
+    final color = short ? AppColors.warning : editorReadyColor;
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 6),
       decoration: BoxDecoration(

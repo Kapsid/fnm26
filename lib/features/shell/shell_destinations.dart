@@ -4,6 +4,8 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'package:flutter/material.dart';
 import 'package:fnm/core/routing/app_router.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 
 /// The sidebar's headings, top to bottom.
@@ -12,6 +14,7 @@ enum ShellSection { home, team, competitions, federation, history }
 enum ShellDestinationId {
   hub,
   inbox,
+  schedule,
   y,
   squad,
   tactics,
@@ -22,10 +25,12 @@ enum ShellDestinationId {
   ranking,
   results,
   finances,
+  stadiums,
   board,
   manager,
   records,
   legends,
+  worldRecords,
   headToHead,
   achievements,
   career,
@@ -44,6 +49,7 @@ class ShellDestination {
     required this.path,
     this.query = const {},
     this.alsoActiveOn = const {},
+    this.desktopOnly = false,
   });
 
   final ShellDestinationId id;
@@ -58,13 +64,23 @@ class ShellDestination {
   /// Other screens that sit under this one, so it stays lit while they are up.
   final Set<String> alsoActiveOn;
 
+  /// A page of its own on the desktop game only; elsewhere the hub leads
+  /// there.
+  final bool desktopOnly;
+
   String location(int careerId) => Uri(
     path: path,
     queryParameters: {'careerId': '$careerId', ...query},
   ).toString();
 }
 
-const List<ShellDestination> shellDestinations = [
+/// The entries of the game being played: see [ShellDestination.desktopOnly].
+List<ShellDestination> get shellDestinations => [
+  for (final d in _allDestinations)
+    if (AppLook.desktop || !d.desktopOnly) d,
+];
+
+const List<ShellDestination> _allDestinations = [
   ShellDestination(
     id: ShellDestinationId.hub,
     section: ShellSection.home,
@@ -81,6 +97,13 @@ const List<ShellDestination> shellDestinations = [
     section: ShellSection.home,
     icon: Icons.mail_outline,
     path: Routes.messages,
+  ),
+  ShellDestination(
+    id: ShellDestinationId.schedule,
+    section: ShellSection.home,
+    icon: Icons.calendar_month_outlined,
+    path: Routes.schedule,
+    desktopOnly: true,
   ),
   ShellDestination(
     id: ShellDestinationId.y,
@@ -160,6 +183,22 @@ const List<ShellDestination> shellDestinations = [
     alsoActiveOn: {Routes.budgetSetup, Routes.sponsor},
   ),
   ShellDestination(
+    id: ShellDestinationId.stadiums,
+    section: ShellSection.federation,
+    icon: Icons.stadium_outlined,
+    path: Routes.stadiums,
+    alsoActiveOn: {
+      Routes.stadiumsMap,
+      Routes.stadiumDetail,
+      Routes.stadiumRebuild,
+      Routes.stadiumVenue,
+      Routes.stadiumVenues,
+      Routes.stadiumAttendance,
+      Routes.ticketPricing,
+    },
+    desktopOnly: true,
+  ),
+  ShellDestination(
     id: ShellDestinationId.board,
     section: ShellSection.federation,
     icon: Icons.flag,
@@ -183,6 +222,13 @@ const List<ShellDestination> shellDestinations = [
     section: ShellSection.history,
     icon: Icons.star_outline,
     path: Routes.legends,
+  ),
+  ShellDestination(
+    id: ShellDestinationId.worldRecords,
+    section: ShellSection.history,
+    icon: Icons.public,
+    path: Routes.allTimeRecords,
+    desktopOnly: true,
   ),
   ShellDestination(
     id: ShellDestinationId.headToHead,
@@ -246,6 +292,7 @@ String shellDestinationLabel(AppLocalizations l, ShellDestinationId id) =>
     switch (id) {
       ShellDestinationId.hub => l.navHub,
       ShellDestinationId.inbox => l.sideInbox,
+      ShellDestinationId.schedule => l.recordsTileMatches,
       ShellDestinationId.y => l.navY,
       ShellDestinationId.squad => l.sideSquad,
       ShellDestinationId.tactics => l.sideTactics,
@@ -256,10 +303,14 @@ String shellDestinationLabel(AppLocalizations l, ShellDestinationId id) =>
       ShellDestinationId.ranking => l.sideRanking,
       ShellDestinationId.results => l.sideResults,
       ShellDestinationId.finances => l.sideFinances,
+      ShellDestinationId.stadiums => l.st2Title,
       ShellDestinationId.board => l.sideBoard,
       ShellDestinationId.manager => l.sideManager,
       ShellDestinationId.records => l.sideRecords,
       ShellDestinationId.legends => l.sideLegends,
+      ShellDestinationId.worldRecords => l.recordsAllTimeWorld.sentenceIn(
+        l.localeName,
+      ),
       ShellDestinationId.headToHead => l.sideHeadToHead,
       ShellDestinationId.achievements => l.sideAchievements,
       ShellDestinationId.career => l.sideCareer,

@@ -54,6 +54,18 @@ class _EditorListTabletLayout extends ConsumerWidget {
           ),
         ],
       ),
+      desktopActions: [
+        KeyButton(
+          key: EditorListScreen.importKey,
+          label: l.editorImport,
+          onPressed: state._busy ? null : state._import,
+        ),
+        KeyButton(
+          key: EditorListScreen.newKey,
+          label: state._creating ? l.editorCreating : l.editorNew,
+          onPressed: state._busy ? null : state._new,
+        ),
+      ],
       child: list,
     );
   }

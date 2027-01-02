@@ -7,11 +7,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/domain/repositories/career_repository.dart';
 import 'package:fnm/domain/services/federation/federation_finance.dart';
+import 'package:fnm/features/federation/budget_setup_screen.dart'
+    show investmentTotal;
 import 'package:fnm/features/federation/campus/campus_map.dart';
 import 'package:fnm/features/federation/federation_service.dart';
 import 'package:fnm/features/federation/hosting_card.dart';
@@ -22,10 +25,12 @@ import 'package:fnm/features/federation/youth_teams_card.dart';
 import 'package:fnm/features/hub/progress_views.dart';
 import 'package:fnm/features/y/fan_mood_text.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'finances_desktop_layout.dart';
 part 'finances_tablet_layout.dart';
 
 /// The federation finances screen, in three tabs: the Overview (the cash
@@ -80,6 +85,12 @@ class _FinancesScreenState extends ConsumerState<FinancesScreen> {
   @override
   Widget build(BuildContext context) {
     if (TabletShellScope.isActive(context)) {
+      if (AppLook.desktop) {
+        return _FinancesDesktopLayout(
+          careerId: widget.careerId,
+          initialTab: widget.initialTab,
+        );
+      }
       return _FinancesTabletLayout(
         careerId: widget.careerId,
         initialTab: widget.initialTab,

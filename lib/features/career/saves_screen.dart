@@ -14,8 +14,12 @@ import 'package:fnm/core/platform/desktop_files.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/career_label.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/core/util/share_origin.dart';
 import 'package:fnm/data/db/career_bundle.dart';
 import 'package:fnm/data/db/save_backup.dart';
@@ -23,6 +27,7 @@ import 'package:fnm/domain/entities/career.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/domain/services/entitlement/entitlement.dart';
 import 'package:fnm/features/career/career_providers.dart';
+import 'package:fnm/features/career/career_summary_providers.dart';
 import 'package:fnm/features/career/career_summary_screen.dart';
 import 'package:fnm/features/career/career_transfer_providers.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
@@ -31,11 +36,14 @@ import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/settings/backup_restore_prompt.dart';
 import 'package:fnm/features/settings/save_backup_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_frame.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
+part 'saves_desktop_layout.dart';
 part 'saves_tablet_layout.dart';
 
 /// Lists save games: continue, delete, or start a new one (subject to the
@@ -138,6 +146,17 @@ class _SavesScreenState extends ConsumerState<SavesScreen> {
           : nation.copyWith(name: renamed);
     }
 
+    if (AppLook.desktop && useTabletLayout(context, ref)) {
+      return _SavesDesktopLayout(
+        state: this,
+        savesAsync: savesAsync,
+        nationOf: nationOf,
+        worldNames: worldNames,
+        premium: premium,
+        limit: limit,
+        lockedIds: lockedIds,
+      );
+    }
     if (useTabletLayout(context, ref)) {
       return _SavesTabletLayout(
         state: this,

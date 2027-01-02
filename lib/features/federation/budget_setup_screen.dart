@@ -11,6 +11,7 @@ import 'package:fnm/core/config/feature_flags.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/federation_label.dart';
 import 'package:fnm/data/data_providers.dart';
@@ -34,10 +35,12 @@ import 'package:fnm/features/federation/youth_setup_marks.dart';
 import 'package:fnm/features/hub/hub_providers.dart';
 import 'package:fnm/features/onboarding/tour_keys.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'budget_setup_desktop_layout.dart';
 part 'budget_setup_tablet_layout.dart';
 
 /// The watched-draw key marking that the federation budget has been set for a
@@ -525,6 +528,14 @@ class _BudgetSetupScreenState extends ConsumerState<BudgetSetupScreen> {
     final careerAsync = ref.watch(_budgetCareerProvider(widget.careerId));
     final l = AppLocalizations.of(context);
     if (TabletShellScope.isActive(context)) {
+      final career = careerAsync.valueOrNull;
+      if (AppLook.desktop && career != null && !_grantLoading) {
+        return _BudgetSetupDesktopLayout(
+          state: this,
+          career: career,
+          budget: _budgetFor(career, stepLevels: kTabletBudgetStepLevels),
+        );
+      }
       return TabletPage(
         scaffoldKey: BudgetSetupScreen.tabletLayoutKey,
         title: l.budgetSetupTitle,

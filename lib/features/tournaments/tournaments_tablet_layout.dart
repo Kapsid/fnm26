@@ -208,25 +208,84 @@ class _TournamentsTabletLayoutState
 
   /// The list on the left, [detail] on the right, each in its panel.
   Widget _masterDetail({required List<Widget> list, required Widget detail}) =>
-      Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: MasterDetail(
-          initialFraction: 0.32,
-          minFraction: 0.22,
-          maxFraction: 0.4,
-          minDetailWidth: 480,
-          master: PanelBox(
-            child: ListView(
-              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              children: list,
-            ),
+      AppLook.desktop
+      ? Padding(
+          padding: const EdgeInsets.all(kDesktopGap),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 292,
+                child: PanelBox(
+                  child: ListView(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    children: list,
+                  ),
+                ),
+              ),
+              const SizedBox(width: kDesktopGap),
+              Expanded(child: detail),
+            ],
           ),
-          detail: PanelBox(child: detail),
-        ),
-      );
+        )
+      : Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: MasterDetail(
+            initialFraction: 0.32,
+            minFraction: 0.22,
+            maxFraction: 0.4,
+            minDetailWidth: 480,
+            master: PanelBox(
+              child: ListView(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                children: list,
+              ),
+            ),
+            detail: PanelBox(child: detail),
+          ),
+        );
 
   /// The picked competition: its heading over its own view.
-  Widget _pane(AppLocalizations l, _Spec shown) => Column(
+  Widget _pane(AppLocalizations l, _Spec shown) => AppLook.desktop
+      ? Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: PanelBox(child: _paneColumn(l, shown))),
+            if (_sideOf(shown) case final side?)
+              DesktopCompetitionSide(competition: side),
+          ],
+        )
+      : _paneColumn(l, shown);
+
+  /// The round and the scorers kept beside the picked competition on
+  /// desktop; null for one that keeps its own (the youth, the Summer Games).
+  CompetitionSideKey? _sideOf(_Spec s) {
+    if (!(s.status?.available ?? false)) return null;
+    final kinds = switch (s.pick.kind) {
+      _PickKind.worldChampionship => const [
+        CompetitionKind.worldCupQualifying,
+        CompetitionKind.worldCupQualifyingPlayoff,
+        CompetitionKind.worldCupPlayoff,
+        CompetitionKind.worldCupPlayoffEurope,
+        CompetitionKind.worldCupFinals,
+      ],
+      _PickKind.continental => const [
+        CompetitionKind.continentalQualifying,
+        CompetitionKind.continentalPlayoff,
+        CompetitionKind.continentalFinals,
+      ],
+      _PickKind.nationsCup => const [CompetitionKind.nationsLeague],
+      _ => const <CompetitionKind>[],
+    };
+    if (kinds.isEmpty) return null;
+    return (
+      careerId: widget.careerId,
+      kinds: kinds.map((k) => k.name).join(','),
+      confederation: s.pick.conf,
+    );
+  }
+
+  Widget _paneColumn(AppLocalizations l, _Spec shown) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       _PaneHeader(spec: shown),
@@ -543,6 +602,66 @@ class _PaneHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (AppLook.desktop) {
+      final trophy = Trophies.keyForCompetitionName(spec.championship.name);
+      return SilverCard(
+        rivets: false,
+        padding: const EdgeInsets.fromLTRB(18, 10, 18, 10),
+        child: Row(
+          children: [
+            if (trophy != null && !spec.championship.custom) ...[
+              SizedBox(
+                width: 48,
+                height: 48,
+                child: TrophyImage(trophy, fit: BoxFit.contain),
+              ),
+              const SizedBox(width: 14),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    spec.championship.fullName ??
+                        (spec.championship.custom
+                            ? spec.championship.name
+                            : competitionLabel(
+                                l,
+                                spec.championship.name,
+                                year: spec.status?.editionYear,
+                              )),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SilverText.title,
+                  ),
+                  Text(
+                    (spec.status?.label ?? l.tourSharedSoon).sentenceIn(
+                      l.localeName,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: SilverText.body,
+                  ),
+                ],
+              ),
+            ),
+            if (spec.championName != null) ...[
+              if (spec.championCode case final code?) ...[
+                FlagDisc(code, size: 26),
+                const SizedBox(width: 10),
+              ],
+              Text(
+                [
+                  spec.championName!,
+                  if (spec.championYear case final y?) '$y',
+                ].join(', '),
+                style: SilverText.strong,
+              ),
+            ],
+          ],
+        ),
+      );
+    }
     return Container(
       height: 40,
       color: AppColors.surfaceContainer,

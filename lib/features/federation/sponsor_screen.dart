@@ -202,6 +202,9 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
       ),
       _ => const Center(child: CircularProgressIndicator()),
     };
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return Scaffold(key: SponsorScreen.tabletLayoutKey, body: content);
+    }
     if (TabletShellScope.isActive(context)) {
       return TabletPage(
         scaffoldKey: SponsorScreen.tabletLayoutKey,
@@ -209,9 +212,7 @@ class _SponsorScreenState extends ConsumerState<SponsorScreen> {
         child: Center(
           child: ConstrainedBox(
             // The offers side by side: room for three tiles.
-            constraints: BoxConstraints(
-              maxWidth: AppLook.desktop ? 1280 : 1080,
-            ),
+            constraints: const BoxConstraints(maxWidth: 1080),
             child: content,
           ),
         ),

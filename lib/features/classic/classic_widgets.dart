@@ -9,7 +9,7 @@ import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/features/classic/classic_labels.dart';
 import 'package:fnm/l10n/app_localizations.dart';
-import 'package:fnm/shared/tablet/screen_header.dart';
+import 'package:fnm/shared/tablet/tablet_page.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 
 /// The widest a Classic Cups page grows: a tablet shows it centred.
@@ -41,6 +41,7 @@ class ClassicTabletPage extends StatelessWidget {
     required this.onBack,
     required this.child,
     this.trailing,
+    this.desktopActions,
     super.key,
   });
 
@@ -51,26 +52,18 @@ class ClassicTabletPage extends StatelessWidget {
   final Widget child;
   final Widget? trailing;
 
+  /// See [TabletPage.desktopActions].
+  final List<Widget>? desktopActions;
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-    key: scaffoldKey,
-    body: SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TabletScreenHeader(
-              title: title,
-              onBack: onBack,
-              trailing: trailing,
-              accent: Theme.of(context).colorScheme.primary,
-            ),
-            Expanded(child: child),
-          ],
-        ),
-      ),
-    ),
+  Widget build(BuildContext context) => TabletPage(
+    scaffoldKey: scaffoldKey,
+    title: title,
+    onBack: onBack,
+    trailing: trailing,
+    desktopActions: desktopActions,
+    accent: Theme.of(context).colorScheme.primary,
+    child: child,
   );
 }
 

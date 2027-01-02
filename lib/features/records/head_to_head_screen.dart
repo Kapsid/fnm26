@@ -7,19 +7,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
+import 'package:fnm/core/util/app_date.dart';
 import 'package:fnm/core/util/bidi.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/core/util/competition_label.dart';
 import 'package:fnm/domain/entities/nation.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/nations/career_nations_providers.dart';
 import 'package:fnm/features/records/h2h_meetings_screen.dart';
 import 'package:fnm/features/records/head_to_head_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'head_to_head_desktop_layout.dart';
 part 'head_to_head_tablet_layout.dart';
 
 /// Head-to-head explorer: pick any two nations and see their all-time record
@@ -54,6 +59,9 @@ class _HeadToHeadScreenState extends ConsumerState<HeadToHeadScreen> {
       }
     }
 
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _HeadToHeadDesktopLayout(state: this, nationsAsync: nationsAsync);
+    }
     if (TabletShellScope.isActive(context)) {
       return _HeadToHeadTabletLayout(state: this, nationsAsync: nationsAsync);
     }

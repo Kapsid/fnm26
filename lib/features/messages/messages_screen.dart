@@ -18,11 +18,21 @@ import 'package:fnm/domain/repositories/competition_repository.dart';
 import 'package:fnm/features/messages/message_providers.dart';
 import 'package:fnm/features/messages/message_sheet.dart';
 import 'package:fnm/features/messages/youth_messages.dart';
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/util/app_date.dart';
+import 'package:fnm/domain/services/competition/match_schedule.dart';
+import 'package:fnm/features/hub/board_objectives_screen.dart';
+import 'package:fnm/features/hub/schedule_providers.dart';
+import 'package:fnm/features/shell/detail_pane_host.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
+import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'messages_desktop_layout.dart';
 part 'messages_tablet_layout.dart';
 
 /// The manager's inbox: draws made, qualifications, champions crowned and board
@@ -65,6 +75,20 @@ class _MessagesScreenState extends ConsumerState<MessagesScreen> {
       });
     }
 
+    if (AppLook.desktop && TabletShellScope.isActive(context)) {
+      return _MessagesDesktopLayout(
+        careerId: widget.careerId,
+        inboxAsync: inboxAsync,
+        filter: _filter,
+        openId: _openId,
+        onFilter: (f) => setState(() {
+          _filter = f;
+          _openId = null;
+        }),
+        onOpen: (id) => setState(() => _openId = id),
+        onRetry: () => ref.invalidate(messageInboxProvider(widget.careerId)),
+      );
+    }
     if (TabletShellScope.isActive(context)) {
       return _MessagesTabletLayout(
         inboxAsync: inboxAsync,

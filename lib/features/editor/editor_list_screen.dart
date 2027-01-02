@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/core/config/contact.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
@@ -28,6 +29,7 @@ import 'package:fnm/features/settings/settings_screen.dart'
     show linkLauncherProvider;
 import 'package:fnm/features/world_pack/world_pack_providers.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -441,7 +443,10 @@ class _WebEditorRow extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!ref.watch(editorHasHomeProvider)) return const SizedBox.shrink();
+    // The desktop game is the computer already.
+    if (!ref.watch(editorHasHomeProvider) || AppLook.desktop) {
+      return const SizedBox.shrink();
+    }
     final l = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.xl),

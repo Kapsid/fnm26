@@ -5,8 +5,10 @@
 import 'package:flutter/material.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
+import 'package:fnm/shared/tablet/panel.dart';
 import 'package:fnm/shared/widgets/app_segmented_tabs.dart';
 
 /// The parts the player page and the world manager page are built from: a
@@ -57,6 +59,14 @@ class ProfileBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = Localizations.localeOf(context).languageCode;
     final caption = title;
+    if (AppLook.desktop) {
+      // A desktop block is a panel like any other: metal over dark.
+      return caption == null
+          ? PanelBox(
+              child: Padding(padding: padding, child: child),
+            )
+          : Panel(title: caption, padding: padding, child: child);
+    }
     return Material(
       color: Colors.transparent,
       borderRadius: AppRadii.mdAll,

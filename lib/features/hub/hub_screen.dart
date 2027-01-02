@@ -63,11 +63,25 @@ import 'package:fnm/features/tournaments/wc_host_theme.dart';
 import 'package:fnm/features/tournaments/zone_legend.dart';
 import 'package:fnm/features/y/y_providers.dart';
 import 'package:fnm/features/y/y_screen.dart' show yPostBody;
+import 'package:fnm/core/theme/app_look.dart';
+import 'package:fnm/core/util/match_stage.dart';
+import 'package:fnm/domain/entities/nation.dart';
+import 'package:fnm/domain/entities/player.dart';
+import 'package:fnm/domain/services/competition/match_schedule.dart';
+import 'package:fnm/domain/services/squad/absence_outlook.dart';
+import 'package:fnm/features/hub/hub_event.dart';
+import 'package:fnm/features/hub/schedule_providers.dart';
+import 'package:fnm/features/tactics/absence_providers.dart';
+import 'package:fnm/features/tactics/tactics_providers.dart';
+import 'package:fnm/features/tournaments/desktop_group_table.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/l10n/app_localizations.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+part 'hub_desktop_layout.dart';
 part 'hub_tablet_layout.dart';
 
 /// In-game home ("National Hub"): continue/play, calendar, next match, squad
@@ -293,10 +307,15 @@ class _HubScreenState extends ConsumerState<HubScreen> {
     if (TabletShellScope.isActive(context)) {
       return HubSimulatingOverlay(
         careerId: careerId,
-        child: _HubTabletLayout(
-          careerId: careerId,
-          onOpenGroup: (hub) => _openGroup(context, hub),
-        ),
+        child: AppLook.desktop
+            ? _HubDesktopLayout(
+                careerId: careerId,
+                onOpenGroup: (hub) => _openGroup(context, hub),
+              )
+            : _HubTabletLayout(
+                careerId: careerId,
+                onOpenGroup: (hub) => _openGroup(context, hub),
+              ),
       );
     }
 
@@ -1193,42 +1212,55 @@ class _GroupTable extends StatelessWidget {
         const Divider(),
         for (var i = 0; i < group.standings.length; i++)
           _standingRow(i + 1, group.standings[i]),
-        if (ncMarks case final m?) ...[
-          const SizedBox(height: AppSpacing.sm),
-          if (NationsCup.tierOfGroupName(group.name) == 0)
-            NcZoneLegend(
-              topMarks: [for (final s in group.standings) ?m[s.nationId]],
-              route: zone?.ncRoute ?? NcTopRoute.finalsFour,
-            )
-          else
-            NcZoneLegend(
-              marks: [for (final s in group.standings) ?m[s.nationId]],
-            ),
-        ] else if (zone case final z?) ...[
-          const SizedBox(height: AppSpacing.sm),
-          ZoneLegend(
-            lines: [
-              ...zoneLegendLines(
-                l,
-                z,
-                {
-                  for (var i = 0; i < group.standings.length; i++)
-                    ?_zoneColor(i + 1, group.standings[i]),
-                },
-                note: group.standings.any((s) => undecided.contains(s.nationId))
-                    ? l.ncLegendMayMove
-                    : null,
-              ),
-              if (group.standings.any((s) => guestIds.contains(s.nationId)))
-                (null, l.tourLegendGuests),
-            ],
-          ),
-        ],
+        legend(context),
       ],
     );
     return framed
         ? AppCard(onTap: onTap, child: content)
         : InkWell(onTap: onTap, child: content);
+  }
+
+  /// The key under the table, a little below it; nothing for a table without
+  /// marks.
+  Widget legend(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final Widget? key;
+    if (ncMarks case final m?) {
+      key = NationsCup.tierOfGroupName(group.name) == 0
+          ? NcZoneLegend(
+              topMarks: [for (final s in group.standings) ?m[s.nationId]],
+              route: zone?.ncRoute ?? NcTopRoute.finalsFour,
+            )
+          : NcZoneLegend(
+              marks: [for (final s in group.standings) ?m[s.nationId]],
+            );
+    } else if (zone case final z?) {
+      key = ZoneLegend(
+        lines: [
+          ...zoneLegendLines(
+            l,
+            z,
+            {
+              for (var i = 0; i < group.standings.length; i++)
+                ?_zoneColor(i + 1, group.standings[i]),
+            },
+            note: group.standings.any((s) => undecided.contains(s.nationId))
+                ? l.ncLegendMayMove
+                : null,
+          ),
+          if (group.standings.any((s) => guestIds.contains(s.nationId)))
+            (null, l.tourLegendGuests),
+        ],
+      );
+    } else {
+      key = null;
+    }
+    return key == null
+        ? const SizedBox.shrink()
+        : Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: key,
+          );
   }
 
   Color? _zoneColor(int pos, GroupStanding s) {

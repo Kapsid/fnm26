@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:fnm/core/theme/app_look.dart';
 
 /// Tiles in as many equal columns as fit, row by row: the tablet's grid of
 /// group tables.
@@ -61,6 +62,22 @@ class ColumnFlow extends StatelessWidget {
               if (i > 0) SizedBox(height: gap),
               if (columns == 1)
                 children[i]
+              else if (AppLook.desktop)
+                // A desktop table measures itself to choose its columns, so
+                // nothing may ask it for its own height first.
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (var j = 0; j < columns; j++) ...[
+                      if (j > 0) SizedBox(width: gap),
+                      Expanded(
+                        child: i + j < children.length
+                            ? children[i + j]
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ],
+                )
               else
                 IntrinsicHeight(
                   child: Row(

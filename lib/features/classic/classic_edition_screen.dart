@@ -10,6 +10,7 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/data/classic/classic_world.dart';
 import 'package:fnm/domain/services/classic/classic_edition.dart';
@@ -23,7 +24,9 @@ import 'package:fnm/features/classic/scenes/classic_scene_view.dart';
 import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
 import 'package:fnm/shared/tablet/adaptive_sheet.dart';
+import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -288,6 +291,57 @@ class _EditionBody extends ConsumerWidget {
           run: run,
         ),
     ];
+    if (wide && AppLook.desktop) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: _EditionTabletLayout.infoWidth,
+            child: PanelBox(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: ClassicSceneView(year: edition.year)),
+                  Flexible(
+                    flex: 2,
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            '${edition.year}',
+                            style: DesktopText.figure.copyWith(fontSize: 56),
+                          ),
+                          const SizedBox(height: 10),
+                          // The scene and its gap stand above, full width.
+                          ...about.skip(2),
+                          const SizedBox(height: 20),
+                          ...pick.take(1),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: kDesktopGap),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(l.classicPickNation, style: DesktopText.title),
+                ),
+                Expanded(child: _GroupWall(groups)),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
     if (wide) {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -453,6 +507,40 @@ Future<bool> _confirmAbandon(BuildContext context) async {
   return ok ?? false;
 }
 
+/// The draw on the desktop: the groups share the room there is, and scroll
+/// only where it is too little.
+class _GroupWall extends StatelessWidget {
+  const _GroupWall(this.groups);
+
+  final List<_GroupCard> groups;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final fit = (box.maxWidth / 240).floor().clamp(1, 4);
+      final columns = groups.length < fit ? groups.length : fit;
+      final rows = (groups.length / columns).ceil();
+      final most = groups
+          .map((g) => g.edition.draw[g.group]!.length)
+          .fold(
+            1,
+            (a, b) => a > b ? a : b,
+          );
+      final least = 62.0 + most * 46;
+      final share = (box.maxHeight - (rows - 1) * kDesktopGap) / rows;
+      return GridView(
+        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: columns,
+          crossAxisSpacing: kDesktopGap,
+          mainAxisSpacing: kDesktopGap,
+          mainAxisExtent: share.clamp(least, least * 1.5),
+        ),
+        children: groups,
+      );
+    },
+  );
+}
+
 class _GroupCard extends StatelessWidget {
   const _GroupCard({
     required this.world,
@@ -471,6 +559,70 @@ class _GroupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    if (AppLook.desktop) {
+      return Panel(
+        title: classicDrawHeading(l, edition, group),
+        expand: true,
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            for (final id in edition.draw[group]!)
+              Expanded(
+                child: HoverRow(
+                  key: ClassicEditionScreen.nationKey(id),
+                  selected: run?.nationId == id && !run!.finished,
+                  onTap: () => unawaited(
+                    showClassicNationSheet(
+                      context,
+                      world: world,
+                      edition: edition,
+                      nationId: id,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      ClassicFlag(classicCode(world, id, edition: edition)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          classicNationName(l, world, id, edition: edition),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: DesktopText.body.copyWith(height: 1.15),
+                        ),
+                      ),
+                      if (wonWith.contains(id))
+                        const Padding(
+                          padding: EdgeInsetsDirectional.only(end: 6),
+                          child: Icon(
+                            Icons.emoji_events_rounded,
+                            size: 18,
+                            color: AppColors.onSurface,
+                          ),
+                        ),
+                      SizedBox(
+                        width: 46,
+                        child: SteelMeter(
+                          classicStrengthShare(edition.team(id).overall),
+                          height: 7,
+                        ),
+                      ),
+                      SizedBox(
+                        width: 30,
+                        child: Text(
+                          '${edition.team(id).overall}',
+                          textAlign: TextAlign.end,
+                          style: DesktopText.strong,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+      );
+    }
     return AppCard(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.md,

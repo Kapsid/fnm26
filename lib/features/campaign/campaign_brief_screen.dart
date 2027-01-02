@@ -10,6 +10,7 @@ import 'package:fnm/core/layout/form_factor.dart';
 import 'package:fnm/core/routing/app_router.dart';
 import 'package:fnm/core/theme/app_colors.dart';
 import 'package:fnm/core/theme/app_dimens.dart';
+import 'package:fnm/core/theme/app_look.dart';
 import 'package:fnm/core/theme/app_typography.dart';
 import 'package:fnm/core/util/caps.dart';
 import 'package:fnm/domain/services/campaign/campaigns.dart';
@@ -28,6 +29,9 @@ import 'package:fnm/features/paywall/paywall_sheet.dart';
 import 'package:fnm/features/paywall/save_lock.dart';
 import 'package:fnm/features/world_pack/world_choice.dart';
 import 'package:fnm/l10n/app_localizations.dart';
+import 'package:fnm/shared/desktop/desktop_frame.dart';
+import 'package:fnm/shared/desktop/desktop_kit.dart';
+import 'package:fnm/shared/desktop/steel.dart';
 import 'package:fnm/shared/tablet/tablet.dart';
 import 'package:fnm/shared/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -251,6 +255,15 @@ class _CampaignBriefScreenState extends ConsumerState<CampaignBriefScreen> {
         : progress.settled
         ? progress.stars
         : progress.reached;
+    if (AppLook.desktop) {
+      return _DesktopStory(
+        words: words,
+        code: nation?.code,
+        best: best,
+        rule: campaignRuleText(l, def),
+        earned: earned,
+      );
+    }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -446,6 +459,139 @@ class _CampaignBriefScreenState extends ConsumerState<CampaignBriefScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// The story on the desktop: the nation's flag as a poster across the page,
+/// the brief under it, the goal beside the stars.
+class _DesktopStory extends StatelessWidget {
+  const _DesktopStory({
+    required this.words,
+    required this.code,
+    required this.best,
+    required this.rule,
+    required this.earned,
+  });
+
+  final CampaignWords words;
+  final String? code;
+  final int? best;
+  final String? rule;
+  final int? earned;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    const shadow = [Shadow(color: Color(0xE6000000), blurRadius: 8)];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 300,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (code case final c?) ClipRect(child: CountryFlag(c)),
+              const RepaintBoundary(
+                child: CustomPaint(painter: BrushedSteelPainter()),
+              ),
+              const DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x40080B0E), Color(0xD9080B0E)],
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(24),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            words.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: SilverText.huge.copyWith(
+                              color: const Color(0xFFFFFFFF),
+                              shadows: shadow,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            words.twist,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: SilverText.strong.copyWith(
+                              fontSize: 18,
+                              color: const Color(0xFFE8ECF0),
+                              shadows: shadow,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (best case final b?) ...[
+                      const SizedBox(width: 20),
+                      CampaignStamp(best: b, size: 120),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                words.intro,
+                style: DesktopText.body.copyWith(fontSize: 17, height: 1.5),
+              ),
+              if (rule case final r?) ...[
+                const SizedBox(height: 18),
+                CampaignRuleNote(text: r),
+              ],
+              const SizedBox(height: 24),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.campaignGoalLabel, style: DesktopText.muted),
+                        const SizedBox(height: 6),
+                        Text(words.goal, style: DesktopText.title),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 24),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(l.campaignStarsLabel, style: DesktopText.muted),
+                        const SizedBox(height: 6),
+                        CampaignStarRules(stars: words.stars, earned: earned),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

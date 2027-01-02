@@ -135,7 +135,11 @@ class _LevelGrid extends ConsumerWidget {
     required this.years,
     required this.marked,
     required this.selectedId,
+    this.onHover,
   });
+
+  /// The boy under the mouse, null when it has left the rows.
+  final ValueChanged<Prospect?>? onHover;
 
   final List<Prospect> prospects;
   final List<String> released;
@@ -200,6 +204,7 @@ class _LevelGrid extends ConsumerWidget {
                   selected: selected,
                   initialSortId: sortId,
                   initialAscending: !view.descending,
+                  onHover: onHover,
                   onSelect: (p) => openPlayer(
                     context,
                     careerId: careerId,

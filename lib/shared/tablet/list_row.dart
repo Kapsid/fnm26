@@ -25,7 +25,7 @@ class TabletListRow extends StatelessWidget {
     super.key,
   });
 
-  static double get height => AppLook.desktop ? 34 : 44;
+  static double get height => AppLook.desktop ? 40 : 44;
 
   final String label;
   final VoidCallback onTap;
