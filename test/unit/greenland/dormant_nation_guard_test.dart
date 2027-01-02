@@ -44,6 +44,11 @@ void main() {
       'newGameNationsProvider',
       'newGameStrengthsProvider',
     },
+    // The same picker in the desktop window.
+    'lib/features/nations/nation_select_desktop_layout.dart': {
+      'newGameNationsProvider',
+      'newGameStrengthsProvider',
+    },
     // The out-of-work start is a new game too.
     'lib/features/career/unemployed_start_screen.dart': {
       'newGameNationsProvider',
