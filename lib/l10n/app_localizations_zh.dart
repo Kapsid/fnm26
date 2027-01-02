@@ -25377,4 +25377,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => '为所有人打开';
+
+  @override
+  String get onlineTimeUp => '时间到';
+
+  @override
+  String get onlineTimeUpNote => '助教即将替你完成本回合。收回控制权即可自己继续。';
+
+  @override
+  String get onlineTakeBack => '收回控制权';
+
+  @override
+  String get onlineAssistantPlayed => '助教已替你代打';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player时间到，由助教接手';
+  }
 }

@@ -26442,4 +26442,22 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Openen voor iedereen';
+
+  @override
+  String get onlineTimeUp => 'De tijd is om';
+
+  @override
+  String get onlineTimeUpNote =>
+      'De assistent speelt zo je beurt. Neem het weer over om zelf verder te spelen.';
+
+  @override
+  String get onlineTakeBack => 'Overnemen';
+
+  @override
+  String get onlineAssistantPlayed => 'De assistent heeft voor je gespeeld';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: tijd om, de assistent neemt over';
+  }
 }

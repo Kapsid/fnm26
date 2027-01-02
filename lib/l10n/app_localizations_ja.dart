@@ -25410,4 +25410,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => '全員に開く';
+
+  @override
+  String get onlineTimeUp => '時間切れ';
+
+  @override
+  String get onlineTimeUpNote => 'まもなく助手があなたの番をプレイします。操作を取り戻せば、自分で続けられます。';
+
+  @override
+  String get onlineTakeBack => '操作を取り戻す';
+
+  @override
+  String get onlineAssistantPlayed => '助手が代わりにプレイしました';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$playerは時間切れ、助手が引き継ぎます';
+  }
 }

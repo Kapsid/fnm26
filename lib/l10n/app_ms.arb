@@ -6687,5 +6687,10 @@
   "onlineClosed": "Disimpan dan ditutup",
   "onlineClosedBy": "{player} telah menyimpan dan menutup kerjaya. Ia bersambung apabila dibuka semula.",
   "onlineClosedMine": "Anda telah menyimpan dan menutup kerjaya. Yang lain menunggu anda membukanya semula.",
-  "onlineOpenAgain": "Buka untuk semua"
+  "onlineOpenAgain": "Buka untuk semua",
+  "onlineTimeUp": "Masa tamat",
+  "onlineTimeUpNote": "Pembantu akan memainkan giliran anda. Ambil alih semula untuk terus bermain sendiri.",
+  "onlineTakeBack": "Ambil alih",
+  "onlineAssistantPlayed": "Pembantu bermain untuk anda",
+  "onlineTimeUpOf": "{player} kehabisan masa, pembantu mengambil alih"
 }

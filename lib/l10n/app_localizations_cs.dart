@@ -26748,4 +26748,22 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Otevřít všem';
+
+  @override
+  String get onlineTimeUp => 'Čas vypršel';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Váš tah odehraje asistent. Převezměte řízení a hrajte dál sami.';
+
+  @override
+  String get onlineTakeBack => 'Převzít řízení';
+
+  @override
+  String get onlineAssistantPlayed => 'Hrál za vás asistent';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: čas vypršel, přebírá asistent';
+  }
 }

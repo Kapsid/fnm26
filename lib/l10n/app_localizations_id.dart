@@ -26209,4 +26209,22 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Buka untuk semua';
+
+  @override
+  String get onlineTimeUp => 'Waktu habis';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Asisten akan memainkan giliran Anda. Ambil alih lagi untuk terus bermain sendiri.';
+
+  @override
+  String get onlineTakeBack => 'Ambil alih';
+
+  @override
+  String get onlineAssistantPlayed => 'Asisten bermain untuk Anda';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player kehabisan waktu, asisten mengambil alih';
+  }
 }

@@ -6687,5 +6687,10 @@
   "onlineClosed": "Zapisana i zamknięta",
   "onlineClosedBy": "Kariera zapisana i zamknięta przez gracza {player}. Ruszy dalej po ponownym otwarciu.",
   "onlineClosedMine": "Kariera jest zapisana i zamknięta. Inni czekają, aż otworzysz ją ponownie.",
-  "onlineOpenAgain": "Otwórz dla wszystkich"
+  "onlineOpenAgain": "Otwórz dla wszystkich",
+  "onlineTimeUp": "Czas minął",
+  "onlineTimeUpNote": "Asystent zaraz rozegra twoją turę. Przejmij kontrolę i graj dalej.",
+  "onlineTakeBack": "Przejmij kontrolę",
+  "onlineAssistantPlayed": "Asystent zagrał za ciebie",
+  "onlineTimeUpOf": "{player}: czas minął, przejmuje asystent"
 }

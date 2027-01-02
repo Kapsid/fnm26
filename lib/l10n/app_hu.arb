@@ -6687,5 +6687,10 @@
   "onlineClosed": "Mentve és bezárva",
   "onlineClosedBy": "{player} mentette és bezárta a karriert. Akkor folytatódik, amikor újra megnyílik.",
   "onlineClosedMine": "Mentetted és bezártad a karriert. A többiek arra várnak, hogy újra megnyisd.",
-  "onlineOpenAgain": "Megnyitás mindenkinek"
+  "onlineOpenAgain": "Megnyitás mindenkinek",
+  "onlineTimeUp": "Lejárt az idő",
+  "onlineTimeUpNote": "A segéd hamarosan lejátssza a körödet. Vedd vissza az irányítást, és játssz tovább.",
+  "onlineTakeBack": "Irányítás átvétele",
+  "onlineAssistantPlayed": "A segéd játszott helyetted",
+  "onlineTimeUpOf": "{player}: lejárt az idő, a segéd veszi át"
 }

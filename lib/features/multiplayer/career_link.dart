@@ -105,8 +105,11 @@ class CareerLink {
     await _inGame((game) => game.read(seedLoaderProvider).ensureSeeded());
   }
 
-  Future<OnlineRoom> look() async =>
-      OnlineRoom.fromJson(await _api.get('rooms/$id'));
+  /// The room as it is now. With [here] the server takes note that I have the
+  /// career open: should my time run out, it lets me step in.
+  Future<OnlineRoom> look({bool here = false}) async => OnlineRoom.fromJson(
+    await _api.get('rooms/$id', here ? const {'here': '1'} : null),
+  );
 
   /// Makes the career [room] has gathered for, on [world] when the host has
   /// picked a database, and starts the room with it. [db] has to be new.
@@ -414,9 +417,10 @@ class CareerLink {
         CareerSeat? next = turn;
         if (turn.gone || aheads[turn.player]?.match == null) {
           final turns = game.read(sharedTurnsProvider(careerId));
-          if (!turn.gone) await turns.play();
-          matches.addAll(await _fresh(turn));
-          next = await turns.pass();
+          if (!turn.gone) await turns.play(once: room.onTurnHere);
+          final played = await _fresh(turn);
+          matches.addAll(played);
+          next = await turns.pass(again: room.onTurnHere && played.isNotEmpty);
         }
         next = await _through(game, next, aheads, used, matches);
         return (
@@ -501,6 +505,11 @@ class CareerLink {
   /// Tells the room that I am playing a match of my turn.
   Future<OnlineRoom> kickOff(OnlineRoom room) async => OnlineRoom.fromJson(
     await _api.post('rooms/$id/match', {'version': room.version}),
+  );
+
+  /// Takes my turn back from the assistant, who has not played it yet.
+  Future<OnlineRoom> takeBack(OnlineRoom room) async => OnlineRoom.fromJson(
+    await _api.post('rooms/$id/back', {'version': room.version}),
   );
 
   /// Ends my turn. The career goes to whoever is to play next, past those who

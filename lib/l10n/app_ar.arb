@@ -6687,5 +6687,10 @@
   "onlineClosed": "محفوظة ومغلقة",
   "onlineClosedBy": "حفظ {player} المسيرة وأغلقها. ستُستأنف عند فتحها من جديد.",
   "onlineClosedMine": "لقد حفظت المسيرة وأغلقتها. ينتظر الآخرون حتى تفتحها من جديد.",
-  "onlineOpenAgain": "فتح للجميع"
+  "onlineOpenAgain": "فتح للجميع",
+  "onlineTimeUp": "انتهى الوقت",
+  "onlineTimeUpNote": "سيلعب المساعد دورك بعد قليل. استعد التحكم لتكمل بنفسك.",
+  "onlineTakeBack": "استعادة التحكم",
+  "onlineAssistantPlayed": "لعب المساعد بدلًا منك",
+  "onlineTimeUpOf": "انتهى وقت {player}، والمساعد يتولى الأمر"
 }

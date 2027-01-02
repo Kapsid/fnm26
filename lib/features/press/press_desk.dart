@@ -14,6 +14,7 @@ import 'package:fnm/domain/services/world_managers/manager_relation.dart';
 import 'package:fnm/domain/services/world_managers/manager_rivalry.dart';
 import 'package:fnm/features/achievements/achievement_providers.dart';
 import 'package:fnm/features/hub/objective_providers.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/press/press_providers.dart';
 import 'package:fnm/features/ranking/world_ranking_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
@@ -270,6 +271,10 @@ class PressDesk {
     if (!await managers.cycleHasManagers(careerId, on)) return c;
     final repo = _ref.read(worldManagerRepositoryProvider);
     if (!await repo.hasManagers(careerId)) return c;
+    final shared = _ref.read(sharedWorldProvider);
+    if ((await shared?.rivalNations())?.contains(c.opponentNationId) ?? false) {
+      return c;
+    }
     final spell = await repo.inChargeOn(careerId, c.opponentNationId, on);
     if (spell == null) return c;
     final manager = await repo.managerById(careerId, spell.managerId);

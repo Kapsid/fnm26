@@ -6687,5 +6687,10 @@
   "onlineClosed": "Gespeichert und beendet",
   "onlineClosedBy": "{player} hat die Karriere gespeichert und beendet. Es geht weiter, sobald sie wieder geöffnet wird.",
   "onlineClosedMine": "Sie haben die Karriere gespeichert und beendet. Die anderen warten, bis Sie sie wieder öffnen.",
-  "onlineOpenAgain": "Für alle öffnen"
+  "onlineOpenAgain": "Für alle öffnen",
+  "onlineTimeUp": "Die Zeit ist um",
+  "onlineTimeUpNote": "Gleich spielt der Co-Trainer Ihren Zug. Übernehmen Sie wieder und spielen Sie selbst weiter.",
+  "onlineTakeBack": "Übernehmen",
+  "onlineAssistantPlayed": "Der Co-Trainer hat für Sie gespielt",
+  "onlineTimeUpOf": "{player}: Zeit abgelaufen, der Co-Trainer übernimmt"
 }

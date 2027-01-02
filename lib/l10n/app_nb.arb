@@ -6687,5 +6687,10 @@
   "onlineClosed": "Lagret og lukket",
   "onlineClosedBy": "{player} har lagret og lukket karrieren. Den fortsetter når den åpnes igjen.",
   "onlineClosedMine": "Du har lagret og lukket karrieren. De andre venter til du åpner den igjen.",
-  "onlineOpenAgain": "Åpne for alle"
+  "onlineOpenAgain": "Åpne for alle",
+  "onlineTimeUp": "Tiden er ute",
+  "onlineTimeUpNote": "Assistenten spiller snart turen din. Ta over igjen og spill videre selv.",
+  "onlineTakeBack": "Ta over",
+  "onlineAssistantPlayed": "Assistenten spilte for deg",
+  "onlineTimeUpOf": "{player} har gått tom for tid, assistenten tar over"
 }

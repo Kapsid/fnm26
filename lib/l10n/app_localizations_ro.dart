@@ -26778,4 +26778,22 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Deschideți pentru toți';
+
+  @override
+  String get onlineTimeUp => 'Timpul a expirat';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Secundul urmează să joace rândul dvs. Preluați din nou controlul și jucați mai departe.';
+
+  @override
+  String get onlineTakeBack => 'Preluați controlul';
+
+  @override
+  String get onlineAssistantPlayed => 'Secundul a jucat pentru dvs.';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: timpul a expirat, preia secundul';
+  }
 }

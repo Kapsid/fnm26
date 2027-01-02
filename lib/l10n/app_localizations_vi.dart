@@ -26150,4 +26150,22 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Mở cho tất cả';
+
+  @override
+  String get onlineTimeUp => 'Hết giờ';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Trợ lý sắp chơi lượt của bạn. Hãy giành lại quyền điều khiển để tự chơi tiếp.';
+
+  @override
+  String get onlineTakeBack => 'Giành lại quyền điều khiển';
+
+  @override
+  String get onlineAssistantPlayed => 'Trợ lý đã chơi thay bạn';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player hết giờ, trợ lý tiếp quản';
+  }
 }

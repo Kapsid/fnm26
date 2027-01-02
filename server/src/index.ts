@@ -93,7 +93,7 @@ async function route(request: Request, env: Env): Promise<unknown> {
     case "POST join":
       return rooms.join(env, me, body);
     case "GET rooms/*":
-      return rooms.view(env, me, id);
+      return rooms.view(env, me, id, url.searchParams.get("here") === "1");
     case "DELETE rooms/*":
       return rooms.leave(env, me, id);
     case "GET rooms/*/game":

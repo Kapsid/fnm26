@@ -26304,4 +26304,22 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Öppna för alla';
+
+  @override
+  String get onlineTimeUp => 'Tiden är ute';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Assistenten spelar snart din tur. Ta över igen och spela vidare själv.';
+
+  @override
+  String get onlineTakeBack => 'Ta över';
+
+  @override
+  String get onlineAssistantPlayed => 'Assistenten spelade åt dig';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: tiden är ute, assistenten tar över';
+  }
 }

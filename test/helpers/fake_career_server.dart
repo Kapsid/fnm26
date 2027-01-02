@@ -32,6 +32,14 @@ class FakeCareerServer {
   String state = '';
   String? turn;
   bool expired = false;
+
+  /// What is left of the turn, in place of its whole limit, and how much
+  /// longer the one on turn may step in for the assistant.
+  Duration? left;
+  static const Duration stepIn = Duration(minutes: 1);
+
+  /// Who was last seen with the career open.
+  String? here;
   int version = 0;
 
   /// What was played ahead of its turn, by player, as it was sent.
@@ -100,7 +108,12 @@ class FakeCareerServer {
         if (body['career'] is! int) return {'error': 'bad_request'};
         join(me);
       case 'GET rooms/r1' || 'DELETE rooms/r1':
-        break;
+        if (request.url.queryParameters['here'] == '1') here = me;
+      case 'POST rooms/r1/back':
+        if (body['version'] != version) return {'error': 'stale'};
+        if (turn != me) return {'error': 'not_your_turn'};
+        expired = false;
+        left = null;
       case 'GET rooms/r1/world':
         return {'edits': null};
       case 'GET rooms/r1/game':
@@ -144,6 +157,7 @@ class FakeCareerServer {
           final used = (body['used'] as Map?) ?? const {};
           final other = (m as Map)['player'];
           log.add({
+            'at': DateTime.now().millisecondsSinceEpoch,
             'player': other ?? turn,
             'by': other != null || turn == me || used.containsKey(turn)
                 ? 'player'
@@ -158,6 +172,7 @@ class FakeCareerServer {
         state = body['state']! as String;
         turn = body['next']! as String;
         expired = false;
+        left = null;
         version++;
       default:
         return {'error': 'not_found'};
@@ -168,7 +183,10 @@ class FakeCareerServer {
   JsonMap _room({bool summary = false}) {
     final now = DateTime.now().millisecondsSinceEpoch;
     final deadline =
-        now + (expired ? -1000 : (settings['limit']! as int) * 1000);
+        now +
+        (expired
+            ? -1000
+            : left?.inMilliseconds ?? (settings['limit']! as int) * 1000);
     return {
       'id': 'r1',
       'code': 'K7MPXR',
@@ -188,7 +206,13 @@ class FakeCareerServer {
           ? null
           : summary
           ? turn
-          : {'player': turn, 'expired': expired, 'deadline': deadline},
+          : {
+              'player': turn,
+              'expired': expired,
+              'deadline': deadline,
+              'here': expired && here == turn,
+              'until': deadline + (expired ? 0 : stepIn.inMilliseconds),
+            },
       'deadline': turn == null ? null : deadline,
       'log': log,
       'live': null,

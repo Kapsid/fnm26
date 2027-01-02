@@ -21,6 +21,7 @@ import 'package:fnm/domain/services/entitlement/entitlement_service.dart';
 import 'package:fnm/features/career/play_time.dart';
 import 'package:fnm/features/match/pitch/pitch_view_providers.dart'
     show kMatchViewModePrefsKey;
+import 'package:fnm/features/multiplayer/assistant_notice.dart';
 import 'package:fnm/features/multiplayer/career_link.dart';
 import 'package:fnm/features/multiplayer/career_overview.dart';
 import 'package:fnm/features/multiplayer/career_room.dart';
@@ -305,6 +306,62 @@ void main() {
     expect(find.byType(FormPip), findsWidgets);
     await picture(tester, '10-manager-later');
     app().read(routerProvider).go('${Routes.hub}?careerId=$careerId');
+
+    // The page of their team names them, and leads to them.
+    app()
+        .read(routerProvider)
+        .go('${Routes.nationVitrine}?careerId=$careerId&nationId=26');
+    final who = find.byKey(NationVitrineScreen.managerStatKey);
+    await until(
+      tester,
+      () => sees(
+        find.descendant(of: who, matching: find.text('Bohouš')),
+      ),
+    );
+    await picture(tester, '11-nation');
+    // (Scrolled to, it would fold.)
+    await tester.tap(who);
+    await until(tester, () => sees(find.byKey(CareerManagerScreen.teamKey)));
+    app().read(routerProvider).go('${Routes.hub}?careerId=$careerId');
+    await until(tester, () => sees(find.text(words.onlineYourTurn)));
+
+    // My time runs out: I see it, and take the turn back.
+    final take = find.byKey(AssistantNotice.takeKey);
+    expect(take, findsNothing);
+    expect(server.here, 'me');
+    server.left = const Duration(seconds: -5);
+    await tester.pump(const Duration(seconds: 5));
+    await until(tester, () => sees(take));
+    expect(find.text(words.onlineTimeUp), findsOneWidget);
+    await picture(tester, '12-time-up');
+    await tapOn(take);
+    await until(tester, () => !sees(take));
+    expect([server.turn, server.left], ['me', null]);
+
+    // It does again, and this time the assistant has played on their phone.
+    server.expired = true;
+    final log = server.log.length;
+    final link = CareerLink(
+      api: server.as('bo'),
+      id: 'r1',
+      db: theirs,
+      overrides: storyOverrides(),
+    );
+    var open = false;
+    unawaited(link.open().then((_) => open = true));
+    await until(tester, () => open);
+    final played = server.log.skip(log).where((t) => t['player'] == 'me');
+    // One match, for I am here: the next one is mine again.
+    expect(played.map((t) => t['by']), ['assistant']);
+    await tester.pump(const Duration(seconds: 5));
+    final go = find.byKey(AssistantNotice.goKey);
+    await until(tester, () => sees(go) && sees(bar));
+    await until(tester, () => sees(find.textContaining('$_ours ')));
+    await picture(tester, '13-assistant-played');
+    while (sees(go)) {
+      await tapOn(go);
+      await until(tester, () => sees(bar));
+    }
 
     // I save and close it for everybody, and open it again.
     await until(tester, () => sees(bar));

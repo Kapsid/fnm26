@@ -26669,4 +26669,22 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Відкрити для всіх';
+
+  @override
+  String get onlineTimeUp => 'Час вийшов';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Асистент зараз зіграє твій хід. Поверни керування й грай далі.';
+
+  @override
+  String get onlineTakeBack => 'Повернути керування';
+
+  @override
+  String get onlineAssistantPlayed => 'Асистент зіграв за тебе';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: час вийшов, грає асистент';
+  }
 }

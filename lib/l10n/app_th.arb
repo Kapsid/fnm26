@@ -6687,5 +6687,10 @@
   "onlineClosed": "บันทึกและปิดแล้ว",
   "onlineClosedBy": "{player} บันทึกและปิดอาชีพแล้ว จะเล่นต่อได้เมื่อเปิดอีกครั้ง",
   "onlineClosedMine": "คุณบันทึกและปิดอาชีพแล้ว คนอื่นกำลังรอให้คุณเปิดอีกครั้ง",
-  "onlineOpenAgain": "เปิดสำหรับทุกคน"
+  "onlineOpenAgain": "เปิดสำหรับทุกคน",
+  "onlineTimeUp": "หมดเวลา",
+  "onlineTimeUpNote": "ผู้ช่วยกำลังจะเล่นตาของคุณ รับช่วงคืนเพื่อเล่นต่อด้วยตัวเอง",
+  "onlineTakeBack": "รับช่วงคืน",
+  "onlineAssistantPlayed": "ผู้ช่วยเล่นแทนคุณแล้ว",
+  "onlineTimeUpOf": "{player} หมดเวลา ผู้ช่วยจะเล่นต่อ"
 }

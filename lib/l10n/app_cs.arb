@@ -6687,5 +6687,10 @@
   "onlineClosed": "Uloženo a ukončeno",
   "onlineClosedBy": "{player} má kariéru uloženou a ukončenou. Pokračovat se bude, až ji znovu otevře.",
   "onlineClosedMine": "Kariéru jste uložili a ukončili. Ostatní čekají, až ji znovu otevřete.",
-  "onlineOpenAgain": "Otevřít všem"
+  "onlineOpenAgain": "Otevřít všem",
+  "onlineTimeUp": "Čas vypršel",
+  "onlineTimeUpNote": "Váš tah odehraje asistent. Převezměte řízení a hrajte dál sami.",
+  "onlineTakeBack": "Převzít řízení",
+  "onlineAssistantPlayed": "Hrál za vás asistent",
+  "onlineTimeUpOf": "{player}: čas vypršel, přebírá asistent"
 }

@@ -6687,5 +6687,10 @@
   "onlineClosed": "Đã lưu và đóng",
   "onlineClosedBy": "{player} đã lưu và đóng sự nghiệp. Sự nghiệp sẽ tiếp tục khi được mở lại.",
   "onlineClosedMine": "Bạn đã lưu và đóng sự nghiệp. Những người khác đang chờ bạn mở lại.",
-  "onlineOpenAgain": "Mở cho tất cả"
+  "onlineOpenAgain": "Mở cho tất cả",
+  "onlineTimeUp": "Hết giờ",
+  "onlineTimeUpNote": "Trợ lý sắp chơi lượt của bạn. Hãy giành lại quyền điều khiển để tự chơi tiếp.",
+  "onlineTakeBack": "Giành lại quyền điều khiển",
+  "onlineAssistantPlayed": "Trợ lý đã chơi thay bạn",
+  "onlineTimeUpOf": "{player} hết giờ, trợ lý tiếp quản"
 }

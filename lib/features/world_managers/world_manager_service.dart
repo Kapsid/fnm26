@@ -27,6 +27,7 @@ import 'package:fnm/domain/services/world_pack/world_pack.dart';
 import 'package:fnm/features/career/career_providers.dart';
 import 'package:fnm/features/federation/staff_legend_providers.dart';
 import 'package:fnm/features/federation/staff_providers.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/messages/manager_changes_report.dart';
 import 'package:fnm/features/settings/settings_providers.dart'
     show appLocalizationsProvider;
@@ -646,7 +647,7 @@ class WorldManagerService {
       await _fileNews(
         career,
         key: key,
-        moves: moves,
+        allMoves: moves,
         nations: nations,
         rankById: rankById,
         playerNations: players,
@@ -675,14 +676,21 @@ class WorldManagerService {
   Future<void> _fileNews(
     Career career, {
     required String key,
-    required List<ManagerMove> moves,
+    required List<ManagerMove> allMoves,
     required List<Nation> nations,
     required Map<int, int> rankById,
     required Set<int> playerNations,
     required DateTime date,
   }) async {
-    if (moves.isEmpty) return;
     final careerId = career.id;
+    // A nation led by another player of a shared career has no other manager.
+    final rivals =
+        await _ref.read(sharedWorldProvider)?.rivalNations() ?? const <int>{};
+    final moves = [
+      for (final m in allMoves)
+        if (!rivals.contains(m.nationId)) m,
+    ];
+    if (moves.isEmpty) return;
     final comp = _ref.read(competitionRepositoryProvider);
     final repo = _ref.read(worldManagerRepositoryProvider);
     final stints = await _ref.read(careerRepositoryProvider).stints(careerId);

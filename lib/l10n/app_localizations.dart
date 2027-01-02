@@ -40442,6 +40442,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open for everyone'**
   String get onlineOpenAgain;
+
+  /// No description provided for @onlineTimeUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is up'**
+  String get onlineTimeUp;
+
+  /// No description provided for @onlineTimeUpNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is about to play your turn. Take it back to play on yourself.'**
+  String get onlineTimeUpNote;
+
+  /// No description provided for @onlineTakeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Take over'**
+  String get onlineTakeBack;
+
+  /// No description provided for @onlineAssistantPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant played for you'**
+  String get onlineAssistantPlayed;
+
+  /// No description provided for @onlineTimeUpOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{player} is out of time, the assistant takes over'**
+  String onlineTimeUpOf(String player);
 }
 
 class _AppLocalizationsDelegate

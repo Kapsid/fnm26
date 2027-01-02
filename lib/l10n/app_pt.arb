@@ -6687,5 +6687,10 @@
   "onlineClosed": "Salva e fechada",
   "onlineClosedBy": "{player} salvou e fechou a carreira. Ela continua quando for aberta de novo.",
   "onlineClosedMine": "Você salvou e fechou a carreira. Os outros esperam você abri-la de novo.",
-  "onlineOpenAgain": "Abrir para todos"
+  "onlineOpenAgain": "Abrir para todos",
+  "onlineTimeUp": "O tempo acabou",
+  "onlineTimeUpNote": "O adjunto vai jogar a sua vez. Retome o controle para continuar jogando.",
+  "onlineTakeBack": "Retomar o controle",
+  "onlineAssistantPlayed": "O adjunto jogou por você",
+  "onlineTimeUpOf": "{player}: tempo esgotado, o adjunto assume"
 }

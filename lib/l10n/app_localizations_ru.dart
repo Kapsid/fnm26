@@ -26614,4 +26614,22 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Открыть для всех';
+
+  @override
+  String get onlineTimeUp => 'Время вышло';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Ассистент сейчас сыграет твой ход. Верни управление и играй дальше.';
+
+  @override
+  String get onlineTakeBack => 'Вернуть управление';
+
+  @override
+  String get onlineAssistantPlayed => 'Ассистент сыграл за тебя';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: время вышло, играет ассистент';
+  }
 }

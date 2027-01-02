@@ -26460,4 +26460,22 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Άνοιγμα για όλους';
+
+  @override
+  String get onlineTimeUp => 'Ο χρόνος τελείωσε';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Ο βοηθός θα παίξει τον γύρο σου. Πάρε ξανά τον έλεγχο και συνέχισε να παίζεις.';
+
+  @override
+  String get onlineTakeBack => 'Ανάληψη ελέγχου';
+
+  @override
+  String get onlineAssistantPlayed => 'Ο βοηθός έπαιξε στη θέση σου';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: τέλος χρόνου, αναλαμβάνει ο βοηθός';
+  }
 }

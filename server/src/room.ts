@@ -47,6 +47,10 @@ interface Turn {
   deadline: number | null;
   /** Whether a match of this turn has been given its time already. */
   match?: boolean;
+  /** When the one on turn, with a game that can take the turn back, was seen last. */
+  seen?: number;
+  /** Whether they have taken it back from the assistant already. */
+  back?: boolean;
   /** What was left of it, in milliseconds, when the host closed the career. */
   left?: number | null;
 }
@@ -98,6 +102,12 @@ const no = (status: number, error: string): Reply => ({ status, error });
 const IDLE = 60 * 86_400_000;
 const CAREER_IDLE = 180 * 86_400_000;
 
+/** How long somebody with the career open has to step in for the assistant. */
+const STEP_IN = 60_000;
+/** They are there when seen this near the end: a game looks every 20 s. */
+const SEEN_FOR = 50_000;
+const SEEN_EVERY = 15_000;
+
 /** What a shared career's pieces may be called, and how big they may get. */
 const PART = /^[0-9a-f]{32}(-\d{1,2})?$/;
 const MAX_PART = 1_400_000;
@@ -146,10 +156,17 @@ export class Room extends DurableObject<Env> {
     await this.save();
   }
 
-  async view(player: string): Promise<Reply> {
+  /** With [here] the one looking has the career open and can take a turn back. */
+  async view(player: string, here = false): Promise<Reply> {
     const m = this.meta;
     if (!m) return no(404, "no_room");
     if (!this.member(player)) return no(403, "not_member");
+    const { turn } = m;
+    const now = Date.now();
+    if (here && turn?.player === player && m.settings.mode === "career" && now - (turn.seen ?? 0) > SEEN_EVERY) {
+      turn.seen = now;
+      await this.ctx.storage.put("meta", m);
+    }
     await this.settle(player);
     return { ok: this.shown() };
   }
@@ -335,6 +352,9 @@ export class Room extends DurableObject<Env> {
       case "match":
         result = this.beginMatch(player, body);
         break;
+      case "back":
+        result = this.takeBack(player, body);
+        break;
       case "live":
         result = await this.openLive(player, body);
         break;
@@ -410,7 +430,7 @@ export class Room extends DurableObject<Env> {
     const { turn } = m;
     if (on) {
       m.settings.paused = true;
-      turn.left = turn.deadline === null ? null : Math.max(0, turn.deadline - now);
+      turn.left = turn.deadline === null ? null : Math.max(0, turn.deadline + this.grace(turn) - now);
       turn.deadline = null;
     } else {
       delete m.settings.paused;
@@ -560,6 +580,22 @@ export class Room extends DurableObject<Env> {
     if (body["version"] !== m.version) return no(409, "stale");
     if (m.turn.player !== player) return no(409, "not_your_turn");
     this.giveMatchTime(m.turn);
+    return null;
+  }
+
+  /**
+   * The one on turn, whose time has run out, goes on with it: possible for as
+   * long as nobody has had the assistant play it.
+   */
+  private takeBack(player: string, body: Json): Reply | null {
+    const m = this.meta!;
+    const { turn } = m;
+    if (m.phase !== "playing" || !turn || m.settings.mode !== "career" || m.settings.paused) return no(409, "not_playing");
+    if (body["version"] !== m.version) return no(409, "stale");
+    if (turn.player !== player) return no(409, "not_your_turn");
+    if (turn.deadline === null || Date.now() < turn.deadline) return null;
+    turn.back = true;
+    turn.deadline = Date.now() + Math.min(m.settings.limit * 1000, MATCH_TIME);
     return null;
   }
 
@@ -761,7 +797,20 @@ export class Room extends DurableObject<Env> {
   private expired(turn: Turn): boolean {
     // Nobody takes a match away from two people in the middle of it.
     if (this.live?.phase === "playing" && this.lines.some((l) => l !== null)) return false;
-    return turn.deadline !== null && Date.now() >= turn.deadline;
+    return turn.deadline !== null && Date.now() >= turn.deadline + this.grace(turn);
+  }
+
+  /**
+   * How long the assistant waits after the time has run out. Somebody with
+   * the career open sees what is about to happen and may step in, once a turn.
+   */
+  private grace(turn: Turn): number {
+    return this.wasHere(turn) && !turn.back ? STEP_IN : 0;
+  }
+
+  /** Whether the one on turn had the career open as their time ran out. */
+  private wasHere(turn: Turn): boolean {
+    return turn.deadline !== null && (turn.seen ?? 0) >= turn.deadline - SEEN_FOR && !!this.member(turn.player);
   }
 
   private member(player: string): Member | undefined {
@@ -780,7 +829,14 @@ export class Room extends DurableObject<Env> {
     const s = this.live;
     return {
       ...m,
-      turn: m.turn && { ...m.turn, expired: this.expired(m.turn) },
+      turn: m.turn && {
+        ...m.turn,
+        expired: this.expired(m.turn),
+        // When the assistant takes over.
+        until: m.turn.deadline === null ? null : m.turn.deadline + this.grace(m.turn),
+        // Then the assistant plays one match only, not all up to the next one's.
+        here: this.wasHere(m.turn),
+      },
       live: s && { phase: s.phase, players: s.players, here: s.away.map((t) => t === null) },
       now: Date.now(),
     };

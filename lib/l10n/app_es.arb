@@ -6687,5 +6687,10 @@
   "onlineClosed": "Guardada y cerrada",
   "onlineClosedBy": "{player} ha guardado y cerrado la carrera. Seguirá cuando se abra de nuevo.",
   "onlineClosedMine": "Has guardado y cerrado la carrera. Los demás esperan a que la abras de nuevo.",
-  "onlineOpenAgain": "Abrir para todos"
+  "onlineOpenAgain": "Abrir para todos",
+  "onlineTimeUp": "Se acabó el tiempo",
+  "onlineTimeUpNote": "El ayudante va a jugar tu turno. Retoma el control para seguir jugando.",
+  "onlineTakeBack": "Retomar el control",
+  "onlineAssistantPlayed": "El ayudante jugó por ti",
+  "onlineTimeUpOf": "{player}: sin tiempo, toma el mando el ayudante"
 }

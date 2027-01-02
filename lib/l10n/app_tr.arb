@@ -6687,5 +6687,10 @@
   "onlineClosed": "Kaydedildi ve kapatıldı",
   "onlineClosedBy": "{player} kariyeri kaydedip kapattı. Yeniden açıldığında devam edecek.",
   "onlineClosedMine": "Kariyeri kaydedip kapattın. Diğerleri yeniden açmanı bekliyor.",
-  "onlineOpenAgain": "Herkes için aç"
+  "onlineOpenAgain": "Herkes için aç",
+  "onlineTimeUp": "Süre doldu",
+  "onlineTimeUpNote": "Birazdan sıranı yardımcı oynayacak. Kontrolü geri al ve kendin devam et.",
+  "onlineTakeBack": "Kontrolü geri al",
+  "onlineAssistantPlayed": "Yardımcı senin yerine oynadı",
+  "onlineTimeUpOf": "{player}: süre doldu, yardımcı devralıyor"
 }

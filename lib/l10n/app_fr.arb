@@ -6687,5 +6687,10 @@
   "onlineClosed": "Enregistrée et fermée",
   "onlineClosedBy": "{player} a enregistré et fermé la carrière. Elle reprendra à sa réouverture.",
   "onlineClosedMine": "Vous avez enregistré et fermé la carrière. Les autres attendent que vous la rouvriez.",
-  "onlineOpenAgain": "Ouvrir pour tous"
+  "onlineOpenAgain": "Ouvrir pour tous",
+  "onlineTimeUp": "Temps écoulé",
+  "onlineTimeUpNote": "L’adjoint va jouer votre tour. Reprenez la main pour continuer vous-même.",
+  "onlineTakeBack": "Reprendre la main",
+  "onlineAssistantPlayed": "L’adjoint a joué pour vous",
+  "onlineTimeUpOf": "{player} : temps écoulé, l’adjoint prend le relais"
 }

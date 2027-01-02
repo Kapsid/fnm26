@@ -6687,5 +6687,10 @@
   "onlineClosed": "Salvată și închisă",
   "onlineClosedBy": "{player} a salvat și a închis cariera. Va continua când va fi deschisă din nou.",
   "onlineClosedMine": "Ați salvat și ați închis cariera. Ceilalți așteaptă să o deschideți din nou.",
-  "onlineOpenAgain": "Deschideți pentru toți"
+  "onlineOpenAgain": "Deschideți pentru toți",
+  "onlineTimeUp": "Timpul a expirat",
+  "onlineTimeUpNote": "Secundul urmează să joace rândul dvs. Preluați din nou controlul și jucați mai departe.",
+  "onlineTakeBack": "Preluați controlul",
+  "onlineAssistantPlayed": "Secundul a jucat pentru dvs.",
+  "onlineTimeUpOf": "{player}: timpul a expirat, preia secundul"
 }

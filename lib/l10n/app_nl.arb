@@ -6687,5 +6687,10 @@
   "onlineClosed": "Opgeslagen en gesloten",
   "onlineClosedBy": "{player} heeft de carrière opgeslagen en gesloten. Ze gaat verder zodra ze weer wordt geopend.",
   "onlineClosedMine": "Je hebt de carrière opgeslagen en gesloten. De anderen wachten tot je haar weer opent.",
-  "onlineOpenAgain": "Openen voor iedereen"
+  "onlineOpenAgain": "Openen voor iedereen",
+  "onlineTimeUp": "De tijd is om",
+  "onlineTimeUpNote": "De assistent speelt zo je beurt. Neem het weer over om zelf verder te spelen.",
+  "onlineTakeBack": "Overnemen",
+  "onlineAssistantPlayed": "De assistent heeft voor je gespeeld",
+  "onlineTimeUpOf": "{player}: tijd om, de assistent neemt over"
 }

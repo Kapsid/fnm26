@@ -26225,4 +26225,22 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onlineOpenAgain => 'Herkes için aç';
+
+  @override
+  String get onlineTimeUp => 'Süre doldu';
+
+  @override
+  String get onlineTimeUpNote =>
+      'Birazdan sıranı yardımcı oynayacak. Kontrolü geri al ve kendin devam et.';
+
+  @override
+  String get onlineTakeBack => 'Kontrolü geri al';
+
+  @override
+  String get onlineAssistantPlayed => 'Yardımcı senin yerine oynadı';
+
+  @override
+  String onlineTimeUpOf(String player) {
+    return '$player: süre doldu, yardımcı devralıyor';
+  }
 }

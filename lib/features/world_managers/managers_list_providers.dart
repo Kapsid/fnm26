@@ -7,6 +7,7 @@ import 'package:fnm/data/data_providers.dart';
 import 'package:fnm/domain/entities/enums.dart';
 import 'package:fnm/domain/entities/world_manager.dart';
 import 'package:fnm/domain/services/world_managers/manager_reputation.dart';
+import 'package:fnm/features/hub/shared_world.dart';
 import 'package:fnm/features/world_managers/world_manager_providers.dart';
 import 'package:fnm/features/world_managers/world_manager_service.dart';
 
@@ -47,8 +48,11 @@ managersListProvider = FutureProvider.autoDispose
       );
       final byId = {for (final m in world.managers) m.managerId: m};
       final rows = <ManagerListRow>[];
+      final rivals =
+          await ref.read(sharedWorldProvider)?.rivalNations() ?? const <int>{};
       for (final s in world.spells) {
         if (!s.current || s.nationId == career.nationId) continue;
+        if (rivals.contains(s.nationId)) continue;
         final m = byId[s.managerId];
         final n = nations[s.nationId];
         if (m == null || n == null) continue;
@@ -85,7 +89,12 @@ recentMovesProvider = FutureProvider.autoDispose.family<List<ManagerMove>, int>(
     final repo = ref.read(worldManagerRepositoryProvider);
     final spells = await repo.movesSince(careerId, since);
     final world = await repo.load(careerId);
-    return recentMovesOf(spells, world.spells, since);
+    final rivals =
+        await ref.read(sharedWorldProvider)?.rivalNations() ?? const <int>{};
+    return [
+      for (final m in recentMovesOf(spells, world.spells, since))
+        if (!rivals.contains(m.nationId)) m,
+    ];
   },
 );
 

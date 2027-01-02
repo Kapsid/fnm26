@@ -100,8 +100,8 @@ class SharedTurns {
 
   /// Plays the turn of the manager who is on it for him, as the assistant
   /// would: his matches with the squad and tactics he left, until somebody
-  /// else is to play.
-  Future<void> play() async {
+  /// else is to play. With [once] no more than one match.
+  Future<void> play({bool once = false}) async {
     final season = _ref.read(seasonServiceProvider);
     final careers = _ref.read(careerRepositoryProvider);
     final world = SharedWorld(_ref, careerId);
@@ -118,6 +118,9 @@ class SharedTurns {
       return '${c?.inGameDate} ${c?.cyclePointer} ${f?.id} ${seat.closed}';
     }
 
+    final comp = _ref.read(competitionRepositoryProvider);
+    final first = (await comp.nextFixtureForNation(careerId, me.nation))?.id;
+
     // No stretch between two others' matches has a hundred steps.
     for (var i = 0; i < 100; i++) {
       final next = await world.next();
@@ -132,6 +135,11 @@ class SharedTurns {
       }
       career = await careers.byId(careerId);
       if (career == null || await mark() == before) return;
+      if (once &&
+          first != null &&
+          (await comp.nextFixtureForNation(careerId, me.nation))?.id != first) {
+        return;
+      }
     }
   }
 

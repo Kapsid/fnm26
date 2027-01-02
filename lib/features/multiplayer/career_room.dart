@@ -4,7 +4,7 @@
 // recreate it. Unauthorized copying may result in legal action. See NOTICE.
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fnm/core/diagnostics/app_log.dart';
 import 'package:fnm/core/routing/app_router.dart';
@@ -71,6 +71,7 @@ class CareerRoomState {
     this.room, {
     required this.held,
     this.sealed = false,
+    this.lost = false,
   });
 
   /// The room as it was seen last.
@@ -83,12 +84,20 @@ class CareerRoomState {
   /// others.
   final bool sealed;
 
-  CareerRoomState _with({OnlineRoom? room, int? held, bool? sealed}) =>
-      CareerRoomState(
-        room ?? this.room,
-        held: held ?? this.held,
-        sealed: sealed ?? this.sealed,
-      );
+  /// Whether it was my turn here and somebody has had the assistant play it.
+  final bool lost;
+
+  CareerRoomState _with({
+    OnlineRoom? room,
+    int? held,
+    bool? sealed,
+    bool? lost,
+  }) => CareerRoomState(
+    room ?? this.room,
+    held: held ?? this.held,
+    sealed: sealed ?? this.sealed,
+    lost: lost ?? this.lost,
+  );
 
   OnlinePlayer? get onTurn => room.member(room.turn);
 
@@ -111,6 +120,20 @@ class CareerRoomState {
       room.turn != me && !sealed && !room.settings.paused;
 }
 
+/// The other manager of the room's career who leads [nationId], to be shown
+/// wherever a nation's manager is; null in a career of one's own.
+final ProviderFamily<RoomMember?, int> roomManagerProvider = Provider.family(
+  (ref, nationId) {
+    final me = ref.watch(careerLinkProvider)?.me;
+    return ref
+        .watch(careerRoomProvider)
+        ?.room
+        .members
+        .where((m) => m.nation == nationId && !m.left && m.id != me)
+        .firstOrNull;
+  },
+);
+
 /// Follows the room while its career is open, and passes my turn on.
 class CareerRoomNotifier extends Notifier<CareerRoomState?> {
   Timer? _poll;
@@ -123,8 +146,11 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
     final room = ref.watch(careerRoomOpenedProvider);
     if (link == null || room == null) return null;
     _poll = Timer.periodic(room.settings.poll, (_) => unawaited(look()));
+    // Back from another app: what has happened meanwhile, and that I am here.
+    final back = AppLifecycleListener(onResume: () => unawaited(look()));
     ref.onDispose(() {
       _gone = true;
+      back.dispose();
       _poll?.cancel();
     });
     return CareerRoomState(
@@ -141,10 +167,19 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
     final before = state;
     if (before == null || _sending != null) return;
     try {
-      final room = await _link.look();
+      final life = WidgetsBinding.instance.lifecycleState;
+      final room = await _link.look(
+        here: life == null || life == AppLifecycleState.resumed,
+      );
       if (_gone || _sending != null || !identical(state, before)) return;
       if (room.turn == _link.me) await _link.noteGone(room);
-      if (!_gone) state = before._with(room: room);
+      if (_gone) return;
+      state = before._with(
+        room: room,
+        lost:
+            before.lost ||
+            (before.playableBy(_link.me) && room.version != before.held),
+      );
       // It did not get through when it was played. (Gone with a newer state
       // it has counted there.)
       if (before.sealed &&
@@ -176,6 +211,21 @@ class CareerRoomNotifier extends Notifier<CareerRoomState?> {
       if (e.code != 'stale' && e.code != 'not_your_turn') rethrow;
     }
     CareerRoomDoor.enter(_link.id);
+  }
+
+  /// My time has run out and I step in for the assistant. Too late, the look
+  /// tells what has been played.
+  Future<void> takeBack() async {
+    await _sending;
+    final now = state;
+    if (now == null || _gone) return;
+    try {
+      final room = await _link.takeBack(now.room);
+      if (!_gone && state?.held == now.held) state = state!._with(room: room);
+    } on OnlineException catch (e) {
+      if (e.code != 'stale' && e.code != 'not_your_turn') rethrow;
+      await look();
+    }
   }
 
   /// A match of mine is being kicked off: the server gives it its time, so
